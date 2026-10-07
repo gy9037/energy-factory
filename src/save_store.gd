@@ -97,7 +97,7 @@ func commit(state: Dictionary, utc_boundary: int) -> Dictionary:
 			return {"ok": false, "message": "Could not preserve previous revision."}
 	if DirAccess.rename_absolute(pending, primary) != OK:
 		return {"ok": false, "message": "Atomic save replacement failed."}
-	if decode_file(primary).status != "valid":
+	if failure_stage == "postrename_readback" or decode_file(primary).status != "valid":
 		writable = false
 		return {"ok": false, "message": "Commit outcome uncertain; restart to recover."}
 	revision += 1
