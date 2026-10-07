@@ -31,10 +31,13 @@ try {
   $args+=@('--',('"--verification-dir='+$save+'"'),('--verification-seconds='+$phase.Seconds))
   if($phase.Name -eq 'first'){$args+='--verification-build'}
   $start=(Get-Date).ToUniversalTime();$watch=[Diagnostics.Stopwatch]::StartNew()
-  $p=Start-Process -FilePath $exe -WorkingDirectory $PackageDirectory -ArgumentList $args -PassThru -RedirectStandardOutput (Join-Path $out ($phase.Name+'-stdout.log')) -RedirectStandardError (Join-Path $out ($phase.Name+'-stderr.log'))
+   $p=Start-Process -FilePath $exe -WorkingDirectory $PackageDirectory -ArgumentList $args -PassThru -RedirectStandardOutput (Join-Path $out ($phase.Name+'-stdout.log')) -RedirectStandardError (Join-Path $out ($phase.Name+'-stderr.log'))
+   $retainedHandle=$p.Handle # Acquire while running; retain Process handle through exit.
   if(-not $p.WaitForExit(($phase.Seconds+90)*1000)){$p.Kill();throw 'Test process timeout; only launched process killed'}
-  $p.WaitForExit();$watch.Stop();$p.Refresh()
-  if($p.ExitCode -ne 0){throw "Test exit $($p.ExitCode)"}
+   $p.WaitForExit();$watch.Stop()
+   $exitCode=$p.ExitCode
+   if($null -eq $exitCode){throw 'ExitCode unavailable; not a successful test result'}
+   if($exitCode -ne 0){throw "Test exit $exitCode"}
   $envelope=Get-Content -LiteralPath (Join-Path $save 'save.json') -Raw | ConvertFrom-Json
   $hasher=[Security.Cryptography.SHA256]::Create()
   try{$digest=([BitConverter]::ToString($hasher.ComputeHash([Text.Encoding]::UTF8.GetBytes($envelope.payload)))).Replace('-','').ToLowerInvariant()}finally{$hasher.Dispose()}
@@ -43,7 +46,7 @@ try {
   if($payload.state.ticks -ne $phase.Ticks -or $payload.state.coins -ne $phase.Coins -or $payload.state.energy -ne $phase.Energy -or $payload.state.sold -ne $phase.Sold -or -not $payload.state.built){throw 'State mismatch'}
   if($watch.Elapsed.TotalSeconds -lt $phase.Seconds -or $payload.utc_anchor -le 0 -or $payload.revision -le 0){throw 'Time/checkpoint invalid'}
   Copy-Item -LiteralPath (Join-Path $save 'save.json') -Destination (Join-Path $out ($phase.Name+'-save.json'))
-  $runs += [ordered]@{Phase=$phase.Name;UTCStart=$start.ToString('o');UTCEnd=(Get-Date).ToUniversalTime().ToString('o');WallSeconds=$watch.Elapsed.TotalSeconds;Exit=$p.ExitCode;Payload=$payload}
+   $runs += [ordered]@{Phase=$phase.Name;UTCStart=$start.ToString('o');UTCEnd=(Get-Date).ToUniversalTime().ToString('o');WallSeconds=$watch.Elapsed.TotalSeconds;Exit=$exitCode;Payload=$payload}
   if($phase.Name -eq 'first' -and $Mode -eq 'GUI' -and (Test-Path -LiteralPath (Join-Path $save 'verification.png'))){Copy-Item -LiteralPath (Join-Path $save 'verification.png') -Destination (Join-Path $out 'viewport.png')}
   Start-Sleep 2
  }
