@@ -31,16 +31,52 @@ function Run-Phase([string]$Name,[int]$Seconds,[bool]$Build) {
   $args = @('--log-file',('"' + (Join-Path $evidence "$Name-engine.log") + '"'),'--',('"--verification-dir=' + $save + '"'),("--verification-seconds=$Seconds"))
   if ($Build) { $args += '--verification-build' }
   $watch = [Diagnostics.Stopwatch]::StartNew()
-  $proc = Start-Process -FilePath $exe -ArgumentList $args -WorkingDirectory $root -PassThru -RedirectStandardOutput (Join-Path $evidence "$Name-stdout.log") -RedirectStandardError (Join-Path $evidence "$Name-stderr.log")
-  if (-not $proc.WaitForExit(($Seconds + 60) * 1000)) {
-    $proc.Kill(); throw 'Timed out; only the launched test process was stopped. Preserve logs.'
+  $si = New-Object Diagnostics.ProcessStartInfo
+  $si.FileName=$exe; $si.WorkingDirectory=$root; $si.Arguments=($args -join ' ')
+  $si.UseShellExecute=$false; $si.RedirectStandardOutput=$true; $si.RedirectStandardError=$true
+  $proc = New-Object Diagnostics.Process
+  $proc.StartInfo=$si; $stdout=$null; $stderr=$null; $exitCode=$null; $started=$false
+  try {
+    if (-not $proc.Start()) { throw 'Process start failed' }
+    $started=$true; $retainedHandle=$proc.Handle
+    $stdout=$proc.StandardOutput.ReadToEndAsync(); $stderr=$proc.StandardError.ReadToEndAsync()
+    if (-not $proc.WaitForExit(($Seconds + 60) * 1000)) {
+      $proc.Kill(); $proc.WaitForExit(); throw 'Timed out; only launched process stopped.'
+    }
+    $proc.WaitForExit(); $watch.Stop()
+    $exitCode=$proc.ExitCode
+    if ($null -eq $exitCode) { throw 'ExitCode unavailable; never inferred as zero' }
+    if ($exitCode -ne 0) { throw "Process failed: $exitCode" }
+  } finally {
+    $captureErrors = @()
+    $confirmedExited = -not $started
+    try {
+      if ($started) {
+        if (-not $proc.HasExited) { $proc.Kill() }
+        $proc.WaitForExit()
+        $confirmedExited = $proc.HasExited
+        if (-not $confirmedExited) { throw 'Process exit could not be confirmed' }
+      }
+    } catch { $captureErrors += ('Process cleanup: ' + $_.Exception.Message) }
+    foreach ($stream in @(@{Task=$stdout;File="$Name-stdout.log"},@{Task=$stderr;File="$Name-stderr.log"})) {
+      try {
+        if (-not $confirmedExited -or $null -eq $stream.Task) { throw 'Stream capture unavailable or process not confirmed exited' }
+        # Wait for EOF/result after process exit; IsCompleted can race and skip logs.
+        if (-not $stream.Task.Wait(30000)) { throw 'Stream capture timed out after process exit' }
+        $text = $stream.Task.GetAwaiter().GetResult()
+        [IO.File]::WriteAllText((Join-Path $evidence $stream.File),$text)
+      } catch { $captureErrors += ($stream.File + ': ' + $_.Exception.Message) }
+    }
+    $proc.Dispose()
+    if ($captureErrors.Count) {
+      $captureErrors | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $evidence "$Name-capture-errors.json") -Encoding UTF8
+      throw ('Output capture failed: ' + ($captureErrors -join '; '))
+    }
   }
-  $proc.WaitForExit(); $watch.Stop(); $proc.Refresh()
-  if ($proc.ExitCode -ne 0) { throw "Process failed: $($proc.ExitCode)" }
   if ($watch.Elapsed.TotalSeconds -lt $Seconds) { throw 'Real-time duration too short' }
   $snap = Read-TestSave
   Copy-Item -LiteralPath (Join-Path $save 'save.json') -Destination (Join-Path $evidence "$Name-envelope.json")
-  [pscustomobject]@{Phase=$Name;WallSeconds=$watch.Elapsed.TotalSeconds;Exit=$proc.ExitCode;State=$snap.state;Anchor=$snap.utc_anchor;Revision=$snap.revision}
+  [pscustomobject]@{Phase=$Name;WallSeconds=$watch.Elapsed.TotalSeconds;Exit=$exitCode;State=$snap.state;Anchor=$snap.utc_anchor;Revision=$snap.revision}
 }
 $results = @()
 try {

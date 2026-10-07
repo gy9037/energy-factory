@@ -14,8 +14,15 @@ script = members['verify_windows.ps1'].read_text()
 assert hashes['EnergyFactory.exe'] in script and hashes['EnergyFactory.pck'] in script
 assert '--verification-dir=' in script and 'IsInRole' in script
 assert '-Verb RunAs' not in script and 'ExecutionPolicy Bypass' not in script
+assert 'Refresh()' not in script and 'Start-Process ' not in script
+assert '$retainedHandle=$proc.Handle' in script and 'if ($null -eq $exitCode)' in script
+assert 'ReadToEndAsync' in script and script.index('$exitCode=$proc.ExitCode') < script.index('$proc.Dispose()')
+assert '.IsCompleted' not in script and '$stream.Task.Wait(30000)' in script
+assert 'Output capture failed:' in script and 'capture-errors.json' in script
 manifest = ''.join(f'{digest}  {name}\n' for name, digest in hashes.items())
-target = out / 'D001-Windows-P0.zip'
+target = out / 'D001-Windows-P0-exitcode-r3.zip'
+if target.exists():
+    raise SystemExit('Preserve existing versioned package; choose a new revision')
 with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as bundle:
     for name, file in members.items():
         bundle.writestr(name, file.read_bytes())
@@ -24,9 +31,9 @@ with zipfile.ZipFile(target) as bundle:
     assert set(bundle.namelist()) == set(members) | {'SHA256SUMS.txt'}
     for name, digest in hashes.items():
         assert hashlib.sha256(bundle.read(name)).hexdigest() == digest
-result = {'package': 'builds/windows-validation/D001-Windows-P0.zip',
+result = {'package': 'builds/windows-validation/D001-Windows-P0-exitcode-r3.zip',
           'sha256': hashlib.sha256(target.read_bytes()).hexdigest(), 'bytes': target.stat().st_size,
-          'members': hashes, 'staticMacChecks': 'hashes, explicit test-save argument, non-admin guard, zip contents',
+          'members': hashes, 'staticMacChecks': 'hashes, temp-save/non-admin guards, retained handle, null rejection, explicit stream wait/error failure, zip contents; no PowerShell execution',
           'powershellParsed': False, 'windowsExecuted': False}
-(root / 'docs/verification/evidence/windows-package-check.json').write_text(json.dumps(result, indent=2))
+(root / 'docs/verification/evidence/windows-package-exitcode-r3-check.json').write_text(json.dumps(result, indent=2))
 print(json.dumps(result))
