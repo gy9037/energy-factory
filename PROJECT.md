@@ -1,6 +1,6 @@
 # 能源工厂：当前状态
 
-项目类型：code。立项日期：2026-10-07。当前阶段：D001 Mac阶段review，双OS验收未完成。正式名称待定。
+项目类型：code。立项日期：2026-10-07。当前阶段：D001最新a8f4c2a导出Mac长测收尾review，待Win11桌面与用户合并门禁。正式名称待定。
 来源Idea保留在外部研究工作区；仓库内自包含批准范围见[需求](docs/requirements.md)，不上传原版研究/存档。
 
 目标：独立能源工厂布局与放置产品，Steam首发Windows/macOS。已批准采用Godot，先执行P0，不自动批准全部后续投入。
@@ -9,7 +9,7 @@
 ## 当前重点
 
 1. 用户已批准私有README种子及[DR-001人工门禁](docs/decisions/DR-001-private-manual-gates.md)；保护HTTP403，main protected=false。
-2. [D001/P0任务](docs/tasks/D001.md)与[真实验证](docs/verification/D001.md)：Issue #1、feature/d001-platform-save；Mac运行/导出已执行，Windows桌面测试资源待提供。
+2. [D001/P0任务](docs/tasks/D001.md)与[真实验证](docs/verification/D001.md)：Issue #1、feature/d001-platform-save；最新Mac实际300秒+整进程重开60秒及强退恢复，协调者raw/目视与独立raw审查均已核其有限范围。用户已确认最后提供Win11电脑，远程连接待设置，最终当前SHA合并仍待用户批准。
 
 ## 当前边界
 
@@ -19,11 +19,11 @@ P0只最小生产/保存/双OS导出，P1–P4未实施。不发布、不付费�
 
 ## Critical Areas
 
-纯数据模拟/时间协调、文件保存与恢复、规则与存档版本、引擎模板和依赖来源。涉及这些区域需非执行者审查；尚无代码路径，D001交付后定位。
+纯数据模拟src/simulation.gd、时间协调src/main.gd、保存恢复src/save_store.gd、规则/存档版本及引擎模板来源。a8f4c2a独立代码复验与最新Mac长测证据独立回核已完成各自范围；未声称完整故障矩阵通过。
 
 ## 导航
 
 批准依据及范围：[自包含需求快照](docs/requirements.md)、[人工门禁决定](docs/decisions/DR-001-private-manual-gates.md)。
 实际验证入口：[D001](docs/verification/D001.md)。关键代码为src/simulation.gd、src/save_store.gd、src/main.gd，须非执行者审查；Windows运行/Intel Mac/发行签名未验证。
 
-人工门禁已获批准：见docs/decisions/DR-001-private-manual-gates.md。保留私有/免费与PR/用户批准，未启用服务端保护；Windows桌面资源待确认，仅阻塞双OS最终验收，Mac工作可先开展。
+人工门禁已获批准：见docs/decisions/DR-001-private-manual-gates.md。保留私有/免费与PR/用户当前SHA批准，未启用服务端保护。Win11待办已登记，设备最后提供；Server SYSTEM headless仅补充，不代桌面。原版暂缓验收、Intel Mac/发行签名、P1–P4不列为本轮必做。
