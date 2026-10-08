@@ -1,5 +1,7 @@
 # D001 tool and content provenance
 
+P1追加2026-10-08：复用同一Godot4.7.2标准编辑器/模板，无新工具下载或插件。p1_model/p1_main/p1.tscn及测试/中文UI为本任务原创，使用引擎控件和默认字体，无外部图像/音频。证据截图是运行捕获，不作为游戏资产。P0/P1各自user目录、模板和hash见对应verification。P1构建包仍忽略不提交。
+
 First introduced 2026-10-07 by OpenCode concertcalendar/gpt-6-astra.
 All tools/builds are ignored. No original research-game code/assets included.
 
