@@ -1,5 +1,10 @@
 # 能源工厂（临时名）
 
+## 当前P1分支
+P0已按用户批准由协调者合并；当前P1双场地/六类建筑、售研储能、共享科技/独立等级、正交共享散热、超温与暂停残热。点击空格建造，点设备选择；选择类型后可升级，场地按钮切视图不停止另一场地。参数仍候选，维修/救助在P2，P3离线尚未实现。P1独立`EnergyFactoryP1`存档/schema2，不自动读旧P0档。
+
+运行同下方Godot命令（现入口p1.tscn）。P1测试：`Godot --headless --path . --script tests/p1_runner.gd`；P0原测试继续可用。最终Mac30分钟与恢复通过，Windows新版本仅导出，见[报告](docs/verification/P1.md)和[Windows桥](docs/verification/P1-Windows.md)。后文P0描述保留为历史切片。
+
 独立开发的能源工厂布局与放置游戏，优先Steam Windows/macOS，移动小游戏后续。2026-10-07用户正式立项，当前仅P0。此分支已实现单机生产/自动售电与独立本地存档；Mac导出包5分钟及完整退出/强退恢复通过，Windows仅导出未实际运行，P0未整体验收。
 
 当前状态见[PROJECT.md](PROJECT.md)，执行入口见[AGENTS.md](AGENTS.md)。私有仓库采用[已批准人工门禁](docs/decisions/DR-001-private-manual-gates.md)，未启用服务端保护；执行者不合并。无原版代码/资源/存档。

@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+P1_READY ticks=0 revision=0
+P1_SAVED ticks=0 revision=1 anchor=1791441302
+PASS grid_button_build_command
+P1_SAVED ticks=0 revision=2 anchor=1791441302
+PASS grid_move_keeps_durability
+P1_SAVED ticks=0 revision=3 anchor=1791441302
+P1_SAVED ticks=0 revision=4 anchor=1791441302
+PASS UI_field_pause_preserves_B_running
+ERROR: 未保存：Injected write failure.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] save_checkpoint (res://src/p1_main.gd:142)
+       [1] run (res://tests/p1_ui_runner.gd:23)
+PASS P1_save_failure_halts
+P1_SAVED ticks=1 revision=5 anchor=1791441303
+PASS P1_retry_unhalts
+PASS P1_retry_no_failure_catchup
+P1_UI_RESULT failures=0
