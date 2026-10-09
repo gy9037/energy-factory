@@ -37,16 +37,30 @@ static func step(state:Dictionary)->Dictionary:
 	return s
 
 static func settle(state:Dictionary,elapsed_ms:int)->Dictionary:
-	var s:=state.duplicate(true)
-	var accepted:=mini(maxi(0,elapsed_ms),int(s.cap)*1000)
-	var total:=accepted+int(s.remainder_ms)
-	var steps:int=total/1000
-	var processed:=0
-	var start_tick:int=s.game.core.ticks
-	var start_coins:int=s.game.core.coins
-	var start_rp:int=s.game.core.research
-	for i in range(steps):
-		if s.game.bankrupt:break
-		s=step(s);processed+=1
-	s.remainder_ms=0 if s.game.bankrupt else total%1000
-	return {"state":s,"report":{"kind":"offline","elapsed_ms":maxi(0,elapsed_ms),"accepted_ms":accepted,"processed_seconds":processed,"cap":state.cap,"capped":elapsed_ms>int(state.cap)*1000,"clock_backwards":elapsed_ms<0,"bankrupt":s.game.bankrupt,"tick_from":start_tick,"tick_to":s.game.core.ticks,"coins_delta":s.game.core.coins-start_coins,"research_delta":s.game.core.research-start_rp,"event_from":state.event_id,"event_to":s.event_id}}
+	var job:=begin_settlement(state,elapsed_ms)
+	while not pump(job,512):pass
+	return finish_settlement(job)
+
+static func begin_settlement(state:Dictionary,elapsed_ms:int)->Dictionary:
+	var accepted:=mini(maxi(0,elapsed_ms),int(state.cap)*1000)
+	var total:=accepted+int(state.remainder_ms)
+	return {"state":state.duplicate(true),"steps":total/1000,"processed":0,"remainder":total%1000,
+		"coins":state.game.core.coins,"research":state.game.core.research,
+		"report":{"kind":"offline","elapsed_ms":maxi(0,elapsed_ms),"accepted_ms":accepted,
+		"cap":state.cap,"capped":elapsed_ms>int(state.cap)*1000,"clock_backwards":elapsed_ms<0,
+		"tick_from":state.game.core.ticks,"event_from":state.event_id}}
+
+static func pump(job:Dictionary,max_steps:int)->bool:
+	for i in range(mini(max_steps,int(job.steps)-int(job.processed))):
+		if job.state.game.bankrupt:break
+		job.state=step(job.state);job.processed+=1
+	return job.processed>=job.steps or job.state.game.bankrupt
+
+static func finish_settlement(job:Dictionary)->Dictionary:
+	assert(job.processed>=job.steps or job.state.game.bankrupt)
+	var s:Dictionary=job.state
+	s.remainder_ms=0 if s.game.bankrupt else job.remainder
+	var r:Dictionary=job.report
+	r.processed_seconds=job.processed;r.bankrupt=s.game.bankrupt;r.tick_to=s.game.core.ticks
+	r.coins_delta=s.game.core.coins-job.coins;r.research_delta=s.game.core.research-job.research;r.event_to=s.event_id
+	return {"state":s,"report":r}

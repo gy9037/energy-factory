@@ -88,4 +88,15 @@ func _init()->void:
 	var malformed:Dictionary=JSON.parse_string(source.store.export_bytes().get_string_from_utf8());var inner:Dictionary=JSON.parse_string(malformed.payload)
 	inner.utc_anchor=-1;text=JSON.stringify(inner);malformed={"payload":text,"checksum":text.sha256_text()}
 	check(not source.store.validate_import_bytes(JSON.stringify(malformed).to_utf8_buffer()).ok,"negative_import_anchor")
+	var job:=M.begin_settlement(sample,86400000)
+	var start:=Time.get_ticks_usec()
+	while not M.pump(job,64):pass
+	var batched:=M.finish_settlement(job)
+	print("BATCHED_24H_SECONDS=",(Time.get_ticks_usec()-start)/1000000.0)
+	check(batched==M.settle(sample,86400000),"batched_exact_equivalence")
+	var async_session=fresh();async_session.open(1000000,0);async_session.checkpoint()
+	var async_open=S.new(async_session.store.directory);async_open.open(1600000,0,true)
+	check(not async_open.send({"action":"restart","confirmed":true},0) and not async_open.checkpoint(),"batch_operations_blocked")
+	while not async_open.pump_settlement():pass
+	check(async_open.store.anchor==1600000 and async_open.state.game.core.ticks==600,"batch_atomic_result")
 	print("P3_TEST_RESULT failures=",failures);quit(1 if failures else 0)

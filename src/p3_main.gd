@@ -26,7 +26,7 @@ func _ready()->void:
 		if arg.begins_with("--verification-dir="):location=arg.trim_prefix("--verification-dir=")
 		if arg.begins_with("--verification-seconds="):duration=int(arg.trim_prefix("--verification-seconds="))
 	session=Session.new(location);started=Time.get_ticks_msec();last_frame=started
-	session.open(wall(),started)
+	session.open(wall(),started,true)
 	var box:=VBoxContainer.new();box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);add_child(box)
 	info=Label.new();info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;box.add_child(info)
 	var row:=HBoxContainer.new();box.add_child(row)
@@ -108,8 +108,13 @@ func refresh()->void:
 				if machine.x==x and machine.y==y:b.text="%s #%d D%d\nH%.1f %s"%[machine.kind,machine.id,machine.durability,machine.heat/1000.0,machine.damage]
 func _process(_dt:float)->void:
 	var now:=Time.get_ticks_msec()
+	if not session.settlement.is_empty():
+		last_frame=now
+		session.pump_settlement();refresh()
+		notice.text="正在结算离线，操作暂不可用；"+session.message
+		return
 	if not session.halted:
-		if now-last_frame>5000:session.resume(wall(),now)
+		if now-last_frame>5000:session.resume(wall(),now,true)
 		else:session.advance(now)
 	last_frame=now;refresh()
 	if duration>0 and now-started>=(duration-2)*1000 and not captured:

@@ -9,6 +9,7 @@ var unsaved_ms:=0
 var halted:=false
 var message:=""
 var report:Dictionary={}
+var settlement:Dictionary={}
 
 func _init(location:String)->void:
 	store=Store.new(location);store.state_validator=M.valid
@@ -17,18 +18,23 @@ func _init(location:String)->void:
 func configure_failure(stage:String)->void:
 	store.failure_stage=stage
 
-func open(now_ms:int,mono_ms:int)->bool:
+func open(now_ms:int,mono_ms:int,batched:bool=false)->bool:
 	var loaded:=store.load_state()
 	last_mono=mono_ms
 	if loaded.status=="blocked":halted=true;message=loaded.message;return false
 	if loaded.status=="loaded":
 		state=loaded.state
+		if batched:
+			settlement=M.begin_settlement(state,now_ms-store.anchor)
+			boundary_ms=maxi(now_ms,store.anchor)
+			return true
 		var settled:=M.settle(state,now_ms-store.anchor)
 		state=settled.state;report=settled.report;boundary_ms=maxi(now_ms,store.anchor)
 	else:boundary_ms=now_ms
 	return checkpoint()
 
 func checkpoint()->bool:
+	if not settlement.is_empty():return false
 	store.report=report.duplicate(true)
 	var result:=store.commit(state,boundary_ms)
 	halted=not result.ok
@@ -37,7 +43,7 @@ func checkpoint()->bool:
 	return result.ok
 
 func advance(mono_ms:int)->bool:
-	if halted:return false
+	if halted or not settlement.is_empty():return false
 	var delta:=maxi(0,mono_ms-last_mono)
 	last_mono=mono_ms
 	while delta>0:
@@ -60,11 +66,24 @@ func send(cmd:Dictionary,mono_ms:int)->bool:
 	state=result.state
 	return checkpoint()
 
-func resume(now_ms:int,mono_ms:int)->bool:
-	if halted:return false
+func resume(now_ms:int,mono_ms:int,batched:bool=false)->bool:
+	if halted or not settlement.is_empty():return false
+	if batched:
+		settlement=M.begin_settlement(state,now_ms-boundary_ms)
+		boundary_ms=maxi(now_ms,boundary_ms);last_mono=mono_ms
+		return true
 	var settled:=M.settle(state,now_ms-boundary_ms)
 	state=settled.state;report=settled.report;boundary_ms=maxi(now_ms,boundary_ms);last_mono=mono_ms
 	return checkpoint()
+
+func pump_settlement()->bool:
+	if settlement.is_empty():return true
+	# Rendering gets control after a bounded batch; model remains clock-free.
+	if not M.pump(settlement,64):return false
+	var result:=M.finish_settlement(settlement)
+	state=result.state;report=result.report;settlement={}
+	checkpoint()
+	return true
 
 func retry(now_ms:int,mono_ms:int)->bool:
 	# Commit pending state exactly once before settling the protected interval.
@@ -72,7 +91,7 @@ func retry(now_ms:int,mono_ms:int)->bool:
 	return resume(now_ms,mono_ms)
 
 func import_save(bytes:PackedByteArray,confirmed:bool,now_ms:int,mono_ms:int)->bool:
-	if not confirmed or halted:return false
+	if not confirmed or halted or not settlement.is_empty():return false
 	var checked:=store.validate_import_bytes(bytes)
 	if not checked.ok:message=checked.message;return false
 	# Backup the latest acknowledged current state, not just an older periodic one.
