@@ -27,5 +27,34 @@ func run()->void:
 	check(ui.session.state.game.core.coins==money,"ui_blocked_command")
 	ui.session.store.failure_stage="";ui.save_now()
 	check(not ui.session.halted and ui.session.state.game.core.coins==money,"ui_retry_no_double_debit")
+	var bytes:PackedByteArray=ui.session.store.export_bytes()
+	ui.send({"action":"build","kind":"seller","x":1,"y":0})
+	var changed:int=ui.session.state.game.core.coins
+	ui.import_data=bytes;ui.ask({"action":"import"},"test import")
+	ui.confirmation.canceled.emit()
+	check(ui.session.state.game.core.coins==changed,"ui_import_cancel")
+	ui.import_data=bytes;ui.ask({"action":"import"},"test import")
+	ui.confirmation.confirmed.emit()
+	check(ui.session.state.game.core.coins==money,"ui_import_confirm")
+	ui.session.store.failure_stage="verify"
+	ui.import_data=bytes;ui.ask({"action":"import"},"test failed import")
+	ui.confirmation.confirmed.emit()
+	check(ui.session.halted,"ui_import_failure_barrier")
+	ui.session.store.failure_stage="";ui.save_now()
+	check(not ui.session.halted and ui.session.state.game.core.coins==money,"ui_import_retry")
+	# Synthetic boundary fixture, separate from natural-growth evidence.
+	var machine:Dictionary=ui.session.state.game.core.fields[0].buildings[0]
+	machine.durability=0;machine.damage="heat_broken";ui.selected=int(machine.id)
+	ui.session.checkpoint()
+	ui.ask({"action":"repair","id":ui.selected,"confirmed":true},"热修确认")
+	ui.confirmation.canceled.emit()
+	check(ui.session.state.game.repairs.is_empty(),"ui_heat_repair_cancel")
+	ui.ask({"action":"repair","id":ui.selected,"confirmed":true},"热修确认")
+	ui.confirmation.confirmed.emit()
+	check(ui.session.state.game.repairs.has(str(ui.selected)) and ui.session.state.game.core.coins==money-50000,"ui_heat_repair_paid_once")
+	ui.refresh()
+	if DisplayServer.get_name()!="headless":
+		await RenderingServer.frame_post_draw
+		check(ui.get_viewport().get_texture().get_image().save_png(ui.session.store.path_for("ui-events.png"))==OK,"ui_event_screenshot")
 	ui.queue_free();await process_frame
 	print("P3_UI_RESULT failures=",failures);quit(1 if failures else 0)
