@@ -25,7 +25,8 @@ static func command(state:Dictionary,cmd:Dictionary)->Dictionary:
 	return {"ok":true,"state":s}
 
 static func step(state:Dictionary)->Dictionary:
-	var s:=state.duplicate(true)
+	# All wrapper fields are scalars; P2 returns a fresh deep game snapshot.
+	var s:=state.duplicate(false)
 	s.game=M.step(state.game)
 	# Starts/completions, new damage, aid and bankruptcy are checkpoint boundaries.
 	var important:bool=s.game.aid!=state.game.aid or s.game.bankrupt!=state.game.bankrupt

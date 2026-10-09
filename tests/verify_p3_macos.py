@@ -1,12 +1,13 @@
 """Real GUI closure/revisit recorder. No virtual clock or accelerated sleep."""
-import datetime, hashlib, json, pathlib, subprocess, time
+import datetime, hashlib, json, pathlib, subprocess, time, os, sys
 
 root = pathlib.Path(__file__).resolve().parents[1]
 evidence = root / 'docs/verification/evidence/p3' / datetime.datetime.now(datetime.timezone.utc).strftime('mac-%Y%m%dT%H%M%SZ')
 evidence.mkdir()
 save = evidence / 'save'
 exe = root / 'builds/macos/p3/Energy Factory P3.app/Contents/MacOS/Energy Factory P3'
-report = {'binarySHA256': hashlib.sha256(exe.read_bytes()).hexdigest(), 'runs': [], 'fixture': 'natural empty new save; time persistence only, not production coverage'}
+wait_seconds = int(sys.argv[1]) if len(sys.argv)>1 else 1801
+report = {'binarySHA256': hashlib.sha256(exe.read_bytes()).hexdigest(), 'sourceHead': subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(), 'recorderPID':os.getpid(), 'waitSeconds':wait_seconds, 'runs': [], 'fixture': 'natural empty new save; time persistence only, not production coverage'}
 
 def run(label):
     started = time.monotonic()
@@ -33,13 +34,14 @@ try:
     run('initial')
     closed = time.monotonic()
     report['closedUTC'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    report['status'] = 'waiting-30-minutes'
+    report['dueUTC'] = (datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(seconds=wait_seconds)).isoformat()
+    report['status'] = 'waiting-real-wall-clock'
     (evidence / 'result.json').write_text(json.dumps(report, indent=2))
-    time.sleep(1801)
+    time.sleep(wait_seconds)
     report['closedWallSeconds'] = time.monotonic()-closed
     run('reopen')
-    assert report['runs'][-1]['payload']['report']['processed_seconds'] >= 1800
-    report['status'] = '30-minute-revisit-pass; 24-hour-revisit-pending'
+    assert report['runs'][-1]['payload']['report']['processed_seconds'] >= min(wait_seconds,28800)
+    report['status'] = 'real-revisit-pass'
 except Exception as exc:
     report['status'] = 'failed'
     report['error'] = repr(exc)
