@@ -1,5 +1,7 @@
 # DR-005 P3/P4连续推进与Windows后验顺序
 
+最新接续：P2固定645c50f已获协调者及非执行者本地有限审查通过（研究根RI-P2-coordinator-review.md/RI-P2-independent-review.md）。用户正式分派P3，Issue#7、feature/p3-offline-save，base为P2；以下“先做文档”是此前准备阶段记录。P3已允许实现，P4仍待P3本地审查。Windows后验/用户当前SHA批准/协调者合并不变。
+
 日期：2026-10-08。用户依据`decisions/2026-10-08-p4-continuation-authorization.md`
 确认沿RI-R005原范围连续推进P2、P3、P4，不重规划、不新增发布内容。
 

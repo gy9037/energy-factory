@@ -1,6 +1,6 @@
 # 能源工厂：当前状态
 
-项目类型：code。立项日期：2026-10-07。当前阶段：P2本地交review；P3/P4仅文档准备，P1–P4 Windows最后集中验证；正式名称待定。
+项目类型：code。立项日期：2026-10-07。当前阶段：P2本地有限审查通过、Windows待补；P3 Issue#7正式实现中，feature/p3-offline-save从645c50f串联。P4仅准备，等待P3本地审查；Windows最后集中，正式名称待定。
 来源Idea保留在外部研究工作区；仓库内自包含批准范围见[需求](docs/requirements.md)，不上传原版研究/存档。
 
 目标：独立能源工厂布局与放置产品，Steam首发Windows/macOS。Godot已批准；[DR-005](docs/decisions/DR-005-p3-p4-continuation.md)将连续授权扩至既有P4，延续DR-004串联/Windows后验顺序。前继本地验证及独立审查通过后由协调者接续实现；最终各阶段Windows验收、当前SHA用户批准及协调者合并仍必需。
