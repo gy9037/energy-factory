@@ -19,13 +19,14 @@ var captured:=false
 var last_frame:=0
 
 func wall()->int:return int(Time.get_unix_time_from_system()*1000)
+func create_session(location:String):return Session.new(location)
 func _ready()->void:
 	get_tree().auto_accept_quit=false
 	var location:="user://"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--verification-dir="):location=arg.trim_prefix("--verification-dir=")
 		if arg.begins_with("--verification-seconds="):duration=int(arg.trim_prefix("--verification-seconds="))
-	session=Session.new(location);started=Time.get_ticks_msec();last_frame=started
+	session=create_session(location);started=Time.get_ticks_msec();last_frame=started
 	session.open(wall(),started,true)
 	var box:=VBoxContainer.new();box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);add_child(box)
 	info=Label.new();info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;box.add_child(info)
