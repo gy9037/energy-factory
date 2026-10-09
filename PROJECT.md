@@ -1,5 +1,7 @@
 # 能源工厂：当前状态
 
+最新2026-10-09：P4 Issue#9/PR#10由原GPT/session从633812f串联实现并交review，见docs/verification/P4.md。P3有限审查允许开发但整体未验收，24h回访/P3完整故障/Windows/性能风险保留；以下旧P4仅准备的描述为历史。P4自然三档脚本观察与Mac2h/恢复完成，独立回审/Windows待验；不是用户已批准合并。
+
 项目类型：code。立项日期：2026-10-07。当前阶段：P3 Issue#7实现中并交部分证据检查点，feature/p3-offline-save最新c4b8156；24小时真实回访运行中，Windows最后集中。P2本地有限审查通过但Windows待补；P4仅准备，等待P3本地审查；正式名称待定。
 来源Idea保留在外部研究工作区；仓库内自包含批准范围见[需求](docs/requirements.md)，不上传原版研究/存档。
 
