@@ -1,6 +1,28 @@
 # 非Windows收尾清单
 
-## 最新续接2026-10-10T02:44:39Z
+## 当前结论：非Windows有限范围完成（2026-10-10）
+
+依据研究根`research/RI-P4-coordinator-review.md`及`research/RI-P4-independent-review.md`末节，协调者实际人工操作与另行独立回核已完成本轮有限范围。整体P1–P4仍review，Windows各固定阶段/跨OS集中验证、用户逐PR当前SHA批准及协调者合并仍必需。
+
+|非Windows必需项|当前状态及准确范围|
+|---|---|
+|三次自动自然档/源码Mac2h活动运行|已核；同熟练脚本操作者，不是三名首次玩家|
+|固定导出2h与完整恢复|已核7204.281987秒+64.146946秒；两场地暂停的稳定性证据，不冒称活动经营2h|
+|P3/P4既有档在线关键保存真实只读/ENOSPC|四case已独立回核，旧bytes/backup/锚保持、解除后同session重试、固定包新进程恢复；不扩称所有故障矩阵|
+|P3原真实24h|原记录器86401.010892秒已核，tick10→28820；空档时间/cap证据，副本补测另存|
+|有界retry及源码审查|非执行者有限通过；4ms调度非硬上界，P3总时长3秒候选未达仍是风险|
+|固定导出人工活动与告警|协调者真实鼠标完成售电、维修取消/确认、重开取消、导入选择/替换取消、导出、热坏/手动修复及场地切换；原始终档另行独立回核|
+|集中Windows包|协调者核外层hash、ZIP CRC及manifest13成员全部匹配；仅制品准备，未实机|
+
+人工观察约06:22–06:32Z，操作者熟悉规则，独立新档此前已空跑tick12541，不是第四次自然从零用时或首次玩家理解测试。现场图像在协调者CUA工具记录中，未另存PNG；独立审查者未亲自操作/目视现场。部分标题/文件选择器英文、格宽变化及选中提示弱、所有分辨率/商业可玩性仍为限制。
+
+最终人工档：研究根`research/RI-P4-manual-final-envelope.json`；current快照为`RI-P4-manual-current-envelope.json`。本轮文档同步时只读核实际manual目录save.json与final逐字一致，payload checksum `ec19b3a0aedb17e481ba1ae3f315a5beeeb08582c18264e7c86bf3dfa5b88d30`，revision881/tick13097/coins486000/round1/anchor1791613888668，与`evidence/p4/coordinator-manual-launch.log`末行P3_EXIT一致。日志另含macOS输入法/文件选择诊断，不声称零错误日志；退出码未单独回收，不将退出标记升级为已记录Exit0。
+
+交接：concertcalendar/gpt-6-astra/session ses_efd7184daffeec2JZM1t79wzqj，2026-10-10定点文档同步接受；基于head223b6a7/产品源码5a64ad4，推原PR10。只更新对应文档，未改产品/包、未重跑研究、未重新打包。提交后的文档head以PR10最终提交为准；本条不构成用户SHA合并批准。
+
+Windows-concentrated.zip外层SHA256仍为`8eeb5e9489eb13029588851accc572aacbab05951be2da4cb2155ff42b687036`；13成员清单及一次传输/回收见Windows-concentrated.md。非Windows结论不取消Windows、跨OS、性能及最终批准门禁。
+
+## 历史：续接2026-10-10T02:44:39Z（以下待验措辞仅代表当时）
 
 收尾实际再核：原PID57330后来自行完成，原目录result已由其写为real-revisit-pass，真实单调关闭86401.010892秒、新PID31351重开16.668293秒Exit0，最终tick28820，原始两envelope与result/checksum独立执行者复算一致；记录UTC03:24:18Z。不是到期即通过，补测副本另保留。`tests/audit_non_windows.py`及`evidence/p4/non-windows-raw-audit.json`同时核P4固定导出7204.281987秒/重开64.146946秒通过；本节下方“原waiting”描述只对应早先时点，现在P3真实24h执行证据已齐待协调者回核。
 
@@ -31,7 +53,7 @@
 
 既有档故障路径：测试探针加载本分支未改的P3 session/store或P4 session，在16MiB自建HFS+小卷真实只读挂载/实际ENOSPC下运行；失败时主档/备份hash、revision、锚保持；解除只读（卸载后RW重挂）或删除仅本测试创建的filler后同进程retry；再启动相应固定P3/P4导出程序恢复。不是在导出GUI中自动点击retry，两个证据范围分别记录。四卷均卸载，未改系统权限、不填主盘。镜像本地留存，不纳入git。
 
-## 协调者人工入口
+## 历史：协调者人工入口（已执行，非新待办）
 
 产品根绝对路径：`/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory`。
 固定可执行：`builds/macos/p4-fixed-5a64ad4/Energy Factory P4.app/Contents/MacOS/Energy Factory P4`。
