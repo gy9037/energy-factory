@@ -1,0 +1,71 @@
+{
+  "package": "Windows-concentrated.zip",
+  "size_bytes": 138327757,
+  "sha256": "8eeb5e9489eb13029588851accc572aacbab05951be2da4cb2155ff42b687036",
+  "members": {
+    "P1/EnergyFactoryP1.exe": "5543ab4b6fb453c5dbe7f4effa0aad7f1cc06d73c12e8436adfc9fb266ac34ee",
+    "P1/EnergyFactoryP1.pck": "2aceea44d05e6b65dfe4a5d1ccb32f8f263850a499ce41be079ab8a742172dfe",
+    "P2/EnergyFactoryP2.exe": "5543ab4b6fb453c5dbe7f4effa0aad7f1cc06d73c12e8436adfc9fb266ac34ee",
+    "P2/EnergyFactoryP2.pck": "b052f35fefb86ef17f828c5e2daadae7d654c8340031296ae95cc68492696399",
+    "P3/EnergyFactoryP3.exe": "5543ab4b6fb453c5dbe7f4effa0aad7f1cc06d73c12e8436adfc9fb266ac34ee",
+    "P3/EnergyFactoryP3.pck": "d608ba881d9c4b6d195ad1b435ddccedf183183ff63f33fd67b7012522bce75c",
+    "P4/EnergyFactoryP4.exe": "5543ab4b6fb453c5dbe7f4effa0aad7f1cc06d73c12e8436adfc9fb266ac34ee",
+    "P4/EnergyFactoryP4.pck": "d6e945edc6b1e879fd6097ecca280ee884af3a144d9747282ae212c4e43438d3",
+    "guides/Windows-concentrated.md": "9d08b7692d5347d04aba2e3f41af31ad6f5153842f4dad74bf0060cda5c9e8a5",
+    "guides/P1-Windows.md": "61f19431a45319094dbe2c2cf56f350cc3b581b1d2b0192508fbfb63edf19980",
+    "guides/P2-Windows-mapping.md": "0f1d5f2ab3d51babf70df600e846b97c84c251973d74f846b57c14b9fd2536a5",
+    "guides/P3-Windows-mapping.md": "1545409cb7be8eaec8587eb382434620b195e6345307c241380ba92797471f15",
+    "guides/P4-Windows-mapping.md": "5b70ea6aa8957c8b6536dc2e79af5d7b4723f9a040b9555a341b7808268f1721"
+  },
+  "checksum_file": {
+    "path": "SHA256SUMS.txt",
+    "sha256": "9a5a848ea71beb6462fb488bd03f02a338d76e7f640a3cdca76c417ff0227ea5"
+  },
+  "source_document_commit": "7efb25ad78d1bf96c47d51eae5187ea1e681f643",
+  "runtime": {
+    "P1": {
+      "source_sha": "9ccb2f5df5c4c115d084fa9302c5b781a653dd2d",
+      "report_sha": "9ccb2f5df5c4c115d084fa9302c5b781a653dd2d",
+      "exe": "P1/EnergyFactoryP1.exe",
+      "pck": "P1/EnergyFactoryP1.pck",
+      "format": "energy-factory-p1",
+      "schema": 2,
+      "rules": null,
+      "utc_anchor_unit": "seconds",
+      "supports_fixture": true
+    },
+    "P2": {
+      "source_sha": "645c50f9218fbde8b68da95047fbb146063f8a36",
+      "report_sha": "645c50f9218fbde8b68da95047fbb146063f8a36",
+      "exe": "P2/EnergyFactoryP2.exe",
+      "pck": "P2/EnergyFactoryP2.pck",
+      "format": "energy-factory-p2",
+      "schema": 3,
+      "rules": null,
+      "utc_anchor_unit": "seconds",
+      "supports_fixture": true
+    },
+    "P3": {
+      "source_sha": "b50ae2e53b77060c9d669538fe1b65df0f645e9b",
+      "report_sha": "633812fd239f6f7381f15c4232d52b19d889764e",
+      "exe": "P3/EnergyFactoryP3.exe",
+      "pck": "P3/EnergyFactoryP3.pck",
+      "format": "energy-factory-p3",
+      "schema": 4,
+      "rules": "p3-1",
+      "utc_anchor_unit": "milliseconds",
+      "supports_fixture": false
+    },
+    "P4": {
+      "source_sha": "5a64ad400ab0871a584fb98f7733a42f7f97a1d5",
+      "report_sha": "7efb25ad78d1bf96c47d51eae5187ea1e681f643",
+      "exe": "P4/EnergyFactoryP4.exe",
+      "pck": "P4/EnergyFactoryP4.pck",
+      "format": "energy-factory-p4",
+      "schema": 5,
+      "rules": "p4-growth-1",
+      "utc_anchor_unit": "milliseconds",
+      "supports_fixture": false
+    }
+  }
+}
