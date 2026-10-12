@@ -1,0 +1,267 @@
+{
+  "fixtures": "synthetic coins; expired/heat_broken/overheat device fields set directly (display only); repairs via real commands",
+  "fresh_verification_dir": true,
+  "fixture_state_valid_for_model": true,
+  "status_priority_labels": {
+    "ok": true,
+    "detail": {
+      "heat_broken+hot": "热损坏",
+      "expired": "已耗尽",
+      "expired+hot": "已耗尽",
+      "overheat_running": "超温",
+      "overheat+paused": "超温",
+      "paused": "暂停",
+      "running": ""
+    }
+  },
+  "normal_vs_heat_wording": {
+    "ok": true,
+    "detail": [
+      "热损坏 · 须手动确认维修",
+      "寿命耗尽 · 维修后恢复"
+    ]
+  },
+  "expired_keeps_overheat_risk": {
+    "ok": true,
+    "detail": "残热超温：修好后若仍超温，耐久会继续下降"
+  },
+  "ring_only_for_active_risk": true,
+  "expired_detail_cost_and_T": {
+    "ok": true,
+    "detail": "维修：花费 20.00 金币 · 预计 5 秒"
+  },
+  "normal_confirm_copy": {
+    "ok": true,
+    "detail": [
+      "确认付费维修",
+      "维修场地A基础机组将花费20.00金币，预计5秒。"
+    ]
+  },
+  "normal_cancel_no_effect": true,
+  "normal_confirm_once": {
+    "ok": true,
+    "detail": [
+      20000,
+      {
+        "field": 0,
+        "left": 5,
+        "hot": false,
+        "paused": false
+      }
+    ]
+  },
+  "normal_repair_detail_X_T_cost": {
+    "ok": true,
+    "detail": "剩余 5 / 5 秒 · 费用 20.00 金币（开始时已扣）\n完成后恢复发电"
+  },
+  "normal_countdown": [
+    [
+      0,
+      5,
+      "剩余 5 / 5 秒 · 费用 20.00 金币（开始时已扣）"
+    ],
+    [
+      1,
+      4,
+      "剩余 4 / 5 秒 · 费用 20.00 金币（开始时已扣）"
+    ],
+    [
+      2,
+      3,
+      "剩余 3 / 5 秒 · 费用 20.00 金币（开始时已扣）"
+    ],
+    [
+      3,
+      2,
+      "剩余 2 / 5 秒 · 费用 20.00 金币（开始时已扣）"
+    ],
+    [
+      4,
+      1,
+      "剩余 1 / 5 秒 · 费用 20.00 金币（开始时已扣）"
+    ],
+    [
+      5,
+      0,
+      ""
+    ]
+  ],
+  "normal_countdown_points": {
+    "ok": true,
+    "detail": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ]
+  },
+  "normal_completion_restores_running": {
+    "ok": true,
+    "detail": [
+      "none",
+      300,
+      false,
+      "运行中"
+    ]
+  },
+  "heat_broken_detail_cost_and_T": {
+    "ok": true,
+    "detail": [
+      "热损坏 · 须手动确认维修",
+      "维修：花费 50.00 金币 · 预计 10 秒 · 完成后保持暂停",
+      "热损坏维修…"
+    ]
+  },
+  "heat_broken_shows_residual_risk": {
+    "ok": true,
+    "detail": "△ 残热超温：修好后若仍超温，耐久会继续下降"
+  },
+  "heat_confirm_copy": {
+    "ok": true,
+    "detail": [
+      "确认热损坏维修",
+      "需手动确认。花费50.00金币，预计10秒。完成后保持暂停，请确认散热后再启动。"
+    ]
+  },
+  "heat_cancel_no_effect": true,
+  "heat_confirm_once": {
+    "ok": true,
+    "detail": [
+      50000,
+      {
+        "field": 0,
+        "left": 10,
+        "hot": true,
+        "paused": false
+      }
+    ]
+  },
+  "heat_repair_detail_and_risk_not_hidden": {
+    "ok": true,
+    "detail": [
+      "维修中",
+      "剩余 10 / 10 秒 · 费用 50.00 金币（开始时已扣）\n完成后保持暂停，请确认散热后再启动",
+      "△ 残热超温：修好后若仍超温，耐久会继续下降"
+    ]
+  },
+  "heat_countdown": [
+    [
+      5,
+      10,
+      "剩余 10 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      6,
+      9,
+      "剩余 9 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      7,
+      8,
+      "剩余 8 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      8,
+      7,
+      "剩余 7 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      9,
+      6,
+      "剩余 6 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      10,
+      5,
+      "剩余 5 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      11,
+      4,
+      "剩余 4 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      12,
+      3,
+      "剩余 3 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      13,
+      2,
+      "剩余 2 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      14,
+      1,
+      "剩余 1 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      15,
+      0,
+      ""
+    ]
+  ],
+  "heat_countdown_points": {
+    "ok": true,
+    "detail": [
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ]
+  },
+  "heat_completion_stays_paused": {
+    "ok": true,
+    "detail": [
+      "none",
+      300,
+      true,
+      "超温 · 已暂停，残热仍可能损坏"
+    ]
+  },
+  "repair_plus_overheat_risk_visible": {
+    "ok": true,
+    "detail": [
+      "维修中",
+      "△ 残热超温：耐久仍在下降，降到 0 会变为热损坏并中断本次维修"
+    ]
+  },
+  "hint_bubble_avoids_buildings_labels_tags": {
+    "ok": true,
+    "detail": {
+      "shown": 14,
+      "omitted": 10,
+      "bad": []
+    }
+  },
+  "pulsing_cells_are_risk_or_repair": {
+    "ok": true,
+    "detail": [
+      "A3",
+      "A4",
+      "C1",
+      "C3",
+      "D2"
+    ]
+  },
+  "motion_on_varies_off_static": {
+    "ok": true,
+    "detail": [
+      0.9,
+      0.3,
+      0.75,
+      0.75
+    ]
+  },
+  "motion_toggle_session_only_no_state_change": true,
+  "side_pages_ops_then_device": true
+}

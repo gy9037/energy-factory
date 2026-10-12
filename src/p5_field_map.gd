@@ -10,6 +10,12 @@ const PAD:=14.0
 const ICON:=Rect2(20,2,56,56)
 const PILL:=Rect2(22,55,52,15)
 const BAR:=Rect2(24,50,48,4)
+# Light motion (D1): a thin ring inset 7 px, drawn before the icon, frames, overlays and the
+# status label, so it can only show through empty pixels and never covers information.
+const RING_INSET:=7.0
+const PULSE_HOT:=1.2
+const PULSE_REPAIR:=2.0
+const STATIC_ALPHA:=0.75
 # Decoration slots: [terrain file, zone, fraction along zone]. Purely visual.
 const DECOR:=[["vegetation-grove","left",0.08],["rock-cluster-a","left",0.42],["vegetation-shrubs","left",0.72],
 	["vegetation-tree","top",0.12],["rock-cluster-b","top",0.55],["vegetation-shrubs","bottom",0.2],
@@ -24,6 +30,8 @@ var top:Control
 var origin:=Vector2.ZERO
 var hover_cell=null
 var sb:={}
+var pulsing:Array=[]
+var anim_t:=0.0
 
 func _init()->void:
 	clip_contents=true
@@ -74,7 +82,8 @@ func retheme()->void:
 		"heat":_frame(Color(0,0,0,0),th.c("danger"),2,4),
 		"ok":_frame(Color(0,0,0,0),accent,2,6),
 		"bad":_frame(Color(th.c("danger"),.08),th.c("danger"),2,6),
-		"pill":_frame(Color(th.c("panel"),.9),Color(0,0,0,0),0,4),
+		"pill":_frame(th.c("panel"),Color(0,0,0,0),0,4),
+		"ring":_frame(Color(0,0,0,0),Color.WHITE,2,4),
 		"bubble":_frame(th.c("panel"),th.c("line"),1,6),
 		"block":_frame(Color(th.c("panel"),.88),th.c("line"),1,4),
 		"focus":th.focus_ring()}
@@ -117,19 +126,43 @@ func arrange()->void:
 # Called from the UI refresh; repaints only cells whose visible data changed.
 func sync()->void:
 	var g:Dictionary=ui.game();var hints:Dictionary=ui.mode_hints()
+	pulsing=[]
 	for c in cells:
 		if not c.visible:continue
 		var b:=View.building_at(g,ui.field,c.gx,c.gy)
 		var s:=View.status(g,ui.field,b) if not b.is_empty() else {}
 		var h:Dictionary=hints.get(Vector2i(c.gx,c.gy),{})
 		var rep:Dictionary=s.get("repair",{})
+		if pulse_period(s)>0:pulsing.append(c)
 		var key:="%d|%s|%s|%s|%s|%s|%s|%d|%s|%s|%s"%[ui.field,View.mask(g,ui.field,c.gx,c.gy),b.get("kind",""),b.get("id",""),s.get("label",""),
 			s.get("tl",""),s.get("hot",false),rep.get("left",-1),b.has("id") and int(b.id)==ui.selected,h.get("ok",false),c==hover_cell]
-		key+="|%s|%d"%[ui.th.mode,ui.move_id]
+		key+="|%s|%d|%s|%s"%[ui.th.mode,ui.move_id,b.get("damage",""),ui.motion]
 		if key!=c.sig:
 			c.sig=key;c.queue_redraw()
 			c.tooltip_text=_tooltip(g,c,b,s)
 	top.queue_redraw()
+
+# Which cells pulse: active risk (overheat on a device that is not already heat-broken, which
+# has its own static danger frame) or an active repair. 0 = no ring.
+func pulse_period(s:Dictionary)->float:
+	if s.is_empty():return 0.0
+	if s.hot and s.tl!="heat_broken":return PULSE_HOT
+	if not s.repair.is_empty():return PULSE_REPAIR
+	return 0.0
+
+# Ring alpha. The no-motion path (ui.motion=false) is a fixed alpha with no per-frame redraw.
+func pulse_alpha(period:float)->float:
+	if not ui.motion:return STATIC_ALPHA
+	return 0.3+0.6*(0.5+0.5*sin(TAU*anim_t/period))
+
+# Animation clock lives here (not in the session loop): it only repaints pulsing cells while
+# motion is on and the field is shown. Nothing here touches game state.
+func _process(dt:float)->void:
+	if ui==null or not ui.motion or not is_visible_in_tree() or pulsing.is_empty():return
+	anim_t=fmod(anim_t+dt,60.0);tick_anim()
+
+func tick_anim()->void:
+	for c in pulsing:c.queue_redraw()
 
 func _tooltip(g:Dictionary,c,b:Dictionary,s:Dictionary)->String:
 	var at:=View.coord(c.gx,c.gy)
@@ -138,7 +171,11 @@ func _tooltip(g:Dictionary,c,b:Dictionary,s:Dictionary)->String:
 			"blocked":return at+" · 不可建（场地原有禁建格）"
 			"locked":return at+" · 需扩建场地A后可建"
 		return at+" · 空位"
-	return "%s · %s #%d · %s"%[at,View.NAMES[b.kind],int(b.id),s.detail]
+	var text:="%s · %s #%d · %s"%[at,View.NAMES[b.kind],int(b.id),s.detail]
+	var ri:=View.repair_info(g,ui.field,b)
+	if not ri.is_empty():text+=" · 剩余 %d / %d 秒"%[ri.left,ri.total]
+	if s.risk!="":text+="\n"+s.risk
+	return text
 
 func set_hover(c,on:bool)->void:
 	if on:hover_cell=c
@@ -205,6 +242,11 @@ func draw_cell(c)->void:
 		c.draw_line(mid-Vector2(4,0),mid+Vector2(4,0),cross,1.0,true);c.draw_line(mid-Vector2(0,4),mid+Vector2(0,4),cross,1.0,true)
 		return
 	var s:=View.status(g,fi,b)
+	var period:=pulse_period(s)
+	if period>0:
+		var ring:StyleBoxFlat=sb.ring
+		var col:Color=th.c("warning") if s.hot else th.c("accent");col.a=pulse_alpha(period)
+		ring.border_color=col;c.draw_style_box(ring,r.grow(-RING_INSET))
 	var alpha:=0.35 if int(b.id)==ui.move_id else 1.0
 	c.draw_texture_rect(th.building(b.kind),ICON,false,Color(1,1,1,alpha))
 	if b.damage=="heat_broken":c.draw_style_box(sb.heat,r.grow(-4))
@@ -243,12 +285,7 @@ func _clip_segment(a:Vector2,b:Vector2,r:Rect2)->Array:
 func draw_top()->void:
 	if ui==null:return
 	var th=ui.th;var g:Dictionary=ui.game();var fi:int=ui.field
-	if fi==0 and not g.expanded:
-		var block:=cell_rect(4,0).merge(cell_rect(5,3))
-		_tag(Rect2(block.get_center()-Vector2(52,22),Vector2(104,44)),["需扩建",ui.cost_text("expand")+" 金币"],th.c("ink"))
-	if fi==1:
-		var block:=cell_rect(2,2).merge(cell_rect(3,3))
-		_tag(Rect2(block.position+Vector2(block.size.x/2-32,block.size.y-30),Vector2(64,22)),["禁建"],th.c("ink"))
+	for t in tags():_tag(t.rect,t.lines,th.c("ink"))
 	var sel:=View.find(g,fi,ui.selected)
 	if not sel.is_empty():
 		for o in View.cooling_partners(g,fi,sel):
@@ -264,17 +301,52 @@ func draw_top()->void:
 		if ui.move_id>=0:kind=View.find(g,fi,ui.move_id).get("kind","g1")
 		top.draw_texture_rect(th.building(kind),Rect2(r.position+ICON.position,ICON.size),false,Color(1,1,1,.55))
 		top.draw_style_box(sb.ok if h.get("ok",false) else sb.bad,r.grow(-1))
-		var text:String=h.get("text","")
-		if text!="":
-			var font:=get_theme_font("font","Label")
-			var w:=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+16
-			var p:=Vector2(clampf(r.get_center().x-w/2,2,size.x-w-2),r.position.y-26 if r.position.y>=28 else r.end.y+4)
-			var box:=Rect2(p,Vector2(w,22))
-			top.draw_style_box(sb.bubble,box)
-			_text(box,text,12,th.c("ink") if h.get("ok",false) else th.c("danger"),top)
+		var bub:=bubble()
+		if not bub.is_empty():
+			top.draw_style_box(sb.bubble,bub.rect)
+			_text(bub.rect,bub.text,12,th.c("ink") if bub.ok else th.c("danger"),top)
 	var f:Control=get_viewport().gui_get_focus_owner()
 	if f!=null and f in cells and f.visible:
 		top.draw_style_box(sb.focus,cell_rect(f.gx,f.gy))
+
+# Map tags drawn on the top layer: the A-field expansion notice and the B-field 禁建 block.
+func tags()->Array:
+	var list:=[]
+	if ui.field==0 and not ui.game().expanded:
+		var block:=cell_rect(4,0).merge(cell_rect(5,3))
+		list.append({"rect":Rect2(block.get_center()-Vector2(52,22),Vector2(104,44)),"lines":["需扩建",ui.cost_text("expand")+" 金币"]})
+	if ui.field==1:
+		var block:=cell_rect(2,2).merge(cell_rect(3,3))
+		list.append({"rect":Rect2(block.position+Vector2(block.size.x/2-32,block.size.y-30),Vector2(64,22)),"lines":["禁建"]})
+	return list
+
+# Build/move hint bubble next to the target cell. It may only sit over empty, locked or blocked
+# cells or the lower margin: never over another building's cell (icon, status label, repair bar,
+# selection frame, cooling arrows), the column letters, or a map tag (D1). If neither side is
+# free it is omitted; the same text is always in the build bar.
+func bubble()->Dictionary:
+	var t=target()
+	if t==null or (ui.build_kind=="" and ui.move_id<0):return {}
+	var h:Dictionary=ui.cell_hint(t.gx,t.gy);var text:String=h.get("text","")
+	if text=="":return {}
+	var font:=get_theme_font("font","Label")
+	var w:=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+16
+	var r:=cell_rect(t.gx,t.gy)
+	var above:=r.position.y-26;var below:=r.end.y+4
+	for y in ([above,below] if t.gy>0 else [below,above]):
+		var box:=Rect2(Vector2(clampf(r.get_center().x-w/2,2,size.x-w-2),y),Vector2(w,22))
+		if box.position.y<2 or box.end.y>size.y-2:continue
+		if bubble_clear(box,t.gx,t.gy):return {"rect":box,"text":text,"ok":h.get("ok",false)}
+	return {}
+
+func bubble_clear(box:Rect2,tx:int,ty:int)->bool:
+	if box.position.y<origin.y:return false
+	for t in tags():
+		if t.rect.intersects(box):return false
+	for b in ui.game().core.fields[ui.field].buildings:
+		if int(b.x)==tx and int(b.y)==ty:continue
+		if cell_rect(int(b.x),int(b.y)).intersects(box):return false
+	return true
 
 func _tag(box:Rect2,lines:Array,color:Color)->void:
 	top.draw_style_box(sb.block,box)

@@ -5,8 +5,9 @@ extends SceneTree
 # the --verification-dir. Never touches any other save.
 const View=preload("res://src/p5_view.gd")
 const Base=preload("res://src/p1_model.gd")
+const FieldMap=preload("res://src/p5_field_map.gd")
 var ui
-var out:={"shots":{},"failures":[]}
+var out:={"shots":{},"failures":[],"side_fit":{},"d1":{"bubbles":{}}}
 
 func _init()->void:call_deferred("run")
 func g()->Dictionary:return ui.session.state.game
@@ -87,6 +88,70 @@ func dialogs(theme:String,window:Vector2i,scale:float)->void:
 func hover(x:int,y:int)->void:
 	var c=ui.map.cell(x,y);ui.map.set_hover(c,true)
 
+# D1: does the side column fit without inner scrolling? Wide layouts must (so 科技研究 is in view
+# at 1280x720); compact layouts are one scrolling page by design (A spec §3.2) and are recorded only.
+func side_fit(name:String,window:Vector2i,scale:float)->void:
+	await shot(name,window,scale)
+	var need:float=ui.side.get_combined_minimum_size().y;var have:float=ui.side_scroll.size.y
+	var row:={"need":need,"have":have,"fits":need<=have+0.5,"compact":ui.compact,"page":ui.side_page,
+		"alert_lines":ui.alert_text.text.split("\n").size() if ui.alert_box.visible else 0}
+	if ui.side_page=="ops":
+		var sv:Rect2=ui.side_scroll.get_global_rect()
+		row["research_in_view"]=sv.encloses(ui.ops.tech_auto.get_global_rect()) and sv.encloses(ui.ops.offline.get_global_rect())
+	out.side_fit[name]=row
+	if not ui.compact and (not row.fits or not row.get("research_in_view",true)):out.failures.append(name+" side needs scroll "+str(row))
+
+# One frame with the ring clock at t (map._process is off, so the runner owns the phase).
+func frame_at(t:float)->Image:
+	ui.map.anim_t=t;ui.map.tick_anim()
+	for i in range(2):await process_frame
+	await RenderingServer.frame_post_draw
+	return root.get_texture().get_image()
+
+# Pixels that differ between two ring phases (scale 1.0, so canvas = pixels). Every change must be
+# in the ring band of a pulsing cell (ring rect, 2 px border, +-1 px antialiasing) and never in a
+# status pill or repair bar; nothing outside pulsing cells may change.
+func phase_diff(a:Image,b:Image)->Dictionary:
+	var ring:=Rect2(Vector2.ZERO,View.CELL).grow(-FieldMap.RING_INSET)
+	var rects:=[];var per:={};var stray:=0
+	for c in ui.map.pulsing:
+		var key:=View.coord(c.gx,c.gy);rects.append([key,c.get_global_rect()])
+		per[key]={"changed":0,"off_band":0,"pill":0,"bar":0}
+	for y in range(a.get_height()):
+		for x in range(a.get_width()):
+			if a.get_pixel(x,y)==b.get_pixel(x,y):continue
+			var p:=Vector2(x+0.5,y+0.5);var hit:=false
+			for e in rects:
+				var r:Rect2=e[1]
+				if not r.has_point(p):continue
+				hit=true;var q:=p-r.position;var k:Dictionary=per[e[0]]
+				k.changed+=1
+				if not ring.grow(1).has_point(q) or ring.grow(-3).has_point(q):k.off_band+=1
+				if FieldMap.PILL.has_point(q):k.pill+=1
+				if FieldMap.BAR.has_point(q):k.bar+=1
+				break
+			if not hit:stray+=1
+	return {"cells":per,"outside_pulsing_cells":stray}
+
+# Hover a build target and record where the hint bubble went (or that it was left to the bar).
+func bubble_at(fi:int,x:int,y:int)->void:
+	ui.enter_field(fi);ui.choose_build("g1");hover(x,y)
+	var name:="d1-bubble-%s-%s-1280x720"%["a" if fi==0 else "b",View.coord(x,y)]
+	await shot(name,Vector2i(1280,720),1.0)
+	var bub:Dictionary=ui.map.bubble();var box:Rect2=bub.get("rect",Rect2())
+	var bad:=[]
+	if not bub.is_empty():
+		for b in g().core.fields[fi].buildings:
+			if (int(b.x)!=x or int(b.y)!=y) and ui.map.cell_rect(int(b.x),int(b.y)).intersects(box):bad.append(View.coord(int(b.x),int(b.y)))
+		if box.position.y<ui.map.origin.y:bad.append("column letters")
+		for t in ui.map.tags():
+			if t.rect.intersects(box):bad.append("tag "+t.lines[0])
+	var side:="none"
+	if not bub.is_empty():side="above" if box.position.y<ui.map.cell_rect(x,y).position.y else "below"
+	out.d1.bubbles[name]={"placed":side,"rect":[box.position.x,box.position.y,box.size.x,box.size.y],"bar":ui.mode_label.text,"covers":bad}
+	if not bad.is_empty() or not ui.mode_label.text.contains(ui.cell_hint(x,y).get("text","")):out.failures.append(name+" bubble "+str(bad))
+	ui.map.set_hover(ui.map.cell(x,y),false);ui.cancel_mode()
+
 func run()->void:
 	root.size=Vector2i(1280,720)
 	ui=load("res://p5.tscn").instantiate();root.add_child(ui)
@@ -152,6 +217,44 @@ func run()->void:
 	await dialogs("night",Vector2i(1280,720),1.5)
 	ui.set_theme_pref("auto")
 	if persisted()!=before:out.failures.append("night pass changed state/save")
+	# D1 pass (day pinned for repeatable shots; session-only like every theme/motion switch).
+	ui.set_theme_pref("day");ui.enter_field(0)
+	# Worst-case side columns at 1280x720: each device-detail variant with the full alert card, then
+	# the ops page (科技研究). Plus 1920 and one compact (150%) data point.
+	for sel in [[4,0,"heat-broken"],[5,2,"repairing"],[2,0,"overheat"]]:
+		ui.selected=int(View.building_at(g(),0,sel[0],sel[1]).id);ui.set_side_page("device")
+		await side_fit("d1-side-device-%s-1280x720"%sel[2],Vector2i(1280,720),1.0)
+	ui.selected=int(View.building_at(g(),0,4,0).id)
+	await side_fit("d1-side-device-heat-broken-1920x1080",Vector2i(1920,1080),1.0)
+	ui.set_side_page("ops")
+	await side_fit("d1-side-ops-1280x720",Vector2i(1280,720),1.0)
+	await side_fit("d1-side-ops-1920x1080",Vector2i(1920,1080),1.0)
+	await side_fit("d1-side-ops-1280x720-150pct",Vector2i(1280,720),1.5)
+	ui.set_side_page("device");ui.selected=-1
+	# Light motion: exact phases, pixel diff, then the no-motion path.
+	ui.map.set_process(false)
+	await shot("d1-rings-1280x720",Vector2i(1280,720),1.0)
+	var hi:Image=await frame_at(0.3);var lo:Image=await frame_at(0.9)
+	hi.save_png(ui.session.store.path_for("d1-rings-phase-a-1280x720.png"));lo.save_png(ui.session.store.path_for("d1-rings-phase-b-1280x720.png"))
+	var d:Dictionary=phase_diff(hi,lo);out.d1["rings_phase_diff"]=d
+	var ring_ok:bool=d.outside_pulsing_cells==0 and d.cells.size()>=2
+	for k in d.cells:ring_ok=ring_ok and d.cells[k].changed>0 and d.cells[k].off_band==0 and d.cells[k].pill==0 and d.cells[k].bar==0
+	if not ring_ok:out.failures.append("ring phase diff "+str(d))
+	ui.set_motion(false)
+	var s1:Image=await frame_at(0.3);var s2:Image=await frame_at(0.9)
+	s1.save_png(ui.session.store.path_for("d1-rings-motion-off-1280x720.png"))
+	out.d1["motion_off_frames_identical"]=s1.get_data()==s2.get_data()
+	if not out.d1.motion_off_frames_identical:out.failures.append("motion off frames differ")
+	ui.set_motion(true)
+	ui.set_theme_pref("night")
+	await shot("d1-night-rings-1280x720",Vector2i(1280,720),1.0)
+	ui.set_theme_pref("day")
+	# Hint bubbles: under a building (goes below), row 1 (never over the column letters), next to
+	# the field-B 禁建 tag (must not cover it).
+	for p in [[0,2,1],[0,3,0],[0,4,1],[0,3,2],[1,3,4],[1,2,1]]:await bubble_at(p[0],p[1],p[2])
+	ui.set_theme_pref("auto")
+	out.d1["state_unchanged"]=persisted()==before
+	if persisted()!=before:out.failures.append("D1 pass changed state/save")
 	root.size=Vector2i(1280,720);root.content_scale_factor=1.0
 	var f:=FileAccess.open(ui.session.store.path_for("layout.json"),FileAccess.WRITE)
 	f.store_string(JSON.stringify(out,"  ",false));f.close()

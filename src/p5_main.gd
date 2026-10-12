@@ -65,6 +65,14 @@ var clock_source:Callable=func()->Dictionary:return Time.get_datetime_dict_from_
 var foreground:=true
 var next_theme_check:=0
 var theme_btn:Button
+# D1 light motion: session-only switch (never saved or written to config). Off = static path.
+var motion:=true
+var motion_btn:Button
+# Side panel pages so 科技研究 is reachable without scrolling at 1280x720 (D1).
+var side_page:="device"
+var side_tabs:Dictionary={}
+var detail_card:PanelContainer
+var ops_card:PanelContainer
 
 func _ready()->void:
 	get_tree().auto_accept_quit=false
@@ -169,13 +177,25 @@ func _fix_value_widths()->void:
 func _build_side()->void:
 	side_scroll=ScrollContainer.new();side_scroll.name="Side";side_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;page.add_child(side_scroll)
 	side=VBoxContainer.new();side.size_flags_horizontal=Control.SIZE_EXPAND_FILL;side.add_theme_constant_override("separation",12);side_scroll.add_child(side)
-	var card:=PanelContainer.new();card.name="DetailCard";side.add_child(card)
+	var tabs:=HBoxContainer.new();tabs.name="SideTabs";tabs.add_theme_constant_override("separation",8);side.add_child(tabs)
+	var group:=ButtonGroup.new()
+	for p in [["device","设备"],["ops","运营与研究"]]:
+		var key:String=p[0]
+		var t:=_btn(tabs,p[1],func():set_side_page(key),"BuildButton");t.name="Tab_"+key
+		t.toggle_mode=true;t.button_group=group;t.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		side_tabs[key]=t
+	var card:=PanelContainer.new();card.name="DetailCard";side.add_child(card);detail_card=card
 	var v:=VBoxContainer.new();v.add_theme_constant_override("separation",6);card.add_child(v)
 	_label(v,"PanelTitle","选中设备")
 	detail.name=_label(v,"","");detail.name.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	detail.state=_label(v,"MutedLabel","");detail.state.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	detail.dur_text=_label(v,"AuxLabel","");detail.dur=_bar(v)
-	detail.heat_text=_label(v,"AuxLabel","");detail.heat=_bar(v)
+	detail.risk=_label(v,"WarnTitle","");detail.risk.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	detail.rep_text=_label(v,"AuxLabel","");detail.rep_text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;detail.rep=_bar(v)
+	# Meter rows: value and bar side by side (one line each) so the detail card fits 1280x720.
+	for k in ["dur","heat"]:
+		var row:=HBoxContainer.new();row.add_theme_constant_override("separation",8);v.add_child(row);detail[k+"_row"]=row
+		var l:=_label(row,"AuxLabel","");l.custom_minimum_size.x=150;detail[k+"_text"]=l
+		var bar:=_bar(row);bar.size_flags_horizontal=Control.SIZE_EXPAND_FILL;bar.size_flags_vertical=Control.SIZE_SHRINK_CENTER;detail[k]=bar
 	detail.cool=_label(v,"AuxLabel","");detail.cool.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	detail.row=_flow(v)
 	detail.pause=_btn(detail.row,"暂停发电",func():send({"action":"device_pause","id":selected}))
@@ -183,12 +203,7 @@ func _build_side()->void:
 	detail.remove=_btn(detail.row,"拆除",func():send({"action":"remove","id":selected}))
 	detail.repair=_btn(detail.row,"维修…",ask_repair)
 	detail.upgrade=_btn(detail.row,"升级类型",upgrade_selected)
-	alert_box=PanelContainer.new();alert_box.name="AlertCard";alert_box.theme_type_variation="WarnCard";side.add_child(alert_box)
-	var av:=VBoxContainer.new();av.add_theme_constant_override("separation",4);alert_box.add_child(av)
-	alert_title=_label(av,"WarnTitle","");alert_title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	alert_text=_label(av,"AuxLabel","");alert_text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	alert_btn=_btn(av,"确认重开本轮…",ask_restart,"PrimaryButton")
-	var opc:=PanelContainer.new();opc.name="OpsCard";side.add_child(opc)
+	var opc:=PanelContainer.new();opc.name="OpsCard";side.add_child(opc);ops_card=opc
 	var ov:=VBoxContainer.new();ov.add_theme_constant_override("separation",6);opc.add_child(ov)
 	_label(ov,"PanelTitle","场地运营")
 	var f1:=_flow(ov)
@@ -203,6 +218,13 @@ func _build_side()->void:
 	for k in ["auto","g2","battery","field_b"]:
 		var key:String=k;ops["tech_"+k]=_btn(f2,"",func():send({"action":"research","kind":key}))
 	ops.offline=_btn(f2,"",func():send({"action":"offline_research"}))
+	# Alerts stay visible under either page; placed last so they never shift the detail rows.
+	alert_box=PanelContainer.new();alert_box.name="AlertCard";alert_box.theme_type_variation="WarnCard";side.add_child(alert_box)
+	var av:=VBoxContainer.new();av.add_theme_constant_override("separation",4);alert_box.add_child(av)
+	alert_title=_label(av,"WarnTitle","");alert_title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	alert_text=_label(av,"AuxLabel","");alert_text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	alert_btn=_btn(av,"确认重开本轮…",ask_restart,"PrimaryButton")
+	set_side_page("device")
 
 func _build_bar()->void:
 	build_bar=PanelContainer.new();build_bar.name="BuildBar";build_bar.theme_type_variation="BarPanel";page.add_child(build_bar)
@@ -222,6 +244,7 @@ func _build_footer()->void:
 	notice=_label(footer,"BgMutedLabel","");notice.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	notice.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;notice.clip_text=true
 	theme_btn=_btn(footer,"",cycle_theme,"SmallButton");theme_btn.name="ThemeButton"
+	motion_btn=_btn(footer,"",func():set_motion(not motion),"SmallButton");motion_btn.name="MotionButton";_sync_motion_btn()
 	save_btn=_btn(footer,"保存",save_now,"SmallButton")
 	_btn(footer,"导出存档…",func():choose(true),"SmallButton")
 	_btn(footer,"导入存档…",func():choose(false),"SmallButton")
@@ -396,6 +419,8 @@ func activate_cell(x:int,y:int)->void:
 		return
 	var b:=View.building_at(game(),field,x,y)
 	selected=int(b.id) if not b.is_empty() else -1
+	# Picking a device on the map shows its details even if the ops page was open.
+	if selected>=0 and side_page!="device":set_side_page("device")
 	sig="";refresh()
 
 func flash(text:String)->void:
@@ -440,6 +465,23 @@ func ask_repair()->void:
 		confirm(cmd,"确认热损坏维修","需手动确认。花费%s金币，预计%d秒。完成后保持暂停，请确认散热后再启动。"%[cost,total],"确认维修")
 	else:
 		confirm(cmd,"确认付费维修","维修%s%s将花费%s金币，预计%d秒。"%[View.field_name(field),View.NAMES[b.kind],cost,total],"确认维修")
+
+func set_side_page(p:String)->void:
+	side_page=p
+	detail_card.visible=p=="device";ops_card.visible=p=="ops"
+	for k in side_tabs:side_tabs[k].set_pressed_no_signal(k==p)
+	side_scroll.scroll_vertical=0
+	if header!=null:sig="";refresh()
+
+# Session-only; turning motion off stops per-frame repaints and draws the static ring.
+func set_motion(on:bool)->void:
+	motion=on;_sync_motion_btn()
+	if map!=null:map.sync();map.tick_anim()
+
+func _sync_motion_btn()->void:
+	if motion_btn!=null:
+		motion_btn.text="动效：开" if motion else "动效：关"
+		motion_btn.tooltip_text="仅本次运行有效，不写入存档或配置"
 
 func ask_restart()->void:
 	confirm({"action":"restart","confirmed":true},"确认重开本轮","清除本轮金币、设备、建筑类型等级及场地投入；保留长期科技、研究点和场地解锁资格。场地启用/扩建需重新购买。","确认重开")
@@ -578,12 +620,14 @@ func _gate(b:Button,cmd:Dictionary)->void:
 
 func _sync_detail()->void:
 	var g:=game();var b:=View.find(g,field,selected);var has:=not b.is_empty()
-	for k in ["state","dur_text","dur","heat_text","heat","cool","row"]:detail[k].visible=has
+	for k in ["state","risk","rep_text","rep","dur_row","heat_row","cool","row"]:detail[k].visible=has
 	if not has:detail.name.text="未选择设备 · 点击地图上的设备查看详情";return
 	var s:=View.status(g,field,b);var gen:=View.generator(b);var id:=int(b.id)
 	detail.name.text="%s #%d · %s %s"%[View.NAMES[b.kind],id,View.field_name(field),View.coord(int(b.x),int(b.y))]
 	detail.state.text=s.detail
-	for k in ["dur_text","dur","heat_text","heat"]:detail[k].visible=gen
+	detail.risk.visible=s.risk!="";detail.risk.text="△ "+s.risk
+	_sync_repair(g,b,gen)
+	for k in ["dur_row","heat_row"]:detail[k].visible=gen
 	detail.dur_text.text="耐久 %d / 300"%int(b.durability)
 	detail.dur.max_value=300;detail.dur.value=int(b.durability)
 	detail.dur.theme_type_variation="DangerBar" if int(b.durability)<=60 else ""
@@ -612,6 +656,31 @@ func _sync_detail()->void:
 	detail.upgrade.text="升级%s（%s）"%[View.NAMES[b.kind],View.money(-int(u))] if u!=null else "%s已升级"%View.NAMES[b.kind]
 	_gate(detail.upgrade,{"action":"upgrade","kind":String(b.kind)})
 
+# A spec §4/§5.2 repair facts, all from the model: in progress -> "剩余 X / T 秒" with X =
+# repairs.left and T from the rule; not started -> cost from a dry run of the real command (or
+# p2_model.repair_cost when the command is currently rejected) and T from the rule.
+func _sync_repair(g:Dictionary,b:Dictionary,gen:bool)->void:
+	var id:=int(b.id);var ri:=View.repair_info(g,field,b)
+	detail.rep.visible=not ri.is_empty()
+	detail.rep_text.visible=gen and (not ri.is_empty() or b.damage!="none")
+	if not ri.is_empty():
+		var after:="完成后保持暂停，请确认散热后再启动" if ri.hot else ("完成后保持暂停（维修前已暂停）" if ri.paused_before else "完成后恢复发电")
+		detail.rep_text.text="剩余 %d / %d 秒 · 费用 %s 金币（开始时已扣）\n%s"%[ri.left,ri.total,View.money(ri.cost),after]
+		detail.rep.max_value=maxi(1,ri.total);detail.rep.value=clampi(ri.total-ri.left,0,ri.total)
+		return
+	if not detail.rep_text.visible:return
+	var rcmd:={"action":"repair","id":id,"confirmed":true}
+	var d=coin_delta(rcmd);var total:=View.repair_total(g,field,id)
+	var cost:=View.money(-int(d)) if d!=null else View.money(Recovery.repair_cost(b))
+	if b.damage=="heat_broken":
+		# "须手动确认" is already on the state line, the button (热损坏维修…) and the dialog.
+		detail.rep_text.text="维修：花费 %s 金币 · 预计 %d 秒 · 完成后保持暂停"%[cost,total]
+	else:
+		detail.rep_text.text="维修：花费 %s 金币 · 预计 %d 秒"%[cost,total]
+		if g.expired.has("auto_unlocked"):
+			detail.rep_text.text+="\n自动维护：%s"%("已开启，金币足够时自动开始维修" if g.auto[field] else "未开启")
+	if d==null:detail.rep_text.text+="\n当前不可维修：%s"%reason_text(dry(rcmd).reason,rcmd)
+
 func _sync_alerts()->void:
 	var list:=current_alerts();var mine:=[];var other:=0
 	for a in list:
@@ -624,12 +693,17 @@ func _sync_alerts()->void:
 	for a in mine:danger=danger or a.tone=="danger"
 	alert_box.theme_type_variation="DangerCard" if danger else ("WarnCard" if not mine.is_empty() else "InfoCard")
 	alert_title.theme_type_variation="DangerTitle" if danger else "WarnTitle"
-	var lines:=[]
-	for i in range(mini(3,mine.size())):lines.append("%s：%s"%[mine[i].title,mine[i].text])
-	if mine.size()>3:lines.append("另有 %d 项"%(mine.size()-3))
-	if other>0:lines.append("另一场地有 %d 项告警，可返回区域选择查看"%other)
+	# One short line per device alert (location + key fact); full sentences in the tooltip and
+	# in the device detail, so the card stays small enough for both side pages at 1280x720.
+	var lines:=[];var full:=[]
+	for i in range(mini(3,mine.size())):lines.append("%s：%s"%[mine[i].title,mine[i].get("short",mine[i].text)])
+	for a in mine:full.append("%s：%s"%[a.title,a.text])
+	var more:=[]
+	if mine.size()>3:more.append("另有 %d 项"%(mine.size()-3))
+	if other>0:more.append("另一场地 %d 项（见区域选择）"%other);full.append("另一场地有 %d 项告警，可返回区域选择查看"%other)
+	if not more.is_empty():lines.append(" · ".join(more))
 	alert_title.text="△ "+(mine[0].title if not mine.is_empty() else "其他场地告警")
-	alert_text.text="\n".join(lines)
+	alert_text.text="\n".join(lines);alert_box.tooltip_text="\n".join(full)
 
 func _sync_ops()->void:
 	var g:=game();var f:Dictionary=g.core.fields[field]
@@ -676,7 +750,7 @@ func _sync_footer()->void:
 	var m:String=session.message
 	notice.text="" if m.begins_with("已保存") or m.begins_with("尚未保存") else m
 	for b in footer.get_children():
-		if b is Button and b!=save_btn and b!=theme_btn:b.disabled=not session.settlement.is_empty()
+		if b is Button and b!=save_btn and b!=theme_btn and b!=motion_btn:b.disabled=not session.settlement.is_empty()
 	_sync_theme_btn()
 
 func _clock(utc_ms:int)->String:

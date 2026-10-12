@@ -52,8 +52,21 @@ static func status(g:Dictionary,fi:int,b:Dictionary)->Dictionary:
 		if hot:s.label="超温";s.tone="warning"
 		elif b.paused:s.label="暂停"
 	if hot and s.tl!="repairing" and b.damage=="none":s.detail="超温 · 仍在发电并快速损耗" if not b.paused else "超温 · 已暂停，残热仍可能损坏"
+	# A spec §4: "维修中" must not hide residual-heat risk. p1_model.step takes 10 durability per
+	# tick from any generator above the line; a repair only resets durability when it completes.
+	s.risk=""
+	if hot and b.damage!="none":s.risk="残热超温：修好后若仍超温，耐久会继续下降"
+	elif hot and not rep.is_empty():s.risk="残热超温：耐久仍在下降，降到 0 会变为热损坏并中断本次维修"
 	s.auto=b.damage=="normal_expired" and rep.is_empty() and bool(g.auto[fi])
 	return s
+
+# Facts for an in-progress repair, all read from the model: X = repairs[id].left (as stored),
+# T = repair_total (the rule's own duration), cost = p2_model.repair_cost of the device (its
+# damage does not change until completion, so this is what start_repair charged).
+static func repair_info(g:Dictionary,fi:int,b:Dictionary)->Dictionary:
+	var rep:Dictionary=g.repairs.get(str(int(b.id)),{})
+	if rep.is_empty():return {}
+	return {"left":int(rep.left),"total":repair_total(g,fi,int(b.id)),"cost":Recovery.repair_cost(b),"hot":bool(rep.hot),"paused_before":bool(rep.paused)}
 
 # Orthogonally adjacent partners for the real cooling rule (|dx|+|dy|==1, same field).
 static func cooling_partners(g:Dictionary,fi:int,b:Dictionary)->Array:
@@ -92,9 +105,10 @@ static func alerts(g:Dictionary,halted:bool)->Array:
 			if not generator(b):continue
 			var at:="%s %s %s"%[field_name(fi),coord(int(b.x),int(b.y)),NAMES[b.kind]]
 			var repairing:bool=g.repairs.has(str(int(b.id)))
-			if b.damage=="heat_broken" and not repairing:list.append({"rank":1,"tone":"danger","title":"热损坏","text":at+" 须手动确认维修。","field":fi,"id":int(b.id)})
-			if int(b.heat)>OVERHEAT:list.append({"rank":2,"tone":"warning","title":"超温","text":at+" 仍在发电并快速消耗耐久；暂停后残热仍可能造成损坏。","field":fi,"id":int(b.id)})
-			if b.damage=="normal_expired" and not repairing:list.append({"rank":3,"tone":"info","title":"寿命耗尽","text":at+" 停止发电，维修后恢复。","field":fi,"id":int(b.id)})
+			var spot:="%s %s"%[coord(int(b.x),int(b.y)),NAMES[b.kind]]
+			if b.damage=="heat_broken" and not repairing:list.append({"rank":1,"tone":"danger","title":"热损坏","text":at+" 须手动确认维修。","short":spot+" · 须手动确认维修","field":fi,"id":int(b.id)})
+			if int(b.heat)>OVERHEAT:list.append({"rank":2,"tone":"warning","title":"超温","text":at+" 仍在发电并快速消耗耐久；暂停后残热仍可能造成损坏。","short":spot+(" · 耐久快速下降" if b.damage=="none" else " · 残热超温"),"field":fi,"id":int(b.id)})
+			if b.damage=="normal_expired" and not repairing:list.append({"rank":3,"tone":"info","title":"寿命耗尽","text":at+" 停止发电，维修后恢复。","short":spot+" · 维修后恢复","field":fi,"id":int(b.id)})
 	if g.aid>0 and not g.bankrupt:list.append({"rank":2,"tone":"warning","title":"本轮救助已使用","text":"下一次符合条件的维护资金困境将导致破产。","field":-1,"id":0})
 	list.sort_custom(func(a,b):return a.rank<b.rank if a.rank!=b.rank else (a.field<b.field if a.field!=b.field else a.id<b.id))
 	return list
