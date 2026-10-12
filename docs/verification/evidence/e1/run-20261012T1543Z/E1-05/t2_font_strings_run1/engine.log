@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M1 Max
+
+P5_READY ticks=0 revision=1 anchor_ms=1791820226859 report={}
+P5_THEME mode=day pref=day at=23:50:27
+E1FONT {"allow_system_fallback":true,"custom_font_setting":"","custom_theme_setting":"","fallback_font_class":"FontFile","fallback_font_name":"Open Sans SemiBold","fallback_font_path":"","fallback_font_style":"SemiBold","fallbacks":0,"label_font_name":"Open Sans SemiBold","label_font_rids":1,"label_font_same_as_fallback":true,"locale":"zh_CN","project_name":"Energy Factory P4","text_server":"ICU / HarfBuzz / Graphite (Built-in)","window_title":"Energy Factory P4"}
+E1SHOT e1_05_region err=0
+E1FIXTURE {"checkpoint":true,"desc":{"game.core.coins":50000000,"game.core.research":5000000},"revision":2,"save_sha":"0fdf45d64a642e94eaa8c6583c3a0d59c2b12ca0415ad37c2996fa6158fc4e96","ticks":0}
+E1CHK PASS six_kinds_built ["seller", "g1", "g2", "cooler", "battery", "lab", "g1", "g1", "g1"]
+E1FIXTURE {"checkpoint":true,"desc":{"g1@A3":"normal_expired dur 0","g1@D3":"heat_broken dur 0 heat 70000","g2@C1":"heat 70000"},"revision":16,"save_sha":"40bb59c6174ca677619e2d5e137d9410b599434f2cd0ded6af87dc618ba0e31a","ticks":0}
+E1WM mouse_entered steps=0 real=(514.0, 613.0)
+E1SHOT e1_05_detail_heat_broken err=0
+E1SHOT e1_05_ops err=0
+E1SHOT e1_05_dlg_repair_heat err=0
+E1SHOT e1_05_picker_export err=0
+E1SHOT e1_05_import_err_payload err=0
+E1CHK PASS halted_write { "halted": true, "flash": "尚未保存：写入存档失败（测试注入）", "notice": "", "save_label": "尚未保存 · 经营已暂停", "save_tooltip": "原因：写入存档失败（测试注入）\n技术详情：Injected write failure.", "alert_title": "△ 尚未保存", "alert_text": "尚未保存：经营已暂停。旧档保留，请重试保存或导出最后确认快照。\n热损坏：D3 基础机组 · 须手动确认维修\n超温：C1 高载机组 · 耐久快速下降\n另有 1 项", "build_tooltip": "尚未保存，经营已暂停：请先重试保存", "message": "尚未保存：Injected write failure." }
+E1SHOT e1_05_halted_write err=0
+E1CHK PASS retry_ok_write { "halted": false, "message": "已保存 revision 20" }
+E1CHK PASS halted_verify { "halted": true, "flash": "尚未保存：存档写入后校验失败", "notice": "", "save_label": "尚未保存 · 经营已暂停", "save_tooltip": "原因：存档写入后校验失败\n技术详情：Save readback failed.", "alert_title": "△ 尚未保存", "alert_text": "尚未保存：经营已暂停。旧档保留，请重试保存或导出最后确认快照。\n热损坏：D3 基础机组 · 须手动确认维修\n超温：C1 高载机组 · 耐久快速下降\n另有 1 项", "build_tooltip": "尚未保存，经营已暂停：请先重试保存", "message": "尚未保存：Save readback failed." }
+E1SHOT e1_05_halted_verify err=0
+E1CHK PASS retry_ok_verify { "halted": false, "message": "已保存 revision 22" }
+E1CHK PASS halted_replace { "halted": true, "flash": "尚未保存：替换存档失败（测试注入）", "notice": "", "save_label": "尚未保存 · 经营已暂停", "save_tooltip": "原因：替换存档失败（测试注入）\n技术详情：Injected replacement failure.", "alert_title": "△ 尚未保存", "alert_text": "尚未保存：经营已暂停。旧档保留，请重试保存或导出最后确认快照。\n热损坏：D3 基础机组 · 须手动确认维修\n超温：C1 高载机组 · 耐久快速下降\n另有 1 项", "build_tooltip": "尚未保存，经营已暂停：请先重试保存", "message": "尚未保存：Injected replacement failure." }
+E1SHOT e1_05_halted_replace err=0
+E1CHK PASS retry_ok_replace { "halted": false, "message": "已保存 revision 24" }
+E1CHK PASS static_list_loaded 494
+E1CHK PASS no_missing_glyph_runtime []
+E1CHK PASS no_missing_glyph_static []
+E1CHK PASS no_internal_id_in_product_text []
+E1CHK PASS F3_no_english_in_product_text []
+E1CHK PASS F3_technical_detail_seen_for_each_stage [{ "line": "/tmp/e1-run-20261012T1543Z/E1-05/t2_font_strings_run1/e1_05_export.json", "words": ["tmp", "run", "font_strings_run", "export", "json"], "where": ["info_export/@Label@256"] }, { "line": "技术详情：Injected write failure.", "words": ["Injected", "write", "failure"], "where": ["halted_write/@Label@73:tooltip"] }, { "line": "技术详情：Injected write failure.", "words": ["Injected", "write", "failure"], "where": ["halted_write/@Label@74:tooltip"] }, { "line": "技术详情：Save readback failed.", "words": ["Save", "readback", "failed"], "where": ["halted_verify/@Label@73:tooltip"] }, { "line": "技术详情：Save readback failed.", "words": ["Save", "readback", "failed"], "where": ["halted_verify/@Label@74:tooltip"] }, { "line": "技术详情：Injected replacement failure.", "words": ["Injected", "replacement", "failure"], "where": ["halted_replace/@Label@73:tooltip"] }, { "line": "技术详情：Injected replacement failure.", "words": ["Injected", "replacement", "failure"], "where": ["halted_replace/@Label@74:tooltip"] }]
+E1CHK PASS F3_store_messages_all_mapped { "mapped": 36, "unmapped": [] }
+E1FONTHITS {"Lucida Grande Regular [fallback]|punct_other":2,"Open Sans SemiBold SemiBold [primary]|ascii":1772,"Open Sans SemiBold SemiBold [primary]|punct_other":130,"PingFang HK Regular [fallback]|cjk":1933,"PingFang HK Regular [fallback]|punct_other":4,"static:Lucida Grande Regular [fallback]|punct_other":5,"static:Open Sans SemiBold SemiBold [primary]|ascii":1708,"static:Open Sans SemiBold SemiBold [primary]|punct_other":54,"static:PingFang HK Regular [fallback]|cjk":3213,"static:PingFang HK Regular [fallback]|punct_other":4}
+E1ENGLISH [{"cat":"product","text":"建造基础机组：B1 · 此格已有设备 · 右键或 Esc 取消","where":["build_hint_occupied/@Label@72"],"words":["Esc"]},{"cat":"product","text":"建造基础机组：F1 · 建造基础机组 100.00 金币 · 右键或 Esc 取消","where":["build_hint_ok/@Label@72"],"words":["Esc"]},{"cat":"product","text":"此文件不包含尚未保存的内存进度。\n/tmp/e1-run-20261012T1543Z/E1-05/t2_font_strings_run1/e1_05_export.json","where":["info_export/@Label@256"],"words":["tmp","run","font_strings_run","export","json"]},{"cat":"product","text":"导入JSON无效","where":["import_err_not_json/@Label@256"],"words":["JSON"]},{"cat":"product","text":"原因：写入存档失败（测试注入）\n技术详情：Injected write failure.","where":["halted_write/@Label@73:tooltip"],"words":["Injected","write","failure"]},{"cat":"product","text":"技术详情：Injected write failure.","where":["halted_write/@Label@74:tooltip"],"words":["Injected","write","failure"]},{"cat":"product","text":"原因：存档写入后校验失败\n技术详情：Save readback failed.","where":["halted_verify/@Label@73:tooltip"],"words":["Save","readback","failed"]},{"cat":"product","text":"技术详情：Save readback failed.","where":["halted_verify/@Label@74:tooltip"],"words":["Save","readback","failed"]},{"cat":"product","text":"原因：替换存档失败（测试注入）\n技术详情：Injected replacement failure.","where":["halted_replace/@Label@73:tooltip"],"words":["Injected","replacement","failure"]},{"cat":"product","text":"技术详情：Injected replacement failure.","where":["halted_replace/@Label@74:tooltip"],"words":["Injected","replacement","failure"]}]
+E1ENGLISH_BAD []
+E1RESULT case=E1-05 fails=0

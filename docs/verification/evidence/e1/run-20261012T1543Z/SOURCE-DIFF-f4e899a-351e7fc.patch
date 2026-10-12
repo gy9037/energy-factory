@@ -1,0 +1,378 @@
+diff --git a/src/p5_field_map.gd b/src/p5_field_map.gd
+index 2e8634b..bd8d80f 100644
+--- a/src/p5_field_map.gd
++++ b/src/p5_field_map.gd
+@@ -76,7 +76,8 @@ func retheme()->void:
+ 	sb={"ground":ground,
+ 		"grid":_frame(Color(0,0,0,0),line,1,6),
+ 		"hover":_frame(Color(soft,.45),Color(accent,.7),1,6),
+-		"valid":_frame(Color(soft,.3),Color(accent,.8),1,6),
++		# Opaque border (F5): its colour no longer depends on the grass texture under it.
++		"valid":_frame(Color(soft,.3),accent,1,6),
+ 		"sel_bg":_frame(Color(soft,.78),Color(0,0,0,0),0,6),
+ 		"sel":_frame(Color(0,0,0,0),accent,2,6),
+ 		"heat":_frame(Color(0,0,0,0),th.c("danger"),2,4),
+diff --git a/src/p5_main.gd b/src/p5_main.gd
+index 850407a..6afec90 100644
+--- a/src/p5_main.gd
++++ b/src/p5_main.gd
+@@ -16,6 +16,7 @@ const MAX_W:=1440.0
+ const HEADER_H:=64.0
+ const BAR_H:=48.0
+ const FOOT_H:=24.0
++const SIDE_GAP:=8.0
+ 
+ var th
+ var page_name:="region"
+@@ -29,6 +30,14 @@ var hints:Dictionary={}
+ var cost_cache:Dictionary={}
+ var flash_text:=""
+ var flash_until:=0
++# Which block was up when the flash was raised ("halted" / "settlement" / ""); the flash goes
++# as soon as that block lifts, e.g. a save-failure flash on a successful retry even if an offline
++# settlement starts right after it.
++var flash_lock:=""
++# The store message that halted saving; later notices (e.g. an export while halted) overwrite
++# session.message but are not the reason.
++var halt_msg:=""
++var layout_queued:=false
+ var scroller:ScrollContainer
+ var page:Control
+ var region
+@@ -73,6 +82,11 @@ var side_page:="device"
+ var side_tabs:Dictionary={}
+ var detail_card:PanelContainer
+ var ops_card:PanelContainer
++# A spec §3 150% row: in the compact column a strip pinned to the window bottom keeps the
++# top alert and the save status visible while the page scrolls.
++var status_strip:PanelContainer
++var strip_alert:Label
++var strip_save:Label
+ 
+ func _ready()->void:
+ 	get_tree().auto_accept_quit=false
+@@ -110,7 +124,7 @@ func _build()->void:
+ 	page.size_flags_horizontal=Control.SIZE_EXPAND_FILL;page.size_flags_vertical=Control.SIZE_EXPAND_FILL;scroller.add_child(page)
+ 	region=Region.new();region.name="Region";page.add_child(region);region.setup(self)
+ 	map=FieldMap.new();map.name="FieldMap";page.add_child(map);map.setup(self)
+-	_build_side();_build_bar();_build_footer();_build_header();_build_busy()
++	_build_side();_build_bar();_build_footer();_build_header();_build_strip();_build_busy()
+ 	confirmation=ConfirmationDialog.new();confirmation.name="Confirm";add_child(confirmation)
+ 	confirmation.get_cancel_button().text="取消"
+ 	confirmation.confirmed.connect(_confirmed)
+@@ -176,7 +190,7 @@ func _fix_value_widths()->void:
+ 
+ func _build_side()->void:
+ 	side_scroll=ScrollContainer.new();side_scroll.name="Side";side_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;page.add_child(side_scroll)
+-	side=VBoxContainer.new();side.size_flags_horizontal=Control.SIZE_EXPAND_FILL;side.add_theme_constant_override("separation",12);side_scroll.add_child(side)
++	side=VBoxContainer.new();side.size_flags_horizontal=Control.SIZE_EXPAND_FILL;side.add_theme_constant_override("separation",8);side_scroll.add_child(side)
+ 	var tabs:=HBoxContainer.new();tabs.name="SideTabs";tabs.add_theme_constant_override("separation",8);side.add_child(tabs)
+ 	var group:=ButtonGroup.new()
+ 	for p in [["device","设备"],["ops","运营与研究"]]:
+@@ -185,7 +199,7 @@ func _build_side()->void:
+ 		t.toggle_mode=true;t.button_group=group;t.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+ 		side_tabs[key]=t
+ 	var card:=PanelContainer.new();card.name="DetailCard";side.add_child(card);detail_card=card
+-	var v:=VBoxContainer.new();v.add_theme_constant_override("separation",6);card.add_child(v)
++	var v:=VBoxContainer.new();v.add_theme_constant_override("separation",4);card.add_child(v)
+ 	_label(v,"PanelTitle","选中设备")
+ 	detail.name=_label(v,"","");detail.name.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+ 	detail.state=_label(v,"MutedLabel","");detail.state.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+@@ -204,7 +218,7 @@ func _build_side()->void:
+ 	detail.repair=_btn(detail.row,"维修…",ask_repair)
+ 	detail.upgrade=_btn(detail.row,"升级类型",upgrade_selected)
+ 	var opc:=PanelContainer.new();opc.name="OpsCard";side.add_child(opc);ops_card=opc
+-	var ov:=VBoxContainer.new();ov.add_theme_constant_override("separation",6);opc.add_child(ov)
++	var ov:=VBoxContainer.new();ov.add_theme_constant_override("separation",4);opc.add_child(ov)
+ 	_label(ov,"PanelTitle","场地运营")
+ 	var f1:=_flow(ov)
+ 	ops.expand=_btn(f1,"",func():send({"action":"expand"}))
+@@ -218,12 +232,18 @@ func _build_side()->void:
+ 	for k in ["auto","g2","battery","field_b"]:
+ 		var key:String=k;ops["tech_"+k]=_btn(f2,"",func():send({"action":"research","kind":key}))
+ 	ops.offline=_btn(f2,"",func():send({"action":"offline_research"}))
+-	# Alerts stay visible under either page; placed last so they never shift the detail rows.
+-	alert_box=PanelContainer.new();alert_box.name="AlertCard";alert_box.theme_type_variation="WarnCard";side.add_child(alert_box)
++	# A spec §3.1: alerts stay visible under either page and are pinned below the side panel
++	# (outside its scroll), so an over-tall detail scrolls by itself instead of pushing them out.
++	alert_box=PanelContainer.new();alert_box.name="AlertCard";alert_box.theme_type_variation="WarnCard";page.add_child(alert_box)
+ 	var av:=VBoxContainer.new();av.add_theme_constant_override("separation",4);alert_box.add_child(av)
+ 	alert_title=_label(av,"WarnTitle","");alert_title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+ 	alert_text=_label(av,"AuxLabel","");alert_text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+ 	alert_btn=_btn(av,"确认重开本轮…",ask_restart,"PrimaryButton")
++	# Wrapped labels and flow rows settle their height only after the containers sort, which
++	# can be frames after the change that caused it; lay out again whenever that happens.
++	side.minimum_size_changed.connect(_queue_layout)
++	alert_box.minimum_size_changed.connect(_queue_layout)
++	alert_box.visibility_changed.connect(_queue_layout)
+ 	set_side_page("device")
+ 
+ func _build_bar()->void:
+@@ -233,10 +253,18 @@ func _build_bar()->void:
+ 		var value:String=k
+ 		var b:=_btn(row,View.NAMES[k],func():choose_build(value),"BuildButton");b.name="Build_"+k;b.toggle_mode=true
+ 		b.icon=th.building(k);b.expand_icon=true;b.add_theme_constant_override("icon_max_width",24);b.custom_minimum_size=Vector2(0,32)
+-		b.tooltip_text="建造%s · %s 金币"%[View.NAMES[k],View.money(B.COST[k])]
+ 		build_btns[k]=b
+ 	mode_label=_label(row,"AuxLabel","");mode_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+ 	mode_label.size_flags_vertical=Control.SIZE_SHRINK_CENTER;mode_label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;mode_label.clip_text=true
++	# The line switches between 12 px hints and 14 px warnings; reserve the taller line so the
++	# row never moves.
++	mode_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
++	mode_label.custom_minimum_size.y=_alert_line_h(mode_label)
++
++# One 14 px line, measured on Chinese text so the system CJK fallback font is included.
++func _alert_line_h(l:Label)->float:
++	var f:=l.get_theme_font("font")
++	return ceilf(maxf(f.get_height(P5Theme.FONT.alert),f.get_string_size("尚未保存Ag",HORIZONTAL_ALIGNMENT_LEFT,-1,P5Theme.FONT.alert).y))
+ 
+ func _build_footer()->void:
+ 	footer=HBoxContainer.new();footer.name="Footer";footer.add_theme_constant_override("separation",4);page.add_child(footer)
+@@ -252,6 +280,16 @@ func _build_footer()->void:
+ 	_btn(footer,"保存并退出",quit_saved,"SmallButton")
+ 	for c in footer.get_children():c.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+ 
++func _build_strip()->void:
++	status_strip=PanelContainer.new();status_strip.name="StatusStrip";status_strip.theme_type_variation="StatusStrip";add_child(status_strip)
++	var row:=HBoxContainer.new();row.add_theme_constant_override("separation",12);status_strip.add_child(row)
++	strip_alert=_label(row,"WarnTitle","");strip_alert.name="StripAlert";strip_alert.size_flags_horizontal=Control.SIZE_EXPAND_FILL
++	strip_alert.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;strip_alert.clip_text=true;strip_alert.mouse_filter=Control.MOUSE_FILTER_PASS
++	strip_save=_label(row,"MutedLabel","");strip_save.name="StripSave";strip_save.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
++	for l in [strip_alert,strip_save]:
++		l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;l.custom_minimum_size.y=_alert_line_h(l)
++	status_strip.visible=false
++
+ func _build_busy()->void:
+ 	busy=CenterContainer.new();busy.name="Settlement";busy.mouse_filter=Control.MOUSE_FILTER_STOP
+ 	busy.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);add_child(busy)
+@@ -275,8 +313,15 @@ func relayout()->void:
+ 	var on_field:=page_name=="field"
+ 	region.visible=not on_field
+ 	for n in [map,side_scroll,build_bar]:n.visible=on_field
++	if not on_field:alert_box.visible=false
++	status_strip.visible=on_field and compact
++	if status_strip.visible and save_label.text!="":_sync_strip()
++	var strip_h:=status_strip.get_combined_minimum_size().y if status_strip.visible else 0.0
++	status_strip.position=Vector2(0,vs.y-strip_h);status_strip.size=Vector2(vs.x,strip_h)
++	scroller.offset_bottom=-strip_h
+ 	header.position=Vector2(x0,top);header.size=Vector2(w,HEADER_H)
+ 	var page_size:=vs
++	var alert_h:=alert_box.get_combined_minimum_size().y if alert_box.visible else 0.0
+ 	if not on_field:
+ 		region.position=Vector2.ZERO;region.size=vs
+ 		footer.position=Vector2(x0,vs.y-8-FOOT_H);footer.size=Vector2(w,FOOT_H)
+@@ -285,7 +330,10 @@ func relayout()->void:
+ 		var foot_y:=vs.y-8-FOOT_H;var bar_y:=foot_y-8-BAR_H
+ 		var main_h:=maxf(bar_y-GAP-main_top,mapmin.y)
+ 		map.position=Vector2(x0,main_top);map.size=Vector2(w-SIDE_W-GAP,main_h)
+-		side_scroll.position=Vector2(x0+w-SIDE_W,main_top);side_scroll.size=Vector2(SIDE_W,main_h)
++		var sx:=x0+w-SIDE_W
++		var side_h:=maxf(0.0,main_h-(alert_h+SIDE_GAP if alert_box.visible else 0.0))
++		side_scroll.position=Vector2(sx,main_top);side_scroll.size=Vector2(SIDE_W,side_h)
++		alert_box.position=Vector2(sx,main_top+side_h+SIDE_GAP);alert_box.size=Vector2(SIDE_W,alert_h)
+ 		build_bar.position=Vector2(x0,main_top+main_h+GAP);build_bar.size=Vector2(w,BAR_H)
+ 		footer.position=Vector2(x0,build_bar.position.y+BAR_H+8);footer.size=Vector2(w,FOOT_H)
+ 		page_size.y=maxf(vs.y,footer.position.y+FOOT_H+8)
+@@ -294,13 +342,25 @@ func relayout()->void:
+ 		map.position=Vector2(x0,y);map.size=Vector2(w,mapmin.y);y+=mapmin.y+GAP
+ 		build_bar.position=Vector2(x0,y);build_bar.size=Vector2(w,BAR_H);y+=BAR_H+GAP
+ 		var side_h:=side.get_combined_minimum_size().y
+-		side_scroll.position=Vector2(x0,y);side_scroll.size=Vector2(w,side_h);y+=side_h+GAP
++		side_scroll.position=Vector2(x0,y);side_scroll.size=Vector2(w,side_h);y+=side_h+SIDE_GAP
++		if alert_box.visible:alert_box.position=Vector2(x0,y);alert_box.size=Vector2(w,alert_h);y+=alert_h+SIDE_GAP
++		y+=GAP-SIDE_GAP
+ 		footer.position=Vector2(x0,y);footer.size=Vector2(w,FOOT_H);y+=FOOT_H+8
+-		page_size=Vector2(maxf(vs.x,w+2*margin),maxf(vs.y,y))
++		page_size=Vector2(maxf(vs.x,w+2*margin),maxf(vs.y-strip_h,y))
+ 	page.custom_minimum_size=page_size
+ 	map.arrange();region.arrange()
+ 	queue_redraw()
+ 
++# Coalesces layout requests from size signals into one relayout after the current batch of
++# container sorts, so a page switch or new alert lays out without waiting for a game tick.
++func _queue_layout()->void:
++	if layout_queued:return
++	layout_queued=true
++	_do_layout.call_deferred()
++
++func _do_layout()->void:
++	layout_queued=false;relayout()
++
+ func _draw()->void:
+ 	if th!=null:draw_rect(Rect2(Vector2.ZERO,size),th.c("bg"))
+ 
+@@ -351,7 +411,33 @@ func reason_text(reason:String,cmd:Dictionary)->String:
+ 			if not g.eligible_b:return "需研究场地B科技"
+ 			return "场地B已启用" if g.active_b else "金币不足（需 %s）"%cost_text("activate")
+ 		"扩建条件不足":return "场地A已扩建" if g.expanded else "金币不足（需 %s）"%cost_text("expand")
+-	return reason
++	return zh_message(reason)
++
++# F3: Chinese for the save store's messages (p3_store.gd, unchanged). The original text stays
++# in session.message and is shown as the technical detail in the save status tooltip.
++const STORE_ZH:={
++	"Save blocked or clock moved backwards.":"存档写入已停止，或系统时间早于上次保存",
++	"Cannot create save directory.":"无法创建存档文件夹",
++	"Injected write failure.":"写入存档失败（测试注入）",
++	"Cannot write save.":"无法写入存档文件",
++	"Save readback failed.":"存档写入后校验失败",
++	"Injected replacement failure.":"替换存档失败（测试注入）",
++	"Could not preserve previous revision.":"无法保留上一版存档备份",
++	"Atomic save replacement failed.":"替换存档文件失败",
++	"Commit outcome uncertain; restart to recover.":"无法确认是否已保存，请重新启动游戏以恢复",
++	"Unsupported save version. Original files preserved.":"存档版本不受支持，原文件已保留",
++	"No valid save. Files preserved; no automatic reset.":"没有可用的存档，原文件已保留，不会自动重置",
++	"导入payload无效":"导入文件内容无效"}
++
++func zh_message(m:String)->String:
++	var head:="尚未保存：" if m.begins_with("尚未保存：") else ""
++	var body:=m.trim_prefix(head)
++	return head+String(STORE_ZH.get(body,body))
++
++# The untranslated store text, for the technical-detail tooltip; "" when already Chinese.
++func store_detail(m:String)->String:
++	var body:=m.trim_prefix("尚未保存：")
++	return "技术详情：%s"%body if STORE_ZH.has(body) else ""
+ 
+ # Build / move hints for every visible cell, one real dry run each; cached per tick.
+ func mode_hints()->Dictionary:
+@@ -424,7 +510,11 @@ func activate_cell(x:int,y:int)->void:
+ 	sig="";refresh()
+ 
+ func flash(text:String)->void:
+-	flash_text=text;flash_until=Time.get_ticks_msec()+4000;sig="";refresh()
++	flash_text=text;flash_until=Time.get_ticks_msec()+4000;flash_lock=_lock_kind();sig="";refresh()
++
++func _lock_kind()->String:
++	if session.halted:return "halted"
++	return "" if session.settlement.is_empty() else "settlement"
+ 
+ func send(cmd:Dictionary)->void:
+ 	if not cmd.has("field"):cmd.field=field
+@@ -471,6 +561,7 @@ func set_side_page(p:String)->void:
+ 	detail_card.visible=p=="device";ops_card.visible=p=="ops"
+ 	for k in side_tabs:side_tabs[k].set_pressed_no_signal(k==p)
+ 	side_scroll.scroll_vertical=0
++	_queue_layout()
+ 	if header!=null:sig="";refresh()
+ 
+ # Session-only; turning motion off stops per-frame repaints and draws the static ring.
+@@ -558,7 +649,13 @@ func dialog_size(want:Vector2)->Vector2i:
+ 	return Vector2i(int(minf(want.x,room.x)),int(minf(want.y,room.y)))
+ 
+ func inform(title:String,text:String)->void:
+-	info_dialog.title=title;info_dialog.dialog_text=text;info_dialog.reset_size();info_dialog.popup_centered()
++	info_dialog.title=title;info_dialog.dialog_text=text
++	# F9: a long path wraps inside a dialog that fits the window instead of widening it.
++	var label:=info_dialog.get_label();label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
++	var font:=label.get_theme_font("font");var fs:=label.get_theme_font_size("font_size");var natural:=0.0
++	for line in text.split("\n"):natural=maxf(natural,font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x)
++	label.custom_minimum_size.x=minf(ceilf(natural)+2,dialog_size(Vector2(560,0)).x-32)
++	info_dialog.reset_size();info_dialog.popup_centered()
+ 
+ func file_selected(path:String)->void:
+ 	if picker.file_mode==FileDialog.FILE_MODE_SAVE_FILE:
+@@ -569,10 +666,10 @@ func file_selected(path:String)->void:
+ 		if bytes.is_empty():inform("导出失败","没有可导出的已确认快照。");return
+ 		var out:=FileAccess.open(path,FileAccess.WRITE)
+ 		if out==null:
+-			inform("导出失败","无法写入所选位置。请选择可写位置。\n原因：%s"%error_string(FileAccess.get_open_error()));return
++			inform("导出失败","无法写入所选位置。请选择可写位置。\n技术详情：%s"%error_string(FileAccess.get_open_error()));return
+ 		out.store_buffer(bytes);out.flush()
+ 		var err:=out.get_error();out.close()
+-		if err!=OK:inform("导出失败","无法写入所选位置。请选择可写位置。\n原因：%s"%error_string(err));return
++		if err!=OK:inform("导出失败","无法写入所选位置。请选择可写位置。\n技术详情：%s"%error_string(err));return
+ 		session.message="已导出最后确认快照"
+ 		inform("已导出最后确认快照","此文件不包含尚未保存的内存进度。\n"+path)
+ 	else:
+@@ -580,7 +677,7 @@ func file_selected(path:String)->void:
+ 		if file==null or file.get_length()>65536:inform("导入失败","无法读取所选文件，或文件超过 64 KB。");return
+ 		import_data=file.get_buffer(file.get_length())
+ 		var checked:Dictionary=session.store.validate_import_bytes(import_data)
+-		if not checked.ok:import_data=PackedByteArray();inform("导入失败",String(checked.message));return
++		if not checked.ok:import_data=PackedByteArray();inform("导入失败",zh_message(String(checked.message)));return
+ 		confirm({"action":"import"},"确认替换当前存档","将替换当前经营档并备份旧档。导入不会按文件年代追加离线进度。","确认替换")
+ 	sig="";refresh()
+ 
+@@ -591,7 +688,8 @@ func refresh()->void:
+ 	coins_label.text=View.money(int(g.core.coins))
+ 	research_label.text=View.money(int(g.core.research))
+ 	round_label.text="第 %d 轮"%int(g.round)
+-	if flash_text!="" and Time.get_ticks_msec()>flash_until:flash_text=""
++	# F10: a save-failure / "please retry" flash belongs to the lock and must not outlive it.
++	if flash_text!="" and (Time.get_ticks_msec()>flash_until or (flash_lock!="" and _lock_kind()!=flash_lock)):flash_text=""
+ 	var key:="%d|%d|%d|%d|%s|%s|%d|%s|%s|%s|%d|%s|%s"%[int(g.core.ticks),int(session.state.event_id),field,selected,page_name,build_kind,move_id,
+ 		session.halted,session.settlement.is_empty(),th.mode,session.store.revision,flash_text,session.message]
+ 	if key==sig:return
+@@ -605,8 +703,7 @@ func refresh()->void:
+ 	if page_name=="region":region.sync()
+ 	else:
+ 		map.sync();_sync_detail();_sync_alerts();_sync_ops();_sync_build();_sync_mode_label()
+-		if compact and absf(side.get_combined_minimum_size().y-side_scroll.size.y)>0.5:relayout()
+-	_sync_footer()
++	_sync_footer();_sync_strip()
+ 	busy.visible=not session.settlement.is_empty()
+ 	if busy.visible:
+ 		var s:Dictionary=session.settlement
+@@ -728,6 +825,8 @@ func _sync_ops()->void:
+ func _sync_build()->void:
+ 	for k in build_btns:
+ 		var b:Button=build_btns[k];b.set_pressed_no_signal(build_kind==k);b.disabled=locked()
++		# A disabled button says why, not just the price (F7).
++		b.tooltip_text=lock_text() if locked() else "建造%s · %s 金币"%[View.NAMES[k],View.money(int(B.COST[k]))]
+ 
+ func _sync_mode_label()->void:
+ 	if mode_label==null:return
+@@ -748,11 +847,37 @@ func _sync_footer()->void:
+ 		save_label.theme_type_variation="BgMutedLabel";save_btn.text="保存"
+ 		save_label.text="已保存 · 第 %d 版 · %s"%[session.store.revision,_clock(session.store.anchor)]
+ 	var m:String=session.message
+-	notice.text="" if m.begins_with("已保存") or m.begins_with("尚未保存") else m
++	notice.text="" if m.begins_with("已保存") or m.begins_with("尚未保存") else zh_message(m)
++	notice.tooltip_text=store_detail(m)
++	save_label.tooltip_text=""
++	if not session.halted:halt_msg=""
++	elif m.begins_with("尚未保存：") or STORE_ZH.has(m):halt_msg=m
++	if session.halted:
++		var detail:=store_detail(halt_msg)
++		var why:=zh_message(halt_msg).trim_prefix("尚未保存：") if halt_msg!="" else "存档未能写入"
++		save_label.tooltip_text="原因：%s"%why+("\n"+detail if detail!="" else "")
+ 	for b in footer.get_children():
+ 		if b is Button and b!=save_btn and b!=theme_btn and b!=motion_btn:b.disabled=not session.settlement.is_empty()
+ 	_sync_theme_btn()
+ 
++# Compact column only: the top alert and the save status, pinned to the window bottom.
++func _sync_strip()->void:
++	if status_strip==null or not status_strip.visible:return
++	var list:=current_alerts()
++	if list.is_empty():
++		strip_alert.theme_type_variation="MutedLabel";strip_alert.text="无告警";strip_alert.tooltip_text=""
++	else:
++		var a:Dictionary=list[0]
++		strip_alert.theme_type_variation="DangerTitle" if a.tone=="danger" else "WarnTitle"
++		var where:="" if a.field<0 or a.field==field else "另一场地 · "
++		strip_alert.text="△ %s%s：%s"%[where,a.title,a.get("short",a.text)]+("（另有 %d 项）"%(list.size()-1) if list.size()>1 else "")
++		var full:=[]
++		for x in list:full.append("%s：%s"%[x.title,x.text])
++		strip_alert.tooltip_text="\n".join(full)
++	strip_save.theme_type_variation=save_label.theme_type_variation if session.halted else "MutedLabel"
++	strip_save.text=save_label.text if session.halted else "已保存 · 第 %d 版"%session.store.revision
++	strip_save.tooltip_text=save_label.tooltip_text
++
+ func _clock(utc_ms:int)->String:
+ 	var bias:=int(Time.get_time_zone_from_system().get("bias",0))*60
+ 	var t:=Time.get_datetime_dict_from_unix_time(utc_ms/1000+bias)
+diff --git a/src/p5_theme.gd b/src/p5_theme.gd
+index 2dc9b4d..73e8eae 100644
+--- a/src/p5_theme.gd
++++ b/src/p5_theme.gd
+@@ -120,6 +120,9 @@ func make_theme()->Theme:
+ 			["InfoCard",box(c("soft"),c("line"),1,8,Vector4(16,10,16,10))],
+ 			["MapCard",box(c("panel"),c("line"),1,10,Vector4(16,10,16,10))]]:
+ 		t.set_type_variation(v[0],"PanelContainer");t.set_stylebox("panel",v[0],v[1])
++	# Compact-layout status strip pinned to the window bottom: panel colour, top rule only.
++	var strip:=box(c("panel"),c("line"),0,0,Vector4(16,4,16,4));strip.border_width_top=1
++	t.set_type_variation("StatusStrip","PanelContainer");t.set_stylebox("panel","StatusStrip",strip)
+ 	t.set_stylebox("panel","PopupPanel",box(c("panel"),c("line"),1,10,Vector4(16,16,16,16)))
+ 	# Square: the content viewport's corners would otherwise show its clear colour; the
+ 	# embedded frame below provides the rounded outline.

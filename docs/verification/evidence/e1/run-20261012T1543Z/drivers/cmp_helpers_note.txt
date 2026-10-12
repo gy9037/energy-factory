@@ -1,0 +1,8 @@
+# Measurement changes in v2, because the fix moved controls:
+# - AlertCard is now a page child laid out below the side scroll (it was the last child inside it).
+#   "Clipped" = its rect is shorter than its minimum size, it is cut by the area it is seen in, or it
+#   overlaps another section; no longer "overflow of the side scroll".
+# - The compact column adds StatusStrip (top alert + save status) pinned to the window bottom; the
+#   outer scroller ends at the strip, so page content is judged against the scroller's rect.
+# - After the retry the driver calls ui.refresh() only (what _process does every frame), without
+#   the forced sig reset v1 used, so a stale flash would still be on screen.
