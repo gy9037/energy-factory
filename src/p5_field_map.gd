@@ -76,7 +76,8 @@ func retheme()->void:
 	sb={"ground":ground,
 		"grid":_frame(Color(0,0,0,0),line,1,6),
 		"hover":_frame(Color(soft,.45),Color(accent,.7),1,6),
-		"valid":_frame(Color(soft,.3),Color(accent,.8),1,6),
+		# Opaque border (F5): its colour no longer depends on the grass texture under it.
+		"valid":_frame(Color(soft,.3),accent,1,6),
 		"sel_bg":_frame(Color(soft,.78),Color(0,0,0,0),0,6),
 		"sel":_frame(Color(0,0,0,0),accent,2,6),
 		"heat":_frame(Color(0,0,0,0),th.c("danger"),2,4),

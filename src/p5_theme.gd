@@ -120,6 +120,9 @@ func make_theme()->Theme:
 			["InfoCard",box(c("soft"),c("line"),1,8,Vector4(16,10,16,10))],
 			["MapCard",box(c("panel"),c("line"),1,10,Vector4(16,10,16,10))]]:
 		t.set_type_variation(v[0],"PanelContainer");t.set_stylebox("panel",v[0],v[1])
+	# Compact-layout status strip pinned to the window bottom: panel colour, top rule only.
+	var strip:=box(c("panel"),c("line"),0,0,Vector4(16,4,16,4));strip.border_width_top=1
+	t.set_type_variation("StatusStrip","PanelContainer");t.set_stylebox("panel","StatusStrip",strip)
 	t.set_stylebox("panel","PopupPanel",box(c("panel"),c("line"),1,10,Vector4(16,16,16,16)))
 	# Square: the content viewport's corners would otherwise show its clear colour; the
 	# embedded frame below provides the rounded outline.
