@@ -1,0 +1,25 @@
+# E1-07 environment notes
+system date before first E1-07 run: 2026-10-12 20:13:48 CST
+system date after last E1-07 run:  2026-10-12 20:17:56 CST
+system clock/time zone never modified; test clock = p5_main.clock_source (instance var, set before add_child -> _ready), same seam as tests/p5_theme_runner.gd:43-45
+systemsetup/date commands not used. sntp/ntp untouched.
+
+# default user dir listing before (ls -la):
+total 16
+drwxr-xr-x@   7 guoyong  staff   224 Oct 12 18:55 .
+drwx------+ 103 guoyong  staff  3296 Oct  9 12:22 ..
+-rw-r--r--@   1 guoyong  staff  1570 Oct 10 14:50 backup.json
+drwxr-xr-x@   7 guoyong  staff   224 Oct 12 19:09 logs
+drwxr-xr-x@   2 guoyong  staff    64 Oct  9 12:24 objectdb_snapshots
+-rw-r--r--@   1 guoyong  staff  1575 Oct 10 14:50 save.json
+drwxr-xr-x@  16 guoyong  staff   512 Oct  9 12:22 shader_cache
+
+# default user dir listing after:
+total 16
+drwxr-xr-x@   7 guoyong  staff   224 Oct 12 18:55 .
+drwx------+ 103 guoyong  staff  3296 Oct  9 12:22 ..
+-rw-r--r--@   1 guoyong  staff  1570 Oct 10 14:50 backup.json
+drwxr-xr-x@   7 guoyong  staff   224 Oct 12 19:09 logs
+drwxr-xr-x@   2 guoyong  staff    64 Oct  9 12:24 objectdb_snapshots
+-rw-r--r--@   1 guoyong  staff  1575 Oct 10 14:50 save.json
+drwxr-xr-x@  16 guoyong  staff   512 Oct  9 12:22 shader_cache

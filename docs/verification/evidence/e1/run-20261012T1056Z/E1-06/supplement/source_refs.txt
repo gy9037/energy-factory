@@ -1,0 +1,42 @@
+# grep -n "InfoCard\|MutedLabel" src/*.gd @ f4e899a
+src/p5_main.gd:162:	_label(row,"MutedLabel","金币");coins_label=_label(row,"BalanceLabel","")
+src/p5_main.gd:163:	_label(row,"MutedLabel","研究点");research_label=_label(row,"PanelTitle","")
+src/p5_main.gd:164:	round_label=_label(row,"MutedLabel","")
+src/p5_main.gd:191:	detail.state=_label(v,"MutedLabel","");detail.state.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+src/p5_main.gd:243:	save_label=_label(footer,"BgMutedLabel","")
+src/p5_main.gd:244:	notice=_label(footer,"BgMutedLabel","");notice.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+src/p5_main.gd:258:	var card:=PanelContainer.new();card.theme_type_variation="InfoCard";card.custom_minimum_size=Vector2(420,0);busy.add_child(card)
+src/p5_main.gd:694:	alert_box.theme_type_variation="DangerCard" if danger else ("WarnCard" if not mine.is_empty() else "InfoCard")
+src/p5_main.gd:748:		save_label.theme_type_variation="BgMutedLabel";save_btn.text="保存"
+src/p5_region.gd:35:		var s:=Label.new();s.theme_type_variation="MutedLabel";col.add_child(s)
+src/p5_theme.gd:107:	for v in [["TitleLabel",FONT.title],["PanelTitle",FONT.panelTitle],["AuxLabel",FONT.aux],["BalanceLabel",FONT.balance],["MutedLabel",FONT.aux],["BgMutedLabel",FONT.aux],["WarnTitle",FONT.alert],["DangerTitle",FONT.alert],["AccentLabel",FONT.aux]]:
+src/p5_theme.gd:109:	t.set_color("font_color","MutedLabel",c("muted"))
+src/p5_theme.gd:110:	t.set_color("font_color","BgMutedLabel",c("mutedOnBg"))
+src/p5_theme.gd:120:			["InfoCard",box(c("soft"),c("line"),1,8,Vector4(16,10,16,10))],
+
+# p5_main.gd:255-262 (_build_busy)
+func _build_busy()->void:
+	busy=CenterContainer.new();busy.name="Settlement";busy.mouse_filter=Control.MOUSE_FILTER_STOP
+	busy.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);add_child(busy)
+	var card:=PanelContainer.new();card.theme_type_variation="InfoCard";card.custom_minimum_size=Vector2(420,0);busy.add_child(card)
+	var v:=VBoxContainer.new();v.add_theme_constant_override("separation",8);card.add_child(v)
+	_label(v,"PanelTitle","正在结算离线进度")
+	busy_text=_label(v,"AuxLabel","");busy_bar=_bar(v)
+	busy.visible=false
+
+# p5_main.gd:222-225 + 694 (AlertCard)
+	alert_box=PanelContainer.new();alert_box.name="AlertCard";alert_box.theme_type_variation="WarnCard";side.add_child(alert_box)
+	var av:=VBoxContainer.new();av.add_theme_constant_override("separation",4);alert_box.add_child(av)
+	alert_title=_label(av,"WarnTitle","");alert_title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	alert_text=_label(av,"AuxLabel","");alert_text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	alert_box.theme_type_variation="DangerCard" if danger else ("WarnCard" if not mine.is_empty() else "InfoCard")
+	alert_title.theme_type_variation="DangerTitle" if danger else "WarnTitle"
+
+# p5_field_map.gd:79 valid frame
+		"valid":_frame(Color(soft,.3),Color(accent,.8),1,6),
+
+# p5_main.gd:426-427,594 flash 4000ms real-clock expiry
+func flash(text:String)->void:
+	flash_text=text;flash_until=Time.get_ticks_msec()+4000;sig="";refresh()
+	if flash_text!="" and Time.get_ticks_msec()>flash_until:flash_text=""
+f4e899a19c8361d9425e47769de96eb88eb8532a

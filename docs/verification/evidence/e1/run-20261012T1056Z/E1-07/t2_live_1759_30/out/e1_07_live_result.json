@@ -1,0 +1,86 @@
+{
+	"case": "E1-07",
+	"fails": 0,
+	"fixture": {},
+	"phase": "live",
+	"record": {
+		"at_ready": {
+			"fake": "17:59:30",
+			"mode": "day",
+			"next_check_in_ms": 59806,
+			"pref": "auto",
+			"real_hour": 20,
+			"real_local": "2026-10-12 20:15:37"
+		},
+		"focus": {
+			"after_focus_in": {
+				"btn": "主题：自动（白天）",
+				"fake": "06:30:00",
+				"foreground": true,
+				"mode": "day",
+				"next_check_in_ms": 59990,
+				"pref": "auto"
+			},
+			"background": {
+				"btn": "主题：自动（夜晚）",
+				"fake": "06:30:00",
+				"foreground": false,
+				"mode": "night",
+				"next_check_in_ms": -251,
+				"pref": "auto"
+			}
+		},
+		"live_flip": {
+			"fake_crossed_1800_at_real_ms": 29263,
+			"flip": {
+				"fake": "18:00:30",
+				"fake_sec": 64830,
+				"real_ms_since_start": 59753,
+				"theme": {
+					"btn": "主题：自动（夜晚）",
+					"fake": "18:00:30",
+					"foreground": true,
+					"mode": "night",
+					"next_check_in_ms": 59976,
+					"pref": "auto"
+				}
+			},
+			"real_elapsed_s": 59.753,
+			"ticks_delta": 60
+		},
+		"live_start": {
+			"theme": {
+				"btn": "主题：自动（白天）",
+				"fake": "17:59:30",
+				"foreground": true,
+				"mode": "day",
+				"next_check_in_ms": 59722,
+				"pref": "auto"
+			},
+			"ticks": 0
+		},
+		"pause": {
+			"after_resume": {
+				"btn": "主题：自动（夜晚）",
+				"fake": "19:00:00",
+				"foreground": true,
+				"mode": "night",
+				"next_check_in_ms": 59986,
+				"pref": "auto"
+			},
+			"paused": {
+				"btn": "主题：自动（白天）",
+				"fake": "19:00:00",
+				"foreground": false,
+				"mode": "day",
+				"next_check_in_ms": -243,
+				"pref": "auto"
+			}
+		}
+	},
+	"steps": [],
+	"window": [
+		1280,
+		720
+	]
+}

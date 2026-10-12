@@ -1,0 +1,7361 @@
+{
+	"case": "E1-05",
+	"content_scale": 1.0,
+	"fails": 0,
+	"fixture": {
+		"0": {
+			"checkpoint": true,
+			"desc": {
+				"game.core.coins": 50000000,
+				"game.core.research": 5000000
+			},
+			"revision": 2,
+			"save_sha": "e06f4c1475ab5c9102c80366b0df3aedc8d8fb8722431d9214cc65a4a41950cb",
+			"ticks": 0
+		},
+		"1": {
+			"checkpoint": true,
+			"desc": {
+				"g1@A3": "normal_expired dur 0",
+				"g1@D3": "heat_broken dur 0 heat 70000",
+				"g2@C1": "heat 70000"
+			},
+			"revision": 16,
+			"save_sha": "dcd236e44354c46447af6420960cc97b0c4cbe984fdbac2ef2c23d92b51ca4f7",
+			"ticks": 0
+		}
+	},
+	"record": {
+		"analysis": {
+			"english_product": [
+				{
+					"cat": "product",
+					"text": "建造基础机组：B1 · 此格已有设备 · 右键或 Esc 取消",
+					"where": [
+						"build_hint_occupied/@Label@72"
+					],
+					"words": [
+						"Esc"
+					]
+				},
+				{
+					"cat": "product",
+					"text": "建造基础机组：F1 · 建造基础机组 100.00 金币 · 右键或 Esc 取消",
+					"where": [
+						"build_hint_ok/@Label@72"
+					],
+					"words": [
+						"Esc"
+					]
+				},
+				{
+					"cat": "product",
+					"text": "此文件不包含尚未保存的内存进度。\n/tmp/e1-run-20261012T1056Z/E1-05/t2_font_run1/e1_05_export.json",
+					"where": [
+						"info_export/@Label@253"
+					],
+					"words": [
+						"tmp",
+						"run",
+						"font_run",
+						"export",
+						"json"
+					]
+				},
+				{
+					"cat": "product",
+					"text": "导入JSON无效",
+					"where": [
+						"import_err_not_json/@Label@253"
+					],
+					"words": [
+						"JSON"
+					]
+				},
+				{
+					"cat": "product",
+					"text": "导入payload无效",
+					"where": [
+						"import_err_payload_json/@Label@253"
+					],
+					"words": [
+						"payload"
+					]
+				},
+				{
+					"cat": "product",
+					"text": "尚未保存：Injected write failure.",
+					"where": [
+						"halted_write/@Label@72",
+						"after_retry/@Label@72"
+					],
+					"words": [
+						"Injected",
+						"write",
+						"failure"
+					]
+				}
+			],
+			"english_runtime": [
+				{
+					"cat": "os_window_title",
+					"text": "Energy Factory P4",
+					"where": [
+						"region/root:title",
+						"field_empty/root:title",
+						"detail_A1/root:title",
+						"detail_B1/root:title",
+						"detail_C1/root:title"
+					],
+					"words": [
+						"Energy",
+						"Factory"
+					]
+				},
+				{
+					"cat": "product",
+					"text": "建造基础机组：B1 · 此格已有设备 · 右键或 Esc 取消",
+					"where": [
+						"build_hint_occupied/@Label@72"
+					],
+					"words": [
+						"Esc"
+					]
+				},
+				{
+					"cat": "product",
+					"text": "建造基础机组：F1 · 建造基础机组 100.00 金币 · 右键或 Esc 取消",
+					"where": [
+						"build_hint_ok/@Label@72"
+					],
+					"words": [
+						"Esc"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "Go to previous folder.",
+					"where": [
+						"picker_export/@Button@114:tooltip",
+						"picker_import/@Button@114:tooltip"
+					],
+					"words": [
+						"previous",
+						"folder"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "Go to next folder.",
+					"where": [
+						"picker_export/@Button@115:tooltip",
+						"picker_import/@Button@115:tooltip"
+					],
+					"words": [
+						"next",
+						"folder"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "Go to parent folder.",
+					"where": [
+						"picker_export/@Button@116:tooltip",
+						"picker_import/@Button@116:tooltip"
+					],
+					"words": [
+						"parent",
+						"folder"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "Path:",
+					"where": [
+						"picker_export/@Label@117",
+						"picker_import/@Label@117"
+					],
+					"words": [
+						"Path"
+					]
+				},
+				{
+					"cat": "os_path",
+					"text": "/Users/guoyong",
+					"where": [
+						"picker_export/@LineEdit@130:text",
+						"picker_import/@LineEdit@130:text"
+					],
+					"words": [
+						"Users",
+						"guoyong"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "Refresh files.",
+					"where": [
+						"picker_export/@Button@132:tooltip",
+						"picker_import/@Button@132:tooltip"
+					],
+					"words": [
+						"Refresh",
+						"files"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "(Un)favorite current folder.",
+					"where": [
+						"picker_export/@Button@133:tooltip",
+						"picker_import/@Button@133:tooltip"
+					],
+					"words": [
+						"favorite",
+						"current",
+						"folder"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "Create a new folder.",
+					"where": [
+						"picker_export/@Button@136:tooltip"
+					],
+					"words": [
+						"Create",
+						"new",
+						"folder"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "Favorites:",
+					"where": [
+						"picker_export/@Label@143",
+						"picker_import/@Label@143"
+					],
+					"words": [
+						"Favorites"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "Recent:",
+					"where": [
+						"picker_export/@Label@150",
+						"picker_import/@Label@150"
+					],
+					"words": [
+						"Recent"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "Directories & Files:",
+					"where": [
+						"picker_export/@Label@156",
+						"picker_import/@Label@156"
+					],
+					"words": [
+						"Directories",
+						"Files"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "Toggle the visibility of hidden files.",
+					"where": [
+						"picker_export/@Button@157:tooltip",
+						"picker_import/@Button@157:tooltip"
+					],
+					"words": [
+						"Toggle",
+						"the",
+						"visibility",
+						"hidden",
+						"files"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "View items as a grid of thumbnails.",
+					"where": [
+						"picker_export/@Button@160:tooltip",
+						"picker_import/@Button@160:tooltip"
+					],
+					"words": [
+						"View",
+						"items",
+						"grid",
+						"thumbnails"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "View items as a list.",
+					"where": [
+						"picker_export/@Button@161:tooltip",
+						"picker_import/@Button@161:tooltip"
+					],
+					"words": [
+						"View",
+						"items",
+						"list"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "Toggle the visibility of the filter for file names.",
+					"where": [
+						"picker_export/@Button@163:tooltip",
+						"picker_import/@Button@163:tooltip"
+					],
+					"words": [
+						"Toggle",
+						"the",
+						"visibility",
+						"the",
+						"filter",
+						"for",
+						"file",
+						"names"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "Sort files",
+					"where": [
+						"picker_export/@MenuButton@174:tooltip",
+						"picker_import/@MenuButton@174:tooltip"
+					],
+					"words": [
+						"Sort",
+						"files"
+					]
+				},
+				{
+					"cat": "os_file",
+					"text": "Applications",
+					"where": [
+						"picker_export/@ItemList@177:item",
+						"picker_import/@ItemList@177:item"
+					],
+					"words": [
+						"Applications"
+					]
+				},
+				{
+					"cat": "os_file",
+					"text": "Desktop",
+					"where": [
+						"picker_export/@ItemList@177:item",
+						"picker_import/@ItemList@177:item"
+					],
+					"words": [
+						"Desktop"
+					]
+				},
+				{
+					"cat": "os_file",
+					"text": "Documents",
+					"where": [
+						"picker_export/@ItemList@177:item",
+						"picker_import/@ItemList@177:item"
+					],
+					"words": [
+						"Documents"
+					]
+				},
+				{
+					"cat": "os_file",
+					"text": "Downloads",
+					"where": [
+						"picker_export/@ItemList@177:item",
+						"picker_import/@ItemList@177:item"
+					],
+					"words": [
+						"Downloads"
+					]
+				},
+				{
+					"cat": "os_file",
+					"text": "flutter",
+					"where": [
+						"picker_export/@ItemList@177:item",
+						"picker_import/@ItemList@177:item"
+					],
+					"words": [
+						"flutter"
+					]
+				},
+				{
+					"cat": "os_file",
+					"text": "Movies",
+					"where": [
+						"picker_export/@ItemList@177:item",
+						"picker_import/@ItemList@177:item"
+					],
+					"words": [
+						"Movies"
+					]
+				},
+				{
+					"cat": "os_file",
+					"text": "Music",
+					"where": [
+						"picker_export/@ItemList@177:item",
+						"picker_import/@ItemList@177:item"
+					],
+					"words": [
+						"Music"
+					]
+				},
+				{
+					"cat": "os_file",
+					"text": "Obsidian",
+					"where": [
+						"picker_export/@ItemList@177:item",
+						"picker_import/@ItemList@177:item"
+					],
+					"words": [
+						"Obsidian"
+					]
+				},
+				{
+					"cat": "os_file",
+					"text": "orca",
+					"where": [
+						"picker_export/@ItemList@177:item",
+						"picker_import/@ItemList@177:item"
+					],
+					"words": [
+						"orca"
+					]
+				},
+				{
+					"cat": "os_file",
+					"text": "Pictures",
+					"where": [
+						"picker_export/@ItemList@177:item",
+						"picker_import/@ItemList@177:item"
+					],
+					"words": [
+						"Pictures"
+					]
+				},
+				{
+					"cat": "os_file",
+					"text": "Public",
+					"where": [
+						"picker_export/@ItemList@177:item",
+						"picker_import/@ItemList@177:item"
+					],
+					"words": [
+						"Public"
+					]
+				},
+				{
+					"cat": "os_file",
+					"text": "ssl",
+					"where": [
+						"picker_export/@ItemList@177:item",
+						"picker_import/@ItemList@177:item"
+					],
+					"words": [
+						"ssl"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "File:",
+					"where": [
+						"picker_export/@Label@183",
+						"picker_import/@Label@183"
+					],
+					"words": [
+						"File"
+					]
+				},
+				{
+					"cat": "engine_filedialog",
+					"text": "能源工厂存档 (*.json)",
+					"where": [
+						"picker_export/@OptionButton@195",
+						"picker_export/@OptionButton@195:opt",
+						"picker_import/@OptionButton@195",
+						"picker_import/@OptionButton@195:opt"
+					],
+					"words": [
+						"json"
+					]
+				},
+				{
+					"cat": "product",
+					"text": "此文件不包含尚未保存的内存进度。\n/tmp/e1-run-20261012T1056Z/E1-05/t2_font_run1/e1_05_export.json",
+					"where": [
+						"info_export/@Label@253"
+					],
+					"words": [
+						"tmp",
+						"run",
+						"font_run",
+						"export",
+						"json"
+					]
+				},
+				{
+					"cat": "product",
+					"text": "导入JSON无效",
+					"where": [
+						"import_err_not_json/@Label@253"
+					],
+					"words": [
+						"JSON"
+					]
+				},
+				{
+					"cat": "product",
+					"text": "导入payload无效",
+					"where": [
+						"import_err_payload_json/@Label@253"
+					],
+					"words": [
+						"payload"
+					]
+				},
+				{
+					"cat": "product",
+					"text": "尚未保存：Injected write failure.",
+					"where": [
+						"halted_write/@Label@72",
+						"after_retry/@Label@72"
+					],
+					"words": [
+						"Injected",
+						"write",
+						"failure"
+					]
+				}
+			],
+			"font_hits": {
+				"Lucida Grande Regular [fallback]|punct_other": 2,
+				"Open Sans SemiBold SemiBold [primary]|ascii": 1612,
+				"Open Sans SemiBold SemiBold [primary]|punct_other": 122,
+				"PingFang HK Regular [fallback]|cjk": 1798,
+				"PingFang HK Regular [fallback]|punct_other": 4,
+				"static:Lucida Grande Regular [fallback]|punct_other": 1,
+				"static:Open Sans SemiBold SemiBold [primary]|ascii": 895,
+				"static:Open Sans SemiBold SemiBold [primary]|punct_other": 44,
+				"static:PingFang HK Regular [fallback]|cjk": 2007,
+				"static:PingFang HK Regular [fallback]|punct_other": 2
+			},
+			"internal_id_runtime": [],
+			"missing_runtime": [],
+			"missing_static": [],
+			"runtime_strings": 262,
+			"static_strings": 302
+		},
+		"font_config": {
+			"allow_system_fallback": true,
+			"custom_font_setting": "",
+			"custom_theme_setting": "",
+			"fallback_font_class": "FontFile",
+			"fallback_font_name": "Open Sans SemiBold",
+			"fallback_font_path": "",
+			"fallback_font_style": "SemiBold",
+			"fallbacks": 0,
+			"label_font_name": "Open Sans SemiBold",
+			"label_font_rids": 1,
+			"label_font_same_as_fallback": true,
+			"locale": "zh_CN",
+			"project_name": "Energy Factory P4",
+			"text_server": "ICU / HarfBuzz / Graphite (Built-in)",
+			"window_title": "Energy Factory P4"
+		},
+		"halted": {
+			"flash": "尚未保存：Injected write failure.",
+			"halted": true,
+			"message": "尚未保存：Injected write failure.",
+			"notice": "",
+			"save_label": "尚未保存 · 经营已暂停"
+		},
+		"import_errors": {
+			"checksum": {
+				"text": "导入校验和错误",
+				"title": "导入失败",
+				"visible": true
+			},
+			"format": {
+				"text": "导入格式或规则版本不支持",
+				"title": "导入失败",
+				"visible": true
+			},
+			"not_json": {
+				"text": "导入JSON无效",
+				"title": "导入失败",
+				"visible": true
+			},
+			"payload_json": {
+				"text": "导入payload无效",
+				"title": "导入失败",
+				"visible": true
+			},
+			"schema": {
+				"text": "导入存档版本不支持",
+				"title": "导入失败",
+				"visible": true
+			},
+			"state": {
+				"text": "导入状态校验失败",
+				"title": "导入失败",
+				"visible": true
+			},
+			"structure": {
+				"text": "导入包结构无效",
+				"title": "导入失败",
+				"visible": true
+			},
+			"too_big": {
+				"text": "无法读取所选文件，或文件超过 64 KB。",
+				"title": "导入失败",
+				"visible": true
+			}
+		},
+		"runtime": [
+			{
+				"cat": "os_window_title",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 17
+				},
+				"missing": [],
+				"size": 16,
+				"text": "Energy Factory P4",
+				"where": [
+					"region/root:title",
+					"field_empty/root:title",
+					"detail_A1/root:title",
+					"detail_B1/root:title",
+					"detail_C1/root:title"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 18,
+				"text": "场地 A",
+				"where": [
+					"region/@Label@6"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"size": 12,
+				"text": "6 × 4 · 已启用",
+				"where": [
+					"region/@Label@7"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 12,
+				"text": "设备 0 · 告警 0",
+				"where": [
+					"region/@Label@8"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "进入场地",
+				"where": [
+					"region/@Button@9"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 18,
+				"text": "场地 B",
+				"where": [
+					"region/@Label@12"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"size": 12,
+				"text": "6 × 6 · 未解锁",
+				"where": [
+					"region/@Label@13"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 12,
+				"text": "需研究场地B科技",
+				"where": [
+					"region/@Label@14",
+					"region/@Button@15:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "启用场地 B",
+				"where": [
+					"region/@Button@15"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 15,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 12,
+				"text": "已保存 · 第 1 版 · 19:53:25",
+				"where": [
+					"region/@Label@73",
+					"field_empty/@Label@73"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 12,
+				"text": "主题：白天",
+				"where": [
+					"region/ThemeButton",
+					"field_empty/ThemeButton",
+					"detail_A1/ThemeButton",
+					"detail_B1/ThemeButton",
+					"detail_C1/ThemeButton"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 19,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 35
+				},
+				"missing": [],
+				"size": 12,
+				"text": "切换 自动 / 白天 / 夜晚，只在本次运行有效。自动：本机时间 06:00–18:00 为白天，其余为夜晚。",
+				"where": [
+					"region/ThemeButton:tooltip",
+					"field_empty/ThemeButton:tooltip",
+					"detail_A1/ThemeButton:tooltip",
+					"detail_B1/ThemeButton:tooltip",
+					"detail_C1/ThemeButton:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 12,
+				"text": "动效：开",
+				"where": [
+					"region/MotionButton",
+					"field_empty/MotionButton",
+					"detail_A1/MotionButton",
+					"detail_B1/MotionButton",
+					"detail_C1/MotionButton"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 16
+				},
+				"missing": [],
+				"size": 12,
+				"text": "仅本次运行有效，不写入存档或配置",
+				"where": [
+					"region/MotionButton:tooltip",
+					"field_empty/MotionButton:tooltip",
+					"detail_A1/MotionButton:tooltip",
+					"detail_B1/MotionButton:tooltip",
+					"detail_C1/MotionButton:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 12,
+				"text": "保存",
+				"where": [
+					"region/@Button@77",
+					"field_empty/@Button@77",
+					"detail_A1/@Button@77",
+					"detail_B1/@Button@77",
+					"detail_C1/@Button@77"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 12,
+				"text": "导出存档…",
+				"where": [
+					"region/@Button@78",
+					"field_empty/@Button@78",
+					"detail_A1/@Button@78",
+					"detail_B1/@Button@78",
+					"detail_C1/@Button@78"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 12,
+				"text": "导入存档…",
+				"where": [
+					"region/@Button@79",
+					"field_empty/@Button@79",
+					"detail_A1/@Button@79",
+					"detail_B1/@Button@79",
+					"detail_C1/@Button@79"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 12,
+				"text": "重开本轮…",
+				"where": [
+					"region/@Button@80",
+					"field_empty/@Button@80",
+					"detail_A1/@Button@80",
+					"detail_B1/@Button@80",
+					"detail_C1/@Button@80"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 12,
+				"text": "保存并退出",
+				"where": [
+					"region/@Button@81",
+					"field_empty/@Button@81",
+					"detail_A1/@Button@81",
+					"detail_B1/@Button@81",
+					"detail_C1/@Button@81"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 24,
+				"text": "区域选择",
+				"where": [
+					"region/@Label@84"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 12,
+				"text": "金币",
+				"where": [
+					"region/@Label@86",
+					"field_empty/@Label@86",
+					"detail_A1/@Label@86",
+					"detail_B1/@Label@86",
+					"detail_C1/@Label@86"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6
+				},
+				"missing": [],
+				"size": 24,
+				"text": "500.00",
+				"where": [
+					"region/@Label@87",
+					"field_empty/@Label@87"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"size": 12,
+				"text": "研究点",
+				"where": [
+					"region/@Label@88",
+					"field_empty/@Label@88",
+					"detail_A1/@Label@88",
+					"detail_B1/@Label@88",
+					"detail_C1/@Label@88"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4
+				},
+				"missing": [],
+				"size": 18,
+				"text": "0.00",
+				"where": [
+					"region/@Label@89",
+					"field_empty/@Label@89",
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 3,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 12,
+				"text": "第 1 轮",
+				"where": [
+					"region/@Label@90",
+					"field_empty/@Label@90",
+					"detail_A1/@Label@90",
+					"detail_B1/@Label@90",
+					"detail_C1/@Label@90"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "A1 · 空位",
+				"where": [
+					"field_empty/Cell_0_0:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "B1 · 空位",
+				"where": [
+					"field_empty/Cell_1_0:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "C1 · 空位",
+				"where": [
+					"field_empty/Cell_2_0:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "D1 · 空位",
+				"where": [
+					"field_empty/Cell_3_0:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "E1 · 需扩建场地A后可建",
+				"where": [
+					"field_empty/Cell_4_0:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "F1 · 需扩建场地A后可建",
+				"where": [
+					"field_empty/Cell_5_0:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "A2 · 空位",
+				"where": [
+					"field_empty/Cell_0_1:tooltip",
+					"detail_A1/Cell_0_1:tooltip",
+					"detail_B1/Cell_0_1:tooltip",
+					"detail_C1/Cell_0_1:tooltip",
+					"detail_B2/Cell_0_1:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "B2 · 空位",
+				"where": [
+					"field_empty/Cell_1_1:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "C2 · 空位",
+				"where": [
+					"field_empty/Cell_2_1:tooltip",
+					"detail_A1/Cell_2_1:tooltip",
+					"detail_B1/Cell_2_1:tooltip",
+					"detail_C1/Cell_2_1:tooltip",
+					"detail_B2/Cell_2_1:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "D2 · 空位",
+				"where": [
+					"field_empty/Cell_3_1:tooltip",
+					"detail_A1/Cell_3_1:tooltip",
+					"detail_B1/Cell_3_1:tooltip",
+					"detail_C1/Cell_3_1:tooltip",
+					"detail_B2/Cell_3_1:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "E2 · 需扩建场地A后可建",
+				"where": [
+					"field_empty/Cell_4_1:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "F2 · 需扩建场地A后可建",
+				"where": [
+					"field_empty/Cell_5_1:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "A3 · 空位",
+				"where": [
+					"field_empty/Cell_0_2:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "B3 · 空位",
+				"where": [
+					"field_empty/Cell_1_2:tooltip",
+					"detail_A1/Cell_1_2:tooltip",
+					"detail_B1/Cell_1_2:tooltip",
+					"detail_C1/Cell_1_2:tooltip",
+					"detail_B2/Cell_1_2:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "C3 · 空位",
+				"where": [
+					"field_empty/Cell_2_2:tooltip",
+					"detail_A1/Cell_2_2:tooltip",
+					"detail_B1/Cell_2_2:tooltip",
+					"detail_C1/Cell_2_2:tooltip",
+					"detail_B2/Cell_2_2:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "D3 · 空位",
+				"where": [
+					"field_empty/Cell_3_2:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "E3 · 需扩建场地A后可建",
+				"where": [
+					"field_empty/Cell_4_2:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "F3 · 需扩建场地A后可建",
+				"where": [
+					"field_empty/Cell_5_2:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "A4 · 空位",
+				"where": [
+					"field_empty/Cell_0_3:tooltip",
+					"detail_A1/Cell_0_3:tooltip",
+					"detail_B1/Cell_0_3:tooltip",
+					"detail_C1/Cell_0_3:tooltip",
+					"detail_B2/Cell_0_3:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "B4 · 空位",
+				"where": [
+					"field_empty/Cell_1_3:tooltip",
+					"detail_A1/Cell_1_3:tooltip",
+					"detail_B1/Cell_1_3:tooltip",
+					"detail_C1/Cell_1_3:tooltip",
+					"detail_B2/Cell_1_3:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "C4 · 空位",
+				"where": [
+					"field_empty/Cell_2_3:tooltip",
+					"detail_A1/Cell_2_3:tooltip",
+					"detail_B1/Cell_2_3:tooltip",
+					"detail_C1/Cell_2_3:tooltip",
+					"detail_B2/Cell_2_3:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "D4 · 空位",
+				"where": [
+					"field_empty/Cell_3_3:tooltip",
+					"detail_A1/Cell_3_3:tooltip",
+					"detail_B1/Cell_3_3:tooltip",
+					"detail_C1/Cell_3_3:tooltip",
+					"detail_B2/Cell_3_3:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "E4 · 需扩建场地A后可建",
+				"where": [
+					"field_empty/Cell_4_3:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "F4 · 需扩建场地A后可建",
+				"where": [
+					"field_empty/Cell_5_3:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "设备",
+				"where": [
+					"field_empty/Tab_device",
+					"detail_A1/Tab_device",
+					"detail_B1/Tab_device",
+					"detail_C1/Tab_device",
+					"detail_B2/Tab_device"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "运营与研究",
+				"where": [
+					"field_empty/Tab_ops",
+					"detail_A1/Tab_ops",
+					"detail_B1/Tab_ops",
+					"detail_C1/Tab_ops",
+					"detail_B2/Tab_ops"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 18,
+				"text": "选中设备",
+				"where": [
+					"field_empty/@Label@27",
+					"detail_A1/@Label@27",
+					"detail_B1/@Label@27",
+					"detail_C1/@Label@27",
+					"detail_B2/@Label@27"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 17
+				},
+				"missing": [],
+				"size": 14,
+				"text": "未选择设备 · 点击地图上的设备查看详情",
+				"where": [
+					"field_empty/@Label@28"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "基础机组",
+				"where": [
+					"field_empty/Build_g1",
+					"detail_A1/Build_g1",
+					"detail_B1/Build_g1",
+					"detail_C1/Build_g1",
+					"detail_B2/Build_g1"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "建造基础机组 · 100.00 金币",
+				"where": [
+					"field_empty/Build_g1:tooltip",
+					"detail_A1/Build_g1:tooltip",
+					"detail_B1/Build_g1:tooltip",
+					"detail_C1/Build_g1:tooltip",
+					"detail_B2/Build_g1:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "高载机组",
+				"where": [
+					"field_empty/Build_g2",
+					"detail_A1/Build_g2",
+					"detail_B1/Build_g2",
+					"detail_C1/Build_g2",
+					"detail_B2/Build_g2"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "建造高载机组 · 350.00 金币",
+				"where": [
+					"field_empty/Build_g2:tooltip",
+					"detail_A1/Build_g2:tooltip",
+					"detail_B1/Build_g2:tooltip",
+					"detail_C1/Build_g2:tooltip",
+					"detail_B2/Build_g2:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "散热单元",
+				"where": [
+					"field_empty/Build_cooler",
+					"detail_A1/Build_cooler",
+					"detail_B1/Build_cooler",
+					"detail_C1/Build_cooler",
+					"detail_B2/Build_cooler"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 8,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "建造散热单元 · 80.00 金币",
+				"where": [
+					"field_empty/Build_cooler:tooltip",
+					"detail_A1/Build_cooler:tooltip",
+					"detail_B1/Build_cooler:tooltip",
+					"detail_C1/Build_cooler:tooltip",
+					"detail_B2/Build_cooler:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"size": 14,
+				"text": "售电站",
+				"where": [
+					"field_empty/Build_seller",
+					"detail_A1/Build_seller",
+					"detail_B1/Build_seller",
+					"detail_C1/Build_seller",
+					"detail_B2/Build_seller"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "建造售电站 · 100.00 金币",
+				"where": [
+					"field_empty/Build_seller:tooltip",
+					"detail_A1/Build_seller:tooltip",
+					"detail_B1/Build_seller:tooltip",
+					"detail_C1/Build_seller:tooltip",
+					"detail_B2/Build_seller:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"size": 14,
+				"text": "储能柜",
+				"where": [
+					"field_empty/Build_battery",
+					"detail_A1/Build_battery",
+					"detail_B1/Build_battery",
+					"detail_C1/Build_battery",
+					"detail_B2/Build_battery"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "建造储能柜 · 150.00 金币",
+				"where": [
+					"field_empty/Build_battery:tooltip",
+					"detail_A1/Build_battery:tooltip",
+					"detail_B1/Build_battery:tooltip",
+					"detail_C1/Build_battery:tooltip",
+					"detail_B2/Build_battery:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"size": 14,
+				"text": "研究室",
+				"where": [
+					"field_empty/Build_lab",
+					"detail_A1/Build_lab",
+					"detail_B1/Build_lab",
+					"detail_C1/Build_lab",
+					"detail_B2/Build_lab"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "建造研究室 · 150.00 金币",
+				"where": [
+					"field_empty/Build_lab:tooltip",
+					"detail_A1/Build_lab:tooltip",
+					"detail_B1/Build_lab:tooltip",
+					"detail_C1/Build_lab:tooltip",
+					"detail_B2/Build_lab:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 22
+				},
+				"missing": [],
+				"size": 12,
+				"text": "选择建筑类型后点击空格建造；点击设备查看详情",
+				"where": [
+					"field_empty/@Label@72",
+					"detail_A1/@Label@72",
+					"detail_B1/@Label@72",
+					"detail_C1/@Label@72",
+					"detail_B2/@Label@72"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 18,
+				"text": "‹ 区域选择",
+				"where": [
+					"field_empty/BackButton",
+					"detail_A1/BackButton",
+					"detail_B1/BackButton",
+					"detail_C1/BackButton",
+					"detail_B2/BackButton"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 24,
+				"text": "/ 场地 A",
+				"where": [
+					"field_empty/@Label@84",
+					"detail_A1/@Label@84",
+					"detail_B1/@Label@84",
+					"detail_C1/@Label@84",
+					"detail_B2/@Label@84"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1
+				},
+				"missing": [],
+				"size": 12,
+				"text": "A",
+				"where": [
+					"field_empty/map:col",
+					"detail_A1/map:col",
+					"detail_B1/map:col",
+					"detail_C1/map:col",
+					"detail_B2/map:col"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1
+				},
+				"missing": [],
+				"size": 12,
+				"text": "B",
+				"where": [
+					"field_empty/map:col",
+					"detail_A1/map:col",
+					"detail_B1/map:col",
+					"detail_C1/map:col",
+					"detail_B2/map:col"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1
+				},
+				"missing": [],
+				"size": 12,
+				"text": "C",
+				"where": [
+					"field_empty/map:col",
+					"detail_A1/map:col",
+					"detail_B1/map:col",
+					"detail_C1/map:col",
+					"detail_B2/map:col"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1
+				},
+				"missing": [],
+				"size": 12,
+				"text": "D",
+				"where": [
+					"field_empty/map:col",
+					"detail_A1/map:col",
+					"detail_B1/map:col",
+					"detail_C1/map:col",
+					"detail_B2/map:col"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1
+				},
+				"missing": [],
+				"size": 12,
+				"text": "E",
+				"where": [
+					"field_empty/map:col",
+					"detail_A1/map:col",
+					"detail_B1/map:col",
+					"detail_C1/map:col",
+					"detail_B2/map:col"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1
+				},
+				"missing": [],
+				"size": 12,
+				"text": "F",
+				"where": [
+					"field_empty/map:col",
+					"detail_A1/map:col",
+					"detail_B1/map:col",
+					"detail_C1/map:col",
+					"detail_B2/map:col"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"size": 12,
+				"text": "需扩建",
+				"where": [
+					"field_empty/map:tag"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 12,
+				"text": "300.00 金币",
+				"where": [
+					"field_empty/map:tag"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "A1 · 售电站 #1 · 自动运行",
+				"where": [
+					"detail_A1/Cell_0_0:tooltip",
+					"detail_B1/Cell_0_0:tooltip",
+					"detail_C1/Cell_0_0:tooltip",
+					"detail_B2/Cell_0_0:tooltip",
+					"detail_D1/Cell_0_0:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "B1 · 基础机组 #2 · 运行中",
+				"where": [
+					"detail_A1/Cell_1_0:tooltip",
+					"detail_B1/Cell_1_0:tooltip",
+					"detail_C1/Cell_1_0:tooltip",
+					"detail_B2/Cell_1_0:tooltip",
+					"detail_D1/Cell_1_0:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 11,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 3,
+					"PingFang HK Regular [fallback]|cjk": 15
+				},
+				"missing": [],
+				"size": 14,
+				"text": "C1 · 高载机组 #3 · 超温 · 仍在发电并快速损耗",
+				"where": [
+					"detail_A1/Cell_2_0:tooltip",
+					"detail_B1/Cell_2_0:tooltip",
+					"detail_C1/Cell_2_0:tooltip",
+					"detail_B2/Cell_2_0:tooltip",
+					"detail_D1/Cell_2_0:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "D1 · 储能柜 #5 · 自动运行",
+				"where": [
+					"detail_A1/Cell_3_0:tooltip",
+					"detail_B1/Cell_3_0:tooltip",
+					"detail_C1/Cell_3_0:tooltip",
+					"detail_B2/Cell_3_0:tooltip",
+					"detail_D1/Cell_3_0:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "E1 · 研究室 #6 · 自动运行",
+				"where": [
+					"detail_A1/Cell_4_0:tooltip",
+					"detail_B1/Cell_4_0:tooltip",
+					"detail_C1/Cell_4_0:tooltip",
+					"detail_B2/Cell_4_0:tooltip",
+					"detail_D1/Cell_4_0:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "F1 · 空位",
+				"where": [
+					"detail_A1/Cell_5_0:tooltip",
+					"detail_B1/Cell_5_0:tooltip",
+					"detail_C1/Cell_5_0:tooltip",
+					"detail_B2/Cell_5_0:tooltip",
+					"detail_D1/Cell_5_0:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "B2 · 散热单元 #4 · 自动运行",
+				"where": [
+					"detail_A1/Cell_1_1:tooltip",
+					"detail_B1/Cell_1_1:tooltip",
+					"detail_C1/Cell_1_1:tooltip",
+					"detail_B2/Cell_1_1:tooltip",
+					"detail_D1/Cell_1_1:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "E2 · 空位",
+				"where": [
+					"detail_A1/Cell_4_1:tooltip",
+					"detail_B1/Cell_4_1:tooltip",
+					"detail_C1/Cell_4_1:tooltip",
+					"detail_B2/Cell_4_1:tooltip",
+					"detail_D1/Cell_4_1:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "F2 · 空位",
+				"where": [
+					"detail_A1/Cell_5_1:tooltip",
+					"detail_B1/Cell_5_1:tooltip",
+					"detail_C1/Cell_5_1:tooltip",
+					"detail_B2/Cell_5_1:tooltip",
+					"detail_D1/Cell_5_1:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 11,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 3,
+					"PingFang HK Regular [fallback]|cjk": 13
+				},
+				"missing": [],
+				"size": 14,
+				"text": "A3 · 基础机组 #7 · 寿命耗尽 · 维修后恢复",
+				"where": [
+					"detail_A1/Cell_0_2:tooltip",
+					"detail_B1/Cell_0_2:tooltip",
+					"detail_C1/Cell_0_2:tooltip",
+					"detail_B2/Cell_0_2:tooltip",
+					"detail_D1/Cell_0_2:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 11,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 3,
+					"PingFang HK Regular [fallback]|cjk": 34
+				},
+				"missing": [],
+				"size": 14,
+				"text": "D3 · 基础机组 #8 · 热损坏 · 须手动确认维修\n残热超温：修好后若仍超温，耐久会继续下降",
+				"where": [
+					"detail_A1/Cell_3_2:tooltip",
+					"detail_B1/Cell_3_2:tooltip",
+					"detail_C1/Cell_3_2:tooltip",
+					"detail_B2/Cell_3_2:tooltip",
+					"detail_D1/Cell_3_2:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "E3 · 空位",
+				"where": [
+					"detail_A1/Cell_4_2:tooltip",
+					"detail_B1/Cell_4_2:tooltip",
+					"detail_C1/Cell_4_2:tooltip",
+					"detail_B2/Cell_4_2:tooltip",
+					"detail_D1/Cell_4_2:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "F3 · 空位",
+				"where": [
+					"detail_A1/Cell_5_2:tooltip",
+					"detail_B1/Cell_5_2:tooltip",
+					"detail_C1/Cell_5_2:tooltip",
+					"detail_B2/Cell_5_2:tooltip",
+					"detail_D1/Cell_5_2:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "E4 · 空位",
+				"where": [
+					"detail_A1/Cell_4_3:tooltip",
+					"detail_B1/Cell_4_3:tooltip",
+					"detail_C1/Cell_4_3:tooltip",
+					"detail_B2/Cell_4_3:tooltip",
+					"detail_D1/Cell_4_3:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "F4 · 基础机组 #9 · 运行中",
+				"where": [
+					"detail_A1/Cell_5_3:tooltip",
+					"detail_B1/Cell_5_3:tooltip",
+					"detail_C1/Cell_5_3:tooltip",
+					"detail_B2/Cell_5_3:tooltip",
+					"detail_D1/Cell_5_3:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "售电站 #1 · 场地A A1",
+				"where": [
+					"detail_A1/@Label@28"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 12,
+				"text": "自动运行",
+				"where": [
+					"detail_A1/@Label@29",
+					"detail_B2/@Label@29",
+					"detail_D1/@Label@29",
+					"detail_E1/@Label@29"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "移动",
+				"where": [
+					"detail_A1/@Button@42",
+					"detail_B1/@Button@42",
+					"detail_C1/@Button@42",
+					"detail_B2/@Button@42",
+					"detail_D1/@Button@42"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "拆除（退 10.00）",
+				"where": [
+					"detail_A1/@Button@43"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "升级售电站（200.00）",
+				"where": [
+					"detail_A1/@Button@45"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 24,
+					"PingFang HK Regular [fallback]|cjk": 108
+				},
+				"missing": [],
+				"size": 14,
+				"text": "热损坏：场地A D3 基础机组 须手动确认维修。\n超温：场地A C1 高载机组 仍在发电并快速消耗耐久；暂停后残热仍可能造成损坏。\n超温：场地A D3 基础机组 仍在发电并快速消耗耐久；暂停后残热仍可能造成损坏。\n寿命耗尽：场地A A3 基础机组 停止发电，维修后恢复。",
+				"where": [
+					"detail_A1/AlertCard:tooltip",
+					"detail_B1/AlertCard:tooltip",
+					"detail_C1/AlertCard:tooltip",
+					"detail_B2/AlertCard:tooltip",
+					"detail_D1/AlertCard:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 3,
+					"PingFang HK Regular [fallback]|punct_other": 1
+				},
+				"missing": [],
+				"size": 14,
+				"text": "△ 热损坏",
+				"where": [
+					"detail_A1/@Label@62",
+					"detail_B1/@Label@62",
+					"detail_C1/@Label@62",
+					"detail_B2/@Label@62",
+					"detail_D1/@Label@62"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 18,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 3,
+					"PingFang HK Regular [fallback]|cjk": 42
+				},
+				"missing": [],
+				"size": 12,
+				"text": "热损坏：D3 基础机组 · 须手动确认维修\n超温：C1 高载机组 · 耐久快速下降\n超温：D3 基础机组 · 残热超温\n另有 1 项",
+				"where": [
+					"detail_A1/@Label@63",
+					"detail_B1/@Label@63",
+					"detail_C1/@Label@63",
+					"detail_B2/@Label@63",
+					"detail_D1/@Label@63"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 16,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 12,
+				"text": "已保存 · 第 16 版 · 19:53:25",
+				"where": [
+					"detail_A1/@Label@73",
+					"detail_B1/@Label@73",
+					"detail_C1/@Label@73",
+					"detail_B2/@Label@73",
+					"detail_D1/@Label@73"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9
+				},
+				"missing": [],
+				"size": 24,
+				"text": "48,472.00",
+				"where": [
+					"detail_A1/@Label@87",
+					"detail_B1/@Label@87",
+					"detail_C1/@Label@87",
+					"detail_B2/@Label@87",
+					"detail_D1/@Label@87"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 8
+				},
+				"missing": [],
+				"size": 18,
+				"text": "4,820.20",
+				"where": [
+					"detail_A1/@Label@89",
+					"detail_B1/@Label@89",
+					"detail_C1/@Label@89",
+					"detail_B2/@Label@89",
+					"detail_D1/@Label@89"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 12,
+				"text": "超温",
+				"where": [
+					"detail_A1/map:cell_label",
+					"detail_B1/map:cell_label",
+					"detail_C1/map:cell_label",
+					"detail_B2/map:cell_label",
+					"detail_D1/map:cell_label"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"size": 12,
+				"text": "已耗尽",
+				"where": [
+					"detail_A1/map:cell_label",
+					"detail_B1/map:cell_label",
+					"detail_C1/map:cell_label",
+					"detail_B2/map:cell_label",
+					"detail_D1/map:cell_label"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"size": 12,
+				"text": "热损坏",
+				"where": [
+					"detail_A1/map:cell_label",
+					"detail_B1/map:cell_label",
+					"detail_C1/map:cell_label",
+					"detail_B2/map:cell_label",
+					"detail_D1/map:cell_label"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "基础机组 #2 · 场地A B1",
+				"where": [
+					"detail_B1/@Label@28"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"size": 12,
+				"text": "运行中",
+				"where": [
+					"detail_B1/@Label@29"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 10,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 12,
+				"text": "耐久 299 / 300",
+				"where": [
+					"detail_B1/@Label@34"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 12,
+				"text": "温度 0.0 · 超温线 60",
+				"where": [
+					"detail_B1/@Label@37",
+					"detail_A3/@Label@37",
+					"dlg_repair_normal/@Label@37",
+					"repairing/@Label@37"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 12,
+				"text": "相邻散热：下方",
+				"where": [
+					"detail_B1/@Label@39"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "暂停发电",
+				"where": [
+					"detail_B1/@Button@41",
+					"detail_C1/@Button@41",
+					"detail_A3/@Button@41",
+					"detail_D3/@Button@41",
+					"build_hint_occupied/@Button@41"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "拆除（退 9.97）",
+				"where": [
+					"detail_B1/@Button@43"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "维修…",
+				"where": [
+					"detail_B1/@Button@44",
+					"detail_C1/@Button@44",
+					"detail_A3/@Button@44",
+					"dlg_repair_normal/@Button@44"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "花费 20.00 金币",
+				"where": [
+					"detail_B1/@Button@44:tooltip",
+					"detail_A3/@Button@44:tooltip",
+					"dlg_repair_normal/@Button@44:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "升级基础机组（200.00）",
+				"where": [
+					"detail_B1/@Button@45",
+					"detail_A3/@Button@45",
+					"detail_D3/@Button@45",
+					"build_hint_occupied/@Button@45",
+					"build_hint_ok/@Button@45"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "高载机组 #3 · 场地A C1",
+				"where": [
+					"detail_C1/@Label@28"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 11
+				},
+				"missing": [],
+				"size": 12,
+				"text": "超温 · 仍在发电并快速损耗",
+				"where": [
+					"detail_C1/@Label@29"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 10,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 12,
+				"text": "耐久 289 / 300",
+				"where": [
+					"detail_C1/@Label@34"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 10,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 12,
+				"text": "温度 84.0 · 超温线 60",
+				"where": [
+					"detail_C1/@Label@37"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 19
+				},
+				"missing": [],
+				"size": 12,
+				"text": "相邻散热：无（散热单元需上下左右相邻）",
+				"where": [
+					"detail_C1/@Label@39",
+					"detail_A3/@Label@39",
+					"detail_D3/@Label@39",
+					"build_hint_occupied/@Label@39",
+					"build_hint_ok/@Label@39"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "拆除（退 33.72）",
+				"where": [
+					"detail_C1/@Button@43"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "花费 60.00 金币",
+				"where": [
+					"detail_C1/@Button@44:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "升级高载机组（700.00）",
+				"where": [
+					"detail_C1/@Button@45"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "散热单元 #4 · 场地A B2",
+				"where": [
+					"detail_B2/@Label@28"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 10
+				},
+				"missing": [],
+				"size": 12,
+				"text": "为相邻机组散热：上方",
+				"where": [
+					"detail_B2/@Label@39"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "拆除（退 8.00）",
+				"where": [
+					"detail_B2/@Button@43"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "升级散热单元（160.00）",
+				"where": [
+					"detail_B2/@Button@45"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "储能柜 #5 · 场地A D1",
+				"where": [
+					"detail_D1/@Label@28"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "拆除（退 15.00）",
+				"where": [
+					"detail_D1/@Button@43",
+					"detail_E1/@Button@43"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "升级储能柜（300.00）",
+				"where": [
+					"detail_D1/@Button@45"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "研究室 #6 · 场地A E1",
+				"where": [
+					"detail_E1/@Label@28"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "升级研究室（300.00）",
+				"where": [
+					"detail_E1/@Button@45"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "基础机组 #7 · 场地A A3",
+				"where": [
+					"detail_A3/@Label@28",
+					"dlg_repair_normal/@Label@28",
+					"repairing/@Label@28"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"size": 12,
+				"text": "寿命耗尽 · 维修后恢复",
+				"where": [
+					"detail_A3/@Label@29",
+					"dlg_repair_normal/@Label@29"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 12,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 18
+				},
+				"missing": [],
+				"size": 12,
+				"text": "维修：花费 20.00 金币 · 预计 5 秒\n自动维护：未开启",
+				"where": [
+					"detail_A3/@Label@31",
+					"dlg_repair_normal/@Label@31"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 8,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 12,
+				"text": "耐久 0 / 300",
+				"where": [
+					"detail_A3/@Label@34",
+					"detail_D3/@Label@34",
+					"build_hint_occupied/@Label@34",
+					"build_hint_ok/@Label@34",
+					"dlg_repair_normal/@Label@34"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "拆除（退 0.00）",
+				"where": [
+					"detail_A3/@Button@43",
+					"detail_D3/@Button@43",
+					"build_hint_occupied/@Button@43",
+					"build_hint_ok/@Button@43",
+					"dlg_repair_normal/@Button@43"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "基础机组 #8 · 场地A D3",
+				"where": [
+					"detail_D3/@Label@28",
+					"build_hint_occupied/@Label@28",
+					"build_hint_ok/@Label@28",
+					"dlg_repair_heat/@Label@28",
+					"dlg_restart/@Label@28"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 10
+				},
+				"missing": [],
+				"size": 12,
+				"text": "热损坏 · 须手动确认维修",
+				"where": [
+					"detail_D3/@Label@29",
+					"build_hint_occupied/@Label@29",
+					"build_hint_ok/@Label@29",
+					"dlg_repair_heat/@Label@29",
+					"dlg_restart/@Label@29"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 20,
+					"PingFang HK Regular [fallback]|punct_other": 1
+				},
+				"missing": [],
+				"size": 14,
+				"text": "△ 残热超温：修好后若仍超温，耐久会继续下降",
+				"where": [
+					"detail_D3/@Label@30",
+					"build_hint_occupied/@Label@30",
+					"build_hint_ok/@Label@30",
+					"dlg_repair_heat/@Label@30",
+					"dlg_restart/@Label@30"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 15,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 17
+				},
+				"missing": [],
+				"size": 12,
+				"text": "维修：花费 50.00 金币 · 预计 10 秒 · 完成后保持暂停",
+				"where": [
+					"detail_D3/@Label@31",
+					"build_hint_occupied/@Label@31",
+					"build_hint_ok/@Label@31",
+					"dlg_repair_heat/@Label@31",
+					"dlg_restart/@Label@31"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 10,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 12,
+				"text": "温度 70.0 · 超温线 60",
+				"where": [
+					"detail_D3/@Label@37",
+					"build_hint_occupied/@Label@37",
+					"build_hint_ok/@Label@37",
+					"dlg_repair_heat/@Label@37",
+					"dlg_restart/@Label@37"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "热损坏维修…",
+				"where": [
+					"detail_D3/@Button@44",
+					"build_hint_occupied/@Button@44",
+					"build_hint_ok/@Button@44",
+					"dlg_repair_heat/@Button@44",
+					"dlg_restart/@Button@44"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "花费 50.00 金币",
+				"where": [
+					"detail_D3/@Button@44:tooltip",
+					"build_hint_occupied/@Button@44:tooltip",
+					"build_hint_ok/@Button@44:tooltip",
+					"dlg_repair_heat/@Button@44:tooltip",
+					"dlg_restart/@Button@44:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 18,
+				"text": "场地运营",
+				"where": [
+					"ops/@Label@47"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "售电优先",
+				"where": [
+					"ops/@Button@50"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "科研优先",
+				"where": [
+					"ops/@Button@51"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "暂停本场地发电",
+				"where": [
+					"ops/@Button@52"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "自动维护：关",
+				"where": [
+					"ops/@Button@53"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 18,
+				"text": "科技研究",
+				"where": [
+					"ops/@Label@54"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "自动维护 已研究",
+				"where": [
+					"ops/@Button@56"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "高载机组 已研究",
+				"where": [
+					"ops/@Button@57"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "储能柜 已研究",
+				"where": [
+					"ops/@Button@58"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 8,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "研究场地B 240 RP",
+				"where": [
+					"ops/@Button@59"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Lucida Grande Regular [fallback]|punct_other": 1,
+					"Open Sans SemiBold SemiBold [primary]|ascii": 13,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "离线上限 8h→12h 100 RP",
+				"where": [
+					"ops/@Button@60"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "离线科技条件不足",
+				"where": [
+					"ops/@Button@60:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 11,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 18
+				},
+				"missing": [],
+				"size": 12,
+				"text": "建造基础机组：B1 · 此格已有设备 · 右键或 Esc 取消",
+				"where": [
+					"build_hint_occupied/@Label@72"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 19,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 20
+				},
+				"missing": [],
+				"size": 12,
+				"text": "建造基础机组：F1 · 建造基础机组 100.00 金币 · 右键或 Esc 取消",
+				"where": [
+					"build_hint_ok/@Label@72"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 12,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 12,
+				"text": "F1 · 建造基础机组 100.00 金币",
+				"where": [
+					"build_hint_ok/map:bubble"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "确认付费维修",
+				"where": [
+					"dlg_repair_normal/Confirm:title"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7,
+					"PingFang HK Regular [fallback]|cjk": 18
+				},
+				"missing": [],
+				"size": 14,
+				"text": "维修场地A基础机组将花费20.00金币，预计5秒。",
+				"where": [
+					"dlg_repair_normal/@Label@97"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "取消",
+				"where": [
+					"dlg_repair_normal/@Button@102",
+					"dlg_repair_heat/@Button@102",
+					"dlg_restart/@Button@102",
+					"picker_export/@Button@110",
+					"picker_import/@Button@110"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "确认维修",
+				"where": [
+					"dlg_repair_normal/@Button@100",
+					"dlg_repair_heat/@Button@100"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 18,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 3,
+					"PingFang HK Regular [fallback]|cjk": 10
+				},
+				"missing": [],
+				"size": 14,
+				"text": "A3 · 基础机组 #7 · 维修中 · 剩余 4 / 5 秒",
+				"where": [
+					"repairing/Cell_0_2:tooltip",
+					"dlg_repair_heat/Cell_0_2:tooltip",
+					"dlg_restart/Cell_0_2:tooltip",
+					"picker_export/Cell_0_2:tooltip",
+					"info_export/Cell_0_2:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"size": 12,
+				"text": "维修中",
+				"where": [
+					"repairing/@Label@29",
+					"repairing/@Button@44",
+					"repairing/map:cell_label",
+					"dlg_repair_heat/map:cell_label",
+					"dlg_restart/map:cell_label"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 16,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 21
+				},
+				"missing": [],
+				"size": 12,
+				"text": "剩余 4 / 5 秒 · 费用 20.00 金币（开始时已扣）\n完成后恢复发电",
+				"where": [
+					"repairing/@Label@31"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "恢复发电",
+				"where": [
+					"repairing/@Button@41"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"size": 14,
+				"text": "维修中不能切换运行",
+				"where": [
+					"repairing/@Button@41:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 13
+				},
+				"missing": [],
+				"size": 14,
+				"text": "不可维修、已维修或金币不足",
+				"where": [
+					"repairing/@Button@44:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 18,
+					"PingFang HK Regular [fallback]|cjk": 86
+				},
+				"missing": [],
+				"size": 14,
+				"text": "热损坏：场地A D3 基础机组 须手动确认维修。\n超温：场地A C1 高载机组 仍在发电并快速消耗耐久；暂停后残热仍可能造成损坏。\n超温：场地A D3 基础机组 仍在发电并快速消耗耐久；暂停后残热仍可能造成损坏。",
+				"where": [
+					"repairing/AlertCard:tooltip",
+					"dlg_repair_heat/AlertCard:tooltip",
+					"dlg_restart/AlertCard:tooltip",
+					"picker_export/AlertCard:tooltip",
+					"info_export/AlertCard:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 15,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 3,
+					"PingFang HK Regular [fallback]|cjk": 39
+				},
+				"missing": [],
+				"size": 12,
+				"text": "热损坏：D3 基础机组 · 须手动确认维修\n超温：C1 高载机组 · 耐久快速下降\n超温：D3 基础机组 · 残热超温",
+				"where": [
+					"repairing/@Label@63",
+					"dlg_repair_heat/@Label@63",
+					"dlg_restart/@Label@63",
+					"picker_export/@Label@63",
+					"info_export/@Label@63"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 16,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 12,
+				"text": "已保存 · 第 17 版 · 19:53:26",
+				"where": [
+					"repairing/@Label@73",
+					"dlg_repair_heat/@Label@73",
+					"dlg_restart/@Label@73",
+					"picker_export/@Label@73"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9
+				},
+				"missing": [],
+				"size": 24,
+				"text": "48,454.00",
+				"where": [
+					"repairing/@Label@87",
+					"dlg_repair_heat/@Label@87",
+					"dlg_restart/@Label@87",
+					"picker_export/@Label@87",
+					"info_export/@Label@87"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 8
+				},
+				"missing": [],
+				"size": 18,
+				"text": "4,820.40",
+				"where": [
+					"repairing/@Label@89",
+					"dlg_repair_heat/@Label@89",
+					"dlg_restart/@Label@89",
+					"picker_export/@Label@89",
+					"info_export/@Label@89"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "确认热损坏维修",
+				"where": [
+					"dlg_repair_heat/Confirm:title"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7,
+					"PingFang HK Regular [fallback]|cjk": 33
+				},
+				"missing": [],
+				"size": 14,
+				"text": "需手动确认。花费50.00金币，预计10秒。完成后保持暂停，请确认散热后再启动。",
+				"where": [
+					"dlg_repair_heat/@Label@97"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "确认重开本轮",
+				"where": [
+					"dlg_restart/Confirm:title"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 52
+				},
+				"missing": [],
+				"size": 14,
+				"text": "清除本轮金币、设备、建筑类型等级及场地投入；保留长期科技、研究点和场地解锁资格。场地启用/扩建需重新购买。",
+				"where": [
+					"dlg_restart/@Label@97"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "确认重开",
+				"where": [
+					"dlg_restart/@Button@100"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "导出经营存档",
+				"where": [
+					"picker_export/Picker:title"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 22
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Go to previous folder.",
+				"where": [
+					"picker_export/@Button@114:tooltip",
+					"picker_import/@Button@114:tooltip"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 18
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Go to next folder.",
+				"where": [
+					"picker_export/@Button@115:tooltip",
+					"picker_import/@Button@115:tooltip"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 20
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Go to parent folder.",
+				"where": [
+					"picker_export/@Button@116:tooltip",
+					"picker_import/@Button@116:tooltip"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Path:",
+				"where": [
+					"picker_export/@Label@117",
+					"picker_import/@Label@117"
+				]
+			},
+			{
+				"cat": "os_path",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 14
+				},
+				"missing": [],
+				"size": 14,
+				"text": "/Users/guoyong",
+				"where": [
+					"picker_export/@LineEdit@130:text",
+					"picker_import/@LineEdit@130:text"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1
+				},
+				"missing": [],
+				"size": 14,
+				"text": "/",
+				"where": [
+					"picker_export/@MenuButton@129",
+					"picker_import/@MenuButton@129"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 13
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Refresh files.",
+				"where": [
+					"picker_export/@Button@132:tooltip",
+					"picker_import/@Button@132:tooltip"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 28
+				},
+				"missing": [],
+				"size": 14,
+				"text": "(Un)favorite current folder.",
+				"where": [
+					"picker_export/@Button@133:tooltip",
+					"picker_import/@Button@133:tooltip"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 20
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Create a new folder.",
+				"where": [
+					"picker_export/@Button@136:tooltip"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 10
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Favorites:",
+				"where": [
+					"picker_export/@Label@143",
+					"picker_import/@Label@143"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Recent:",
+				"where": [
+					"picker_export/@Label@150",
+					"picker_import/@Label@150"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 20
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Directories & Files:",
+				"where": [
+					"picker_export/@Label@156",
+					"picker_import/@Label@156"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 37
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Toggle the visibility of hidden files.",
+				"where": [
+					"picker_export/@Button@157:tooltip",
+					"picker_import/@Button@157:tooltip"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 35
+				},
+				"missing": [],
+				"size": 14,
+				"text": "View items as a grid of thumbnails.",
+				"where": [
+					"picker_export/@Button@160:tooltip",
+					"picker_import/@Button@160:tooltip"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 21
+				},
+				"missing": [],
+				"size": 14,
+				"text": "View items as a list.",
+				"where": [
+					"picker_export/@Button@161:tooltip",
+					"picker_import/@Button@161:tooltip"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 49
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Toggle the visibility of the filter for file names.",
+				"where": [
+					"picker_export/@Button@163:tooltip",
+					"picker_import/@Button@163:tooltip"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Sort files",
+				"where": [
+					"picker_export/@MenuButton@174:tooltip",
+					"picker_import/@MenuButton@174:tooltip"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "AI开发项目",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 12
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Applications",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Desktop",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Documents",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Downloads",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "flutter",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Movies",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Music",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Obsidian",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "orca",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Pictures",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "Public",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 3
+				},
+				"missing": [],
+				"size": 14,
+				"text": "ssl",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "代码",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "os_file",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "企业资料",
+				"where": [
+					"picker_export/@ItemList@177:item",
+					"picker_import/@ItemList@177:item"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "File:",
+				"where": [
+					"picker_export/@Label@183",
+					"picker_import/@Label@183"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "能源工厂存档 (*.json)",
+				"where": [
+					"picker_export/@OptionButton@195",
+					"picker_export/@OptionButton@195:opt",
+					"picker_import/@OptionButton@195",
+					"picker_import/@OptionButton@195:opt"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "所有文件 (*.*)",
+				"where": [
+					"picker_export/@OptionButton@195:opt",
+					"picker_import/@OptionButton@195:opt"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "保存文件",
+				"where": [
+					"picker_export/@Button@108"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 16,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 12,
+				"text": "已保存 · 第 18 版 · 19:53:27",
+				"where": [
+					"info_export/@Label@73",
+					"picker_import/@Label@73",
+					"import_err_not_json/@Label@73",
+					"import_err_structure/@Label@73",
+					"import_err_checksum/@Label@73"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"size": 12,
+				"text": "已导出最后确认快照",
+				"where": [
+					"info_export/@Label@74",
+					"info_export/Info:title",
+					"picker_import/@Label@74",
+					"import_err_not_json/@Label@74",
+					"import_err_structure/@Label@74"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 63,
+					"PingFang HK Regular [fallback]|cjk": 16
+				},
+				"missing": [],
+				"size": 14,
+				"text": "此文件不包含尚未保存的内存进度。\n/tmp/e1-run-20261012T1056Z/E1-05/t2_font_run1/e1_05_export.json",
+				"where": [
+					"info_export/@Label@253"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"size": 14,
+				"text": "知道了",
+				"where": [
+					"info_export/@Button@256",
+					"import_err_not_json/@Button@256",
+					"import_err_structure/@Button@256",
+					"import_err_checksum/@Button@256",
+					"import_err_payload_json/@Button@256"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"size": 14,
+				"text": "导入经营存档",
+				"where": [
+					"picker_import/Picker:title"
+				]
+			},
+			{
+				"cat": "engine_filedialog",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "选择文件",
+				"where": [
+					"picker_import/@Button@108"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "导入失败",
+				"where": [
+					"import_err_not_json/Info:title",
+					"import_err_structure/Info:title",
+					"import_err_checksum/Info:title",
+					"import_err_payload_json/Info:title",
+					"import_err_format/Info:title"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "导入JSON无效",
+				"where": [
+					"import_err_not_json/@Label@253"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "导入包结构无效",
+				"where": [
+					"import_err_structure/@Label@253"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"size": 14,
+				"text": "导入校验和错误",
+				"where": [
+					"import_err_checksum/@Label@253"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "导入payload无效",
+				"where": [
+					"import_err_payload_json/@Label@253"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 12
+				},
+				"missing": [],
+				"size": 14,
+				"text": "导入格式或规则版本不支持",
+				"where": [
+					"import_err_format/@Label@253"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"size": 14,
+				"text": "导入存档版本不支持",
+				"where": [
+					"import_err_schema/@Label@253"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "导入状态校验失败",
+				"where": [
+					"import_err_state/@Label@253"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"PingFang HK Regular [fallback]|cjk": 15
+				},
+				"missing": [],
+				"size": 14,
+				"text": "无法读取所选文件，或文件超过 64 KB。",
+				"where": [
+					"import_err_too_big/@Label@253"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "确认替换当前存档",
+				"where": [
+					"dlg_import_confirm/Confirm:title"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 30
+				},
+				"missing": [],
+				"size": 14,
+				"text": "将替换当前经营档并备份旧档。导入不会按文件年代追加离线进度。",
+				"where": [
+					"dlg_import_confirm/@Label@97"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "确认替换",
+				"where": [
+					"dlg_import_confirm/@Button@100"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 10,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"size": 14,
+				"text": "F2 · 散热单元 #10 · 自动运行",
+				"where": [
+					"halted_write/Cell_5_1:tooltip",
+					"after_retry/Cell_5_1:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 17
+				},
+				"missing": [],
+				"size": 14,
+				"text": "尚未保存，经营已暂停：请先重试保存",
+				"where": [
+					"halted_write/@Button@41:tooltip",
+					"halted_write/@Button@43:tooltip",
+					"halted_write/@Button@44:tooltip",
+					"halted_write/@Button@45:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 18,
+					"PingFang HK Regular [fallback]|cjk": 117
+				},
+				"missing": [],
+				"size": 14,
+				"text": "尚未保存：经营已暂停。旧档保留，请重试保存或导出最后确认快照。\n热损坏：场地A D3 基础机组 须手动确认维修。\n超温：场地A C1 高载机组 仍在发电并快速消耗耐久；暂停后残热仍可能造成损坏。\n超温：场地A D3 基础机组 仍在发电并快速消耗耐久；暂停后残热仍可能造成损坏。",
+				"where": [
+					"halted_write/AlertCard:tooltip"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 4,
+					"PingFang HK Regular [fallback]|punct_other": 1
+				},
+				"missing": [],
+				"size": 14,
+				"text": "△ 尚未保存",
+				"where": [
+					"halted_write/@Label@62"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 13,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 62
+				},
+				"missing": [],
+				"size": 12,
+				"text": "尚未保存：经营已暂停。旧档保留，请重试保存或导出最后确认快照。\n热损坏：D3 基础机组 · 须手动确认维修\n超温：C1 高载机组 · 耐久快速下降\n另有 1 项",
+				"where": [
+					"halted_write/@Label@63"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 23,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "尚未保存：Injected write failure.",
+				"where": [
+					"halted_write/@Label@72",
+					"after_retry/@Label@72"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"size": 14,
+				"text": "尚未保存 · 经营已暂停",
+				"where": [
+					"halted_write/@Label@73"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 12,
+				"text": "重试保存",
+				"where": [
+					"halted_write/@Button@77"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9
+				},
+				"missing": [],
+				"size": 24,
+				"text": "48,374.00",
+				"where": [
+					"halted_write/@Label@87",
+					"after_retry/@Label@87"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 16,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 12,
+				"text": "已保存 · 第 20 版 · 19:53:27",
+				"where": [
+					"after_retry/@Label@73"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "0.01",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "-0.01",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "1.00",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 10
+				},
+				"missing": [],
+				"size": 14,
+				"text": "123,456.79",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 11
+				},
+				"missing": [],
+				"size": 14,
+				"text": "-123,456.79",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 16
+				},
+				"missing": [],
+				"size": 14,
+				"text": "1,000,000,000.00",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9
+				},
+				"missing": [],
+				"size": 14,
+				"text": "+1,234.50",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "-0.50",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"size": 14,
+				"text": "第 12 轮",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Lucida Grande Regular [fallback]|punct_other": 1,
+					"Open Sans SemiBold SemiBold [primary]|ascii": 12,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"size": 14,
+				"text": "离线上限 8h→12h 60 RP",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7,
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"size": 14,
+				"text": "剩余 4 / 5 秒",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 11,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"size": 14,
+				"text": "温度 154.0 · 超温线 60",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 3
+				},
+				"missing": [],
+				"size": 14,
+				"text": "50%",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1
+				},
+				"missing": [],
+				"size": 14,
+				"text": "×",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1
+				},
+				"missing": [],
+				"size": 14,
+				"text": "…",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|punct_other": 1
+				},
+				"missing": [],
+				"size": 14,
+				"text": "△ ",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1
+				},
+				"missing": [],
+				"size": 14,
+				"text": "‹ ",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			},
+			{
+				"cat": "product",
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 11
+				},
+				"missing": [],
+				"size": 14,
+				"text": "「」（）：；，。？！、—",
+				"where": [
+					"probe:numbers",
+					"probe:numbers_aux"
+				]
+			}
+		],
+		"setup": {
+			"event_id": 13,
+			"kinds": [
+				"seller",
+				"g1",
+				"g2",
+				"cooler",
+				"battery",
+				"lab",
+				"g1",
+				"g1",
+				"g1"
+			]
+		},
+		"states": [
+			"region",
+			"field_empty",
+			"detail_A1",
+			"detail_B1",
+			"detail_C1",
+			"detail_B2",
+			"detail_D1",
+			"detail_E1",
+			"detail_A3",
+			"detail_D3",
+			"ops",
+			"build_hint_occupied",
+			"build_hint_ok",
+			"dlg_repair_normal",
+			"repairing",
+			"dlg_repair_heat",
+			"dlg_restart",
+			"picker_export",
+			"info_export",
+			"picker_import",
+			"import_err_not_json",
+			"import_err_structure",
+			"import_err_checksum",
+			"import_err_payload_json",
+			"import_err_format",
+			"import_err_schema",
+			"import_err_state",
+			"import_err_too_big",
+			"dlg_import_confirm",
+			"halted_write",
+			"after_retry"
+		],
+		"static": [
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:115",
+				"text": "取消"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:124",
+				"text": "*.json ; 能源工厂存档"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:129",
+				"text": "知道了"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:133",
+				"text": "路径："
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:133",
+				"text": "驱动器"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:133",
+				"text": "收藏："
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:133",
+				"text": "最近："
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:134",
+				"text": "文件夹和文件："
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:134",
+				"text": "文件名："
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:134",
+				"text": "筛选："
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:134",
+				"text": "文件名筛选："
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:135",
+				"text": "返回上一个文件夹。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 10
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:135",
+				"text": "前进到下一个文件夹。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:135",
+				"text": "转到上级文件夹。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:136",
+				"text": "刷新文件列表。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 13
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:136",
+				"text": "收藏或取消收藏当前文件夹。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:136",
+				"text": "新建文件夹。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 10
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:137",
+				"text": "显示或隐藏隐藏文件。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:137",
+				"text": "以缩略图显示。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:138",
+				"text": "以列表显示。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 11
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:138",
+				"text": "显示或隐藏文件名筛选。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:139",
+				"text": "排序"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:139",
+				"text": "按名称（升序）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:139",
+				"text": "按名称（降序）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:140",
+				"text": "按类型（升序）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:140",
+				"text": "按类型（降序）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 11
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:141",
+				"text": "按修改时间（最新在前）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 11
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:141",
+				"text": "按修改时间（最早在前）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:142",
+				"text": "文件「%s」已存在。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:142",
+				"text": "要覆盖它吗？"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:143",
+				"text": "选择当前文件夹"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:143",
+				"text": "选择此文件夹"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:143",
+				"text": "复制路径"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:144",
+				"text": "新建文件夹…"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:144",
+				"text": "在文件管理器中显示"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:144",
+				"text": "显示包内容"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 12
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:145",
+				"text": "无法读取此文件夹的内容。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:146",
+				"text": "所有可识别文件"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:146",
+				"text": "所有文件"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:146",
+				"text": "网络"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:146",
+				"text": "新建文件夹"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:147",
+				"text": "名称："
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:147",
+				"text": "无法创建文件夹。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 12
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:147",
+				"text": "扩展名无效或文件名为空。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:148",
+				"text": "打开文件"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:148",
+				"text": "打开文件夹"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:148",
+				"text": "打开文件或文件夹"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:149",
+				"text": "保存文件"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:149",
+				"text": "保存"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:149",
+				"text": "打开"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:149",
+				"text": "确定"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:149",
+				"text": "提示"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:149",
+				"text": "请确认"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:159",
+				"text": "‹ 区域选择"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:160",
+				"text": "区域选择"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:162",
+				"text": "金币"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:163",
+				"text": "研究点"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:172",
+				"text": "第 9999 轮"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:182",
+				"text": "设备"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:182",
+				"text": "运营与研究"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:189",
+				"text": "选中设备"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:201",
+				"text": "暂停发电"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:202",
+				"text": "移动"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:203",
+				"text": "拆除"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:204",
+				"text": "维修…"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:205",
+				"text": "升级类型"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:208",
+				"text": "场地运营"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:211",
+				"text": "售电优先"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:212",
+				"text": "科研优先"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:216",
+				"text": "科技研究"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:226",
+				"text": "确认重开本轮…"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:236",
+				"text": "建造%s · %s 金币"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:249",
+				"text": "导出存档…"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:250",
+				"text": "导入存档…"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:251",
+				"text": "重开本轮…"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:252",
+				"text": "保存并退出"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:260",
+				"text": "正在结算离线进度"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 17
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:317",
+				"text": "尚未保存，经营已暂停：请先重试保存"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 17
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:317",
+				"text": "正在结算离线进度，完成前暂不可操作"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:339",
+				"text": "—"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:345",
+				"text": "不可建格"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 11
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:345",
+				"text": "禁建格（场地原有地形）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:346",
+				"text": "格位占用"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:346",
+				"text": "此格已有设备"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:347",
+				"text": "右侧两列需扩建"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:347",
+				"text": "未扩建格"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 10
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:347",
+				"text": "需先扩建场地A（%s 金币）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:348",
+				"text": "金币不足或类型无效"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 3,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:348",
+				"text": "金币不足（需 %s）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:349",
+				"text": "科技未解锁"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:349",
+				"text": "需先研究%s科技"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:350",
+				"text": "场地启用条件不足"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:351",
+				"text": "需研究场地B科技"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:352",
+				"text": "场地B已启用"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:353",
+				"text": "扩建条件不足"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:353",
+				"text": "场地A已扩建"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 11
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:370",
+				"text": " · 原位置（点击取消移动）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:372",
+				"text": " · 移到此处"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:372",
+				"text": " · "
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 10,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:374",
+				"text": "%s · 建造%s %s 金币"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:414",
+				"text": "此格不可用"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:449",
+				"text": "确认"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:465",
+				"text": "确认热损坏维修"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 33
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:465",
+				"text": "需手动确认。花费%s金币，预计%d秒。完成后保持暂停，请确认散热后再启动。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:465",
+				"text": "确认维修"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:467",
+				"text": "确认付费维修"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 8,
+					"PingFang HK Regular [fallback]|cjk": 12
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:467",
+				"text": "维修%s%s将花费%s金币，预计%d秒。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:483",
+				"text": "动效：开"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:483",
+				"text": "动效：关"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 16
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:484",
+				"text": "仅本次运行有效，不写入存档或配置"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:487",
+				"text": "确认重开本轮"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 52
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:487",
+				"text": "清除本轮金币、设备、建筑类型等级及场地投入；保留长期科技、研究点和场地解锁资格。场地启用/扩建需重新购买。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:487",
+				"text": "确认重开"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:539",
+				"text": "白天"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:539",
+				"text": "夜晚"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:540",
+				"text": "主题：自动（%s）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:540",
+				"text": "主题：%s"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 19,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 35
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:541",
+				"text": "切换 自动 / 白天 / 夜晚，只在本次运行有效。自动：本机时间 06:00–18:00 为白天，其余为夜晚。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:547",
+				"text": "导出经营存档"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:547",
+				"text": "导入经营存档"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:548",
+				"text": "选择文件"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:566",
+				"text": "导出失败"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 15
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:566",
+				"text": "请选择游戏存档目录以外的位置。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 12
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:569",
+				"text": "没有可导出的已确认快照。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"PingFang HK Regular [fallback]|cjk": 20
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:572",
+				"text": "无法写入所选位置。请选择可写位置。\n原因：%s"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:576",
+				"text": "已导出最后确认快照"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 16
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:577",
+				"text": "此文件不包含尚未保存的内存进度。\n"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:580",
+				"text": "导入失败"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"PingFang HK Regular [fallback]|cjk": 15
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:580",
+				"text": "无法读取所选文件，或文件超过 64 KB。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:584",
+				"text": "确认替换当前存档"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 30
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:584",
+				"text": "将替换当前经营档并备份旧档。导入不会按文件年代追加离线进度。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:584",
+				"text": "确认替换"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:593",
+				"text": "第 %d 轮"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:604",
+				"text": "场地"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:604",
+				"text": "场地 "
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7,
+					"PingFang HK Regular [fallback]|cjk": 14
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:613",
+				"text": "已处理%d / %d秒，完成前暂不可操作。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 17
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:624",
+				"text": "未选择设备 · 点击地图上的设备查看详情"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 13,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:626",
+				"text": "%s #%d · %s %s"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|punct_other": 1
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:628",
+				"text": "△ "
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:631",
+				"text": "耐久 %d / 300"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 10,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:634",
+				"text": "温度 %.1f · 超温线 %d"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:640",
+				"text": "相邻散热："
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 1
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:640",
+				"text": "、"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 14
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:640",
+				"text": "无（散热单元需上下左右相邻）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:641",
+				"text": "为相邻机组散热："
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:641",
+				"text": "无相邻发电机组"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:643",
+				"text": "恢复发电"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 3,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:647",
+				"text": "拆除（退 %s）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:651",
+				"text": "维修中"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:651",
+				"text": "热损坏维修…"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:654",
+				"text": "花费 %s 金币"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:656",
+				"text": "升级%s（%s）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:656",
+				"text": "%s已升级"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7,
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:659",
+				"text": "剩余 X / T 秒"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 17
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:667",
+				"text": "完成后保持暂停，请确认散热后再启动"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 15
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:667",
+				"text": "完成后保持暂停（维修前已暂停）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:667",
+				"text": "完成后恢复发电"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 17,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 14
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:668",
+				"text": "剩余 %d / %d 秒 · 费用 %s 金币（开始时已扣）\n%s"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:676",
+				"text": "须手动确认"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 12,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 17
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:677",
+				"text": "维修：花费 %s 金币 · 预计 %d 秒 · 完成后保持暂停"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 10,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 10
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:679",
+				"text": "维修：花费 %s 金币 · 预计 %d 秒"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:681",
+				"text": "\n自动维护：%s"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 15
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:681",
+				"text": "已开启，金币足够时自动开始维修"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:681",
+				"text": "未开启"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:682",
+				"text": "\n当前不可维修：%s"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 1
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:699",
+				"text": "%s：%s"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:702",
+				"text": "另有 %d 项"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 12
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:703",
+				"text": "另一场地 %d 项（见区域选择）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 18
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:703",
+				"text": "另一场地有 %d 项告警，可返回区域选择查看"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:705",
+				"text": "其他场地告警"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:711",
+				"text": "扩建场地A（%s 金币）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:714",
+				"text": "恢复本场地发电"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:714",
+				"text": "暂停本场地发电"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:715",
+				"text": "自动维护：%s"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 1
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:715",
+				"text": "开"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 1
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:715",
+				"text": "关"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:716",
+				"text": "自动维护"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:716",
+				"text": "高载机组"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:717",
+				"text": "储能柜"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:717",
+				"text": "场地B"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 3,
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:720",
+				"text": "%s 已研究"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 8,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:721",
+				"text": "研究%s %d RP"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Lucida Grande Regular [fallback]|punct_other": 1,
+					"Open Sans SemiBold SemiBold [primary]|ascii": 13,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:725",
+				"text": "离线上限 %dh→%dh %d RP"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:726",
+				"text": "离线上限 %dh（已满）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 11,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:739",
+				"text": "建造%s：%s · 右键或 Esc 取消"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:739",
+				"text": "选择一个空格"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 13,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:741",
+				"text": "移动 #%d：%s · 右键或 Esc 取消"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:741",
+				"text": "选择目标空格"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 22
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:742",
+				"text": "选择建筑类型后点击空格建造；点击设备查看详情"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:746",
+				"text": "尚未保存 · 经营已暂停"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:746",
+				"text": "重试保存"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 10,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:749",
+				"text": "已保存 · 第 %d 版 · %s"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:751",
+				"text": "已保存"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_main.gd:751",
+				"text": "尚未保存"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:6",
+				"text": "基础机组"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:6",
+				"text": "散热单元"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:6",
+				"text": "售电站"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:6",
+				"text": "研究室"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:15",
+				"text": "场地A"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:45",
+				"text": "运行中"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:46",
+				"text": "自动运行"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:48",
+				"text": "热损坏"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 10
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:48",
+				"text": "热损坏 · 须手动确认维修"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:49",
+				"text": "已耗尽"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:49",
+				"text": "寿命耗尽 · 维修后恢复"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 13
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:50",
+				"text": "发电暂停（残热与冷却照常）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:52",
+				"text": "超温"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:53",
+				"text": "暂停"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 11
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:54",
+				"text": "超温 · 仍在发电并快速损耗"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 13
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:54",
+				"text": "超温 · 已暂停，残热仍可能损坏"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 20
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:58",
+				"text": "残热超温：修好后若仍超温，耐久会继续下降"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 3,
+					"PingFang HK Regular [fallback]|cjk": 27
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:59",
+				"text": "残热超温：耐久仍在下降，降到 0 会变为热损坏并中断本次维修"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:82",
+				"text": "左侧"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:82",
+				"text": "右侧"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:82",
+				"text": "上方"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:82",
+				"text": "下方"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:82",
+				"text": "相邻"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 26
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:100",
+				"text": "经营已暂停。旧档保留，请重试保存或导出最后确认快照。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:101",
+				"text": "本轮破产"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 19
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:101",
+				"text": "等待你确认重开。本轮不会自动重新开始。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:109",
+				"text": " 须手动确认维修。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:109",
+				"text": " · 须手动确认维修"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 25
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:110",
+				"text": " 仍在发电并快速消耗耐久；暂停后残热仍可能造成损坏。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 6
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:110",
+				"text": " · 耐久快速下降"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:110",
+				"text": " · 残热超温"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:111",
+				"text": "寿命耗尽"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 11
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:111",
+				"text": " 停止发电，维修后恢复。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:111",
+				"text": " · 维修后恢复"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:112",
+				"text": "本轮救助已使用"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 20
+				},
+				"missing": [],
+				"src": "src/p5_view.gd:112",
+				"text": "下一次符合条件的维护资金困境将导致破产。"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 11
+				},
+				"missing": [],
+				"src": "src/p5_region.gd:44",
+				"text": "进入对应场地查看与处理"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_region.gd:89",
+				"text": "已启用"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_region.gd:89",
+				"text": "可启用"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_region.gd:89",
+				"text": "未解锁"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2
+				},
+				"missing": [],
+				"src": "src/p5_region.gd:90",
+				"text": "6 × %d · %s"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 8,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_region.gd:91",
+				"text": "设备 %d · 告警 %d"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p5_region.gd:91",
+				"text": "启用需 %s 金币"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_region.gd:93",
+				"text": "进入场地"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p5_region.gd:96",
+				"text": "启用场地 B"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 6,
+					"PingFang HK Regular [fallback]|cjk": 15
+				},
+				"missing": [],
+				"src": "src/p5_region.gd:97",
+				"text": "花费 %s 金币启用场地B；场地A继续运行"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 5,
+					"PingFang HK Regular [fallback]|punct_other": 1
+				},
+				"missing": [],
+				"src": "src/p5_region.gd:109",
+				"text": "△ 场地告警："
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 12
+				},
+				"missing": [],
+				"src": "src/p5_field_map.gd:171",
+				"text": " · 不可建（场地原有禁建格）"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 3,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p5_field_map.gd:172",
+				"text": " · 需扩建场地A后可建"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 2,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_field_map.gd:173",
+				"text": " · 空位"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 14,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 2
+				},
+				"missing": [],
+				"src": "src/p5_field_map.gd:174",
+				"text": "%s · %s #%d · %s"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 11,
+					"Open Sans SemiBold SemiBold [primary]|punct_other": 1,
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_field_map.gd:176",
+				"text": " · 剩余 %d / %d 秒"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p5_field_map.gd:317",
+				"text": "需扩建"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_field_map.gd:317",
+				"text": " 金币"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 2
+				},
+				"missing": [],
+				"src": "src/p5_field_map.gd:320",
+				"text": "禁建"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"src": "src/p1_model.gd:72",
+				"text": "科研点不足或已解锁"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p1_model.gd:75",
+				"text": "未知场地"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p1_model.gd:78",
+				"text": "未知优先级"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p1_model.gd:83",
+				"text": "金币不足或已升级"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p1_model.gd:102",
+				"text": "设备不存在"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p1_model.gd:108",
+				"text": "仅发电设备可暂停"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p1_model.gd:114",
+				"text": "未知操作"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p2_model.gd:62",
+				"text": "重开需确认"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 16
+				},
+				"missing": [],
+				"src": "src/p2_model.gd:65",
+				"text": "新一轮：场地启用与扩建需重新投资"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 11
+				},
+				"missing": [],
+				"src": "src/p2_model.gd:69",
+				"text": "本轮已破产，请确认重开"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p2_model.gd:72",
+				"text": "科研不足或已解锁"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p2_model.gd:78",
+				"text": "场地无效"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p2_model.gd:85",
+				"text": "场地B未启用"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"src": "src/p2_model.gd:87",
+				"text": "自动维护科技未解锁"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 10
+				},
+				"missing": [],
+				"src": "src/p2_model.gd:91",
+				"text": "热损坏维修需手动确认"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 13
+				},
+				"missing": [],
+				"src": "src/p2_model.gd:92",
+				"text": "不可维修、已维修或金币不足"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"src": "src/p2_model.gd:94",
+				"text": "维修中不能切换运行"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 25
+				},
+				"missing": [],
+				"src": "src/p2_model.gd:165",
+				"text": "第二次正常维护资金困境：本轮破产，等待手动确认重开"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7,
+					"PingFang HK Regular [fallback]|cjk": 14
+				},
+				"missing": [],
+				"src": "src/p2_model.gd:167",
+				"text": "救助补差额 %d，修理正常耗尽机组 #%d"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p3_model.gd:18",
+				"text": "离线科技条件不足"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 1,
+					"PingFang HK Regular [fallback]|cjk": 11
+				},
+				"missing": [],
+				"src": "src/p4_model.gd:7",
+				"text": "先扩建场地A，再建研究室"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 14
+				},
+				"missing": [],
+				"src": "src/p4_model.gd:10",
+				"text": "需要自动维护科技和足额研究点"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 12
+				},
+				"missing": [],
+				"src": "src/p4_model.gd:14",
+				"text": "需要扩建、高载和储能科技"
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 23
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:4",
+				"text": "res://src/simulation.gd"
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 9
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:59",
+				"text": "save.json"
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 11
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:60",
+				"text": "backup.json"
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 50
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:64",
+				"text": "Unsupported save version. Original files preserved."
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 51
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:78",
+				"text": "No valid save. Files preserved; no automatic reset."
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 38
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:82",
+				"text": "Save blocked or clock moved backwards."
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 29
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:85",
+				"text": "Cannot create save directory."
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 23
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:90",
+				"text": "Injected write failure."
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 12
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:92",
+				"text": "pending.json"
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 18
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:95",
+				"text": "Cannot write save."
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 21
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:101",
+				"text": "Save readback failed."
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 29
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:104",
+				"text": "Injected replacement failure."
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 14
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:109",
+				"text": "backup.pending"
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 37
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:111",
+				"text": "Could not preserve previous revision."
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 31
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:113",
+				"text": "Atomic save replacement failed."
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 45
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:117",
+				"text": "Commit outcome uncertain; restart to recover."
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:131",
+				"text": "导入文件为空或过大"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 4,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:134",
+				"text": "导入JSON无效"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:136",
+				"text": "导入包结构无效"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 7
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:137",
+				"text": "导入校验和错误"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 7,
+					"PingFang HK Regular [fallback]|cjk": 4
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:138",
+				"text": "导入payload无效"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 12
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:140",
+				"text": "导入格式或规则版本不支持"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:141",
+				"text": "导入存档版本不支持"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 11
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:144",
+				"text": "导入时间或版本序号非法"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 8
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:145",
+				"text": "导入状态校验失败"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 9
+				},
+				"missing": [],
+				"src": "src/p3_store.gd:151",
+				"text": "导入不补算文件年代"
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 21
+				},
+				"missing": [],
+				"src": "src/p3_session.gd:2",
+				"text": "res://src/p3_model.gd"
+			},
+			{
+				"english": true,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 21
+				},
+				"missing": [],
+				"src": "src/p3_session.gd:3",
+				"text": "res://src/p3_store.gd"
+			},
+			{
+				"english": false,
+				"hits": {
+					"Open Sans SemiBold SemiBold [primary]|ascii": 12,
+					"PingFang HK Regular [fallback]|cjk": 3
+				},
+				"missing": [],
+				"src": "src/p3_session.gd:41",
+				"text": "已保存 revision %d"
+			},
+			{
+				"english": false,
+				"hits": {
+					"PingFang HK Regular [fallback]|cjk": 5
+				},
+				"missing": [],
+				"src": "src/p3_session.gd:41",
+				"text": "尚未保存："
+			}
+		]
+	},
+	"steps": [],
+	"theme": "day",
+	"theme_pref": "day",
+	"window": [
+		1280,
+		720
+	]
+}

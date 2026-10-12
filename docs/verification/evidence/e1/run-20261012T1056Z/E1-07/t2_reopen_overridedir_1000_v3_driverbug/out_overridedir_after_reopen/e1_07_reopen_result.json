@@ -1,0 +1,46 @@
+{
+	"case": "E1-07",
+	"fails": 0,
+	"fixture": {},
+	"phase": "reopen",
+	"record": {
+		"at_ready": {
+			"fake": "10:00:00",
+			"mode": "day",
+			"next_check_in_ms": 59887,
+			"pref": "auto",
+			"real_hour": 20,
+			"real_local": "2026-10-12 20:17:00"
+		},
+		"reopen": {
+			"files": [
+				"backup.json",
+				"e1_07_override_night_at_100000.png",
+				"e1_07_override_result.json",
+				"save.json"
+			],
+			"prior_override": {
+				"btn": "主题：夜晚",
+				"fake": "07:00:00",
+				"foreground": true,
+				"mode": "night",
+				"next_check_in_ms": 59985.0,
+				"pref": "night"
+			},
+			"save": "3fbed69f72b7a87bf3e66976e25da1c4c08a3de1cf1af991d51ce0747e7ff35c",
+			"theme": {
+				"btn": "主题：自动（白天）",
+				"fake": "10:00:00",
+				"foreground": true,
+				"mode": "day",
+				"next_check_in_ms": 59802,
+				"pref": "auto"
+			}
+		}
+	},
+	"steps": [],
+	"window": [
+		1280,
+		720
+	]
+}

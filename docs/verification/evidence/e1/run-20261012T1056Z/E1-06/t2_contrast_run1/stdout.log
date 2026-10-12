@@ -1,0 +1,56 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M1 Max
+
+P5_READY ticks=0 revision=1 anchor_ms=1791806776999 report={}
+P5_THEME mode=day pref=day at=20:06:17
+E1FIXTURE {"checkpoint":true,"desc":{"game.core.coins":50000000,"game.core.research":5000000},"revision":2,"save_sha":"9f41e80767475c4d1b9b8593bcd78af82db437bbb2b015c414d5d000fab0a240","ticks":0}
+E1FIXTURE {"checkpoint":true,"desc":{"g1@A3":"normal_expired dur 0","g1@D3":"heat_broken dur 0 heat 70000","g1@F4":"normal_expired dur 0","g2@C1":"heat 70000"},"revision":16,"save_sha":"2089718450c339985746442768466420b8aef0f9172877b0cd40b00a753a6486","ticks":0}
+E1STEP {"alert_text":"热损坏：D3 基础机组 · 须手动确认维修\n超温：C1 高载机组 · 耐久快速下降\n超温：D3 基础机组 · 残热超温\n另有 1 项","alert_title":"△ 热损坏","cells":[{"damage":"none","dur":300,"heat":0,"id":1,"kind":"seller","label":"","paused":false,"tl":"","x":0,"y":0},{"damage":"none","dur":300,"heat":0,"id":2,"kind":"g1","label":"暂停","paused":true,"tl":"paused","x":1,"y":0},{"damage":"none","dur":278,"heat":98000,"id":3,"kind":"g2","label":"超温","paused":false,"tl":"","x":2,"y":0},{"damage":"none","dur":300,"heat":0,"id":4,"kind":"cooler","label":"","paused":false,"tl":"","x":1,"y":1},{"damage":"none","dur":300,"heat":0,"id":5,"kind":"battery","label":"","paused":false,"tl":"","x":3,"y":0},{"damage":"none","dur":300,"heat":0,"id":6,"kind":"lab","label":"","paused":false,"tl":"","x":4,"y":0},{"damage":"normal_expired","dur":0,"heat":0,"id":7,"kind":"g1","label":"维修中","paused":true,"tl":"repairing","x":0,"y":2},{"damage":"heat_broken","dur":0,"heat":70000,"id":8,"kind":"g1","label":"热损坏","paused":false,"tl":"heat_broken","x":3,"y":2},{"damage":"normal_expired","dur":0,"heat":0,"id":9,"kind":"g1","label":"已耗尽","paused":false,"tl":"expired","x":5,"y":3}],"coins":48454000,"confirm_title":"Please Confirm...","confirm_visible":false,"detail":"未选择设备 · 点击地图上的设备查看详情","event_id":16,"field":0,"focus":"","halted":false,"hover":"","mode_label":"选择建筑类型后点击空格建造；点击设备查看详情","page":"field","rep":"","repairs":{"7":{"field":0,"hot":false,"left":3,"paused":false}},"revision":19,"risk":"","selected":-1,"state":"","step":"S0_states","ticks":2}
+E1CHK PASS states_present { "A1": ["", ""], "B1": ["暂停", "paused"], "C1": ["超温", ""], "B2": ["", ""], "D1": ["", ""], "E1": ["", ""], "A3": ["维修中", "repairing"], "D3": ["热损坏", "heat_broken"], "F4": ["已耗尽", "expired"] }
+E1CHK PASS day_theme_applied day
+E1WM mouse_entered steps=1 real=(520.0, 621.0)
+E1SHOT e1_06_day_region
+E1SHOT e1_06_day_field
+E1CHK PASS day_render_bg_matches_theme ["#e7edf3", "#e7edf3"]
+E1SHOT e1_06_day_focus_button
+E1SHOT e1_06_day_ops
+E1SHOT e1_06_day_build_hint
+E1SHOT e1_06_day_build_bad
+E1CHK PASS day_dialog_open 确认热损坏维修
+E1SHOT e1_06_day_dialog
+E1SHOT e1_06_day_motion_on_phaseA
+E1SHOT e1_06_day_motion_on_phaseB
+E1SHOT e1_06_day_motion_off
+E1CHK PASS day_halted 尚未保存：Injected write failure.
+E1SHOT e1_06_day_halted
+E1CHK PASS day_retry_ok 已保存 revision 21
+E1SHOT e1_06_day_icons
+P5_THEME mode=night pref=night at=20:06:19
+E1CHK PASS night_theme_applied night
+E1SHOT e1_06_night_region
+E1SHOT e1_06_night_field
+E1CHK PASS night_render_bg_matches_theme ["#191e25", "#191e25"]
+E1SHOT e1_06_night_focus_button
+E1SHOT e1_06_night_ops
+E1SHOT e1_06_night_build_hint
+E1SHOT e1_06_night_build_bad
+E1CHK PASS night_dialog_open 确认热损坏维修
+E1SHOT e1_06_night_dialog
+E1SHOT e1_06_night_motion_on_phaseA
+E1SHOT e1_06_night_motion_on_phaseB
+E1SHOT e1_06_night_motion_off
+E1CHK PASS night_halted 尚未保存：Injected write failure.
+E1SHOT e1_06_night_halted
+E1CHK PASS night_retry_ok 已保存 revision 23
+E1SHOT e1_06_night_icons
+E1SUM day {"disabled":[["live:@Button@15",3.68],["live:@Button@56",4.72],["theme:Button.disabled",4.72],["theme:PrimaryButton.disabled",3.68],["theme:SmallButton.disabled/bg",4.27]],"faint_aux":[["faint:Button.normal border/cell",1.28],["faint:PanelContainer border/bg",1.16],["aux:Button.hover border/bg",5.19],["faint:grid line",1.23],["faint:anchor cross",1.44],["aux:hover border",2.66],["aux:hover fill/ground",1.16],["aux:motion ring warning a=0.30",1.44],["aux:motion ring accent a=0.30",1.43],["aux:motion ring warning a=0.75",2.67],["aux:motion ring accent a=0.75",2.63],["aux:motion ring warning a=0.90",3.31],["aux:motion ring accent a=0.90",3.26]],"key_fail":[["key:valid build border/ground",2.82]],"pairs":113,"text_fail":[["theme:MutedLabel/InfoCard",3.98,"#64726d","#dbe6f1",[]]]}
+E1CHK FAIL day_text_contrast [["theme:MutedLabel/InfoCard", 3.98, "#64726d", "#dbe6f1", []]]
+E1CHK FAIL day_key_state_contrast [["key:valid build border/ground", 2.82]]
+E1CHK PASS day_motion_on_off_keeps_state { &"pulsing": ["Cell_2_0", "Cell_0_2"], &"motion_on_anim_advances": true, &"alpha_phaseA": { "hot": 0.3, "repair": 0.693 }, &"alpha_phaseB": { "hot": 0.9, "repair": 0.843 }, &"motion_off_anim_frozen": true, &"static_alpha": 0.75, &"cells": { "Cell_2_0": { "A": { "diff_in_ring_band": 417, "diff_outside_band": 0 }, "B": { "diff_in_ring_band": 406, "diff_outside_band": 0 }, &"pill_identical": true, &"label": "超温", &"tl": "", &"hot": true }, "Cell_0_2": { "A": { "diff_in_ring_band": 381, "diff_outside_band": 0 }, "B": { "diff_in_ring_band": 392, "diff_outside_band": 0 }, &"pill_identical": true, &"label": "维修中", &"tl": "repairing", &"hot": false } } }
+E1CHK PASS day_icons_have_strong_pixels []
+E1SUM night {"disabled":[["live:@Button@15",4.04],["live:@Button@56",5.91],["theme:Button.disabled",5.91],["theme:PrimaryButton.disabled",4.04],["theme:SmallButton.disabled/bg",7.52]],"faint_aux":[["faint:Button.normal border/cell",1.46],["faint:PanelContainer border/bg",1.86],["aux:Button.hover border/bg",5.19],["faint:grid line",1.67],["faint:anchor cross",1.35],["aux:hover border",3.33],["aux:hover fill/ground",1.02],["aux:motion ring warning a=0.30",1.82],["aux:motion ring accent a=0.30",1.72],["aux:motion ring warning a=0.75",4.04],["aux:motion ring accent a=0.75",3.53],["aux:motion ring warning a=0.90",5.08],["aux:motion ring accent a=0.90",4.35]],"key_fail":[],"pairs":113,"text_fail":[]}
+E1CHK PASS night_text_contrast []
+E1CHK PASS night_key_state_contrast []
+E1CHK PASS night_motion_on_off_keeps_state { &"pulsing": ["Cell_2_0", "Cell_0_2"], &"motion_on_anim_advances": true, &"alpha_phaseA": { "hot": 0.3, "repair": 0.693 }, &"alpha_phaseB": { "hot": 0.9, "repair": 0.843 }, &"motion_off_anim_frozen": true, &"static_alpha": 0.75, &"cells": { "Cell_2_0": { "A": { "diff_in_ring_band": 416, "diff_outside_band": 0 }, "B": { "diff_in_ring_band": 407, "diff_outside_band": 0 }, &"pill_identical": true, &"label": "超温", &"tl": "", &"hot": true }, "Cell_0_2": { "A": { "diff_in_ring_band": 392, "diff_outside_band": 0 }, "B": { "diff_in_ring_band": 394, "diff_outside_band": 0 }, &"pill_identical": true, &"label": "维修中", &"tl": "repairing", &"hot": false } } }
+E1CHK PASS night_icons_have_strong_pixels []
+E1RESULT case=E1-06 fails=2

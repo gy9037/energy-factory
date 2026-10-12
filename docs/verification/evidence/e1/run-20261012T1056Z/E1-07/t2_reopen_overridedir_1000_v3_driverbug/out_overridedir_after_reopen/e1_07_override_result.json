@@ -1,0 +1,122 @@
+{
+	"case": "E1-07",
+	"fails": 1,
+	"fixture": {},
+	"phase": "override",
+	"record": {
+		"at_ready": {
+			"fake": "10:00:00",
+			"mode": "day",
+			"next_check_in_ms": 59862,
+			"pref": "auto",
+			"real_hour": 20,
+			"real_local": "2026-10-12 20:16:55"
+		},
+		"override": {
+			"after_cycle": {
+				"backup": "",
+				"build_kind": "",
+				"event_id": 0,
+				"page": "field",
+				"revision": 1,
+				"save": "b115846e614570625f0796685505261c447270a30c6f386a430ab1a2d2938cfb",
+				"selected": "-1",
+				"state_json_sha": "a1a2e45c4fb373cdf3cbd741b424dd6bdab6e3b9417b58b2992b4f3e0bf4ee86",
+				"ticks": 0
+			},
+			"after_hold": {
+				"backup": "",
+				"build_kind": "",
+				"event_id": 0,
+				"page": "field",
+				"revision": 1,
+				"save": "b115846e614570625f0796685505261c447270a30c6f386a430ab1a2d2938cfb",
+				"selected": "-1",
+				"state_json_sha": "a1a2e45c4fb373cdf3cbd741b424dd6bdab6e3b9417b58b2992b4f3e0bf4ee86",
+				"ticks": 0
+			},
+			"before": {
+				"backup": "",
+				"build_kind": "",
+				"event_id": 0,
+				"page": "field",
+				"revision": 1,
+				"save": "b115846e614570625f0796685505261c447270a30c6f386a430ab1a2d2938cfb",
+				"selected": "-1",
+				"state_json_sha": "a1a2e45c4fb373cdf3cbd741b424dd6bdab6e3b9417b58b2992b4f3e0bf4ee86",
+				"ticks": 0
+			},
+			"cycle": [
+				{
+					"btn": "主题：白天",
+					"fake": "10:00:00",
+					"foreground": true,
+					"mode": "day",
+					"next_check_in_ms": 59982,
+					"pref": "day"
+				},
+				{
+					"btn": "主题：夜晚",
+					"fake": "10:00:00",
+					"foreground": true,
+					"mode": "night",
+					"next_check_in_ms": 59972,
+					"pref": "night"
+				}
+			],
+			"files_after": [
+				"e1_07_override_night_at_100000.png",
+				"save.json"
+			],
+			"files_before": [
+				"save.json"
+			],
+			"hold_07": {
+				"btn": "主题：夜晚",
+				"fake": "07:00:00",
+				"foreground": true,
+				"mode": "night",
+				"next_check_in_ms": 59985,
+				"pref": "night"
+			},
+			"hold_12": {
+				"btn": "主题：夜晚",
+				"fake": "12:00:00",
+				"foreground": true,
+				"mode": "night",
+				"next_check_in_ms": 59996,
+				"pref": "night"
+			}
+		}
+	},
+	"steps": [
+		{
+			"alert_text": "",
+			"alert_title": "",
+			"cells": [],
+			"coins": 500000,
+			"confirm_title": "Please Confirm...",
+			"confirm_visible": false,
+			"detail": "未选择设备 · 点击地图上的设备查看详情",
+			"event_id": 0,
+			"field": 0,
+			"focus": "ThemeButton",
+			"halted": false,
+			"hover": "",
+			"mode_label": "选择建筑类型后点击空格建造；点击设备查看详情",
+			"page": "field",
+			"rep": "",
+			"repairs": {},
+			"revision": 1,
+			"risk": "",
+			"selected": -1,
+			"state": "",
+			"step": "O1_override_night",
+			"ticks": 0
+		}
+	],
+	"window": [
+		1280,
+		720
+	]
+}

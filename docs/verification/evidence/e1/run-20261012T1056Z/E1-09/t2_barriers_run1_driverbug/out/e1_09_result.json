@@ -1,0 +1,554 @@
+{
+	"case": "E1-09",
+	"content_scale": 1.0,
+	"fails": 1,
+	"fixture": {
+		"1": {
+			"checkpoint": true,
+			"desc": {
+				"g1@B1": {
+					"damage": "none",
+					"durability": 2,
+					"heat": 0,
+					"paused": false
+				},
+				"game.core.coins": 0,
+				"repairs": {}
+			},
+			"revision": 4,
+			"save_sha": "114889946ef9056b2d54ab918d60a4ccee031a836ac00a8c31aa4b76a6fc8f24",
+			"ticks": 7200
+		},
+		"2": {
+			"checkpoint": true,
+			"desc": {
+				"g1@B1": {
+					"damage": "none",
+					"durability": 2
+				},
+				"game.core.coins": 0
+			},
+			"revision": 8,
+			"save_sha": "b873c43a4d83fd80a176fa971ce385cccab05cf5dd64ac4a67c7378510ce6e82",
+			"ticks": 7211
+		},
+		"3": {
+			"checkpoint": true,
+			"desc": {
+				"game.core.coins": 1000000
+			},
+			"revision": 13,
+			"save_sha": "be9453a8eeaf68f3df8b0507382cc809a1f88f2ee88cf5f5a8c44b66f2df36f0",
+			"ticks": 0
+		},
+		"pre_boot": {
+			"anchor": 1791798014133,
+			"checkpoint": true,
+			"desc": "p4_session.open(now-7200000) on the fresh dir, coins=1000000, build seller A1 / g1 B1 / cooler B2 via Growth.command, checkpoint (anchor 2 h in the past)",
+			"revision": 2,
+			"save_sha": "863425cb8358296d26518fce819a2a9af63fad38340e98bc7488edc9dc5fbefb"
+		}
+	},
+	"record": {
+		"aid": {
+			"after": {
+				"aid": 1,
+				"bankrupt": false,
+				"buildings": 3,
+				"coins": 0,
+				"event_id": 6,
+				"halted": false,
+				"research": 0,
+				"revision": 6,
+				"round": 1,
+				"save": "452e65201e77cbfde57df8ae71c3026533ed3b9f7ae6b0b502a46a0615a42cc8",
+				"settling": false,
+				"ticks": 7203
+			},
+			"alert_text": "本轮救助已使用：下一次符合条件的维护资金困境将导致破产。",
+			"alert_title": "△ 本轮救助已使用",
+			"before": {
+				"aid": 0,
+				"bankrupt": false,
+				"buildings": 3,
+				"coins": 0,
+				"event_id": 4,
+				"halted": false,
+				"research": 0,
+				"revision": 4,
+				"round": 1,
+				"save": "114889946ef9056b2d54ab918d60a4ccee031a836ac00a8c31aa4b76a6fc8f24",
+				"settling": false,
+				"ticks": 7200
+			},
+			"events": [
+				"救助补差额 18000，修理正常耗尽机组 #2"
+			],
+			"repairs": {
+				"2": {
+					"field": 0,
+					"hot": false,
+					"left": 5,
+					"paused": false
+				}
+			},
+			"ticks_needed": 3
+		},
+		"aid_repair_done": {
+			"disk": {
+				"aid": 1,
+				"bankrupt": false,
+				"buildings": 3,
+				"coins": 0,
+				"event_id": 7,
+				"halted": false,
+				"research": 0,
+				"revision": 7,
+				"round": 1,
+				"save": "e856a5445d6bcaaf1e43cc5a8d7031d80b9848793b374fbd59057a7fc99ae569",
+				"settling": false,
+				"ticks": 7208
+			},
+			"g1": {
+				"damage": "none",
+				"durability": 300,
+				"heat": 0,
+				"id": 2.0,
+				"kind": "g1",
+				"paused": false,
+				"x": 1.0,
+				"y": 0.0
+			}
+		},
+		"bankrupt": {
+			"alert_btn": true,
+			"alert_text": "本轮破产：等待你确认重开。本轮不会自动重新开始。\n寿命耗尽：B1 基础机组 · 维修后恢复",
+			"alert_title": "△ 本轮破产",
+			"disk": {
+				"aid": 1,
+				"bankrupt": true,
+				"buildings": 3,
+				"coins": 2000,
+				"event_id": 9,
+				"halted": false,
+				"research": 0,
+				"revision": 10,
+				"round": 1,
+				"save": "b3b489a7da1fcdf8c2990b8595a7e5ac1b19fd88b690cbe544c26b05610833d5",
+				"settling": false,
+				"ticks": 7214
+			},
+			"events": [
+				"救助补差额 18000，修理正常耗尽机组 #2",
+				"第二次正常维护资金困境：本轮破产，等待手动确认重开"
+			],
+			"ticks_needed": 3
+		},
+		"bankrupt_probe": {
+			"disk": {
+				"aid": 1,
+				"bankrupt": true,
+				"buildings": 3,
+				"coins": 2000,
+				"event_id": 9,
+				"halted": false,
+				"research": 0,
+				"revision": 10,
+				"round": 1,
+				"save": "b3b489a7da1fcdf8c2990b8595a7e5ac1b19fd88b690cbe544c26b05610833d5",
+				"settling": false,
+				"ticks": 7214
+			},
+			"flash": "C1 · 本轮已破产，请确认重开",
+			"ops_disabled": {
+				"auto": true,
+				"field_pause": true,
+				"research": true,
+				"sale": true
+			},
+			"repair_dialog": false,
+			"repair_disabled": true
+		},
+		"restart_bankrupt": {
+			"after": {
+				"aid": 0,
+				"bankrupt": false,
+				"buildings": 0,
+				"coins": 500000,
+				"event_id": 10,
+				"halted": false,
+				"research": 0,
+				"revision": 12,
+				"round": 2,
+				"save": "5e6db8cd365e7e367ec95985981e0cfbb211e02284c46ec656abd8b798e4ab11",
+				"settling": false,
+				"ticks": 0
+			},
+			"before": {
+				"aid": 1,
+				"bankrupt": true,
+				"buildings": 3,
+				"coins": 2000,
+				"event_id": 9,
+				"halted": false,
+				"research": 0,
+				"revision": 11,
+				"round": 1,
+				"save": "b29b6d61f57530109aeff3dea8626d68da0ffd0970bfddacd4b980ad87a4ff8e",
+				"settling": false,
+				"ticks": 7214
+			},
+			"dialog": {
+				"ok": "确认重开",
+				"text": "清除本轮金币、设备、建筑类型等级及场地投入；保留长期科技、研究点和场地解锁资格。场地启用/扩建需重新购买。",
+				"title": "确认重开本轮",
+				"visible": true
+			}
+		},
+		"restart_footer": {
+			"after": {
+				"aid": 0,
+				"bankrupt": false,
+				"buildings": 0,
+				"coins": 500000,
+				"event_id": 12,
+				"halted": false,
+				"research": 0,
+				"revision": 15,
+				"round": 3,
+				"save": "98727db73e69754ffaf39cc5c2054a857b2a6987b98f31b47e8c273958480f91",
+				"settling": false,
+				"ticks": 0
+			},
+			"before": {
+				"aid": 0,
+				"bankrupt": false,
+				"buildings": 1,
+				"coins": 900000,
+				"event_id": 11,
+				"halted": false,
+				"research": 0,
+				"revision": 14,
+				"round": 2,
+				"save": "984760fba5137f5a00bf5f3081e366ffeb70738a55316f3f04258bfec448ccc2",
+				"settling": false,
+				"ticks": 0
+			}
+		},
+		"settle_done": {
+			"busy_visible": false,
+			"disk": {
+				"aid": 0,
+				"bankrupt": false,
+				"buildings": 3,
+				"coins": 1020000,
+				"event_id": 4,
+				"halted": false,
+				"research": 0,
+				"revision": 3,
+				"round": 1,
+				"save": "e77ad36e9344812d8c85d1ae56a6044b024124166b4b6a9aebde32a181fa3185",
+				"settling": false,
+				"ticks": 7200
+			},
+			"points": [
+				{
+					"bar": 49.0,
+					"processed": 49,
+					"text": "已处理49 / 7200秒，完成前暂不可操作。"
+				},
+				{
+					"bar": 99.0,
+					"processed": 99,
+					"text": "已处理99 / 7200秒，完成前暂不可操作。"
+				}
+			],
+			"report": {
+				"accepted_ms": 7200088,
+				"bankrupt": false,
+				"cap": 28800.0,
+				"capped": false,
+				"clock_backwards": false,
+				"coins_delta": 300000.0,
+				"elapsed_ms": 7200088,
+				"event_from": 3.0,
+				"event_to": 4.0,
+				"kind": "offline",
+				"processed_seconds": 7200,
+				"research_delta": 0.0,
+				"tick_from": 0.0,
+				"tick_to": 7200.0
+			}
+		},
+		"settle_footer": {
+			"主题：白天": false,
+			"保存": false,
+			"保存并退出": true,
+			"动效：开": false,
+			"导入存档…": true,
+			"导出存档…": true,
+			"重开本轮…": true
+		},
+		"settle_probe": {
+			"confirm_visible": false,
+			"disk": {
+				"aid": 0,
+				"bankrupt": false,
+				"buildings": 3,
+				"coins": 720000,
+				"event_id": 3,
+				"halted": false,
+				"research": 0,
+				"revision": 2,
+				"round": 1,
+				"save": "863425cb8358296d26518fce819a2a9af63fad38340e98bc7488edc9dc5fbefb",
+				"settling": true,
+				"ticks": 0
+			},
+			"flash": "",
+			"page": "region"
+		},
+		"settle_start": {
+			"busy_text": "已处理0 / 7200秒，完成前暂不可操作。",
+			"busy_visible": true,
+			"disk": {
+				"aid": 0,
+				"bankrupt": false,
+				"buildings": 3,
+				"coins": 720000,
+				"event_id": 3,
+				"halted": false,
+				"research": 0,
+				"revision": 2,
+				"round": 1,
+				"save": "863425cb8358296d26518fce819a2a9af63fad38340e98bc7488edc9dc5fbefb",
+				"settling": true,
+				"ticks": 0
+			},
+			"processed": 0,
+			"steps": 7200
+		}
+	},
+	"steps": [
+		{
+			"alert_text": "寿命耗尽：B1 基础机组 · 维修后恢复",
+			"alert_title": "△ 寿命耗尽",
+			"cells": [
+				{
+					"damage": "none",
+					"dur": 300,
+					"heat": 0,
+					"id": 1,
+					"kind": "seller",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 0,
+					"y": 0
+				},
+				{
+					"damage": "normal_expired",
+					"dur": 0,
+					"heat": 0,
+					"id": 2,
+					"kind": "g1",
+					"label": "已耗尽",
+					"paused": false,
+					"tl": "expired",
+					"x": 1,
+					"y": 0
+				},
+				{
+					"damage": "none",
+					"dur": 300,
+					"heat": 0,
+					"id": 3,
+					"kind": "cooler",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 1,
+					"y": 1
+				}
+			],
+			"coins": 1020000,
+			"confirm_title": "Please Confirm...",
+			"confirm_visible": false,
+			"detail": "基础机组 #2 · 场地A B1",
+			"event_id": 4,
+			"field": 0,
+			"focus": "Cell_1_0",
+			"halted": false,
+			"hover": "Cell_1_0",
+			"mode_label": "正在结算离线进度，完成前暂不可操作",
+			"page": "field",
+			"rep": "维修：花费 20.00 金币 · 预计 5 秒",
+			"repairs": {},
+			"revision": 3,
+			"risk": "",
+			"selected": 2,
+			"state": "寿命耗尽 · 维修后恢复",
+			"step": "B0_after_settlement",
+			"ticks": 7200
+		},
+		{
+			"alert_text": "本轮救助已使用：下一次符合条件的维护资金困境将导致破产。",
+			"alert_title": "△ 本轮救助已使用",
+			"cells": [
+				{
+					"damage": "none",
+					"dur": 300,
+					"heat": 0,
+					"id": 1,
+					"kind": "seller",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 0,
+					"y": 0
+				},
+				{
+					"damage": "normal_expired",
+					"dur": 0,
+					"heat": 0,
+					"id": 2,
+					"kind": "g1",
+					"label": "维修中",
+					"paused": true,
+					"tl": "repairing",
+					"x": 1,
+					"y": 0
+				},
+				{
+					"damage": "none",
+					"dur": 300,
+					"heat": 0,
+					"id": 3,
+					"kind": "cooler",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 1,
+					"y": 1
+				}
+			],
+			"coins": 0,
+			"confirm_title": "Please Confirm...",
+			"confirm_visible": false,
+			"detail": "基础机组 #2 · 场地A B1",
+			"event_id": 6,
+			"field": 0,
+			"focus": "Cell_1_0",
+			"halted": false,
+			"hover": "Cell_1_0",
+			"mode_label": "正在结算离线进度，完成前暂不可操作",
+			"page": "field",
+			"rep": "剩余 5 / 5 秒 · 费用 20.00 金币（开始时已扣）\n完成后恢复发电",
+			"repairs": {
+				"2": {
+					"field": 0,
+					"hot": false,
+					"left": 5,
+					"paused": false
+				}
+			},
+			"revision": 6,
+			"risk": "",
+			"selected": 2,
+			"state": "维修中",
+			"step": "B1_aid",
+			"ticks": 7203
+		},
+		{
+			"alert_text": "本轮破产：等待你确认重开。本轮不会自动重新开始。\n寿命耗尽：B1 基础机组 · 维修后恢复",
+			"alert_title": "△ 本轮破产",
+			"cells": [
+				{
+					"damage": "none",
+					"dur": 300,
+					"heat": 0,
+					"id": 1,
+					"kind": "seller",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 0,
+					"y": 0
+				},
+				{
+					"damage": "normal_expired",
+					"dur": 0,
+					"heat": 0,
+					"id": 2,
+					"kind": "g1",
+					"label": "已耗尽",
+					"paused": false,
+					"tl": "expired",
+					"x": 1,
+					"y": 0
+				},
+				{
+					"damage": "none",
+					"dur": 300,
+					"heat": 0,
+					"id": 3,
+					"kind": "cooler",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 1,
+					"y": 1
+				}
+			],
+			"coins": 2000,
+			"confirm_title": "Please Confirm...",
+			"confirm_visible": false,
+			"detail": "基础机组 #2 · 场地A B1",
+			"event_id": 9,
+			"field": 0,
+			"focus": "Cell_1_0",
+			"halted": false,
+			"hover": "Cell_1_0",
+			"mode_label": "正在结算离线进度，完成前暂不可操作",
+			"page": "field",
+			"rep": "维修：花费 20.00 金币 · 预计 5 秒\n当前不可维修：本轮已破产，请确认重开",
+			"repairs": {},
+			"revision": 10,
+			"risk": "",
+			"selected": 2,
+			"state": "寿命耗尽 · 维修后恢复",
+			"step": "B2_bankrupt",
+			"ticks": 7214
+		},
+		{
+			"alert_text": "",
+			"alert_title": "",
+			"cells": [],
+			"coins": 500000,
+			"confirm_title": "确认重开本轮",
+			"confirm_visible": false,
+			"detail": "未选择设备 · 点击地图上的设备查看详情",
+			"event_id": 10,
+			"field": 0,
+			"focus": "",
+			"halted": false,
+			"hover": "",
+			"mode_label": "C1 · 本轮已破产，请确认重开",
+			"page": "field",
+			"rep": "",
+			"repairs": {},
+			"revision": 12,
+			"risk": "",
+			"selected": -1,
+			"state": "",
+			"step": "B3_round2",
+			"ticks": 0
+		}
+	],
+	"theme": "day",
+	"theme_pref": "day",
+	"window": [
+		1280,
+		720
+	]
+}

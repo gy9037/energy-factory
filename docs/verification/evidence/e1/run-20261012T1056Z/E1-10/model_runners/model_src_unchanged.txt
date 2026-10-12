@@ -1,0 +1,56 @@
+# model/session/store sources: P4 accepted baseline 7efb25a vs candidate f4e899a
+## git diff --stat 7efb25a f4e899a -- src project.godot export_presets.cfg
+ project.godot           |   6 +-
+ src/p5_cell.gd          |  28 ++
+ src/p5_cell.gd.uid      |   1 +
+ src/p5_field_map.gd     | 360 +++++++++++++++++++++++
+ src/p5_field_map.gd.uid |   1 +
+ src/p5_main.gd          | 759 ++++++++++++++++++++++++++++++++++++++++++++++++
+ src/p5_main.gd.uid      |   1 +
+ src/p5_region.gd        | 186 ++++++++++++
+ src/p5_region.gd.uid    |   1 +
+ src/p5_theme.gd         | 156 ++++++++++
+ src/p5_theme.gd.uid     |   1 +
+ src/p5_view.gd          | 114 ++++++++
+ src/p5_view.gd.uid      |   1 +
+ 13 files changed, 1612 insertions(+), 3 deletions(-)
+## non-p5 src files changed (expect none):
+# end
+## project.godot diff
+diff --git a/project.godot b/project.godot
+index 5fba5d0..1a221b9 100644
+--- a/project.godot
++++ b/project.godot
+@@ -3,14 +3,14 @@ config_version=5
+ 
+ [application]
+ config/name="Energy Factory P4"
+-run/main_scene="res://p4.tscn"
++run/main_scene="res://p5.tscn"
+ config/features=PackedStringArray("4.0", "GL Compatibility")
+ config/use_custom_user_dir=true
+ config/custom_user_dir_name="EnergyFactoryP4"
+ 
+ [display]
+-window/size/viewport_width=1200
+-window/size/viewport_height=800
++window/size/viewport_width=1280
++window/size/viewport_height=720
+ 
+ [rendering]
+ textures/vram_compression/import_etc2_astc=true
+## per-file blob ids (unchanged non-p5 src)
+src/main.gd 5fd80d74990157bbf92b9c69e8097fa3e18eb022 5fd80d74990157bbf92b9c69e8097fa3e18eb022
+src/p1_main.gd 22c30d38c7bd53705ab6b90045742dd3a0ac9fe6 22c30d38c7bd53705ab6b90045742dd3a0ac9fe6
+src/p1_model.gd 304d1858e5365407c8f4aa1a0185a976ae33c67f 304d1858e5365407c8f4aa1a0185a976ae33c67f
+src/p2_main.gd 6d6307cd9b4755303dd7374ed76c3645d28ae722 6d6307cd9b4755303dd7374ed76c3645d28ae722
+src/p2_model.gd 739d1d87527d5d8d52409f34e0d81ab416d9167b 739d1d87527d5d8d52409f34e0d81ab416d9167b
+src/p3_main.gd 6287290d73a84f7ffe18a97caa267ac27770367e 6287290d73a84f7ffe18a97caa267ac27770367e
+src/p3_model.gd 53a032e7178d24b8de237ebf1a28cf72b69e9b05 53a032e7178d24b8de237ebf1a28cf72b69e9b05
+src/p3_session.gd d064b2b5e2cb902f893a42fe3b2f3b9e247dd058 d064b2b5e2cb902f893a42fe3b2f3b9e247dd058
+src/p3_store.gd 3dee44d9bb484d5498e4d63990295af1ce97a7f5 3dee44d9bb484d5498e4d63990295af1ce97a7f5
+src/p4_main.gd 315612b6c871313eba90176fbbc961ce64cf699e 315612b6c871313eba90176fbbc961ce64cf699e
+src/p4_model.gd 82077ed261e848799be600068384f38db83ab31a 82077ed261e848799be600068384f38db83ab31a
+src/p4_session.gd 6c239655b97f4f8127107f81e96db9c41696a479 6c239655b97f4f8127107f81e96db9c41696a479
+src/save_store.gd ba82ef94d8e37d3cd55bd9e321954f8b2d5f4e6c ba82ef94d8e37d3cd55bd9e321954f8b2d5f4e6c
+src/simulation.gd b5ae0e629aac04d35cc993cfc8610483ff5b9ee3 b5ae0e629aac04d35cc993cfc8610483ff5b9ee3

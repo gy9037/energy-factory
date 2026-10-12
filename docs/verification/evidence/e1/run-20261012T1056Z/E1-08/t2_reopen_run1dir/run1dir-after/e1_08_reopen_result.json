@@ -1,0 +1,123 @@
+{
+	"after": {
+		"backup": "1fb6bf3e49f91782b9b901047383e6c98fc6448afe4d3f438c9ecdcb3f4b622e",
+		"revision": 16,
+		"save": "fec88f447e5f892f3e4b77d8e8d43eee4a3c968db2a720b06dfa89260f919bb5"
+	},
+	"before": {
+		"backup": "8f44190a01bd1b1ea03585a128ed3d4ff9176578e5124e099c5687107bcd6e71",
+		"export": "1fb6bf3e49f91782b9b901047383e6c98fc6448afe4d3f438c9ecdcb3f4b622e",
+		"save": "1fb6bf3e49f91782b9b901047383e6c98fc6448afe4d3f438c9ecdcb3f4b622e"
+	},
+	"case": "E1-08-reopen",
+	"expect": {
+		"buildings": [
+			"g1@0,1",
+			"g1@1,0",
+			"g1@1,1",
+			"g1@3,0",
+			"seller@0,0"
+		],
+		"disk": {
+			"backup": "8f44190a01bd1b1ea03585a128ed3d4ff9176578e5124e099c5687107bcd6e71",
+			"event_id": 5.0,
+			"halted": false,
+			"pending": "",
+			"revision": 15.0,
+			"save": "1fb6bf3e49f91782b9b901047383e6c98fc6448afe4d3f438c9ecdcb3f4b622e",
+			"ticks": 1.0
+		},
+		"export": "/tmp/e1-run-20261012T1056Z/E1-08/t2_save_import_run1/files/e1_08_export_final.json",
+		"export_sha": "1fb6bf3e49f91782b9b901047383e6c98fc6448afe4d3f438c9ecdcb3f4b622e",
+		"revision": 15.0,
+		"ticks": 1.0
+	},
+	"fails": 0,
+	"steps": [
+		{
+			"alert_text": "热损坏：B1 基础机组 · 须手动确认维修\n热损坏：D1 基础机组 · 须手动确认维修\n热损坏：A2 基础机组 · 须手动确认维修\n另有 5 项",
+			"alert_title": "△ 热损坏",
+			"cells": [
+				{
+					"damage": "none",
+					"dur": 300,
+					"heat": 0,
+					"id": 1,
+					"kind": "seller",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 0,
+					"y": 0
+				},
+				{
+					"damage": "heat_broken",
+					"dur": 0,
+					"heat": 164000,
+					"id": 2,
+					"kind": "g1",
+					"label": "热损坏",
+					"paused": false,
+					"tl": "heat_broken",
+					"x": 1,
+					"y": 0
+				},
+				{
+					"damage": "heat_broken",
+					"dur": 0,
+					"heat": 164000,
+					"id": 3,
+					"kind": "g1",
+					"label": "热损坏",
+					"paused": false,
+					"tl": "heat_broken",
+					"x": 3,
+					"y": 0
+				},
+				{
+					"damage": "heat_broken",
+					"dur": 0,
+					"heat": 164000,
+					"id": 4,
+					"kind": "g1",
+					"label": "热损坏",
+					"paused": false,
+					"tl": "heat_broken",
+					"x": 0,
+					"y": 1
+				},
+				{
+					"damage": "heat_broken",
+					"dur": 0,
+					"heat": 164000,
+					"id": 5,
+					"kind": "g1",
+					"label": "热损坏",
+					"paused": false,
+					"tl": "heat_broken",
+					"x": 1,
+					"y": 1
+				}
+			],
+			"coins": 582000,
+			"confirm_title": "Please Confirm...",
+			"confirm_visible": false,
+			"detail": "未选择设备 · 点击地图上的设备查看详情",
+			"event_id": 6,
+			"field": 0,
+			"focus": "",
+			"halted": false,
+			"hover": "",
+			"mode_label": "选择建筑类型后点击空格建造；点击设备查看详情",
+			"page": "field",
+			"rep": "",
+			"repairs": {},
+			"revision": 16,
+			"risk": "",
+			"selected": -1,
+			"state": "",
+			"step": "R1_reopened",
+			"ticks": 66
+		}
+	]
+}

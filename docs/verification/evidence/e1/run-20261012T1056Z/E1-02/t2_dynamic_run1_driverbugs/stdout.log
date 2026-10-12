@@ -1,0 +1,77 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M1 Max
+
+P5_READY ticks=0 revision=1 anchor_ms=1791804552482 report={}
+P5_THEME mode=day pref=day at=19:29:12
+E1FIXTURE {"checkpoint":true,"desc":{"game.core.coins":3000000,"game.eligible_b":true},"revision":2,"save_sha":"ce4e2bd0efed726ba1b28029ce32d169b800ebbd0e6b859abb52f67f0d5f2e61","ticks":0}
+E1WM mouse_entered steps=0 real=(88.0, 608.0)
+E1MASK unexpanded {"A":{"buildable":16,"cells":24,"counts":{"blocked":0,"locked":8,"open":16},"mask_vs_model_mismatch":[]},"B":{"buildable":32,"cells":36,"counts":{"blocked":4,"locked":0,"open":32},"mask_vs_model_mismatch":[]}}
+E1MASK expanded_probe {"A":{"buildable":24,"cells":24,"counts":{"blocked":0,"locked":0,"open":24},"mask_vs_model_mismatch":[]},"B":{"buildable":32,"cells":36,"counts":{"blocked":4,"locked":0,"open":32},"mask_vs_model_mismatch":[]}}
+E1CHK PASS mask_A24 { "a_cells": 24, "un": { "open": 16, "locked": 8, "blocked": 0 }, "ex": { "open": 24, "locked": 0, "blocked": 0 } }
+E1CHK PASS mask_B32 { "b_cells": 36, "counts": { "open": 32, "locked": 0, "blocked": 4 } }
+E1CHK PASS mask_matches_model 
+E1STEP {"alert_text":"","alert_title":"","cells":[{"damage":"none","dur":300,"heat":0,"id":2,"kind":"g1","label":"","paused":false,"tl":"","x":1,"y":1},{"damage":"none","dur":300,"heat":0,"id":3,"kind":"g1","label":"","paused":false,"tl":"","x":3,"y":1},{"damage":"none","dur":300,"heat":0,"id":4,"kind":"g1","label":"","paused":false,"tl":"","x":0,"y":2},{"damage":"none","dur":300,"heat":0,"id":5,"kind":"cooler","label":"","paused":false,"tl":"","x":0,"y":3},{"damage":"none","dur":300,"heat":0,"id":6,"kind":"seller","label":"","paused":false,"tl":"","x":0,"y":0}],"coins":1820000,"confirm_title":"Please Confirm...","confirm_visible":false,"detail":"未选择设备 · 点击地图上的设备查看详情","event_id":7,"field":0,"focus":"Cell_0_0","halted":false,"hover":"Cell_0_0","mode_label":"选择建筑类型后点击空格建造；点击设备查看详情","page":"field","rep":"","repairs":{},"revision":9,"risk":"","selected":-1,"state":"","step":"T0_layout","ticks":0}
+E1SHOT e1_02_t0 err=0
+E1FIXTURE {"checkpoint":true,"desc":{"game.core.coins":1000000000000,"game.core.research":1000000000000},"revision":10,"save_sha":"f9edc9107c94ce142ec6c2f0d599d7dc04fa6d63eea29ff33519b2f11af3f949","ticks":0}
+E1CHK PASS long_amount_text 1,000,000,000.00
+E1CHK PASS long_amount_fits [191.0, 193.0, 144.0, 146.0]
+E1CHK FAIL long_amount_no_shift 
+E1STEP {"alert_text":"","alert_title":"","cells":[{"damage":"none","dur":300,"heat":0,"id":2,"kind":"g1","label":"","paused":false,"tl":"","x":1,"y":1},{"damage":"none","dur":300,"heat":0,"id":3,"kind":"g1","label":"","paused":false,"tl":"","x":3,"y":1},{"damage":"none","dur":300,"heat":0,"id":4,"kind":"g1","label":"","paused":false,"tl":"","x":0,"y":2},{"damage":"none","dur":300,"heat":0,"id":5,"kind":"cooler","label":"","paused":false,"tl":"","x":0,"y":3},{"damage":"none","dur":300,"heat":0,"id":6,"kind":"seller","label":"","paused":false,"tl":"","x":0,"y":0}],"coins":1000000000000,"confirm_title":"Please Confirm...","confirm_visible":false,"detail":"未选择设备 · 点击地图上的设备查看详情","event_id":7,"field":0,"focus":"Cell_0_0","halted":false,"hover":"Cell_0_0","mode_label":"选择建筑类型后点击空格建造；点击设备查看详情","page":"field","rep":"","repairs":{},"revision":10,"risk":"","selected":-1,"state":"","step":"T1_long_amounts","ticks":0}
+E1SHOT e1_02_t1_long_amounts err=0
+E1CHK FAIL refresh_overheat_no_shift 
+E1STEP {"alert_text":"热损坏：B2 基础机组 · 须手动确认维修\n热损坏：D2 基础机组 · 须手动确认维修\n超温：B2 基础机组 · 残热超温\n另有 1 项 · 另一场地 2 项（见区域选择）","alert_title":"△ 热损坏","cells":[{"damage":"heat_broken","dur":0,"heat":164000,"id":2,"kind":"g1","label":"热损坏","paused":false,"tl":"heat_broken","x":1,"y":1},{"damage":"heat_broken","dur":0,"heat":164000,"id":3,"kind":"g1","label":"热损坏","paused":false,"tl":"heat_broken","x":3,"y":1},{"damage":"none","dur":259,"heat":0,"id":4,"kind":"g1","label":"","paused":false,"tl":"","x":0,"y":2},{"damage":"none","dur":300,"heat":0,"id":5,"kind":"cooler","label":"","paused":false,"tl":"","x":0,"y":3},{"damage":"none","dur":300,"heat":0,"id":6,"kind":"seller","label":"","paused":false,"tl":"","x":0,"y":0}],"coins":1000000000000,"confirm_title":"Please Confirm...","confirm_visible":false,"detail":"基础机组 #2 · 场地A B2","event_id":8,"field":0,"focus":"Cell_1_1","halted":false,"hover":"Cell_1_1","mode_label":"选择建筑类型后点击空格建造；点击设备查看详情","page":"field","rep":"维修：花费 50.00 金币 · 预计 10 秒 · 完成后保持暂停","repairs":{},"revision":13,"risk":"△ 残热超温：修好后若仍超温，耐久会继续下降","selected":2,"state":"热损坏 · 须手动确认维修","step":"T2_heat_broken_selected","ticks":41}
+E1MEAS M1_heat_broken_selected_1280 {"alert_in_view":true,"alert_lines":["热损坏：B2 基础机组 · 须手动确认维修","热损坏：D2 基础机组 · 须手动确认维修","超温：B2 基础机组 · 残热超温","另有 1 项 · 另一场地 2 项（见区域选择）"],"alert_overflow_px":0.0,"alert_rect":[892.0,469.0,360.0,125.0],"alert_visible":true,"compact":false,"have":520.0,"need":494.0,"page":"device","rep_text":"维修：花费 50.00 金币 · 预计 10 秒 · 完成后保持暂停","risk":"△ 残热超温：修好后若仍超温，耐久会继续下降","risk_in_view":true,"selected":2,"side_rect":[892.0,100.0,360.0,520.0],"vbar":false,"window":[1280,720]}
+E1SHOT e1_02_M1_heat_broken_selected_1280 err=0
+E1CHK PASS M1_alert_in_view 0.0
+E1MEAS M2_heat_repair_residual_1280 {"alert_in_view":false,"alert_lines":["热损坏：D2 基础机组 · 须手动确认维修","超温：B2 基础机组 · 残热超温","超温：D2 基础机组 · 残热超温","另一场地 2 项（见区域选择）"],"alert_overflow_px":7.0,"alert_rect":[892.0,502.0,352.0,125.0],"alert_visible":true,"compact":false,"have":520.0,"need":527.0,"page":"device","rep_text":"剩余 10 / 10 秒 · 费用 50.00 金币（开始时已扣）\n完成后保持暂停，请确认散热后再启动","risk":"△ 残热超温：修好后若仍超温，耐久会继续下降","risk_in_view":true,"selected":2,"side_rect":[892.0,100.0,360.0,520.0],"vbar":true,"window":[1280,720]}
+E1SHOT e1_02_M2_heat_repair_residual_1280 err=0
+E1CHK FAIL M2_alert_in_view { "overflow_px": 7.0, "need": 527.0, "have": 520.0 }
+E1CHK PASS M2_risk_in_view 
+E1CHK FAIL countdown_no_shift_10 
+E1CHK FAIL countdown_no_shift_7 剩余 7 / 10 秒 · 费用 50.00 金币（开始时已扣）
+完成后保持暂停，请确认散热后再启动
+E1STEP {"alert_text":"热损坏：D2 基础机组 · 须手动确认维修\n超温：B2 基础机组 · 残热超温\n超温：D2 基础机组 · 残热超温\n另一场地 2 项（见区域选择）","alert_title":"△ 热损坏","cells":[{"damage":"heat_broken","dur":0,"heat":164000,"id":2,"kind":"g1","label":"维修中","paused":true,"tl":"repairing","x":1,"y":1},{"damage":"heat_broken","dur":0,"heat":164000,"id":3,"kind":"g1","label":"热损坏","paused":false,"tl":"heat_broken","x":3,"y":1},{"damage":"none","dur":256,"heat":0,"id":4,"kind":"g1","label":"","paused":false,"tl":"","x":0,"y":2},{"damage":"none","dur":300,"heat":0,"id":5,"kind":"cooler","label":"","paused":false,"tl":"","x":0,"y":3},{"damage":"none","dur":300,"heat":0,"id":6,"kind":"seller","label":"","paused":false,"tl":"","x":0,"y":0}],"coins":999999953000,"confirm_title":"确认热损坏维修","confirm_visible":false,"detail":"基础机组 #2 · 场地A B2","event_id":9,"field":0,"focus":"@Button@44","halted":false,"hover":"","mode_label":"选择建筑类型后点击空格建造；点击设备查看详情","page":"field","rep":"剩余 7 / 10 秒 · 费用 50.00 金币（开始时已扣）\n完成后保持暂停，请确认散热后再启动","repairs":{"2":{"field":0,"hot":true,"left":7,"paused":false}},"revision":14,"risk":"△ 残热超温：修好后若仍超温，耐久会继续下降","selected":2,"state":"维修中","step":"T3_countdown_7","ticks":44}
+E1CHK FAIL notice_flash_no_shift D2 · 此格已有设备
+E1SHOT e1_02_notice_flash err=0
+ERROR: Attempting to make child window exclusive, but the parent window already has another exclusive child. This window: /root/EnergyFactoryP5/Info, parent window: /root, current exclusive child window: /root/EnergyFactoryP5/Picker
+   at: _set_transient_exclusive_child (scene/main/window.cpp:1160)
+   GDScript backtrace (most recent call first):
+       [0] inform (res://src/p5_main.gd:561)
+       [1] file_selected (res://src/p5_main.gd:566)
+       [2] run (/tmp/e1_02.gd:212)
+       [3] frames (/tmp/e1_02.gd:38)
+E1CHK FAIL notice_dialog_no_shift 请选择游戏存档目录以外的位置。
+E1SHOT e1_02_notice_export_refused err=0
+2026-10-12 19:29:14.020 Godot[19630:225708820] error messaging the mach port for IMKCFRunLoopWakeUpReliable
+ERROR: Attempting to make child window exclusive, but the parent window already has another exclusive child. This window: /root/EnergyFactoryP5/Info, parent window: /root, current exclusive child window: /root/EnergyFactoryP5/Picker
+   at: _set_transient_exclusive_child (scene/main/window.cpp:1160)
+   GDScript backtrace (most recent call first):
+       [0] inform (res://src/p5_main.gd:561)
+       [1] file_selected (res://src/p5_main.gd:577)
+       [2] run (/tmp/e1_02.gd:218)
+       [3] frames (/tmp/e1_02.gd:38)
+E1CHK FAIL notice_export_ok_no_shift 已导出最后确认快照
+E1SHOT e1_02_notice_export_ok err=0
+E1CHK PASS export_bytes_equal_save 03d3352eec01cc1ac17bfc14911c3a931a7593c435ddf05fc3501a21de5f70ef
+E1MEAS M3_expired_selected_1280 {"alert_in_view":true,"alert_lines":["热损坏：B2 基础机组 · 须手动确认维修","热损坏：D2 基础机组 · 须手动确认维修","超温：B2 基础机组 · 残热超温","另有 2 项 · 另一场地 2 项（见区域选择）"],"alert_overflow_px":0.0,"alert_rect":[892.0,443.0,360.0,125.0],"alert_visible":true,"compact":false,"have":520.0,"need":468.0,"page":"device","rep_text":"维修：花费 20.00 金币 · 预计 5 秒","risk":"","risk_in_view":true,"selected":4,"side_rect":[892.0,100.0,360.0,520.0],"vbar":false,"window":[1280,720]}
+E1SHOT e1_02_M3_expired_selected_1280 err=0
+E1CHK PASS M3_alert_in_view 0.0
+E1MEAS M4_normal_repair_1280 {"alert_in_view":true,"alert_lines":["热损坏：B2 基础机组 · 须手动确认维修","热损坏：D2 基础机组 · 须手动确认维修","超温：B2 基础机组 · 残热超温","另有 1 项 · 另一场地 2 项（见区域选择）"],"alert_overflow_px":0.0,"alert_rect":[892.0,476.0,360.0,125.0],"alert_visible":true,"compact":false,"have":520.0,"need":501.0,"page":"device","rep_text":"剩余 5 / 5 秒 · 费用 20.00 金币（开始时已扣）\n完成后恢复发电","risk":"","risk_in_view":true,"selected":4,"side_rect":[892.0,100.0,360.0,520.0],"vbar":false,"window":[1280,720]}
+E1SHOT e1_02_M4_normal_repair_1280 err=0
+E1CHK PASS M4_alert_in_view 0.0
+E1CHK FAIL expiry_repair_no_shift 
+E1MEAS M5_halted_1280 {"alert_in_view":false,"alert_lines":["尚未保存：经营已暂停。旧档保留，请重试保存或导出最后确认快照。","热损坏：B2 基础机组 · 须手动确认维修","热损坏：D2 基础机组 · 须手动确认维修","另有 2 项 · 另一场地 2 项（见区域选择）"],"alert_overflow_px":2.0,"alert_rect":[892.0,476.0,352.0,146.0],"alert_visible":true,"compact":false,"have":520.0,"need":522.0,"page":"device","rep_text":"剩余 5 / 5 秒 · 费用 20.00 金币（开始时已扣）\n完成后恢复发电","risk":"","risk_in_view":true,"selected":4,"side_rect":[892.0,100.0,360.0,520.0],"vbar":true,"window":[1280,720]}
+E1SHOT e1_02_M5_halted_1280 err=0
+E1CHK PASS M5_halted_first △ 尚未保存
+E1CHK FAIL M5_alert_in_view 2.0
+E1CHK FAIL halted_no_shift 
+E1CHK PASS retry_cleared 
+E1MEAS M6_ops_page_1280 {"alert_in_view":false,"alert_lines":["热损坏：B2 基础机组 · 须手动确认维修","热损坏：D2 基础机组 · 须手动确认维修","超温：B2 基础机组 · 残热超温","另有 1 项 · 另一场地 2 项（见区域选择）"],"alert_overflow_px":9.0,"alert_rect":[892.0,504.0,352.0,125.0],"alert_visible":true,"compact":false,"have":520.0,"need":529.0,"page":"ops","rep_text":"","risk":"","risk_in_view":true,"selected":4,"side_rect":[892.0,100.0,360.0,520.0],"vbar":true,"window":[1280,720]}
+E1SHOT e1_02_M6_ops_page_1280 err=0
+E1CHK FAIL M6_alert_in_view 9.0
+E1MEAS M7_heat_repair_or_after_1920 {"alert_in_view":true,"alert_lines":["热损坏：B2 基础机组 · 须手动确认维修","热损坏：D2 基础机组 · 须手动确认维修","超温：B2 基础机组 · 残热超温","另有 1 项 · 另一场地 2 项（见区域选择）"],"alert_overflow_px":0.0,"alert_rect":[1320.0,469.0,360.0,125.0],"alert_visible":true,"compact":false,"have":880.0,"need":494.0,"page":"device","rep_text":"维修：花费 50.00 金币 · 预计 10 秒 · 完成后保持暂停","risk":"△ 残热超温：修好后若仍超温，耐久会继续下降","risk_in_view":true,"selected":2,"side_rect":[1320.0,100.0,360.0,880.0],"vbar":false,"window":[1920,1080]}
+E1SHOT e1_02_M7_heat_repair_or_after_1920 err=0
+E1CHK PASS M7_alert_in_view 0.0
+E1CHK PASS refresh_no_shift_1920 
+E1CHK FAIL back_1280_same_rects 
+E1RESULT case=E1-02 fails=13
