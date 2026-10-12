@@ -1,0 +1,100 @@
+extends RefCounted
+# P5 display helpers. Pure reads of the P4 game state; nothing here mutates the model,
+# the save, or decides buildability (that is always the real model's answer).
+const Base=preload("res://src/p1_model.gd")
+const Recovery=preload("res://src/p2_model.gd")
+const NAMES:={"g1":"基础机组","g2":"高载机组","cooler":"散热单元","seller":"售电站","battery":"储能柜","lab":"研究室"}
+# Overheat rule used by p1_model.step (b.heat>60000). tests/p5_ui_runner.gd probes the real
+# model to confirm this display constant matches the rule.
+const OVERHEAT:=60000
+const COLS:="ABCDEF"
+const CELL:=Vector2(96,72)
+
+static func rows(fi:int)->int:return 4 if fi==0 else 6
+static func coord(x:int,y:int)->String:return "%s%d"%[COLS[x],y+1]
+static func field_name(fi:int)->String:return "场地A" if fi==0 else "场地B"
+static func generator(b:Dictionary)->bool:return b.kind in ["g1","g2"]
+
+static func money(v:int)->String:
+	var cents:int=(absi(v)+5)/10
+	var whole:=str(cents/100);var out:=""
+	while whole.length()>3:
+		out=","+whole.substr(whole.length()-3)+out;whole=whole.substr(0,whole.length()-3)
+	return ("-" if v<0 else "")+whole+out+".%02d"%(cents%100)
+
+static func building_at(g:Dictionary,fi:int,x:int,y:int)->Dictionary:
+	for b in g.core.fields[fi].buildings:
+		if int(b.x)==x and int(b.y)==y:return b
+	return {}
+
+static func find(g:Dictionary,fi:int,id:int)->Dictionary:
+	if id<0:return {}
+	return Recovery.find(g.core,fi,id)
+
+# Static mask shown on the map. Only p1_model.valid_cell and the P2 expansion rule are
+# used; terrain art never contributes.
+static func mask(g:Dictionary,fi:int,x:int,y:int)->String:
+	if not Base.valid_cell(fi,x,y):return "blocked"
+	if fi==0 and not g.expanded and x>=4:return "locked"
+	return "open"
+
+static func status(g:Dictionary,fi:int,b:Dictionary)->Dictionary:
+	var rep:Dictionary=g.repairs.get(str(int(b.id)),{})
+	var gen:=generator(b)
+	var hot:bool=gen and int(b.heat)>OVERHEAT
+	var s:={"tl":"","label":"","tone":"ink","detail":"运行中","hot":hot,"auto":false,"repair":rep}
+	if not gen:s.detail="自动运行"
+	if not rep.is_empty():s.tl="repairing";s.label="维修中";s.tone="accent";s.detail="维修中"
+	elif b.damage=="heat_broken":s.tl="heat_broken";s.label="热损坏";s.tone="danger";s.detail="热损坏 · 须手动确认维修"
+	elif b.damage=="normal_expired":s.tl="expired";s.label="已耗尽";s.detail="寿命耗尽 · 维修后恢复"
+	elif b.paused:s.tl="paused";s.detail="发电暂停（残热与冷却照常）"
+	if s.label=="":
+		if hot:s.label="超温";s.tone="warning"
+		elif b.paused:s.label="暂停"
+	if hot and s.tl!="repairing" and b.damage=="none":s.detail="超温 · 仍在发电并快速损耗" if not b.paused else "超温 · 已暂停，残热仍可能损坏"
+	s.auto=b.damage=="normal_expired" and rep.is_empty() and bool(g.auto[fi])
+	return s
+
+# Orthogonally adjacent partners for the real cooling rule (|dx|+|dy|==1, same field).
+static func cooling_partners(g:Dictionary,fi:int,b:Dictionary)->Array:
+	var list:=[]
+	var want:Array=["cooler"] if generator(b) else (["g1","g2"] if b.kind=="cooler" else [])
+	if want.is_empty():return list
+	for o in g.core.fields[fi].buildings:
+		if o.kind in want and absi(int(o.x)-int(b.x))+absi(int(o.y)-int(b.y))==1:list.append(o)
+	return list
+
+static func side_name(b:Dictionary,o:Dictionary)->String:
+	var d:=Vector2i(int(o.x)-int(b.x),int(o.y)-int(b.y))
+	return {Vector2i(-1,0):"左侧",Vector2i(1,0):"右侧",Vector2i(0,-1):"上方",Vector2i(0,1):"下方"}.get(d,"相邻")
+
+# Total repair seconds T for this device, read from the real rule by running
+# p2_model.start_repair on a discarded copy (never on the live state).
+static func repair_total(g:Dictionary,fi:int,id:int)->int:
+	var probe:Dictionary=g.duplicate(true);var key:=str(id)
+	probe.repairs.erase(key)
+	var b:=Recovery.find(probe.core,fi,id)
+	if b.is_empty() or not generator(b):return 0
+	if int(b.durability)==300:b.durability=299
+	probe.core.coins=Base.LIMIT
+	if not Recovery.start_repair(probe,fi,id):return 0
+	return int(probe.repairs[key].left)
+
+# Cross-field alert list, ordered per A spec §4: save barrier first, then bankruptcy /
+# heat damage, then overheat / funding risk, then ordinary expiry.
+static func alerts(g:Dictionary,halted:bool)->Array:
+	var list:=[]
+	if halted:list.append({"rank":0,"tone":"danger","title":"尚未保存","text":"经营已暂停。旧档保留，请重试保存或导出最后确认快照。","field":-1,"id":0})
+	if g.bankrupt:list.append({"rank":1,"tone":"danger","title":"本轮破产","text":"等待你确认重开。本轮不会自动重新开始。","field":-1,"id":0})
+	for fi in range(2):
+		if fi==1 and not g.active_b:continue
+		for b in g.core.fields[fi].buildings:
+			if not generator(b):continue
+			var at:="%s %s %s"%[field_name(fi),coord(int(b.x),int(b.y)),NAMES[b.kind]]
+			var repairing:bool=g.repairs.has(str(int(b.id)))
+			if b.damage=="heat_broken" and not repairing:list.append({"rank":1,"tone":"danger","title":"热损坏","text":at+" 须手动确认维修。","field":fi,"id":int(b.id)})
+			if int(b.heat)>OVERHEAT:list.append({"rank":2,"tone":"warning","title":"超温","text":at+" 仍在发电并快速消耗耐久；暂停后残热仍可能造成损坏。","field":fi,"id":int(b.id)})
+			if b.damage=="normal_expired" and not repairing:list.append({"rank":3,"tone":"info","title":"寿命耗尽","text":at+" 停止发电，维修后恢复。","field":fi,"id":int(b.id)})
+	if g.aid>0 and not g.bankrupt:list.append({"rank":2,"tone":"warning","title":"本轮救助已使用","text":"下一次符合条件的维护资金困境将导致破产。","field":-1,"id":0})
+	list.sort_custom(func(a,b):return a.rank<b.rank if a.rank!=b.rank else (a.field<b.field if a.field!=b.field else a.id<b.id))
+	return list
