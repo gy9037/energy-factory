@@ -49,6 +49,41 @@ func shot(name:String,window:Vector2i,scale:float)->void:
 	if not overlaps.is_empty():out.failures.append(name+" overlap "+str(overlaps))
 	print("SHOT ",name," ",img.get_width(),"x",img.get_height()," compact=",ui.compact," overlaps=",overlaps.size())
 
+func persisted()->String:
+	var file:=FileAccess.get_file_as_bytes(ui.session.store.path_for("save.json"))
+	return "%d|%d|%s|%s"%[ui.session.store.revision,ui.session.store.anchor,file.get_string_from_utf8().sha256_text(),JSON.stringify(ui.session.state).sha256_text()]
+
+# Real windowed sizes of the file pickers and the repair confirm (headless sizes are meaningless).
+func dialogs(theme:String,window:Vector2i,scale:float)->void:
+	root.size=window;root.content_scale_factor=scale
+	for i in range(4):await process_frame
+	var vr:Rect2=ui.get_viewport_rect();var room:Vector2=vr.size-Vector2(32,32)
+	var sizes:={}
+	# Show the isolated verification dir, not the user's home listing, in committed evidence.
+	ui.picker.current_dir=ui.session.store.directory
+	for exporting in [false,true]:
+		ui.choose(exporting)
+		for i in range(4):await process_frame
+		var s:Vector2i=ui.picker.size
+		var name:="%s-%s-picker-%dpct"%[theme,"export" if exporting else "import",int(scale*100)]
+		# Whole frame (8 px sides, title bar above, 8 px below) must stay >=16 px inside the window.
+		var p:Vector2i=ui.picker.position
+		var frame:=Rect2(p.x-8,p.y-ui.th.TITLE_H,s.x+16,s.y+ui.th.TITLE_H+8)
+		var inside:=Rect2(Vector2(16,16),vr.size-Vector2(32,32)).grow(0.5).encloses(frame)
+		sizes[name]={"size":[s.x,s.y],"frame":[frame.position.x,frame.position.y,frame.size.x,frame.size.y],"window":[vr.size.x,vr.size.y],"inside_16px":inside,"title":ui.picker.title,"ok":ui.picker.ok_button_text}
+		if s.x>900 or s.y>600 or not inside:out.failures.append(name+" frame "+str(frame))
+		await shot(name,window,scale)
+		ui.picker.hide()
+	ui.enter_field(0);ui.selected=int(View.building_at(g(),0,4,0).id);ui.ask_repair()
+	for i in range(4):await process_frame
+	var c:Vector2i=ui.confirmation.size
+	sizes["%s-repair-confirm-%dpct"%[theme,int(scale*100)]]={"size":[c.x,c.y],"title":ui.confirmation.title,"room":[room.x,room.y]}
+	if c.x>room.x or c.y>room.y:out.failures.append(theme+" repair confirm size "+str(c))
+	await shot("%s-repair-confirm-%dpct"%[theme,int(scale*100)],window,scale)
+	ui.confirmation.canceled.emit();ui.confirmation.hide()
+	if not ui.pending.is_empty():out.failures.append(theme+" confirm cancel left pending")
+	out.dialogs=out.get("dialogs",{});out.dialogs.merge(sizes)
+
 func hover(x:int,y:int)->void:
 	var c=ui.map.cell(x,y);ui.map.set_hover(c,true)
 
@@ -96,6 +131,27 @@ func run()->void:
 	await shot("region-150pct",Vector2i(1280,720),1.5)
 	ui.enter_field(1);ui.selected=int(View.building_at(g(),1,4,1).id)
 	await shot("field-b-1920x1080",Vector2i(1920,1080),1.0)
+	await shot("field-b-1920x1080-125pct",Vector2i(1920,1080),1.25)
+	await shot("field-b-1920x1080-150pct",Vector2i(1920,1080),1.5)
+	await dialogs("day",Vector2i(1280,720),1.0)
+	# Night pass (session override, visual only): state/save must not change.
+	var before:=persisted()
+	ui.set_theme_pref("night")
+	out["theme_switch"]={"before":before,"after":persisted(),"mode":ui.th.mode}
+	if persisted()!=before or ui.th.mode!="night":out.failures.append("theme switch changed state/save")
+	ui.go_region()
+	await shot("night-region-1280x720",Vector2i(1280,720),1.0)
+	await shot("night-region-1920x1080",Vector2i(1920,1080),1.0)
+	ui.enter_field(0);ui.selected=int(View.building_at(g(),0,0,0).id)
+	for w in [Vector2i(1280,720),Vector2i(1920,1080)]:
+		for s in [1.0,1.25,1.5]:
+			await shot("night-field-a-%dx%d-%dpct"%[w.x,w.y,int(s*100)],w,s)
+	ui.enter_field(1);ui.choose_build("g1");hover(2,2)
+	await shot("night-field-b-build-blocked-1280x720",Vector2i(1280,720),1.0)
+	ui.map.set_hover(ui.map.cell(2,2),false);ui.cancel_mode()
+	await dialogs("night",Vector2i(1280,720),1.5)
+	ui.set_theme_pref("auto")
+	if persisted()!=before:out.failures.append("night pass changed state/save")
 	root.size=Vector2i(1280,720);root.content_scale_factor=1.0
 	var f:=FileAccess.open(ui.session.store.path_for("layout.json"),FileAccess.WRITE)
 	f.store_string(JSON.stringify(out,"  ",false));f.close()

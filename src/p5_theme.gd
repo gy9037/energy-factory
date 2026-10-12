@@ -53,6 +53,11 @@ static func box(bg:Color,border:Color,width:int,radius:int,margin:Vector4=Vector
 
 func mix(a:Color,b:Color,t:float)->Color:return a.lerp(b,t)
 
+const TITLE_H:=36
+# Dialog close glyph in the theme ink (the engine default is white, invisible on the day panel).
+static func close_icon(col:Color)->Texture2D:
+	return DPITexture.create_from_string("<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path d='M4 4L12 12M12 4L4 12' stroke='#%s' stroke-width='2' stroke-linecap='round' fill='none'/></svg>"%col.to_html(false))
+
 func make_theme()->Theme:
 	var t:=Theme.new();t.default_font_size=FONT.body
 	var ink:=c("ink");var accent:=c("accent")
@@ -116,11 +121,25 @@ func make_theme()->Theme:
 			["MapCard",box(c("panel"),c("line"),1,10,Vector4(16,10,16,10))]]:
 		t.set_type_variation(v[0],"PanelContainer");t.set_stylebox("panel",v[0],v[1])
 	t.set_stylebox("panel","PopupPanel",box(c("panel"),c("line"),1,10,Vector4(16,16,16,16)))
-	t.set_stylebox("panel","AcceptDialog",box(c("panel"),c("line"),0,10,Vector4(16,16,16,16)))
-	t.set_stylebox("embedded_border","Window",box(c("panel"),c("line"),1,10,Vector4(8,32,8,8)))
-	t.set_stylebox("embedded_unfocused_border","Window",box(c("panel"),c("line"),1,10,Vector4(8,32,8,8)))
+	# Square: the content viewport's corners would otherwise show its clear colour; the
+	# embedded frame below provides the rounded outline.
+	t.set_stylebox("panel","AcceptDialog",box(c("panel"),c("line"),0,0,Vector4(16,16,16,16)))
+	# Embedded dialog frame: the title bar is drawn in the frame's expand margin, so the
+	# margin (not the content margin) must cover title_height or the title floats unbacked.
+	for s in ["embedded_border","embedded_unfocused_border"]:
+		var f:=box(c("panel"),c("line"),1,10,Vector4(0,0,0,0))
+		f.expand_margin_left=8;f.expand_margin_top=TITLE_H;f.expand_margin_right=8;f.expand_margin_bottom=8
+		t.set_stylebox(s,"Window",f)
+	t.set_constant("title_height","Window",TITLE_H)
 	t.set_color("title_color","Window",ink)
 	t.set_font_size("title_font_size","Window",FONT.panelTitle)
+	# File list inside the picker: engine defaults are white-on-light in the day theme.
+	for k in ["font_color","font_selected_color","font_hovered_color","font_hovered_selected_color"]:t.set_color(k,"ItemList",ink)
+	for k in ["selected","selected_focus","hovered_selected","hovered_selected_focus"]:t.set_stylebox(k,"ItemList",box(c("soft"),accent,1,4,Vector4(4,4,4,4)))
+	t.set_color("folder_icon_color","FileDialog",accent)
+	t.set_color("file_icon_color","FileDialog",c("muted"))
+	t.set_icon("close","Window",close_icon(ink))
+	t.set_icon("close_pressed","Window",close_icon(accent))
 	# Progress bars (durability / temperature / repair).
 	t.set_stylebox("background","ProgressBar",box(c("line"),c("line"),0,3,Vector4(0,0,0,0)))
 	t.set_stylebox("fill","ProgressBar",box(accent,accent,0,3,Vector4(0,0,0,0)))

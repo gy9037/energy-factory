@@ -56,6 +56,15 @@ var save_btn:Button
 var busy:CenterContainer
 var busy_text:Label
 var busy_bar:ProgressBar
+var info_dialog:AcceptDialog
+# A spec §6.5 day/night: visual only, never sends commands or touches the save. The
+# preference lives in this process only ("auto" | "day" | "night"); restart = auto.
+const THEME_CHECK_MS:=60000
+var theme_pref:="auto"
+var clock_source:Callable=func()->Dictionary:return Time.get_datetime_dict_from_system()
+var foreground:=true
+var next_theme_check:=0
+var theme_btn:Button
 
 func _ready()->void:
 	get_tree().auto_accept_quit=false
@@ -65,7 +74,10 @@ func _ready()->void:
 		if arg.begins_with("--verification-seconds="):duration=int(arg.trim_prefix("--verification-seconds="))
 	session=create_session(location);started=Time.get_ticks_msec();last_frame=started
 	session.open(wall(),started,true)
-	th=P5Theme.new();theme=th.make_theme()
+	th=P5Theme.new()
+	var initial:=local_theme()
+	if initial!="":th.mode=initial
+	theme=th.make_theme();next_theme_check=Time.get_ticks_msec()+THEME_CHECK_MS
 	_build()
 	resized.connect(relayout)
 	print("P5_READY ticks=%d revision=%d anchor_ms=%d report=%s"%[session.state.game.core.ticks,session.store.revision,session.store.anchor,JSON.stringify(session.report)])
@@ -95,8 +107,43 @@ func _build()->void:
 	confirmation.get_cancel_button().text="取消"
 	confirmation.confirmed.connect(_confirmed)
 	confirmation.canceled.connect(func():pending={};import_data=PackedByteArray())
+	_install_dialog_text()
 	picker=FileDialog.new();picker.name="Picker";picker.access=FileDialog.ACCESS_FILESYSTEM;picker.use_native_dialog=false
-	picker.filters=PackedStringArray(["*.json ; 能源工厂存档（*.json）"]);add_child(picker);picker.file_selected.connect(file_selected)
+	picker.mode_overrides_title=false;picker.get_cancel_button().text="取消"
+	# The engine dialog can delete arbitrary files; that is not a game function.
+	picker.set_customization_flag_enabled(FileDialog.CUSTOMIZATION_DELETE,false)
+	# Engine renders "<desc> (<pattern>)", so the description must not repeat the pattern.
+	picker.filters=PackedStringArray(["*.json ; 能源工厂存档"]);add_child(picker);picker.file_selected.connect(file_selected)
+	# Start in the user's home, not the game folder (an install dir is the wrong place for
+	# exports, and Godot 4.7 falsely reports "no permission" for non-ASCII paths).
+	var home:=OS.get_environment("HOME") if OS.get_environment("HOME")!="" else OS.get_environment("USERPROFILE")
+	if home!="" and DirAccess.dir_exists_absolute(home):picker.current_dir=home
+	info_dialog=AcceptDialog.new();info_dialog.name="Info";info_dialog.ok_button_text="知道了";add_child(info_dialog)
+
+# Chinese for the engine's built-in FileDialog/AcceptDialog strings (source strings taken
+# from the Godot 4.7.2 binary). Runtime-only translation; nothing is written to disk.
+const DIALOG_ZH:={"Path:":"路径：","Drive":"驱动器","Favorites:":"收藏：","Recent:":"最近：",
+	"Directories & Files:":"文件夹和文件：","File:":"文件名：","Filter:":"筛选：","Filename Filter:":"文件名筛选：",
+	"Go to previous folder.":"返回上一个文件夹。","Go to next folder.":"前进到下一个文件夹。","Go to parent folder.":"转到上级文件夹。",
+	"Refresh files.":"刷新文件列表。","(Un)favorite current folder.":"收藏或取消收藏当前文件夹。","Create a new folder.":"新建文件夹。",
+	"Toggle the visibility of hidden files.":"显示或隐藏隐藏文件。","View items as a grid of thumbnails.":"以缩略图显示。",
+	"View items as a list.":"以列表显示。","Toggle the visibility of the filter for file names.":"显示或隐藏文件名筛选。",
+	"Sort files":"排序","Sort by Name (Ascending)":"按名称（升序）","Sort by Name (Descending)":"按名称（降序）",
+	"Sort by Type (Ascending)":"按类型（升序）","Sort by Type (Descending)":"按类型（降序）",
+	"Sort by Modified Time (Newest First)":"按修改时间（最新在前）","Sort by Modified Time (Oldest First)":"按修改时间（最早在前）",
+	"File \"%s\" already exists.":"文件「%s」已存在。","Do you want to overwrite it?":"要覆盖它吗？",
+	"Select Current Folder":"选择当前文件夹","Select This Folder":"选择此文件夹","Copy Path":"复制路径",
+	"New Folder...":"新建文件夹…","Show in File Manager":"在文件管理器中显示","Show Package Contents":"显示包内容",
+	"You don't have permission to access contents of this folder.":"无法读取此文件夹的内容。",
+	"All Recognized":"所有可识别文件","All Files":"所有文件","Network":"网络","Create Folder":"新建文件夹",
+	"Name:":"名称：","Could not create folder.":"无法创建文件夹。","Invalid extension, or empty filename.":"扩展名无效或文件名为空。",
+	"Open a File":"打开文件","Open File(s)":"打开文件","Open a Directory":"打开文件夹","Open a File or Directory":"打开文件或文件夹",
+	"Save a File":"保存文件","Save":"保存","Open":"打开","OK":"确定","Cancel":"取消","Alert!":"提示","Please Confirm...":"请确认"}
+
+func _install_dialog_text()->void:
+	var tr:=Translation.new();tr.locale="zh_CN"
+	for k in DIALOG_ZH:tr.add_message(k,DIALOG_ZH[k])
+	TranslationServer.add_translation(tr);TranslationServer.set_locale("zh_CN")
 
 func _build_header()->void:
 	header=PanelContainer.new();header.name="Header";header.theme_type_variation="HeaderPanel";page.add_child(header)
@@ -109,6 +156,15 @@ func _build_header()->void:
 	round_label=_label(row,"MutedLabel","")
 	for c in row.get_children():
 		if c is Control:c.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+	_fix_value_widths()
+
+# A spec §3.1: resource values sit in fixed, right-aligned slots sized for the largest legal
+# value, so growing balances never shift the header and amounts are never cut.
+func _fix_value_widths()->void:
+	for pair in [[coins_label,View.money(B.LIMIT)],[research_label,View.money(B.LIMIT)],[round_label,"第 9999 轮"]]:
+		var l:Label=pair[0]
+		var w:float=l.get_theme_font("font").get_string_size(pair[1],HORIZONTAL_ALIGNMENT_LEFT,-1,l.get_theme_font_size("font_size")).x
+		l.custom_minimum_size.x=ceilf(w)+2;l.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 
 func _build_side()->void:
 	side_scroll=ScrollContainer.new();side_scroll.name="Side";side_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;page.add_child(side_scroll)
@@ -165,6 +221,7 @@ func _build_footer()->void:
 	save_label=_label(footer,"BgMutedLabel","")
 	notice=_label(footer,"BgMutedLabel","");notice.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	notice.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;notice.clip_text=true
+	theme_btn=_btn(footer,"",cycle_theme,"SmallButton");theme_btn.name="ThemeButton"
 	save_btn=_btn(footer,"保存",save_now,"SmallButton")
 	_btn(footer,"导出存档…",func():choose(true),"SmallButton")
 	_btn(footer,"导入存档…",func():choose(false),"SmallButton")
@@ -394,6 +451,96 @@ func _unhandled_input(event:InputEvent)->void:
 func _process(dt:float)->void:
 	super._process(dt)
 	if notice!=null and not session.settlement.is_empty():notice.text=""
+	if foreground and Time.get_ticks_msec()>=next_theme_check:check_theme()
+
+# GDScript runs _notification for every script in the chain, so p3's close handling still runs.
+func _notification(what:int)->void:
+	match what:
+		NOTIFICATION_APPLICATION_FOCUS_IN,NOTIFICATION_APPLICATION_RESUMED:
+			foreground=true
+			if th!=null:check_theme()
+		NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED:foreground=false
+
+# ---- day / night (A spec §6.5) ----
+# Local system time only: 06:00 (inclusive) to 18:00 (exclusive) is day. "" = unreadable.
+func local_theme()->String:
+	var t=clock_source.call()
+	if not t is Dictionary or not t.has("hour"):return ""
+	var h:=int(t.hour)
+	if h<0 or h>23:return ""
+	return "day" if h>=6 and h<18 else "night"
+
+# Picks the wanted theme and applies it only when the class changes. An unreadable clock
+# keeps whatever is showing (the very first fallback is day, the P5Theme default).
+func check_theme(now:int=-1)->void:
+	next_theme_check=(Time.get_ticks_msec() if now<0 else now)+THEME_CHECK_MS
+	var want:String=theme_pref if theme_pref!="auto" else local_theme()
+	if want!="" and want!=th.mode:apply_theme(want)
+	elif theme_btn!=null:_sync_theme_btn()
+
+# Swaps colours and textures in place: no node is rebuilt, so selection, build/move mode,
+# hover, focus and any open dialog (with its pending command) are untouched.
+func apply_theme(m:String)->void:
+	print("P5_THEME mode=%s pref=%s at=%s"%[m,theme_pref,Time.get_time_string_from_system()])
+	th.mode=m;theme=th.make_theme()
+	for k in build_btns:build_btns[k].icon=th.building(k)
+	map.retheme();map.queue_redraw();region.sig="";region.queue_redraw()
+	sig="";queue_redraw();refresh()
+
+func set_theme_pref(p:String)->void:
+	theme_pref=p;check_theme()
+
+func cycle_theme()->void:
+	set_theme_pref({"auto":"day","day":"night","night":"auto"}[theme_pref])
+
+func _sync_theme_btn()->void:
+	var now:String="白天" if th.mode=="day" else "夜晚"
+	theme_btn.text="主题：自动（%s）"%now if theme_pref=="auto" else "主题：%s"%now
+	theme_btn.tooltip_text="切换 自动 / 白天 / 夜晚，只在本次运行有效。自动：本机时间 06:00–18:00 为白天，其余为夜晚。"
+
+# ---- file pickers and import / export copy (A spec §5.2) ----
+func choose(exporting:bool)->void:
+	if not session.settlement.is_empty():return
+	picker.file_mode=FileDialog.FILE_MODE_SAVE_FILE if exporting else FileDialog.FILE_MODE_OPEN_FILE
+	picker.title="导出经营存档" if exporting else "导入经营存档"
+	picker.ok_button_text="保存文件" if exporting else "选择文件"
+	var s:=dialog_size(Vector2(900,600));var vp:=get_viewport_rect().size
+	# Centre the whole frame (title bar above the content, border below), not just the content.
+	picker.popup(Rect2i(Vector2i(int((vp.x-s.x)/2),int((vp.y-s.y-FRAME_EXTRA.y)/2+P5Theme.TITLE_H)),s))
+
+# Embedded frame around a dialog's content: 8+8 px sides, title bar + 8 px bottom.
+const FRAME_EXTRA:=Vector2(16,P5Theme.TITLE_H+8)
+# Content size of at most `want` whose frame fits the window minus a 32 px margin.
+func dialog_size(want:Vector2)->Vector2i:
+	var room:=get_viewport_rect().size-Vector2(32,32)-FRAME_EXTRA
+	return Vector2i(int(minf(want.x,room.x)),int(minf(want.y,room.y)))
+
+func inform(title:String,text:String)->void:
+	info_dialog.title=title;info_dialog.dialog_text=text;info_dialog.reset_size();info_dialog.popup_centered()
+
+func file_selected(path:String)->void:
+	if picker.file_mode==FileDialog.FILE_MODE_SAVE_FILE:
+		if path.get_base_dir().simplify_path()==session.store.directory.simplify_path():
+			inform("导出失败","请选择游戏存档目录以外的位置。");return
+		if not session.halted:save_now()
+		var bytes:PackedByteArray=session.store.export_bytes()
+		if bytes.is_empty():inform("导出失败","没有可导出的已确认快照。");return
+		var out:=FileAccess.open(path,FileAccess.WRITE)
+		if out==null:
+			inform("导出失败","无法写入所选位置。请选择可写位置。\n原因：%s"%error_string(FileAccess.get_open_error()));return
+		out.store_buffer(bytes);out.flush()
+		var err:=out.get_error();out.close()
+		if err!=OK:inform("导出失败","无法写入所选位置。请选择可写位置。\n原因：%s"%error_string(err));return
+		session.message="已导出最后确认快照"
+		inform("已导出最后确认快照","此文件不包含尚未保存的内存进度。\n"+path)
+	else:
+		var file:=FileAccess.open(path,FileAccess.READ)
+		if file==null or file.get_length()>65536:inform("导入失败","无法读取所选文件，或文件超过 64 KB。");return
+		import_data=file.get_buffer(file.get_length())
+		var checked:Dictionary=session.store.validate_import_bytes(import_data)
+		if not checked.ok:import_data=PackedByteArray();inform("导入失败",String(checked.message));return
+		confirm({"action":"import"},"确认替换当前存档","将替换当前经营档并备份旧档。导入不会按文件年代追加离线进度。","确认替换")
+	sig="";refresh()
 
 # ---- refresh (replaces p3/p4 refresh entirely; the P5 tree has no 36-button grid) ----
 func refresh()->void:
@@ -529,7 +676,8 @@ func _sync_footer()->void:
 	var m:String=session.message
 	notice.text="" if m.begins_with("已保存") or m.begins_with("尚未保存") else m
 	for b in footer.get_children():
-		if b is Button and b!=save_btn:b.disabled=not session.settlement.is_empty()
+		if b is Button and b!=save_btn and b!=theme_btn:b.disabled=not session.settlement.is_empty()
+	_sync_theme_btn()
 
 func _clock(utc_ms:int)->String:
 	var bias:=int(Time.get_time_zone_from_system().get("bias",0))*60
