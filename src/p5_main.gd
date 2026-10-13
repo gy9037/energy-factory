@@ -679,8 +679,15 @@ func _unhandled_input(event:InputEvent)->void:
 		cancel_mode();get_viewport().set_input_as_handled()
 
 func _process(dt:float)->void:
+	var settling:bool=not session.settlement.is_empty()
 	super._process(dt)
-	if notice!=null and not session.settlement.is_empty():notice.text=""
+	# p3 writes its own settlement notice after every pump, the last one included. P5 shows the
+	# progress on the busy card, so the footer stays empty while it runs; once the last pump has
+	# committed, the footer is synced at once (as in refresh: a save failure and its detail
+	# first), so the result card never opens beside the expired settlement / revision text.
+	if notice!=null and settling:
+		if session.settlement.is_empty():_sync_footer()
+		else:notice.text=""
 	if foreground and Time.get_ticks_msec()>=next_theme_check:check_theme()
 
 # GDScript runs _notification for every script in the chain, so p3's close handling still runs.
@@ -782,6 +789,12 @@ func file_selected(path:String)->void:
 func refresh()->void:
 	if session==null or map==null:return
 	_sync_result()
+	# The settlement's progress is not in the signature below (the world does not move while it
+	# runs), so the busy card reads it on every refresh, i.e. after every pump.
+	if not session.settlement.is_empty():
+		var s:Dictionary=session.settlement
+		busy_text.text="已处理%d / %d秒，完成前暂不可操作。"%[int(s.get("processed",0)),int(s.get("steps",0))]
+		busy_bar.max_value=maxi(1,int(s.get("steps",0)));busy_bar.value=int(s.get("processed",0))
 	var g:=game()
 	coins_label.text=View.money(int(g.core.coins))
 	research_label.text=View.money(int(g.core.research))
@@ -803,10 +816,6 @@ func refresh()->void:
 		map.sync();_sync_detail();_sync_alerts();_sync_ops();_sync_build();_sync_mode_label()
 	_sync_footer();_sync_strip()
 	if result_open:_sync_result_risk()
-	if not session.settlement.is_empty():
-		var s:Dictionary=session.settlement
-		busy_text.text="已处理%d / %d秒，完成前暂不可操作。"%[int(s.get("processed",0)),int(s.get("steps",0))]
-		busy_bar.max_value=maxi(1,int(s.get("steps",0)));busy_bar.value=int(s.get("processed",0))
 
 # ---- A6 offline result card ----
 # Takes each new report once. A finished offline report that wants the card (View rules) waits
