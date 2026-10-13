@@ -66,8 +66,24 @@ var footer:HBoxContainer
 var save_label:Label
 var save_btn:Button
 var busy:CenterContainer
+var busy_card:PanelContainer
+var busy_title:Label
 var busy_text:Label
 var busy_bar:ProgressBar
+# A6 offline result (PM 2026-10-13, 方案a): the settlement card turns into "离线结算结果" in
+# place. All of it lives in this process only; nothing is saved or sent to the model.
+var result_box:VBoxContainer
+var result_lines:Dictionary={}
+var result_ok:Button
+# The last session.report instance taken. Each finished settlement and each import makes a new
+# one, so every completion is taken exactly once however often refresh runs.
+var report_seen=null
+# Finished offline reports that want the card, oldest first.
+var results:Array=[]
+var result_open:=false
+# Focus owner before the card opened; given back when the last result is closed. Untyped: the
+# control may have been freed by then.
+var result_focus=null
 var info_dialog:AcceptDialog
 # A spec §6.5 day/night: visual only, never sends commands or touches the save. The
 # preference lives in this process only ("auto" | "day" | "night"); restart = auto.
@@ -287,6 +303,9 @@ func _alert_line_h(l:Label)->float:
 func _build_footer()->void:
 	footer=HBoxContainer.new();footer.name="Footer";footer.add_theme_constant_override("separation",4);page.add_child(footer)
 	save_label=_label(footer,"BgMutedLabel","")
+	# A7: the save version (and, when halted, the reason) is in the tooltip, so the label takes
+	# hover (a Label ignores the mouse by default).
+	save_label.mouse_filter=Control.MOUSE_FILTER_PASS
 	notice=_label(footer,"BgMutedLabel","");notice.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	notice.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;notice.clip_text=true
 	theme_btn=_btn(footer,"",cycle_theme,"SmallButton");theme_btn.name="ThemeButton"
@@ -304,6 +323,7 @@ func _build_strip()->void:
 	strip_alert=_label(row,"WarnTitle","");strip_alert.name="StripAlert";strip_alert.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	strip_alert.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;strip_alert.clip_text=true;strip_alert.mouse_filter=Control.MOUSE_FILTER_PASS
 	strip_save=_label(row,"MutedLabel","");strip_save.name="StripSave";strip_save.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	strip_save.mouse_filter=Control.MOUSE_FILTER_PASS
 	for l in [strip_alert,strip_save]:
 		l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;l.custom_minimum_size.y=_alert_line_h(l)
 	status_strip.visible=false
@@ -311,10 +331,21 @@ func _build_strip()->void:
 func _build_busy()->void:
 	busy=CenterContainer.new();busy.name="Settlement";busy.mouse_filter=Control.MOUSE_FILTER_STOP
 	busy.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);add_child(busy)
-	var card:=PanelContainer.new();card.theme_type_variation="InfoCard";card.custom_minimum_size=Vector2(420,0);busy.add_child(card)
-	var v:=VBoxContainer.new();v.add_theme_constant_override("separation",8);card.add_child(v)
-	_label(v,"PanelTitle","正在结算离线进度")
+	busy_card=PanelContainer.new();busy_card.name="SettlementCard";busy_card.theme_type_variation="InfoCard";busy_card.custom_minimum_size=Vector2(420,0);busy.add_child(busy_card)
+	var v:=VBoxContainer.new();v.add_theme_constant_override("separation",8);busy_card.add_child(v)
+	busy_title=_label(v,"PanelTitle","正在结算离线进度");busy_title.name="SettlementTitle"
 	busy_text=_label(v,"AuxLabel","");busy_bar=_bar(v)
+	# A6: the same card turns into the result in place.
+	result_box=VBoxContainer.new();result_box.name="Result";result_box.add_theme_constant_override("separation",4);v.add_child(result_box)
+	for k in ["main","coins","research","notes","risk"]:
+		var l:=_label(result_box,"","");l.name="Result_"+k;l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;result_lines[k]=l
+	var row:=HBoxContainer.new();row.alignment=BoxContainer.ALIGNMENT_END;result_box.add_child(row)
+	result_ok=_btn(row,"知道了",close_result,"PrimaryButton");result_ok.name="ResultOk"
+	# Focus stays on the button while the card is up: the card blocks the page, so Tab, Shift+Tab
+	# and the arrows may not reach a control behind it.
+	for s in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:result_ok.set_focus_neighbor(s,NodePath("."))
+	result_ok.focus_next=NodePath(".");result_ok.focus_previous=NodePath(".")
+	result_box.visible=false
 	busy.visible=false
 
 # A spec §3.1/§3.2: side-by-side at logical >=1240x700, otherwise one scrolling column.
@@ -641,6 +672,9 @@ func ask_restart()->void:
 	confirm({"action":"restart","confirmed":true},"确认重开本轮","清除本轮金币、设备、建筑类型等级及场地投入；保留长期科技、研究点和场地解锁资格。场地启用/扩建需重新购买。","确认重开")
 
 func _unhandled_input(event:InputEvent)->void:
+	# A6: Esc closes the result card like the other 知道了 notices, and never reaches the mode
+	# behind it.
+	if result_open and event.is_action_pressed("ui_cancel"):close_result();return
 	if event.is_action_pressed("ui_cancel") and (build_kind!="" or move_id>=0):
 		cancel_mode();get_viewport().set_input_as_handled()
 
@@ -747,6 +781,7 @@ func file_selected(path:String)->void:
 # ---- refresh (replaces p3/p4 refresh entirely; the P5 tree has no 36-button grid) ----
 func refresh()->void:
 	if session==null or map==null:return
+	_sync_result()
 	var g:=game()
 	coins_label.text=View.money(int(g.core.coins))
 	research_label.text=View.money(int(g.core.research))
@@ -767,11 +802,71 @@ func refresh()->void:
 	else:
 		map.sync();_sync_detail();_sync_alerts();_sync_ops();_sync_build();_sync_mode_label()
 	_sync_footer();_sync_strip()
-	busy.visible=not session.settlement.is_empty()
-	if busy.visible:
+	if result_open:_sync_result_risk()
+	if not session.settlement.is_empty():
 		var s:Dictionary=session.settlement
 		busy_text.text="已处理%d / %d秒，完成前暂不可操作。"%[int(s.get("processed",0)),int(s.get("steps",0))]
 		busy_bar.max_value=maxi(1,int(s.get("steps",0)));busy_bar.value=int(s.get("processed",0))
+
+# ---- A6 offline result card ----
+# Takes each new report once. A finished offline report that wants the card (View rules) waits
+# in `results`; an import drops them all, since they describe the world it replaced. The card
+# opens only when nothing outranks it: no settlement running, the save not halted (p4_session
+# clears the settlement before its checkpoint, so a failed commit is shown first and a result
+# only once its state is saved, e.g. after a successful retry), and no confirmation / file
+# picker / notice up (it queues behind them and takes neither their focus nor their pending).
+func _sync_result()->void:
+	if result_ok==null or confirmation==null:return
+	if not is_same(session.report,report_seen):
+		report_seen=session.report
+		var r:Dictionary=session.report
+		match String(r.get("kind","")):
+			"import":results.clear();result_focus=null
+			"offline":
+				if View.offline_result_wanted(r):results.append(r.duplicate(true))
+	var up:bool=not results.is_empty() and session.settlement.is_empty() and not session.halted and not _dialog_up()
+	var opening:bool=up and not result_open
+	result_open=up
+	busy.visible=not session.settlement.is_empty() or result_open
+	busy_title.text="离线结算结果" if result_open else "正在结算离线进度"
+	busy_text.visible=not result_open;busy_bar.visible=not result_open;result_box.visible=result_open
+	if opening:_show_result()
+
+func _dialog_up()->bool:return confirmation.visible or picker.visible or info_dialog.visible
+
+func _show_result()->void:
+	var f:=get_viewport().gui_get_focus_owner()
+	if f!=null and f!=result_ok:result_focus=f
+	var x:Dictionary=View.offline_result(results[0])
+	result_lines.main.text=x.main;result_lines.coins.text=x.coins;result_lines.research.text=x.research
+	result_lines.notes.text="\n".join(x.notes);result_lines.notes.visible=not x.notes.is_empty()
+	result_lines.notes.theme_type_variation="DangerTitle" if x.danger else "WarnTitle"
+	_sync_result_risk()
+	result_ok.grab_focus()
+
+# The current top alert stays on the card beside the result. It is labelled 当前: it is the state
+# now, not necessarily something that happened while offline. Same source and order as the
+# alert card and the compact strip, which keep their order after the card closes.
+func _sync_result_risk()->void:
+	var l:Label=result_lines.risk;var list:=current_alerts()
+	l.visible=not list.is_empty()
+	if list.is_empty():return
+	var a:Dictionary=list[0]
+	l.theme_type_variation="DangerTitle" if a.tone=="danger" else "WarnTitle"
+	l.text="当前最高风险 · %s：%s"%[a.title,a.text]+("（另有 %d 项）"%(list.size()-1) if list.size()>1 else "")
+
+# Closing only hides the card: no model command, no checkpoint, no revision. The press is
+# consumed here, so the same Return or click cannot reach the map or a button behind the card.
+# The next waiting result, if any, opens in its place; after the last one focus goes back to
+# where it was (after this event).
+func close_result()->void:
+	if not result_open:return
+	get_viewport().set_input_as_handled()
+	results.pop_front();result_open=false
+	_sync_result()
+	if results.is_empty():
+		var f=result_focus;result_focus=null
+		if is_instance_valid(f) and f.is_visible_in_tree() and f.focus_mode!=Control.FOCUS_NONE:f.grab_focus.call_deferred()
 
 func _gate(b:Button,cmd:Dictionary)->void:
 	var r:=dry(cmd)
@@ -923,12 +1018,14 @@ func _sync_footer()->void:
 	if session.halted:
 		save_label.theme_type_variation="DangerTitle";save_label.text="尚未保存 · 经营已暂停";save_btn.text="重试保存"
 	else:
+		# A7: the time of the last confirmed save (its anchor, local clock); the revision moves to
+		# the tooltip.
 		save_label.theme_type_variation="BgMutedLabel";save_btn.text="保存"
-		save_label.text="已保存 · 第 %d 版 · %s"%[session.store.revision,_clock(session.store.anchor)]
+		save_label.text="已保存 · %s"%_clock(session.store.anchor)
 	var m:String=session.message
 	notice.text="" if m.begins_with("已保存") or m.begins_with("尚未保存") else zh_message(m)
 	notice.tooltip_text=store_detail(m)
-	save_label.tooltip_text=""
+	save_label.tooltip_text="" if session.halted else "保存版本 %d"%session.store.revision
 	if not session.halted:halt_msg=""
 	elif m.begins_with("尚未保存：") or STORE_ZH.has(m):halt_msg=m
 	if session.halted:
@@ -954,7 +1051,7 @@ func _sync_strip()->void:
 		for x in list:full.append("%s：%s"%[x.title,x.text])
 		strip_alert.tooltip_text="\n".join(full)
 	strip_save.theme_type_variation=save_label.theme_type_variation if session.halted else "MutedLabel"
-	strip_save.text=save_label.text if session.halted else "已保存 · 第 %d 版"%session.store.revision
+	strip_save.text=save_label.text
 	strip_save.tooltip_text=save_label.tooltip_text
 
 func _clock(utc_ms:int)->String:

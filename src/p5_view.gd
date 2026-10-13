@@ -89,6 +89,38 @@ static func flow_note(f:Dictionary,kind:String)->String:
 		return " · 本场地本期放电补足用电" if int(fl.discharged)>0 else " · 本场地本期未充放电"
 	return ""
 
+# A6 (PM 2026-10-13): which finished offline reports get the result card. A normal offline
+# result under 60 s of report.elapsed_ms (not processed_seconds, which a bankruptcy can cut
+# short) is not shown; cap reached, clock moved back, bankruptcy and any net loss always are.
+const RESULT_MIN_MS:=60000
+static func offline_result_wanted(r:Dictionary)->bool:
+	if String(r.get("kind",""))!="offline":return false
+	if bool(r.get("capped",false)) or bool(r.get("clock_backwards",false)) or bool(r.get("bankrupt",false)):return true
+	if int(r.get("coins_delta",0))<0 or int(r.get("research_delta",0))<0:return true
+	return int(r.get("elapsed_ms",0))>=RESULT_MIN_MS
+
+# The card's lines, read only from the report p3_model.finish_settlement produced: processed
+# seconds as processed (never accepted_ms or the cap), this report's own cap, and the net
+# changes of coins and research (always shown, 0 included; "变化", not income).
+static func offline_result(r:Dictionary)->Dictionary:
+	var notes:=[]
+	if bool(r.get("bankrupt",false)):notes.append("本轮已破产，需确认重开；未处理部分未继续模拟")
+	if bool(r.get("clock_backwards",false)):notes.append("系统时间早于上次保存，本次未补算")
+	if bool(r.get("capped",false)):notes.append("离线时长超过本次上限，超过上限部分不再结算")
+	return {"main":"实际处理 %d 秒 · 本次上限 %s"%[int(r.get("processed_seconds",0)),span(int(r.get("cap",0)))],
+		"coins":"金币变化 %s"%signed(int(r.get("coins_delta",0))),"research":"研究点变化 %s"%signed(int(r.get("research_delta",0))),
+		"notes":notes,"danger":bool(r.get("bankrupt",false))}
+
+static func signed(v:int)->String:return ("+" if v>0 else "")+money(v)
+
+# Seconds as 小时 / 分 / 秒, dropping zero parts ("8 小时", "1 小时 30 分", "45 秒").
+static func span(sec:int)->String:
+	var parts:=[]
+	if sec>=3600:parts.append("%d 小时"%(sec/3600))
+	if sec%3600>=60:parts.append("%d 分"%(sec%3600/60))
+	if sec%60>0 or parts.is_empty():parts.append("%d 秒"%(sec%60))
+	return " ".join(parts)
+
 # Facts for an in-progress repair, all read from the model: X = repairs[id].left (as stored),
 # T = repair_total (the rule's own duration), cost = p2_model.repair_cost of the device (its
 # damage does not change until completion, so this is what start_repair charged).

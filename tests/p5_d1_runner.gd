@@ -8,6 +8,7 @@ extends SceneTree
 const View=preload("res://src/p5_view.gd")
 const Base=preload("res://src/p1_model.gd")
 const Recovery=preload("res://src/p2_model.gd")
+const Offline=preload("res://src/p3_model.gd")
 var ui
 var failures:=0
 var report:={"fixtures":"synthetic coins; expired/heat_broken/overheat device fields set directly (display only); repairs via real commands"}
@@ -47,6 +48,31 @@ func countdown(id:int,limit:int)->Array:
 
 # A1: action-row button positions of the selected device, after the containers have sorted.
 var rows:={}
+# A6 fixtures, built by real p3_model commands: g1 + seller earning coins; the p3_runner aid
+# fixture (5.00 coins, expired g1), whose offline rescue is a net coin loss; and the same with
+# the aid already used, which goes bankrupt on its first offline second.
+func earning()->Dictionary:
+	var s:=Offline.initial();s.game.core.coins=1000000
+	for c in [{"action":"build","field":0,"kind":"g1","x":0,"y":0},{"action":"build","field":0,"kind":"seller","x":1,"y":0}]:s=Offline.command(s,c).state
+	return s
+func aid_state(used:bool)->Dictionary:
+	var s:=earning();s.game.core.coins=5000
+	var b:Dictionary=s.game.core.fields[0].buildings[0];b.durability=0;b.damage="normal_expired"
+	if used:s.game.aid=1
+	return s
+# One real batched offline settlement of exactly `ms` on the live session. Fixture: the boundary
+# is put `ms` before now (standing for a sleep or a closed game); the session's own resume and
+# pump_settlement run it and the UI refreshes after each pump, as p3_main._process does.
+# The runner's synthetic ticks move the session boundary ahead of the wall clock, so "now" is
+# never earlier than the saved anchor (an earlier one is the real clock-backwards case).
+func offline(ms:int)->void:
+	var s=ui.session;var now:int=maxi(ui.wall(),s.store.anchor)
+	s.boundary_ms=now-ms;s.resume(now,s.last_mono,true);ui.refresh()
+	while not s.settlement.is_empty():s.pump_settlement();ui.refresh()
+func card()->Dictionary:
+	var l:Dictionary=ui.result_lines;var on:bool=ui.result_box.visible
+	return {"open":ui.result_open,"busy":ui.busy.visible,"title":ui.busy_title.text,"main":l.main.text if on else "","coins":l.coins.text if on else "","research":l.research.text if on else "",
+		"notes":l.notes.text if l.notes.visible else "","risk":l.risk.text if l.risk.visible else "","focus":root.gui_get_focus_owner()==ui.result_ok,"queued":ui.results.size()}
 func row_at(label:String)->void:
 	for i in range(3):await process_frame
 	var p:={}
@@ -424,6 +450,113 @@ func run()->void:
 		"hover_occupied_cell":"B4 · 此格已有设备，结束建造后可查看","move_occupied_cell":"移动 #%d：D4 · 此格已有设备"%mid}
 		and cbad.is_empty() and ui.compact and snapshot()==before,"compact_mode_line_fits_150",{"text":cpt,"font_w_label_w":cfit,"bad":cbad,"restored":snapshot()==before})
 	root.content_scale_factor=1.0;for i in range(3):await process_frame
+
+	# 11. A6: which finished offline reports get the result card, and the card's lines. Each
+	# report is made by the real p3_model settlement on a copy (the live state is not used); only
+	# the research-loss report is a literal, since no offline rule lowers research.
+	var earn:=earning();var cap12:=earning();cap12.cap=43200
+	var reps:={"zero_26s":Offline.settle(Offline.initial(),26000).report,"earn_26s":Offline.settle(earn,26000).report,
+		"earn_59999ms":Offline.settle(earn,59999).report,"earn_60s":Offline.settle(earn,60000).report,"earn_1h":Offline.settle(earn,3600000).report,
+		"earn_over_cap":Offline.settle(earn,30000000).report,"cap12_over":Offline.settle(cap12,50000000).report,"clock_back":Offline.settle(earn,-5000).report,
+		"aid_loss_1s":Offline.settle(aid_state(false),1000).report,"bankrupt":Offline.settle(aid_state(true),10000).report,
+		"research_loss_literal":{"kind":"offline","elapsed_ms":5000,"processed_seconds":5,"cap":28800,"coins_delta":0,"research_delta":-1000},
+		"import":{"kind":"import","processed_seconds":0,"message":"导入不补算文件年代"}}
+	var wants:={};var lines:={};var mism:=[]
+	for k in reps:
+		var r:Dictionary=reps[k];wants[k]=View.offline_result_wanted(r);lines[k]=View.offline_result(r)
+		if k=="import":continue
+		# Lines against the report's own fields (processed seconds, this report's cap, net changes).
+		var dc:int=int(r.coins_delta);var rd:int=int(r.research_delta)
+		var expect:=["实际处理 %d 秒 · 本次上限 %s"%[int(r.processed_seconds),"12 小时" if int(r.cap)==43200 else "8 小时"],
+			"金币变化 "+("+" if dc>0 else "")+View.money(dc),"研究点变化 "+("+" if rd>0 else "")+View.money(rd)]
+		if [lines[k].main,lines[k].coins,lines[k].research]!=expect:mism.append([k,expect,lines[k]])
+	report["a6_reports"]=reps
+	check(wants=={"zero_26s":false,"earn_26s":false,"earn_59999ms":false,"earn_60s":true,"earn_1h":true,"earn_over_cap":true,"cap12_over":true,
+		"clock_back":true,"aid_loss_1s":true,"bankrupt":true,"research_loss_literal":true,"import":false}
+		and int(reps.zero_26s.coins_delta)==0 and int(reps.earn_26s.coins_delta)>0 and int(reps.earn_59999ms.elapsed_ms)==59999,"a6_which_reports_get_the_card",wants)
+	var capped_note:="离线时长超过本次上限，超过上限部分不再结算"
+	var notes:={}
+	for k in reps:notes[k]=lines[k].notes
+	check(mism.is_empty() and notes=={"zero_26s":[],"earn_26s":[],"earn_59999ms":[],"earn_60s":[],"earn_1h":[],"earn_over_cap":[capped_note],"cap12_over":[capped_note],
+		"clock_back":["系统时间早于上次保存，本次未补算"],"aid_loss_1s":[],"bankrupt":["本轮已破产，需确认重开；未处理部分未继续模拟"],"research_loss_literal":[],"import":[]}
+		and int(reps.earn_over_cap.processed_seconds)==28800 and int(reps.cap12_over.processed_seconds)==43200 and int(reps.clock_back.processed_seconds)==0
+		and int(reps.bankrupt.processed_seconds)==1 and lines.bankrupt.danger and not lines.earn_over_cap.danger
+		and lines.aid_loss_1s.coins=="金币变化 -5.00" and lines.earn_60s.research=="研究点变化 0.00" and lines.research_loss_literal.research=="研究点变化 -1.00"
+		and View.span(5400)=="1 小时 30 分" and View.span(45)=="45 秒" and View.span(86400)=="24 小时","a6_card_lines_match_report",{"mismatch":mism,"lines":lines})
+
+	# 12. A6 live: real batched settlements on this run's session and the real card. Fixture: the
+	# live state is replaced by earning() (checkpointed); offline() sets each gap. Process is off,
+	# so nothing ticks between steps and the save may only change through the settlements.
+	var s=ui.session
+	s.state=earning();s.checkpoint();ui.sig="";ui.refresh()
+	var live:={}
+	offline(26000)
+	live["26s"]=[card().open,card().busy,int(s.report.elapsed_ms),int(s.report.processed_seconds),int(s.store.report.get("processed_seconds",-1))]
+	offline(59999);live["59999ms"]=[card().open,card().busy]
+	offline(60000);var c60:=card();var x60:=View.offline_result(s.report)
+	before=snapshot()
+	ui.close_result();live["60s_closed"]=[card().open,card().busy,card().queued,snapshot()==before]
+	for i in range(5):ui.sig="";ui.refresh()
+	live["60s_refreshed"]=[card().open,card().queued,snapshot()==before]
+	check(live=={"26s":[false,false,26000,26,26],"59999ms":[false,false],"60s_closed":[false,false,0,true],"60s_refreshed":[false,0,true]}
+		and c60.open and c60.busy and c60.title=="离线结算结果" and c60.focus and c60.queued==1 and c60.main=="实际处理 60 秒 · 本次上限 8 小时"
+		and c60.main==x60.main and c60.coins==x60.coins and c60.research=="研究点变化 0.00" and c60.notes=="","a6_live_threshold_close_once",{"live":live,"card60":c60})
+	# Behind the real restart confirmation: queued, the dialog keeps its pending command; after
+	# cancel the card opens. Closing the card does not restart.
+	ui.ask_restart();var pend:Dictionary=ui.pending.duplicate()
+	offline(65000);var q:=card();var q_dialog:bool=ui.confirmation.visible and ui.pending==pend
+	# AcceptDialog hides itself deferred; the card opens on the next refresh after that.
+	ui.confirmation.get_cancel_button().pressed.emit();await process_frame;ui.refresh();var q2:=card()
+	var round_before:int=int(s.state.game.round);before=snapshot();ui.close_result()
+	check(not q.open and q.queued==1 and q_dialog and q2.open and q2.focus and q2.main=="实际处理 65 秒 · 本次上限 8 小时" and ui.pending.is_empty()
+		and int(s.state.game.round)==round_before and snapshot()==before,"a6_queues_behind_confirmation",{"queued":q,"dialog_kept":q_dialog,"after_cancel":q2})
+	# A failed commit after the settlement: the save barrier comes first and the result waits;
+	# after a successful retry (which settles the short halted gap itself) it is shown once.
+	s.configure_failure("write")
+	offline(70000);var hc:=card();var h_halted:bool=s.halted;var h_label:String=ui.save_label.text
+	s.configure_failure("")
+	# save_now's halted branch (session.retry), on the runner's clock (see offline()).
+	s.retry(maxi(ui.wall(),s.boundary_ms),s.last_mono);ui.refresh()
+	while not s.settlement.is_empty():s.pump_settlement();ui.refresh()
+	var rt:=card();var rt_report:Dictionary=s.report.duplicate(true)
+	ui.close_result();var rt2:=card()
+	check(h_halted and not hc.open and hc.queued==1 and h_label=="尚未保存 · 经营已暂停" and not s.halted and rt.open and rt.main=="实际处理 70 秒 · 本次上限 8 小时"
+		and rt.queued==1 and String(rt_report.kind)=="offline" and int(rt_report.elapsed_ms)<60000 and not rt2.open and rt2.queued==0,"a6_save_failure_first_then_once",
+		{"halted":hc,"retried":rt,"retry_report":rt_report,"closed":rt2})
+	# Import: a result waiting behind the import confirmation is dropped with the old world.
+	ui.import_data=s.store.export_bytes();ui.confirm({"action":"import"},"确认替换当前存档","将替换当前经营档并备份旧档。","确认替换")
+	offline(65000);var iq:=card()
+	ui.confirmation.get_ok_button().pressed.emit();await process_frame;ui.refresh();var im:=card()
+	check(iq.queued==1 and not iq.open and String(s.report.kind)=="import" and not im.open and im.queued==0 and not im.busy,"a6_import_drops_old_result",{"queued":iq,"imported":im})
+	# Bankrupt offline: the card says so, keeps the current top risk beside it, and 知道了 does
+	# not restart the round.
+	s.state=aid_state(true);s.checkpoint();ui.sig="";ui.refresh()
+	offline(10000);var bk:=card();var bk_round:int=int(s.state.game.round);before=snapshot()
+	ui.close_result();ui.refresh()
+	check(bk.open and bk.main=="实际处理 1 秒 · 本次上限 8 小时" and bk.notes=="本轮已破产，需确认重开；未处理部分未继续模拟"
+		and ui.result_lines.notes.theme_type_variation=="DangerTitle" and bk.risk.begins_with("当前最高风险 · 本轮破产：") and not card().open
+		and bool(s.state.game.bankrupt) and int(s.state.game.round)==bk_round and snapshot()==before,"a6_bankrupt_card_no_restart",bk)
+
+	# 13. A7: footer and compact strip show the time of the last confirmed save (its anchor);
+	# the revision is in the tooltip and still moves with each real commit. A failed commit
+	# keeps the unsaved text and the reason; a retry brings the time back with a newer revision.
+	var foot:=func()->Array:
+		ui.sig="";ui.refresh();return [ui.save_label.text,ui.save_label.tooltip_text,ui.strip_save.text,ui.strip_save.tooltip_text,ui.status_strip.visible,int(s.store.revision)]
+	var rx:=RegEx.create_from_string("^已保存 · \\d\\d:\\d\\d:\\d\\d$")
+	root.content_scale_factor=1.5;for i in range(3):await process_frame
+	var a7:={}
+	var rev0:int=s.store.revision;ui.save_now();a7["saved"]=foot.call()
+	s.configure_failure("write");ui.save_now();a7["failed"]=foot.call()
+	s.configure_failure("");s.retry(maxi(ui.wall(),s.boundary_ms),s.last_mono)
+	while not s.settlement.is_empty():s.pump_settlement();ui.refresh()
+	a7["retried"]=foot.call();a7["clock_of_anchor"]=ui._clock(s.store.anchor)
+	root.content_scale_factor=1.0;for i in range(3):await process_frame
+	a7["wide"]=foot.call()
+	var sv:Array=a7.saved;var fl:Array=a7.failed;var rt3:Array=a7.retried
+	check(rx.search(sv[0])!=null and sv[1]=="保存版本 %d"%(rev0+1) and sv[5]==rev0+1 and sv[2]==sv[0] and sv[3]==sv[1] and sv[4]
+		and fl[0]=="尚未保存 · 经营已暂停" and String(fl[1]).begins_with("原因：") and fl[2]==fl[0] and fl[3]==fl[1] and fl[5]==rev0+1
+		and rt3[0]=="已保存 · "+String(a7.clock_of_anchor) and rt3[1]=="保存版本 %d"%rt3[5] and rt3[5]>rev0+1 and rt3[2]==rt3[0]
+		and not a7.wide[4] and a7.wide[0]==rt3[0] and a7.wide[1]==rt3[1] and not String(a7.wide[0]).contains("版"),"a7_save_time_and_revision_tooltip",a7)
 	var f:=FileAccess.open(ui.session.store.path_for("p5-d1-report.json"),FileAccess.WRITE)
 	f.store_string(JSON.stringify(report,"  ",false));f.close()
 	print("P5_D1_RESULT failures=",failures)
