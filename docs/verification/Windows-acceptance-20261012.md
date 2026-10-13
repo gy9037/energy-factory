@@ -286,3 +286,11 @@ W3只读产品发现已创建 [Bug Issue #13](https://github.com/gy9037/energy-f
 收尾前两次本机Foreground PID检查失败，均未提交输入；验证原PID/模块/启动时间/session后，使用系统现有WScript.Shell.AppActivate恢复焦点，再经原前台PID校验才捕获及正常退出。采集器错误和原窗口元数据保留，属于观察方法记录，不改产品或默认档。
 
 原始包 `D:\EF-Windows-20261012\W3-paid-lock-b0ee39c1-raw.zip`，1192599字节、84成员、83输入逐项复验，SHA256 a3508144ea73b8802e181a101337745ec532ac0b0f025d1bbf999567b449a66b，索引SHA256 2d2d11c4ad3710d133a4df7bc5fd11b823db0000d6dff6b3d46c25a2288ae157。[筛选证据](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P3/paid-lock/)含小文件及八张实际PNG。只读产品FAIL/Issue13保持，不用文件占用的通过替代只读判据。
+
+## W3 独立补测：周期保存前自有进程强退
+
+新自然空档GUID `force-before-periodic-a1a9bb30e1634675820c5a5599b3ab03`，无Fixture/存档注入/改钟。自有PID57060的原Process句柄在2026-10-13T15:07:43.0482730Z执行Kill；最近完整checkpoint tick0/revision1/毫秒锚1791904048961，实际未确认14087ms≤15000ms，尚无首次周期checkpoint。强退前后主档SHA256均fa8f09d938bb84ea4760071e99869dd057fb4fd60981a9b116438468cb662585。Exit−1、wall15.2533023s为预期强退，原普通收集器failed记录保留，不称正常退出。
+
+实际pass（该周期前点）：新PID17344同档重开，READY0/1/原锚匹配；离线accepted38556ms/processed38/tick0→38，随后真实在线60末98/revision7/锚1791904147544。Exit0、wall61.3154874s；余额500000/RP0/event0保留，两张实际重开窗口tick47→58刷新，末EXIT/envelope与守恒核过。这里是空自然状态的周期边界证据，付费关键命令的强退已有此前独立证据，不能互相冒称覆盖。
+
+原始包 `D:\EF-Windows-20261012\W3-force-before-a1a9bb30-raw.zip`，527022字节、41成员、40输入逐项复验，SHA256 de9197f737179c18be326c4012ad31ec2256a7794fc5fa793cd4a7c7f3a41801，索引SHA256 8371135f89e8fcfa904941a1c79306044ec1fb531a151f8eea16567efc965259。[筛选证据](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P3/force-before-periodic/)含小文件及三张实际PNG。历史“周期前后未验证”是当时状态，本独立补测仅更新这里列明的实际范围。
