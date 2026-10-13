@@ -199,3 +199,9 @@ W2交review时严格分开：数值/存档与已列自然动作实际通过；�
 | 跨版本/跨OS | P3/P4互拒依赖真实P4导出，待后续独立短场景；跨OS缺安全附件通道仍blocked |
 
 Manual阶段是正常GUI提前SaveExit的短场景，没有将argv3600称一小时长跑。原始存档、导出原件、构造非法输入、前后备份、日志/动作/hash/argv/真实PNG保留于D证据根；小证据[exchange](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P3/exchange/)按来源与筛选映射交review。
+
+## W3 自有PID关键命令后强退恢复
+
+独立自然档force-kill-natural-d71adf70a27340d3a5b2ade9bfa29d55，真实GUI建G1花100币后确认checkpoint tick0/rev2/毫秒anchor1791888744782，金币400000、唯一设备#1。普通执行者持有原Process句柄并核原PID56456/模块/会话/窗口，只强退该自有进程；UTC2026-10-13T10:52:27.3640464Z、单调时刻4.0016492秒，最近锚到强退2582ms，已确认未提交进度预算≤15秒。该进程ExitCode=-1/wall4.1125036是明确预期强退，原result.failed留存，不算长跑或正常退出。
+
+强退后主档byte hash与确认checkpoint相同；新PID50364 READY0/rev2/同原锚，离线报告仅补27秒、event_from=event_to=1，然后在线60。末ticks87/rev8/anchor1791888832063，Exit0/wall61.3030952；金币仍400000、仍唯一设备#1/next_id2，未重复建造扣款。窗口实际27→37→47，设备自然无散热而热坏，事件只按新自然时间推进。checksum/原字节/末EXIT/守恒均核对，[force-kill](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P3/force-kill/)与D根原始包交review。判定pass仅覆盖一次关键付费命令后的强退点；周期边界前后多个强退点矩阵仍未验证。

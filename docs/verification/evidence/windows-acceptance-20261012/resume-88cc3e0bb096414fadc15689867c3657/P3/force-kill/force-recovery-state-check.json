@@ -1,0 +1,58 @@
+﻿{
+    "status":  "pass",
+    "checks":  {
+                   "budget15Seconds":  true,
+                   "readyExactCheckpoint":  true,
+                   "inputPreservedAfterKill":  true,
+                   "newPID":  true,
+                   "noDoubleCharge":  true,
+                   "oneDevice":  true,
+                   "runtimeRecovery":  true
+               },
+    "kill":  {
+                 "classification":  "explicitly authorized held own PID force termination after GUI paid build; expected nonzero exit",
+                 "pid":  56456,
+                 "utcKill":  "2026-10-13T10:52:27.3640464Z",
+                 "monotonicKill":  4.0016492,
+                 "checkpointObservedMonotonic":  1.7551219999999998,
+                 "checkpointRevision":  2,
+                 "checkpointTicks":  0,
+                 "checkpointAnchorMs":  1791888744782,
+                 "checkpointAgeAtKillMs":  2582,
+                 "budget15Seconds":  true,
+                 "coins":  400000,
+                 "deviceId":  1,
+                 "save":  "D:\\EF-Windows-20261012\\P3\\force-kill-natural-d71adf70a27340d3a5b2ade9bfa29d55\\save",
+                 "evidenceRoot":  "D:\\EF-Windows-20261012"
+             },
+    "expectedExitCode":  -1,
+    "killWall":  4.1125036,
+    "recovery":  {
+                     "coins":  400000,
+                     "ticks":  87.0,
+                     "report":  {
+                                    "accepted_ms":  27270,
+                                    "bankrupt":  false,
+                                    "cap":  28800.0,
+                                    "capped":  false,
+                                    "clock_backwards":  false,
+                                    "coins_delta":  0.0,
+                                    "elapsed_ms":  27270,
+                                    "event_from":  1.0,
+                                    "event_to":  1.0,
+                                    "kind":  "offline",
+                                    "processed_seconds":  27,
+                                    "research_delta":  0.0,
+                                    "tick_from":  0.0,
+                                    "tick_to":  27.0
+                                },
+                     "revision":  8,
+                     "wallSeconds":  61.303095199999994,
+                     "cap":  28800.0,
+                     "research":  0,
+                     "pid":  50364,
+                     "anchorMs":  1791888832063,
+                     "ExitCode":  0
+                 },
+    "scope":  "one actual paid GUI build checkpoint critical point; periodic-boundary multiple kill matrix remains unverified"
+}
