@@ -62,14 +62,15 @@ static func status(g:Dictionary,fi:int,b:Dictionary)->Dictionary:
 
 # p1_model.step has no natural cooling: heat above the line only falls through an orthogonally
 # adjacent cooler, and every tick above it costs 10 durability. Without one, a stopped generator
-# keeps losing durability until it is heat-broken, so the copy says which case applies.
+# keeps losing durability until it is heat-broken, so the copy says which case applies. The loss
+# stops at OVERHEAT itself (the rule is heat>60000), hence "60 或以下".
 static func overheat_note(g:Dictionary,fi:int,b:Dictionary)->String:
 	var cooled:=not cooling_partners(g,fi,b).is_empty();var line:=OVERHEAT/1000
 	if b.damage!="none":
-		return "降到 %d 以下前修好，耐久仍会下降"%line if cooled else "无相邻散热，修好后仍会损坏"
+		return "降到 %d 或以下前修好，耐久仍会下降"%line if cooled else "无相邻散热，修好后仍会损坏"
 	if not b.paused and not g.core.fields[fi].paused:
 		return "仍在发电并快速损耗；"+("暂停后由相邻散热降温" if cooled else "无相邻散热，暂停也不会降温")
-	return "已暂停，相邻散热降温中，降到 %d 以下前仍会损耗"%line if cooled else "已暂停但无相邻散热，温度不会下降，将损耗至热损坏"
+	return "已暂停，相邻散热降温中，降到 %d 或以下前仍会损耗"%line if cooled else "已暂停但无相邻散热，温度不会下降，将损耗至热损坏"
 
 # A3: what the field's last tick gave this kind of device, from p1_model.route_energy. flow is a
 # whole-field total (not per device), so the copy says 本场地; a tick is 1 s and coins / research
@@ -85,7 +86,7 @@ static func flow_note(f:Dictionary,kind:String)->String:
 		return " · 本期未获电（电力优先用于科研）" if f.priority=="research" and int(fl.researched)>0 else " · 本期无可用电力"
 	if kind=="battery":
 		if int(fl.charged)>0:return " · 本期充电（本场地有余电）"
-		return " · 本期放电补足用电" if int(fl.discharged)>0 else " · 本期未充放电"
+		return " · 本场地本期放电补足用电" if int(fl.discharged)>0 else " · 本场地本期未充放电"
 	return ""
 
 # Facts for an in-progress repair, all read from the model: X = repairs[id].left (as stored),

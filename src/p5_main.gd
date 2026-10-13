@@ -322,7 +322,10 @@ func _build_busy()->void:
 func relayout()->void:
 	if page==null:return
 	var vs:=size
+	var was:=compact
 	compact=vs.x<WIDE.x or vs.y<WIDE.y
+	# The mode line's wording depends on compact (A5); redo it on the next refresh.
+	if compact!=was:sig=""
 	margin=16.0 if compact else 28.0
 	var top:=12.0 if compact else 24.0
 	var mapmin:Vector2=map.min_size()
@@ -600,13 +603,21 @@ func ask_repair()->void:
 # A repair only resets durability (p2_model), so a device still above the overheat line keeps
 # losing it afterwards; without an adjacent cooler its heat never falls. Short lines keep the
 # dialog as wide as before.
+# A4: an adjacent cooler does not mean the heat is falling: a running g2 makes 14000 a tick and
+# one cooler removes at most 10000, and opening this dialog pauses nothing (the repair pauses the
+# device only once confirmed, p2_model.start_repair). So "falling" is the real rule's answer for
+# the next tick: one p1_model.step on a copy (step duplicates its input).
 func heat_warning(g:Dictionary,b:Dictionary)->String:
 	if int(b.heat)<=View.OVERHEAT:return ""
 	var line:=View.OVERHEAT/1000
 	var text:="\n当前温度 %.1f，高于超温线 %d。"%[int(b.heat)/1000.0,line]
 	if View.cooling_partners(g,field,b).is_empty():
-		return text+"\n无相邻散热，温度不会下降，修好后仍会损耗直至热损坏。\n建议先在上下左右相邻格建散热单元，降到 %d 以下再维修。"%line
-	return text+"\n相邻散热降温中，建议降到 %d 以下再维修。"%line
+		return text+"\n无相邻散热，温度不会下降，修好后仍会损耗直至热损坏。\n建议先在上下左右相邻格建散热单元，降到 %d 或以下再维修。"%line
+	if int(Recovery.find(B.step(g.core),field,int(b.id)).heat)<int(b.heat):
+		return text+"\n相邻散热正在降温，建议降到 %d 或以下再维修。"%line
+	if b.damage=="none" and not b.paused and not g.core.fields[field].paused:
+		return text+"\n仍在发电，相邻散热不足以降温。\n建议先暂停发电，降到 %d 或以下再维修。"%line
+	return text+"\n相邻散热当前未使温度下降，修好后仍会损耗。"
 
 func set_side_page(p:String)->void:
 	side_page=p
@@ -890,14 +901,22 @@ func _sync_mode_label()->void:
 	mode_label.theme_type_variation="AuxLabel"
 	var t=map.target()
 	var h:Dictionary=cell_hint(t.gx,t.gy) if t!=null else {}
+	# A5: the compact column leaves this line 438 px (125%) / 267 px (150%), so it drops the
+	# repeated 建造 and the shortcut tail (the end button sits right beside it) and keeps type,
+	# price and the first unmet condition on one line. The expansion's own price is dropped there
+	# too; it stays on the map's 需扩建 tag, the 扩建 button and the build button tooltip.
+	var tail:="" if compact else " · 右键或 Esc 取消"
 	if build_kind!="" and not h.is_empty():
-		mode_label.text="建造%s：%s · 右键或 Esc 取消"%[View.NAMES[build_kind],h.text]
+		mode_label.text=h.text if compact else "建造%s：%s%s"%[View.NAMES[build_kind],h.text,tail]
 	elif build_kind!="":
 		# A5: before a cell is targeted, say the price and the first unmet condition.
 		var why:=build_block(build_kind)
-		mode_label.text="建造%s（%s 金币）：%s · 右键或 Esc 取消"%[View.NAMES[build_kind],View.money(int(B.COST[build_kind])),why if why!="" else "选择一个空格"]
+		if why=="":why="选择一个空格"
+		var price:=View.money(int(B.COST[build_kind]))
+		if compact:mode_label.text="%s %s 金币：%s"%[View.NAMES[build_kind],price,why.get_slice("（",0)]
+		else:mode_label.text="建造%s（%s 金币）：%s%s"%[View.NAMES[build_kind],price,why,tail]
 	elif move_id>=0:
-		mode_label.text="移动 #%d：%s · 右键或 Esc 取消"%[move_id,h.get("text","选择目标空格")]
+		mode_label.text="移动 #%d：%s%s"%[move_id,h.get("text","选择目标空格"),tail]
 	else:mode_label.text="选择建筑类型后点击空格建造；点击设备查看详情"
 
 func _sync_footer()->void:
