@@ -1,0 +1,111 @@
+﻿{
+    "W":  "W1",
+    "phase":  "reopen-sixty",
+    "status":  "pass",
+    "utc":  "2026-10-13T00:59:16.4034342Z",
+    "assertions":  {
+                       "exit0":  true,
+                       "wall":  true,
+                       "monotonic":  true,
+                       "argv":  true,
+                       "envelopes":  true,
+                       "ticks":  true,
+                       "coins":  true,
+                       "research":  true,
+                       "revision":  true,
+                       "replacements":  true,
+                       "ready":  true,
+                       "twoFields":  true,
+                       "conservation":  true,
+                       "savedMatches":  true,
+                       "secondAnchorsPositiveNondecreasing":  true,
+                       "realScreenshotsRefresh":  true
+                   },
+    "actual":  {
+                   "ticks":  1860.0,
+                   "coins":  5872000,
+                   "research":  388000,
+                   "revision":  169,
+                   "anchor":  1791853075,
+                   "anchorUnit":  "seconds",
+                   "replacementCount":  0,
+                   "replacementTicks":  [
+
+                                        ],
+                   "pid":  5900,
+                   "ExitCode":  0,
+                   "wallSeconds":  61.441594699999996
+               },
+    "expected":  {
+                     "ticks":  1860,
+                     "coins":  5872000,
+                     "research":  388000,
+                     "revision":  169,
+                     "replacements":  0,
+                     "readyTicks":  1800,
+                     "readyRevision":  164
+                 },
+    "flow":  [
+                 {
+                     "field":  "A",
+                     "produced":  10000,
+                     "discharged":  0,
+                     "sold":  10000,
+                     "researched":  0,
+                     "charged":  0,
+                     "wasted":  0,
+                     "lhs":  10000,
+                     "rhs":  10000,
+                     "pass":  true
+                 },
+                 {
+                     "field":  "B",
+                     "produced":  10000,
+                     "discharged":  0,
+                     "sold":  10000,
+                     "researched":  0,
+                     "charged":  0,
+                     "wasted":  0,
+                     "lhs":  10000,
+                     "rhs":  10000,
+                     "pass":  true
+                 }
+             ],
+    "envelopes":  [
+                      {
+                          "name":  "save.json",
+                          "present":  true,
+                          "checksumOk":  true,
+                          "sealedHashMatches":  true,
+                          "sha256":  "35bd5104430d4e2fb7709b2e369174ed9d4f6478d4dff5c3f957a0fc302963b7",
+                          "ticks":  1860.0,
+                          "revision":  169,
+                          "anchor":  1791853075
+                      },
+                      {
+                          "name":  "backup.json",
+                          "present":  true,
+                          "checksumOk":  true,
+                          "sealedHashMatches":  true,
+                          "sha256":  "ba4b4561c5d380220d607727cec805d254aea8a66d4af31bb439bc1dc53b3118",
+                          "ticks":  1860.0,
+                          "revision":  168,
+                          "anchor":  1791853075
+                      },
+                      {
+                          "name":  "pending.json",
+                          "present":  false
+                      }
+                  ],
+    "screenshotCount":  2,
+    "maxScreenshotGapSeconds":  28.8517966,
+    "classification":  "actual Windows GUI / authorized synthetic fixture / no Mac reused / no save injection",
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  {
+                      "kind":  "user-approved-evidence-root",
+                      "runbookRoot":  "%TEMP%\\EF-Windows-20261012",
+                      "actualRoot":  "D:\\EF-Windows-20261012",
+                      "approved":  true,
+                      "source":  "coordinator task dispatch ctx_23e0f436007c states already user approved"
+                  }
+}

@@ -1,0 +1,63 @@
+# Windows 集中验收：EF-WIN-ACCEPT-20261012
+
+接受时间：2026-10-13T00:19:37Z。执行者：Codex；任务指定模型 gpt-6.1-sol，运行时模型标识未由工具暴露，记为 unknown。协调者：OpenCode；复核：OpenCode/GPT，尚未开展。本次唯一执行会话为 `term_9ffa1a10-8258-44fd-b0da-4a4c2ce4eabb`，任务 `task_d2f9876b2982`，dispatch `ctx_23e0f436007c`，Orca run `run_35c5aa1c867b`。
+
+工作树：`D:\AI开发项目\energy-factory-win-acceptance`；分支 `windows/acceptance-20261012`；base `416cf9c347185d848ed448f8cdb91598d1751d41`。只提交验收报告和筛选证据，产品代码及固定包未修改。
+
+交付状态：**W1 实测通过，作者身份阻塞已由协调者解除，提交/推送执行中**。首次 Git 提交报 `Author identity unknown`，没有生成提交；当时 87 个文件已暂存且检查通过。协调者已答复 `msg_65d28d376c17`，批准作者 `Codex`、邮箱 `codex@localhost`，仅以一次性 `git -c user.name=Codex -c user.email=codex@localhost commit` 参数使用，不改全局或仓库持久配置。原始等待记录保留于本机 `delivery.json`；最终 SHA 和 push 结果将在完成后登记。
+
+## 现场与偏差
+
+原始证据根为 `D:\EF-Windows-20261012\`，替代 runbook 的 `%TEMP%\EF-Windows-20261012`。此偏差在任务派发前已获用户批准，已登记于原始 `environment.json`、`result.json` 及各阶段记录。当前为 Windows 11 家庭版中文版 10.0.26200，普通非提权、非 SYSTEM、交互 session 1；机器与账号在提交副本中使用 WIN-TEST / acceptance-user 脱敏映射。五个执行策略作用域实际均为 Undefined，前后只读查询，没有改策略。
+
+接手时发现旧 TEMP 场景的 PID 32824。协调者确认其为已取消执行者遗留进程并终止，明确本次 Codex 是唯一执行者；当前执行者没有终止或接管该 PID，没有复用旧轮作为通过证据。原始协调说明见 `coordination-resolution.json`。
+
+没有运行 PS1、Bypass、Invoke-Expression、headless，没有修改执行策略或系统设置。每次启动将 tokens、Arguments、全部字符码落盘，复读核对与 StartInfo 一致后启动；每轮仅一个本 GUID save 的 `--verification-dir`，选项前缀为两个 ASCII 45。
+
+## 预检
+
+实际通过 `PRECHECK_OK`：ZIP 字节数 138327757，SHA256 `8eeb5e9489eb13029588851accc572aacbab05951be2da4cb2155ff42b687036`；13 个业务成员逐项 SHA256 一致；SHA256SUMS.txt 字节 hash 一致、13 行覆盖全部成员；解压目录共 14 个文件，PS1=0。OS/GPU 来自实际 CIM 查询；GUI 截图为 1720×1440 桌面的真实窗口捕获，窗口 DPI 96。OpenGL 日志使用 NVIDIA GeForce RTX 3070 Laptop GPU，Godot 4.7.2。
+
+## W1 判据
+
+| 阶段 | 状态 | PID | ExitCode | wall 秒 | ticks | 金币千分 | RP千分 | revision | anchor 秒 | G1替换 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 冒烟 60 秒 | 实际通过 | 18216 | 0 | 61.3849437 | 60 | 3960000 | 100000 | 6 | 1791851028 | 0 |
+| 正式 1800 秒 | 实际通过 | 53880 | 0 | 1801.3594691 | 1800 | 5752000 | 388000 | 164 | 1791852918 | 7 |
+| 同档新进程重开 60 秒 | 实际通过 | 5900 | 0 | 61.4415947 | 1860 | 5872000 | 388000 | 169 | 1791853075 | 0 |
+
+冒烟实际 READY=0/1，checksum、format/schema、两场地守恒及最后 SAVED 与 envelope 的 ticks/revision/anchor 均通过。tick 36、51 的窗口截图显示金币、耐久及 revision 刷新；冒烟实际观察场地 A，场地 B 的存在及流量由 envelope 核对。正式轮实际观察了自动切换的 A/B，两场地同时推进。截图是运行期间值，不能当作结束终值。
+
+| W1 正式/重开判据 | 首轮 | 重开 | 证据 |
+| --- | --- | --- | --- |
+| 单次连续 GUI、非拼接、Exit0、wall 达标 | pass：00:25:17.7236407Z→00:55:19.0831098Z | pass：00:56:54.2252374Z→00:57:55.6668321Z | 各 phase result，实际 Process 起止 UTC 与 Stopwatch 分列 |
+| 初始 READY | pass：ticks=0/revision=1 | pass：1800/164 | stdout/engine 日志 |
+| 表中 ticks/金币/RP/revision/替换次数 | pass：全部等于期望 | pass：全部等于期望 | state-check 与原始 envelope |
+| 新 PID、同 save、无 Fixture 重开 | 首轮 PID 53880，原件完整封存后退出 | pass：PID 5900，与首轮不同；启动输入 hash 等于首轮保存 hash | reopen-input、argv、result、persistence-value-check |
+| format/schema、两场地及 checksum | pass：energy-factory-p1/schema2；save/backup checksum 与封存 hash 一致 | pass：同格式；save/backup checksum 与封存 hash 一致 | 两轮 save/backup；pending 均未残留，按 absent 记录 |
+| 每场 produced+discharged=sold+researched+charged+wasted | pass：A/B 均 10000=10000 | pass：A/B 均 10000=10000 | state-check flow；科研优先中间截图另见 tick519/1074 |
+| 末 SAVED 与 envelope ticks/revision/anchor 配对 | pass：1800/164/1791852918 | pass：1860/169/1791853075 | stdout 与 save.json |
+| 秒级 anchor 正且不倒退 | pass：全 SAVED 序列正且不倒退 | pass：全序列正且不倒退，末锚大于首轮末锚 | state-check；persistence-value-check |
+| 技术、设备 ID/类型/坐标/priority 保留 | 封存首轮输入 | pass：63 项逐字段比较，失败 0；热/耐久允许正常推进 | reopen-persistence-value-check |
+| 真实 GUI 截图刷新及 ≤3 分钟巡查 | pass：18 张操作者窗口图，含 A/B；最大间隔 138.3953213 秒；程序 viewport tick1795 | pass：真实操作者窗口 tick1827 + 程序 viewport tick1855；画面、金币、耐久、revision 均继续变化 | screenshots.json、actions.jsonl、PNG 的 UTC/PID/hash |
+
+首轮七条 `P1_FIXTURE_REPLACEMENT` 分别在 ticks 240/480/720/960/1200/1440/1680；重开 0 条。首轮 save SHA256 `239ebe68b7728bcabcc1e71c50dc2e2dc53779fd23b23f200ab175a616acc3c1`，重开 save SHA256 `35bd5104430d4e2fb7709b2e369174ed9d4f6478d4dff5c3f957a0fc302963b7`。两轮 stderr 都为 0 字节。
+
+重开的额外第二次操作者捕获晚于自然退出，未产生 PNG，见 `reopen-capture-late.json`；没有伪造该图或另起进程补时长。重开刷新证据明确由 1 张真实操作者图和 1 张真实程序 viewport 组成。自动 viewport 是退出前图（首轮 tick1795、重开 tick1855），没有冒充终值或人工操作。
+
+初版持久化审计将整个身份对象序列化成 JSON 后按文本比较，因 `23`/`23.0` 等表示差异产生 false。失败记录 `reopen-persistence-check.json` 保留不变；改用无容差的逐字段数值相等及精确文本/布尔比较后，63 项实际值均通过，结论见独立文件 `reopen-persistence-value-check.json`。这是一处验收脚本比较方式纠正，没有经济数值差异，没有修改原始 envelope。
+
+本轮 W1 使用固定包授权的合成夹具，属于实际 Windows GUI 执行；不是自然成长，不是手改经济档，没有复用 Mac 结果。Windows 自动向量未执行。W1 结果不覆盖 W2–W5；协调者在解除提交阻塞后另行明确授权继续 W2，并安排 W1 独立复核。
+
+## 原始证据与交付
+
+- 预检：`D:\EF-Windows-20261012\environment.json`、`hashes.json`、`result.json`。
+- 冒烟：`D:\EF-Windows-20261012\P1\smoke-7a716d1d61d0453aa400ef65f63892cb\`。
+- 正式及重开：`D:\EF-Windows-20261012\P1\formal-2623a05b7bb3441b99cb6a822a156ba1\`。
+- 筛选证据：[run_35c5aa1c867b](evidence/windows-acceptance-20261012/run_35c5aa1c867b/)；其中 precheck、smoke、formal 按范围组织。7 张有限 PNG 入 Git，其余完整图保存在 raw；所有图均有索引。原件→副本字节数/hash/脱敏方法见 [evidence-mapping.json](evidence/windows-acceptance-20261012/run_35c5aa1c867b/evidence-mapping.json)。本轮证据目录的 `.gitattributes` 禁止自动换行转换，并在保留空白检查的同时将原始 Windows CRLF 的 CR 视为行尾；提交前核暂存 blob 与各提交副本字节一致。
+- 完整原始包：`D:\EF-Windows-20261012\W1-raw-run_35c5aa1c867b.zip`，2318052 字节，SHA256 `5d3682198c6564907dcfa4c5157a1185e8ad3e872ad5714d8b816120cc138934`。包有 110 成员（109 证据输入 + raw-index.json）；raw-index 的独立 SHA256 为 `4360c9a55da09a3d37cfe8ce4c3c7813e48acf2455b54a53cb97d85be2be39f2`，见 [raw-seal.json](evidence/windows-acceptance-20261012/run_35c5aa1c867b/raw-seal.json)。只封存本轮两 GUID 与列明的预检文件，不含旧 TEMP、固定包、默认档或协调者目录。
+- 访问方式：协调者通过本机共享工作区读取上述绝对路径；跨 OS 大附件传输未进行，若后续 Mac 复核需要，协调者另行安排既有安全通道。没有创建公开下载或云服务。
+
+产品结果：本次 W1 冒烟、连续正式轮和同档重开实际通过，已交 review；W2–W5、Windows 自动向量、故障矩阵、跨 OS 等未验证。没有复用 Mac 通过项，没有构造或注入存档。固定包与产品代码、main、默认档均保持任务边界。
+
+协作结果：接受时间、模型可知范围、会话、每项状态、原始证据、脱敏映射及失败修正记录均可追溯。执行者不合并、不关闭 Issue、不发布。提交作者 `Codex <codex@localhost>` 由协调者批准，只用一次性 `-c` 参数，未改全局或仓库配置；提交/push 结果由本机新的交接记录给出。早期 ORCA 环境枚举在工具转录中误输出内部令牌字段，协调者已知悉；其值未进入证据、ZIP 或 Git，不再回显。协调者已安排 W1 独立复核，执行者未收到复核结论；用户当前 SHA 合并门禁保留。

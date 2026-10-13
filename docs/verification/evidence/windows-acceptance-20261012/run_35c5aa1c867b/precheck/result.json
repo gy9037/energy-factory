@@ -1,0 +1,42 @@
+﻿{
+    "W":  "precheck",
+    "status":  "PRECHECK_OK",
+    "checks":  {
+                   "identity":  true,
+                   "win11":  true,
+                   "manifestMembers":  13,
+                   "hashMismatches":  0,
+                   "zipBytes":  138327757,
+                   "expectedZipBytes":  138327757,
+                   "ps1Count":  0,
+                   "extractedFileCount":  14,
+                   "sumsLineCount":  13,
+                   "sumsManifestMatch":  true
+               },
+    "deviation":  {
+                      "kind":  "user-approved-evidence-root",
+                      "runbookRoot":  "%TEMP%\\EF-Windows-20261012",
+                      "actualRoot":  "D:\\EF-Windows-20261012",
+                      "approved":  true,
+                      "source":  "coordinator task dispatch ctx_23e0f436007c states already user approved"
+                  },
+    "utc":  "2026-10-13T00:21:56.5928937Z",
+    "acceptedUtc":  "2026-10-13T00:19:37Z",
+    "executor":  "Codex",
+    "model":  "gpt-6.1-sol (task-assigned; runtime model not exposed)",
+    "runtimeModel":  "unknown",
+    "session":  "term_9ffa1a10-8258-44fd-b0da-4a4c2ce4eabb",
+    "taskId":  "task_d2f9876b2982",
+    "dispatchId":  "ctx_23e0f436007c",
+    "branch":  "windows/acceptance-20261012",
+    "base":  "416cf9c347185d848ed448f8cdb91598d1751d41",
+    "commit":  "416cf9c347185d848ed448f8cdb91598d1751d41",
+    "existingProcess":  {
+                            "pid":  32824,
+                            "session":  1,
+                            "ownedByCurrentExecutor":  false,
+                            "path":  "old TEMP formal-c81ef40cb50e4996a13d4335fc1328af",
+                            "newLaunchBlockedPendingCoordinator":  true
+                        },
+    "scriptFileExecuted":  false
+}

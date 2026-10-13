@@ -1,0 +1,60 @@
+﻿{
+    "W":  "W1",
+    "phase":  "smoke",
+    "status":  "pass",
+    "checkedUtc":  "2026-10-13T00:24:38.8177213Z",
+    "assertions":  {
+                       "exit0":  true,
+                       "wallAtLeast60":  true,
+                       "ticks60":  true,
+                       "ready0Revision1":  true,
+                       "zeroReplacementEvents":  true,
+                       "checksum":  true,
+                       "formatSchema":  true,
+                       "twoFields":  true,
+                       "flowConservation":  true,
+                       "lastSavedMatchesEnvelope":  true,
+                       "positiveSecondAnchor":  true,
+                       "realWindowRefreshing":  true
+                   },
+    "actual":  {
+                   "ticks":  60,
+                   "coins":  3960000,
+                   "research":  100000,
+                   "revision":  6,
+                   "anchor":  1791851028,
+                   "anchorUnit":  "seconds",
+                   "replacementEvents":  0,
+                   "ExitCode":  0,
+                   "wallSeconds":  61.384943699999994,
+                   "pid":  18216
+               },
+    "flow":  [
+                 {
+                     "field":  "A",
+                     "lhs":  10000,
+                     "rhs":  10000,
+                     "pass":  true
+                 },
+                 {
+                     "field":  "B",
+                     "lhs":  10000,
+                     "rhs":  10000,
+                     "pass":  true
+                 }
+             ],
+    "guiScope":  "A observed at ticks36/51; B exists in raw envelope; formal auto-switch will observe B",
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  {
+                      "kind":  "user-approved-evidence-root",
+                      "runbookRoot":  "%TEMP%\\EF-Windows-20261012",
+                      "actualRoot":  "D:\\EF-Windows-20261012",
+                      "approved":  true,
+                      "source":  "coordinator task dispatch ctx_23e0f436007c states already user approved"
+                  },
+    "classification":  "actual Windows GUI; authorized synthetic fixture; no Mac reused; no save injection",
+    "screenshotCaptureFailures":  [
+                                      "first SetForegroundWindow rejected; no image recorded",
+                                      "AppActivate rejected; no image recorded; AttachThreadInput then succeeded"
+                                  ]
+}

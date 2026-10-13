@@ -1,0 +1,52 @@
+﻿function Test-EFP1Phase {
+
+ param($Case,[string]$Phase,[int]$ExpectedTicks,[int64]$ExpectedCoins,[int64]$ExpectedRP,[int]$ExpectedRevision,[int]$ExpectedReplacements,[int]$ReadyTicks,[int]$ReadyRevision)
+ Assert-EFCase $Case
+ $r=Get-Content -LiteralPath (Join-Path $Case.Evidence ($Phase+'-result.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
+ $a=Get-Content -LiteralPath (Join-Path $Case.Evidence ($Phase+'-argv.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
+ $log=Get-Content -LiteralPath (Join-Path $Case.Evidence ($Phase+'-stdout.log')) -Raw -Encoding UTF8
+ $envelopeChecks=@()
+ $data=$null
+ foreach($name in @('save.json','backup.json','pending.json')){
+   $path=Join-Path $Case.Evidence ($Phase+'-'+$name)
+   if(-not (Test-Path -LiteralPath $path)){$envelopeChecks+=[ordered]@{name=$name;present=$false};continue}
+   $envp=Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json
+   $hasher=[Security.Cryptography.SHA256]::Create()
+   try{$checksum=([BitConverter]::ToString($hasher.ComputeHash([Text.Encoding]::UTF8.GetBytes($envp.payload)))).Replace('-','').ToLowerInvariant()}finally{$hasher.Dispose()}
+   $decoded=$envp.payload | ConvertFrom-Json
+   $hash=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+   $original=@($r.saveFiles | Where-Object {$_.name -ceq $name})[0]
+   $ok=($checksum -ceq $envp.checksum -and $decoded.format -ceq 'energy-factory-p1' -and $decoded.schema -eq 2 -and $hash -ceq $original.sha256)
+   $envelopeChecks+=[ordered]@{name=$name;present=$true;checksumOk=($checksum -ceq $envp.checksum);sealedHashMatches=$ok;sha256=$hash;ticks=$decoded.state.ticks;revision=$decoded.revision;anchor=$decoded.utc_anchor}
+   if($name -ceq 'save.json'){$data=$decoded}
+ }
+ if($null -eq $data){throw 'No archived save envelope'}
+ $saved=@([regex]::Matches($log,'(?m)^P1_SAVED ticks=(\d+) revision=(\d+) anchor=(\d+)'))
+ if(-not $saved.Count){throw 'No P1_SAVED'}
+ $last=$saved[-1]
+ $anchors=@($saved | ForEach-Object {[int64]$_.Groups[3].Value})
+ $anchorOk=$true
+ for($i=0;$i -lt $anchors.Count;$i++){if($anchors[$i] -le 0 -or $anchors[$i] -ge 100000000000 -or ($i -gt 0 -and $anchors[$i] -lt $anchors[$i-1])){$anchorOk=$false}}
+ $replacements=@([regex]::Matches($log,'(?m)^P1_FIXTURE_REPLACEMENT ticks=(\d+)'))
+ $flow=@(foreach($field in $data.state.fields){$f=$field.flow;[ordered]@{field=$field.id;produced=$f.produced;discharged=$f.discharged;sold=$f.sold;researched=$f.researched;charged=$f.charged;wasted=$f.wasted;lhs=($f.produced+$f.discharged);rhs=($f.sold+$f.researched+$f.charged+$f.wasted);pass=(($f.produced+$f.discharged) -eq ($f.sold+$f.researched+$f.charged+$f.wasted))}})
+ $screens=@(Get-ChildItem -LiteralPath $Case.Evidence -Filter '*.png.json' | ForEach-Object {Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8 | ConvertFrom-Json} | Where-Object {$_.phase -ceq $Phase} | Sort-Object utc)
+ $operatorScreens=@($screens | Where-Object {-not $_.programViewport});$screenOk=($screens.Count -ge 2 -and $operatorScreens.Count -ge 1)
+ $maxGap=0.0
+ $prev=[DateTime]::Parse($r.processStartUtc).ToUniversalTime()
+ foreach($s in $screens){
+   $utc=[DateTime]::Parse($s.utc).ToUniversalTime()
+   $gap=($utc-$prev).TotalSeconds;if($gap -gt $maxGap){$maxGap=$gap};$prev=$utc
+   if($s.PID -ne $r.pid -or (-not $s.programViewport -and $s.foregroundPid -ne $r.pid) -or $s.visible_values -is [string] -or (Get-FileHash -LiteralPath (Join-Path $Case.Evidence $s.file) -Algorithm SHA256).Hash.ToLowerInvariant() -cne $s.sha256){$screenOk=$false}
+ }
+ $end=[DateTime]::Parse($r.processExitUtc).ToUniversalTime();$gap=($end-$prev).TotalSeconds;if($gap -gt $maxGap){$maxGap=$gap}
+ if($maxGap -gt 180 -or $screens[0].visible_values.ticks -ge $screens[-1].visible_values.ticks){$screenOk=$false}
+ $codesOk=(($a.codes -join ',') -ceq (@($a.arguments.ToCharArray() | ForEach-Object {[int]$_}) -join ','))
+ $argvOk=($a.arguments -ceq $r.arguments -and $codesOk -and @($a.tokens | Where-Object {$_ -like '--verification-dir=*'}).Count -eq 1 -and $a.tokens[3] -ceq ('--verification-dir='+$Case.Save) -and $a.tokens[2] -ceq '--' -and $a.arguments -notmatch '---|headless')
+ foreach($t in $a.tokens | Where-Object {$_.StartsWith('-')}){if($t[0] -ne [char]45 -or $t[1] -ne [char]45 -or ($t.Length -gt 2 -and $t[2] -eq [char]45)){$argvOk=$false}}
+ $assertions=[ordered]@{exit0=($r.exitCode -eq 0);wall=($r.wallSeconds -ge $r.requestedSeconds);monotonic=($r.monotonicObservedSeconds -ge $r.requestedSeconds);argv=$argvOk;envelopes=(@($envelopeChecks | Where-Object {$_.present -and -not $_.sealedHashMatches}).Count -eq 0);ticks=($data.state.ticks -eq $ExpectedTicks);coins=($data.state.coins -eq $ExpectedCoins);research=($data.state.research -eq $ExpectedRP);revision=($data.revision -eq $ExpectedRevision);replacements=($replacements.Count -eq $ExpectedReplacements);ready=($log -match ('(?m)^P1_READY ticks='+$ReadyTicks+' revision='+$ReadyRevision+'\r?$'));twoFields=(@($data.state.fields).Count -eq 2 -and (($data.state.fields.id -join ',') -ceq 'A,B'));conservation=(@($flow | Where-Object {-not $_.pass}).Count -eq 0);savedMatches=([int64]$last.Groups[1].Value -eq $data.state.ticks -and [int64]$last.Groups[2].Value -eq $data.revision -and [int64]$last.Groups[3].Value -eq $data.utc_anchor);secondAnchorsPositiveNondecreasing=$anchorOk;realScreenshotsRefresh=$screenOk}
+ $status='pass';if(@($assertions.GetEnumerator() | Where-Object {-not $_.Value}).Count){$status='fail'}
+ $check=[ordered]@{W='W1';phase=$Phase;status=$status;utc=(Get-Date).ToUniversalTime().ToString('o');assertions=$assertions;actual=[ordered]@{ticks=$data.state.ticks;coins=$data.state.coins;research=$data.state.research;revision=$data.revision;anchor=$data.utc_anchor;anchorUnit='seconds';replacementCount=$replacements.Count;replacementTicks=@($replacements | ForEach-Object {[int]$_.Groups[1].Value});pid=$r.pid;ExitCode=$r.exitCode;wallSeconds=$r.wallSeconds};expected=[ordered]@{ticks=$ExpectedTicks;coins=$ExpectedCoins;research=$ExpectedRP;revision=$ExpectedRevision;replacements=$ExpectedReplacements;readyTicks=$ReadyTicks;readyRevision=$ReadyRevision};flow=$flow;envelopes=$envelopeChecks;screenshotCount=$screens.Count;maxScreenshotGapSeconds=$maxGap;classification='actual Windows GUI / authorized synthetic fixture / no Mac reused / no save injection';evidenceRoot=$efRoot;deviation=$r.deviation}
+ $check | ConvertTo-Json -Depth 15 | Set-Content -LiteralPath (Join-Path $Case.Evidence ($Phase+'-state-check.json')) -Encoding UTF8
+ $check
+
+}

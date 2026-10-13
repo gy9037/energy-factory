@@ -1,0 +1,48 @@
+﻿{
+    "W":  "W1",
+    "status":  "pass-awaiting-independent-review",
+    "utc":  "2026-10-13T01:01:14.6107121Z",
+    "acceptedUtc":  "2026-10-13T00:19:37Z",
+    "executor":  "Codex",
+    "model":  "gpt-6.1-sol (task-assigned; runtime model unknown)",
+    "runtimeModel":  "unknown",
+    "session":  "term_9ffa1a10-8258-44fd-b0da-4a4c2ce4eabb",
+    "taskId":  "task_d2f9876b2982",
+    "dispatchId":  "ctx_23e0f436007c",
+    "runId":  "run_35c5aa1c867b",
+    "branch":  "windows/acceptance-20261012",
+    "base":  "416cf9c347185d848ed448f8cdb91598d1751d41",
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  {
+                      "kind":  "user-approved-evidence-root",
+                      "runbookRoot":  "%TEMP%\\EF-Windows-20261012",
+                      "actualRoot":  "D:\\EF-Windows-20261012",
+                      "approved":  true,
+                      "source":  "coordinator task dispatch ctx_23e0f436007c states already user approved"
+                  },
+    "phases":  [
+                   "smoke",
+                   "thirty-minute",
+                   "reopen-sixty"
+               ],
+    "scope":  "Only W1; W2-W5 not started",
+    "macReused":  false,
+    "saveInjection":  false,
+    "authorizedSyntheticFixture":  true,
+    "productCodeChanged":  false,
+    "fixedPackageChanged":  false,
+    "defaultSaveReadOrChanged":  false,
+    "mainChanged":  false,
+    "issuesClosed":  false,
+    "published":  false,
+    "independentReview":  "not performed; coordinator follow-up",
+    "limitations":  [
+                        "Smoke B verified by envelope; smoke GUI captures A only",
+                        "Reopen live operator capture tick1827 plus real program viewport tick1855; additional operator capture attempted after natural exit, no PNG",
+                        "Initial persistence audit compared JSON text; retained failed audit; exact value check passed all63 values",
+                        "Runtime model identifier not exposed"
+                    ],
+    "processesStillRunning":  [
+
+                              ]
+}

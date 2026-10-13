@@ -1,0 +1,164 @@
+function Assert-EFCase {
+
+  param($Case)
+  $efBase=[IO.Path]::GetFullPath($efRoot).TrimEnd('\')
+  $efCaseRoot=[IO.Path]::GetFullPath($Case.Root).TrimEnd('\')
+  if($Case.Stage -notin @('P1','P2','P3','P4')){throw 'Unknown stage'}
+  $efExpectedParent=Join-Path $efBase $Case.Stage
+  if((Split-Path $efCaseRoot -Parent) -ine $efExpectedParent -or (Split-Path $efCaseRoot -Leaf) -notmatch '^[a-z0-9-]+-[0-9a-f]{32}$'){throw 'Case must be this run GUID directory'}
+  if($Case.Save -ine (Join-Path $efCaseRoot 'save') -or $Case.Evidence -ine (Join-Path $efCaseRoot 'evidence')){throw 'Case paths changed'}
+  foreach($efPath in @($Case.Save,$Case.Evidence,$Case.Exchange)){
+    $efCheck=[IO.Path]::GetFullPath($efPath)
+    if(-not $efCheck.StartsWith($efCaseRoot+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Path escapes case'}
+    while($efCheck.Length -ge $efBase.Length){
+      $efItem=Get-Item -LiteralPath $efCheck
+      if(-not $efItem.PSIsContainer -or ($efItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Missing directory or reparse point'}
+      if($efCheck -ieq $efBase){break}
+      $efCheck=Split-Path $efCheck -Parent
+    }
+  }
+
+}
+
+function New-EFCase {
+
+  param([ValidateSet('P1','P2','P3','P4')][string]$Stage,[ValidatePattern('^[a-z0-9-]+$')][string]$Name)
+  $efStageRoot=Join-Path $efRoot $Stage
+  if(-not (Test-Path -LiteralPath $efStageRoot)){New-Item -ItemType Directory -Path $efStageRoot | Out-Null}
+  $efCaseRoot=Join-Path $efStageRoot ($Name+'-'+[Guid]::NewGuid().ToString('N'))
+  if(Test-Path -LiteralPath $efCaseRoot){throw 'Existing case refused'}
+  New-Item -ItemType Directory -Path $efCaseRoot | Out-Null
+  $efCase=[pscustomobject]@{Stage=$Stage;Name=$Name;Root=$efCaseRoot;Save=(Join-Path $efCaseRoot 'save');Evidence=(Join-Path $efCaseRoot 'evidence');Exchange=(Join-Path $efCaseRoot 'exchange')}
+  New-Item -ItemType Directory -Path $efCase.Save,$efCase.Evidence,$efCase.Exchange | Out-Null
+  Assert-EFCase $efCase
+  $efCase
+
+}
+
+function Start-EFPhase {
+
+  param($Case,[ValidatePattern('^[a-z0-9-]+$')][string]$Phase,[int]$Seconds,[switch]$Fixture,[switch]$Manual)
+  Assert-EFCase $Case
+  if($Seconds -lt 10 -or $Seconds -gt 90000){throw 'Invalid requested duration'}
+  if($Manual -and -not $Phase.StartsWith('manual-')){throw 'Early exit allowed only for named manual short cases'}
+  $efId=[Security.Principal.WindowsIdentity]::GetCurrent()
+  $efPr=New-Object Security.Principal.WindowsPrincipal($efId)
+  if($efId.IsSystem -or $efPr.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) -or -not [Environment]::UserInteractive -or $efId.Name -ine 'WIN-TEST\acceptance-user'){throw 'Identity/elevation changed'}
+  $efMeta=$efManifest.runtime.PSObject.Properties[$Case.Stage].Value
+  if($Fixture -and (-not $efMeta.supports_fixture -or (Test-Path -LiteralPath (Join-Path $Case.Save 'save.json')))){throw 'Fixture requires fresh P1/P2 case'}
+  if($Phase -eq 'reopen-sixty' -and ($Fixture -or -not (Test-Path -LiteralPath (Join-Path $Case.Save 'save.json')))){throw 'Reopen requires same saved case without fixture'}
+  $efExe=Join-Path $efPackage $efMeta.exe;$efPck=Join-Path $efPackage $efMeta.pck
+  $efExeHash=(Get-FileHash -LiteralPath $efExe -Algorithm SHA256).Hash.ToLowerInvariant()
+  $efPckHash=(Get-FileHash -LiteralPath $efPck -Algorithm SHA256).Hash.ToLowerInvariant()
+  if($efExeHash -cne $efManifest.members.PSObject.Properties[$efMeta.exe].Value -or $efPckHash -cne $efManifest.members.PSObject.Properties[$efMeta.pck].Value){throw 'Executable/PCK mismatch'}
+  $efResultPath=Join-Path $Case.Evidence ($Phase+'-result.json')
+  $efArgvPath=Join-Path $Case.Evidence ($Phase+'-argv.json')
+  if((Test-Path -LiteralPath $efResultPath) -or (Test-Path -LiteralPath $efArgvPath)){throw 'Attempt already exists; preserve it'}
+  $efEngine=Join-Path $Case.Evidence ($Phase+'-engine.log')
+  $efDash=([string][char]45)+([string][char]45);$efQuote=[string][char]34
+  $efTokens=@(($efDash+'log-file'),$efEngine,$efDash,($efDash+'verification-dir='+$Case.Save),($efDash+'verification-seconds='+$Seconds))
+  if($Fixture){$efTokens+=($efDash+'verification-fixture')}
+  foreach($efIndex in @(0,2,3,4)){
+    $efToken=$efTokens[$efIndex]
+    if($efToken.Length -lt 2 -or $efToken[0] -ne [char]45 -or $efToken[1] -ne [char]45 -or ($efToken.Length -gt 2 -and $efToken[2] -eq [char]45)){throw 'Corrupted option prefix'}
+  }
+  if($efTokens[2] -cne $efDash -or $efTokens[3] -cne ($efDash+'verification-dir='+$Case.Save)){throw 'User delimiter/save token changed'}
+  $efArguments=($efTokens | ForEach-Object {
+    if($_.Contains($efQuote) -or $_.EndsWith('\')){throw 'Unsafe token quoting'}
+    $efQuote+$_+$efQuote
+  }) -join ' '
+  if($efArguments.Contains($efDash+[char]45) -or $efArguments -match 'headless' -or [regex]::Matches($efArguments,'verification-dir=').Count -ne 1){throw 'Unsafe final arguments'}
+  [ordered]@{tokens=$efTokens;arguments=$efArguments;codes=@($efArguments.ToCharArray() | ForEach-Object {[int]$_});save=$Case.Save;fixture=[bool]$Fixture;manual=[bool]$Manual;scriptFileExecuted=$false} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $efArgvPath -Encoding UTF8
+  $efOS=Get-CimInstance Win32_OperatingSystem
+  [ordered]@{utc=(Get-Date).ToUniversalTime().ToString('o');user=$efId.Name;elevated=$false;isSystem=$false;interactive=$true;sessionId=(Get-Process -Id $PID).SessionId;os=$efOS.Caption;version=$efOS.Version;gpu=@(Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion);exeHash=$efExeHash;pckHash=$efPckHash;zipHash=$efZipHash;save=$Case.Save;scriptFileExecuted=$false} | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $Case.Evidence ($Phase+'-environment.json')) -Encoding UTF8
+  $efInfo=New-Object Diagnostics.ProcessStartInfo
+  $efInfo.FileName=$efExe;$efInfo.WorkingDirectory=Split-Path $efExe -Parent;$efInfo.Arguments=$efArguments
+  $efInfo.UseShellExecute=$false;$efInfo.RedirectStandardOutput=$true;$efInfo.RedirectStandardError=$true
+  $efProc=New-Object Diagnostics.Process;$efProc.StartInfo=$efInfo
+  $efDiskArgv=Get-Content -LiteralPath $efArgvPath -Raw -Encoding UTF8 | ConvertFrom-Json
+  if($efDiskArgv.arguments -cne $efArguments -or (($efDiskArgv.tokens -join [char]0) -cne ($efTokens -join [char]0)) -or (($efDiskArgv.codes -join ',') -cne (@($efArguments.ToCharArray() | ForEach-Object {[int]$_}) -join ','))){throw 'On-disk argv/tokens/codes mismatch'}
+  $efPhaseEnvironmentPath=Join-Path $Case.Evidence ($Phase+'-environment.json')
+  $efPhaseEnvironment=Get-Content -LiteralPath $efPhaseEnvironmentPath -Raw -Encoding UTF8 | ConvertFrom-Json
+  $efPhaseEnvironment | Add-Member -NotePropertyName evidenceRoot -NotePropertyValue $efRoot
+  $efPhaseEnvironment | Add-Member -NotePropertyName deviation -NotePropertyValue $efExecutionEnvironment.deviation
+  $efPhaseEnvironment | Add-Member -NotePropertyName executor -NotePropertyValue $efExecutionEnvironment.executor
+  $efPhaseEnvironment | Add-Member -NotePropertyName model -NotePropertyValue $efExecutionEnvironment.model
+  $efPhaseEnvironment | Add-Member -NotePropertyName session -NotePropertyValue $efExecutionEnvironment.session
+  $efPhaseEnvironment | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $efPhaseEnvironmentPath -Encoding UTF8
+  $efRecord=[ordered]@{stage=$Case.Stage;case=$Case.Name;phase=$Phase;source_sha=$efMeta.source_sha;report_sha=$efMeta.report_sha;zip_sha=$efZipHash;exe_sha=$efExeHash;pck_sha=$efPckHash;save=$Case.Save;arguments=$efArguments;fixture=[bool]$Fixture;manual=[bool]$Manual;requestedSeconds=$Seconds;utcStart=(Get-Date).ToUniversalTime().ToString('o');utcEnd=$null;wallSeconds=$null;exitCode=$null;pid=$null;result='not-started';scriptFileExecuted=$false}
+  $efRecord.evidenceRoot=$efRoot;$efRecord.deviation=$efExecutionEnvironment.deviation
+  $efRecord.executor=$efExecutionEnvironment.executor;$efRecord.model=$efExecutionEnvironment.model;$efRecord.runtimeModel='unknown'
+  $efRecord.session=$efExecutionEnvironment.session;$efRecord.taskId=$efExecutionEnvironment.taskId;$efRecord.dispatchId=$efExecutionEnvironment.dispatchId
+  $efRecord.branch=$efExecutionEnvironment.branch;$efRecord.base=$efExecutionEnvironment.base;$efRecord.acceptedUtc=$efExecutionEnvironment.acceptedUtc
+  $efWatch=[Diagnostics.Stopwatch]::StartNew()
+  try {
+    if($efProc.StartInfo.Arguments -cne $efArguments){throw 'StartInfo changed'}
+    if(-not $efProc.Start()){throw 'Process start failed'}
+    $efHandle=$efProc.Handle
+    $efRecord.pid=$efProc.Id;$efRecord.result='running'
+    $efStdout=$efProc.StandardOutput.ReadToEndAsync();$efStderr=$efProc.StandardError.ReadToEndAsync()
+  } catch {
+    $efRecord.result='start-failed';$efRecord.error=$_.Exception.Message
+    if($null -ne $efRecord.pid){try{if(-not $efProc.HasExited){$efProc.Kill()};$efProc.WaitForExit()}catch{}}
+    $efWatch.Stop();$efRecord.utcEnd=(Get-Date).ToUniversalTime().ToString('o');$efRecord.wallSeconds=$efWatch.Elapsed.TotalSeconds
+    $efRecord | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $efResultPath -Encoding UTF8
+    $efProc.Dispose();throw
+  }
+  $efRecord | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $Case.Evidence ($Phase+'-launch.json')) -Encoding UTF8
+  [pscustomobject]@{Case=$Case;Phase=$Phase;Seconds=$Seconds;Manual=[bool]$Manual;Process=$efProc;Handle=$efHandle;Stdout=$efStdout;Stderr=$efStderr;Watch=$efWatch;Record=$efRecord;ResultPath=$efResultPath}
+
+}
+
+function Complete-EFPhase {
+
+  param($Run)
+  Assert-EFCase $Run.Case
+  if(Test-Path -LiteralPath $Run.ResultPath){throw 'Already collected; preserve result'}
+  $efTimeout=$false
+  if(-not $Run.Process.HasExited){
+    if($Run.Watch.Elapsed.TotalSeconds -lt ($Run.Seconds+120)){throw 'Still running; observe GUI and collect later'}
+    $efTimeout=$true;$Run.Process.Kill()
+  }
+  $Run.Process.WaitForExit();$Run.Watch.Stop()
+  $efRec=$Run.Record;$efRec.exitCode=$Run.Process.ExitCode
+  $efRec.processStartUtc=$Run.Process.StartTime.ToUniversalTime().ToString('o');$efRec.processExitUtc=$Run.Process.ExitTime.ToUniversalTime().ToString('o')
+  $efRec.wallSeconds=($Run.Process.ExitTime.ToUniversalTime()-$Run.Process.StartTime.ToUniversalTime()).TotalSeconds
+  $efRec.monotonicObservedSeconds=$Run.Watch.Elapsed.TotalSeconds;$efRec.utcEnd=(Get-Date).ToUniversalTime().ToString('o')
+  $efCaptureErrors=@()
+  foreach($efStream in @(@{task=$Run.Stdout;suffix='stdout.log'},@{task=$Run.Stderr;suffix='stderr.log'})){
+    try {
+      if(-not $efStream.task.Wait(30000)){throw 'Stream collection timed out'}
+      [IO.File]::WriteAllText((Join-Path $Run.Case.Evidence ($Run.Phase+'-'+$efStream.suffix)),$efStream.task.GetAwaiter().GetResult())
+    } catch {$efCaptureErrors+=$_.Exception.Message}
+  }
+  foreach($efName in @('save.json','backup.json','pending.json','p1-viewport.png','p2-viewport.png','viewport.png')){
+    $efFile=Join-Path $Run.Case.Save $efName
+    if(Test-Path -LiteralPath $efFile){
+      try {Copy-Item -LiteralPath $efFile -Destination (Join-Path $Run.Case.Evidence ($Run.Phase+'-'+$efName))}catch{$efCaptureErrors+=$_.Exception.Message}
+    }
+  }
+  $efRec.saveFiles=@(Get-ChildItem -LiteralPath $Run.Case.Save -File | ForEach-Object {[pscustomobject]@{name=$_.Name;bytes=$_.Length;lastWriteUtc=$_.LastWriteTimeUtc.ToString('o');sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}})
+  $efRec.result='process-complete-awaiting-state-check'
+  if($efTimeout -or $null -eq $efRec.exitCode -or $efRec.exitCode -ne 0 -or $efRec.wallSeconds -lt 0 -or (-not $Run.Manual -and ($efRec.wallSeconds -lt $Run.Seconds -or $efRec.monotonicObservedSeconds -lt $Run.Seconds)) -or $efCaptureErrors.Count){$efRec.result='failed';$efRec.timeout=$efTimeout;$efRec.captureErrors=$efCaptureErrors}
+  $efRec | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $Run.ResultPath -Encoding UTF8
+  $Run.Process.Dispose()
+  if($efRec.result -eq 'failed'){throw ('Preserve failed run: '+$Run.Case.Evidence)}
+  [pscustomobject]$efRec
+
+}
+
+function Read-EFEnvelope {
+
+  param($Case,[ValidateSet('save.json','backup.json','pending.json')][string]$Name='save.json')
+  Assert-EFCase $Case
+  $efEnvelope=Get-Content -LiteralPath (Join-Path $Case.Save $Name) -Raw -Encoding UTF8 | ConvertFrom-Json
+  if($efEnvelope.payload -isnot [string]){throw 'Envelope payload is not string'}
+  $efHasher=[Security.Cryptography.SHA256]::Create()
+  try {$efChecksum=([BitConverter]::ToString($efHasher.ComputeHash([Text.Encoding]::UTF8.GetBytes($efEnvelope.payload)))).Replace('-','').ToLowerInvariant()}finally{$efHasher.Dispose()}
+  if($efChecksum -cne $efEnvelope.checksum){throw 'Checksum mismatch'}
+  $efData=$efEnvelope.payload | ConvertFrom-Json
+  $efMeta=$efManifest.runtime.PSObject.Properties[$Case.Stage].Value
+  if($efData.format -cne $efMeta.format -or $efData.schema -ne $efMeta.schema -or ($null -ne $efMeta.rules -and $efData.rules -cne $efMeta.rules)){throw 'Format/schema/rules mismatch'}
+  $efData
+
+}
