@@ -1,0 +1,119 @@
+﻿{
+    "W":  "W2",
+    "phase":  "one-hour",
+    "status":  "fail",
+    "utc":  "2026-10-13T14:38:57.0707270Z",
+    "assertions":  {
+                       "exit0":  false,
+                       "wall":  false,
+                       "originalCollectorCompleted":  false,
+                       "argv":  true,
+                       "envelopes":  true,
+                       "ticks":  true,
+                       "coins":  true,
+                       "research":  true,
+                       "revision":  true,
+                       "replacements":  true,
+                       "ready":  true,
+                       "twoFields":  true,
+                       "conservation":  true,
+                       "savedMatches":  true,
+                       "secondAnchorsPositiveNondecreasing":  true,
+                       "realScreenshotsRefresh":  true,
+                       "cadence180":  false,
+                       "aid0":  true,
+                       "round1":  true,
+                       "notBankrupt":  true,
+                       "activeB":  true,
+                       "autoBoth":  true
+                   },
+    "actual":  {
+                   "ticks":  3600,
+                   "coins":  10490000,
+                   "research":  100000,
+                   "revision":  242,
+                   "anchor":  1791902175,
+                   "anchorUnit":  "seconds",
+                   "replacementCount":  0,
+                   "replacementTicks":  [
+
+                                        ],
+                   "pid":  7672,
+                   "ExitCode":  null,
+                   "wallSeconds":  null
+               },
+    "expected":  {
+                     "ticks":  3600,
+                     "coins":  10490000,
+                     "research":  100000,
+                     "revision":  242,
+                     "replacements":  0,
+                     "readyTicks":  0,
+                     "readyRevision":  1
+                 },
+    "flow":  [
+                 {
+                     "field":  "A",
+                     "produced":  10000,
+                     "discharged":  0,
+                     "sold":  10000,
+                     "researched":  0,
+                     "charged":  0,
+                     "wasted":  0,
+                     "lhs":  10000,
+                     "rhs":  10000,
+                     "pass":  true
+                 },
+                 {
+                     "field":  "B",
+                     "produced":  10000,
+                     "discharged":  0,
+                     "sold":  10000,
+                     "researched":  0,
+                     "charged":  0,
+                     "wasted":  0,
+                     "lhs":  10000,
+                     "rhs":  10000,
+                     "pass":  true
+                 }
+             ],
+    "envelopes":  [
+                      {
+                          "name":  "save.json",
+                          "present":  true,
+                          "checksumOk":  true,
+                          "sealedHashMatches":  true,
+                          "sha256":  "db51d5eaa86d062ec3e896e76880ca0eb8b1b1f2cebb9310ce6f6bea79f780a6",
+                          "ticks":  null,
+                          "revision":  242,
+                          "anchor":  1791902175
+                      },
+                      {
+                          "name":  "backup.json",
+                          "present":  true,
+                          "checksumOk":  true,
+                          "sealedHashMatches":  true,
+                          "sha256":  "3e8bb6a974d26c10e4c9dcef81b1d71d6a49c1cc5b761066b0d51f55cbb08ce7",
+                          "ticks":  null,
+                          "revision":  241,
+                          "anchor":  1791902175
+                      },
+                      {
+                          "name":  "pending.json",
+                          "present":  false
+                      }
+                  ],
+    "screenshotCount":  13,
+    "maxScreenshotGapSeconds":  647.6502466,
+    "classification":  "actual Windows GUI / authorized synthetic fixture / engine log used because stdout owner lost / original collector incomplete / manual cadence not filled by scheduled screenshots or OCR",
+    "monotonicStopwatchStatus":  "unverified: original watcher owner lost",
+    "logSource":  "original Godot engine log, immutable copy after exit",
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  {
+                      "kind":  "user-approved-evidence-root",
+                      "runbookRoot":  "%TEMP%\\EF-Windows-20261012",
+                      "actualRoot":  "D:\\EF-Windows-20261012",
+                      "approved":  true,
+                      "source":  "coordinator task dispatch ctx_23e0f436007c states already user approved"
+                  }
+}

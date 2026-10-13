@@ -1,0 +1,117 @@
+﻿{
+    "W":  "W2",
+    "phase":  "reopen-sixty",
+    "status":  "pass",
+    "utc":  "2026-10-13T14:40:00.4529574Z",
+    "assertions":  {
+                       "exit0":  true,
+                       "wall":  true,
+                       "monotonic":  true,
+                       "argv":  true,
+                       "envelopes":  true,
+                       "ticks":  true,
+                       "coins":  true,
+                       "research":  true,
+                       "revision":  true,
+                       "replacements":  true,
+                       "ready":  true,
+                       "twoFields":  true,
+                       "conservation":  true,
+                       "savedMatches":  true,
+                       "secondAnchorsPositiveNondecreasing":  true,
+                       "realScreenshotsRefresh":  true,
+                       "cadence180":  true,
+                       "aid0":  true,
+                       "round1":  true,
+                       "notBankrupt":  true,
+                       "activeB":  true,
+                       "autoBoth":  true
+                   },
+    "actual":  {
+                   "ticks":  3660.0,
+                   "coins":  10560000,
+                   "research":  100000,
+                   "revision":  247,
+                   "anchor":  1791902360,
+                   "anchorUnit":  "seconds",
+                   "replacementCount":  0,
+                   "replacementTicks":  [
+
+                                        ],
+                   "pid":  39716,
+                   "ExitCode":  0,
+                   "wallSeconds":  61.2787684
+               },
+    "expected":  {
+                     "ticks":  3660,
+                     "coins":  10560000,
+                     "research":  100000,
+                     "revision":  247,
+                     "replacements":  0,
+                     "readyTicks":  3600,
+                     "readyRevision":  242
+                 },
+    "flow":  [
+                 {
+                     "field":  "A",
+                     "produced":  0,
+                     "discharged":  0,
+                     "sold":  0,
+                     "researched":  0,
+                     "charged":  0,
+                     "wasted":  0,
+                     "lhs":  0,
+                     "rhs":  0,
+                     "pass":  true
+                 },
+                 {
+                     "field":  "B",
+                     "produced":  0,
+                     "discharged":  0,
+                     "sold":  0,
+                     "researched":  0,
+                     "charged":  0,
+                     "wasted":  0,
+                     "lhs":  0,
+                     "rhs":  0,
+                     "pass":  true
+                 }
+             ],
+    "envelopes":  [
+                      {
+                          "name":  "save.json",
+                          "present":  true,
+                          "checksumOk":  true,
+                          "sealedHashMatches":  true,
+                          "sha256":  "613121ef2da9a12da3b7fe7d2620d238e02ed136aebb3978af44a6d8524706b6",
+                          "ticks":  3660.0,
+                          "revision":  247,
+                          "anchor":  1791902360
+                      },
+                      {
+                          "name":  "backup.json",
+                          "present":  true,
+                          "checksumOk":  true,
+                          "sealedHashMatches":  true,
+                          "sha256":  "8715de6f895778b38c1d3679a9e850cfd8323c60f63e0e83aac058d1ba218893",
+                          "ticks":  3660.0,
+                          "revision":  246,
+                          "anchor":  1791902360
+                      },
+                      {
+                          "name":  "pending.json",
+                          "present":  false
+                      }
+                  ],
+    "screenshotCount":  3,
+    "maxScreenshotGapSeconds":  30.227141099999997,
+    "classification":  "actual Windows GUI / authorized synthetic fixture / no Mac reused / no save injection",
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  {
+                      "kind":  "user-approved-evidence-root",
+                      "runbookRoot":  "%TEMP%\\EF-Windows-20261012",
+                      "actualRoot":  "D:\\EF-Windows-20261012",
+                      "approved":  true,
+                      "source":  "coordinator task dispatch ctx_23e0f436007c states already user approved"
+                  }
+}

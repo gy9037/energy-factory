@@ -244,3 +244,21 @@ P4 PID54940 Exit0/wall309.7526778，末ticks307/rev21/anchor1791889317932；P3 P
 协调者最新直接指令要求当前 W2 轮维持、保留缺口且不继续重跑刷绿，继续独立可达项目。已完整核对规范第8/20/23/24节，并登记 [DR-003：观察偏差与失败留存](../decisions/DR-003-windows-acceptance-observation-deviations.md)：W2旧轮229.6506436秒、W4十二处超时最大1124.1338369秒均为人工巡查FAIL；程序或OCR原文不能回填人工通过。当前W2 OCR前台保护中断亦保留，协调者约352秒与原始末次成功至重启354.1626754秒分别注明；当前定期截图控制器另触发前台保护，原PID继续、恢复收尾方法及stdout收集缺失单列。
 
 W3只读产品发现已创建 [Bug Issue #13](https://github.com/gy9037/energy-factory/issues/13)，创建UTC2026-10-13T14:28:03Z，标签bug，状态todo/open。Issue含原属性32→33、真实保存错误、save/backup原字节前后SHA256、隔离GUID复现、预期/实际、环境、证据路径与验收标准；故障FAIL维持，不重试改成通过，不修改产品或关闭Issue。GitHub连接器无法访问该仓库，本机已有Git凭据助手经只读查询后用于GitHub API创建；凭据仅在内存，不输出或落盘。
+
+## W2 当前轮收尾：数值通过，巡查 FAIL 与进程采集未验证
+
+独立 GUID `formal-cadence-repeat-bf9d3cf491e24b83b9be9055795a24da` 首轮原 PID7672 从启动记录2026-10-13T13:36:14.4358189Z持续运行至末日志ticks3600；只此一轮3600s夹具，无额外业务点击，没有覆盖旧轮，也不再重跑刷绿。首轮Godot日志原件封存为one-hour-engine-sealed.log；末save原字节SHA256 db51d5eaa86d062ec3e896e76880ca0eb8b1b1f2cebb9310ce6f6bea79f780a6，backup revision241同tick3600，pending不存在。
+
+| 判据 | 首轮 | 同 save 新进程 reopen-sixty |
+| --- | --- | --- |
+| ticks/金币千分/RP千分/revision | 实际pass：3600/10490000/100000/242 | 实际pass：3660/10560000/100000/247 |
+| PID/ExitCode/精确wall | PID7672；ExitCode、精确墙钟、原秒表**未验证** | 新PID39716，Exit0，wall61.2787684s，秒表61.7517757s |
+| READY/末SAVED/秒锚 | 原引擎日志READY0/1，末SAVED3600/242/1791902175与envelope配对 | stdout READY3600/242，末SAVED3660/247/1791902360配对；锚正且不倒退 |
+| schema3/checksum/两场守恒/救助/自动维护 | 实际pass：aid0/round1/非破产/B启用/两场auto on；两场守恒；封存hash与原件一致 | 实际pass：加载同原输入，不带Fixture；同条件保留且守恒正确 |
+| 真实窗口刷新 | 实际看图13张，ticks107至3592，两场与金币变化可见 | 实际看图3609→3619→3629，金币10508000→10528000→10548000；三张图最大间隔含边界30.2271411s |
+| 人工每≤3分钟巡查 | **FAIL**：最大647.6502466s，程序截图/OCR不替代人工 | 实际pass（本60s轮），不消除首轮失败 |
+| 程序OCR观察 | 补充54次，18解析可核、36误识别/范围未验证，原文全保留，守恒失败0；中断354.1626754s（协调者约352s） | 未用OCR填人工通过 |
+
+原定期截图控制器77991因Foreground PID mismatch退出；原游戏继续。本机另持原进程句柄的恢复采集器6033，在退出后因对不存在的PSCustomObject.saveFiles字段赋值而抛错，未将已读取的退出信息落盘，属于执行者可避免的采集错误。两次失败独立登记，恢复结果文件如实保留null ExitCode/wall，launch UTC和后来进程不存在的UTC只是边界观察，不冒充精确进程时长。首轮原stdout/stderr收集对象丢失，以原Godot日志核数值；未重新构造日志。初审把未取得的Exit/wall写成布尔false，另保留初审后明确为未验证；展示envelope ticks从state.ticks改为正确state.core.ticks，主数值判据未变。
+
+完整原始包 `D:\EF-Windows-20261012\W2-repeat-bf9d3cf4-raw.zip`，5847818字节、350成员、349输入逐项核过，SHA256 5e1ffec9f4809c94b350f6d5b9132f2dc4c23c861ed58a67a48c923cfc0469eb，索引SHA256 ff6bf46f3946ae799a353db7d63821f573af8691303b042c39933c3fa2749f54。[筛选证据](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P2/formal-repeat/)含小文件及九张实际图；旧Windows截图仅用于OCR解析器校准，来源明确，未选入新轮PNG或算作巡查证据。证据根偏差、作者一次性-c批准继续有效；W2整体不能标完整通过，维修矩阵既有未验证项仍保留，复用Mac逻辑另列。

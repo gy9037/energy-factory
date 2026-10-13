@@ -1,0 +1,61 @@
+﻿
+Add-Type -AssemblyName System.Runtime.WindowsRuntime
+$null=[Windows.Storage.StorageFile,Windows.Storage,ContentType=WindowsRuntime]
+$null=[Windows.Graphics.Imaging.BitmapDecoder,Windows.Foundation,ContentType=WindowsRuntime]
+$null=[Windows.Media.Ocr.OcrEngine,Windows.Foundation,ContentType=WindowsRuntime]
+$efAsTask=@([System.WindowsRuntimeSystemExtensions].GetMethods()|Where-Object{$_.Name -eq 'AsTask' -and $_.IsGenericMethodDefinition -and $_.GetGenericArguments().Count -eq 1 -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1'})[0]
+function Wait-EFWinRT {
+param($Operation,[Type]$ResultType)
+$t=$efAsTask.MakeGenericMethod($ResultType).Invoke($null,@($Operation))
+if(-not $t.Wait(20000)){throw 'OS OCR operation exceeded20s'}
+$t.Result
+}
+function Read-EFScreenOCR {
+param($Case,[string]$Path)
+Assert-EFCase $Case
+if(-not [IO.Path]::GetFullPath($Path).StartsWith($Case.Evidence+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'OCR path outside owned evidence'}
+$engine=[Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages()
+if($null -eq $engine){throw 'No installed OS OCR language; do not install'}
+$file=Wait-EFWinRT ([Windows.Storage.StorageFile]::GetFileFromPathAsync($Path)) ([Windows.Storage.StorageFile])
+$stream=Wait-EFWinRT ($file.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])
+try{
+$decoder=Wait-EFWinRT ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
+$bmp=Wait-EFWinRT ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
+try{$ocr=Wait-EFWinRT ($engine.RecognizeAsync($bmp)) ([Windows.Media.Ocr.OcrResult])}finally{$bmp.Dispose()}
+$record=[ordered]@{utcOCR=(Get-Date).ToUniversalTime().ToString('o');source='installed Windows.Media.Ocr read-only actual PNG recognition; separate from model visual inspection';language=$engine.RecognizerLanguage.LanguageTag;file=$Path;imageSHA256=(Get-FileHash -LiteralPath $Path).Hash.ToLowerInvariant();text=$ocr.Text;lines=@($ocr.Lines|ForEach-Object{$_.Text});stage=$Case.Stage;case=$Case.Root}
+$record|ConvertTo-Json -Depth 8|Set-Content -LiteralPath ($Path+'.ocr.json') -Encoding UTF8
+$record
+}finally{$stream.Dispose()}
+}
+
+
+function Observe-EFReadOnlyOCR {
+param($Case,[string]$Phase,[int]$MaximumSeconds=8000)
+Assert-EFCase $Case
+$started=[DateTime]::UtcNow;$previous=$null
+while(([DateTime]::UtcNow-$started).TotalSeconds -lt $MaximumSeconds){
+$cycle=[DateTime]::UtcNow
+try{$ctx=Get-EFDesktopContext $Case $Phase}catch{
+$p=Get-Content -LiteralPath (Join-Path $Case.Evidence ($Phase+'-launch.json')) -Raw -Encoding UTF8|ConvertFrom-Json
+if(-not(Get-Process -Id $p.pid -ErrorAction SilentlyContinue)){break}
+throw
+}
+$frame=Save-EFDesktopFrame $ctx ($Phase+'-readonly-ocr-patrol')|ConvertFrom-Json
+$ocr=Read-EFScreenOCR $Case $frame.path
+$normalized=([string]$ocr.lines[0]).Normalize([Text.NormalizationForm]::FormKC) -replace '\s',''
+$nums=@([regex]::Matches($normalized,'\d+(?:\.\d+)?')|ForEach-Object{$_.Value})
+$parsed=$null
+if($Case.Stage -eq 'P4' -and $nums.Count -ge 4 -and $normalized.Contains('金币') -and $normalized.Contains('研究')){$parsed=[int64]$nums[-1]}
+if($Case.Stage -eq 'P2' -and $normalized -match 'tick(\d+)'){$parsed=[int64]$Matches[1]}
+$d=Read-EFEnvelope $Case
+$core=if($Case.Stage -eq 'P2'){$d.state.core}else{$d.state.game.core}
+$flow=@(foreach($f in $core.fields){$v=$f.flow;[ordered]@{field=$f.id;pass=(($v.produced+$v.discharged) -eq ($v.sold+$v.researched+$v.charged+$v.wasted))}})
+$record=[ordered]@{utc=(Get-Date).ToUniversalTime().ToString('o');captureUtc=$frame.utc;pid=$frame.pid;phase=$Phase;classification='program native real GUI screenshot/OCR/checkpoint patrol; model visual reviews recorded separately; W4 manual patrol deficits remain';image=$frame.path;imageSHA256=$ocr.imageSHA256;ocrFile=($frame.path+'.ocr.json');rawHeader=$ocr.lines[0];normalizedHeader=$normalized;parsedTick=$parsed;checkpointTick=$core.ticks;checkpointRevision=$d.revision;checkpointAnchor=$d.utc_anchor;flow=$flow;newFrame=($null -eq $previous -or $previous.sha -cne $ocr.imageSHA256);parseStatus=$(if($null -ne $parsed -and $parsed -ge $core.ticks -and $parsed-$core.ticks -le 20){'parsed-with-checkpoint-range'}else{'unverified'});secondsSincePrevious=$(if($null -ne $previous){([DateTime]$frame.utc-[DateTime]$previous.utc).TotalSeconds}else{$null})}
+$record|ConvertTo-Json -Depth 10|Set-Content -LiteralPath ($frame.path+'.probe.json') -Encoding UTF8
+$previous=@{utc=$frame.utc;sha=$ocr.imageSHA256}
+Write-Output ('OCR_PROBE '+$frame.utc+' tick='+$parsed+' checkpoint='+$core.ticks+' '+$record.parseStatus)
+$delay=[Math]::Max(1,[int](60000-([DateTime]::UtcNow-$cycle).TotalMilliseconds))
+Start-Sleep -Milliseconds $delay
+}
+Write-Output 'READONLY_OCR_OBSERVER_COMPLETE'
+}

@@ -1,0 +1,60 @@
+﻿{
+    "stage":  "P2",
+    "case":  "formal-cadence-repeat",
+    "phase":  "one-hour",
+    "source_sha":  "645c50f9218fbde8b68da95047fbb146063f8a36",
+    "report_sha":  "645c50f9218fbde8b68da95047fbb146063f8a36",
+    "zip_sha":  "8eeb5e9489eb13029588851accc572aacbab05951be2da4cb2155ff42b687036",
+    "exe_sha":  "5543ab4b6fb453c5dbe7f4effa0aad7f1cc06d73c12e8436adfc9fb266ac34ee",
+    "pck_sha":  "b052f35fefb86ef17f828c5e2daadae7d654c8340031296ae95cc68492696399",
+    "save":  "D:\\EF-Windows-20261012\\P2\\formal-cadence-repeat-bf9d3cf491e24b83b9be9055795a24da\\save",
+    "arguments":  "\"--log-file\" \"D:\\EF-Windows-20261012\\P2\\formal-cadence-repeat-bf9d3cf491e24b83b9be9055795a24da\\evidence\\one-hour-engine.log\" \"--\" \"--verification-dir=D:\\EF-Windows-20261012\\P2\\formal-cadence-repeat-bf9d3cf491e24b83b9be9055795a24da\\save\" \"--verification-seconds=3600\" \"--verification-fixture\"",
+    "fixture":  true,
+    "manual":  false,
+    "requestedSeconds":  3600,
+    "utcStart":  "2026-10-13T13:36:14.4358189Z",
+    "utcEnd":  "2026-10-13T14:37:55.4162975Z",
+    "wallSeconds":  null,
+    "exitCode":  null,
+    "pid":  7672,
+    "result":  "collector-failed; numerical state retained; exit/wall unverified",
+    "scriptFileExecuted":  false,
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  {
+                      "kind":  "user-approved-evidence-root",
+                      "runbookRoot":  "%TEMP%\\EF-Windows-20261012",
+                      "actualRoot":  "D:\\EF-Windows-20261012",
+                      "approved":  true,
+                      "source":  "coordinator task dispatch ctx_23e0f436007c states already user approved"
+                  },
+    "executor":  "Codex",
+    "model":  "gpt-6.1-sol (task-assigned; runtime model not exposed)",
+    "runtimeModel":  "unknown",
+    "session":  "term_9ffa1a10-8258-44fd-b0da-4a4c2ce4eabb",
+    "taskId":  "user-direct-W3W4-resume-20261013",
+    "dispatchId":  "not-applicable: original dispatch settled",
+    "branch":  "windows/acceptance-20261012",
+    "base":  "bdd5db04ab7ec6757ebb905c8e78913f7e33b8dc",
+    "acceptedUtc":  "2026-10-13T10:23:34.2014013Z",
+    "processStartUtc":  "2026-10-13T13:36:14.4358189Z",
+    "processExitUtc":  "2026-10-13T14:37:55.4162975Z",
+    "processUtcClassification":  "launch record and later absence observation only; exact Process.StartTime/ExitTime lost; not precise wall evidence",
+    "saveFiles":  [
+                      {
+                          "name":  "backup.json",
+                          "bytes":  2057,
+                          "sha256":  "3e8bb6a974d26c10e4c9dcef81b1d71d6a49c1cc5b761066b0d51f55cbb08ce7"
+                      },
+                      {
+                          "name":  "p2-viewport.png",
+                          "bytes":  86202,
+                          "sha256":  "c3a4d90a1cb66c9e915f0773bedfedc470af0bd72c1d258924fb435a3bced538"
+                      },
+                      {
+                          "name":  "save.json",
+                          "bytes":  2057,
+                          "sha256":  "db51d5eaa86d062ec3e896e76880ca0eb8b1b1f2cebb9310ce6f6bea79f780a6"
+                      }
+                  ],
+    "collectionDeviation":  "Original observer77991 foreground guard failure; recovery6033 setter error saveFiles missing, original exit data never persisted; both retained failures; no fabricated Exit0/wall"
+}
