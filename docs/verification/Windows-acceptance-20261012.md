@@ -86,3 +86,24 @@ P3 24h 种子阶段已通过创建与正常退出，**24h 回访未验证，等�
 原件：D:\EF-Windows-20261012\P2\formal-a88645004bbb4115b20e67187b37491d\。首轮 save SHA256 43cd547dccfb319c348cf8e5f1c0844e7f0df2a5e5eba5f6b2c82769be97a9e9；重开 874e3e2a1781444756f54b7383baf393452376058632b82bc6c492bcf5d9e954。原始包 D:\EF-Windows-20261012\W2-formal-a8864500-raw.zip，2553211字节、119成员，SHA256 ee462162a42d6aefd0c003862c098a2c288a94af765d993f7ec56a2b877329fd；118输入逐项复验通过。筛选副本与映射在 [P2 formal](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P2/formal/)；有限7PNG、原始日志/argv/envelope及失败观察记录入Git，完整图留本机，维修/恢复矩阵正在独立自然档执行。
 
 W3 30分钟种子独立空档已正常退出，PID53264、Exit0、wall61.5780232、ticks60/rev6/ms锚1791876823626。实际关闭2026-10-13T07:33:43.8322657Z，最早回访08:03:43.8322657Z；输入hash 1c819ef8c5147d0abb8da9817ed4730a679aee9ae7c76c99dbc3ac903f5a320f，原件 D:\EF-Windows-20261012\P3\thirty-minute-seed-2fe056f7f2554bf9977e1ee0df31f858\。当前仅种子，未提前称回访通过。续轮同样登记批准的证据根偏差；提交作者只用一次性user.name/user.email，不设置持久作者配置。
+
+## W2 自然维修、残热、拆除与重置短场景
+
+独立自然档 D:\EF-Windows-20261012\P2\natural-repair-b27e068bfb6b4712afbac158369017d1\，无Fixture、没有修改经济存档。首进程PID49016、Exit0、wall1801.3164863秒；重置续场PID54892、Exit0、wall268.8515822秒（900秒Manual场景以GUI保存退出提前完成）；重置后同档PID29516、Exit0、wall61.2772099秒。它们是操作矩阵，未用于拼接或替代W2一小时夹具。实际包hash/身份/argv/根偏差逐phase登记；21份原始存档快照checksum均通过。
+
+| 矩阵行 | Windows实际结果与范围 |
+| --- | --- |
+| 正常维修及重复点击 | pass：G1#1自然normal_expired；tick430金币260000→240000，left5；tick431重复点击仍240000、left4，中文不可维修提示；tick437同ID D298、金币242000，产能恢复 |
+| 热坏确认取消与手动支付 | pass：G1#4自然热坏H164；tick617取消前后金币422000相同；tick618支付后373000，含正常机组在线收入1000，实际扣50000；left10→tick622 left6→628到期 |
+| 维修后暂停及残热 | pass：tick630存档同ID paused=true、D280/H164，已修复却继续残热磨损；tick726 D0/H164，仍paused；tick727补建相邻cooler#5后H154，随后实际冷却到0。没有将剩余6秒当作总10秒 |
+| 维修中拆除/无幽灵回调 | pass：tick1411 G1#1维修left4时拆除；tick1417设备ID及维修job仍不存在；已过原剩余期限 |
+| 正常维修中转热坏、到期不复活 | 未验证：本自然输入未形成该精确热/寿命/维修交叠，未注入寿命或热 |
+| 重置取消 | pass：同tick1879、430200金币/59800RP前后相同，弹框关闭，未执行经济重置 |
+| 重置确认与A重新付费 | pass：自然研究auto花60RP后A自动维护on，先付A扩建300；tick1948存档coins160600/RP12400/expanded=true。确认瞬间新轮tick0、coins500000/RP12600，差200RP为确认前1tick正常科研；设备空、auto两场off、扩建清空、auto资格保留；再次A扩建实际500000→200000 |
+| 保存退出同档恢复 | pass：READY118/166，同档新PID29516终ticks178/rev171/coins200000/RP12600/round2，已付A土地/自动off/auto资格/事件保留；三张真实窗口tick118/128/138刷新 |
+| B资格、600重新付费、已升级类型重置 | 未验证：本场景没有取得B资格或类型升级的输入，不能以空状态比较当作已覆盖 |
+| 一次救助/二次困境、混合故障及收入抑制 | 独立自然救助档仍执行；不把夹具aid0或本档资金充足当作已触发救助 |
+
+第一次置后点击安排晚于原1800秒退出，未实际发出，失败尝试保留 reset-late-attempt.json；新进程进行真实补测，没有覆盖旧尝试。自然建售电设备时数次点击因网格尺寸及程序每分钟切场没有建成，真实画面保留；tick244才确认seller#3与资金扣款，所有动作的input submitted不等同功能成功。第二Manual阶段提前退出时没有生成新viewport，采集器复制了上一阶段现存PNG，viewport-reuse-note.json明确标旧图，未将它当作新阶段证据。
+
+原始包 D:\EF-Windows-20261012\W2-repair-b27e068b-raw.zip，2554800字节、141成员，SHA256 987bf810ca7f3823a5a5f43821ed989dd443ddf335269c0ade0bc68bbfa294d1；140输入逐项复验。筛选证据 [P2 repair](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P2/repair/) 含有限12PNG及索引/动作/存档/阶段结果、未验证行。Mac复用范围单列：p2-mac-checkpoints.json仅提供固定合成长跑的历史数值对照；本机没有提供维修/救助向量原件，未将手册对Mac逻辑的引用升级成独立复核通过，更未替代Windows未验证格。
