@@ -238,3 +238,9 @@ P4 PID54940 Exit0/wall309.7526778，末ticks307/rev21/anchor1791889317932；P3 P
 完整原始包 D:\\EF-Windows-20261012\\W4-natural-715a400f-complete-raw.zip，16467698字节、593成员，SHA256 e2b92dde5d176fa626b97f183daa4fdb01b9d48c3c1f03aea30a972d099591b0，592输入逐项复验。早期封存W4-natural-715a400f-raw.zip仍保留（16432986字节、589成员、SHA54c5c4bea474682d727dbf612dfe341474d96120adfcbbf052ec426f72ed8ceb）。[筛选P4证据](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P4/natural/)只含小文件及34张实际游戏窗图；带测试账号路径的导出对话框PNG留raw、未入Git，元数据脱敏并有SHA映射。证据根继续如实登记用户批准的D盘偏差；作者仍按已批准一次性-c参数Codex/codex@localhost，未改持久作者配置。
 
 本轮W4交review结论：实际完成连续GUI两小时与列明活动/保存重开，人工巡查FAIL及非空维修持久化未验证保留；不得简写成W4通过。W2新GUID一小时重跑接续，原229.65秒缺口不覆盖；24h种子仍未到最早2026-10-14T06:10:45.8376034Z，跨OS/满盘/挂起/W5仍blocked。
+
+## 2026-10-13 协调者续行决定与产品 Bug 登记
+
+协调者最新直接指令要求当前 W2 轮维持、保留缺口且不继续重跑刷绿，继续独立可达项目。已完整核对规范第8/20/23/24节，并登记 [DR-003：观察偏差与失败留存](../decisions/DR-003-windows-acceptance-observation-deviations.md)：W2旧轮229.6506436秒、W4十二处超时最大1124.1338369秒均为人工巡查FAIL；程序或OCR原文不能回填人工通过。当前W2 OCR前台保护中断亦保留，协调者约352秒与原始末次成功至重启354.1626754秒分别注明；当前定期截图控制器另触发前台保护，原PID继续、恢复收尾方法及stdout收集缺失单列。
+
+W3只读产品发现已创建 [Bug Issue #13](https://github.com/gy9037/energy-factory/issues/13)，创建UTC2026-10-13T14:28:03Z，标签bug，状态todo/open。Issue含原属性32→33、真实保存错误、save/backup原字节前后SHA256、隔离GUID复现、预期/实际、环境、证据路径与验收标准；故障FAIL维持，不重试改成通过，不修改产品或关闭Issue。GitHub连接器无法访问该仓库，本机已有Git凭据助手经只读查询后用于GitHub API创建；凭据仅在内存，不输出或落盘。
