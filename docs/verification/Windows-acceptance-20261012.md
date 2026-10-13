@@ -1,10 +1,10 @@
 ﻿# Windows 集中验收：EF-WIN-ACCEPT-20261012
 
-接受时间：2026-10-13T00:19:37Z。执行者：Codex；任务指定模型 gpt-6.1-sol，运行时模型标识未由工具暴露，记为 unknown。协调者：OpenCode；复核：OpenCode/GPT，尚未开展。本次唯一执行会话为 `term_9ffa1a10-8258-44fd-b0da-4a4c2ce4eabb`，任务 `task_d2f9876b2982`，dispatch `ctx_23e0f436007c`，Orca run `run_35c5aa1c867b`。
+接受时间：2026-10-13T00:19:37Z。执行者：Codex；任务指定模型 gpt-6.1-sol，运行时模型标识未由工具暴露，记为 unknown。协调者：OpenCode；复核：OpenCode/GPT，由协调者安排，执行者未收到结论。本次唯一执行会话为 `term_9ffa1a10-8258-44fd-b0da-4a4c2ce4eabb`，任务 `task_d2f9876b2982`，dispatch `ctx_23e0f436007c`，Orca run `run_35c5aa1c867b`。
 
 工作树：`D:\AI开发项目\energy-factory-win-acceptance`；分支 `windows/acceptance-20261012`；base `416cf9c347185d848ed448f8cdb91598d1751d41`。只提交验收报告和筛选证据，产品代码及固定包未修改。
 
-交付状态：**W1 实测通过并已提交/推送**，commit `0169cbd34c38a20ca8144eb87043fc7d078a7180`；原始包保持原字节。首次作者身份阻塞由协调者答复 `msg_65d28d376c17` 解除，批准作者 `Codex`、邮箱 `codex@localhost`，仅以一次性 `git -c user.name=Codex -c user.email=codex@localhost commit` 参数使用，未改全局或仓库持久配置。原始等待记录保留于本机 `delivery.json`，成功记录见 `D:\EF-Windows-20261012\W1-delivery-pushed.json`。协调者已把 W1 记为 actual-pass 并安排独立复核，执行者未收到复核结论。
+交付状态：**W1 实测通过并已提交/推送**，commit `0169cbd34c38a20ca8144eb87043fc7d078a7180`；原始包保持原字节。首次作者身份阻塞由协调者答复 `msg_65d28d376c17` 解除，批准作者 `Codex`、邮箱 `codex@localhost`，仅以一次性 `git -c user.name=Codex -c user.email=codex@localhost commit` 参数使用，未设置持久化 user.name/user.email。原始等待记录保留于本机 `delivery.json`，成功记录见 `D:\EF-Windows-20261012\W1-delivery-pushed.json`。协调者已把 W1 记为 actual-pass 并安排独立复核，执行者未收到复核结论。
 
 ## 现场与偏差
 
@@ -58,9 +58,9 @@
 - 完整原始包：`D:\EF-Windows-20261012\W1-raw-run_35c5aa1c867b.zip`，2318052 字节，SHA256 `5d3682198c6564907dcfa4c5157a1185e8ad3e872ad5714d8b816120cc138934`。包有 110 成员（109 证据输入 + raw-index.json）；raw-index 的独立 SHA256 为 `4360c9a55da09a3d37cfe8ce4c3c7813e48acf2455b54a53cb97d85be2be39f2`，见 [raw-seal.json](evidence/windows-acceptance-20261012/run_35c5aa1c867b/raw-seal.json)。只封存本轮两 GUID 与列明的预检文件，不含旧 TEMP、固定包、默认档或协调者目录。
 - 访问方式：协调者通过本机共享工作区读取上述绝对路径；跨 OS 大附件传输未进行，若后续 Mac 复核需要，协调者另行安排既有安全通道。没有创建公开下载或云服务。
 
-产品结果：本次 W1 冒烟、连续正式轮和同档重开实际通过，已交 review；W2–W5、Windows 自动向量、故障矩阵、跨 OS 等未验证。没有复用 Mac 通过项，没有构造或注入存档。固定包与产品代码、main、默认档均保持任务边界。
+W1交付时的产品结果：W1冒烟、连续正式轮和同档重开实际通过，已交review；当时W2–W5、Windows自动向量、故障矩阵和跨OS未验证，续轮结果见后文。没有复用 Mac 通过项，没有构造或注入存档。固定包与产品代码、main、默认档均保持任务边界。
 
-协作结果：接受时间、模型可知范围、会话、每项状态、原始证据、脱敏映射及失败修正记录均可追溯。执行者不合并、不关闭 Issue、不发布。提交作者 `Codex <codex@localhost>` 由协调者批准，只用一次性 `-c` 参数，未改全局或仓库配置；提交/push 结果由本机新的交接记录给出。早期 ORCA 环境枚举在工具转录中误输出内部令牌字段，协调者已知悉；其值未进入证据、ZIP 或 Git，不再回显。协调者已安排 W1 独立复核，执行者未收到复核结论；用户当前 SHA 合并门禁保留。
+协作结果：接受时间、模型可知范围、会话、每项状态、原始证据、脱敏映射及失败修正记录均可追溯。执行者不合并、不关闭 Issue、不发布。提交作者 `Codex <codex@localhost>` 由协调者批准，只用一次性 `-c` 参数，未设置持久化 user.name/user.email；提交/push 结果由本机新的交接记录给出。早期 ORCA 环境枚举在工具转录中误输出内部令牌字段，协调者已知悉；其值未进入证据、ZIP 或 Git，不再回显。协调者已安排 W1 独立复核，执行者未收到复核结论；用户当前 SHA 合并门禁保留。
 
 ## W2–W4 连续验收接手与 W3 24h 种子
 
@@ -119,3 +119,52 @@ W3 30分钟种子独立空档已正常退出，PID53264、Exit0、wall61.5780232
 原始包 D:\EF-Windows-20261012\W2-aid-3a344c80-raw.zip，1170163字节、71成员，SHA256 730b47232663e13155528d96be123cc4a47b3be114e2f08cba6598571ba82a68；70输入逐项复验。筛选证据 [P2 aid](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P2/aid/) 含有限6PNG及存档/动作/各行状态。此前repair快照中aid的pending行由本独立档实际证据补足，旧快照保持不变。
 
 W2交review时严格分开：数值/存档与已列自然动作实际通过；一小时巡查间隔不达标、夹具重开实时窗口图缺失保留失败/未验证。混合热坏救助条件、储电/其他场收入抑制救助、正常修理途中热坏、B资格与重付、已升级类型重置没有形成对应自然输入，保留Windows未验证；Mac逻辑引用仍只按已提供固定长跑检查点范围单列，没有Windows自动向量通过。W3可达项目继续，W4尚未启动，W5保持blocked。
+
+## W3 已执行结果与只读硬判据停止点
+
+续轮W3实际执行到只读保存故障；本轮**没有完成W3全项，也没有启动W4**。依据用户最新“只在硬门槛或无法安全制造条件时停下汇报”的指令，执行者将下述[故障共用硬判据](windows-runbook/02-任务清单.md)失败作为停止点，已通知协调者。这里是对用户停止条件的适用判定；普通运行缺口是否继续独立项目由01规范另有规定，未把其错误说成身份/固定包/argv启动门槛失败。当前所有测试EXE已退出，文件属性恢复、普通占用句柄释放；不更改产品以修复，也不自行降低验收判据。
+
+| 实际阶段 | PID | ExitCode | wall秒 | 末ticks | revision | 末毫秒anchor | 判定范围 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| P3自然在线600 | 54636 | 0 | 601.4802711 | 600 | 42 | 1791881232742 | 实际通过，空档计时 |
+| 在线档关闭后同档重开60 | 49948 | 0 | 61.3138424 | 851 | 48 | 1791881484612 | 实际通过，关闭/补算范围 |
+| 独立30分钟种子60 | 53264 | 0 | 61.5780232 | 60 | 6 | 1791876823626 | 实际种子，关闭输入封存 |
+| 独立30分钟种子回访60 | 55348 | 0 | 61.3034654 | 4555 | 11 | 1791881319601 | 实际通过，真实超过30分钟 |
+| 文件占用及释放重试短场景 | 55492 | 0 | 501.8162654 | 5542 | 23 | 1791882306253 | 观察到的替换失败/屏障/旧字节/重试通过；付费业务不重复扣款未验证 |
+| 只读保存及安全收尾短场景 | 19412 | 0 | 417.2779711 | 5984 | 14 | 1791882748504 | 故障硬判据fail；Exit0是恢复属性后的收尾输出 |
+
+各阶段为普通session1真实GUI、无Fixture、每启动一个GUID verification-dir，hash/argv字符码与根偏差均已记录。format energy-factory-p3/schema4/rules p3-1、末P3_EXIT与封存状态、UTF8(payload) checksum、毫秒锚和小文件byte hash均核对。空档金币始终500000/RP0，流量0=0只证明该状态守恒，没有经营增长或跨OS确定性结论。每张agent窗口图有UTC/PID/阶段/动作/可见值/hash；定期采集来源与之后检查分开，annotationUtc是登记时刻。早退Manual阶段采集器带出的种子旧viewport按原mtime/hash保留，未作为本阶段新图。
+
+在线600结束实际2026-10-13T08:47:12.9527105Z，重开StartTime08:50:23.5063543Z，真实关闭190.5536438秒。READY600/rev42/ms锚1791881232742等于原始输入；report从tick600仅补191秒到791（accepted_ms=191849、cap28800、capped=false），随后真实在线60到851。191849ms同时包括确认锚到退出以及启动到离线处理开销，三段时间分列于reopen-sixty-time-state-check.json，没有重加旧在线600。
+
+30分钟种子关闭07:33:43.8322657Z，回访StartTime08:47:38.5205774Z，关闭4434.6883117秒，已超过1800。输入byte hash保持1c819ef8c5147d0abb8da9817ed4730a679aee9ae7c76c99dbc3ac903f5a320f；READY60/rev6/原锚一致，report accepted_ms4435974、processed_seconds4435、tick_from60/tick_to4495，再在线60到4555。cap来自原档8h，未改系统钟；checkpoint/关闭/启动开销分别核对。窗口实际看到离线结算暂不可操作后tick4506→4516刷新。两档都是空白自然计时证据。
+
+文件占用GUID为 file-lock-55c50be05049460281880b3081b9ad57：普通holderPID55988以FileAccess.Read/FileShare.None持有本档主文件，真实自动保存失败后tick5057冻结、最后确认rev7，网格建造点击不扣款且没有设备。释放前后主档SHA20acc9f8fd24448b15e9c666f724e245a6096356cc141a81a68440e10212f191、backup SHA1c819ef8c5147d0abb8da9817ed4730a679aee9ae7c76c99dbc3ac903f5a320f均原字节不变。释放后只点一次保存/重试，实际backup成为rev8/tick5057，随后冻结时间补算276秒并确认主档rev9/tick5333；分别封存两个提交状态，不将两个存档步骤称为两次按钮重试。空档没有可验证的付费交易，相关不重复扣款及内部各提交细分仍未验证。
+
+只读GUID为 read-only-b10b85b2c6b5496ca8dae0096ee88f25：原文件Attributes32→33，仅改该独立主文件；GUI保存在2026-10-13T09:06:49Z真实显示Atomic save replacement failed，最后确认仍rev12、tick5645冻结。原属性32在finally恢复，失败前后文件已复制封存，随后一次GUI SaveExit仅用于安全收尾，没有把收尾的成功状态算作故障通过。
+
+| 只读硬判据原始文件 | 操作前SHA256 / checkpoint | 失败后SHA256 / checkpoint | 结果 |
+| --- | --- | --- | --- |
+| 主档 | b0b651c3193791758642200366598b543ded2f2aa29b9cfd07828aac2f054ab8；rev12/tick5644/anchor1791882407602 | 同原值及checkpoint | pass：原字节未变 |
+| backup | 8dbaa586acb20b924b8bc4d9964677480d03b0d96b0071ce19fd127d0db3f362；rev11/tick5629/anchor1791882392602 | b0b651c3193791758642200366598b543ded2f2aa29b9cfd07828aac2f054ab8；rev12/tick5644/anchor1791882407602 | **fail：旧backup原字节变更** |
+
+变化后的backup是有效原主档rev12，checksum未坏；验收失败针对“故障前后旧save/backup的原字节SHA不变”，没有先推断根因或修改代码。read-only/fault-state-check.json为整体故障fail；manual-read-only-state-check.json只核恢复属性后的收尾format/checksum/Exit/argv，scope明确不代表故障通过。协调者收到status msg_ec0f85441db1；此前escalation调用因没有活动Dispatch被CLI拒绝，已通过指定终端status送达，没有复用旧dispatch或再次worker_done。
+
+| W3/W4/W5剩余格 | 状态及具体范围 |
+| --- | --- |
+| 24h回访 | 待到期/未验证：独立种子仍关闭；最早2026-10-14T06:10:45.8376034Z，原始输入hash79ecc24f9778ec7d2fea1d8119d4dbd0cc835cd874c7659f1a5f8cb864a9f0a3；不得提前打开 |
+| 主档坏字节转backup | 构造副本输入已准备，EXE未启动；未验证恢复行为 |
+| 双坏字节/未来schema999 | 授权隔离副本已准备，未来payload checksum重算；EXE未启动，未验证拒绝/原件保留行为；不是实际OS故障 |
+| 导入导出/重复导入/跨版本拒绝 | 未验证，尚未操作 |
+| Win→Mac/Mac→Win | blocked：没有批准安全附件通道；没有建公开下载 |
+| 睡眠/挂起恢复 | blocked：没有单独同意睡眠及本机唤醒约定 |
+| 满盘 | 未验证：没有批准可抛弃卷，不创建卷或填系统盘 |
+| 自有进程强退、Windows golden/内部提交细分 | 未验证，没有包内driver；没有把Mac向量当Windows通过 |
+| W4 P4自然活动7200/交互/重开/故障 | blocked于本轮硬判据停止点，完全未启动；未用短段拼接替代 |
+| W5 P5-F | blocked，不执行；固定包无P5 |
+
+原始W3包：D:\EF-Windows-20261012\W3-partial-hardgate-2ff14631-raw.zip，2354086字节、225成员，SHA256 3b9a8bb2b9c374db63209c3da8f6a3709fe2472389c40a228eacff32b0f35bb9；224列明输入逐成员复验通过，raw-index SHA256 70694cc27576958bd44e9cc7592e5bead0bf2d6803a26592d18144d6d65f1f56。它只包括列明的8个本轮P3 GUID、已列续轮记录和输入准备文件，清单分别标实际执行/24h种子/构造未执行，不含固定包、默认档或凭据。协调者可通过共享D盘读取；Mac附件通道仍blocked。
+
+筛选证据：[P3 online](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P3/online/)、[30分钟](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P3/thirty-minute/)、[文件占用](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P3/file-lock/)、[只读失败](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P3/read-only/)、[交接/完整索引](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P3/handoff/)。本次有限10PNG入Git，其余raw保留；逐文件原件/脱敏副本hash与映射均列明。末次ZIP/13成员/SHA256SUMS/138327757字节/PS1=0及普通身份复查FINAL_PACKAGE_IDENTITY_OK。
+
+当前可交review的是以上实际执行范围及只读fail，不能写全部完成。协调者下一步独立核对只读前后byte差异并确定后续W3/W4范围，24h到期后安排真实回访；执行者不修产品、不merge、不关闭Issue、不发布。W2检查点推送f3703f4、维修重置763dad6、救助9384d8b；本节W3提交和push的实际SHA由最终终端交接给出。作者仍为协调者批准的一次性Codex/codex@localhost，未设置持久作者配置，push -u按批准方式登记upstream。

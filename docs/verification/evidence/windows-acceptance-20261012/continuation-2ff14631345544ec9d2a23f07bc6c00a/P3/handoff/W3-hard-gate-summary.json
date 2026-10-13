@@ -1,0 +1,167 @@
+﻿{
+    "status":  "stopped-at-readonly-hard-criterion",
+    "utc":  "2026-10-13T09:22:44.5397969Z",
+    "acceptedUtc":  "2026-10-13T06:03:27Z",
+    "executor":  "Codex",
+    "model":  "gpt-6.1-sol task assigned; runtime unknown",
+    "machine":  "WIN-TEST",
+    "account":  "WIN-TEST\\acceptance-user",
+    "sessionId":  1,
+    "terminal":  "term_9ffa1a10-8258-44fd-b0da-4a4c2ce4eabb",
+    "branch":  "windows/acceptance-20261012",
+    "base":  "416cf9c347185d848ed448f8cdb91598d1751d41",
+    "checkpointCommit":  "9384d8b4ad05e97196cd4ac89b3211d13c745fc9",
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  {
+                      "approved":  true,
+                      "actual":  "D:\\EF-Windows-20261012",
+                      "runbook":  "%TEMP%\\EF-Windows-20261012"
+                  },
+    "phases":  [
+                   {
+                       "case":  "D:\\EF-Windows-20261012\\P3\\online-offline-5bbf5b45e0fe445ea5316adf5b1e1262",
+                       "phase":  "online-six-hundred",
+                       "pid":  54636,
+                       "ExitCode":  0,
+                       "wallSeconds":  601.4802711,
+                       "processStartUtc":  "2026-10-13T08:37:11.4724394Z",
+                       "processExitUtc":  "2026-10-13T08:47:12.9527105Z",
+                       "resultFile":  "D:\\EF-Windows-20261012\\P3\\online-offline-5bbf5b45e0fe445ea5316adf5b1e1262\\evidence\\online-six-hundred-result.json"
+                   },
+                   {
+                       "case":  "D:\\EF-Windows-20261012\\P3\\online-offline-5bbf5b45e0fe445ea5316adf5b1e1262",
+                       "phase":  "reopen-sixty",
+                       "pid":  49948,
+                       "ExitCode":  0,
+                       "wallSeconds":  61.3138424,
+                       "processStartUtc":  "2026-10-13T08:50:23.5063543Z",
+                       "processExitUtc":  "2026-10-13T08:51:24.8201967Z",
+                       "resultFile":  "D:\\EF-Windows-20261012\\P3\\online-offline-5bbf5b45e0fe445ea5316adf5b1e1262\\evidence\\reopen-sixty-result.json"
+                   },
+                   {
+                       "case":  "D:\\EF-Windows-20261012\\P3\\thirty-minute-seed-2fe056f7f2554bf9977e1ee0df31f858",
+                       "phase":  "return-sixty",
+                       "pid":  55348,
+                       "ExitCode":  0,
+                       "wallSeconds":  61.3034654,
+                       "processStartUtc":  "2026-10-13T08:47:38.5205774Z",
+                       "processExitUtc":  "2026-10-13T08:48:39.8240428Z",
+                       "resultFile":  "D:\\EF-Windows-20261012\\P3\\thirty-minute-seed-2fe056f7f2554bf9977e1ee0df31f858\\evidence\\return-sixty-result.json"
+                   },
+                   {
+                       "case":  "D:\\EF-Windows-20261012\\P3\\thirty-minute-seed-2fe056f7f2554bf9977e1ee0df31f858",
+                       "phase":  "seed-sixty",
+                       "pid":  53264,
+                       "ExitCode":  0,
+                       "wallSeconds":  61.5780232,
+                       "processStartUtc":  "2026-10-13T07:32:42.2542425Z",
+                       "processExitUtc":  "2026-10-13T07:33:43.8322657Z",
+                       "resultFile":  "D:\\EF-Windows-20261012\\P3\\thirty-minute-seed-2fe056f7f2554bf9977e1ee0df31f858\\evidence\\seed-sixty-result.json"
+                   },
+                   {
+                       "case":  "D:\\EF-Windows-20261012\\P3\\file-lock-55c50be05049460281880b3081b9ad57",
+                       "phase":  "manual-file-lock",
+                       "pid":  55492,
+                       "ExitCode":  0,
+                       "wallSeconds":  501.81626539999996,
+                       "processStartUtc":  "2026-10-13T08:56:44.6783227Z",
+                       "processExitUtc":  "2026-10-13T09:05:06.4945881Z",
+                       "resultFile":  "D:\\EF-Windows-20261012\\P3\\file-lock-55c50be05049460281880b3081b9ad57\\evidence\\manual-file-lock-result.json"
+                   },
+                   {
+                       "case":  "D:\\EF-Windows-20261012\\P3\\read-only-b10b85b2c6b5496ca8dae0096ee88f25",
+                       "phase":  "manual-read-only",
+                       "pid":  19412,
+                       "ExitCode":  0,
+                       "wallSeconds":  417.2779711,
+                       "processStartUtc":  "2026-10-13T09:05:31.4910371Z",
+                       "processExitUtc":  "2026-10-13T09:12:28.7690082Z",
+                       "resultFile":  "D:\\EF-Windows-20261012\\P3\\read-only-b10b85b2c6b5496ca8dae0096ee88f25\\evidence\\manual-read-only-result.json"
+                   }
+               ],
+    "W1":  "coordinator recorded actual-pass; independent review result not received",
+    "W2":  "actual quantitative/stored-state and listed natural actions pass; cadence/live-frame gaps and missing-condition matrix rows retained",
+    "W3":  {
+               "diskFull":  "unverified-no-approved-disposable-volume",
+               "backupRecoveryDoubleCorruptFuture":  "prepared inputs only; unverified-not-launched",
+               "importExport":  "unverified-not-started",
+               "twentyFourHour":  "waiting earliest2026-10-14T06:10:45.8376034Z; not revisited",
+               "suspend":  "blocked-no-explicit-sleep-wake-consent",
+               "over30MinuteReturn":  "actual-pass time-only",
+               "ownProcessKill":  "unverified-not-started",
+               "fileLock":  "observed scope actual-pass; economic double-charge unverified",
+               "crossOS":  "blocked-no-approved-attachment-channel",
+               "online600ClosureReopen":  "actual-pass time-only",
+               "goldenVectors":  "unverified-no-driver; Mac evidence not a Windows substitute",
+               "readonly":  "fail old backup SHA changed"
+           },
+    "W4":  "blocked at user hard-gate stop point; not launched; no Fixture or activity claimed",
+    "W5":  "blocked not executed",
+    "prepared":  [
+                     {
+                         "case":  "D:\\EF-Windows-20261012\\P3\\backup-recovery-46e68dc0d23249bdb551de587e71b836",
+                         "status":  "unverified-not-launched",
+                         "classification":  "prepared authorized isolated copy input only; no actual product recovery/refusal execution",
+                         "files":  [
+                                       {
+                                           "name":  "backup.json",
+                                           "sha256":  "aa3cef02ddec9c7467d5479395d7ab7405da2e4e2f933cdb3efda9dd6d37ff0e"
+                                       },
+                                       {
+                                           "name":  "save.json",
+                                           "sha256":  "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+                                       },
+                                       {
+                                           "name":  "viewport.png",
+                                           "sha256":  "c679da6266b0062c5d6f073d2fbbc38bb8762ccb22c25eec39b3b754560f12c4"
+                                       }
+                                   ],
+                         "faultInput":  "D:\\EF-Windows-20261012\\P3\\backup-recovery-46e68dc0d23249bdb551de587e71b836\\evidence\\fault-input.json"
+                     },
+                     {
+                         "case":  "D:\\EF-Windows-20261012\\P3\\double-corrupt-f397a948e7ae407cb9b73cc19a4b3bbc",
+                         "status":  "unverified-not-launched",
+                         "classification":  "prepared authorized isolated copy input only; no actual product recovery/refusal execution",
+                         "files":  [
+                                       {
+                                           "name":  "backup.json",
+                                           "sha256":  "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+                                       },
+                                       {
+                                           "name":  "save.json",
+                                           "sha256":  "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+                                       },
+                                       {
+                                           "name":  "viewport.png",
+                                           "sha256":  "c679da6266b0062c5d6f073d2fbbc38bb8762ccb22c25eec39b3b754560f12c4"
+                                       }
+                                   ],
+                         "faultInput":  "D:\\EF-Windows-20261012\\P3\\double-corrupt-f397a948e7ae407cb9b73cc19a4b3bbc\\evidence\\fault-input.json"
+                     },
+                     {
+                         "case":  "D:\\EF-Windows-20261012\\P3\\future-version-ee32ccbf1df14e97a11babaf0d575c54",
+                         "status":  "unverified-not-launched",
+                         "classification":  "prepared authorized isolated copy input only; no actual product recovery/refusal execution",
+                         "files":  [
+                                       {
+                                           "name":  "backup.json",
+                                           "sha256":  "23457b09f1972d09eb12562317b7b29b3b5fe5b9f1cfbb5bec9bdc49fe608124"
+                                       },
+                                       {
+                                           "name":  "save.json",
+                                           "sha256":  "7b1d9579bb0a6db653f106976e86a4133a577dc0ec4231b47896a96b687fe2fb"
+                                       },
+                                       {
+                                           "name":  "viewport.png",
+                                           "sha256":  "c679da6266b0062c5d6f073d2fbbc38bb8762ccb22c25eec39b3b754560f12c4"
+                                       }
+                                   ],
+                         "faultInput":  "D:\\EF-Windows-20261012\\P3\\future-version-ee32ccbf1df14e97a11babaf0d575c54\\evidence\\fault-input.json"
+                     }
+                 ],
+    "allGameProcessesExited":  true,
+    "readonlyAttrsRestored":  true,
+    "lockReleased":  true,
+    "productOrPackageChanged":  false,
+    "next":  "Coordinator independently reviews byte-change evidence and determines followup acceptance scope; no worker code fix/merge/publish"
+}

@@ -1,0 +1,62 @@
+﻿{
+    "stage":  "P3",
+    "case":  "file-lock",
+    "phase":  "manual-file-lock",
+    "source_sha":  "b50ae2e53b77060c9d669538fe1b65df0f645e9b",
+    "report_sha":  "633812fd239f6f7381f15c4232d52b19d889764e",
+    "zip_sha":  "8eeb5e9489eb13029588851accc572aacbab05951be2da4cb2155ff42b687036",
+    "exe_sha":  "5543ab4b6fb453c5dbe7f4effa0aad7f1cc06d73c12e8436adfc9fb266ac34ee",
+    "pck_sha":  "d608ba881d9c4b6d195ad1b435ddccedf183183ff63f33fd67b7012522bce75c",
+    "save":  "D:\\EF-Windows-20261012\\P3\\file-lock-55c50be05049460281880b3081b9ad57\\save",
+    "arguments":  "\"--log-file\" \"D:\\EF-Windows-20261012\\P3\\file-lock-55c50be05049460281880b3081b9ad57\\evidence\\manual-file-lock-engine.log\" \"--\" \"--verification-dir=D:\\EF-Windows-20261012\\P3\\file-lock-55c50be05049460281880b3081b9ad57\\save\" \"--verification-seconds=900\"",
+    "fixture":  false,
+    "manual":  true,
+    "requestedSeconds":  900,
+    "utcStart":  "2026-10-13T08:56:44.6305268Z",
+    "utcEnd":  "2026-10-13T09:05:06.5850598Z",
+    "wallSeconds":  501.81626539999996,
+    "exitCode":  0,
+    "pid":  55492,
+    "result":  "process-complete-awaiting-state-check",
+    "scriptFileExecuted":  false,
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  {
+                      "kind":  "user-approved-evidence-root",
+                      "runbookRoot":  "%TEMP%\\EF-Windows-20261012",
+                      "actualRoot":  "D:\\EF-Windows-20261012",
+                      "approved":  true,
+                      "source":  "coordinator task dispatch ctx_23e0f436007c states already user approved"
+                  },
+    "executor":  "Codex",
+    "model":  "gpt-6.1-sol (task-assigned; runtime model not exposed)",
+    "runtimeModel":  "unknown",
+    "session":  "term_9ffa1a10-8258-44fd-b0da-4a4c2ce4eabb",
+    "taskId":  "user-direct-W2-20261013",
+    "dispatchId":  "not-applicable: prior dispatch settled",
+    "branch":  "windows/acceptance-20261012",
+    "base":  "0169cbd34c38a20ca8144eb87043fc7d078a7180",
+    "acceptedUtc":  "2026-10-13T06:03:27Z",
+    "processStartUtc":  "2026-10-13T08:56:44.6783227Z",
+    "processExitUtc":  "2026-10-13T09:05:06.4945881Z",
+    "monotonicObservedSeconds":  501.9022589,
+    "saveFiles":  [
+                      {
+                          "name":  "backup.json",
+                          "bytes":  1287,
+                          "lastWriteUtc":  "2026-10-13T09:05:06.2611612Z",
+                          "sha256":  "b52674d95302d586a161b213c299176280df5d4feff4886b51a2a65125b80c64"
+                      },
+                      {
+                          "name":  "save.json",
+                          "bytes":  1287,
+                          "lastWriteUtc":  "2026-10-13T09:05:06.2546420Z",
+                          "sha256":  "3264300f4d1630008cca185420362d6c9ba92af7c6f0f074250b84af652901a5"
+                      },
+                      {
+                          "name":  "viewport.png",
+                          "bytes":  69443,
+                          "lastWriteUtc":  "2026-10-13T07:33:41.6603595Z",
+                          "sha256":  "c679da6266b0062c5d6f073d2fbbc38bb8762ccb22c25eec39b3b754560f12c4"
+                      }
+                  ]
+}

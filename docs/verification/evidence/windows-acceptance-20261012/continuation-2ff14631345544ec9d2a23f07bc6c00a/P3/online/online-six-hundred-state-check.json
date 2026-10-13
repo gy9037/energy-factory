@@ -1,0 +1,89 @@
+﻿{
+    "stage":  "P3",
+    "phase":  "online-six-hundred",
+    "status":  "pass",
+    "utc":  "2026-10-13T09:19:50.0757009Z",
+    "assertions":  {
+                       "exit0":  true,
+                       "wall":  true,
+                       "format":  true,
+                       "schema":  true,
+                       "rules":  true,
+                       "argv":  true,
+                       "envelopes":  true,
+                       "conservation":  true,
+                       "millisecondAnchor":  true,
+                       "lastExitMatches":  true,
+                       "realScreens":  true,
+                       "noFixture":  true
+                   },
+    "actual":  {
+                   "coins":  500000,
+                   "ticks":  600,
+                   "report":  {
+
+                              },
+                   "revision":  42,
+                   "wallSeconds":  601.4802711,
+                   "cap":  28800,
+                   "research":  0,
+                   "pid":  54636,
+                   "anchorMs":  1791881232742,
+                   "ExitCode":  0
+               },
+    "envelopes":  [
+                      {
+                          "name":  "save.json",
+                          "present":  true,
+                          "checksumOk":  true,
+                          "sealedHashOk":  true,
+                          "format":  "energy-factory-p3",
+                          "schema":  4,
+                          "rules":  "p3-1",
+                          "ticks":  600,
+                          "revision":  42,
+                          "anchorMs":  1791881232742,
+                          "sha256":  "b35935f409036a1fc2ec23f0a3418d0345d4f4fa6f3652c8f38fd164e6b49afc"
+                      },
+                      {
+                          "name":  "backup.json",
+                          "present":  true,
+                          "checksumOk":  true,
+                          "sealedHashOk":  true,
+                          "format":  "energy-factory-p3",
+                          "schema":  4,
+                          "rules":  "p3-1",
+                          "ticks":  600,
+                          "revision":  41,
+                          "anchorMs":  1791881232717,
+                          "sha256":  "f0a73ac0da92a8e0c1a83736cbb57411c59c63ae5a8be95c61b1cb3594b081fe"
+                      },
+                      {
+                          "name":  "pending.json",
+                          "present":  false
+                      }
+                  ],
+    "flow":  [
+                 {
+                     "field":  "A",
+                     "lhs":  0,
+                     "rhs":  0,
+                     "pass":  true
+                 },
+                 {
+                     "field":  "B",
+                     "lhs":  0,
+                     "rhs":  0,
+                     "pass":  true
+                 }
+             ],
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  {
+                      "kind":  "user-approved-evidence-root",
+                      "runbookRoot":  "%TEMP%\\EF-Windows-20261012",
+                      "actualRoot":  "D:\\EF-Windows-20261012",
+                      "approved":  true,
+                      "source":  "coordinator task dispatch ctx_23e0f436007c states already user approved"
+                  },
+    "classification":  "actual Windows GUI natural case; phase-specific faults labeled separately"
+}

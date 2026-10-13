@@ -1,0 +1,102 @@
+﻿{
+    "stage":  "P3",
+    "phase":  "manual-file-lock",
+    "status":  "pass",
+    "utc":  "2026-10-13T09:19:50.3243900Z",
+    "assertions":  {
+                       "exit0":  true,
+                       "wall":  true,
+                       "format":  true,
+                       "schema":  true,
+                       "rules":  true,
+                       "argv":  true,
+                       "envelopes":  true,
+                       "conservation":  true,
+                       "millisecondAnchor":  true,
+                       "lastExitMatches":  true,
+                       "realScreens":  true,
+                       "noFixture":  true
+                   },
+    "actual":  {
+                   "coins":  500000,
+                   "ticks":  5542.0,
+                   "report":  {
+                                  "accepted_ms":  276235,
+                                  "bankrupt":  false,
+                                  "cap":  28800.0,
+                                  "capped":  false,
+                                  "clock_backwards":  false,
+                                  "coins_delta":  0,
+                                  "elapsed_ms":  276235,
+                                  "event_from":  0.0,
+                                  "event_to":  0.0,
+                                  "kind":  "offline",
+                                  "processed_seconds":  276,
+                                  "research_delta":  0,
+                                  "tick_from":  5057.0,
+                                  "tick_to":  5333.0
+                              },
+                   "revision":  23,
+                   "wallSeconds":  501.81626539999996,
+                   "cap":  28800.0,
+                   "research":  0,
+                   "pid":  55492,
+                   "anchorMs":  1791882306253,
+                   "ExitCode":  0
+               },
+    "envelopes":  [
+                      {
+                          "name":  "save.json",
+                          "present":  true,
+                          "checksumOk":  true,
+                          "sealedHashOk":  true,
+                          "format":  "energy-factory-p3",
+                          "schema":  4,
+                          "rules":  "p3-1",
+                          "ticks":  5542.0,
+                          "revision":  23,
+                          "anchorMs":  1791882306253,
+                          "sha256":  "3264300f4d1630008cca185420362d6c9ba92af7c6f0f074250b84af652901a5"
+                      },
+                      {
+                          "name":  "backup.json",
+                          "present":  true,
+                          "checksumOk":  true,
+                          "sealedHashOk":  true,
+                          "format":  "energy-factory-p3",
+                          "schema":  4,
+                          "rules":  "p3-1",
+                          "ticks":  5528.0,
+                          "revision":  22,
+                          "anchorMs":  1791882292102,
+                          "sha256":  "b52674d95302d586a161b213c299176280df5d4feff4886b51a2a65125b80c64"
+                      },
+                      {
+                          "name":  "pending.json",
+                          "present":  false
+                      }
+                  ],
+    "flow":  [
+                 {
+                     "field":  "A",
+                     "lhs":  0,
+                     "rhs":  0,
+                     "pass":  true
+                 },
+                 {
+                     "field":  "B",
+                     "lhs":  0,
+                     "rhs":  0,
+                     "pass":  true
+                 }
+             ],
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  {
+                      "kind":  "user-approved-evidence-root",
+                      "runbookRoot":  "%TEMP%\\EF-Windows-20261012",
+                      "actualRoot":  "D:\\EF-Windows-20261012",
+                      "approved":  true,
+                      "source":  "coordinator task dispatch ctx_23e0f436007c states already user approved"
+                  },
+    "classification":  "actual Windows GUI natural case; phase-specific faults labeled separately"
+}
