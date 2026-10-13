@@ -107,3 +107,15 @@ W3 30分钟种子独立空档已正常退出，PID53264、Exit0、wall61.5780232
 第一次置后点击安排晚于原1800秒退出，未实际发出，失败尝试保留 reset-late-attempt.json；新进程进行真实补测，没有覆盖旧尝试。自然建售电设备时数次点击因网格尺寸及程序每分钟切场没有建成，真实画面保留；tick244才确认seller#3与资金扣款，所有动作的input submitted不等同功能成功。第二Manual阶段提前退出时没有生成新viewport，采集器复制了上一阶段现存PNG，viewport-reuse-note.json明确标旧图，未将它当作新阶段证据。
 
 原始包 D:\EF-Windows-20261012\W2-repair-b27e068b-raw.zip，2554800字节、141成员，SHA256 987bf810ca7f3823a5a5f43821ed989dd443ddf335269c0ade0bc68bbfa294d1；140输入逐项复验。筛选证据 [P2 repair](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P2/repair/) 含有限12PNG及索引/动作/存档/阶段结果、未验证行。Mac复用范围单列：p2-mac-checkpoints.json仅提供固定合成长跑的历史数值对照；本机没有提供维修/救助向量原件，未将手册对Mac逻辑的引用升级成独立复核通过，更未替代Windows未验证格。
+
+## W2 自然救助持久化与第二次困境
+
+独立自然新档 D:\EF-Windows-20261012\P2\natural-aid-3a344c8082994a0182d21dece3d4b539\，无Fixture、无经济存档注入。实际通过一次补差、立即保存退出、同档新进程救助/维修任务保留及本轮第二次破产。首进程PID47708、Exit0、wall449.8047854秒；新PID29356、Exit0、wall448.6402639秒，两次均是Manual场景的正常GUI保存退出，不冒充900/1800秒长跑。
+
+自然建造G1/相邻散热/售电链，自动维护off；G1自然在tick355耗尽，保存时金币519000。tick441起七次真实拆散热返8000再建扣80000，每次净支出72000，共504000，截图依次447000/375000/303000/231000/159000/87000/15000，设备cooler ID逐次更新。tick448游戏只补5000、付正常维修20000，金币0、aid1、G1#1维修left5；当场SaveExit，原始save SHA256 3d4a43f32d1cc0b6a905a66bbab0391aebce0ae9ed6dcd6685bd30970da2d850。新PID早期窗口仍tick448/aid1/left5，READY448/rev48；tick458已恢复D295并收入5000，没有重复救助。
+
+同轮再真实生产300tick并自然耗尽，金币300000；四次同类真实拆建净支出288000，余额12000，tick894显示bankrupt=true、aid仍1、没有修理任务，中文事件“第二次正常维护资金困境：本轮破产，等待手动确认重开”。SaveExit保存ticks894/rev87/秒锚1791880515，save SHA256 eaf637e39f1956c707b9cc93fbdee108311dbd66fb1d0ac6d977a90dd795d90e。所有输入/动作/设备ID/资金去向/真实图及checksum留档；没有改钱、寿命、热或系统钟。
+
+原始包 D:\EF-Windows-20261012\W2-aid-3a344c80-raw.zip，1170163字节、71成员，SHA256 730b47232663e13155528d96be123cc4a47b3be114e2f08cba6598571ba82a68；70输入逐项复验。筛选证据 [P2 aid](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P2/aid/) 含有限6PNG及存档/动作/各行状态。此前repair快照中aid的pending行由本独立档实际证据补足，旧快照保持不变。
+
+W2交review时严格分开：数值/存档与已列自然动作实际通过；一小时巡查间隔不达标、夹具重开实时窗口图缺失保留失败/未验证。混合热坏救助条件、储电/其他场收入抑制救助、正常修理途中热坏、B资格与重付、已升级类型重置没有形成对应自然输入，保留Windows未验证；Mac逻辑引用仍只按已提供固定长跑检查点范围单列，没有Windows自动向量通过。W3可达项目继续，W4尚未启动，W5保持blocked。

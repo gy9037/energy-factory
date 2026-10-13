@@ -1,0 +1,109 @@
+﻿{
+    "W":  "W2",
+    "phase":  "natural-aid-and-second-bankruptcy",
+    "status":  "actual-pass",
+    "assertions":  {
+                       "checksums":  true,
+                       "firstAid1":  true,
+                       "firstCoins0":  true,
+                       "firstOneRepair":  true,
+                       "firstNotBankrupt":  true,
+                       "sameAidAfterReopen":  true,
+                       "secondBankrupt":  true,
+                       "secondCoins12":  true,
+                       "secondNoRescueRepair":  true,
+                       "secondEvent":  true
+                   },
+    "first":  {
+                  "repair":  {
+                                 "1":  {
+                                           "field":  0,
+                                           "hot":  false,
+                                           "left":  5,
+                                           "paused":  false
+                                       }
+                             },
+                  "anchor":  1791879819,
+                  "coins":  0,
+                  "ticks":  448,
+                  "events":  [
+                                 "救助补差额 5000，修理正常耗尽机组 #1"
+                             ],
+                  "aid":  1,
+                  "revision":  48,
+                  "pid":  47708,
+                  "wall":  449.8047854,
+                  "ExitCode":  0
+              },
+    "reopen":  {
+                   "pid":  29356,
+                   "readyRevision":  48,
+                   "firstLiveTick":  448,
+                   "readyTicks":  448,
+                   "firstLiveLeft":  5,
+                   "refreshedTick":  458,
+                   "firstLiveAid":  1,
+                   "refreshedCoins":  5000
+               },
+    "second":  {
+                   "anchor":  1791880515,
+                   "coins":  12000,
+                   "ticks":  894.0,
+                   "bankrupt":  true,
+                   "events":  [
+                                  "救助补差额 5000，修理正常耗尽机组 #1",
+                                  "第二次正常维护资金困境：本轮破产，等待手动确认重开"
+                              ],
+                   "aid":  1.0,
+                   "revision":  87,
+                   "ExitCode":  0,
+                   "wall":  448.6402639
+               },
+    "economicInputs":  {
+                           "onlySupplement":  5000,
+                           "secondNetExpense":  288000,
+                           "fixture":  false,
+                           "firstBeforeAid":  15000,
+                           "secondExpiredCoins":  300000,
+                           "secondBeforeBankruptcy":  12000,
+                           "expenseMethod":  "actual GUI cooler removal at 10 percent residual and rebuild at 80 coins; each click and screenshot retained",
+                           "saveInjection":  false,
+                           "firstNetExpense":  504000,
+                           "firstExpiredCoins":  519000
+                       },
+    "unverified":  [
+                       "heat damage mixed with rescue eligibility",
+                       "battery income prevents aid",
+                       "other-field income prevents aid"
+                   ],
+    "envelopes":  [
+                      {
+                          "file":  "aid-chain-save.json",
+                          "checksumOk":  true,
+                          "sha256":  "3e2701557d401b8705fdc48a4ee66bb11356bc03b35387b08a49cc880bca4159"
+                      },
+                      {
+                          "file":  "aid-expired-before-save.json",
+                          "checksumOk":  true,
+                          "sha256":  "6b76895656acd66557463a785aae776fc174b7aff1523c69b4a38178981c6a91"
+                      },
+                      {
+                          "file":  "manual-aid-save.json",
+                          "checksumOk":  true,
+                          "sha256":  "3d4a43f32d1cc0b6a905a66bbab0391aebce0ae9ed6dcd6685bd30970da2d850"
+                      },
+                      {
+                          "file":  "manual-aid-second-save.json",
+                          "checksumOk":  true,
+                          "sha256":  "eaf637e39f1956c707b9cc93fbdee108311dbd66fb1d0ac6d977a90dd795d90e"
+                      },
+                      {
+                          "file":  "second-expiry-before-save.json",
+                          "checksumOk":  true,
+                          "sha256":  "09cda45fe637bb4f05199463a475b5a4f3fc9336ff67db97e1499ef951ee50da"
+                      }
+                  ],
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  "user-approved D:\\EF-Windows-20261012 instead of TEMP",
+    "classification":  "actual Windows natural GUI actions; no fixture or economic file injection; no Mac substitute"
+}
