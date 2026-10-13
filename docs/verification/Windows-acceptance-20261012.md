@@ -294,3 +294,11 @@ W3只读产品发现已创建 [Bug Issue #13](https://github.com/gy9037/energy-f
 实际pass（该周期前点）：新PID17344同档重开，READY0/1/原锚匹配；离线accepted38556ms/processed38/tick0→38，随后真实在线60末98/revision7/锚1791904147544。Exit0、wall61.3154874s；余额500000/RP0/event0保留，两张实际重开窗口tick47→58刷新，末EXIT/envelope与守恒核过。这里是空自然状态的周期边界证据，付费关键命令的强退已有此前独立证据，不能互相冒称覆盖。
 
 原始包 `D:\EF-Windows-20261012\W3-force-before-a1a9bb30-raw.zip`，527022字节、41成员、40输入逐项复验，SHA256 de9197f737179c18be326c4012ad31ec2256a7794fc5fa793cd4a7c7f3a41801，索引SHA256 8371135f89e8fcfa904941a1c79306044ec1fb531a151f8eea16567efc965259。[筛选证据](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P3/force-before-periodic/)含小文件及三张实际PNG。历史“周期前后未验证”是当时状态，本独立补测仅更新这里列明的实际范围。
+
+## W3 独立补测：周期保存后自有进程强退
+
+新自然空档GUID `force-after-periodic-306081e62a8d41b69bd81b7897236601`，无Fixture/存档注入/改钟。自有PID21152原Process句柄在2026-10-13T15:12:11.5197367Z执行Kill，已观察首次周期checkpoint tick15/revision2/毫秒锚1791904331364；实际未确认155ms≤15000ms。强退前后主档SHA256均78c838dbb7aa9dabd9078ebd29bf2bab7b869e4f3f5babe6bf4176e593031e39。Exit−1、wall16.3566096s是预期强退，raw failed记录保留。
+
+实际pass（该周期后点）：新PID50212同档重开，READY15/2/原锚匹配；离线accepted25199ms/processed25/tick15→40，随后真实在线60末100/revision7/锚1791904416566。Exit0、wall61.2977561s；余额500000/RP0/event0保留，实际窗口49→59刷新，末EXIT/envelope/checksum/守恒核过。与之前付费关键点和周期前点分别列明，未用Mac故障注入替代Windows自有PID实测。
+
+原始包 `D:\EF-Windows-20261012\W3-force-after-306081e6-raw.zip`，528338字节、43成员、42输入逐项复验，SHA256 bd64debb970ff16897e8dc6768254f602b65584be8f5b9e233aeae1a04ee7328，索引SHA256 e77fcc2e65c24b486359312d22b54457eec4efb252d305037f65493752dd0c6a。[筛选证据](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P3/force-after-periodic/)含小文件及三张实际PNG。
