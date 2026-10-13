@@ -13,3 +13,12 @@
 未验证/限制：本机无pwsh，PowerShell定义未做Windows语法/运行验证，执行者须先核定义并跑W1冒烟。Windows agent/工具/登录/附件通道及当前现场仍未知；旧预检不代替本次检查。P3自动向量不可从固定包跑、满盘需安全可抛弃卷、挂起需用户批准、跨OS需统筹确定传输。P5-F没有交接固定包，保持blocked。
 
 Issue#12的存在与要求以统筹本轮交接为依据；尝试gh读取遇api.github.com连接失败，GitHub connector返回404，不能据此断言Issue不存在，也未成功读取实际Issue正文。远端push与commit以本轮最终实际结果汇报，不在准备记录预填成功。统筹收到后复核手册一致性及执行边界，PM不自称独立审查本人命令。
+
+## 2026-10-13 独立验收F1/F2定点修订
+
+依据独立验收报告（统筹本轮转交，研究根文件名`2026-10-12-runbook-acceptance-report.md`）：
+
+- F1：W2保存`$efP2First`/`$efP2Reopen`，显式Complete/Read并封存首轮后再启动重开；首轮失败或尚在运行时不继续。
+- F2：git add改为实际W1 case目录派生的明确文件数组；锁文件路径从经Assert-EFCase核的实际P3 case推导。可执行代码无尖括号路径；目录命名说明保留。
+- 修改仅本目录的02、04、interactive-process及本记录；固定包、原五份参考指南、manifest/source快照、产品代码均未修改。中文提交后由统筹推送，本PM不push/merge或自行宣布独立复验通过。
+- 本机未找到pwsh，仍只静态检查函数对象归属、先后顺序、路径/守卫、本地链接/JSON及git diff --check；42项文档静态检查通过。初次占位符扫描把目录命名图误计为可执行代码，随后限定PowerShell围栏重查通过；命名图保留。没有Windows运行或PowerShell运行通过结论。后续按新commit交独立验收者定点回核，实际命令运行仍在Windows预检/W1验证。

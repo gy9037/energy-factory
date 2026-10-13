@@ -171,11 +171,14 @@ P2人工短场景示例：`$efManualCase=New-EFCase P2 normal-repair`；`$efManu
 
 ## 3. 文件占用与注入的隔离边界
 
-仅在另一个普通PowerShell窗口显式打开**已经封存原件/hash的GUID测试档**，变量替换为该case的实际save绝对路径；不要用任何默认目录：
+仅对**已经生成有效save并封存原件/hash的GUID测试档**执行。准备文件占用场景时保留`$efP3LockCase=New-EFCase P3 file-lock`的实际对象，先按Start/Complete/Read生成并核有效档，再启动同case的人工短运行。以下在持有该对象、`$efRoot`和函数定义的原普通PowerShell执行；Start本身非阻塞，可同时由agent观察同一GUI。对象未就绪停止，锁路径只从本case推导，不输入任意绝对路径或默认档：
 
 ```powershell
-$efLockPath='<本GUID测试case的save.json绝对路径>'
-# 检查路径属于本轮case且实际存在；替换占位符后再执行。
+if($null -eq $efP3LockCase){throw 'Retain the actual prepared P3 file-lock case'}
+Assert-EFCase $efP3LockCase
+if($efP3LockCase.Stage -cne 'P3'){throw 'Requires the prepared P3 case'}
+$efLockPath=Join-Path $efP3LockCase.Save 'save.json'
+if(-not (Test-Path -LiteralPath $efLockPath -PathType Leaf)){throw 'Missing sealed save; no lock'}
 $efLockHandle=[IO.File]::Open($efLockPath,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::None)
 # 保持该句柄，另一会话让游戏保存；留风险/旧字节/revision证据。
 # 故障观察完成即释放。异常收尾也必须释放此句柄。
