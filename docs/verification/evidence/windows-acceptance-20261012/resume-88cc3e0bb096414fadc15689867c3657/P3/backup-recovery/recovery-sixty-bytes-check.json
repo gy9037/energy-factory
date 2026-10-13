@@ -1,0 +1,33 @@
+﻿{
+    "utc":  "2026-10-13T10:26:59.6286705Z",
+    "classification":  "authorized isolated input corruption/schema injection; actual Windows GUI result to inspect",
+    "expectedBlocked":  false,
+    "before":  [
+                   {
+                       "name":  "backup.json",
+                       "bytes":  986,
+                       "sha256":  "aa3cef02ddec9c7467d5479395d7ab7405da2e4e2f933cdb3efda9dd6d37ff0e"
+                   },
+                   {
+                       "name":  "save.json",
+                       "bytes":  1,
+                       "sha256":  "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+                   }
+               ],
+    "after":  [
+                  {
+                      "name":  "backup.json",
+                      "bytes":  1296,
+                      "sha256":  "42b466de6bb327524260978234c92037775058f98d6051d10886097c9b38906b"
+                  },
+                  {
+                      "name":  "save.json",
+                      "bytes":  1297,
+                      "sha256":  "f5c338c3fe50588ef35c9c2620607842e5125b9c638f79b85aed06dc967886a2"
+                  }
+              ],
+    "oldBytesUnchanged":  false,
+    "case":  "D:\\EF-Windows-20261012\\P3\\backup-recovery-46e68dc0d23249bdb551de587e71b836",
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  "approved D evidence root"
+}

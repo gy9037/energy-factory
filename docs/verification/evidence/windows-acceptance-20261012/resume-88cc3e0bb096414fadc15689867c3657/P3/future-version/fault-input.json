@@ -1,0 +1,23 @@
+﻿{
+    "utc":  "2026-10-13T08:48:17.2228935Z",
+    "kind":  "authorized unsupported schema injection into own copies; valid payload checksum",
+    "alteration":  "schema4 to999 in primary and backup so healthy backup cannot mask version rejection",
+    "files":  [
+                  {
+                      "name":  "save.json",
+                      "schema":  999,
+                      "checksum":  "feea14fc140d0e0943037c6a85f8557492374d0728cb8eb683a18c0b7cb70c34",
+                      "sha256":  "7b1d9579bb0a6db653f106976e86a4133a577dc0ec4231b47896a96b687fe2fb",
+                      "economicValuesUnchanged":  true
+                  },
+                  {
+                      "name":  "backup.json",
+                      "schema":  999,
+                      "checksum":  "e2da54523d41a98ce580ecad81360a67771f9ceaf4edce3935e3a7e5cdd25018",
+                      "sha256":  "23457b09f1972d09eb12562317b7b29b3b5fe5b9f1cfbb5bec9bdc49fe608124",
+                      "economicValuesUnchanged":  true
+                  }
+              ],
+    "notActualOSFailure":  true,
+    "expected":  "blocked; original bytes preserved"
+}

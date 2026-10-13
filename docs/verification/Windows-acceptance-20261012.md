@@ -1,4 +1,4 @@
-﻿# Windows 集中验收：EF-WIN-ACCEPT-20261012
+# Windows 集中验收：EF-WIN-ACCEPT-20261012
 
 接受时间：2026-10-13T00:19:37Z。执行者：Codex；任务指定模型 gpt-6.1-sol，运行时模型标识未由工具暴露，记为 unknown。协调者：OpenCode；复核：OpenCode/GPT，由协调者安排，执行者未收到结论。本次唯一执行会话为 `term_9ffa1a10-8258-44fd-b0da-4a4c2ce4eabb`，任务 `task_d2f9876b2982`，dispatch `ctx_23e0f436007c`，Orca run `run_35c5aa1c867b`。
 
@@ -168,3 +168,17 @@ W2交review时严格分开：数值/存档与已列自然动作实际通过；�
 筛选证据：[P3 online](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P3/online/)、[30分钟](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P3/thirty-minute/)、[文件占用](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P3/file-lock/)、[只读失败](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P3/read-only/)、[交接/完整索引](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P3/handoff/)。本次有限10PNG入Git，其余raw保留；逐文件原件/脱敏副本hash与映射均列明。末次ZIP/13成员/SHA256SUMS/138327757字节/PS1=0及普通身份复查FINAL_PACKAGE_IDENTITY_OK。
 
 当前可交review的是以上实际执行范围及只读fail，不能写全部完成。协调者下一步独立核对只读前后byte差异并确定后续W3/W4范围，24h到期后安排真实回访；执行者不修产品、不merge、不关闭Issue、不发布。W2检查点推送f3703f4、维修重置763dad6、救助9384d8b；本节W3提交和push的实际SHA由最终终端交接给出。作者仍为协调者批准的一次性Codex/codex@localhost，未设置持久作者配置，push -u按批准方式登记upstream。
+
+## W3 用户批准继续后的隔离故障补测
+
+协调者在只读 FAIL 留存后明确要求继续独立可达项目；上节停止点是已结束的历史状态，不再代表当前执行状态。只读失败及前后 backup 字节保持原结论，没有重试刷成通过。续轮接受时间2026-10-13T10:23:34.2014013Z，Codex / gpt-6.1-sol（任务指定，运行时模型未暴露）、YONG / Yong\\game-test / session1 / 普通交互桌面；完整外层ZIP与13成员、13行SHA256SUMS、零ps1、字节数预检再次PRECHECK_OK。证据根仍为用户批准的D:\\EF-Windows-20261012偏差，身份/包/argv/独立目录均满足启动门槛。
+
+| 隔离故障 | 实际 Windows 结果 | PID / ExitCode / wall秒 | 限制 |
+| --- | --- | --- | --- |
+| 主档1字节坏JSON，完整backup | pass：READY60/rev5/anchor1791876823602匹配原backup；离线补10335秒，再在线60；末10455/rev10/anchor1791887219046，checksum/末EXIT一致 | 13064 / 0 / 61.6340145 | 空白自然种子的恢复，只验证该业务状态 |
+| 主、backup均1字节坏JSON | pass（拒绝及原字节）：真实GUI“No valid save. Files preserved; no automatic reset.”，两文件前后相同；tick0/rev0只是阻断占位界面，没有覆盖新档 | 38640 / -1 / 180.1145843 | 阻断未自动退出；采集器180秒超时强退，正常退出/EXIT未验证，原始result=failed保持 |
+| schema999且UTF8(payload) checksum正确 | pass（拒绝及原字节）：真实GUI“Unsupported save version. Original files preserved.”，两文件前后相同 | 29228 / -1 / 180.1307581 | 同样保留采集器超时强退；不冒称60秒正常运行通过 |
+
+这是授权隔离档的构造故障输入与真实Windows GUI观察，未把注入本身算作自然活动通过。双损坏和未来版本的两个result.json采集失败不能被状态核对覆盖；每项的fault-state-check.json分别记录拒绝/字节保护通过与收尾失败。恢复窗口实际tick60→10405→10415刷新，末save/backup与原输入、日志、字符码和故障前后hash封存。原始ZIP留在D证据根，筛选证据位于[evidence/resume-88cc3e0bb096414fadc15689867c3657](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/)。
+
+作者仍为Codex / codex@localhost，按协调者批准的一次性git -c参数提交，未改全局或仓库持久作者配置。W3导入导出、强退恢复及跨版本仍待后续真实运行；W4未开始，W2合规巡查重跑未开始。24h种子保持关闭，最早2026-10-14T06:10:45.8376034Z回访；跨OS、满盘、挂起仍blocked，W5不执行。

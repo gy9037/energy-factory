@@ -1,0 +1,62 @@
+﻿{
+    "stage":  "P3",
+    "case":  "backup-recovery",
+    "phase":  "recovery-sixty",
+    "source_sha":  "b50ae2e53b77060c9d669538fe1b65df0f645e9b",
+    "report_sha":  "633812fd239f6f7381f15c4232d52b19d889764e",
+    "zip_sha":  "8eeb5e9489eb13029588851accc572aacbab05951be2da4cb2155ff42b687036",
+    "exe_sha":  "5543ab4b6fb453c5dbe7f4effa0aad7f1cc06d73c12e8436adfc9fb266ac34ee",
+    "pck_sha":  "d608ba881d9c4b6d195ad1b435ddccedf183183ff63f33fd67b7012522bce75c",
+    "save":  "D:\\EF-Windows-20261012\\P3\\backup-recovery-46e68dc0d23249bdb551de587e71b836\\save",
+    "arguments":  "\"--log-file\" \"D:\\EF-Windows-20261012\\P3\\backup-recovery-46e68dc0d23249bdb551de587e71b836\\evidence\\recovery-sixty-engine.log\" \"--\" \"--verification-dir=D:\\EF-Windows-20261012\\P3\\backup-recovery-46e68dc0d23249bdb551de587e71b836\\save\" \"--verification-seconds=60\"",
+    "fixture":  false,
+    "manual":  false,
+    "requestedSeconds":  60,
+    "utcStart":  "2026-10-13T10:25:57.5974428Z",
+    "utcEnd":  "2026-10-13T10:26:59.3250254Z",
+    "wallSeconds":  61.6340145,
+    "exitCode":  0,
+    "pid":  13064,
+    "result":  "process-complete-awaiting-state-check",
+    "scriptFileExecuted":  false,
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  {
+                      "kind":  "user-approved-evidence-root",
+                      "runbookRoot":  "%TEMP%\\EF-Windows-20261012",
+                      "actualRoot":  "D:\\EF-Windows-20261012",
+                      "approved":  true,
+                      "source":  "coordinator task dispatch ctx_23e0f436007c states already user approved"
+                  },
+    "executor":  "Codex",
+    "model":  "gpt-6.1-sol (task-assigned; runtime model not exposed)",
+    "runtimeModel":  "unknown",
+    "session":  "term_9ffa1a10-8258-44fd-b0da-4a4c2ce4eabb",
+    "taskId":  "user-direct-W3W4-resume-20261013",
+    "dispatchId":  "not-applicable: original dispatch settled",
+    "branch":  "windows/acceptance-20261012",
+    "base":  "bdd5db04ab7ec6757ebb905c8e78913f7e33b8dc",
+    "acceptedUtc":  "2026-10-13T10:23:34.2014013Z",
+    "processStartUtc":  "2026-10-13T10:25:57.6417013Z",
+    "processExitUtc":  "2026-10-13T10:26:59.2757158Z",
+    "monotonicObservedSeconds":  61.6819457,
+    "saveFiles":  [
+                      {
+                          "name":  "backup.json",
+                          "bytes":  1296,
+                          "lastWriteUtc":  "2026-10-13T10:26:59.0577649Z",
+                          "sha256":  "42b466de6bb327524260978234c92037775058f98d6051d10886097c9b38906b"
+                      },
+                      {
+                          "name":  "save.json",
+                          "bytes":  1297,
+                          "lastWriteUtc":  "2026-10-13T10:26:59.0480656Z",
+                          "sha256":  "f5c338c3fe50588ef35c9c2620607842e5125b9c638f79b85aed06dc967886a2"
+                      },
+                      {
+                          "name":  "viewport.png",
+                          "bytes":  94359,
+                          "lastWriteUtc":  "2026-10-13T10:26:57.0938241Z",
+                          "sha256":  "dbe5853ff72882fb0d651e847586d9fd6f6ef6c9fdeb3af5019ce8d79733ecdf"
+                      }
+                  ]
+}
