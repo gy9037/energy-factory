@@ -1,0 +1,151 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M1 Max
+
+P5_READY ticks=0 revision=1 anchor_ms=1791910646388 report={}
+P5_THEME mode=day pref=day at=00:57:26
+E1FIXTURE {"checkpoint":true,"desc":{"game.core.coins":50000000,"game.core.research":5000000},"revision":2,"save_sha":"497f7b60e01978821582f1fade240ae163521de113f30270ad8d1307c6121c7c","ticks":0}
+E1FIXTURE {"checkpoint":true,"desc":{"g1@A3":"normal_expired dur 0","g1@D3":"heat_broken dur 0 heat 70000","g1@F4":"normal_expired dur 0","g2@C1":"heat 70000"},"revision":16,"save_sha":"c8580ebc94f01a4ff516e897926859a53ed159054d8286398627140a52abaf6a","ticks":0}
+E1STEP {"alert_text":"热损坏：D3 基础机组 · 须手动确认维修\n超温：C1 高载机组 · 耐久快速下降\n超温：D3 基础机组 · 残热超温\n另有 1 项","alert_title":"△ 热损坏","cells":[{"damage":"none","dur":300,"heat":0,"id":1,"kind":"seller","label":"","paused":false,"tl":"","x":0,"y":0},{"damage":"none","dur":300,"heat":0,"id":2,"kind":"g1","label":"暂停","paused":true,"tl":"paused","x":1,"y":0},{"damage":"none","dur":278,"heat":98000,"id":3,"kind":"g2","label":"超温","paused":false,"tl":"","x":2,"y":0},{"damage":"none","dur":300,"heat":0,"id":4,"kind":"cooler","label":"","paused":false,"tl":"","x":1,"y":1},{"damage":"none","dur":300,"heat":0,"id":5,"kind":"battery","label":"","paused":false,"tl":"","x":3,"y":0},{"damage":"none","dur":300,"heat":0,"id":6,"kind":"lab","label":"","paused":false,"tl":"","x":4,"y":0},{"damage":"normal_expired","dur":0,"heat":0,"id":7,"kind":"g1","label":"维修中","paused":true,"tl":"repairing","x":0,"y":2},{"damage":"heat_broken","dur":0,"heat":70000,"id":8,"kind":"g1","label":"热损坏","paused":false,"tl":"heat_broken","x":3,"y":2},{"damage":"normal_expired","dur":0,"heat":0,"id":9,"kind":"g1","label":"已耗尽","paused":false,"tl":"expired","x":5,"y":3}],"coins":48454000,"confirm_title":"Please Confirm...","confirm_visible":false,"detail":"未选择设备 · 点击地图上的设备查看详情","event_id":16,"field":0,"focus":"","halted":false,"hover":"","mode_label":"选择建筑类型后点击空格建造；点击设备查看详情","page":"field","rep":"","repairs":{"7":{"field":0,"hot":false,"left":3,"paused":false}},"revision":19,"risk":"","selected":-1,"state":"","step":"S0_states","ticks":2}
+E1CHK PASS states_present { "A1": ["", ""], "B1": ["暂停", "paused"], "C1": ["超温", ""], "B2": ["", ""], "D1": ["", ""], "E1": ["", ""], "A3": ["维修中", "repairing"], "D3": ["热损坏", "heat_broken"], "F4": ["已耗尽", "expired"] }
+E1CHK PASS day_theme_applied day
+E1WM mouse_entered steps=1 real=(1099.0, 702.0)
+E1SHOT e1_06_day_region
+E1SHOT e1_06_day_field
+E1CHK PASS day_render_bg_matches_theme ["#e7edf3", "#e7edf3"]
+E1SHOT e1_06_day_focus_button
+E1SHOT e1_06_day_ops
+E1SHOT e1_06_day_ground_ref
+E1SHOT e1_06_day_build_hint
+E1L2 day 3.46 L2:valid border/gap ground (A, all valid cells, rendered worst) · 3808 条剖面 · 14 格
+E1L2 day 3.95 L2:valid border/valid fill (A, all valid cells, rendered worst) · 3808 条剖面
+E1L2 day 3.78 L2:target ok frame/gap ground (hover E2, rendered) · 2px 吸附框；上边被预览图标覆盖，取左/右/下
+E1L2 day 4.17 L2:target ok frame/valid fill (hover E2, rendered) · 
+E1L2 day 3.82 L2:accent vs every valid-fill pixel (A) · 83202 px · 51 种颜色
+E1L2 day 3.33 L2:accent vs every ground-texture pixel (A, no build mode) · 89145 px · 57 种颜色
+E1SHOT e1_06_day_build_bad
+E1SHOT e1_06_day_build_nofocus
+E1CHK PASS day_build_focus_target_C2 ["g1", "Cell_2_1"]
+E1SHOT e1_06_day_build_focus
+E1L2 day 3.48 L2:selected border/gap ground (D3 in build mode, rendered) · 2px 选中边；上/下边有图标与状态药丸，取左/右
+E1L2 day 4.79 L2:selected border/sel_bg (D3 in build mode, rendered) · 
+E1L2 day 4.13 L2:target ok frame/valid fill (keyboard focus C2, rendered) · 外侧由焦点环覆盖，见 ring 项；内侧像素被预览图标/虚线环斑点改写的剖面单列跳过：{"focus ring texture inside the cell (inside pixel changed vs no-focus render)":8,"preview icon (inside pixel changed vs no-focus render)":4}
+E1L2 day 3.73 L2:focus ring/adjacent gap, ground, valid fill (C2, rendered) · 41 相邻像素（虚线端与边缘）；环替换的地面/格间像素 最低 3.01
+E1FAINT day 3.09 faint:focus ring/neighbour faint frame line in dash gaps (C2, rendered) · 3 相邻像素；最不利 {"cell":"C1","next_to":"#a5b7a1","px":[388,295],"ring":"#315e9a"}（相邻格 d=1 普通淡格线，经虚线间隙露出）；按普通淡格线归 faint/aux，不计阈值，交 PM 裁定
+E1OBS day 1.24 obs:focus ring/neighbour building content (C2 ring vs A1,B1,C1,D1,E1,B2,A3,D3,F4) · 55 相邻像素；最不利 {"cell":"C1","next_to":"#975f21","px":[423,292],"ring":"#315e9a"}；环覆盖的相邻设备内容像素 {"#bcc8b6":67,"#c8d2c3":2,"#e6ebe6":1,"#f6f8f9":2,"#f7f9fa":1,"#f9fafc":27}，其中文字/图标墨色像素 0
+E1CHK PASS day_build_mode_left 
+E1CHK PASS day_move_mode_B2 [4, 4, 4]
+E1SHOT e1_06_day_move_hint
+E1L2 day 3.46 L2:valid border/gap ground (move mode, rendered worst) · 4080 条剖面 · 15 格
+E1L2 day 3.95 L2:valid border/valid fill (move mode, rendered worst) · 
+E1L2 day 3.48 L2:selected border/gap ground (moved B2, rendered) · 被移动设备所在格（选中）紧邻有效格
+E1L2 day 4.79 L2:selected border/sel_bg (moved B2, rendered) · 
+E1CHK PASS day_move_mode_left -1
+E1CHK PASS day_dialog_open 确认热损坏维修
+E1SHOT e1_06_day_dialog
+E1SHOT e1_06_day_motion_on_phaseA
+E1SHOT e1_06_day_motion_on_phaseB
+E1SHOT e1_06_day_motion_off
+E1CHK PASS day_halted 尚未保存：Injected write failure.
+E1SHOT e1_06_day_halted
+E1CHK PASS day_retry_ok 已保存 revision 21
+E1CHK PASS day_after_retry_card_follows_rule { "open": false, "wanted": false, "queued": 0, "report": { "kind": "offline", "elapsed_ms": 408, "accepted_ms": 408, "cap": 28800, "capped": false, "clock_backwards": false, "tick_from": 2, "event_from": 17, &"processed_seconds": 0, &"bankrupt": false, &"tick_to": 2, &"coins_delta": 0, &"research_delta": 0, &"event_to": 17 } }
+E1CARD day_after_retry {"open":false,"queued":0,"report":{"accepted_ms":408,"bankrupt":false,"cap":28800,"capped":false,"clock_backwards":false,"coins_delta":0,"elapsed_ms":408,"event_from":17,"event_to":17,"kind":"offline","processed_seconds":0,"research_delta":0,"tick_from":2,"tick_to":2},"wanted":false}
+E1CHK PASS day_card_clock_back_open { "open": true, "report": { "kind": "offline", "elapsed_ms": 0, "accepted_ms": 0, "cap": 28800, "capped": false, "clock_backwards": true, "tick_from": 2, "event_from": 17, &"processed_seconds": 0, &"bankrupt": false, &"tick_to": 2, &"coins_delta": 0, &"research_delta": 0, &"event_to": 17 }, "halted": false }
+E1SHOT e1_06_day_result_card
+E1CHK PASS day_clock_back_card_closed_no_save_change { "closed": true, "unchanged": true, "lines": { "main": "实际处理 0 秒 · 本次上限 8 小时", "coins": "金币变化 0.00", "research": "研究点变化 0.00", "notes": "系统时间早于上次保存，本次未补算", "risk": "当前最高风险 · 热损坏：场地A D3 基础机组 须手动确认维修。（另有 3 项）" } }
+E1CHK PASS day_clock_back_card_follows_rule { "open": true, "wanted": true, "queued": 1, "report": { "kind": "offline", "elapsed_ms": 0, "accepted_ms": 0, "cap": 28800, "capped": false, "clock_backwards": true, "tick_from": 2, "event_from": 17, &"processed_seconds": 0, &"bankrupt": false, &"tick_to": 2, &"coins_delta": 0, &"research_delta": 0, &"event_to": 17 } }
+E1CARD day_clock_back {"closed":true,"lines":{"coins":"金币变化 0.00","main":"实际处理 0 秒 · 本次上限 8 小时","notes":"系统时间早于上次保存，本次未补算","research":"研究点变化 0.00","risk":"当前最高风险 · 热损坏：场地A D3 基础机组 须手动确认维修。（另有 3 项）"},"open":true,"queued":1,"report":{"accepted_ms":0,"bankrupt":false,"cap":28800,"capped":false,"clock_backwards":true,"coins_delta":0,"elapsed_ms":0,"event_from":17,"event_to":17,"kind":"offline","processed_seconds":0,"research_delta":0,"tick_from":2,"tick_to":2},"unchanged":true,"wanted":true}
+E1SHOT e1_06_day_icons
+P5_THEME mode=night pref=night at=00:57:29
+E1CHK PASS night_theme_applied night
+E1SHOT e1_06_night_region
+E1SHOT e1_06_night_field
+E1CHK PASS night_render_bg_matches_theme ["#191e25", "#191e25"]
+E1SHOT e1_06_night_focus_button
+E1SHOT e1_06_night_ops
+E1SHOT e1_06_night_ground_ref
+E1SHOT e1_06_night_build_hint
+E1L2 night 4.33 L2:valid border/gap ground (A, all valid cells, rendered worst) · 3536 条剖面 · 13 格
+E1L2 night 4.61 L2:valid border/valid fill (A, all valid cells, rendered worst) · 3536 条剖面
+E1L2 night 4.97 L2:target ok frame/gap ground (hover E2, rendered) · 2px 吸附框；上边被预览图标覆盖，取左/右/下
+E1L2 night 5.03 L2:target ok frame/valid fill (hover E2, rendered) · 
+E1L2 night 4.54 L2:accent vs every valid-fill pixel (A) · 77259 px · 40 种颜色
+E1L2 night 4.29 L2:accent vs every ground-texture pixel (A, no build mode) · 83202 px · 49 种颜色
+E1SHOT e1_06_night_build_bad
+E1SHOT e1_06_night_build_nofocus
+E1CHK PASS night_build_focus_target_C2 ["g1", "Cell_2_1"]
+E1SHOT e1_06_night_build_focus
+E1L2 night 4.43 L2:selected border/gap ground (D3 in build mode, rendered) · 2px 选中边；上/下边有图标与状态药丸，取左/右
+E1L2 night 5.07 L2:selected border/sel_bg (D3 in build mode, rendered) · 
+E1L2 night 4.95 L2:target ok frame/valid fill (keyboard focus C2, rendered) · 外侧由焦点环覆盖，见 ring 项；内侧像素被预览图标/虚线环斑点改写的剖面单列跳过：{"focus ring texture inside the cell (inside pixel changed vs no-focus render)":8,"preview icon (inside pixel changed vs no-focus render)":4}
+E1L2 night 4.81 L2:focus ring/adjacent gap, ground, valid fill (C2, rendered) · 37 相邻像素（虚线端与边缘）；环替换的地面/格间像素 最低 1.19
+E1FAINT night 2.98 faint:focus ring/neighbour faint frame line in dash gaps (C2, rendered) · 3 相邻像素；最不利 {"cell":"C1","next_to":"#55646b","px":[388,295],"ring":"#91b7ed"}（相邻格 d=1 普通淡格线，经虚线间隙露出）；按普通淡格线归 faint/aux，不计阈值，交 PM 裁定
+E1OBS night 1.00 obs:focus ring/neighbour building content (C2 ring vs A1,B1,C1,D1,E1,B2,F2,A3,D3,F4) · 54 相邻像素；最不利 {"cell":"C1","next_to":"#d9ad6e","px":[423,292],"ring":"#91b7ed"}；环覆盖的相邻设备内容像素 {"#222932":27,"#222a33":1,"#232a33":2,"#283139":1,"#313e45":2,"#35434a":66}，其中文字/图标墨色像素 0
+E1CHK PASS night_build_mode_left 
+E1CHK PASS night_move_mode_B2 [4, 4, 4]
+E1SHOT e1_06_night_move_hint
+E1L2 night 4.33 L2:valid border/gap ground (move mode, rendered worst) · 3808 条剖面 · 14 格
+E1L2 night 4.61 L2:valid border/valid fill (move mode, rendered worst) · 
+E1L2 night 4.43 L2:selected border/gap ground (moved B2, rendered) · 被移动设备所在格（选中）紧邻有效格
+E1L2 night 5.07 L2:selected border/sel_bg (moved B2, rendered) · 
+E1CHK PASS night_move_mode_left -1
+E1CHK PASS night_dialog_open 确认热损坏维修
+E1SHOT e1_06_night_dialog
+E1SHOT e1_06_night_motion_on_phaseA
+E1SHOT e1_06_night_motion_on_phaseB
+E1SHOT e1_06_night_motion_off
+E1CHK PASS night_halted 尚未保存：Injected write failure.
+E1SHOT e1_06_night_halted
+E1CHK PASS night_retry_ok 已保存 revision 24
+E1CHK PASS night_after_retry_card_closed_no_save_change { "closed": true, "unchanged": true, "lines": { "main": "实际处理 2 秒 · 本次上限 8 小时", "coins": "金币变化 -16.00", "research": "研究点变化 +0.40", "risk": "当前最高风险 · 热损坏：场地A D3 基础机组 须手动确认维修。（另有 2 项）" } }
+E1CHK PASS night_after_retry_card_follows_rule { "open": true, "wanted": true, "queued": 1, "report": { "kind": "offline", "elapsed_ms": 2083, "accepted_ms": 2083, "cap": 28800, "capped": false, "clock_backwards": false, "tick_from": 2, "event_from": 18, &"processed_seconds": 2, &"bankrupt": false, &"tick_to": 4, &"coins_delta": -16000, &"research_delta": 400, &"event_to": 19 } }
+E1CARD night_after_retry {"closed":true,"lines":{"coins":"金币变化 -16.00","main":"实际处理 2 秒 · 本次上限 8 小时","research":"研究点变化 +0.40","risk":"当前最高风险 · 热损坏：场地A D3 基础机组 须手动确认维修。（另有 2 项）"},"open":true,"queued":1,"report":{"accepted_ms":2083,"bankrupt":false,"cap":28800,"capped":false,"clock_backwards":false,"coins_delta":-16000,"elapsed_ms":2083,"event_from":18,"event_to":19,"kind":"offline","processed_seconds":2,"research_delta":400,"tick_from":2,"tick_to":4},"unchanged":true,"wanted":true}
+E1CHK PASS night_card_clock_back_open { "open": true, "report": { "kind": "offline", "elapsed_ms": 0, "accepted_ms": 0, "cap": 28800, "capped": false, "clock_backwards": true, "tick_from": 4, "event_from": 19, &"processed_seconds": 0, &"bankrupt": false, &"tick_to": 4, &"coins_delta": 0, &"research_delta": 0, &"event_to": 19 }, "halted": false }
+E1SHOT e1_06_night_result_card
+E1CHK PASS night_clock_back_card_closed_no_save_change { "closed": true, "unchanged": true, "lines": { "main": "实际处理 0 秒 · 本次上限 8 小时", "coins": "金币变化 0.00", "research": "研究点变化 0.00", "notes": "系统时间早于上次保存，本次未补算", "risk": "当前最高风险 · 热损坏：场地A D3 基础机组 须手动确认维修。（另有 2 项）" } }
+E1CHK PASS night_clock_back_card_follows_rule { "open": true, "wanted": true, "queued": 1, "report": { "kind": "offline", "elapsed_ms": 0, "accepted_ms": 0, "cap": 28800, "capped": false, "clock_backwards": true, "tick_from": 4, "event_from": 19, &"processed_seconds": 0, &"bankrupt": false, &"tick_to": 4, &"coins_delta": 0, &"research_delta": 0, &"event_to": 19 } }
+E1CARD night_clock_back {"closed":true,"lines":{"coins":"金币变化 0.00","main":"实际处理 0 秒 · 本次上限 8 小时","notes":"系统时间早于上次保存，本次未补算","research":"研究点变化 0.00","risk":"当前最高风险 · 热损坏：场地A D3 基础机组 须手动确认维修。（另有 2 项）"},"open":true,"queued":1,"report":{"accepted_ms":0,"bankrupt":false,"cap":28800,"capped":false,"clock_backwards":true,"coins_delta":0,"elapsed_ms":0,"event_from":19,"event_to":19,"kind":"offline","processed_seconds":0,"research_delta":0,"tick_from":4,"tick_to":4},"unchanged":true,"wanted":true}
+E1SHOT e1_06_night_icons
+E1FIXTURE {"active_b":true,"commands":[{"action":"research","kind":"field_b"},{"action":"activate","field":1}],"eligible_b":true,"event_id":21,"halted":false,"revision":27}
+E1CHK PASS fieldB_active { "commands": [{ "action": "research", "kind": "field_b" }, { "action": "activate", "field": 1 }], "eligible_b": true, "active_b": true, "revision": 27, "event_id": 21, "halted": false }
+P5_THEME mode=day pref=day at=00:57:31
+E1SHOT e1_06_day_fieldB_ground_ref
+E1L2 day 3.33 L2:accent vs every ground-texture pixel (B, no build mode) · 190176 px · 57 种颜色
+E1SHOT e1_06_day_fieldB_build
+E1L2 day 3.46 L2:valid border/gap ground (B, all valid cells, rendered worst) · 8704 条剖面 · 32 格
+E1L2 day 3.94 L2:valid border/valid fill (B, all valid cells, rendered worst) · 
+E1L2 day 3.82 L2:accent vs every valid-fill pixel (B) · 190176 px · 54 种颜色
+P5_THEME mode=night pref=night at=00:57:31
+E1SHOT e1_06_night_fieldB_ground_ref
+E1L2 night 4.29 L2:accent vs every ground-texture pixel (B, no build mode) · 190176 px · 50 种颜色
+E1SHOT e1_06_night_fieldB_build
+E1L2 night 4.33 L2:valid border/gap ground (B, all valid cells, rendered worst) · 8704 条剖面 · 32 格
+E1L2 night 4.61 L2:valid border/valid fill (B, all valid cells, rendered worst) · 
+E1L2 night 4.54 L2:accent vs every valid-fill pixel (B) · 190176 px · 43 种颜色
+E1SUM day {"disabled":[["live:@Button@15",3.68],["live:@Button@56",4.72],["theme:Button.disabled",4.72],["theme:PrimaryButton.disabled",3.68],["theme:SmallButton.disabled/bg",4.27]],"faint_aux":[["faint:focus ring/neighbour faint frame line in dash gaps (C2, rendered)",3.09],["faint:Button.normal border/cell",1.28],["faint:PanelContainer border/bg",1.16],["aux:Button.hover border/bg",5.19],["faint:grid line",1.23],["faint:anchor cross",1.44],["aux:hover border",2.66],["aux:hover fill/ground",1.16],["aux:motion ring warning a=0.30",1.44],["aux:motion ring accent a=0.30",1.43],["aux:motion ring warning a=0.75",2.67],["aux:motion ring accent a=0.75",2.63],["aux:motion ring warning a=0.90",3.31],["aux:motion ring accent a=0.90",3.26]],"key_fail":[],"known_l1":["theme:MutedLabel/InfoCard"],"observations":[["obs:focus ring/neighbour building content (C2 ring vs A1,B1,C1,D1,E1,B2,A3,D3,F4)",1.24,"55 相邻像素；最不利 {\"cell\":\"C1\",\"next_to\":\"#975f21\",\"px\":[423,292],\"ring\":\"#315e9a\"}；环覆盖的相邻设备内容像素 {\"#bcc8b6\":67,\"#c8d2c3\":2,\"#e6ebe6\":1,\"#f6f8f9\":2,\"#f7f9fa\":1,\"#f9fafc\":27}，其中文字/图标墨色像素 0"]],"pairs":142,"text_fail":[["theme:MutedLabel/InfoCard",3.98,"#64726d","#dbe6f1",[]]]}
+E1CHK PASS day_text_contrast_except_known_L1 { "fail": [["theme:MutedLabel/InfoCard", 3.98, "#64726d", "#dbe6f1", []]], "known_l1": ["theme:MutedLabel/InfoCard"], "new": [], "live": [] }
+E1CHK PASS day_key_state_contrast []
+E1CHK PASS day_motion_on_off_keeps_state { &"pulsing": ["Cell_2_0", "Cell_0_2"], &"motion_on_anim_advances": true, &"alpha_phaseA": { "hot": 0.3, "repair": 0.693 }, &"alpha_phaseB": { "hot": 0.9, "repair": 0.843 }, &"motion_off_anim_frozen": true, &"static_alpha": 0.75, &"cells": { "Cell_2_0": { "A": { "diff_in_ring_band": 417, "diff_outside_band": 0 }, "B": { "diff_in_ring_band": 406, "diff_outside_band": 0 }, &"pill_identical": true, &"label": "超温", &"tl": "", &"hot": true }, "Cell_0_2": { "A": { "diff_in_ring_band": 381, "diff_outside_band": 0 }, "B": { "diff_in_ring_band": 392, "diff_outside_band": 0 }, &"pill_identical": true, &"label": "维修中", &"tl": "repairing", &"hot": false } } }
+E1CHK PASS day_icons_have_strong_pixels []
+E1CHK PASS day_F5_theme_pairs_ge3 { "key:valid build border/fill": 4.17, "key:valid build border/ground": 3.78, "key:target ok frame/valid fill": 4.17, "key:target ok frame/ground": 3.78, "key:selected border/sel_bg": 4.85, "key:selected border/ground": 3.78, "key:map focus ring/ground": 3.78, "key:map focus ring/sel_bg": 4.86, "key:map focus ring/valid fill": 4.18 }
+E1CHK PASS day_F5_L2_rendered_worst_ge3 { "rows": 18, "fail": [], "min": 3.33 }
+E1CHK PASS day_F5_stroke_opaque_uniform { "profiles": 17268, "bad": [] }
+E1CHK PASS day_F5_focus_ring_found { "core": 363, "adjacent": 41, "d": [-4, -1], "inner_specks": 50 }
+E1CHK PASS day_focus_ring_hides_no_neighbour_ink { "covered_by_class": { "building content: other": 70, "building content: status pill background": 30, "gap / ground / fill / faint frame line": 255, "accent-like (a neighbour\'s frame stroke)": 8 }, "content_colours": { "#bcc8b6": 67, "#f9fafc": 27, "#f7f9fa": 1, "#c8d2c3": 2, "#f6f8f9": 2, "#e6ebe6": 1 }, "ink": 0 }
+E1CHK PASS day_F5_focus_ok_frame_sampled { "profiles": 260, "skipped": { "focus ring texture inside the cell (inside pixel changed vs no-focus render)": 8, "preview icon (inside pixel changed vs no-focus render)": 4 }, "examples": [{ "at": ["C2", "left", 36, 372, 333], "now": "#93aab8", "no_focus": "#c5d1c8", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }, { "at": ["C2", "left", 37, 372, 334], "now": "#becbc6", "no_focus": "#c5d1c8", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }, { "at": ["C2", "right", 36, 461, 333], "now": "#92a9b8", "no_focus": "#c5d1c8", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }, { "at": ["C2", "right", 37, 461, 334], "now": "#becbc6", "no_focus": "#c5d1c8", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }, { "at": ["C2", "top", 33, 402, 300], "now": "#6d8cac", "no_focus": "#c5d1c8", "why": "preview icon (inside pixel changed vs no-focus render)" }, { "at": ["C2", "top", 34, 403, 300], "now": "#acbdc0", "no_focus": "#c5d1c8", "why": "preview icon (inside pixel changed vs no-focus render)" }, { "at": ["C2", "top", 62, 431, 300], "now": "#6d8cac", "no_focus": "#c5d1c8", "why": "preview icon (inside pixel changed vs no-focus render)" }, { "at": ["C2", "top", 63, 432, 300], "now": "#acbdc0", "no_focus": "#c5d1c8", "why": "preview icon (inside pixel changed vs no-focus render)" }, { "at": ["C2", "bottom", 33, 402, 365], "now": "#6c8cac", "no_focus": "#c5d1c8", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }, { "at": ["C2", "bottom", 34, 403, 365], "now": "#acbdc0", "no_focus": "#c5d1c8", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }, { "at": ["C2", "bottom", 62, 431, 365], "now": "#6c8cac", "no_focus": "#c5d1c8", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }, { "at": ["C2", "bottom", 63, 432, 365], "now": "#acbdc0", "no_focus": "#c5d1c8", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }] }
+E1CHK PASS day_F5_fieldB_all_cells_sampled { "valid": 32, "empty": 32, "sampled": 32, "skipped": {  } }
+E1CHK PASS day_decor_outside_buildable [{ "where": "A", "decor_visible": [["Decor_vegetation-grove", [34.0, 141.604568481445, 113.0, 83.9428558349609]], ["Decor_rock-cluster-a", [34.0, 283.610412597656, 113.0, 85.8799896240234]], ["Decor_vegetation-shrubs", [34.0, 432.742492675781, 113.0, 52.96875]], ["Decor_vegetation-tree", [216.351303100586, 106.0, 86.7391510009766, 95.0]], ["Decor_rock-cluster-b", [414.233337402344, 106.0, 126.666687011719, 95.0]], ["@TextureRect@19", [238.720001220703, 524.453125, 179.399993896484, 84.09375]], ["Decor_rock-cluster-c", [453.4736328125, 519.0, 116.590942382812, 95.0]], ["@TextureRect@20", [615.134765625, 519.0, 86.7391357421875, 95.0]], ["Decor_river-bank", [765.0, 100.0, 111.0, 520.0]]], "inside_buildable": [] }, { "where": "B", "decor_visible": [["Decor_vegetation-grove", [34.0, 141.604568481445, 113.0, 83.9428558349609]], ["Decor_rock-cluster-a", [34.0, 283.610412597656, 113.0, 85.8799896240234]], ["Decor_vegetation-shrubs", [34.0, 432.742492675781, 113.0, 52.96875]], ["Decor_river-bank", [765.0, 100.0, 111.0, 520.0]], ["Decor_center-rock-soil-2x2", [377.0, 303.0, 176.0, 132.0]]], "inside_buildable": [] }]
+E1SUM night {"disabled":[["live:@Button@15",4.04],["live:@Button@56",5.91],["theme:Button.disabled",5.91],["theme:PrimaryButton.disabled",4.04],["theme:SmallButton.disabled/bg",7.52]],"faint_aux":[["faint:focus ring/neighbour faint frame line in dash gaps (C2, rendered)",2.98],["faint:Button.normal border/cell",1.46],["faint:PanelContainer border/bg",1.86],["aux:Button.hover border/bg",5.19],["faint:grid line",1.67],["faint:anchor cross",1.35],["aux:hover border",3.33],["aux:hover fill/ground",1.02],["aux:motion ring warning a=0.30",1.82],["aux:motion ring accent a=0.30",1.72],["aux:motion ring warning a=0.75",4.04],["aux:motion ring accent a=0.75",3.53],["aux:motion ring warning a=0.90",5.08],["aux:motion ring accent a=0.90",4.35]],"key_fail":[],"known_l1":["theme:MutedLabel/InfoCard"],"observations":[["obs:focus ring/neighbour building content (C2 ring vs A1,B1,C1,D1,E1,B2,F2,A3,D3,F4)",1.0,"54 相邻像素；最不利 {\"cell\":\"C1\",\"next_to\":\"#d9ad6e\",\"px\":[423,292],\"ring\":\"#91b7ed\"}；环覆盖的相邻设备内容像素 {\"#222932\":27,\"#222a33\":1,\"#232a33\":2,\"#283139\":1,\"#313e45\":2,\"#35434a\":66}，其中文字/图标墨色像素 0"]],"pairs":142,"text_fail":[]}
+E1CHK PASS night_text_contrast_except_known_L1 { "fail": [], "known_l1": ["theme:MutedLabel/InfoCard"], "new": [], "live": [] }
+E1CHK PASS night_key_state_contrast []
+E1CHK PASS night_motion_on_off_keeps_state { &"pulsing": ["Cell_2_0", "Cell_0_2"], &"motion_on_anim_advances": true, &"alpha_phaseA": { "hot": 0.3, "repair": 0.693 }, &"alpha_phaseB": { "hot": 0.9, "repair": 0.843 }, &"motion_off_anim_frozen": true, &"static_alpha": 0.75, &"cells": { "Cell_2_0": { "A": { "diff_in_ring_band": 416, "diff_outside_band": 0 }, "B": { "diff_in_ring_band": 407, "diff_outside_band": 0 }, &"pill_identical": true, &"label": "超温", &"tl": "", &"hot": true }, "Cell_0_2": { "A": { "diff_in_ring_band": 392, "diff_outside_band": 0 }, "B": { "diff_in_ring_band": 394, "diff_outside_band": 0 }, &"pill_identical": true, &"label": "维修中", &"tl": "repairing", &"hot": false } } }
+E1CHK PASS night_icons_have_strong_pixels []
+E1CHK PASS night_F5_theme_pairs_ge3 { "key:valid build border/fill": 5.04, "key:valid build border/ground": 4.97, "key:target ok frame/valid fill": 5.04, "key:target ok frame/ground": 4.97, "key:selected border/sel_bg": 5.14, "key:selected border/ground": 4.97, "key:map focus ring/ground": 4.96, "key:map focus ring/sel_bg": 5.14, "key:map focus ring/valid fill": 5.03 }
+E1CHK PASS night_F5_L2_rendered_worst_ge3 { "rows": 18, "fail": [], "min": 4.29 }
+E1CHK PASS night_F5_stroke_opaque_uniform { "profiles": 16724, "bad": [] }
+E1CHK PASS night_F5_focus_ring_found { "core": 358, "adjacent": 37, "d": [-4, -1], "inner_specks": 50 }
+E1CHK PASS night_focus_ring_hides_no_neighbour_ink { "covered_by_class": { "building content: other": 69, "building content: status pill background": 30, "gap / ground / fill / faint frame line": 255, "accent-like (a neighbour\'s frame stroke)": 4 }, "content_colours": { "#35434a": 66, "#222932": 27, "#222a33": 1, "#313e45": 2, "#232a33": 2, "#283139": 1 }, "ink": 0 }
+E1CHK PASS night_F5_focus_ok_frame_sampled { "profiles": 260, "skipped": { "focus ring texture inside the cell (inside pixel changed vs no-focus render)": 8, "preview icon (inside pixel changed vs no-focus render)": 4 }, "examples": [{ "at": ["C2", "left", 36, 372, 333], "now": "#536983", "no_focus": "#33424d", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }, { "at": ["C2", "left", 37, 372, 334], "now": "#384755", "no_focus": "#33424d", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }, { "at": ["C2", "right", 36, 461, 333], "now": "#536983", "no_focus": "#33424d", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }, { "at": ["C2", "right", 37, 461, 334], "now": "#384855", "no_focus": "#33424d", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }, { "at": ["C2", "top", 33, 402, 300], "now": "#6b87ac", "no_focus": "#33424d", "why": "preview icon (inside pixel changed vs no-focus render)" }, { "at": ["C2", "top", 34, 403, 300], "now": "#435568", "no_focus": "#33424d", "why": "preview icon (inside pixel changed vs no-focus render)" }, { "at": ["C2", "top", 62, 431, 300], "now": "#6b87ac", "no_focus": "#33424d", "why": "preview icon (inside pixel changed vs no-focus render)" }, { "at": ["C2", "top", 63, 432, 300], "now": "#435568", "no_focus": "#33424d", "why": "preview icon (inside pixel changed vs no-focus render)" }, { "at": ["C2", "bottom", 33, 402, 365], "now": "#6b88ac", "no_focus": "#33424d", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }, { "at": ["C2", "bottom", 34, 403, 365], "now": "#435668", "no_focus": "#33424d", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }, { "at": ["C2", "bottom", 62, 431, 365], "now": "#6b88ac", "no_focus": "#33424d", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }, { "at": ["C2", "bottom", 63, 432, 365], "now": "#435668", "no_focus": "#33424d", "why": "focus ring texture inside the cell (inside pixel changed vs no-focus render)" }] }
+E1CHK PASS night_F5_fieldB_all_cells_sampled { "valid": 32, "empty": 32, "sampled": 32, "skipped": {  } }
+E1CHK PASS night_decor_outside_buildable [{ "where": "A", "decor_visible": [["Decor_vegetation-grove", [34.0, 141.604568481445, 113.0, 83.9428558349609]], ["Decor_rock-cluster-a", [34.0, 283.610412597656, 113.0, 85.8799896240234]], ["Decor_vegetation-shrubs", [34.0, 432.742492675781, 113.0, 52.96875]], ["Decor_vegetation-tree", [216.351303100586, 106.0, 86.7391510009766, 95.0]], ["Decor_rock-cluster-b", [414.233337402344, 106.0, 126.666687011719, 95.0]], ["@TextureRect@19", [238.720001220703, 524.453125, 179.399993896484, 84.09375]], ["Decor_rock-cluster-c", [453.4736328125, 519.0, 116.590942382812, 95.0]], ["@TextureRect@20", [615.134765625, 519.0, 86.7391357421875, 95.0]], ["Decor_river-bank", [765.0, 100.0, 111.0, 520.0]]], "inside_buildable": [] }, { "where": "B", "decor_visible": [["Decor_vegetation-grove", [34.0, 141.604568481445, 113.0, 83.9428558349609]], ["Decor_rock-cluster-a", [34.0, 283.610412597656, 113.0, 85.8799896240234]], ["Decor_vegetation-shrubs", [34.0, 432.742492675781, 113.0, 52.96875]], ["Decor_river-bank", [765.0, 100.0, 111.0, 520.0]], ["Decor_center-rock-soil-2x2", [377.0, 303.0, 176.0, 132.0]]], "inside_buildable": [] }]
+E1RESULT case=E1-06 fails=0
