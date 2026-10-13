@@ -45,6 +45,15 @@ func countdown(id:int,limit:int)->Array:
 		tick()
 	return seen
 
+# A1: action-row button positions of the selected device, after the containers have sorted.
+var rows:={}
+func row_at(label:String)->void:
+	for i in range(3):await process_frame
+	var p:={}
+	for k in ["pause","move","remove","repair","upgrade"]:
+		var b:Button=ui.detail[k];if b.visible:p[k]=b.global_position
+	rows[label]=p
+
 func run()->void:
 	root.size=Vector2i(1280,720)
 	ui=load("res://p5.tscn").instantiate();root.add_child(ui)
@@ -76,9 +85,65 @@ func run()->void:
 	check(View.status(g(),0,exphot).hot and View.status(g(),0,exphot).risk!="","expired_keeps_overheat_risk",View.status(g(),0,exphot).risk)
 	# Heat-broken keeps its static danger frame (no ring); overheat elsewhere pulses.
 	check(ui.map.pulse_period(s_hot)==0.0 and ui.map.pulse_period(View.status(g(),0,exphot))>0 and ui.map.pulse_period(View.status(g(),0,at(1,3)))==0.0,"ring_only_for_active_risk")
+	# 1b. Overheat copy says whether heat can fall: only an adjacent cooler lowers it. Display-only
+	# copies of the state (coolers added / field paused); the live fixture is not changed.
+	var cooled:Dictionary=g().duplicate(true)
+	for p in [[1,2],[1,0]]:cooled.core.fields[0].buildings.append({"id":900+p[1],"kind":"cooler","x":p[0],"y":p[1],"heat":0,"durability":300,"paused":false,"damage":"none"})
+	var fpaused:Dictionary=g().duplicate(true);fpaused.core.fields[0].paused=true
+	var hot_copy:={"running_no_cooler":View.status(g(),0,at(0,2)).detail,"paused_no_cooler":View.status(g(),0,at(2,2)).detail,
+		"field_paused_no_cooler":View.status(fpaused,0,View.building_at(fpaused,0,0,2)).detail,"broken_no_cooler":View.status(g(),0,hot).risk,
+		"running_cooled":View.status(cooled,0,View.building_at(cooled,0,0,2)).detail,"paused_cooled":View.status(cooled,0,View.building_at(cooled,0,2,2)).detail,
+		"broken_cooled":View.status(cooled,0,View.building_at(cooled,0,2,0)).risk}
+	check(hot_copy=={"running_no_cooler":"超温 · 仍在发电并快速损耗；无相邻散热，暂停也不会降温","paused_no_cooler":"超温 · 已暂停但无相邻散热，温度不会下降，将损耗至热损坏",
+		"field_paused_no_cooler":"超温 · 已暂停但无相邻散热，温度不会下降，将损耗至热损坏","broken_no_cooler":"残热超温：无相邻散热，修好后仍会损坏",
+		"running_cooled":"超温 · 仍在发电并快速损耗；暂停后由相邻散热降温","paused_cooled":"超温 · 已暂停，相邻散热降温中，降到 60 以下前仍会损耗",
+		"broken_cooled":"残热超温：降到 60 以下前修好，耐久仍会下降"},"overheat_copy_by_adjacent_cooler",hot_copy)
+	# The real rule behind the copy: one p1 step on copies, paused C3 without / with a cooler.
+	var nc:=View.building_at({"core":Base.step(g().core)},0,2,2);var wc:=View.building_at({"core":Base.step(cooled.core)},0,2,2)
+	check(int(nc.heat)==65000 and int(nc.durability)==290 and int(wc.heat)<65000,"rule_backs_overheat_copy",[nc.heat,nc.durability,wc.heat])
+	var c3_alert:=""
+	for a in View.alerts(g(),false):
+		if a.title=="超温" and a.id==int(at(2,2).id):c3_alert=a.text
+	check(c3_alert=="场地A C3 基础机组 已暂停但无相邻散热，温度不会下降，将损耗至热损坏。","overheat_alert_full_text",c3_alert)
+
+	for p in [[1,3,"running"],[0,2,"overheat"],[2,2,"overheat_paused"],[2,0,"heat_broken"],[3,1,"expired_hot"]]:
+		select(p[0],p[1]);await row_at(p[2])
+	# 1c. A3: seller / lab / battery say what the field's last tick gave them. Display-only core
+	# built and stepped by the real p1_model (command + step); the live game is not touched.
+	var core:Dictionary=Base.initial();core.coins=Base.LIMIT;core.tech.append("battery")
+	var put:=func(c:Dictionary,kind:String,x:int,y:int)->Dictionary:return Base.command(c,{"action":"build","field":0,"kind":kind,"x":x,"y":y}).state
+	for c in [["g1",0,0],["seller",1,0],["lab",2,0]]:core=put.call(core,c[0],c[1],c[2])
+	var note:=func(c:Dictionary,x:int,y:int)->String:
+		return View.status({"core":c,"repairs":{},"auto":[false,false]},0,View.building_at({"core":c},0,x,y)).detail
+	var flow_copy:={"before_first_tick":[note.call(core,1,0),note.call(core,2,0)]}
+	var s1:Dictionary=Base.step(core)
+	flow_copy["sale"]=[note.call(s1,1,0),note.call(s1,2,0),View.money(int(s1.coins)-int(core.coins)),View.money(int(s1.research)-int(core.research))]
+	var rcore:Dictionary=Base.command(core,{"action":"priority","field":0,"value":"research"}).state
+	var s2:Dictionary=Base.step(rcore)
+	flow_copy["research"]=[note.call(s2,1,0),note.call(s2,2,0),View.money(int(s2.coins)-int(rcore.coins)),View.money(int(s2.research)-int(rcore.research))]
+	var many:Dictionary=rcore
+	for p in [[3,0],[0,1],[1,1],[2,1]]:many=put.call(many,"lab",p[0],p[1])
+	flow_copy["research_all_to_labs"]=note.call(Base.step(many),1,0)
+	var dark:Dictionary=Base.command(core,{"action":"device_pause","field":0,"id":int(View.building_at({"core":core},0,0,0).id)}).state
+	var s3:Dictionary=Base.step(dark)
+	flow_copy["no_power"]=[note.call(s3,1,0),note.call(s3,2,0)]
+	var bcore:Dictionary=Base.initial();bcore.coins=Base.LIMIT;bcore.tech.append("battery")
+	bcore=put.call(put.call(bcore,"g1",0,0),"battery",1,1)
+	var bt1:Dictionary=Base.step(bcore)
+	bt1=put.call(Base.command(bt1,{"action":"device_pause","field":0,"id":int(View.building_at({"core":bt1},0,0,0).id)}).state,"seller",2,2)
+	var bt2:Dictionary=Base.step(bt1)
+	flow_copy["battery"]=[note.call(Base.step(bcore),1,1),note.call(bt2,1,1),int(bt2.fields[0].flow.discharged)]
+	report["flow_copy_fixture"]="display-only p1 core, real p1_model.command/step"
+	check(flow_copy=={"before_first_tick":["自动运行","自动运行"],
+		"sale":["自动运行 · 本场地售电 +1.00 金币/秒","自动运行 · 本期未获电（电力优先用于售电）","1.00","0.00"],
+		"research":["自动运行 · 本场地售电 +0.80 金币/秒","自动运行 · 本场地研究点 +0.20/秒","0.80","0.20"],
+		"research_all_to_labs":"自动运行 · 本期未获电（电力优先用于科研）",
+		"no_power":["自动运行 · 本期无可用电力","自动运行 · 本期无可用电力"],
+		"battery":["自动运行 · 本期充电（本场地有余电）","自动运行 · 本期放电补足用电",10000]},"seller_lab_battery_flow_copy",flow_copy)
 
 	# 2. Normal repair (expired g1) through the dialog.
 	select(0,0)
+	await row_at("expired")
 	var cost_n:int=Recovery.repair_cost(norm)
 	check(ui.detail.rep_text.visible and ui.detail.rep_text.text.begins_with("维修：花费 %s 金币 · 预计 5 秒"%View.money(cost_n)),"expired_detail_cost_and_T",ui.detail.rep_text.text)
 	var before:=snapshot()
@@ -106,11 +171,12 @@ func run()->void:
 	select(2,0)
 	var cost_h:int=Recovery.repair_cost(hot)
 	check(ui.detail.rep_text.text=="维修：花费 %s 金币 · 预计 10 秒 · 完成后保持暂停"%View.money(cost_h) and ui.detail.state.text=="热损坏 · 须手动确认维修" and ui.detail.repair.text=="热损坏维修…","heat_broken_detail_cost_and_T",[ui.detail.state.text,ui.detail.rep_text.text,ui.detail.repair.text])
-	check(ui.detail.risk.visible and ui.detail.risk.text=="△ 残热超温：修好后若仍超温，耐久会继续下降","heat_broken_shows_residual_risk",ui.detail.risk.text)
+	check(ui.detail.risk.visible and ui.detail.risk.text=="△ 残热超温：无相邻散热，修好后仍会损坏","heat_broken_shows_residual_risk",ui.detail.risk.text)
 	before=snapshot()
 	ui.ask_repair()
 	var t2:String=ui.confirmation.title;var x2:String=ui.confirmation.dialog_text
-	check(t2=="确认热损坏维修" and x2=="需手动确认。花费%s金币，预计10秒。完成后保持暂停，请确认散热后再启动。"%View.money(cost_h),"heat_confirm_copy",[t2,x2])
+	check(t2=="确认热损坏维修" and x2=="需手动确认。花费%s金币，预计10秒。完成后保持暂停，请确认散热后再启动。"%View.money(cost_h)+
+		"\n当前温度 72.0，高于超温线 60。\n无相邻散热，温度不会下降，修好后仍会损耗直至热损坏。\n建议先在上下左右相邻格建散热单元，降到 60 以下再维修。","heat_confirm_copy",[t2,x2])
 	ui.confirmation.canceled.emit();ui.confirmation.hide()
 	check(snapshot()==before and ui.pending.is_empty(),"heat_cancel_no_effect")
 	coins0=int(g().core.coins)
@@ -120,18 +186,28 @@ func run()->void:
 	ui.refresh()
 	var sh:=View.status(g(),0,at(2,0))
 	check(sh.label=="维修中" and sh.hot and ui.detail.risk.visible and ui.detail.rep_text.text=="剩余 10 / 10 秒 · 费用 %s 金币（开始时已扣）\n完成后保持暂停，请确认散热后再启动"%View.money(cost_h),"heat_repair_detail_and_risk_not_hidden",[sh.label,ui.detail.rep_text.text,ui.detail.risk.text])
+	await row_at("heat_repairing")
 	var cdh:=countdown(int(hot.id),15)
 	report["heat_countdown"]=cdh
 	lefts=[];for e in cdh:lefts.append(e[1])
 	check(lefts==[10,9,8,7,6,5,4,3,2,1,0] and cdh[1][2].begins_with("剩余 9 / 10 秒") and cdh[5][2].begins_with("剩余 5 / 10 秒"),"heat_countdown_points",lefts)
 	var hd:=at(2,0)
 	check(hd.damage=="none" and hd.paused and ui.detail.pause.text=="恢复发电","heat_completion_stays_paused",[hd.damage,hd.durability,hd.paused,ui.detail.state.text])
+	await row_at("after_heat_repair_residual")
 
 	# 4. Voluntary repair while overheated: "维修中" must not hide the overheat risk.
 	select(0,3)
 	cmd({"action":"repair","id":int(combo.id),"confirmed":true});ui.refresh()
 	var sc:=View.status(g(),0,at(0,3))
 	check(sc.label=="维修中" and sc.hot and ui.detail.risk.text=="△ 残热超温：耐久仍在下降，降到 0 会变为热损坏并中断本次维修" and "残热超温" in ui.map.cell(0,3).tooltip_text,"repair_plus_overheat_risk_visible",[sc.label,ui.detail.risk.text])
+	await row_at("repair_plus_overheat")
+	# A1: every generator state puts each action button at the same place (the row sits under the
+	# name; texts that change have fixed widths), so a state change never moves a button away.
+	var ref:Dictionary=rows.running;var moved:={}
+	for k in rows:
+		if rows[k]!=ref:moved[k]=rows[k]
+	report["detail_row_positions"]=rows
+	check(ref.size()==5 and moved.is_empty(),"detail_buttons_fixed_across_states",{"ref":ref,"moved":moved})
 
 	# 5. Hint bubble never sits over another building's cell, the column letters (strip above row
 	# 1) or the 需扩建 tag (field A is not expanded here), and stays inside the map; the build bar
@@ -183,6 +259,58 @@ func run()->void:
 	var ops_ok:bool=ui.ops_card.visible and not ui.detail_card.visible and ui.ops.tech_auto.is_visible_in_tree() and ui.ops.offline.is_visible_in_tree() and ui.alert_box.is_visible_in_tree()
 	select(1,3)
 	check(ops_ok and ui.side_page=="device" and ui.detail_card.visible and ui.side_tabs.device.button_pressed and snapshot()==before,"side_pages_ops_then_device")
+	# 8. A2: in build mode an occupied cell (hover and click) says how to see it, and a visible
+	# 结束建造 button leaves the mode; the mode line keeps its rect throughout.
+	for i in range(3):await process_frame
+	var idle_rect:Rect2=ui.mode_label.get_global_rect();var idle_btn:bool=ui.end_mode_btn.visible
+	before=snapshot();var sel0:int=ui.selected
+	ui.choose_build("g1");for i in range(3):await process_frame
+	var occ:String=ui.cell_hint(1,3).get("text","")
+	ui.activate_cell(1,3);ui.refresh()
+	var bm:={"idle_btn":idle_btn,"occupied_hint":occ,"click_flash":ui.flash_text,"btn":[ui.end_mode_btn.visible,ui.end_mode_btn.text],
+		"rect_same_in_mode":ui.mode_label.get_global_rect()==idle_rect,"selected_unchanged":ui.selected==sel0,"no_command":snapshot()==before}
+	ui.flash_text="";ui.end_mode_btn.pressed.emit();ui.refresh();for i in range(3):await process_frame
+	bm["after_button"]=[ui.build_kind,ui.end_mode_btn.visible,ui.mode_label.get_global_rect()==idle_rect]
+	select(1,3);ui.start_move();ui.refresh()
+	bm["move"]=[ui.end_mode_btn.visible,ui.end_mode_btn.text,ui.cell_hint(3,3).get("text","")]
+	ui.cancel_mode()
+	check(bm=={"idle_btn":false,"occupied_hint":"B4 · 此格已有设备，结束建造后可查看","click_flash":"B4 · 此格已有设备，结束建造后可查看",
+		"btn":[true,"结束建造"],"rect_same_in_mode":true,"selected_unchanged":true,"no_command":true,"after_button":["",false,true],
+		"move":[true,"取消移动","D4 · 此格已有设备"]},"build_mode_occupied_and_end_button",bm)
+	# 9. A5: with a type chosen and no cell targeted, the mode line gives the price and the first
+	# unmet condition; the build button tooltip adds it. Every answer agrees with a dry run of the
+	# real rule on all cells (some cell ok <=> no condition shown). Display-only fixtures below
+	# are restored from a copy afterwards.
+	before=snapshot();var keep:Dictionary=ui.session.state.duplicate(true)
+	var pre:={};var agree:=[]
+	var probe_kind:=func(k:String,tag:String)->void:
+		ui.map.hover_cell=null;root.gui_release_focus()
+		ui.block_key="";ui.hint_key="";ui.sig="";ui.choose_build(k);ui.refresh();for i in range(2):await process_frame
+		var any_ok:=false
+		for y in range(View.rows(0)):
+			for x in range(6):any_ok=any_ok or bool(ui.dry({"action":"build","kind":k,"x":x,"y":y}).ok)
+		pre[tag]=[ui.mode_label.text,ui.build_btns[k].tooltip_text,ui.mode_label.get_global_rect()==idle_rect]
+		if any_ok!=(ui.build_block(k)==""):agree.append(tag)
+		ui.cancel_mode()
+	await probe_kind.call("g1","g1_ok")
+	await probe_kind.call("lab","lab_unexpanded")
+	await probe_kind.call("g2","g2_no_tech")
+	g().core.coins=0
+	await probe_kind.call("g1","g1_no_coins")
+	g().core.coins=1000000000
+	var nid:=900
+	for y in range(View.rows(0)):
+		for x in range(4):
+			if Base.valid_cell(0,x,y) and at(x,y).is_empty():g().core.fields[0].buildings.append({"id":nid,"kind":"cooler","x":x,"y":y,"heat":0,"durability":300,"paused":false,"damage":"none"});nid+=1
+	await probe_kind.call("g1","left_full_unexpanded")
+	ui.session.state=keep;ui.block_key="";ui.hint_key="";ui.sig="";ui.refresh()
+	var ex_cost:String=ui.cost_text("expand")
+	check(pre=={"g1_ok":["建造基础机组（100.00 金币）：选择一个空格 · 右键或 Esc 取消","建造基础机组 · 100.00 金币",true],
+		"lab_unexpanded":["建造研究室（150.00 金币）：先扩建场地A，再建研究室 · 右键或 Esc 取消","建造研究室 · 150.00 金币\n暂不可建：先扩建场地A，再建研究室",true],
+		"g2_no_tech":["建造高载机组（350.00 金币）：需先研究高载机组科技 · 右键或 Esc 取消","建造高载机组 · 350.00 金币\n暂不可建：需先研究高载机组科技",true],
+		"g1_no_coins":["建造基础机组（100.00 金币）：金币不足 · 右键或 Esc 取消","建造基础机组 · 100.00 金币\n暂不可建：金币不足",true],
+		"left_full_unexpanded":["建造基础机组（100.00 金币）：需先扩建场地A（%s 金币） · 右键或 Esc 取消"%ex_cost,"建造基础机组 · 100.00 金币\n暂不可建：需先扩建场地A（%s 金币）"%ex_cost,true]}
+		and agree.is_empty() and snapshot()==before,"build_bar_price_and_first_unmet",{"pre":pre,"disagree":agree,"restored":snapshot()==before})
 	var f:=FileAccess.open(ui.session.store.path_for("p5-d1-report.json"),FileAccess.WRITE)
 	f.store_string(JSON.stringify(report,"  ",false));f.close()
 	print("P5_D1_RESULT failures=",failures)

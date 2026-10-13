@@ -43,7 +43,7 @@ static func status(g:Dictionary,fi:int,b:Dictionary)->Dictionary:
 	var gen:=generator(b)
 	var hot:bool=gen and int(b.heat)>OVERHEAT
 	var s:={"tl":"","label":"","tone":"ink","detail":"运行中","hot":hot,"auto":false,"repair":rep}
-	if not gen:s.detail="自动运行"
+	if not gen:s.detail="自动运行"+flow_note(g.core.fields[fi],b.kind)
 	if not rep.is_empty():s.tl="repairing";s.label="维修中";s.tone="accent";s.detail="维修中"
 	elif b.damage=="heat_broken":s.tl="heat_broken";s.label="热损坏";s.tone="danger";s.detail="热损坏 · 须手动确认维修"
 	elif b.damage=="normal_expired":s.tl="expired";s.label="已耗尽";s.detail="寿命耗尽 · 维修后恢复"
@@ -51,14 +51,42 @@ static func status(g:Dictionary,fi:int,b:Dictionary)->Dictionary:
 	if s.label=="":
 		if hot:s.label="超温";s.tone="warning"
 		elif b.paused:s.label="暂停"
-	if hot and s.tl!="repairing" and b.damage=="none":s.detail="超温 · 仍在发电并快速损耗" if not b.paused else "超温 · 已暂停，残热仍可能损坏"
+	if hot and s.tl!="repairing" and b.damage=="none":s.detail="超温 · "+overheat_note(g,fi,b)
 	# A spec §4: "维修中" must not hide residual-heat risk. p1_model.step takes 10 durability per
 	# tick from any generator above the line; a repair only resets durability when it completes.
 	s.risk=""
-	if hot and b.damage!="none":s.risk="残热超温：修好后若仍超温，耐久会继续下降"
+	if hot and b.damage!="none":s.risk="残热超温："+overheat_note(g,fi,b)
 	elif hot and not rep.is_empty():s.risk="残热超温：耐久仍在下降，降到 0 会变为热损坏并中断本次维修"
 	s.auto=b.damage=="normal_expired" and rep.is_empty() and bool(g.auto[fi])
 	return s
+
+# p1_model.step has no natural cooling: heat above the line only falls through an orthogonally
+# adjacent cooler, and every tick above it costs 10 durability. Without one, a stopped generator
+# keeps losing durability until it is heat-broken, so the copy says which case applies.
+static func overheat_note(g:Dictionary,fi:int,b:Dictionary)->String:
+	var cooled:=not cooling_partners(g,fi,b).is_empty();var line:=OVERHEAT/1000
+	if b.damage!="none":
+		return "降到 %d 以下前修好，耐久仍会下降"%line if cooled else "无相邻散热，修好后仍会损坏"
+	if not b.paused and not g.core.fields[fi].paused:
+		return "仍在发电并快速损耗；"+("暂停后由相邻散热降温" if cooled else "无相邻散热，暂停也不会降温")
+	return "已暂停，相邻散热降温中，降到 %d 以下前仍会损耗"%line if cooled else "已暂停但无相邻散热，温度不会下降，将损耗至热损坏"
+
+# A3: what the field's last tick gave this kind of device, from p1_model.route_energy. flow is a
+# whole-field total (not per device), so the copy says 本场地; a tick is 1 s and coins / research
+# grow by flow.sold/10 and flow.researched/10 per tick (p1_model.step).
+static func flow_note(f:Dictionary,kind:String)->String:
+	var fl:Dictionary=f.flow
+	if fl.is_empty():return ""
+	if kind=="lab":
+		if int(fl.researched)>0:return " · 本场地研究点 +%s/秒"%money(int(fl.researched)/10)
+		return " · 本期未获电（电力优先用于售电）" if f.priority=="sale" and int(fl.sold)>0 else " · 本期无可用电力"
+	if kind=="seller":
+		if int(fl.sold)>0:return " · 本场地售电 +%s 金币/秒"%money(int(fl.sold)/10)
+		return " · 本期未获电（电力优先用于科研）" if f.priority=="research" and int(fl.researched)>0 else " · 本期无可用电力"
+	if kind=="battery":
+		if int(fl.charged)>0:return " · 本期充电（本场地有余电）"
+		return " · 本期放电补足用电" if int(fl.discharged)>0 else " · 本期未充放电"
+	return ""
 
 # Facts for an in-progress repair, all read from the model: X = repairs[id].left (as stored),
 # T = repair_total (the rule's own duration), cost = p2_model.repair_cost of the device (its
@@ -107,7 +135,7 @@ static func alerts(g:Dictionary,halted:bool)->Array:
 			var repairing:bool=g.repairs.has(str(int(b.id)))
 			var spot:="%s %s"%[coord(int(b.x),int(b.y)),NAMES[b.kind]]
 			if b.damage=="heat_broken" and not repairing:list.append({"rank":1,"tone":"danger","title":"热损坏","text":at+" 须手动确认维修。","short":spot+" · 须手动确认维修","field":fi,"id":int(b.id)})
-			if int(b.heat)>OVERHEAT:list.append({"rank":2,"tone":"warning","title":"超温","text":at+" 仍在发电并快速消耗耐久；暂停后残热仍可能造成损坏。","short":spot+(" · 耐久快速下降" if b.damage=="none" else " · 残热超温"),"field":fi,"id":int(b.id)})
+			if int(b.heat)>OVERHEAT:list.append({"rank":2,"tone":"warning","title":"超温","text":at+" "+overheat_note(g,fi,b)+"。","short":spot+(" · 耐久快速下降" if b.damage=="none" else " · 残热超温"),"field":fi,"id":int(b.id)})
 			if b.damage=="normal_expired" and not repairing:list.append({"rank":3,"tone":"info","title":"寿命耗尽","text":at+" 停止发电，维修后恢复。","short":spot+" · 维修后恢复","field":fi,"id":int(b.id)})
 	if g.aid>0 and not g.bankrupt:list.append({"rank":2,"tone":"warning","title":"本轮救助已使用","text":"下一次符合条件的维护资金困境将导致破产。","field":-1,"id":0})
 	list.sort_custom(func(a,b):return a.rank<b.rank if a.rank!=b.rank else (a.field<b.field if a.field!=b.field else a.id<b.id))

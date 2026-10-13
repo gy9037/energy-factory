@@ -28,6 +28,8 @@ var sig:=""
 var hint_key:=""
 var hints:Dictionary={}
 var cost_cache:Dictionary={}
+var block_key:=""
+var blocks:Dictionary={}
 var flash_text:=""
 var flash_until:=0
 # Which block was up when the flash was raised ("halted" / "settlement" / ""); the flash goes
@@ -59,6 +61,7 @@ var ops:Dictionary={}
 var build_bar:PanelContainer
 var build_btns:Dictionary={}
 var mode_label:Label
+var end_mode_btn:Button
 var footer:HBoxContainer
 var save_label:Label
 var save_btn:Button
@@ -202,6 +205,16 @@ func _build_side()->void:
 	var v:=VBoxContainer.new();v.add_theme_constant_override("separation",4);card.add_child(v)
 	_label(v,"PanelTitle","选中设备")
 	detail.name=_label(v,"","");detail.name.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	# A1: the actions sit right under the name, which only changes with the selection, so the
+	# lines below (risk, repair, cooling) can appear or vanish without moving them. Buttons whose
+	# text changes get the width of their widest text, so the row always wraps the same way.
+	detail.row=_flow(v)
+	detail.pause=_btn(detail.row,"暂停发电",func():send({"action":"device_pause","id":selected}))
+	detail.move=_btn(detail.row,"移动",start_move)
+	detail.remove=_btn(detail.row,"拆除",func():send({"action":"remove","id":selected}))
+	detail.repair=_btn(detail.row,"维修…",ask_repair)
+	detail.upgrade=_btn(detail.row,"升级类型",upgrade_selected)
+	_fit_btn(detail.pause,["暂停发电","恢复发电"]);_fit_btn(detail.repair,["维修…","维修中","热损坏维修…"])
 	detail.state=_label(v,"MutedLabel","");detail.state.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	detail.risk=_label(v,"WarnTitle","");detail.risk.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	detail.rep_text=_label(v,"AuxLabel","");detail.rep_text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;detail.rep=_bar(v)
@@ -211,12 +224,6 @@ func _build_side()->void:
 		var l:=_label(row,"AuxLabel","");l.custom_minimum_size.x=150;detail[k+"_text"]=l
 		var bar:=_bar(row);bar.size_flags_horizontal=Control.SIZE_EXPAND_FILL;bar.size_flags_vertical=Control.SIZE_SHRINK_CENTER;detail[k]=bar
 	detail.cool=_label(v,"AuxLabel","");detail.cool.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	detail.row=_flow(v)
-	detail.pause=_btn(detail.row,"暂停发电",func():send({"action":"device_pause","id":selected}))
-	detail.move=_btn(detail.row,"移动",start_move)
-	detail.remove=_btn(detail.row,"拆除",func():send({"action":"remove","id":selected}))
-	detail.repair=_btn(detail.row,"维修…",ask_repair)
-	detail.upgrade=_btn(detail.row,"升级类型",upgrade_selected)
 	var opc:=PanelContainer.new();opc.name="OpsCard";side.add_child(opc);ops_card=opc
 	var ov:=VBoxContainer.new();ov.add_theme_constant_override("separation",4);opc.add_child(ov)
 	_label(ov,"PanelTitle","场地运营")
@@ -246,6 +253,11 @@ func _build_side()->void:
 	alert_box.visibility_changed.connect(_queue_layout)
 	set_side_page("device")
 
+func _fit_btn(b:Button,texts:Array)->void:
+	var keep:=b.text;var w:=0.0
+	for t in texts:b.text=t;w=maxf(w,b.get_combined_minimum_size().x)
+	b.text=keep;b.custom_minimum_size.x=ceilf(w)
+
 func _build_bar()->void:
 	build_bar=PanelContainer.new();build_bar.name="BuildBar";build_bar.theme_type_variation="BarPanel";page.add_child(build_bar)
 	var row:=HBoxContainer.new();row.add_theme_constant_override("separation",8);build_bar.add_child(row)
@@ -260,6 +272,12 @@ func _build_bar()->void:
 	# row never moves.
 	mode_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	mode_label.custom_minimum_size.y=_alert_line_h(mode_label)
+	# A2: a visible way out of build / move mode at the end of the line. Its slot is always
+	# reserved, so the mode line keeps one width in and out of a mode (E1-02 F2: it may not move).
+	var slot:=Control.new();slot.name="EndModeSlot";slot.size_flags_vertical=Control.SIZE_SHRINK_CENTER;row.add_child(slot)
+	end_mode_btn=_btn(slot,"结束建造",cancel_mode,"SmallButton");end_mode_btn.name="EndMode";end_mode_btn.visible=false
+	_fit_btn(end_mode_btn,["结束建造","取消移动"])
+	end_mode_btn.size=end_mode_btn.get_combined_minimum_size();slot.custom_minimum_size=end_mode_btn.size
 
 # One 14 px line, measured on Chinese text so the system CJK fallback font is included.
 func _alert_line_h(l:Label)->float:
@@ -403,7 +421,7 @@ func reason_text(reason:String,cmd:Dictionary)->String:
 	var g:=game();var k:String=cmd.get("kind","")
 	match reason:
 		"不可建格":return "禁建格（场地原有地形）"
-		"格位占用":return "此格已有设备"
+		"格位占用":return "此格已有设备，结束建造后可查看" if cmd.get("action","")=="build" else "此格已有设备"
 		"右侧两列需扩建","未扩建格":return "需先扩建场地A（%s 金币）"%cost_text("expand")
 		"金币不足或类型无效":return "金币不足（需 %s）"%View.money(int(B.COST.get(k,0)))
 		"科技未解锁":return "需先研究%s科技"%View.NAMES.get(k,"")
@@ -459,6 +477,28 @@ func _hint(x:int,y:int)->Dictionary:
 	var r:=dry({"action":"build","kind":build_kind,"x":x,"y":y})
 	if r.ok:return {"ok":true,"text":"%s · 建造%s %s 金币"%[at,View.NAMES[build_kind],View.money(int(B.COST[build_kind]))]}
 	return {"ok":false,"text":at+" · "+reason_text(r.reason,{"action":"build","kind":build_kind})}
+
+# A5: the first unmet condition for building k on this field, "" when some cell takes it. Read
+# by dry-running the real build rule on each empty cell (stopping at the first ok); a field-wide
+# answer (coins, tech, lab before expansion) wins over the locked-columns one. Terrain cells
+# (p1_model.valid_cell) and occupied cells are skipped without a dry run: the rule can only
+# reject them, and a dry run copies the whole state. Cached per tick like mode_hints.
+func build_block(k:String)->String:
+	var key:="%d|%d|%d"%[int(game().core.ticks),int(session.state.event_id),field]
+	if key!=block_key:block_key=key;blocks={}
+	if not blocks.has(k):blocks[k]=_build_block(k)
+	return blocks[k]
+
+func _build_block(k:String)->String:
+	var cols:=false
+	for y in range(View.rows(field)):
+		for x in range(6):
+			if not B.valid_cell(field,x,y) or not View.building_at(game(),field,x,y).is_empty():continue
+			var r:=dry({"action":"build","kind":k,"x":x,"y":y})
+			if r.ok:return ""
+			if r.reason=="右侧两列需扩建":cols=true
+			else:return "金币不足" if r.reason=="金币不足或类型无效" else reason_text(r.reason,{"action":"build","kind":k})
+	return reason_text("右侧两列需扩建",{}) if cols else "本场地没有空格"
 
 # ---- view switching and modes ----
 func site_action(fi:int)->void:
@@ -551,10 +591,22 @@ func ask_repair()->void:
 	var d=coin_delta(cmd)
 	if d==null:flash(reason_text(dry(cmd).reason,cmd));return
 	var cost:=View.money(-int(d));var total:=View.repair_total(g,field,selected)
+	var warn:=heat_warning(g,b)
 	if b.damage=="heat_broken":
-		confirm(cmd,"确认热损坏维修","需手动确认。花费%s金币，预计%d秒。完成后保持暂停，请确认散热后再启动。"%[cost,total],"确认维修")
+		confirm(cmd,"确认热损坏维修","需手动确认。花费%s金币，预计%d秒。完成后保持暂停，请确认散热后再启动。"%[cost,total]+warn,"确认维修")
 	else:
-		confirm(cmd,"确认付费维修","维修%s%s将花费%s金币，预计%d秒。"%[View.field_name(field),View.NAMES[b.kind],cost,total],"确认维修")
+		confirm(cmd,"确认付费维修","维修%s%s将花费%s金币，预计%d秒。"%[View.field_name(field),View.NAMES[b.kind],cost,total]+warn,"确认维修")
+
+# A repair only resets durability (p2_model), so a device still above the overheat line keeps
+# losing it afterwards; without an adjacent cooler its heat never falls. Short lines keep the
+# dialog as wide as before.
+func heat_warning(g:Dictionary,b:Dictionary)->String:
+	if int(b.heat)<=View.OVERHEAT:return ""
+	var line:=View.OVERHEAT/1000
+	var text:="\n当前温度 %.1f，高于超温线 %d。"%[int(b.heat)/1000.0,line]
+	if View.cooling_partners(g,field,b).is_empty():
+		return text+"\n无相邻散热，温度不会下降，修好后仍会损耗直至热损坏。\n建议先在上下左右相邻格建散热单元，降到 %d 以下再维修。"%line
+	return text+"\n相邻散热降温中，建议降到 %d 以下再维修。"%line
 
 func set_side_page(p:String)->void:
 	side_page=p
@@ -826,16 +878,24 @@ func _sync_build()->void:
 	for k in build_btns:
 		var b:Button=build_btns[k];b.set_pressed_no_signal(build_kind==k);b.disabled=locked()
 		# A disabled button says why, not just the price (F7).
-		b.tooltip_text=lock_text() if locked() else "建造%s · %s 金币"%[View.NAMES[k],View.money(int(B.COST[k]))]
+		if locked():b.tooltip_text=lock_text();continue
+		var why:=build_block(k)
+		b.tooltip_text="建造%s · %s 金币"%[View.NAMES[k],View.money(int(B.COST[k]))]+("\n暂不可建：%s"%why if why!="" else "")
 
 func _sync_mode_label()->void:
 	if mode_label==null:return
+	end_mode_btn.visible=build_kind!="" or move_id>=0
+	end_mode_btn.text="结束建造" if build_kind!="" else "取消移动"
 	if flash_text!="":mode_label.theme_type_variation="DangerTitle";mode_label.text=flash_text;return
 	mode_label.theme_type_variation="AuxLabel"
 	var t=map.target()
 	var h:Dictionary=cell_hint(t.gx,t.gy) if t!=null else {}
-	if build_kind!="":
-		mode_label.text="建造%s：%s · 右键或 Esc 取消"%[View.NAMES[build_kind],h.get("text","选择一个空格")]
+	if build_kind!="" and not h.is_empty():
+		mode_label.text="建造%s：%s · 右键或 Esc 取消"%[View.NAMES[build_kind],h.text]
+	elif build_kind!="":
+		# A5: before a cell is targeted, say the price and the first unmet condition.
+		var why:=build_block(build_kind)
+		mode_label.text="建造%s（%s 金币）：%s · 右键或 Esc 取消"%[View.NAMES[build_kind],View.money(int(B.COST[build_kind])),why if why!="" else "选择一个空格"]
 	elif move_id>=0:
 		mode_label.text="移动 #%d：%s · 右键或 Esc 取消"%[move_id,h.get("text","选择目标空格")]
 	else:mode_label.text="选择建筑类型后点击空格建造；点击设备查看详情"
