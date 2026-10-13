@@ -1,0 +1,60 @@
+# Why .godot/global_script_class_cache.cfg and .godot/uid_cache.bin differ between the 9b67fd8 and 7d7278b pcks
+# A = 9b67fd8 pck (builds/macos/p5-fixed-9b67fd8), B = 7d7278b pck (builds/macos/p5-fixed-7d7278b).
+# Entries extracted with build/pck_extract.py into /tmp/r2v2-run-20261013T1938Z/cache-diff2/<A|B>/; the stored md5 is checked on extract.
+## extract A
+.godot/global_script_class_cache.cfg|838|b162e850cd4fadd7facc77ba26c9a069|md5-ok
+.godot/uid_cache.bin|3264|e69652e2c0f49fe748c33149f7285066|md5-ok
+## extract B
+.godot/global_script_class_cache.cfg|838|6b57117672cfc9a5d321ff2df6a82de9|md5-ok
+.godot/uid_cache.bin|3264|80d56b54173a367e121d1d27f6a78e0e|md5-ok
+## .godot/global_script_class_cache.cfg: (class, path) pairs, sorted
+A:
+"class": &"EnergyModel",	"path": "res://src/p1_model.gd"
+"class": &"FactorySaveStore",	"path": "res://src/save_store.gd"
+"class": &"FactorySimulation",	"path": "res://src/simulation.gd"
+"class": &"OfflineSaveStore",	"path": "res://src/p3_store.gd"
+"class": &"RecoveryModel",	"path": "res://src/p2_model.gd"
+B:
+"class": &"EnergyModel",	"path": "res://src/p1_model.gd"
+"class": &"FactorySaveStore",	"path": "res://src/save_store.gd"
+"class": &"FactorySimulation",	"path": "res://src/simulation.gd"
+"class": &"OfflineSaveStore",	"path": "res://src/p3_store.gd"
+"class": &"RecoveryModel",	"path": "res://src/p2_model.gd"
+sorted pair lists identical: yes
+sorted whole lines identical: yes
+byte-identical: no
+## diff A B (raw)
+3c3
+< "class": &"EnergyModel",
+---
+> "class": &"FactorySimulation",
+8c8
+< "path": "res://src/p1_model.gd"
+---
+> "path": "res://src/simulation.gd"
+19c19
+< "class": &"FactorySimulation",
+---
+> "class": &"RecoveryModel",
+24c24
+< "path": "res://src/simulation.gd"
+---
+> "path": "res://src/p2_model.gd"
+27c27
+< "class": &"OfflineSaveStore",
+---
+> "class": &"EnergyModel",
+32c32
+< "path": "res://src/p3_store.gd"
+---
+> "path": "res://src/p1_model.gd"
+35c35
+< "class": &"RecoveryModel",
+---
+> "class": &"OfflineSaveStore",
+40c40
+< "path": "res://src/p2_model.gd"
+---
+> "path": "res://src/p3_store.gd"
+## .godot/uid_cache.bin (build/uid_cache_compare.py)
+A 66 entries, B 66 entries; same set: True; same order: False

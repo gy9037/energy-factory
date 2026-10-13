@@ -1,0 +1,43 @@
+# run_all.sh start 2026-10-13T19:59:48Z (local 2026-10-14 03:59:48 CST)
+R2V2-A6A7/t2_a6a7_v2_run1                    03:59:48-04:00:56 exit=0 E1RESULT case=R2V2-A6A7 fails=0
+E1-00/launch-new-1280                        04:00:56-04:01:25 exit=0 
+E1-01/p5_layout_runner                       04:01:25-04:01:36 exit=0 P5_LAYOUT_RESULT failures=0 []
+E1-02/t2_dynamic_run1                        04:01:36-04:01:47 exit=0 E1RESULT case=E1-02 fails=0
+E1-05/t2_font_strings_run1                   04:01:47-04:01:56 exit=0 E1RESULT case=E1-05 fails=0
+E1-06/t2_contrast_r2b                        04:01:56-04:02:08 exit=0 E1RESULT case=E1-06 fails=0
+E1-08/t2_save_import_v3                      04:02:08-04:02:17 exit=0 E1RESULT case=E1-08 fails=0
+E1-CMP/t2_compact_r2b                        04:02:17-04:02:33 exit=0 E1RESULT case=E1-CMP fails=0
+E1-CMP/t2_compact_diag_run1                  04:02:33-04:02:55 exit=0 E1RESULT case=E1-CMPD fails=0
+E1-CMP/t2_longpath_run1                      04:02:56-04:03:04 exit=0 E1RESULT case=E1-CMPP fails=0
+R2B-A6A7/t2_a6a7_run1                        04:03:04-04:04:08 exit=0 E1RESULT case=R2B-A6A7 fails=0
+E1-10/p5_ui_runner                           04:04:08-04:04:15 exit=0 P5_UI_RESULT failures=0
+E1-10/p5_d1_runner                           04:04:15-04:04:27 exit=0 P5_D1_RESULT failures=0
+E1-10/p5_theme_runner                        04:04:27-04:04:33 exit=1 P5_THEME_RESULT failures=1
+# run_all.sh end 2026-10-13T20:04:33Z
+#
+# ---- Steps around the runs (added after run_all.sh; times UTC, from the step's own records / file mtimes) ----
+# Before export (not evidence; scratch under /tmp/r2v2/, editor 4.7.2 on a source copy, no package):
+#   /tmp/r2v2/dev-proj (19:38Z) = git archive of the then HEAD d5adf99 + the then-uncommitted src/p5_main.gd
+#   (sha256 870928ff..., same as 7d7278b:src/p5_main.gd), imported once (/tmp/r2v2/dev-import.log);
+#   dev runs in /tmp/r2v2/dev-runs/<label>/, default-dir metadata same before/after in each:
+#   19:43Z dev-d1 44/0, dev-ui 38/0, dev-theme 31/0 (source run, so D5 passes there).
+#   19:45Z dev-r2v2-1: r2v2_a6a7.gd first version, 576 PASS / 3 FAIL. All 3 were the driver's own
+#          s{100,125,150}_live_1h_busy_text_bar_follow_job_increasing_le_total: live frame n=1 repeated
+#          processed 0 (text/bar matched the job; no pump ran before that sample). Check changed to
+#          "monotonic (never decreasing) + repeats counted" = *_monotonic_le_total; drivers/r2v2_a6a7.gd is that version.
+#   19:47Z dev-r2v2-2: 579 PASS / 0 FAIL.  19:48Z dev-e108v3 82/0, dev-cmpr2b 176/0, dev-e106r2b 53/0, dev-e102 33/0.
+#   19:49Z dev-r2b-old (r2b_a6a7.gd unchanged) 341/0.
+# 19:49:47Z commit 7d7278b (src/p5_main.gd only), pushed; origin = 7d7278b checked with a proxied ls-remote.
+# 19:52:03Z pre-export-state.txt (HEAD = origin = 7d7278b, tracked diff 0).
+# 19:52:32-19:56:27Z build/export.sh, exit 0 (build/export-cmd.txt).
+# ~19:57:26-19:57:34Z build/post_export.sh: zip copied to builds/macos/EnergyFactoryP5-7d7278b.zip, unpacked to
+#          p5-fixed-7d7278b/, manifest, codesign, pck compare, unsigned executable compare, engine/template, source boundary.
+#          Its first version also had a .godot cache block that passed "res://..." names to pck_extract.py; both
+#          extracts failed with KeyError (pck_extract keys entries without that prefix), so that block produced nothing.
+#          The block was removed from post_export.sh (comment left in its place) and re-run as build/cache_diff.sh:
+# 19:58:09Z build/cache_diff.sh -> build/pck-cache-diff.txt (same pairs / same uid set, different order).
+#          /tmp/r2v2-run-20261013T1938Z/cache-diff/ is the void first attempt, cache-diff2/ the one recorded.
+# 19:58:29Z drivers/static_strings_7d7278b.json (locked e1_05_static_strings.py); 19:59:02Z STRINGS-compare-9b67fd8.txt.
+# 19:59:12Z drivers/r2v2.sh, 19:59:36Z drivers/run_all.sh written; 19:59:48Z run_all.sh started (above).
+# 20:05:45Z COMPARE-9b67fd8.txt (drivers/compare_9b67fd8.py); 20:05:58Z build/old-packages-check.txt;
+# 20:06:12Z RUN-TABLE.txt (drivers/run_table.py).

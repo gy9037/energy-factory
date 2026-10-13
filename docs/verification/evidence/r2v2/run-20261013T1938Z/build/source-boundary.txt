@@ -1,0 +1,76 @@
+# Source boundary: 9b67fd8 (last locked package, r2pkg) -> 7d7278b (this package). Generated 2026-10-13T19:57:33Z.
+## commits
+7d7278b P5 fix: settlement progress per pump; footer notice synced when the last pump commits
+d5adf99 docs: unified round-2 package evidence (EnergyFactoryP5-9b67fd8, run-20261013T1835Z)
+## changed paths outside docs/ (git diff --stat 9b67fd8 7d7278b -- . ":(exclude)docs")
+ src/p5_main.gd | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+## changed paths under docs/: count
+571
+## per-area check (0 = unchanged)
+assets: 0 changed file(s)
+tests: 0 changed file(s)
+src/p1_model.gd: 0 changed file(s)
+src/p2_model.gd: 0 changed file(s)
+src/p3_model.gd: 0 changed file(s)
+src/p4_model.gd: 0 changed file(s)
+src/p3_store.gd: 0 changed file(s)
+src/p3_session.gd: 0 changed file(s)
+src/p4_session.gd: 0 changed file(s)
+src/p3_main.gd: 0 changed file(s)
+src/p4_main.gd: 0 changed file(s)
+src/save_store.gd: 0 changed file(s)
+src/simulation.gd: 0 changed file(s)
+src/p5_view.gd: 0 changed file(s)
+src/p5_field_map.gd: 0 changed file(s)
+src/p5_theme.gd: 0 changed file(s)
+project.godot: 0 changed file(s)
+export_presets.cfg: 0 changed file(s)
+## all src/ files changed
+src/p5_main.gd
+## full src diff
+diff --git a/src/p5_main.gd b/src/p5_main.gd
+index 2984678..b01b0dc 100644
+--- a/src/p5_main.gd
++++ b/src/p5_main.gd
+@@ -679,8 +679,15 @@ func _unhandled_input(event:InputEvent)->void:
+ 		cancel_mode();get_viewport().set_input_as_handled()
+ 
+ func _process(dt:float)->void:
++	var settling:bool=not session.settlement.is_empty()
+ 	super._process(dt)
+-	if notice!=null and not session.settlement.is_empty():notice.text=""
++	# p3 writes its own settlement notice after every pump, the last one included. P5 shows the
++	# progress on the busy card, so the footer stays empty while it runs; once the last pump has
++	# committed, the footer is synced at once (as in refresh: a save failure and its detail
++	# first), so the result card never opens beside the expired settlement / revision text.
++	if notice!=null and settling:
++		if session.settlement.is_empty():_sync_footer()
++		else:notice.text=""
+ 	if foreground and Time.get_ticks_msec()>=next_theme_check:check_theme()
+ 
+ # GDScript runs _notification for every script in the chain, so p3's close handling still runs.
+@@ -782,6 +789,12 @@ func file_selected(path:String)->void:
+ func refresh()->void:
+ 	if session==null or map==null:return
+ 	_sync_result()
++	# The settlement's progress is not in the signature below (the world does not move while it
++	# runs), so the busy card reads it on every refresh, i.e. after every pump.
++	if not session.settlement.is_empty():
++		var s:Dictionary=session.settlement
++		busy_text.text="已处理%d / %d秒，完成前暂不可操作。"%[int(s.get("processed",0)),int(s.get("steps",0))]
++		busy_bar.max_value=maxi(1,int(s.get("steps",0)));busy_bar.value=int(s.get("processed",0))
+ 	var g:=game()
+ 	coins_label.text=View.money(int(g.core.coins))
+ 	research_label.text=View.money(int(g.core.research))
+@@ -803,10 +816,6 @@ func refresh()->void:
+ 		map.sync();_sync_detail();_sync_alerts();_sync_ops();_sync_build();_sync_mode_label()
+ 	_sync_footer();_sync_strip()
+ 	if result_open:_sync_result_risk()
+-	if not session.settlement.is_empty():
+-		var s:Dictionary=session.settlement
+-		busy_text.text="已处理%d / %d秒，完成前暂不可操作。"%[int(s.get("processed",0)),int(s.get("steps",0))]
+-		busy_bar.max_value=maxi(1,int(s.get("steps",0)));busy_bar.value=int(s.get("processed",0))
+ 
+ # ---- A6 offline result card ----
+ # Takes each new report once. A finished offline report that wants the card (View rules) waits

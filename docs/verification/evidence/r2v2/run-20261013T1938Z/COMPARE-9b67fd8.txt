@@ -1,0 +1,113 @@
+# 1. check-name sets: r2v2 (7d7278b) vs r2pkg (9b67fd8)
+same  E1-02/t2_dynamic_run1 (33 checks) = r2pkg E1-02/t2_dynamic_run1
+same  E1-05/t2_font_strings_run1 (14 checks) = r2pkg E1-05/t2_font_strings_run1
+same  E1-06/t2_contrast_r2b (53 checks) = r2pkg E1-06/t2_contrast_r2b
+same  E1-08/t2_save_import_v3 (82 checks) = r2pkg E1-08/t2_save_import_v3
+same  E1-CMP/t2_compact_r2b (176 checks) = r2pkg E1-CMP/t2_compact_r2b
+same  E1-CMP/t2_compact_diag_run1 (73 checks) = r2pkg E1-CMP/t2_compact_diag_run1
+same  E1-CMP/t2_longpath_run1 (64 checks) = r2pkg E1-CMP/t2_longpath_run1
+same  R2B-A6A7/t2_a6a7_run1 (341 checks) = r2pkg R2B-A6A7/t2_a6a7_run1
+DIFF  R2V2-A6A7/t2_a6a7_v2_run1 (579) vs r2pkg R2B-A6A7/t2_a6a7_run1 (341): only in r2v2 238, only in r2pkg 0
+      FAIL entries in r2v2: 0; only-in-r2pkg: []
+      r2v2-only after_close_no_stale_notice: 6
+      r2v2-only busy_several_nonzero_batches: 16
+      r2v2-only busy_starts_at_0: 46
+      r2v2-only busy_text_bar_follow_job_monotonic_le_total: 46
+      r2v2-only card_only_after_commit: 40
+      r2v2-only no_stale_notice_when_card_appears: 7
+      r2v2-only notice_empty_while_settling: 10
+      r2v2-only other: PASS launch_9h_revision_on_disk: 1
+      r2v2-only other: PASS s100_live_1h_card_as_specified: 1
+      r2v2-only other: PASS s100_live_1h_closed_by_click_no_command_no_revision: 1
+      r2v2-only other: PASS s100_live_1h_focus_back: 1
+      r2v2-only other: PASS s100_live_1h_focus_on_ok: 1
+      r2v2-only other: PASS s100_live_1h_inside_window_not_cut: 1
+      r2v2-only other: PASS s100_live_1h_lines_from_report: 1
+      r2v2-only other: PASS s100_live_1h_open_card_keeps_focus_and_swallows_click: 1
+      r2v2-only other: PASS s100_live_1h_revision_on_disk: 1
+      r2v2-only other: PASS s100_live_1h_risk_line_and_tone: 1
+      r2v2-only other: PASS s100_live_fail_card_waits: 1
+      r2v2-only other: PASS s100_live_retry_card_as_specified: 1
+      r2v2-only other: PASS s100_live_retry_closed_by_space_no_command_no_revision: 1
+      r2v2-only other: PASS s100_live_retry_focus_back: 1
+      r2v2-only other: PASS s100_live_retry_focus_on_ok: 1
+      r2v2-only other: PASS s100_live_retry_inside_window_not_cut: 1
+      r2v2-only other: PASS s100_live_retry_lines_from_report: 1
+      r2v2-only other: PASS s100_live_retry_open_card_keeps_focus_and_swallows_click: 1
+      r2v2-only other: PASS s100_live_retry_revision_on_disk: 1
+      r2v2-only other: PASS s100_live_retry_risk_line_and_tone: 1
+      r2v2-only other: PASS s125_live_1h_card_as_specified: 1
+      r2v2-only other: PASS s125_live_1h_closed_by_click_no_command_no_revision: 1
+      r2v2-only other: PASS s125_live_1h_focus_back: 1
+      r2v2-only other: PASS s125_live_1h_focus_on_ok: 1
+      r2v2-only other: PASS s125_live_1h_inside_window_not_cut: 1
+      r2v2-only other: PASS s125_live_1h_lines_from_report: 1
+      r2v2-only other: PASS s125_live_1h_open_card_keeps_focus_and_swallows_click: 1
+      r2v2-only other: PASS s125_live_1h_revision_on_disk: 1
+      r2v2-only other: PASS s125_live_1h_risk_line_and_tone: 1
+      r2v2-only other: PASS s125_live_fail_card_waits: 1
+      r2v2-only other: PASS s125_live_retry_card_as_specified: 1
+      r2v2-only other: PASS s125_live_retry_closed_by_space_no_command_no_revision: 1
+      r2v2-only other: PASS s125_live_retry_focus_back: 1
+      r2v2-only other: PASS s125_live_retry_focus_on_ok: 1
+      r2v2-only other: PASS s125_live_retry_inside_window_not_cut: 1
+      r2v2-only other: PASS s125_live_retry_lines_from_report: 1
+      r2v2-only other: PASS s125_live_retry_open_card_keeps_focus_and_swallows_click: 1
+      r2v2-only other: PASS s125_live_retry_revision_on_disk: 1
+      r2v2-only other: PASS s125_live_retry_risk_line_and_tone: 1
+      r2v2-only other: PASS s150_live_1h_card_as_specified: 1
+      r2v2-only other: PASS s150_live_1h_closed_by_click_no_command_no_revision: 1
+      r2v2-only other: PASS s150_live_1h_focus_back: 1
+      r2v2-only other: PASS s150_live_1h_focus_on_ok: 1
+      r2v2-only other: PASS s150_live_1h_inside_window_not_cut: 1
+      r2v2-only other: PASS s150_live_1h_lines_from_report: 1
+      r2v2-only other: PASS s150_live_1h_open_card_keeps_focus_and_swallows_click: 1
+      r2v2-only other: PASS s150_live_1h_revision_on_disk: 1
+      r2v2-only other: PASS s150_live_1h_risk_line_and_tone: 1
+      r2v2-only other: PASS s150_live_fail_card_waits: 1
+      r2v2-only other: PASS s150_live_retry_card_as_specified: 1
+      r2v2-only other: PASS s150_live_retry_closed_by_space_no_command_no_revision: 1
+      r2v2-only other: PASS s150_live_retry_focus_back: 1
+      r2v2-only other: PASS s150_live_retry_focus_on_ok: 1
+      r2v2-only other: PASS s150_live_retry_inside_window_not_cut: 1
+      r2v2-only other: PASS s150_live_retry_lines_from_report: 1
+      r2v2-only other: PASS s150_live_retry_open_card_keeps_focus_and_swallows_click: 1
+      r2v2-only other: PASS s150_live_retry_revision_on_disk: 1
+      r2v2-only other: PASS s150_live_retry_risk_line_and_tone: 1
+      r2v2-only save_failure_kept_no_stale_notice: 3
+      r2v2-only settled_commit_failed_no_card: 6
+same  E1-10/p5_d1_runner (44 checks) = r2pkg E1-10/p5_d1_runner
+same  E1-10/p5_ui_runner (38 checks) = r2pkg E1-10/p5_ui_runner
+same  E1-10/p5_theme_runner (31 checks) = r2pkg E1-10/p5_theme_runner
+
+# 2. result values: card lines from the report, and R-01 233 s, in three runs
+checks: r2pkg R2B 28, r2v2 R2B 28, r2v2 R2V2 34; same names: False
+identical status + detail text in all three: 28 / 28
+  launch_9h_lines_from_report: { "main": "实际处理 28800 秒 · 本次上限 8 小时", "coins": "金币变化 +41.00", "research": "研究点变化 0.00", "notes": "离线时长超过本次上限，超过上限部分不再结算", "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）" }
+  s100_bankrupt_lines_from_report: { "main": "实际处理 1 秒 · 本次上限 8 小时", "coins": "金币变化 0.00", "research": "研究点变化 0.00", "notes": "本轮已破产，需确认重开；未处理部分未继续模拟", "risk": "当前最高风险 · 本轮破产：等待你确认重开。本轮不会自动重新开始。（另有 1 项）" }
+  s100_cap12_lines_from_report: { "main": "实际处理 43200 秒 · 本次上限 12 小时", "coins": "金币变化 +41.00", "research": "研究点变化 0.00", "notes": "离线时长超过本次上限，超过上限部分不再结算", "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）" }
+  s100_cap8_lines_from_report: { "main": "实际处理 28800 秒 · 本次上限 8 小时", "coins": "金币变化 +41.00", "research": "研究点变化 0.00", "notes": "离线时长超过本次上限，超过上限部分不再结算", "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）" }
+  s100_clock_back_lines_from_report: { "main": "实际处理 0 秒 · 本次上限 8 小时", "coins": "金币变化 0.00", "research": "研究点变化 0.00", "notes": "系统时间早于上次保存，本次未补算" }
+  s100_expire233_lines_from_report: { "main": "实际处理 233 秒 · 本次上限 8 小时", "coins": "金币变化 +105.00", "research": "研究点变化 0.00", "risk": "当前最高风险 · 寿命耗尽：场地A A1 基础机组 停止发电，维修后恢复。" }
+  s100_expire233_r01_life_end_stops_output_not_simulation: { "processed": 233, "ticks": [0, 233], "coins_delta": 105000, "research_delta": 0, "capped": false, "g1": { "damage": "normal_expired", "durability": 0, "heat": 0 }, "auto": [false, false], "risk": "当
+  s100_n1h_lines_from_report: { "main": "实际处理 3600 秒 · 本次上限 8 小时", "coins": "金币变化 +41.00", "research": "研究点变化 0.00", "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）" }
+  s100_n60s_lines_from_report: { "main": "实际处理 60 秒 · 本次上限 8 小时", "coins": "金币变化 +41.00", "research": "研究点变化 0.00", "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）" }
+  s100_net_loss_lines_from_report: { "main": "实际处理 1 秒 · 本次上限 8 小时", "coins": "金币变化 -5.00", "research": "研究点变化 0.00", "risk": "当前最高风险 · 本轮救助已使用：下一次符合条件的维护资金困境将导致破产。" }
+  s125_bankrupt_lines_from_report: { "main": "实际处理 1 秒 · 本次上限 8 小时", "coins": "金币变化 0.00", "research": "研究点变化 0.00", "notes": "本轮已破产，需确认重开；未处理部分未继续模拟", "risk": "当前最高风险 · 本轮破产：等待你确认重开。本轮不会自动重新开始。（另有 1 项）" }
+  s125_cap12_lines_from_report: { "main": "实际处理 43200 秒 · 本次上限 12 小时", "coins": "金币变化 +41.00", "research": "研究点变化 0.00", "notes": "离线时长超过本次上限，超过上限部分不再结算", "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）" }
+  s125_cap8_lines_from_report: { "main": "实际处理 28800 秒 · 本次上限 8 小时", "coins": "金币变化 +41.00", "research": "研究点变化 0.00", "notes": "离线时长超过本次上限，超过上限部分不再结算", "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）" }
+  s125_clock_back_lines_from_report: { "main": "实际处理 0 秒 · 本次上限 8 小时", "coins": "金币变化 0.00", "research": "研究点变化 0.00", "notes": "系统时间早于上次保存，本次未补算" }
+  s125_expire233_lines_from_report: { "main": "实际处理 233 秒 · 本次上限 8 小时", "coins": "金币变化 +105.00", "research": "研究点变化 0.00", "risk": "当前最高风险 · 寿命耗尽：场地A A1 基础机组 停止发电，维修后恢复。" }
+  s125_expire233_r01_life_end_stops_output_not_simulation: { "processed": 233, "ticks": [0, 233], "coins_delta": 105000, "research_delta": 0, "capped": false, "g1": { "damage": "normal_expired", "durability": 0, "heat": 0 }, "auto": [false, false], "risk": "当
+  s125_n1h_lines_from_report: { "main": "实际处理 3600 秒 · 本次上限 8 小时", "coins": "金币变化 +41.00", "research": "研究点变化 0.00", "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）" }
+  s125_n60s_lines_from_report: { "main": "实际处理 60 秒 · 本次上限 8 小时", "coins": "金币变化 +41.00", "research": "研究点变化 0.00", "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）" }
+  s125_net_loss_lines_from_report: { "main": "实际处理 1 秒 · 本次上限 8 小时", "coins": "金币变化 -5.00", "research": "研究点变化 0.00", "risk": "当前最高风险 · 本轮救助已使用：下一次符合条件的维护资金困境将导致破产。" }
+  s150_bankrupt_lines_from_report: { "main": "实际处理 1 秒 · 本次上限 8 小时", "coins": "金币变化 0.00", "research": "研究点变化 0.00", "notes": "本轮已破产，需确认重开；未处理部分未继续模拟", "risk": "当前最高风险 · 本轮破产：等待你确认重开。本轮不会自动重新开始。（另有 1 项）" }
+  s150_cap12_lines_from_report: { "main": "实际处理 43200 秒 · 本次上限 12 小时", "coins": "金币变化 +41.00", "research": "研究点变化 0.00", "notes": "离线时长超过本次上限，超过上限部分不再结算", "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）" }
+  s150_cap8_lines_from_report: { "main": "实际处理 28800 秒 · 本次上限 8 小时", "coins": "金币变化 +41.00", "research": "研究点变化 0.00", "notes": "离线时长超过本次上限，超过上限部分不再结算", "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）" }
+  s150_clock_back_lines_from_report: { "main": "实际处理 0 秒 · 本次上限 8 小时", "coins": "金币变化 0.00", "research": "研究点变化 0.00", "notes": "系统时间早于上次保存，本次未补算" }
+  s150_expire233_lines_from_report: { "main": "实际处理 233 秒 · 本次上限 8 小时", "coins": "金币变化 +105.00", "research": "研究点变化 0.00", "risk": "当前最高风险 · 寿命耗尽：场地A A1 基础机组 停止发电，维修后恢复。" }
+  s150_expire233_r01_life_end_stops_output_not_simulation: { "processed": 233, "ticks": [0, 233], "coins_delta": 105000, "research_delta": 0, "capped": false, "g1": { "damage": "normal_expired", "durability": 0, "heat": 0 }, "auto": [false, false], "risk": "当
+  s150_n1h_lines_from_report: { "main": "实际处理 3600 秒 · 本次上限 8 小时", "coins": "金币变化 +41.00", "research": "研究点变化 0.00", "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）" }
+  s150_n60s_lines_from_report: { "main": "实际处理 60 秒 · 本次上限 8 小时", "coins": "金币变化 +41.00", "research": "研究点变化 0.00", "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）" }
+  s150_net_loss_lines_from_report: { "main": "实际处理 1 秒 · 本次上限 8 小时", "coins": "金币变化 -5.00", "research": "研究点变化 0.00", "risk": "当前最高风险 · 本轮救助已使用：下一次符合条件的维护资金困境将导致破产。" }
