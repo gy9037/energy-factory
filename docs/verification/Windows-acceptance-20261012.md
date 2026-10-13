@@ -302,3 +302,19 @@ W3只读产品发现已创建 [Bug Issue #13](https://github.com/gy9037/energy-f
 实际pass（该周期后点）：新PID50212同档重开，READY15/2/原锚匹配；离线accepted25199ms/processed25/tick15→40，随后真实在线60末100/revision7/锚1791904416566。Exit0、wall61.2977561s；余额500000/RP0/event0保留，实际窗口49→59刷新，末EXIT/envelope/checksum/守恒核过。与之前付费关键点和周期前点分别列明，未用Mac故障注入替代Windows自有PID实测。
 
 原始包 `D:\EF-Windows-20261012\W3-force-after-306081e6-raw.zip`，528338字节、43成员、42输入逐项复验，SHA256 bd64debb970ff16897e8dc6768254f602b65584be8f5b9e233aeae1a04ee7328，索引SHA256 e77fcc2e65c24b486359312d22b54457eec4efb252d305037f65493752dd0c6a。[筛选证据](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P3/force-after-periodic/)含小文件及三张实际PNG。
+
+## 当前交 review 状态与真实回访交接
+
+2026-10-13T15:19:17.9860161Z最终原包/身份复查PRECHECK_OK：ZIP 138327757字节、SHA256仍8eeb5e9489eb13029588851accc572aacbab05951be2da4cb2155ff42b687036，13业务成员与SHA256SUMS文件hash匹配、13行无重复、零ps1；普通非提权/非SYSTEM/交互session1，所有游戏进程已退出。原始最终预检目录 `D:\EF-Windows-20261012\final-precheck-0e6bff40bb4448ad8efe7196a69359a2`；[脱敏最终预检与交接](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/final-handoff/)保留原件/副本hash映射。证据根仍为此前用户批准D盘偏差，未改执行策略、默认档、固定包或产品。
+
+| W/范围 | 当前结论 |
+| --- | --- |
+| W1 | 实际通过，协调者已记actual-pass；独立复核已安排但执行者尚未收到结论 |
+| W2 | 两轮正式数值与同档重开已核；旧轮/当前轮人工巡查FAIL，当前轮首轮Exit/精确wall未验证；自然维修/救助/二次破产/重置按实际范围通过，无法自然形成的混合/跨场收入/储能条件等仍未验证，Mac向量单列 |
+| W3 | 只读保存真实FAIL，Bug Issue13保持open/todo；实际在线/30分钟/占用及列明业务屏障/导入导出/三个自有强退点按范围通过；损坏/未来版本是明确隔离副本构造注入的拒绝或backup恢复证据，不冒称真实OS故障；24h尚待真实等待 |
+| W4 | 连续自然GUI两小时、实际活动及同档重开按范围通过；十二处人工巡查超时FAIL保留；新独立自然非空正常维修持久化通过，不豁免原轮过程失败，未覆盖的热修非空恢复等仍未验证 |
+| 跨OS/满盘/挂起/W5 | blocked：缺获准安全交换通道/可抛弃卷/唤醒方案/P5固定交接；未执行 |
+
+24h源GUID `twenty-four-hour-seed-db90eb2155c6470b948f0c432d605bf7`仍关闭，最终复查save原字节SHA256保持79ecc24f9778ec7d2fea1d8119d4dbd0cc835cd874c7659f1a5f8cb864a9f0a3。最早回访必须等2026-10-14T06:10:45.8376034Z；协调者已表示到点前唤醒执行者。后续先再次核身份/原包/argv/独立目录及输入hash，再同save新进程运行至少60秒，核READY与源checkpoint、初始8h cap只补8h及丢弃超限；再同save新进程重开验证不能分段领回旧超限。现在不能提前开该档或宣称24h/经营通过。
+
+本次恢复点已push：观察决定/Issue登记b0578196a2b35df5792bf7655b05126634bded7e；W2当前轮39223bb9287349bf9fa83c1e2b2d0dbcd0a5fade；P4正常维修持久化18f99911684b8d5e658ac26dfc11b936d0254712；P3业务占用bc045250a7fecfad199b0e0abe80abb3286aa937；周期前cfb31e455ca6fa42281106a10191a6e528e32837；周期后48be98a542660e494d1066c0ee36413bd3cb5880。最终交接commit以终端HEAD与origin分支同SHA记录为准。所有提交仅逐路径stage、核cached stat/check，作者仍为协调者批准一次性Codex/codex@localhost；未修改持久作者配置，不合并、不关闭Issue、不发布。原始大附件仍仅本机D:\EF-Windows-20261012，等待协调者按已有安全方式审阅，不建公开下载。
