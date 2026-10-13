@@ -1,0 +1,1197 @@
+{
+  "fixtures": "synthetic coins; expired/heat_broken/overheat device fields set directly (display only); repairs via real commands",
+  "fresh_verification_dir": true,
+  "fixture_state_valid_for_model": true,
+  "status_priority_labels": {
+    "ok": true,
+    "detail": {
+      "heat_broken+hot": "热损坏",
+      "expired": "已耗尽",
+      "expired+hot": "已耗尽",
+      "overheat_running": "超温",
+      "overheat+paused": "超温",
+      "paused": "暂停",
+      "running": ""
+    }
+  },
+  "normal_vs_heat_wording": {
+    "ok": true,
+    "detail": [
+      "热损坏 · 须手动确认维修",
+      "寿命耗尽 · 维修后恢复"
+    ]
+  },
+  "expired_keeps_overheat_risk": {
+    "ok": true,
+    "detail": "残热超温：无相邻散热，修好后仍会损坏"
+  },
+  "ring_only_for_active_risk": true,
+  "overheat_copy_by_adjacent_cooler": {
+    "ok": true,
+    "detail": {
+      "running_no_cooler": "超温 · 仍在发电并快速损耗；无相邻散热，暂停也不会降温",
+      "paused_no_cooler": "超温 · 已暂停但无相邻散热，温度不会下降，将损耗至热损坏",
+      "field_paused_no_cooler": "超温 · 已暂停但无相邻散热，温度不会下降，将损耗至热损坏",
+      "broken_no_cooler": "残热超温：无相邻散热，修好后仍会损坏",
+      "running_cooled": "超温 · 仍在发电并快速损耗；暂停后由相邻散热降温",
+      "paused_cooled": "超温 · 已暂停，相邻散热降温中，降到 60 或以下前仍会损耗",
+      "broken_cooled": "残热超温：降到 60 或以下前修好，耐久仍会下降"
+    }
+  },
+  "rule_backs_overheat_copy": {
+    "ok": true,
+    "detail": [
+      65000,
+      290,
+      60290
+    ]
+  },
+  "overheat_alert_full_text": {
+    "ok": true,
+    "detail": "场地A C3 基础机组 已暂停但无相邻散热，温度不会下降，将损耗至热损坏。"
+  },
+  "flow_copy_fixture": "display-only p1 core, real p1_model.command/step",
+  "seller_lab_battery_flow_copy": {
+    "ok": true,
+    "detail": {
+      "before_first_tick": [
+        "自动运行",
+        "自动运行"
+      ],
+      "sale": [
+        "自动运行 · 本场地售电 +1.00 金币/秒",
+        "自动运行 · 本期未获电（电力优先用于售电）",
+        "1.00",
+        "0.00"
+      ],
+      "research": [
+        "自动运行 · 本场地售电 +0.80 金币/秒",
+        "自动运行 · 本场地研究点 +0.20/秒",
+        "0.80",
+        "0.20"
+      ],
+      "research_all_to_labs": "自动运行 · 本期未获电（电力优先用于科研）",
+      "no_power": [
+        "自动运行 · 本期无可用电力",
+        "自动运行 · 本期无可用电力"
+      ],
+      "battery": {
+        "charge": [
+          "自动运行 · 本期充电（本场地有余电）",
+          "自动运行 · 本期充电（本场地有余电）",
+          10000
+        ],
+        "discharge": [
+          "自动运行 · 本场地本期放电补足用电",
+          "自动运行 · 本场地本期放电补足用电",
+          20000,
+          10000
+        ],
+        "idle": [
+          "自动运行 · 本场地本期未充放电",
+          "自动运行 · 本场地本期未充放电"
+        ]
+      },
+      "two_sellers": [
+        "自动运行 · 本场地售电 +3.00 金币/秒",
+        "自动运行 · 本场地售电 +3.00 金币/秒",
+        "3.00"
+      ]
+    }
+  },
+  "expired_detail_cost_and_T": {
+    "ok": true,
+    "detail": "维修：花费 20.00 金币 · 预计 5 秒"
+  },
+  "normal_confirm_copy": {
+    "ok": true,
+    "detail": [
+      "确认付费维修",
+      "维修场地A基础机组将花费20.00金币，预计5秒。"
+    ]
+  },
+  "normal_cancel_no_effect": true,
+  "normal_confirm_once": {
+    "ok": true,
+    "detail": [
+      20000,
+      {
+        "field": 0,
+        "left": 5,
+        "hot": false,
+        "paused": false
+      }
+    ]
+  },
+  "normal_repair_detail_X_T_cost": {
+    "ok": true,
+    "detail": "剩余 5 / 5 秒 · 费用 20.00 金币（开始时已扣）\n完成后恢复发电"
+  },
+  "normal_countdown": [
+    [
+      0,
+      5,
+      "剩余 5 / 5 秒 · 费用 20.00 金币（开始时已扣）"
+    ],
+    [
+      1,
+      4,
+      "剩余 4 / 5 秒 · 费用 20.00 金币（开始时已扣）"
+    ],
+    [
+      2,
+      3,
+      "剩余 3 / 5 秒 · 费用 20.00 金币（开始时已扣）"
+    ],
+    [
+      3,
+      2,
+      "剩余 2 / 5 秒 · 费用 20.00 金币（开始时已扣）"
+    ],
+    [
+      4,
+      1,
+      "剩余 1 / 5 秒 · 费用 20.00 金币（开始时已扣）"
+    ],
+    [
+      5,
+      0,
+      ""
+    ]
+  ],
+  "normal_countdown_points": {
+    "ok": true,
+    "detail": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ]
+  },
+  "normal_completion_restores_running": {
+    "ok": true,
+    "detail": [
+      "none",
+      300,
+      false,
+      "运行中"
+    ]
+  },
+  "heat_broken_detail_cost_and_T": {
+    "ok": true,
+    "detail": [
+      "热损坏 · 须手动确认维修",
+      "维修：花费 50.00 金币 · 预计 10 秒 · 完成后保持暂停",
+      "热损坏维修…"
+    ]
+  },
+  "heat_broken_shows_residual_risk": {
+    "ok": true,
+    "detail": "△ 残热超温：无相邻散热，修好后仍会损坏"
+  },
+  "heat_confirm_copy": {
+    "ok": true,
+    "detail": [
+      "确认热损坏维修",
+      "需手动确认。花费50.00金币，预计10秒。完成后保持暂停，请确认散热后再启动。\n当前温度 72.0，高于超温线 60。\n无相邻散热，温度不会下降，修好后仍会损耗直至热损坏。\n建议先在上下左右相邻格建散热单元，降到 60 或以下再维修。"
+    ]
+  },
+  "heat_cancel_no_effect": true,
+  "heat_confirm_once": {
+    "ok": true,
+    "detail": [
+      50000,
+      {
+        "field": 0,
+        "left": 10,
+        "hot": true,
+        "paused": false
+      }
+    ]
+  },
+  "heat_repair_detail_and_risk_not_hidden": {
+    "ok": true,
+    "detail": [
+      "维修中",
+      "剩余 10 / 10 秒 · 费用 50.00 金币（开始时已扣）\n完成后保持暂停，请确认散热后再启动",
+      "△ 残热超温：无相邻散热，修好后仍会损坏"
+    ]
+  },
+  "heat_countdown": [
+    [
+      5,
+      10,
+      "剩余 10 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      6,
+      9,
+      "剩余 9 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      7,
+      8,
+      "剩余 8 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      8,
+      7,
+      "剩余 7 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      9,
+      6,
+      "剩余 6 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      10,
+      5,
+      "剩余 5 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      11,
+      4,
+      "剩余 4 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      12,
+      3,
+      "剩余 3 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      13,
+      2,
+      "剩余 2 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      14,
+      1,
+      "剩余 1 / 10 秒 · 费用 50.00 金币（开始时已扣）"
+    ],
+    [
+      15,
+      0,
+      ""
+    ]
+  ],
+  "heat_countdown_points": {
+    "ok": true,
+    "detail": [
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ]
+  },
+  "heat_completion_stays_paused": {
+    "ok": true,
+    "detail": [
+      "none",
+      300,
+      true,
+      "超温 · 已暂停但无相邻散热，温度不会下降，将损耗至热损坏"
+    ]
+  },
+  "repair_plus_overheat_risk_visible": {
+    "ok": true,
+    "detail": [
+      "维修中",
+      "△ 残热超温：耐久仍在下降，降到 0 会变为热损坏并中断本次维修"
+    ]
+  },
+  "detail_row_positions": {
+    "running": {
+      "pause": "(908.0, 207.0)",
+      "move": "(1004.0, 207.0)",
+      "remove": "(1072.0, 207.0)",
+      "repair": "(908.0, 251.0)",
+      "upgrade": "(1030.0, 251.0)"
+    },
+    "overheat": {
+      "pause": "(908.0, 207.0)",
+      "move": "(1004.0, 207.0)",
+      "remove": "(1072.0, 207.0)",
+      "repair": "(908.0, 251.0)",
+      "upgrade": "(1030.0, 251.0)"
+    },
+    "overheat_paused": {
+      "pause": "(908.0, 207.0)",
+      "move": "(1004.0, 207.0)",
+      "remove": "(1072.0, 207.0)",
+      "repair": "(908.0, 251.0)",
+      "upgrade": "(1030.0, 251.0)"
+    },
+    "heat_broken": {
+      "pause": "(908.0, 207.0)",
+      "move": "(1004.0, 207.0)",
+      "remove": "(1072.0, 207.0)",
+      "repair": "(908.0, 251.0)",
+      "upgrade": "(1030.0, 251.0)"
+    },
+    "expired_hot": {
+      "pause": "(908.0, 207.0)",
+      "move": "(1004.0, 207.0)",
+      "remove": "(1072.0, 207.0)",
+      "repair": "(908.0, 251.0)",
+      "upgrade": "(1030.0, 251.0)"
+    },
+    "expired": {
+      "pause": "(908.0, 207.0)",
+      "move": "(1004.0, 207.0)",
+      "remove": "(1072.0, 207.0)",
+      "repair": "(908.0, 251.0)",
+      "upgrade": "(1030.0, 251.0)"
+    },
+    "heat_repairing": {
+      "pause": "(908.0, 207.0)",
+      "move": "(1004.0, 207.0)",
+      "remove": "(1072.0, 207.0)",
+      "repair": "(908.0, 251.0)",
+      "upgrade": "(1030.0, 251.0)"
+    },
+    "after_heat_repair_residual": {
+      "pause": "(908.0, 207.0)",
+      "move": "(1004.0, 207.0)",
+      "remove": "(1072.0, 207.0)",
+      "repair": "(908.0, 251.0)",
+      "upgrade": "(1030.0, 251.0)"
+    },
+    "repair_plus_overheat": {
+      "pause": "(908.0, 207.0)",
+      "move": "(1004.0, 207.0)",
+      "remove": "(1072.0, 207.0)",
+      "repair": "(908.0, 251.0)",
+      "upgrade": "(1030.0, 251.0)"
+    }
+  },
+  "detail_buttons_fixed_across_states": {
+    "ok": true,
+    "detail": {
+      "ref": {
+        "pause": "(908.0, 207.0)",
+        "move": "(1004.0, 207.0)",
+        "remove": "(1072.0, 207.0)",
+        "repair": "(908.0, 251.0)",
+        "upgrade": "(1030.0, 251.0)"
+      },
+      "moved": {}
+    }
+  },
+  "a4_confirm_rule": {
+    "g2_running_one_cooler": [
+      65000,
+      69000,
+      true
+    ],
+    "g1_running_one_cooler": [
+      65000,
+      59000,
+      true
+    ],
+    "g2_paused_one_cooler": [
+      65000,
+      55000,
+      false
+    ],
+    "g2_running_no_cooler": [
+      65000,
+      79000,
+      true
+    ],
+    "g2_paused_no_cooler": [
+      65000,
+      65000,
+      false
+    ],
+    "heat_broken_unpaused_cooler": [
+      72000,
+      62000,
+      false
+    ],
+    "heat_broken_no_cooler": [
+      72000,
+      72000,
+      false
+    ],
+    "paused_cooler_taken_by_hotter": [
+      65000,
+      65000,
+      false
+    ]
+  },
+  "a4_repair_confirm_heat_branches": {
+    "ok": true,
+    "detail": {
+      "dialogs": {
+        "g2_running_one_cooler": [
+          "确认付费维修",
+          "当前温度 65.0，高于超温线 60。\n仍在发电，相邻散热不足以降温。\n建议先暂停发电，降到 60 或以下再维修。",
+          ""
+        ],
+        "g1_running_one_cooler": [
+          "确认付费维修",
+          "当前温度 65.0，高于超温线 60。\n相邻散热正在降温，建议降到 60 或以下再维修。",
+          ""
+        ],
+        "g2_paused_one_cooler": [
+          "确认付费维修",
+          "当前温度 65.0，高于超温线 60。\n相邻散热正在降温，建议降到 60 或以下再维修。",
+          ""
+        ],
+        "g2_running_no_cooler": [
+          "确认付费维修",
+          "当前温度 65.0，高于超温线 60。\n无相邻散热，温度不会下降，修好后仍会损耗直至热损坏。\n建议先在上下左右相邻格建散热单元，降到 60 或以下再维修。",
+          ""
+        ],
+        "g2_paused_no_cooler": [
+          "确认付费维修",
+          "当前温度 65.0，高于超温线 60。\n无相邻散热，温度不会下降，修好后仍会损耗直至热损坏。\n建议先在上下左右相邻格建散热单元，降到 60 或以下再维修。",
+          ""
+        ],
+        "heat_broken_unpaused_cooler": [
+          "确认热损坏维修",
+          "当前温度 72.0，高于超温线 60。\n相邻散热正在降温，建议降到 60 或以下再维修。",
+          ""
+        ],
+        "heat_broken_no_cooler": [
+          "确认热损坏维修",
+          "当前温度 72.0，高于超温线 60。\n无相邻散热，温度不会下降，修好后仍会损耗直至热损坏。\n建议先在上下左右相邻格建散热单元，降到 60 或以下再维修。",
+          ""
+        ],
+        "paused_cooler_taken_by_hotter": [
+          "确认付费维修",
+          "当前温度 65.0，高于超温线 60。\n相邻散热当前未使温度下降，修好后仍会损耗。",
+          ""
+        ]
+      },
+      "rule": {
+        "g2_running_one_cooler": [
+          65000,
+          69000,
+          true
+        ],
+        "g1_running_one_cooler": [
+          65000,
+          59000,
+          true
+        ],
+        "g2_paused_one_cooler": [
+          65000,
+          55000,
+          false
+        ],
+        "g2_running_no_cooler": [
+          65000,
+          79000,
+          true
+        ],
+        "g2_paused_no_cooler": [
+          65000,
+          65000,
+          false
+        ],
+        "heat_broken_unpaused_cooler": [
+          72000,
+          62000,
+          false
+        ],
+        "heat_broken_no_cooler": [
+          72000,
+          72000,
+          false
+        ],
+        "paused_cooler_taken_by_hotter": [
+          65000,
+          65000,
+          false
+        ]
+      },
+      "rule_bad": [],
+      "restored": true
+    }
+  },
+  "hint_bubble_avoids_buildings_labels_tags": {
+    "ok": true,
+    "detail": {
+      "shown": 14,
+      "omitted": 10,
+      "bad": []
+    }
+  },
+  "pulsing_cells_are_risk_or_repair": {
+    "ok": true,
+    "detail": [
+      "A3",
+      "A4",
+      "C1",
+      "C3",
+      "D2"
+    ]
+  },
+  "motion_on_varies_off_static": {
+    "ok": true,
+    "detail": [
+      0.9,
+      0.3,
+      0.75,
+      0.75
+    ]
+  },
+  "motion_toggle_session_only_no_state_change": true,
+  "side_pages_ops_then_device": true,
+  "build_mode_occupied_and_end_button": {
+    "ok": true,
+    "detail": {
+      "idle_btn": false,
+      "occupied_hint": "B4 · 此格已有设备，结束建造后可查看",
+      "click_flash": "B4 · 此格已有设备，结束建造后可查看",
+      "btn": [
+        true,
+        "结束建造"
+      ],
+      "rect_same_in_mode": true,
+      "selected_unchanged": true,
+      "no_command": true,
+      "after_button": [
+        "",
+        false,
+        true
+      ],
+      "move": [
+        true,
+        "取消移动",
+        "D4 · 此格已有设备"
+      ]
+    }
+  },
+  "build_bar_price_and_first_unmet": {
+    "ok": true,
+    "detail": {
+      "pre": {
+        "g1_ok": [
+          "建造基础机组（100.00 金币）：选择一个空格 · 右键或 Esc 取消",
+          "建造基础机组 · 100.00 金币",
+          true
+        ],
+        "lab_unexpanded": [
+          "建造研究室（150.00 金币）：先扩建场地A，再建研究室 · 右键或 Esc 取消",
+          "建造研究室 · 150.00 金币\n暂不可建：先扩建场地A，再建研究室",
+          true
+        ],
+        "g2_no_tech": [
+          "建造高载机组（350.00 金币）：需先研究高载机组科技 · 右键或 Esc 取消",
+          "建造高载机组 · 350.00 金币\n暂不可建：需先研究高载机组科技",
+          true
+        ],
+        "g1_no_coins": [
+          "建造基础机组（100.00 金币）：金币不足 · 右键或 Esc 取消",
+          "建造基础机组 · 100.00 金币\n暂不可建：金币不足",
+          true
+        ],
+        "left_full_unexpanded": [
+          "建造基础机组（100.00 金币）：需先扩建场地A（300.00 金币） · 右键或 Esc 取消",
+          "建造基础机组 · 100.00 金币\n暂不可建：需先扩建场地A（300.00 金币）",
+          true
+        ]
+      },
+      "disagree": [],
+      "restored": true
+    }
+  },
+  "compact_150_fit": {
+    "g1_ok": [
+      200.0,
+      267.0
+    ],
+    "lab_unexpanded": [
+      256.0,
+      267.0
+    ],
+    "g2_no_tech": [
+      248.0,
+      267.0
+    ],
+    "g1_no_coins": [
+      176.0,
+      267.0
+    ],
+    "left_full_unexpanded": [
+      208.0,
+      267.0
+    ],
+    "keyboard_empty_cell": [
+      165.0,
+      267.0
+    ],
+    "hover_occupied_cell": [
+      205.0,
+      267.0
+    ],
+    "move_occupied_cell": [
+      151.0,
+      267.0
+    ]
+  },
+  "compact_mode_line_fits_150": {
+    "ok": true,
+    "detail": {
+      "text": {
+        "g1_ok": "基础机组 100.00 金币：选择一个空格",
+        "lab_unexpanded": "研究室 150.00 金币：先扩建场地A，再建研究室",
+        "g2_no_tech": "高载机组 350.00 金币：需先研究高载机组科技",
+        "g1_no_coins": "基础机组 100.00 金币：金币不足",
+        "left_full_unexpanded": "基础机组 100.00 金币：需先扩建场地A",
+        "keyboard_empty_cell": "B2 · 建造基础机组 100.00 金币",
+        "hover_occupied_cell": "B4 · 此格已有设备，结束建造后可查看",
+        "move_occupied_cell": "移动 #6：D4 · 此格已有设备"
+      },
+      "font_w_label_w": {
+        "g1_ok": [
+          200.0,
+          267.0
+        ],
+        "lab_unexpanded": [
+          256.0,
+          267.0
+        ],
+        "g2_no_tech": [
+          248.0,
+          267.0
+        ],
+        "g1_no_coins": [
+          176.0,
+          267.0
+        ],
+        "left_full_unexpanded": [
+          208.0,
+          267.0
+        ],
+        "keyboard_empty_cell": [
+          165.0,
+          267.0
+        ],
+        "hover_occupied_cell": [
+          205.0,
+          267.0
+        ],
+        "move_occupied_cell": [
+          151.0,
+          267.0
+        ]
+      },
+      "bad": [],
+      "restored": true
+    }
+  },
+  "a6_reports": {
+    "zero_26s": {
+      "kind": "offline",
+      "elapsed_ms": 26000,
+      "accepted_ms": 26000,
+      "cap": 28800,
+      "capped": false,
+      "clock_backwards": false,
+      "tick_from": 0,
+      "event_from": 0,
+      "processed_seconds": 26,
+      "bankrupt": false,
+      "tick_to": 26,
+      "coins_delta": 0,
+      "research_delta": 0,
+      "event_to": 0
+    },
+    "earn_26s": {
+      "kind": "offline",
+      "elapsed_ms": 26000,
+      "accepted_ms": 26000,
+      "cap": 28800,
+      "capped": false,
+      "clock_backwards": false,
+      "tick_from": 0,
+      "event_from": 2,
+      "processed_seconds": 26,
+      "bankrupt": false,
+      "tick_to": 26,
+      "coins_delta": 26000,
+      "research_delta": 0,
+      "event_to": 2
+    },
+    "earn_59999ms": {
+      "kind": "offline",
+      "elapsed_ms": 59999,
+      "accepted_ms": 59999,
+      "cap": 28800,
+      "capped": false,
+      "clock_backwards": false,
+      "tick_from": 0,
+      "event_from": 2,
+      "processed_seconds": 59,
+      "bankrupt": false,
+      "tick_to": 59,
+      "coins_delta": 41000,
+      "research_delta": 0,
+      "event_to": 3
+    },
+    "earn_60s": {
+      "kind": "offline",
+      "elapsed_ms": 60000,
+      "accepted_ms": 60000,
+      "cap": 28800,
+      "capped": false,
+      "clock_backwards": false,
+      "tick_from": 0,
+      "event_from": 2,
+      "processed_seconds": 60,
+      "bankrupt": false,
+      "tick_to": 60,
+      "coins_delta": 41000,
+      "research_delta": 0,
+      "event_to": 3
+    },
+    "earn_1h": {
+      "kind": "offline",
+      "elapsed_ms": 3600000,
+      "accepted_ms": 3600000,
+      "cap": 28800,
+      "capped": false,
+      "clock_backwards": false,
+      "tick_from": 0,
+      "event_from": 2,
+      "processed_seconds": 3600,
+      "bankrupt": false,
+      "tick_to": 3600,
+      "coins_delta": 41000,
+      "research_delta": 0,
+      "event_to": 3
+    },
+    "earn_over_cap": {
+      "kind": "offline",
+      "elapsed_ms": 30000000,
+      "accepted_ms": 28800000,
+      "cap": 28800,
+      "capped": true,
+      "clock_backwards": false,
+      "tick_from": 0,
+      "event_from": 2,
+      "processed_seconds": 28800,
+      "bankrupt": false,
+      "tick_to": 28800,
+      "coins_delta": 41000,
+      "research_delta": 0,
+      "event_to": 3
+    },
+    "cap12_over": {
+      "kind": "offline",
+      "elapsed_ms": 50000000,
+      "accepted_ms": 43200000,
+      "cap": 43200,
+      "capped": true,
+      "clock_backwards": false,
+      "tick_from": 0,
+      "event_from": 2,
+      "processed_seconds": 43200,
+      "bankrupt": false,
+      "tick_to": 43200,
+      "coins_delta": 41000,
+      "research_delta": 0,
+      "event_to": 3
+    },
+    "clock_back": {
+      "kind": "offline",
+      "elapsed_ms": 0,
+      "accepted_ms": 0,
+      "cap": 28800,
+      "capped": false,
+      "clock_backwards": true,
+      "tick_from": 0,
+      "event_from": 2,
+      "processed_seconds": 0,
+      "bankrupt": false,
+      "tick_to": 0,
+      "coins_delta": 0,
+      "research_delta": 0,
+      "event_to": 2
+    },
+    "aid_loss_1s": {
+      "kind": "offline",
+      "elapsed_ms": 1000,
+      "accepted_ms": 1000,
+      "cap": 28800,
+      "capped": false,
+      "clock_backwards": false,
+      "tick_from": 0,
+      "event_from": 2,
+      "processed_seconds": 1,
+      "bankrupt": false,
+      "tick_to": 1,
+      "coins_delta": -5000,
+      "research_delta": 0,
+      "event_to": 3
+    },
+    "bankrupt": {
+      "kind": "offline",
+      "elapsed_ms": 10000,
+      "accepted_ms": 10000,
+      "cap": 28800,
+      "capped": false,
+      "clock_backwards": false,
+      "tick_from": 0,
+      "event_from": 2,
+      "processed_seconds": 1,
+      "bankrupt": true,
+      "tick_to": 1,
+      "coins_delta": 0,
+      "research_delta": 0,
+      "event_to": 3
+    },
+    "research_loss_literal": {
+      "kind": "offline",
+      "elapsed_ms": 5000,
+      "processed_seconds": 5,
+      "cap": 28800,
+      "coins_delta": 0,
+      "research_delta": -1000
+    },
+    "import": {
+      "kind": "import",
+      "processed_seconds": 0,
+      "message": "导入不补算文件年代"
+    }
+  },
+  "a6_which_reports_get_the_card": {
+    "ok": true,
+    "detail": {
+      "zero_26s": false,
+      "earn_26s": false,
+      "earn_59999ms": false,
+      "earn_60s": true,
+      "earn_1h": true,
+      "earn_over_cap": true,
+      "cap12_over": true,
+      "clock_back": true,
+      "aid_loss_1s": true,
+      "bankrupt": true,
+      "research_loss_literal": true,
+      "import": false
+    }
+  },
+  "a6_card_lines_match_report": {
+    "ok": true,
+    "detail": {
+      "mismatch": [],
+      "lines": {
+        "zero_26s": {
+          "main": "实际处理 26 秒 · 本次上限 8 小时",
+          "coins": "金币变化 0.00",
+          "research": "研究点变化 0.00",
+          "notes": [],
+          "danger": false
+        },
+        "earn_26s": {
+          "main": "实际处理 26 秒 · 本次上限 8 小时",
+          "coins": "金币变化 +26.00",
+          "research": "研究点变化 0.00",
+          "notes": [],
+          "danger": false
+        },
+        "earn_59999ms": {
+          "main": "实际处理 59 秒 · 本次上限 8 小时",
+          "coins": "金币变化 +41.00",
+          "research": "研究点变化 0.00",
+          "notes": [],
+          "danger": false
+        },
+        "earn_60s": {
+          "main": "实际处理 60 秒 · 本次上限 8 小时",
+          "coins": "金币变化 +41.00",
+          "research": "研究点变化 0.00",
+          "notes": [],
+          "danger": false
+        },
+        "earn_1h": {
+          "main": "实际处理 3600 秒 · 本次上限 8 小时",
+          "coins": "金币变化 +41.00",
+          "research": "研究点变化 0.00",
+          "notes": [],
+          "danger": false
+        },
+        "earn_over_cap": {
+          "main": "实际处理 28800 秒 · 本次上限 8 小时",
+          "coins": "金币变化 +41.00",
+          "research": "研究点变化 0.00",
+          "notes": [
+            "离线时长超过本次上限，超过上限部分不再结算"
+          ],
+          "danger": false
+        },
+        "cap12_over": {
+          "main": "实际处理 43200 秒 · 本次上限 12 小时",
+          "coins": "金币变化 +41.00",
+          "research": "研究点变化 0.00",
+          "notes": [
+            "离线时长超过本次上限，超过上限部分不再结算"
+          ],
+          "danger": false
+        },
+        "clock_back": {
+          "main": "实际处理 0 秒 · 本次上限 8 小时",
+          "coins": "金币变化 0.00",
+          "research": "研究点变化 0.00",
+          "notes": [
+            "系统时间早于上次保存，本次未补算"
+          ],
+          "danger": false
+        },
+        "aid_loss_1s": {
+          "main": "实际处理 1 秒 · 本次上限 8 小时",
+          "coins": "金币变化 -5.00",
+          "research": "研究点变化 0.00",
+          "notes": [],
+          "danger": false
+        },
+        "bankrupt": {
+          "main": "实际处理 1 秒 · 本次上限 8 小时",
+          "coins": "金币变化 0.00",
+          "research": "研究点变化 0.00",
+          "notes": [
+            "本轮已破产，需确认重开；未处理部分未继续模拟"
+          ],
+          "danger": true
+        },
+        "research_loss_literal": {
+          "main": "实际处理 5 秒 · 本次上限 8 小时",
+          "coins": "金币变化 0.00",
+          "research": "研究点变化 -1.00",
+          "notes": [],
+          "danger": false
+        },
+        "import": {
+          "main": "实际处理 0 秒 · 本次上限 0 秒",
+          "coins": "金币变化 0.00",
+          "research": "研究点变化 0.00",
+          "notes": [],
+          "danger": false
+        }
+      }
+    }
+  },
+  "a6_live_threshold_close_once": {
+    "ok": true,
+    "detail": {
+      "live": {
+        "26s": [
+          false,
+          false,
+          26000,
+          26,
+          26
+        ],
+        "59999ms": [
+          false,
+          false
+        ],
+        "60s_closed": [
+          false,
+          false,
+          0,
+          true
+        ],
+        "60s_refreshed": [
+          false,
+          0,
+          true
+        ]
+      },
+      "card60": {
+        "open": true,
+        "busy": true,
+        "title": "离线结算结果",
+        "main": "实际处理 60 秒 · 本次上限 8 小时",
+        "coins": "金币变化 0.00",
+        "research": "研究点变化 0.00",
+        "notes": "",
+        "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）",
+        "focus": true,
+        "queued": 1
+      }
+    }
+  },
+  "a6_queues_behind_confirmation": {
+    "ok": true,
+    "detail": {
+      "queued": {
+        "open": false,
+        "busy": false,
+        "title": "正在结算离线进度",
+        "main": "",
+        "coins": "",
+        "research": "",
+        "notes": "",
+        "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）",
+        "focus": false,
+        "queued": 1
+      },
+      "dialog_kept": true,
+      "after_cancel": {
+        "open": true,
+        "busy": true,
+        "title": "离线结算结果",
+        "main": "实际处理 65 秒 · 本次上限 8 小时",
+        "coins": "金币变化 0.00",
+        "research": "研究点变化 0.00",
+        "notes": "",
+        "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）",
+        "focus": true,
+        "queued": 1
+      }
+    }
+  },
+  "a6_save_failure_first_then_once": {
+    "ok": true,
+    "detail": {
+      "halted": {
+        "open": false,
+        "busy": false,
+        "title": "正在结算离线进度",
+        "main": "",
+        "coins": "",
+        "research": "",
+        "notes": "",
+        "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）",
+        "focus": false,
+        "queued": 1
+      },
+      "retried": {
+        "open": true,
+        "busy": true,
+        "title": "离线结算结果",
+        "main": "实际处理 70 秒 · 本次上限 8 小时",
+        "coins": "金币变化 0.00",
+        "research": "研究点变化 0.00",
+        "notes": "",
+        "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）",
+        "focus": true,
+        "queued": 1
+      },
+      "retry_report": {
+        "kind": "offline",
+        "elapsed_ms": 0,
+        "accepted_ms": 0,
+        "cap": 28800,
+        "capped": false,
+        "clock_backwards": false,
+        "tick_from": 280,
+        "event_from": 3,
+        "processed_seconds": 0,
+        "bankrupt": false,
+        "tick_to": 280,
+        "coins_delta": 0,
+        "research_delta": 0,
+        "event_to": 3
+      },
+      "closed": {
+        "open": false,
+        "busy": false,
+        "title": "正在结算离线进度",
+        "main": "",
+        "coins": "",
+        "research": "",
+        "notes": "",
+        "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）",
+        "focus": false,
+        "queued": 0
+      }
+    }
+  },
+  "a6_import_drops_old_result": {
+    "ok": true,
+    "detail": {
+      "queued": {
+        "open": false,
+        "busy": false,
+        "title": "正在结算离线进度",
+        "main": "",
+        "coins": "",
+        "research": "",
+        "notes": "",
+        "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）",
+        "focus": false,
+        "queued": 1
+      },
+      "imported": {
+        "open": false,
+        "busy": false,
+        "title": "正在结算离线进度",
+        "main": "",
+        "coins": "",
+        "research": "",
+        "notes": "",
+        "risk": "当前最高风险 · 热损坏：场地A A1 基础机组 须手动确认维修。（另有 1 项）",
+        "focus": false,
+        "queued": 0
+      }
+    }
+  },
+  "a6_bankrupt_card_no_restart": {
+    "ok": true,
+    "detail": {
+      "open": true,
+      "busy": true,
+      "title": "离线结算结果",
+      "main": "实际处理 1 秒 · 本次上限 8 小时",
+      "coins": "金币变化 0.00",
+      "research": "研究点变化 0.00",
+      "notes": "本轮已破产，需确认重开；未处理部分未继续模拟",
+      "risk": "当前最高风险 · 本轮破产：等待你确认重开。本轮不会自动重新开始。（另有 1 项）",
+      "focus": true,
+      "queued": 1
+    }
+  },
+  "a7_save_time_and_revision_tooltip": {
+    "ok": true,
+    "detail": {
+      "saved": [
+        "已保存 · 02:52:05",
+        "保存版本 31",
+        "已保存 · 02:52:05",
+        "保存版本 31",
+        true,
+        31
+      ],
+      "failed": [
+        "尚未保存 · 经营已暂停",
+        "原因：写入存档失败（测试注入）\n技术详情：Injected write failure.",
+        "尚未保存 · 经营已暂停",
+        "原因：写入存档失败（测试注入）\n技术详情：Injected write failure.",
+        true,
+        31
+      ],
+      "retried": [
+        "已保存 · 02:52:05",
+        "保存版本 33",
+        "已保存 · 02:52:05",
+        "保存版本 33",
+        true,
+        33
+      ],
+      "clock_of_anchor": "02:52:05",
+      "wide": [
+        "已保存 · 02:52:05",
+        "保存版本 33",
+        "已保存 · 02:52:05",
+        "保存版本 33",
+        false,
+        33
+      ]
+    }
+  }
+}

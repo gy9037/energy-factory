@@ -1,0 +1,1012 @@
+{
+	"case": "E1-08",
+	"content_scale": 1.0,
+	"f3_texts": {
+		"F3_fail_replace_chinese": {
+			"alert_text": "尚未保存：经营已暂停。旧档保留，请重试保存或导出最后确认快照。",
+			"build_tooltip": "尚未保存，经营已暂停：请先重试保存",
+			"flash": "尚未保存：替换存档失败（测试注入）",
+			"notice": "",
+			"save_tooltip": "原因：替换存档失败（测试注入）\n技术详情：Injected replacement failure."
+		},
+		"F3_fail_verify_chinese": {
+			"alert_text": "尚未保存：经营已暂停。旧档保留，请重试保存或导出最后确认快照。",
+			"build_tooltip": "尚未保存，经营已暂停：请先重试保存",
+			"flash": "尚未保存：存档写入后校验失败",
+			"notice": "",
+			"save_tooltip": "原因：存档写入后校验失败\n技术详情：Save readback failed."
+		},
+		"F3_fail_write_chinese": {
+			"alert_text": "尚未保存：经营已暂停。旧档保留，请重试保存或导出最后确认快照。",
+			"build_tooltip": "尚未保存，经营已暂停：请先重试保存",
+			"flash": "尚未保存：写入存档失败（测试注入）",
+			"notice": "",
+			"save_tooltip": "原因：写入存档失败（测试注入）\n技术详情：Injected write failure."
+		},
+		"F3_halted_import_chinese": {
+			"flash": "尚未保存：写入存档失败（测试注入）",
+			"notice": "已导出最后确认快照"
+		},
+		"F3_import_invalid_checksum_chinese": {
+			"text": "导入校验和错误",
+			"title": "导入失败"
+		},
+		"F3_import_invalid_format_chinese": {
+			"text": "导入格式或规则版本不支持",
+			"title": "导入失败"
+		},
+		"F3_import_invalid_not_json_chinese": {
+			"text": "导入JSON无效",
+			"title": "导入失败"
+		},
+		"F3_import_invalid_numbers_chinese": {
+			"text": "导入时间或版本序号非法",
+			"title": "导入失败"
+		},
+		"F3_import_invalid_payload_chinese": {
+			"text": "导入文件内容无效",
+			"title": "导入失败"
+		},
+		"F3_import_invalid_schema_chinese": {
+			"text": "导入存档版本不支持",
+			"title": "导入失败"
+		},
+		"F3_import_invalid_state_chinese": {
+			"text": "导入状态校验失败",
+			"title": "导入失败"
+		},
+		"F3_import_invalid_structure_chinese": {
+			"text": "导入包结构无效",
+			"title": "导入失败"
+		},
+		"F3_import_invalid_too_big_chinese": {
+			"text": "无法读取所选文件，或文件超过 64 KB。",
+			"title": "导入失败"
+		},
+		"F3_retry_still_failing_replace_chinese": {
+			"flash": "尚未保存：替换存档失败（测试注入）",
+			"notice": "",
+			"save_tooltip": "原因：替换存档失败（测试注入）\n技术详情：Injected replacement failure."
+		},
+		"F3_retry_still_failing_verify_chinese": {
+			"flash": "尚未保存：存档写入后校验失败",
+			"notice": "",
+			"save_tooltip": "原因：存档写入后校验失败\n技术详情：Save readback failed."
+		},
+		"F3_retry_still_failing_write_chinese": {
+			"flash": "尚未保存，经营已暂停：请先重试保存",
+			"notice": "",
+			"save_tooltip": "原因：写入存档失败（测试注入）\n技术详情：Injected write failure."
+		}
+	},
+	"fails": 3,
+	"fixture": {
+		"0": {
+			"checkpoint": true,
+			"desc": {
+				"game.core.coins": 1000000
+			},
+			"revision": 2,
+			"save_sha": "e8a83387dd2ea8d4027528b28e7cb67a6dec33fc416a434044918cdfdb6c015a",
+			"ticks": 0
+		}
+	},
+	"record": {
+		"export_old": {
+			"buildings": [
+				"g1@1,0",
+				"seller@0,0"
+			],
+			"bytes": 1017,
+			"path": "/tmp/r2pkg-run-20261013T1835Z/E1-08/t2_save_import_v2_locked/files/e1_08_export_old.json",
+			"sha": "d67ecc8fcd7a42de7a7cc53448cd5fb3518c76cc801bed88b85e340724161b09"
+		},
+		"failures": {
+			"replace": {
+				"after_fail": {
+					"backup": "9b0a0a829f1575504a6baa13ec7b2d44996ad3d37b3a9b1e55fed5237474265b",
+					"event_id": 5,
+					"halted": true,
+					"pending": "a3c2a0b5397d5d9aa100fe200ed5e4bc16a4d6f640d08920a9a377f7d5589f06",
+					"revision": 12,
+					"save": "8fa37b3fad327b30a5f5f1fa2c649e5c5375ca61b51b80f5b460a43602617de8",
+					"ticks": 0
+				},
+				"after_settlement": {
+					"backup": "a3c2a0b5397d5d9aa100fe200ed5e4bc16a4d6f640d08920a9a377f7d5589f06",
+					"event_id": 5,
+					"halted": false,
+					"pending": "",
+					"revision": 14,
+					"save": "8a879f14162a1b599415c87881dc13081976bac8fb4fa7653813b375f47fe4c1",
+					"ticks": 1
+				},
+				"backup_buildings": [
+					"g1@0,1",
+					"g1@1,0",
+					"g1@1,1",
+					"g1@3,0",
+					"seller@0,0"
+				],
+				"barrier": {
+					"after": {
+						"backup": "9b0a0a829f1575504a6baa13ec7b2d44996ad3d37b3a9b1e55fed5237474265b",
+						"event_id": 5,
+						"halted": true,
+						"pending": "a3c2a0b5397d5d9aa100fe200ed5e4bc16a4d6f640d08920a9a377f7d5589f06",
+						"revision": 12,
+						"save": "8fa37b3fad327b30a5f5f1fa2c649e5c5375ca61b51b80f5b460a43602617de8",
+						"ticks": 0
+					},
+					"alert_first": true,
+					"alert_text": "尚未保存：经营已暂停。旧档保留，请重试保存或导出最后确认快照。",
+					"alert_title": "△ 尚未保存",
+					"before": {
+						"backup": "9b0a0a829f1575504a6baa13ec7b2d44996ad3d37b3a9b1e55fed5237474265b",
+						"event_id": 5,
+						"halted": true,
+						"pending": "a3c2a0b5397d5d9aa100fe200ed5e4bc16a4d6f640d08920a9a377f7d5589f06",
+						"revision": 12,
+						"save": "8fa37b3fad327b30a5f5f1fa2c649e5c5375ca61b51b80f5b460a43602617de8",
+						"ticks": 0
+					},
+					"build_btns_disabled": true,
+					"build_mode_after_click": "",
+					"build_tooltip": "尚未保存，经营已暂停：请先重试保存",
+					"detail_disabled": {
+						"move": true,
+						"pause": true,
+						"remove": true,
+						"upgrade": true
+					},
+					"mode_label": "尚未保存：替换存档失败（测试注入）",
+					"no_command": true,
+					"ops_disabled": {
+						"auto": true,
+						"expand": true,
+						"field_pause": true,
+						"research": true,
+						"sale": true
+					},
+					"save_btn": "重试保存",
+					"save_label": "尚未保存 · 经营已暂停",
+					"selected_after_click": 1
+				},
+				"flash": "尚未保存：替换存档失败（测试注入）",
+				"memory_has_pending_build": true,
+				"message": "尚未保存：Injected replacement failure.",
+				"old_save_kept": true,
+				"pumps": 1,
+				"retry_click": {
+					"after_click": {
+						"backup": "8fa37b3fad327b30a5f5f1fa2c649e5c5375ca61b51b80f5b460a43602617de8",
+						"event_id": 5,
+						"halted": false,
+						"pending": "",
+						"revision": 13,
+						"save": "a3c2a0b5397d5d9aa100fe200ed5e4bc16a4d6f640d08920a9a377f7d5589f06",
+						"ticks": 0
+					},
+					"before": {
+						"backup": "9b0a0a829f1575504a6baa13ec7b2d44996ad3d37b3a9b1e55fed5237474265b",
+						"event_id": 5,
+						"halted": true,
+						"pending": "a3c2a0b5397d5d9aa100fe200ed5e4bc16a4d6f640d08920a9a377f7d5589f06",
+						"revision": 12,
+						"save": "8fa37b3fad327b30a5f5f1fa2c649e5c5375ca61b51b80f5b460a43602617de8",
+						"ticks": 0
+					},
+					"busy_text": "已处理0 / 1秒，完成前暂不可操作。",
+					"busy_visible": true,
+					"settlement_started": true
+				},
+				"retry_still_failing": {
+					"backup": "9b0a0a829f1575504a6baa13ec7b2d44996ad3d37b3a9b1e55fed5237474265b",
+					"event_id": 5,
+					"halted": true,
+					"pending": "a3c2a0b5397d5d9aa100fe200ed5e4bc16a4d6f640d08920a9a377f7d5589f06",
+					"revision": 12,
+					"save": "8fa37b3fad327b30a5f5f1fa2c649e5c5375ca61b51b80f5b460a43602617de8",
+					"ticks": 0
+				},
+				"saved_buildings": [
+					"g1@0,1",
+					"g1@1,0",
+					"g1@1,1",
+					"g1@3,0",
+					"seller@0,0"
+				],
+				"second_click_during_settlement": {
+					"backup": "8fa37b3fad327b30a5f5f1fa2c649e5c5375ca61b51b80f5b460a43602617de8",
+					"event_id": 5,
+					"halted": false,
+					"pending": "",
+					"revision": 13,
+					"save": "a3c2a0b5397d5d9aa100fe200ed5e4bc16a4d6f640d08920a9a377f7d5589f06",
+					"ticks": 0
+				},
+				"ui_failed": {
+					"alert_title": "△ 尚未保存",
+					"busy_text": "已处理0 / 0秒，完成前暂不可操作。",
+					"busy_visible": false,
+					"flash": "尚未保存：替换存档失败（测试注入）",
+					"flash_ms_left": 3973,
+					"halted": true,
+					"live_alerts": [
+						"尚未保存"
+					],
+					"message": "尚未保存：Injected replacement failure.",
+					"mode_label": "尚未保存：替换存档失败（测试注入）",
+					"mode_variation": "DangerTitle",
+					"notice": "",
+					"notice_tooltip": "技术详情：Injected replacement failure.",
+					"revision": 12,
+					"save_btn": "重试保存",
+					"save_label": "尚未保存 · 经营已暂停",
+					"save_tooltip": "原因：替换存档失败（测试注入）\n技术详情：Injected replacement failure.",
+					"settling": false,
+					"tag": "replace_failed"
+				},
+				"ui_retry_ok": {
+					"alert_title": "",
+					"busy_text": "已处理0 / 1秒，完成前暂不可操作。",
+					"busy_visible": true,
+					"flash": "",
+					"flash_ms_left": 3753,
+					"halted": false,
+					"live_alerts": [],
+					"message": "已保存 revision 13",
+					"mode_label": "选择建筑类型后点击空格建造；点击设备查看详情",
+					"mode_variation": "AuxLabel",
+					"notice": "",
+					"notice_tooltip": "",
+					"revision": 13,
+					"save_btn": "保存",
+					"save_label": "已保存 · 02:49:24",
+					"save_tooltip": "保存版本 13",
+					"settling": true,
+					"tag": "replace_retry_ok_settling"
+				},
+				"ui_settled": {
+					"alert_title": "",
+					"busy_text": "已处理0 / 1秒，完成前暂不可操作。",
+					"busy_visible": false,
+					"flash": "",
+					"flash_ms_left": 3688,
+					"halted": false,
+					"live_alerts": [],
+					"message": "已保存 revision 14",
+					"mode_label": "选择建筑类型后点击空格建造；点击设备查看详情",
+					"mode_variation": "AuxLabel",
+					"notice": "",
+					"notice_tooltip": "",
+					"revision": 14,
+					"save_btn": "保存",
+					"save_label": "已保存 · 02:49:24",
+					"save_tooltip": "保存版本 14",
+					"settling": false,
+					"tag": "replace_settled"
+				}
+			},
+			"verify": {
+				"after_fail": {
+					"backup": "b5b5a81947c24846e81bc4d9b4057f82812653cf4f4584c6d8b2870dfccc0b84",
+					"event_id": 4,
+					"halted": true,
+					"pending": "9b0a0a829f1575504a6baa13ec7b2d44996ad3d37b3a9b1e55fed5237474265b",
+					"revision": 10,
+					"save": "eac9e7f2d1195392002e72817413f1eee24719ace9a261e8f6bdd5f6cf4174e0",
+					"ticks": 0
+				},
+				"after_settlement": {
+					"backup": "9b0a0a829f1575504a6baa13ec7b2d44996ad3d37b3a9b1e55fed5237474265b",
+					"event_id": 4,
+					"halted": false,
+					"pending": "",
+					"revision": 12,
+					"save": "8fa37b3fad327b30a5f5f1fa2c649e5c5375ca61b51b80f5b460a43602617de8",
+					"ticks": 0
+				},
+				"backup_buildings": [
+					"g1@0,1",
+					"g1@1,0",
+					"g1@3,0",
+					"seller@0,0"
+				],
+				"barrier": {
+					"after": {
+						"backup": "b5b5a81947c24846e81bc4d9b4057f82812653cf4f4584c6d8b2870dfccc0b84",
+						"event_id": 4,
+						"halted": true,
+						"pending": "9b0a0a829f1575504a6baa13ec7b2d44996ad3d37b3a9b1e55fed5237474265b",
+						"revision": 10,
+						"save": "eac9e7f2d1195392002e72817413f1eee24719ace9a261e8f6bdd5f6cf4174e0",
+						"ticks": 0
+					},
+					"alert_first": true,
+					"alert_text": "尚未保存：经营已暂停。旧档保留，请重试保存或导出最后确认快照。",
+					"alert_title": "△ 尚未保存",
+					"before": {
+						"backup": "b5b5a81947c24846e81bc4d9b4057f82812653cf4f4584c6d8b2870dfccc0b84",
+						"event_id": 4,
+						"halted": true,
+						"pending": "9b0a0a829f1575504a6baa13ec7b2d44996ad3d37b3a9b1e55fed5237474265b",
+						"revision": 10,
+						"save": "eac9e7f2d1195392002e72817413f1eee24719ace9a261e8f6bdd5f6cf4174e0",
+						"ticks": 0
+					},
+					"build_btns_disabled": true,
+					"build_mode_after_click": "",
+					"build_tooltip": "尚未保存，经营已暂停：请先重试保存",
+					"detail_disabled": {
+						"move": true,
+						"pause": true,
+						"remove": true,
+						"upgrade": true
+					},
+					"mode_label": "尚未保存：存档写入后校验失败",
+					"no_command": true,
+					"ops_disabled": {
+						"auto": true,
+						"expand": true,
+						"field_pause": true,
+						"research": true,
+						"sale": true
+					},
+					"save_btn": "重试保存",
+					"save_label": "尚未保存 · 经营已暂停",
+					"selected_after_click": 1
+				},
+				"flash": "尚未保存：存档写入后校验失败",
+				"memory_has_pending_build": true,
+				"message": "尚未保存：Save readback failed.",
+				"old_save_kept": true,
+				"pumps": 1,
+				"retry_click": {
+					"after_click": {
+						"backup": "eac9e7f2d1195392002e72817413f1eee24719ace9a261e8f6bdd5f6cf4174e0",
+						"event_id": 4,
+						"halted": false,
+						"pending": "",
+						"revision": 11,
+						"save": "9b0a0a829f1575504a6baa13ec7b2d44996ad3d37b3a9b1e55fed5237474265b",
+						"ticks": 0
+					},
+					"before": {
+						"backup": "b5b5a81947c24846e81bc4d9b4057f82812653cf4f4584c6d8b2870dfccc0b84",
+						"event_id": 4,
+						"halted": true,
+						"pending": "9b0a0a829f1575504a6baa13ec7b2d44996ad3d37b3a9b1e55fed5237474265b",
+						"revision": 10,
+						"save": "eac9e7f2d1195392002e72817413f1eee24719ace9a261e8f6bdd5f6cf4174e0",
+						"ticks": 0
+					},
+					"busy_text": "已处理0 / 0秒，完成前暂不可操作。",
+					"busy_visible": true,
+					"settlement_started": true
+				},
+				"retry_still_failing": {
+					"backup": "b5b5a81947c24846e81bc4d9b4057f82812653cf4f4584c6d8b2870dfccc0b84",
+					"event_id": 4,
+					"halted": true,
+					"pending": "9b0a0a829f1575504a6baa13ec7b2d44996ad3d37b3a9b1e55fed5237474265b",
+					"revision": 10,
+					"save": "eac9e7f2d1195392002e72817413f1eee24719ace9a261e8f6bdd5f6cf4174e0",
+					"ticks": 0
+				},
+				"saved_buildings": [
+					"g1@0,1",
+					"g1@1,0",
+					"g1@3,0",
+					"seller@0,0"
+				],
+				"second_click_during_settlement": {
+					"backup": "eac9e7f2d1195392002e72817413f1eee24719ace9a261e8f6bdd5f6cf4174e0",
+					"event_id": 4,
+					"halted": false,
+					"pending": "",
+					"revision": 11,
+					"save": "9b0a0a829f1575504a6baa13ec7b2d44996ad3d37b3a9b1e55fed5237474265b",
+					"ticks": 0
+				},
+				"ui_failed": {
+					"alert_title": "△ 尚未保存",
+					"busy_text": "已处理0 / 0秒，完成前暂不可操作。",
+					"busy_visible": false,
+					"flash": "尚未保存：存档写入后校验失败",
+					"flash_ms_left": 3974,
+					"halted": true,
+					"live_alerts": [
+						"尚未保存"
+					],
+					"message": "尚未保存：Save readback failed.",
+					"mode_label": "尚未保存：存档写入后校验失败",
+					"mode_variation": "DangerTitle",
+					"notice": "",
+					"notice_tooltip": "技术详情：Save readback failed.",
+					"revision": 10,
+					"save_btn": "重试保存",
+					"save_label": "尚未保存 · 经营已暂停",
+					"save_tooltip": "原因：存档写入后校验失败\n技术详情：Save readback failed.",
+					"settling": false,
+					"tag": "verify_failed"
+				},
+				"ui_retry_ok": {
+					"alert_title": "",
+					"busy_text": "已处理0 / 0秒，完成前暂不可操作。",
+					"busy_visible": true,
+					"flash": "",
+					"flash_ms_left": 3735,
+					"halted": false,
+					"live_alerts": [],
+					"message": "已保存 revision 11",
+					"mode_label": "选择建筑类型后点击空格建造；点击设备查看详情",
+					"mode_variation": "AuxLabel",
+					"notice": "",
+					"notice_tooltip": "",
+					"revision": 11,
+					"save_btn": "保存",
+					"save_label": "已保存 · 02:49:23",
+					"save_tooltip": "保存版本 11",
+					"settling": true,
+					"tag": "verify_retry_ok_settling"
+				},
+				"ui_settled": {
+					"alert_title": "",
+					"busy_text": "已处理0 / 0秒，完成前暂不可操作。",
+					"busy_visible": false,
+					"flash": "",
+					"flash_ms_left": 3671,
+					"halted": false,
+					"live_alerts": [],
+					"message": "已保存 revision 12",
+					"mode_label": "选择建筑类型后点击空格建造；点击设备查看详情",
+					"mode_variation": "AuxLabel",
+					"notice": "",
+					"notice_tooltip": "",
+					"revision": 12,
+					"save_btn": "保存",
+					"save_label": "已保存 · 02:49:24",
+					"save_tooltip": "保存版本 12",
+					"settling": false,
+					"tag": "verify_settled"
+				}
+			},
+			"write": {
+				"after_fail": {
+					"backup": "9e08b2f949b7345ba12399e374b76874b490704830a5dc5b37488d6f3f99042c",
+					"event_id": 3,
+					"halted": true,
+					"pending": "",
+					"revision": 8,
+					"save": "b607e560ee54339c55575a7b9693a0eb935baf0bb4a75adecbe18547d9fbb574",
+					"ticks": 0
+				},
+				"after_settlement": {
+					"backup": "b5b5a81947c24846e81bc4d9b4057f82812653cf4f4584c6d8b2870dfccc0b84",
+					"event_id": 3,
+					"halted": false,
+					"pending": "",
+					"revision": 10,
+					"save": "eac9e7f2d1195392002e72817413f1eee24719ace9a261e8f6bdd5f6cf4174e0",
+					"ticks": 0
+				},
+				"backup_buildings": [
+					"g1@1,0",
+					"g1@3,0",
+					"seller@0,0"
+				],
+				"barrier": {
+					"after": {
+						"backup": "9e08b2f949b7345ba12399e374b76874b490704830a5dc5b37488d6f3f99042c",
+						"event_id": 3,
+						"halted": true,
+						"pending": "",
+						"revision": 8,
+						"save": "b607e560ee54339c55575a7b9693a0eb935baf0bb4a75adecbe18547d9fbb574",
+						"ticks": 0
+					},
+					"alert_first": true,
+					"alert_text": "尚未保存：经营已暂停。旧档保留，请重试保存或导出最后确认快照。",
+					"alert_title": "△ 尚未保存",
+					"before": {
+						"backup": "9e08b2f949b7345ba12399e374b76874b490704830a5dc5b37488d6f3f99042c",
+						"event_id": 3,
+						"halted": true,
+						"pending": "",
+						"revision": 8,
+						"save": "b607e560ee54339c55575a7b9693a0eb935baf0bb4a75adecbe18547d9fbb574",
+						"ticks": 0
+					},
+					"build_btns_disabled": true,
+					"build_mode_after_click": "",
+					"build_tooltip": "尚未保存，经营已暂停：请先重试保存",
+					"detail_disabled": {
+						"move": true,
+						"pause": true,
+						"remove": true,
+						"upgrade": true
+					},
+					"mode_label": "尚未保存：写入存档失败（测试注入）",
+					"no_command": true,
+					"ops_disabled": {
+						"auto": true,
+						"expand": true,
+						"field_pause": true,
+						"research": true,
+						"sale": true
+					},
+					"save_btn": "重试保存",
+					"save_label": "尚未保存 · 经营已暂停",
+					"selected_after_click": 1
+				},
+				"export_while_halted": {
+					"notice": "已导出最后确认快照",
+					"save": "b607e560ee54339c55575a7b9693a0eb935baf0bb4a75adecbe18547d9fbb574",
+					"sha": "b607e560ee54339c55575a7b9693a0eb935baf0bb4a75adecbe18547d9fbb574",
+					"title": "已导出最后确认快照"
+				},
+				"flash": "尚未保存：写入存档失败（测试注入）",
+				"import_while_halted": {
+					"confirm_visible": true,
+					"result": {
+						"flash": "尚未保存：写入存档失败（测试注入）",
+						"halted": true,
+						"info_visible": false,
+						"message": "已导出最后确认快照",
+						"notice": "已导出最后确认快照",
+						"unchanged": true
+					},
+					"title": "确认替换当前存档"
+				},
+				"memory_has_pending_build": true,
+				"message": "尚未保存：Injected write failure.",
+				"old_save_kept": true,
+				"pumps": 1,
+				"restart_while_halted": {
+					"confirm_visible": true,
+					"flash": "尚未保存，经营已暂停：请先重试保存",
+					"title": "确认重开本轮"
+				},
+				"retry_click": {
+					"after_click": {
+						"backup": "b607e560ee54339c55575a7b9693a0eb935baf0bb4a75adecbe18547d9fbb574",
+						"event_id": 3,
+						"halted": false,
+						"pending": "",
+						"revision": 9,
+						"save": "b5b5a81947c24846e81bc4d9b4057f82812653cf4f4584c6d8b2870dfccc0b84",
+						"ticks": 0
+					},
+					"before": {
+						"backup": "9e08b2f949b7345ba12399e374b76874b490704830a5dc5b37488d6f3f99042c",
+						"event_id": 3,
+						"halted": true,
+						"pending": "",
+						"revision": 8,
+						"save": "b607e560ee54339c55575a7b9693a0eb935baf0bb4a75adecbe18547d9fbb574",
+						"ticks": 0
+					},
+					"busy_text": "已处理0 / 0秒，完成前暂不可操作。",
+					"busy_visible": true,
+					"settlement_started": true
+				},
+				"retry_still_failing": {
+					"backup": "9e08b2f949b7345ba12399e374b76874b490704830a5dc5b37488d6f3f99042c",
+					"event_id": 3,
+					"halted": true,
+					"pending": "",
+					"revision": 8,
+					"save": "b607e560ee54339c55575a7b9693a0eb935baf0bb4a75adecbe18547d9fbb574",
+					"ticks": 0
+				},
+				"saved_buildings": [
+					"g1@1,0",
+					"g1@3,0",
+					"seller@0,0"
+				],
+				"second_click_during_settlement": {
+					"backup": "b607e560ee54339c55575a7b9693a0eb935baf0bb4a75adecbe18547d9fbb574",
+					"event_id": 3,
+					"halted": false,
+					"pending": "",
+					"revision": 9,
+					"save": "b5b5a81947c24846e81bc4d9b4057f82812653cf4f4584c6d8b2870dfccc0b84",
+					"ticks": 0
+				},
+				"ui_failed": {
+					"alert_title": "△ 尚未保存",
+					"busy_text": "",
+					"busy_visible": false,
+					"flash": "尚未保存：写入存档失败（测试注入）",
+					"flash_ms_left": 3989,
+					"halted": true,
+					"live_alerts": [
+						"尚未保存"
+					],
+					"message": "尚未保存：Injected write failure.",
+					"mode_label": "尚未保存：写入存档失败（测试注入）",
+					"mode_variation": "DangerTitle",
+					"notice": "",
+					"notice_tooltip": "技术详情：Injected write failure.",
+					"revision": 8,
+					"save_btn": "重试保存",
+					"save_label": "尚未保存 · 经营已暂停",
+					"save_tooltip": "原因：写入存档失败（测试注入）\n技术详情：Injected write failure.",
+					"settling": false,
+					"tag": "write_failed"
+				},
+				"ui_retry_ok": {
+					"alert_title": "",
+					"busy_text": "已处理0 / 0秒，完成前暂不可操作。",
+					"busy_visible": true,
+					"flash": "",
+					"flash_ms_left": 3920,
+					"halted": false,
+					"live_alerts": [],
+					"message": "已保存 revision 9",
+					"mode_label": "选择建筑类型后点击空格建造；点击设备查看详情",
+					"mode_variation": "AuxLabel",
+					"notice": "",
+					"notice_tooltip": "",
+					"revision": 9,
+					"save_btn": "保存",
+					"save_label": "已保存 · 02:49:23",
+					"save_tooltip": "保存版本 9",
+					"settling": true,
+					"tag": "write_retry_ok_settling"
+				},
+				"ui_settled": {
+					"alert_title": "",
+					"busy_text": "已处理0 / 0秒，完成前暂不可操作。",
+					"busy_visible": false,
+					"flash": "",
+					"flash_ms_left": 3853,
+					"halted": false,
+					"live_alerts": [],
+					"message": "已保存 revision 10",
+					"mode_label": "选择建筑类型后点击空格建造；点击设备查看详情",
+					"mode_variation": "AuxLabel",
+					"notice": "",
+					"notice_tooltip": "",
+					"revision": 10,
+					"save_btn": "保存",
+					"save_label": "已保存 · 02:49:23",
+					"save_tooltip": "保存版本 10",
+					"settling": false,
+					"tag": "write_settled"
+				}
+			}
+		},
+		"final": {
+			"buildings": [
+				"g1@0,1",
+				"g1@1,0",
+				"g1@1,1",
+				"g1@3,0",
+				"seller@0,0"
+			],
+			"disk": {
+				"backup": "8a879f14162a1b599415c87881dc13081976bac8fb4fa7653813b375f47fe4c1",
+				"event_id": 5,
+				"halted": false,
+				"pending": "",
+				"revision": 15,
+				"save": "29baa118e45913c26931c2215a28a6ecd8d5266b0b34303ed55925eee62b5347",
+				"ticks": 1
+			},
+			"export": "/tmp/r2pkg-run-20261013T1835Z/E1-08/t2_save_import_v2_locked/files/e1_08_export_final.json",
+			"export_sha": "29baa118e45913c26931c2215a28a6ecd8d5266b0b34303ed55925eee62b5347",
+			"revision": 15,
+			"ticks": 1
+		},
+		"import_confirm": {
+			"backup_buildings": [
+				"cooler@2,0",
+				"g1@1,0",
+				"seller@0,0"
+			],
+			"import_buildings": [
+				"g1@1,0",
+				"seller@0,0"
+			],
+			"post": {
+				"backup": "9e08b2f949b7345ba12399e374b76874b490704830a5dc5b37488d6f3f99042c",
+				"event_id": 2,
+				"halted": false,
+				"pending": "",
+				"revision": 8,
+				"save": "b607e560ee54339c55575a7b9693a0eb935baf0bb4a75adecbe18547d9fbb574",
+				"ticks": 0
+			},
+			"pre": {
+				"backup": "d67ecc8fcd7a42de7a7cc53448cd5fb3518c76cc801bed88b85e340724161b09",
+				"event_id": 3,
+				"halted": false,
+				"pending": "",
+				"revision": 6,
+				"save": "a8cef3f24a916030fc2a28b1f0d48aebce9b9fde15e7081451f841d21584fa7d",
+				"ticks": 0
+			},
+			"pre_buildings": [
+				"cooler@2,0",
+				"g1@1,0",
+				"seller@0,0"
+			],
+			"report": {
+				"kind": "import",
+				"message": "导入不补算文件年代",
+				"processed_seconds": 0
+			},
+			"save_buildings": [
+				"g1@1,0",
+				"seller@0,0"
+			]
+		},
+		"invalid": {
+			"checksum": {
+				"confirm_visible": false,
+				"dialog_text": "导入校验和错误",
+				"dialog_title": "导入失败",
+				"file_sha": "324437cf1502cd5269101875fff9444d47ff2ae9dc0b363a129d11137ceed87e",
+				"info_visible": true,
+				"unchanged": true
+			},
+			"format": {
+				"confirm_visible": false,
+				"dialog_text": "导入格式或规则版本不支持",
+				"dialog_title": "导入失败",
+				"file_sha": "0e704772432a9bc5e503c299ecb9385e3a1ceef9c2ab72e4afb9abc661812663",
+				"info_visible": true,
+				"unchanged": true
+			},
+			"not_json": {
+				"confirm_visible": false,
+				"dialog_text": "导入JSON无效",
+				"dialog_title": "导入失败",
+				"file_sha": "e8a3dce2df5143f751588c3c968a2dcc24331e4256635b57504466fbc0871b5f",
+				"info_visible": true,
+				"unchanged": true
+			},
+			"numbers": {
+				"confirm_visible": false,
+				"dialog_text": "导入时间或版本序号非法",
+				"dialog_title": "导入失败",
+				"file_sha": "df56119a47a0951ea9f692d8a2e0e18f3965ad3cfb1980a712c74afa0589a4de",
+				"info_visible": true,
+				"unchanged": true
+			},
+			"payload": {
+				"confirm_visible": false,
+				"dialog_text": "导入文件内容无效",
+				"dialog_title": "导入失败",
+				"file_sha": "3f2c11f9c9b46b26eaf10451aa1078e2e58c73a74db10a2cbb142870878820e4",
+				"info_visible": true,
+				"unchanged": true
+			},
+			"schema": {
+				"confirm_visible": false,
+				"dialog_text": "导入存档版本不支持",
+				"dialog_title": "导入失败",
+				"file_sha": "db353e515e521011777ebce07cfb26b58d9b42c78659d4bbdbc47f8a061d6b01",
+				"info_visible": true,
+				"unchanged": true
+			},
+			"state": {
+				"confirm_visible": false,
+				"dialog_text": "导入状态校验失败",
+				"dialog_title": "导入失败",
+				"file_sha": "ee2a92f9db58fa8853d150031cd40c5d550e71cc38e965d22e459991e03eb4d6",
+				"info_visible": true,
+				"unchanged": true
+			},
+			"structure": {
+				"confirm_visible": false,
+				"dialog_text": "导入包结构无效",
+				"dialog_title": "导入失败",
+				"file_sha": "9b55dedfe66889201c6ba23ae5bba7c873ccec239aa08825edcf451ec0fa4c21",
+				"info_visible": true,
+				"unchanged": true
+			},
+			"too_big": {
+				"confirm_visible": false,
+				"dialog_text": "无法读取所选文件，或文件超过 64 KB。",
+				"dialog_title": "导入失败",
+				"file_sha": "bf6f4319629bfb42ce5c72c08e492df46d78662479396ed9007aaf2b02cce9cb",
+				"info_visible": true,
+				"unchanged": true
+			}
+		}
+	},
+	"steps": [
+		{
+			"alert_text": "",
+			"alert_title": "",
+			"cells": [
+				{
+					"damage": "none",
+					"dur": 300,
+					"heat": 0,
+					"id": 1,
+					"kind": "seller",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 0,
+					"y": 0
+				},
+				{
+					"damage": "none",
+					"dur": 300,
+					"heat": 0,
+					"id": 2,
+					"kind": "g1",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 1,
+					"y": 0
+				}
+			],
+			"coins": 800000,
+			"confirm_title": "Please Confirm...",
+			"confirm_visible": false,
+			"detail": "未选择设备 · 点击地图上的设备查看详情",
+			"event_id": 2,
+			"field": 0,
+			"focus": "Cell_1_0",
+			"halted": false,
+			"hover": "Cell_1_0",
+			"mode_label": "选择建筑类型后点击空格建造；点击设备查看详情",
+			"page": "field",
+			"rep": "",
+			"repairs": {},
+			"revision": 4,
+			"risk": "",
+			"selected": -1,
+			"state": "",
+			"step": "A0_built",
+			"ticks": 0
+		},
+		{
+			"alert_text": "",
+			"alert_title": "",
+			"cells": [
+				{
+					"damage": "none",
+					"dur": 300,
+					"heat": 0,
+					"id": 1,
+					"kind": "seller",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 0,
+					"y": 0
+				},
+				{
+					"damage": "none",
+					"dur": 300,
+					"heat": 0,
+					"id": 2,
+					"kind": "g1",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 1,
+					"y": 0
+				}
+			],
+			"coins": 800000,
+			"confirm_title": "确认替换当前存档",
+			"confirm_visible": false,
+			"detail": "未选择设备 · 点击地图上的设备查看详情",
+			"event_id": 2,
+			"field": 0,
+			"focus": "Cell_2_0",
+			"halted": false,
+			"hover": "",
+			"mode_label": "选择建筑类型后点击空格建造；点击设备查看详情",
+			"page": "field",
+			"rep": "",
+			"repairs": {},
+			"revision": 8,
+			"risk": "",
+			"selected": -1,
+			"state": "",
+			"step": "A1_after_import",
+			"ticks": 0
+		},
+		{
+			"alert_text": "",
+			"alert_title": "",
+			"cells": [
+				{
+					"damage": "none",
+					"dur": 300,
+					"heat": 0,
+					"id": 1,
+					"kind": "seller",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 0,
+					"y": 0
+				},
+				{
+					"damage": "none",
+					"dur": 299,
+					"heat": 4000,
+					"id": 2,
+					"kind": "g1",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 1,
+					"y": 0
+				},
+				{
+					"damage": "none",
+					"dur": 299,
+					"heat": 4000,
+					"id": 3,
+					"kind": "g1",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 3,
+					"y": 0
+				},
+				{
+					"damage": "none",
+					"dur": 299,
+					"heat": 4000,
+					"id": 4,
+					"kind": "g1",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 0,
+					"y": 1
+				},
+				{
+					"damage": "none",
+					"dur": 299,
+					"heat": 4000,
+					"id": 5,
+					"kind": "g1",
+					"label": "",
+					"paused": false,
+					"tl": "",
+					"x": 1,
+					"y": 1
+				}
+			],
+			"coins": 502000,
+			"confirm_title": "确认重开本轮",
+			"confirm_visible": false,
+			"detail": "售电站 #1 · 场地A A1",
+			"event_id": 5,
+			"field": 0,
+			"focus": "@Button@78",
+			"halted": false,
+			"hover": "",
+			"mode_label": "选择建筑类型后点击空格建造；点击设备查看详情",
+			"page": "field",
+			"rep": "",
+			"repairs": {},
+			"revision": 14,
+			"risk": "",
+			"selected": 1,
+			"state": "自动运行 · 本场地售电 +2.00 金币/秒",
+			"step": "A2_after_failures",
+			"ticks": 1
+		}
+	],
+	"theme": "day",
+	"theme_pref": "day",
+	"window": [
+		1280,
+		720
+	]
+}

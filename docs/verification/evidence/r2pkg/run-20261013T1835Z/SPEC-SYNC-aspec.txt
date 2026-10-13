@@ -1,0 +1,34 @@
+# A spec sync record (research/RI-P5-A-spec-draft.md is outside git; no commit for it)
+pre-sync sha256 eb91b65cf31c5ee42b2f038eb063629d839892c390e510b7bb1b79d9e5888b17
+post-sync sha256 5fa437a7874669fc773eb6df7477d8763a519b8430564d22f1ea3ce9d64ba29c  lines 392
+recorded 2026-10-13T19:01:06Z
+
+## edited lines (current text)
+--- :56
+- 建造条高48，只展示六类图标+短名称，不塞科研清单。底栏高24展示保存状态与导入/导出入口。详情超高时**详情内部滚动**，告警摘要及高风险状态保持固定可见。详情卡顺序：名称→固定操作行（文字会变的按钮按最长候选文字定宽，选中不变时不随状态移位）→状态/风险/维修进度→耐久/温度→散热说明；操作行提前不代表风险可省略；允许随窗口/缩放重排，不要求跨尺寸坐标相同。
+--- :83
+|暂停|设备或场地发电暂停|暂停图标+“发电暂停”；详情写明作用范围|保留冷却/残热语义，不能写“所有变化已停止”；规则无自然冷却，只有上下左右相邻的散热单元降温，无相邻散热时暂停也不降温，超温部分仍损耗耐久|
+--- :84
+|超温|真实规则判断，阈值从规则读取（现为温度>60，文案写“降到60或以下”）|琥珀三角+“超温”；详情温度/阈值+快速损耗|仍继续发电；不擅自自动暂停；暂停后残热仍可损坏；有相邻散热不等于正在降温（运行中高载产热可大于单个散热能力），“降温中”类措辞须按真实规则判断|
+--- :103
+|sale / research priority|售电优先 / 科研优先|不是手动点击卖电；售电/研究/储能状态取场地最近一秒（1 tick）flow，是场地合计而非单台分配，文案写“本场地”（储能：“本场地本期放电补足用电／本场地本期未充放电”）；SCALE1000是模型数值单位（10000售电→1.00金币、2000研究→0.20研究点），不与UI缩放/地图缩放混称|
+--- :105
+|revision / UTCms / tick|已保存、最后确认时间；详情可展开技术记录|不删除验证日志字段，只把开发字段移出玩家主界面；页脚与紧凑底条为“已保存 · HH:MM:SS”（最后确认anchor的本地时间），版本只在保存状态tooltip“保存版本N”；失败态“尚未保存 · 经营已暂停”及原因/技术详情保留；revision/UTC/tick日志与保存频率不变|
+--- :122
+|离线报告|离线结算结果（结算卡原地转结果卡，不进普通提醒列表）/ “实际处理{processed_seconds}秒 · 本次上限{report.cap}”“金币变化{±金额}”“研究点变化{±研究点}”（研究行始终显示，含0）；仅capped=true加“离线时长超过本次上限，超过上限部分不再结算”；破产加“本轮已破产，需确认重开；未处理部分未继续模拟”；时钟倒退加“系统时间早于上次保存，本次未补算”|“知道了”取焦点，鼠标/Return/空格/Esc关闭且不穿透、不发命令、不新增暂停；卡内保留“当前最高风险 · …”；按report.elapsed_ms：≥60秒显示，<60秒免提示，但超上限/时钟倒退/破产/金币或研究点净减少不免；新档/导入不弹；保存失败优先；异常/未处理原因真实呈现，不能只报收益|
+
+## appended section :386-end
+### 2026-10-14 A1–A7 PM裁定同步（文案/口径）
+
+依据：research/2026-10-13-A1A5-pm-review.md（A1裁定行、下一迭代第3–4条）、research/2026-10-13-A6A7-pm-decisions.md（A6①–④与边界、A7）、research/2026-10-13-iteration-fix-list.md“同步规格与验收”；统筹2026-10-14统一新包派工把本次同步交Claude执行（A1A5复核原写“PM后续同步”，归属差异已在交接中报统筹）。
+
+改动均为原行内补充、未增删行（既有“§x 第N行”引用仍指向同一行）：§3.1建造条/详情行补详情卡顺序；§4暂停/超温行补无自然冷却、仅相邻散热降温、阈值“>60／降到60或以下”与“有相邻散热不等于正在降温”；§5.1售电/科研行补场地合计flow与SCALE1000口径，revision行补“已保存 · HH:MM:SS”＋tooltip“保存版本N”；§5.2离线报告行按A6裁定重写（原地结果卡、条件上限句、研究行含0、60秒免提示及不免情形、关闭方式）。文案与 feature/p5-visual-demo 9b67fd8 实际字符串核对一致；A4确认框按真实规则单步判断分支措辞（未逐字采用复核建议句），口径相同。
+
+不改A-02正式多格/坐标/尺寸契约、52×60格建议、美术资源、色板/昼夜规则、玩法或存档。版本仍为v0.9；本次修订使A文件哈希变化，修订前版本SHA256为 eb91b65cf31c5ee42b2f038eb063629d839892c390e510b7bb1b79d9e5888b17，既有文档中的旧哈希是当时引用，不代表被引用文件被篡改。本节是规格同步，不是产品验收。
+
+## read-only section-2 token check (drivers/aspec_section2_check.py; the B generator was not run)
+spec sha256 5fa437a7874669fc773eb6df7477d8763a519b8430564d22f1ea3ce9d64ba29c
+section2 sha256 998e860b2ca75aa8e0b364b77fe8a9c93307e96f10f57efa97d70b0fdf0d2537 chars 1442
+tokens.json top keys ['aSpecSync', 'buildingMaterial', 'cellLabel', 'contrast', 'contrastComposited', 'controls', 'detailLabel', 'note', 'overlaySlotOf', 'overlaySlots', 'sizes', 'terrain', 'textPriority', 'ui', 'version']
+rows 16 mismatch [] missingInA []
+tokens.json aSpecSync eb91b65cf31c5ee42b2f038eb063629d839892c390e510b7bb1b79d9e5888b17 16 []

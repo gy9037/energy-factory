@@ -1,0 +1,34 @@
+d1
+E1-01-layout
+E1-02
+E1-05
+E1-06-r2b
+E1-06-v2-locked
+E1-08-v2-locked
+E1-08-v3
+E1-CMP-r2b
+E1-CMP-v2-locked
+E1-CMPD
+E1-CMPP
+import
+R2B-A6A7
+theme
+ui
+same  E1-02/t2_dynamic_run1 (33 checks) = r2b E1-02
+same  E1-05/t2_font_strings_run1 (14 checks) = r2b E1-05
+same  E1-06/t2_contrast_r2b (53 checks) = r2b E1-06-r2b
+same  E1-06/t2_contrast_v2_locked (44 checks) = r2b E1-06-v2-locked
+same  E1-08/t2_save_import_v3 (82 checks) = r2b E1-08-v3
+same  E1-08/t2_save_import_v2_locked (75 checks) = r2b E1-08-v2-locked
+same  E1-CMP/t2_compact_r2b (176 checks) = r2b E1-CMP-r2b
+same  E1-CMP/t2_compact_v2_locked (166 checks) = r2b E1-CMP-v2-locked
+same  E1-CMP/t2_compact_diag_run1 (73 checks) = r2b E1-CMPD
+same  E1-CMP/t2_longpath_run1 (64 checks) = r2b E1-CMPP
+same  R2B-A6A7/t2_a6a7_run1 (341 checks) = r2b R2B-A6A7
+same  E1-10/p5_d1_runner (44 checks) = r2b d1
+same  E1-10/p5_ui_runner (38 checks) = r2b ui
+DIFF  E1-10/p5_theme_runner vs r2b theme
+0a1
+> FAIL override_not_persisted
+24d24
+< PASS override_not_persisted

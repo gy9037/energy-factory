@@ -1,0 +1,56 @@
+# Why .godot/global_script_class_cache.cfg and .godot/uid_cache.bin differ between the f54e9fd and 9b67fd8 pcks
+# A = f54e9fd pck (builds/macos/p5-fixed-f54e9fd), B = 9b67fd8 pck (builds/macos/p5-fixed-9b67fd8).
+# Entries extracted with build/pck_extract.py into /tmp/r2pkg-run-20261013T1835Z/cache-diff2/<src>/; the stored md5 is checked on extract.
+## extract A
+.godot/global_script_class_cache.cfg|838|6c6bf2952eef4634233c61ed40cb2d4d|md5-ok
+.godot/uid_cache.bin|3264|189ac1408ae98606ce0c9492f388e5ec|md5-ok
+## extract B
+.godot/global_script_class_cache.cfg|838|b162e850cd4fadd7facc77ba26c9a069|md5-ok
+.godot/uid_cache.bin|3264|e69652e2c0f49fe748c33149f7285066|md5-ok
+## global_script_class_cache.cfg: (class, path) pairs, sorted
+A:
+"class": &"EnergyModel",	"path": "res://src/p1_model.gd"
+"class": &"FactorySaveStore",	"path": "res://src/save_store.gd"
+"class": &"FactorySimulation",	"path": "res://src/simulation.gd"
+"class": &"OfflineSaveStore",	"path": "res://src/p3_store.gd"
+"class": &"RecoveryModel",	"path": "res://src/p2_model.gd"
+B:
+"class": &"EnergyModel",	"path": "res://src/p1_model.gd"
+"class": &"FactorySaveStore",	"path": "res://src/save_store.gd"
+"class": &"FactorySimulation",	"path": "res://src/simulation.gd"
+"class": &"OfflineSaveStore",	"path": "res://src/p3_store.gd"
+"class": &"RecoveryModel",	"path": "res://src/p2_model.gd"
+sorted pair lists identical: yes
+sorted whole lines identical: yes
+## diff A B (raw)
+11c11
+< "class": &"OfflineSaveStore",
+---
+> "class": &"FactorySaveStore",
+16c16
+< "path": "res://src/p3_store.gd"
+---
+> "path": "res://src/save_store.gd"
+19c19
+< "class": &"FactorySaveStore",
+---
+> "class": &"FactorySimulation",
+24c24
+< "path": "res://src/save_store.gd"
+---
+> "path": "res://src/simulation.gd"
+27c27
+< "class": &"FactorySimulation",
+---
+> "class": &"OfflineSaveStore",
+32c32
+< "path": "res://src/simulation.gd"
+---
+> "path": "res://src/p3_store.gd"
+## uid_cache.bin (build/uid_cache_compare.py)
+A 66 entries, B 66 entries; same set: True; same order: False
+## conclusion
+Both files hold the same entries in a different order (5 script classes; 66 uid->path pairs). The order comes from
+the editor filesystem scan, so this is not a content change. The 6 exported .scn files also differ between two
+exports of the same f54e9fd source (pck-compare-f54e9fd-E0-vs-E0b.txt). So the only pck entries whose content
+changed from f54e9fd to 9b67fd8 are src/p5_main.gdc and src/p5_view.gdc.
