@@ -182,3 +182,20 @@ W2交review时严格分开：数值/存档与已列自然动作实际通过；�
 这是授权隔离档的构造故障输入与真实Windows GUI观察，未把注入本身算作自然活动通过。双损坏和未来版本的两个result.json采集失败不能被状态核对覆盖；每项的fault-state-check.json分别记录拒绝/字节保护通过与收尾失败。恢复窗口实际tick60→10405→10415刷新，末save/backup与原输入、日志、字符码和故障前后hash封存。原始ZIP留在D证据根，筛选证据位于[evidence/resume-88cc3e0bb096414fadc15689867c3657](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/)。
 
 作者仍为Codex / codex@localhost，按协调者批准的一次性git -c参数提交，未改全局或仓库持久作者配置。W3导入导出、强退恢复及跨版本仍待后续真实运行；W4未开始，W2合规巡查重跑未开始。24h种子保持关闭，最早2026-10-14T06:10:45.8376034Z回访；跨OS、满盘、挂起仍blocked，W5不执行。
+
+## W3 P3 GUI导出、取消/确认/重复导入及同档重开
+
+独立自然档exchange-natural-b086998d656744508c8a9123dbc2dbe7，无Fixture/经济注入。真实GUI建G1花100币，未加散热自然热坏后暂停，金币400000/RP0/设备#1/event_id3；只证明该输入业务状态。GUI导出到本GUID exchange/p3-gui-export.json，UTF8(payload) checksum正确，SHA25629ea5691ba55ac9dffc00e49a4abc26a0e8f4d2c2eaa8b6bba6c9823680e0b33，源tick180/rev15/anchor1791888276149。路径输入受中文输入法影响的失败尝试及误点保留，未写入固定包或默认档；改为该窗口英文输入、核实际绝对目录后完成导出。
+
+| 项目 | 实际结果 |
+| --- | --- |
+| 导入先取消 | pass：真实确认文字与取消窗口，主档/backup逐字节相同 |
+| 确认导入 | pass：回到源tick180，rev24/新锚1791888389016，state与导出原输入逐字段数值相同，report.kind=import/processed_seconds=0 |
+| 重复导入同原件 | pass：再次tick180/rev28/新锚1791888420883，state仍与同一输入相同；400000/RP0/event3，没有重复奖励 |
+| 导入backup | pass（已观察范围）：first backup rev23/tick293、repeat backup rev27/tick212，checksum正确、保留导入前业务与较新checkpoint；不是较早按钮前快照rev22/26的原字节，该两条exact byte equality=false原样记录 |
+| 未来schema999且checksum正确 | pass：真实“导入存档版本不支持”，主档/backup原字节均不变 |
+| 坏JSON | pass（独立有界尝试）：GUI先正常保存后立即导入，真实“导入JSON无效”，两文件原字节不变；首次尝试跨15秒保存边界，rev29/tick195→30/210，两文件byte变化且未捕获拒绝文字，保留该次缺口，不冒称该次通过 |
+| 完整保存退出与重开60 | pass：PID19288 Exit0 wall462.5655171，末316/rev38/anchor1791888557031；新PID23648 Exit0 wall61.2864133，READY316/rev38/同原锚；补26秒后在线60，末402/rev43/anchor1791888643028，设备/暂停/热坏/event3及金币保持，实际窗口342→352→362刷新 |
+| 跨版本/跨OS | P3/P4互拒依赖真实P4导出，待后续独立短场景；跨OS缺安全附件通道仍blocked |
+
+Manual阶段是正常GUI提前SaveExit的短场景，没有将argv3600称一小时长跑。原始存档、导出原件、构造非法输入、前后备份、日志/动作/hash/argv/真实PNG保留于D证据根；小证据[exchange](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P3/exchange/)按来源与筛选映射交review。

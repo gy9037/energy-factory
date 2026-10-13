@@ -1,0 +1,109 @@
+﻿{
+    "utc":  "2026-10-13 10:52:59 UTC",
+    "classification":  "actual GUI exchange audit; numeric structural comparison; original raw envelopes preserved",
+    "assertions":  {
+                       "confirmedImportedStateMatchesOriginal":  true,
+                       "repeatedImportedStateMatchesOriginal":  true,
+                       "firstImportKind":  true,
+                       "repeatImportKind":  true,
+                       "freshAnchor":  true,
+                       "confirmedBackupExactOldPrimary":  false,
+                       "repeatedBackupExactOldPrimary":  false,
+                       "confirmedBackupPreImportRevision":  true,
+                       "repeatBackupPreImportRevision":  true
+                   },
+    "actual":  {
+                   "exportTicks":  180,
+                   "exportRevision":  15,
+                   "firstRevision":  24,
+                   "repeatRevision":  28,
+                   "exportAnchor":  1791888276149,
+                   "firstAnchor":  1791888389016,
+                   "repeatAnchor":  1791888420883,
+                   "coins":  400000,
+                   "research":  0,
+                   "eventId":  3,
+                   "exitTicks":  316,
+                   "exitRevision":  38,
+                   "reopenTicks":  402,
+                   "reopenRevision":  43,
+                   "reopenAnchor":  1791888643028
+               },
+    "rows":  [
+                 {
+                     "name":  "gui-export-original.json",
+                     "sha256":  "29ea5691ba55ac9dffc00e49a4abc26a0e8f4d2c2eaa8b6bba6c9823680e0b33",
+                     "ticks":  180,
+                     "revision":  15,
+                     "anchorMs":  1791888276149
+                 },
+                 {
+                     "name":  "confirm-action-before-save.json",
+                     "sha256":  "9762dc5653b1a20464f4c06caa51c210254f6317ab69d6296a740640093faded",
+                     "ticks":  285,
+                     "revision":  22,
+                     "anchorMs":  1791888381195
+                 },
+                 {
+                     "name":  "confirm-action-after-save.json",
+                     "sha256":  "5c6796b65cb5a555ab18cea18789ae3f42faa3e4cdf222e60d9361d511a7f8ad",
+                     "ticks":  180,
+                     "revision":  24,
+                     "anchorMs":  1791888389016
+                 },
+                 {
+                     "name":  "confirm-action-after-backup.json",
+                     "sha256":  "d8ecb2e16cf465b17388a5a09471e753214814a807bb73a3a767b104a8a65462",
+                     "ticks":  293,
+                     "revision":  23,
+                     "anchorMs":  1791888389015
+                 },
+                 {
+                     "name":  "repeat-action-before-save.json",
+                     "sha256":  "f82c58b88c30aaba635c12c7b0bee7c7130d88c85a4fb419c48ecb6aabc6bdc4",
+                     "ticks":  210,
+                     "revision":  26,
+                     "anchorMs":  1791888419046
+                 },
+                 {
+                     "name":  "repeat-action-after-save.json",
+                     "sha256":  "221e003ec43a801d5b6e6c55a888fc06e300d0fcd99bf5179159532024294c1d",
+                     "ticks":  180,
+                     "revision":  28,
+                     "anchorMs":  1791888420883
+                 },
+                 {
+                     "name":  "repeat-action-after-backup.json",
+                     "sha256":  "5baa19a84907abafe3ef7e632cafabe3a90efa43a0a181614e61ea132e6918c5",
+                     "ticks":  212,
+                     "revision":  27,
+                     "anchorMs":  1791888420883
+                 },
+                 {
+                     "name":  "manual-exchange-save.json",
+                     "sha256":  "ed4a9e73df8676c4d8322f154491dd1ebb6b3ecf09ca498470cec2adcc442ebe",
+                     "ticks":  316,
+                     "revision":  38,
+                     "anchorMs":  1791888557031
+                 },
+                 {
+                     "name":  "reopen-input-save.json",
+                     "sha256":  "ed4a9e73df8676c4d8322f154491dd1ebb6b3ecf09ca498470cec2adcc442ebe",
+                     "ticks":  316,
+                     "revision":  38,
+                     "anchorMs":  1791888557031
+                 },
+                 {
+                     "name":  "reopen-sixty-save.json",
+                     "sha256":  "f718d6d3c74c55df941142e824403d886340ce60e0e607b64590b73f20da5e62",
+                     "ticks":  402,
+                     "revision":  43,
+                     "anchorMs":  1791888643028
+                 }
+             ],
+    "notes":  [
+                  "Exact byte match against the earlier before-click checkpoint is false and preserved. The backup is the newer pre-import confirmation barrier checkpoint: first rev23 tick293, repeat rev27 tick212. Both valid backups precede import revisions24/28 and retain prior coins/research/device/event state; this is recorded separately from earlier byte equality.",
+                  "First invalid JSON attempt crossed ordinary 15-second checkpoint: rev29/tick195 to rev30/tick210, backup rev28 to29; exact preservation unverified for that attempt. Separate bounded attempt after healthy GUI save preserved both bytes and displayed invalid JSON.",
+                  "P3/P4 reciprocal cross-version tests pending actual P4 export; cross OS has no authorized safe attachment channel and remains blocked."
+              ]
+}
