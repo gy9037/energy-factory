@@ -205,3 +205,11 @@ Manual阶段是正常GUI提前SaveExit的短场景，没有将argv3600称一小�
 独立自然档force-kill-natural-d71adf70a27340d3a5b2ade9bfa29d55，真实GUI建G1花100币后确认checkpoint tick0/rev2/毫秒anchor1791888744782，金币400000、唯一设备#1。普通执行者持有原Process句柄并核原PID56456/模块/会话/窗口，只强退该自有进程；UTC2026-10-13T10:52:27.3640464Z、单调时刻4.0016492秒，最近锚到强退2582ms，已确认未提交进度预算≤15秒。该进程ExitCode=-1/wall4.1125036是明确预期强退，原result.failed留存，不算长跑或正常退出。
 
 强退后主档byte hash与确认checkpoint相同；新PID50364 READY0/rev2/同原锚，离线报告仅补27秒、event_from=event_to=1，然后在线60。末ticks87/rev8/anchor1791888832063，Exit0/wall61.3030952；金币仍400000、仍唯一设备#1/next_id2，未重复建造扣款。窗口实际27→37→47，设备自然无散热而热坏，事件只按新自然时间推进。checksum/原字节/末EXIT/守恒均核对，[force-kill](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P3/force-kill/)与D根原始包交review。判定pass仅覆盖一次关键付费命令后的强退点；周期边界前后多个强退点矩阵仍未验证。
+
+## W3 P3/P4 双向版本拒绝与 W4 独立占用故障
+
+两个新GUID短场景使用各版本GUI导出的原字节文件，只复制到目标GUID exchange，没有改版本或补丁迁移。P4 cross-version-source-b56ac1639b5f4830abc4d237e075095a实际拒绝P3/schema4/p3-1；P3 cross-version-reject-afe821876742468f8e3eac70cd2517f5实际拒绝P4/schema5/p4-growth-1。两边真实文字“导入格式或规则版本不支持”，主档与backup均前后字节相同；源/目标SHA相等、导出checksum正确，判定双向拒绝pass，跨OS不在此结论范围。
+
+P4短档同一自有GUI进一步实做独立占用故障（不参与两小时长跑输入）：普通shell持有该GUID主档FileAccess.Read/FileShare.None；建G1付费后真实Atomic save replacement failed、tick195/400000金币/设备#1、最后确认rev15冻结。尝试第二次建造仍tick195/400000/一个设备，屏障有效。释放后、重试之前主档及backup与占用前均原字节相同；只点一次保存/重试，完成付费checkpoint后补57秒冻结时间，rev17/tick252/anchor1791889263098，400000金币、唯一设备#1/next_id2，没有重复扣款。之后正常周期推进的rev20独立核对仍相同业务状态，不冒称第二次按钮重试。
+
+P4 PID54940 Exit0/wall309.7526778，末ticks307/rev21/anchor1791889317932；P3 PID45348 Exit0/wall177.8601786，末176/rev13/anchor1791889522213。均Manual真实GUI SaveExit短场景，无Fixture；schema/外层rules、checksum、末P3_EXIT与毫秒锚/守恒核对。P4继承P3日志前缀按实际exe/pck/format识别版本。证据[跨版本P3](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P3/cross-version/)与[P4独立故障](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P4/cross-and-lock/)筛选推送，原始档和ZIP留D证据根。W4两小时尚待另一个全新自然GUID；跨OS、满盘、挂起、W5仍blocked；24h回访最早时间保持不变。
