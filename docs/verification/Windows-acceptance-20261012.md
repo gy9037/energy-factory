@@ -4,7 +4,7 @@
 
 工作树：`D:\AI开发项目\energy-factory-win-acceptance`；分支 `windows/acceptance-20261012`；base `416cf9c347185d848ed448f8cdb91598d1751d41`。只提交验收报告和筛选证据，产品代码及固定包未修改。
 
-交付状态：**W1 实测通过，作者身份阻塞已由协调者解除，提交/推送执行中**。首次 Git 提交报 `Author identity unknown`，没有生成提交；当时 87 个文件已暂存且检查通过。协调者已答复 `msg_65d28d376c17`，批准作者 `Codex`、邮箱 `codex@localhost`，仅以一次性 `git -c user.name=Codex -c user.email=codex@localhost commit` 参数使用，不改全局或仓库持久配置。原始等待记录保留于本机 `delivery.json`；最终 SHA 和 push 结果将在完成后登记。
+交付状态：**W1 实测通过并已提交/推送**，commit `0169cbd34c38a20ca8144eb87043fc7d078a7180`；原始包保持原字节。首次作者身份阻塞由协调者答复 `msg_65d28d376c17` 解除，批准作者 `Codex`、邮箱 `codex@localhost`，仅以一次性 `git -c user.name=Codex -c user.email=codex@localhost commit` 参数使用，未改全局或仓库持久配置。原始等待记录保留于本机 `delivery.json`，成功记录见 `D:\EF-Windows-20261012\W1-delivery-pushed.json`。协调者已把 W1 记为 actual-pass 并安排独立复核，执行者未收到复核结论。
 
 ## 现场与偏差
 
@@ -61,3 +61,11 @@
 产品结果：本次 W1 冒烟、连续正式轮和同档重开实际通过，已交 review；W2–W5、Windows 自动向量、故障矩阵、跨 OS 等未验证。没有复用 Mac 通过项，没有构造或注入存档。固定包与产品代码、main、默认档均保持任务边界。
 
 协作结果：接受时间、模型可知范围、会话、每项状态、原始证据、脱敏映射及失败修正记录均可追溯。执行者不合并、不关闭 Issue、不发布。提交作者 `Codex <codex@localhost>` 由协调者批准，只用一次性 `-c` 参数，未改全局或仓库配置；提交/push 结果由本机新的交接记录给出。早期 ORCA 环境枚举在工具转录中误输出内部令牌字段，协调者已知悉；其值未进入证据、ZIP 或 Git，不再回显。协调者已安排 W1 独立复核，执行者未收到复核结论；用户当前 SHA 合并门禁保留。
+
+## W2–W4 连续验收接手与 W3 24h 种子
+
+协调者随后直接指令转述用户已批准连续 W2→W3→W4，不逐阶段等待批准；先建 W3 独立 24h 种子，等待与后续阶段并行。旧 dispatch 已结束，新的工作是直接指令继续，未复用旧 ID 发送 worker_done/heartbeat；通过指定协调者终端的 status 消息报告。续轮记录为 `continuation-2ff14631345544ec9d2a23f07bc6c00a`，证据根仍为已批准 D 盘偏差，模型可知范围与原会话相同。重新实际核了普通 session1 身份、Win11、ZIP/13成员/清单/字节数和 PS1=0，得到 PRECHECK_OK；产品代码与固定包保持任务边界。
+
+P3 24h 种子阶段已通过创建与正常退出，**24h 回访未验证，等待到期**。独立空白自然新档，无 Fixture、无经营输入，format `energy-factory-p3`、schema4、rules `p3-1`；ticks=60/revision=6，毫秒锚 `1791871845597`，初始 cap8h。PID52564、Exit0、wall62.283755 秒；实际关闭 `2026-10-13T06:10:45.8376034Z`，最早回访 `2026-10-14T06:10:45.8376034Z`（北京时间 2026-10-14 14:10:45）。空档只证明计时/cap，不证明24h经营；不得提前启动该档或改系统时钟。
+
+种子绝对路径：`D:\EF-Windows-20261012\P3\twenty-four-hour-seed-db90eb2155c6470b948f0c432d605bf7\`。关闭输入的 SHA256 `79ecc24f9778ec7d2fea1d8119d4dbd0cc835cd874c7659f1a5f8cb864a9f0a3`，save/backup/viewport 与输入 UTC 已封存；筛选证据见 [P3 seed](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P3/seed/)。W2、W3其余及 W4 尚未完成；W5(P5-F)保持 blocked 不执行。
