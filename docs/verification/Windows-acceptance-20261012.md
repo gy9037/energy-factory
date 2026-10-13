@@ -1,4 +1,4 @@
-# Windows 集中验收：EF-WIN-ACCEPT-20261012
+﻿# Windows 集中验收：EF-WIN-ACCEPT-20261012
 
 接受时间：2026-10-13T00:19:37Z。执行者：Codex；任务指定模型 gpt-6.1-sol，运行时模型标识未由工具暴露，记为 unknown。协调者：OpenCode；复核：OpenCode/GPT，尚未开展。本次唯一执行会话为 `term_9ffa1a10-8258-44fd-b0da-4a4c2ce4eabb`，任务 `task_d2f9876b2982`，dispatch `ctx_23e0f436007c`，Orca run `run_35c5aa1c867b`。
 
@@ -69,3 +69,20 @@
 P3 24h 种子阶段已通过创建与正常退出，**24h 回访未验证，等待到期**。独立空白自然新档，无 Fixture、无经营输入，format `energy-factory-p3`、schema4、rules `p3-1`；ticks=60/revision=6，毫秒锚 `1791871845597`，初始 cap8h。PID52564、Exit0、wall62.283755 秒；实际关闭 `2026-10-13T06:10:45.8376034Z`，最早回访 `2026-10-14T06:10:45.8376034Z`（北京时间 2026-10-14 14:10:45）。空档只证明计时/cap，不证明24h经营；不得提前启动该档或改系统时钟。
 
 种子绝对路径：`D:\EF-Windows-20261012\P3\twenty-four-hour-seed-db90eb2155c6470b948f0c432d605bf7\`。关闭输入的 SHA256 `79ecc24f9778ec7d2fea1d8119d4dbd0cc835cd874c7659f1a5f8cb864a9f0a3`，save/backup/viewport 与输入 UTC 已封存；筛选证据见 [P3 seed](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P3/seed/)。W2、W3其余及 W4 尚未完成；W5(P5-F)保持 blocked 不执行。
+
+## W2 固定夹具长跑与重开检查点
+
+首轮及同 save 新进程重开的运行、数值、存档和日志实际吻合；**本轮整体保留观察不满足项，不标全项通过**。两轮均普通交互 GUI，首轮授权 Fixture、重开无 Fixture，未点击经济按钮、未修改存档；不是自然经营或 Mac 复用。
+
+| 检查点 | PID | ExitCode | wall 秒 | ticks | 金币千分 | RP千分 | revision | anchor 秒 | 数值及存档 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 连续 3600 秒 | 53744 | 0 | 3602.6217788 | 3600 | 10490000 | 100000 | 242 | 1791875887 | 实际通过 |
+| 同档新进程 60 秒 | 44560 | 0 | 61.5553598 | 3660 | 10560000 | 100000 | 247 | 1791876267 | 实际通过 |
+
+首轮 UTC 06:18:04.8200825Z→07:18:07.4418613Z，重开 07:23:26.2512366Z→07:24:28.1157563Z（均 2026-10-13）。READY 分别0/1、3600/242；两轮 aid0/round1/非破产、两场自动维护on及活跃B均通过。format energy-factory-p2/schema3、save/backup checksum和封存hash、末P2_SAVED ticks/revision/anchor、正且不倒退秒锚、各场流量守恒均实际通过。身份字段逐值比较、技术/设备ID/类型/坐标/priority及自动开关一致；维修两轮终点都为空，重开中间viewport实际显示G1#1 left5。
+
+观察判据独立保留：首轮42张真实桌面窗口图+程序viewport，实际看到了 A/B 变化及正常自动维修。最大截图间隔 **229.6506436秒**（06:33:06.8823316Z→06:36:56.5329752Z），超过180秒，见 one-hour-observation-gap.json；后半段定期截图的采集与图像检查 UTC 分开，不冒充当时人工即时检查。重开实时捕获辅助调用未产出桌面 PNG，仅保留真实程序 viewport tick3655，故本轮窗口刷新证据未验证；没有补启动或拼短测覆盖原轮。state-check 的 fail 对应上述观察行，数值没有差异。
+
+原件：D:\EF-Windows-20261012\P2\formal-a88645004bbb4115b20e67187b37491d\。首轮 save SHA256 43cd547dccfb319c348cf8e5f1c0844e7f0df2a5e5eba5f6b2c82769be97a9e9；重开 874e3e2a1781444756f54b7383baf393452376058632b82bc6c492bcf5d9e954。原始包 D:\EF-Windows-20261012\W2-formal-a8864500-raw.zip，2553211字节、119成员，SHA256 ee462162a42d6aefd0c003862c098a2c288a94af765d993f7ec56a2b877329fd；118输入逐项复验通过。筛选副本与映射在 [P2 formal](evidence/windows-acceptance-20261012/continuation-2ff14631345544ec9d2a23f07bc6c00a/P2/formal/)；有限7PNG、原始日志/argv/envelope及失败观察记录入Git，完整图留本机，维修/恢复矩阵正在独立自然档执行。
+
+W3 30分钟种子独立空档已正常退出，PID53264、Exit0、wall61.5780232、ticks60/rev6/ms锚1791876823626。实际关闭2026-10-13T07:33:43.8322657Z，最早回访08:03:43.8322657Z；输入hash 1c819ef8c5147d0abb8da9817ed4730a679aee9ae7c76c99dbc3ac903f5a320f，原件 D:\EF-Windows-20261012\P3\thirty-minute-seed-2fe056f7f2554bf9977e1ee0df31f858\。当前仅种子，未提前称回访通过。续轮同样登记批准的证据根偏差；提交作者只用一次性user.name/user.email，不设置持久作者配置。
