@@ -1,0 +1,56 @@
+﻿{
+    "stage":  "P3",
+    "case":  "file-lock-paid-business",
+    "phase":  "manual-paid-lock",
+    "source_sha":  "b50ae2e53b77060c9d669538fe1b65df0f645e9b",
+    "report_sha":  "633812fd239f6f7381f15c4232d52b19d889764e",
+    "zip_sha":  "8eeb5e9489eb13029588851accc572aacbab05951be2da4cb2155ff42b687036",
+    "exe_sha":  "5543ab4b6fb453c5dbe7f4effa0aad7f1cc06d73c12e8436adfc9fb266ac34ee",
+    "pck_sha":  "d608ba881d9c4b6d195ad1b435ddccedf183183ff63f33fd67b7012522bce75c",
+    "save":  "D:\\EF-Windows-20261012\\P3\\file-lock-paid-business-b0ee39c1d2fc4daab9edaf4f06b3b0ba\\save",
+    "arguments":  "\"--log-file\" \"D:\\EF-Windows-20261012\\P3\\file-lock-paid-business-b0ee39c1d2fc4daab9edaf4f06b3b0ba\\evidence\\manual-paid-lock-engine.log\" \"--\" \"--verification-dir=D:\\EF-Windows-20261012\\P3\\file-lock-paid-business-b0ee39c1d2fc4daab9edaf4f06b3b0ba\\save\" \"--verification-seconds=900\"",
+    "fixture":  false,
+    "manual":  true,
+    "requestedSeconds":  900,
+    "utcStart":  "2026-10-13T14:52:35.8971027Z",
+    "utcEnd":  "2026-10-13T15:04:19.0600326Z",
+    "wallSeconds":  701.78899789999991,
+    "exitCode":  0,
+    "pid":  23892,
+    "result":  "process-complete-awaiting-state-check",
+    "scriptFileExecuted":  false,
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  {
+                      "kind":  "user-approved-evidence-root",
+                      "runbookRoot":  "%TEMP%\\EF-Windows-20261012",
+                      "actualRoot":  "D:\\EF-Windows-20261012",
+                      "approved":  true,
+                      "source":  "coordinator task dispatch ctx_23e0f436007c states already user approved"
+                  },
+    "executor":  "Codex",
+    "model":  "gpt-6.1-sol (task-assigned; runtime model not exposed)",
+    "runtimeModel":  "unknown",
+    "session":  "term_9ffa1a10-8258-44fd-b0da-4a4c2ce4eabb",
+    "taskId":  "user-direct-W3W4-resume-20261013",
+    "dispatchId":  "not-applicable: original dispatch settled",
+    "branch":  "windows/acceptance-20261012",
+    "base":  "bdd5db04ab7ec6757ebb905c8e78913f7e33b8dc",
+    "acceptedUtc":  "2026-10-13T10:23:34.2014013Z",
+    "processStartUtc":  "2026-10-13T14:52:35.9385245Z",
+    "processExitUtc":  "2026-10-13T15:04:17.7275224Z",
+    "monotonicObservedSeconds":  703.122904,
+    "saveFiles":  [
+                      {
+                          "name":  "backup.json",
+                          "bytes":  1370,
+                          "lastWriteUtc":  "2026-10-13T15:04:17.4902876Z",
+                          "sha256":  "fc10a3c20109677b6c47f5119047ec334a0a36d9fe0049c83efece84c49719c8"
+                      },
+                      {
+                          "name":  "save.json",
+                          "bytes":  1370,
+                          "lastWriteUtc":  "2026-10-13T15:04:17.4853628Z",
+                          "sha256":  "d3ed90e62c623f7575c3ee6a21d9a716d4a2dd2ffa7b714579401846ae6d5658"
+                      }
+                  ]
+}

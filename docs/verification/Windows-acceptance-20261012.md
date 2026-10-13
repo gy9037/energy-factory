@@ -274,3 +274,15 @@ W3只读产品发现已创建 [Bug Issue #13](https://github.com/gy9037/energy-f
 检查器首次将ID1/2/3与JSON展示1.0/2.0/3.0拼接作字符串比较而报false；原首次检查保留，改为逐ID/坐标整数及类型比较后相等，没有重跑产品或改变输入。通用两轮状态检查与非空任务专项检查均pass。原两小时末repairs为空的历史结论保留，现在只补足独立自然非空正常任务这一格，热修非空任务恢复等未覆盖范围仍未验证，原两小时人工巡查FAIL不变。
 
 原始包 `D:\EF-Windows-20261012\W4-repair-persistence-825748b9-raw.zip`，1422602字节、72成员、71输入逐项复验，SHA256 af28b69149fd36fe55a6f1c5e59acd4c6864065ea9f168a5ab4607f96ddecf85，索引SHA256 f36a0e382cc751795c4ea0ef1b573a518fa0f3c34294ddbf26833a5e898f7a01。[筛选证据](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P4/repair-persistence/)含小文件及十张实际PNG；D盘证据根批准偏差与作者一次性-c继续登记。
+
+## W3 独立补测：已有付费业务的文件占用保护与恢复
+
+新GUID `file-lock-paid-business-b0ee39c1d2fc4daab9edaf4f06b3b0ba`，自然建G1#1花100币并暂停，余额400000/event2。普通PowerShell holder PID55376以Read/ShareNone持有该GUID主档；占用前主档rev17/ticks216/锚1791903373532、SHA256 3769d6c66874563a290157e311044c8f2f0c048854a363055ed1d49722564615，旧backup SHA256 72df394f007ce95e3f231367d47de3a23cf3a572449e34fecb3c870b1ddddd66。
+
+实际pass（明确范围）：周期保存真实显示Atomic save replacement failed，窗口冻结tick231/最后确认rev17；之后试建第二台被风险屏障拒绝，金币仍400000、只有ID1。释放句柄后、重试前两文件原字节SHA均不变；一次GUI SaveRetry产生backup rev18/tick231/锚1791903388548，再一次离线补156秒到387，accepted_ms155852/event2→2/资金变化0；没有重复扣已确认100币或重复设备。占用先触发周期失败，因此“新付费命令本身触发保存失败”的计划目标仍未验证，不用此证据替代该子格。
+
+原PID23892正常SaveExit：Exit0、wall701.7889979s、末ticks700/rev40/币400000。新PID56184同档reopen-sixty：Exit0、wall61.2879543s，READY700/40/源锚匹配；accepted_ms78188补78秒到778，再在线60末ticks838/rev45/锚1791903995684，余额400000、单ID1/next_id2/暂停/event2正确。真实窗口788→798刷新。两轮通用状态检查及业务专项检查通过；不复用P4结果冒称P3实测。
+
+收尾前两次本机Foreground PID检查失败，均未提交输入；验证原PID/模块/启动时间/session后，使用系统现有WScript.Shell.AppActivate恢复焦点，再经原前台PID校验才捕获及正常退出。采集器错误和原窗口元数据保留，属于观察方法记录，不改产品或默认档。
+
+原始包 `D:\EF-Windows-20261012\W3-paid-lock-b0ee39c1-raw.zip`，1192599字节、84成员、83输入逐项复验，SHA256 a3508144ea73b8802e181a101337745ec532ac0b0f025d1bbf999567b449a66b，索引SHA256 2d2d11c4ad3710d133a4df7bc5fd11b823db0000d6dff6b3d46c25a2288ae157。[筛选证据](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P3/paid-lock/)含小文件及八张实际PNG。只读产品FAIL/Issue13保持，不用文件占用的通过替代只读判据。

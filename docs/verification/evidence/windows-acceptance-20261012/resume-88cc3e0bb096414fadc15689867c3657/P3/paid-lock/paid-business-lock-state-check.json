@@ -1,0 +1,84 @@
+﻿{
+    "W":  "W3",
+    "scope":  "actual P3 own file-lock with preexisting naturally paid G1; periodic save failure and risk-barrier rejected second build; new paid command triggering failure unverified",
+    "status":  "pass",
+    "utc":  "2026-10-13T15:08:22.1284544Z",
+    "checks":  {
+                   "oldPrimaryUnchanged":  true,
+                   "oldBackupUnchanged":  true,
+                   "holderReleased":  true,
+                   "oneRetryPreservesCoinsAndDevice":  true,
+                   "retrySavedFrozenCheckpoint":  true,
+                   "oneOfflineReport":  true,
+                   "readyMatchesFinalSource":  true,
+                   "reopenedBusinessNoDuplicate":  true
+               },
+    "before":  {
+                   "utc":  "2026-10-13T14:56:19.6094798Z",
+                   "ticks":  216,
+                   "coins":  400000,
+                   "revision":  17,
+                   "anchorMs":  1791903373532,
+                   "eventId":  2,
+                   "saveSHA256":  "3769d6c66874563a290157e311044c8f2f0c048854a363055ed1d49722564615",
+                   "backupSHA256":  "72df394f007ce95e3f231367d47de3a23cf3a572449e34fecb3c870b1ddddd66",
+                   "buildings":  [
+                                     {
+                                         "damage":  "none",
+                                         "durability":  300,
+                                         "heat":  0,
+                                         "id":  1,
+                                         "kind":  "g1",
+                                         "paused":  true,
+                                         "x":  0,
+                                         "y":  0
+                                     }
+                                 ],
+                   "holderPid":  55376,
+                   "fileAccess":  "Read",
+                   "fileShare":  "None",
+                   "holderOwnGuid":  "D:\\EF-Windows-20261012\\P3\\file-lock-paid-business-b0ee39c1d2fc4daab9edaf4f06b3b0ba"
+               },
+    "retryReport":  {
+                        "accepted_ms":  155852,
+                        "bankrupt":  false,
+                        "cap":  28800,
+                        "capped":  false,
+                        "clock_backwards":  false,
+                        "coins_delta":  0,
+                        "elapsed_ms":  155852,
+                        "event_from":  2,
+                        "event_to":  2,
+                        "kind":  "offline",
+                        "processed_seconds":  156,
+                        "research_delta":  0,
+                        "tick_from":  231,
+                        "tick_to":  387
+                    },
+    "reopenReport":  {
+                         "accepted_ms":  78188,
+                         "bankrupt":  false,
+                         "cap":  28800.0,
+                         "capped":  false,
+                         "clock_backwards":  false,
+                         "coins_delta":  0.0,
+                         "elapsed_ms":  78188,
+                         "event_from":  2.0,
+                         "event_to":  2.0,
+                         "kind":  "offline",
+                         "processed_seconds":  78,
+                         "research_delta":  0.0,
+                         "tick_from":  700.0,
+                         "tick_to":  778.0
+                     },
+    "output":  {
+                   "revision":  45,
+                   "anchorMs":  1791903995684,
+                   "event":  2.0,
+                   "ticks":  838.0,
+                   "coins":  400000
+               },
+    "newPaidCommandFault":  "unverified: periodic failure happened first",
+    "focusFailures":  "two post-retry foreground checks failed without submitting input; owned PID/module/start/session revalidated and existing Windows AppActivate succeeded before normal SaveExit",
+    "classification":  "actual ordinary own file lock, no synthetic save/economic data"
+}
