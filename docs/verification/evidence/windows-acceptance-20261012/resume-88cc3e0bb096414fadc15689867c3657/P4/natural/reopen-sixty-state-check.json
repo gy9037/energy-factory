@@ -1,0 +1,102 @@
+﻿{
+    "stage":  "P4",
+    "phase":  "reopen-sixty",
+    "status":  "pass",
+    "utc":  "2026-10-13T13:18:24.5012862Z",
+    "assertions":  {
+                       "exit0":  true,
+                       "wall":  true,
+                       "format":  true,
+                       "schema":  true,
+                       "rules":  true,
+                       "argv":  true,
+                       "envelopes":  true,
+                       "conservation":  true,
+                       "millisecondAnchor":  true,
+                       "lastExitMatches":  true,
+                       "realScreens":  true,
+                       "noFixture":  true
+                   },
+    "actual":  {
+                   "coins":  9572000,
+                   "ticks":  7327.0,
+                   "report":  {
+                                  "accepted_ms":  163013,
+                                  "bankrupt":  false,
+                                  "cap":  28800.0,
+                                  "capped":  false,
+                                  "clock_backwards":  false,
+                                  "coins_delta":  228200.0,
+                                  "elapsed_ms":  163013,
+                                  "event_from":  127.0,
+                                  "event_to":  127.0,
+                                  "kind":  "offline",
+                                  "processed_seconds":  163,
+                                  "research_delta":  97800.0,
+                                  "tick_from":  7104.0,
+                                  "tick_to":  7267.0
+                              },
+                   "revision":  571,
+                   "wallSeconds":  61.3396249,
+                   "cap":  28800.0,
+                   "research":  3024000,
+                   "pid":  11032,
+                   "anchorMs":  1791897107206,
+                   "ExitCode":  0
+               },
+    "envelopes":  [
+                      {
+                          "name":  "save.json",
+                          "present":  true,
+                          "checksumOk":  true,
+                          "sealedHashOk":  true,
+                          "format":  "energy-factory-p4",
+                          "schema":  5,
+                          "rules":  "p4-growth-1",
+                          "ticks":  7327.0,
+                          "revision":  571,
+                          "anchorMs":  1791897107206,
+                          "sha256":  "b20078b7eed27fd1871aaca204ebbb588b832e72c1d131f4fb1e6e4e23ef7504"
+                      },
+                      {
+                          "name":  "backup.json",
+                          "present":  true,
+                          "checksumOk":  true,
+                          "sealedHashOk":  true,
+                          "format":  "energy-factory-p4",
+                          "schema":  5,
+                          "rules":  "p4-growth-1",
+                          "ticks":  7321.0,
+                          "revision":  570,
+                          "anchorMs":  1791897100317,
+                          "sha256":  "b69b456c8891166795c95f802a0e934a8a4d9ba9a53ace72ec1a38cb6c7f9339"
+                      },
+                      {
+                          "name":  "pending.json",
+                          "present":  false
+                      }
+                  ],
+    "flow":  [
+                 {
+                     "field":  "A",
+                     "lhs":  10000,
+                     "rhs":  10000,
+                     "pass":  true
+                 },
+                 {
+                     "field":  "B",
+                     "lhs":  10000,
+                     "rhs":  10000,
+                     "pass":  true
+                 }
+             ],
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  {
+                      "kind":  "user-approved-evidence-root",
+                      "runbookRoot":  "%TEMP%\\EF-Windows-20261012",
+                      "actualRoot":  "D:\\EF-Windows-20261012",
+                      "approved":  true,
+                      "source":  "coordinator task dispatch ctx_23e0f436007c states already user approved"
+                  },
+    "classification":  "actual Windows GUI; only model-inspected real frames count toward realScreens; uninspected scheduled metadata retained; phase-specific faults labeled separately"
+}

@@ -213,3 +213,28 @@ Manual阶段是正常GUI提前SaveExit的短场景，没有将argv3600称一小�
 P4短档同一自有GUI进一步实做独立占用故障（不参与两小时长跑输入）：普通shell持有该GUID主档FileAccess.Read/FileShare.None；建G1付费后真实Atomic save replacement failed、tick195/400000金币/设备#1、最后确认rev15冻结。尝试第二次建造仍tick195/400000/一个设备，屏障有效。释放后、重试之前主档及backup与占用前均原字节相同；只点一次保存/重试，完成付费checkpoint后补57秒冻结时间，rev17/tick252/anchor1791889263098，400000金币、唯一设备#1/next_id2，没有重复扣款。之后正常周期推进的rev20独立核对仍相同业务状态，不冒称第二次按钮重试。
 
 P4 PID54940 Exit0/wall309.7526778，末ticks307/rev21/anchor1791889317932；P3 PID45348 Exit0/wall177.8601786，末176/rev13/anchor1791889522213。均Manual真实GUI SaveExit短场景，无Fixture；schema/外层rules、checksum、末P3_EXIT与毫秒锚/守恒核对。P4继承P3日志前缀按实际exe/pck/format识别版本。证据[跨版本P3](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P3/cross-version/)与[P4独立故障](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P4/cross-and-lock/)筛选推送，原始档和ZIP留D证据根。W4两小时尚待另一个全新自然GUID；跨OS、满盘、挂起、W5仍blocked；24h回访最早时间保持不变。
+
+## W4 自然两小时、活动与同档重开实际结果
+
+全新自然GUID natural-715a400fa9244291a83371c5bb609e39，普通session1真实GUI、无Fixture、没有注资/改经济档/加速。原PID32824从2026-10-13T11:08:03.0909123Z连续运行到13:08:04.4689090Z，Exit0、wall7201.3779967秒；末ticks7104/金币9306800/RP2893200/revision563/毫秒锚1791896884191。单次两小时运行、已列活动及存档检查实际通过，**W4人工巡查标准FAIL，不能报W4全项actual-pass**。
+
+| 项目 | 实际判定及证据 |
+| --- | --- |
+| 起步建造/散热/售电、A扩建、研究室 | pass：G1花100、cooler80、seller100；早期未及时散热而自然热坏，原失败路线保持；tick415金币342000→42000付A扩建300；tick584研究室#4花150后20000，后续自然收入再建G1#5/研究室#6 |
+| 热修取消/确认/暂停/恢复 | pass：取消220000不扣款；确认220000→170000，tick163开始left10、166 left7、173完成D300/H0且暂停，后恢复真实收入；人工再次暂停/恢复有实际图 |
+| 正常维修 | pass：自然寿命耗尽后确认20000→0，tick768 left5、770 left3、773完成恢复运行；此前命名“normal-repair-start/two-seconds/done”的三张图只是尚未确认弹框，未算作已开始/完成 |
+| 技术与自动维护 | pass：auto花60RP后A开关on，自动正常维修20币实际执行；g2花80RP、battery花40RP，两场后续auto均true；科技状态与图/存档对应 |
+| B研究240RP/付600/A-B切换 | pass：同tick2297 RP302800→62800，币1511200→911200；真实启用UTC11:47:56.9468739Z、距实际Start2393.8559616秒约39.9分钟，符合30–60分钟目标；不等同三名首次玩家、也不以回退过的ticks比较Mac脚本速度。B建G1#7/cooler#8/seller#9/lab#10共430币，研究优先、autoB on，A/B真实切换且共享币/RP继续增长 |
+| GUI导出/取消/确认导入 | pass：own exchange原件SHA c03b7706afe3bb7bff3c9289b45772d48c572b31ec2c42a4fe512d02c43c6262，checksum正确；取消主档/backup字节不变；确认state逐字段数值等于源tick2079/rev158，新rev167/anchor1791891859203、report.kind=import/processed_seconds=0，无文件年龄补算。导入前备份rev166/tick2175正确；主动恢复源档回退96tick，最终ticks7104不当作7200秒运行不足，运行时长由同进程wall独立判定 |
+| 同档新PID重开60及持久化 | pass（已观察范围）：新PID11032、Exit0、wall61.3396249；READY7104/rev563/原锚匹配原字节输入。离线accepted163013ms/processed163、7104→7267，随后在线60末7327/rev571/新锚1791897107206、币9572000/RP3024000。实际窗口7268→7278→7288刷新；技术/A扩建/B资格与付费/auto两场/设备位置与next_id/事件输入保留。A#5在tick5509真实暂停，耐久44一直保留到重开；A#1与B#7继续生产 |
+| 非空维修任务持久化 | 未验证：两小时末repairs为空；重开tick7288看到新自然自动维修left5，不能冒充恢复了原有非空任务 |
+| 毫秒锚、checksum、末EXIT与守恒 | pass：schema5/外层rules p4-growth-1，继承P3_READY/P3_EXIT按exe/pck/format识别P4；两轮末日志与envelope配对、两场produced+discharged=sold+researched+charged+wasted、正锚递增、无Fixture/独立argv字符码均核对 |
+| 人工巡查每≤3分钟 | **FAIL**：63张模型已实看原图的捕获时间序列有12个超过180秒间隔，最大1124.1338369秒（含后段长空档）；完整起止UTC/文件与全部间隔保留natural-patrol-final-check.json。未用定期后台截图替代人工检查，也未把独立短段组合称活动两小时通过 |
+| 后段OCR补充 | 单列：12:18起系统已安装zh-Hans-CN Windows.Media.Ocr每60秒只读识别真实原图、校核本GUID checkpoint与守恒，共50次，最大60.1113423秒、守恒失败0、一次解析范围未验证（原图tick7002，读到checkpoint7003）；原OCR文字及误识别保持、模型登记时间另列。未装编辑器/自动driver，未自动操作经济，也不补回人工巡查空档 |
+| 独立文件占用/版本拒绝 | 见上节P4独立GUID实际pass，只按该独立场景范围列，不填本长跑空档 |
+
+重开READY首次字符串检查把JSON展示的7104.0拼成文本与日志7104比较而报false；原检查文件保留，改用日志捕获组的整数数值后精确相等，未发现产品ticks差异。巡查汇总的首个字典Measure-Object调用失败也登记为采集器错误，修正为对象行后生成全部间隔；早期封存ZIP保持，最终完整封存包含补充审计及旧索引。
+
+完整原始包 D:\\EF-Windows-20261012\\W4-natural-715a400f-complete-raw.zip，16467698字节、593成员，SHA256 e2b92dde5d176fa626b97f183daa4fdb01b9d48c3c1f03aea30a972d099591b0，592输入逐项复验。早期封存W4-natural-715a400f-raw.zip仍保留（16432986字节、589成员、SHA54c5c4bea474682d727dbf612dfe341474d96120adfcbbf052ec426f72ed8ceb）。[筛选P4证据](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P4/natural/)只含小文件及34张实际游戏窗图；带测试账号路径的导出对话框PNG留raw、未入Git，元数据脱敏并有SHA映射。证据根继续如实登记用户批准的D盘偏差；作者仍按已批准一次性-c参数Codex/codex@localhost，未改持久作者配置。
+
+本轮W4交review结论：实际完成连续GUI两小时与列明活动/保存重开，人工巡查FAIL及非空维修持久化未验证保留；不得简写成W4通过。W2新GUID一小时重跑接续，原229.65秒缺口不覆盖；24h种子仍未到最早2026-10-14T06:10:45.8376034Z，跨OS/满盘/挂起/W5仍blocked。

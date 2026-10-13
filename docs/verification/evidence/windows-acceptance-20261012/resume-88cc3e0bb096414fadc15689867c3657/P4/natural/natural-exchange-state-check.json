@@ -1,0 +1,33 @@
+﻿{
+    "classification":  "actual natural GUI export and cancel/confirm import within one uninterrupted P4 process; source bytes immutable",
+    "assertions":  {
+                       "importStateExactlyOriginal":  true,
+                       "cancelSaveAndBackupPreserved":  true,
+                       "importReport":  true,
+                       "freshAnchor":  true,
+                       "backupPreImportRevision":  true
+                   },
+    "actual":  {
+                   "exportTicks":  2079,
+                   "exportRevision":  158,
+                   "exportAnchor":  1791891764071,
+                   "importTicks":  2079,
+                   "importRevision":  167,
+                   "importAnchor":  1791891859203,
+                   "coins":  1212400,
+                   "research":  215600,
+                   "backupTicks":  2175,
+                   "backupRevision":  166,
+                   "sourceSHA256":  "c03b7706afe3bb7bff3c9289b45772d48c572b31ec2c42a4fe512d02c43c6262"
+               },
+    "cancel":  [
+                   {
+                       "file":  "save.json",
+                       "preserved":  true
+                   },
+                   {
+                       "file":  "backup.json",
+                       "preserved":  true
+                   }
+               ]
+}

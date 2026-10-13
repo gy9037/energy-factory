@@ -1,0 +1,91 @@
+﻿{
+    "stage":  "P4",
+    "phase":  "two-hour",
+    "status":  "pass",
+    "utc":  "2026-10-13T13:18:24.2602136Z",
+    "assertions":  {
+                       "exit0":  true,
+                       "wall":  true,
+                       "format":  true,
+                       "schema":  true,
+                       "rules":  true,
+                       "argv":  true,
+                       "envelopes":  true,
+                       "conservation":  true,
+                       "millisecondAnchor":  true,
+                       "lastExitMatches":  true,
+                       "realScreens":  true,
+                       "noFixture":  true
+                   },
+    "actual":  {
+                   "coins":  9306800,
+                   "ticks":  7104.0,
+                   "report":  {
+                                  "kind":  "import",
+                                  "message":  "导入不补算文件年代",
+                                  "processed_seconds":  0
+                              },
+                   "revision":  563,
+                   "wallSeconds":  7201.3779967,
+                   "cap":  28800.0,
+                   "research":  2893200,
+                   "pid":  32824,
+                   "anchorMs":  1791896884191,
+                   "ExitCode":  0
+               },
+    "envelopes":  [
+                      {
+                          "name":  "save.json",
+                          "present":  true,
+                          "checksumOk":  true,
+                          "sealedHashOk":  true,
+                          "format":  "energy-factory-p4",
+                          "schema":  5,
+                          "rules":  "p4-growth-1",
+                          "ticks":  7104.0,
+                          "revision":  563,
+                          "anchorMs":  1791896884191,
+                          "sha256":  "d58428aa4129344ec5d035294ed004d63060ccb88e529e24c80a55e977cb94cc"
+                      },
+                      {
+                          "name":  "backup.json",
+                          "present":  true,
+                          "checksumOk":  true,
+                          "sealedHashOk":  true,
+                          "format":  "energy-factory-p4",
+                          "schema":  5,
+                          "rules":  "p4-growth-1",
+                          "ticks":  7091.0,
+                          "revision":  562,
+                          "anchorMs":  1791896870317,
+                          "sha256":  "106b0eb87269ce9697489d43d3dd7debf8dcc9a79b289b7a34882241d0da2794"
+                      },
+                      {
+                          "name":  "pending.json",
+                          "present":  false
+                      }
+                  ],
+    "flow":  [
+                 {
+                     "field":  "A",
+                     "lhs":  10000,
+                     "rhs":  10000,
+                     "pass":  true
+                 },
+                 {
+                     "field":  "B",
+                     "lhs":  10000,
+                     "rhs":  10000,
+                     "pass":  true
+                 }
+             ],
+    "evidenceRoot":  "D:\\EF-Windows-20261012",
+    "deviation":  {
+                      "kind":  "user-approved-evidence-root",
+                      "runbookRoot":  "%TEMP%\\EF-Windows-20261012",
+                      "actualRoot":  "D:\\EF-Windows-20261012",
+                      "approved":  true,
+                      "source":  "coordinator task dispatch ctx_23e0f436007c states already user approved"
+                  },
+    "classification":  "actual Windows GUI; only model-inspected real frames count toward realScreens; uninspected scheduled metadata retained; phase-specific faults labeled separately"
+}
