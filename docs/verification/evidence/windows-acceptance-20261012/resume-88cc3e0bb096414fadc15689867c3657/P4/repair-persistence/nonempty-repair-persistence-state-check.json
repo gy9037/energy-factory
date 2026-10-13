@@ -1,0 +1,52 @@
+﻿{
+    "W":  "W4",
+    "scope":  "separate natural nonempty normal repair persistence only; does not repair original two-hour manual patrol failure",
+    "status":  "pass",
+    "utc":  "2026-10-13T14:53:47.7841744Z",
+    "checks":  {
+                   "sourceNonemptyNormalRepair":  true,
+                   "readySourceMatches":  true,
+                   "sameInputHash":  true,
+                   "offlineFromSource":  true,
+                   "repairCompleted":  true,
+                   "oneCompletionEvent":  true,
+                   "noRepairFeeRepeated":  true,
+                   "durabilityCorrect":  true,
+                   "idsAndCoordinatesPreserved":  true,
+                   "noFixtureBoth":  true
+               },
+    "source":  {
+                   "event":  5,
+                   "coins":  500000,
+                   "ticks":  421,
+                   "leftSeconds":  5,
+                   "anchorMs":  1791902892666,
+                   "revision":  33
+               },
+    "output":  {
+                   "durability":  174,
+                   "coins":  626000,
+                   "ticks":  552.0,
+                   "report":  {
+                                  "accepted_ms":  71268,
+                                  "bankrupt":  false,
+                                  "cap":  28800.0,
+                                  "capped":  false,
+                                  "clock_backwards":  false,
+                                  "coins_delta":  66000.0,
+                                  "elapsed_ms":  71268,
+                                  "event_from":  5.0,
+                                  "event_to":  6.0,
+                                  "kind":  "offline",
+                                  "processed_seconds":  71,
+                                  "research_delta":  0.0,
+                                  "tick_from":  421.0,
+                                  "tick_to":  492.0
+                              },
+                   "anchorMs":  1791903023948,
+                   "revision":  38,
+                   "event":  6.0
+               },
+    "classification":  "actual Windows natural paid GUI job; no fixture/save injection; offline completion before first interactive frame",
+    "checkerCorrection":  "Original ID string join compared 1,2,3 against decoded 1.0,2.0,3.0; original false check retained; corrected numeric per-ID/per-coordinate/kind comparison, not a product retest"
+}

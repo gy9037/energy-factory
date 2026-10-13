@@ -262,3 +262,15 @@ W3只读产品发现已创建 [Bug Issue #13](https://github.com/gy9037/energy-f
 原定期截图控制器77991因Foreground PID mismatch退出；原游戏继续。本机另持原进程句柄的恢复采集器6033，在退出后因对不存在的PSCustomObject.saveFiles字段赋值而抛错，未将已读取的退出信息落盘，属于执行者可避免的采集错误。两次失败独立登记，恢复结果文件如实保留null ExitCode/wall，launch UTC和后来进程不存在的UTC只是边界观察，不冒充精确进程时长。首轮原stdout/stderr收集对象丢失，以原Godot日志核数值；未重新构造日志。初审把未取得的Exit/wall写成布尔false，另保留初审后明确为未验证；展示envelope ticks从state.ticks改为正确state.core.ticks，主数值判据未变。
 
 完整原始包 `D:\EF-Windows-20261012\W2-repeat-bf9d3cf4-raw.zip`，5847818字节、350成员、349输入逐项核过，SHA256 5e1ffec9f4809c94b350f6d5b9132f2dc4c23c861ed58a67a48c923cfc0469eb，索引SHA256 ff6bf46f3946ae799a353db7d63821f573af8691303b042c39933c3fa2749f54。[筛选证据](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P2/formal-repeat/)含小文件及九张实际图；旧Windows截图仅用于OCR解析器校准，来源明确，未选入新轮PNG或算作巡查证据。证据根偏差、作者一次性-c批准继续有效；W2整体不能标完整通过，维修矩阵既有未验证项仍保留，复用Mac逻辑另列。
+
+## W4 独立补测：非空正常维修任务持久化
+
+新 GUID `repair-persistence-natural-825748b9b45e43c68b662a909ff82939` 无Fixture、无经济档注入。自然建G1#1/相邻cooler#2/seller#3花280币，500000→220000；散热正常、auto关闭，耐久自然300→166→54→0，获得300000收入至520000。付费确认正常维修20币后500000，真实窗口tick421显示剩余5秒；确认至封存输入仅0.4115529秒，并立即GUI保存退出。PID26616、Exit0、wall422.9764677s是按动作判据的独立短场景，不替代原两小时活动轮。
+
+正常退出源档为tick421/revision33/毫秒锚1791902892666，SHA256 549eec3d43b9b166985c52e15d397844800dcb7d52ba3c995854ac92b3941dc7。源repairs确实含设备1、field0、hot=false、left5、paused=false，源event_id5。新PID7872同档reopen-sixty，无Fixture；READY421/33/原锚匹配输入，Exit0、wall61.2801963s。
+
+实际pass（独立补测范围）：report从421只补71秒到492，accepted_ms71268；先处理源5秒任务、其余66秒售电，coins_delta66000，事件5→6仅一次维修完成。再在线60末ticks552/coins626000/RP0/revision38/锚1791903023948，G1正常运行、耐久174=300−66−60，repairs为空、设备ID/类型/坐标/next_id保留，未重扣20币。真实新进程窗口502→512→522、金币576000→586000→596000；任务在离线阶段已完成，未声称重开窗口仍显示非空倒计时。
+
+检查器首次将ID1/2/3与JSON展示1.0/2.0/3.0拼接作字符串比较而报false；原首次检查保留，改为逐ID/坐标整数及类型比较后相等，没有重跑产品或改变输入。通用两轮状态检查与非空任务专项检查均pass。原两小时末repairs为空的历史结论保留，现在只补足独立自然非空正常任务这一格，热修非空任务恢复等未覆盖范围仍未验证，原两小时人工巡查FAIL不变。
+
+原始包 `D:\EF-Windows-20261012\W4-repair-persistence-825748b9-raw.zip`，1422602字节、72成员、71输入逐项复验，SHA256 af28b69149fd36fe55a6f1c5e59acd4c6864065ea9f168a5ab4607f96ddecf85，索引SHA256 f36a0e382cc751795c4ea0ef1b573a518fa0f3c34294ddbf26833a5e898f7a01。[筛选证据](evidence/windows-acceptance-20261012/resume-88cc3e0bb096414fadc15689867c3657/P4/repair-persistence/)含小文件及十张实际PNG；D盘证据根批准偏差与作者一次性-c继续登记。
