@@ -1,0 +1,10 @@
+--- a/src/formal/session/session.gd
++++ b/src/formal/session/session.gd
+@@ -230,6 +230,7 @@
+ func retry() -> Dictionary:
+ 	if state != "halted" or pending.is_empty():
+ 		return {"ok": false, "reasons": [_r("NOTHING_TO_RETRY")]}
++	Tick.step(cat, eco, pending)
+ 	var c := _save(pending)
+ 	if not c["ok"]:
+ 		return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}

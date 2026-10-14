@@ -1,0 +1,20 @@
+--- a/src/formal/session/session.gd
++++ b/src/formal/session/session.gd
+@@ -199,6 +199,8 @@
+ ## (FT-02 §10.7): the notice is raised here, after the commit, so the first attempt and a retry() of
+ ## the same frozen payload raise it alike and once.
+ func _save(w: Dictionary) -> Dictionary:
++	if world.get("catchup") != null and w["catchup"] == null:
++		report_new = true
+ 	var c: Dictionary = store.commit(w)
+ 	if not c["ok"]:
+ 		if store.ro_reason != "":
+@@ -208,8 +210,6 @@
+ 			pending = w
+ 			_to("halted", "保存故障：" + c["error"])
+ 		return c
+-	if world.get("catchup") != null and w["catchup"] == null:
+-		report_new = true
+ 	_published(c)
+ 	if store.ro_reason != "":
+ 		_to("readonly", "已保存（第 %d 代）；只读：%s" % [c["seq"], store.ro_reason])

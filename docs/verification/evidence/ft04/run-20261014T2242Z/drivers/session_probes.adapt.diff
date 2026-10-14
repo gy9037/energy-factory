@@ -1,0 +1,20 @@
+--- reviewer/session_probes.gd
++++ adapted/session_probes_adapted.gd
+@@ -3,7 +3,7 @@
+ const World = preload("res://src/formal/model/world.gd")
+ const Codec = preload("res://src/formal/save/codec.gd")
+ const Session = preload("res://src/formal/session/session.gd")
+-const ROOT := "/private/tmp/ft04-full-independent-a3pwo0sd"
++var ROOT := ""
+ const A0 := 1760000000000
+ var cat
+ 
+@@ -50,6 +50,8 @@
+ 	for arg in OS.get_cmdline_user_args():
+ 		if arg.begins_with("--out="):
+ 			out = arg.substr(6)
++		elif arg.begins_with("--scratch="):
++			ROOT = arg.substr(10)
+ 	cat = Catalog.load_dir()["catalog"]
+ 	var result := {"normal_report":report_retry("normal",false),"retried_report":report_retry("retry",true)}
+ 	var anchor := 9007199254740991-500

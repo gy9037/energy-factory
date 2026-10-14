@@ -1,0 +1,11 @@
+--- a/src/formal/formal_main.gd
++++ b/src/formal/formal_main.gd
+@@ -564,7 +564,7 @@
+ 		if not why.is_empty():
+ 			label += " — " + Reasons.join(cat, why, "，")
+ 		pm.add_item(label, research_ids.size())
+-		pm.set_item_disabled(pm.get_item_count() - 1, not why.is_empty() or not editable())
++		pm.set_item_disabled(pm.get_item_count() - 1, not editable())
+ 		research_ids.append(nid)
+ 	if research_ids.is_empty():
+ 		pm.add_item("全部科技已研究", 0)

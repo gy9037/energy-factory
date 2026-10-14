@@ -1,0 +1,11 @@
+--- a/src/formal/formal_main.gd
++++ b/src/formal/formal_main.gd
+@@ -368,7 +368,7 @@
+ 		top_tech.text = "已研究 " + " ".join(PackedStringArray(w["researched"]))
+ 		var pr: String = World.field_rec(w, fid)["priority"]
+ 		prio_btn.text = "科研优先（改为售电）" if pr == "research" else "售电优先（改为科研）"
+-		prio_btn.disabled = not editable()
++		prio_btn.disabled = false
+ 		research_btn.disabled = not editable()
+ 		var bought: Array = World.field_rec(w, fid)["expansions_bought"]
+ 		for b in exp_box.get_children():

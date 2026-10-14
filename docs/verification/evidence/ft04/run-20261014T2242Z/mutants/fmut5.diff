@@ -1,0 +1,11 @@
+--- a/src/formal/session/session.gd
++++ b/src/formal/session/session.gd
+@@ -208,7 +208,7 @@
+ 			pending = w
+ 			_to("halted", "保存故障：" + c["error"])
+ 		return c
+-	if world.get("catchup") != null and w["catchup"] == null:
++	if w["catchup"] == null:
+ 		report_new = true
+ 	_published(c)
+ 	if store.ro_reason != "":

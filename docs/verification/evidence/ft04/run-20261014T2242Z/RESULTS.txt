@@ -1,0 +1,31 @@
+import-new rc=0 error_lines=0
+import-old rc=0 error_lines=0
+probe-old rc=0
+probe-new rc=0
+ft04_session rc=0 FT04_SESSION checks=176 failures=0 elapsed_ms=10446
+ft04_model rc=0 FT04_MODEL checks=258 failures=0 elapsed_ms=20628
+ft03_model rc=0 FT03_MODEL checks=389 failures=0 elapsed_ms=16821
+ft03_ui rc=0 FT03_UI checks=199 failures=0 elapsed_ms=1146
+gates rc=0 FT03_GATES files=23 presets=2 failures=0
+old-product-old-runner rc=0 FT04_SESSION checks=120 failures=0 elapsed_ms=14951
+old-product-new-runner rc=1 FT04_SESSION checks=176 failures=7 elapsed_ms=15850
+fmut0 src/formal/session/session.gd fmut0 rc=1 FT04_SESSION checks=176 failures=1 elapsed_ms=12305
+fmut1 src/formal/session/session.gd fmut1 rc=1 FT04_SESSION checks=176 failures=6 elapsed_ms=11705
+fmut2 src/formal/session/session.gd fmut2 rc=1 FT04_SESSION checks=176 failures=1 elapsed_ms=11344
+fmut3 src/formal/session/session.gd fmut3 rc=1 FT04_SESSION checks=176 failures=6 elapsed_ms=11941
+fmut4 src/formal/session/session.gd fmut4 rc=1 FT04_SESSION checks=176 failures=5 elapsed_ms=10480
+fmut5 src/formal/session/session.gd fmut5 rc=1 FT04_SESSION checks=176 failures=2 elapsed_ms=9704
+smut0 src/formal/session/session.gd smut0 rc=1 FT04_SESSION checks=176 failures=8 elapsed_ms=10209
+smut1 src/formal/session/session.gd smut1 rc=1 FT04_SESSION checks=143 failures=10 elapsed_ms=8449
+smut2 src/formal/session/session.gd smut2 rc=1 FT04_SESSION checks=176 failures=32 elapsed_ms=11254
+smut3 src/formal/session/session.gd smut3 rc=1 FT04_SESSION checks=172 failures=1 elapsed_ms=6652
+smut4 src/formal/session/session.gd smut4 rc=1 FT04_SESSION checks=176 failures=7 elapsed_ms=11084
+smut5 src/formal/session/session.gd smut5 rc=1 FT04_SESSION checks=176 failures=4 elapsed_ms=11259
+smut6 src/formal/session/session.gd smut6 rc=1 FT04_SESSION checks=176 failures=17 elapsed_ms=11080
+smut7 src/formal/formal_main.gd smut7 rc=1 FT03_UI checks=195 failures=2 elapsed_ms=1339
+smut8 src/formal/formal_main.gd smut8 rc=1 FT03_UI checks=199 failures=1 elapsed_ms=1523
+smut9 src/formal/formal_main.gd smut9 rc=1 FT03_UI checks=199 failures=4 elapsed_ms=1247
+smut10 src/formal/formal_main.gd smut10 rc=1 FT03_UI checks=199 failures=1 elapsed_ms=1229
+smut11 src/formal/session/session.gd smut11 rc=1 FT04_SESSION checks=168 failures=8 elapsed_ms=18018
+smut12 src/formal/session/session.gd smut12 rc=1 FT04_SESSION checks=168 failures=4 elapsed_ms=12407
+smut13 src/formal/session/session.gd smut13 rc=1 FT04_SESSION checks=176 failures=4 elapsed_ms=10701

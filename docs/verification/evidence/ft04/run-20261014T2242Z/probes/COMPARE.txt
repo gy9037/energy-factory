@@ -1,0 +1,11 @@
+# reviewer probe (session_probes.gd, data root moved to scratch): field  | old e9aaa27 | new 0726aa2
+normal: after.report_new | true | true
+normal: after state/t | ["ready", 100] | ["ready", 100]
+retry: halted attempt state/published_t/pending_t/report_new | ["halted", 0, 100, false] | ["halted", 0, 100, false]
+retry: retry() ok | true | true
+retry: after state/t/catchup/last_report.ticks | ["ready", 100, null, 100] | ["ready", 100, null, 100]
+retry: after.report_new | false | true   <- differs
+retry: after World.validate | [] | []
+anchor: before state/t/anchor/problems | ["ready", 0, "9007199254740491", []] | ["ready", 0, "9007199254740491", []]
+anchor: after state/t/anchor/ckpt_t | ["ready", 1, "9007199254741491", 0] | ["halted", 0, "9007199254740491", 0]   <- differs
+anchor: after World.validate | ["int wall_consumed_ms"] | []   <- differs

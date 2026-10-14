@@ -1,0 +1,10 @@
+--- a/src/formal/session/session.gd
++++ b/src/formal/session/session.gd
+@@ -206,6 +206,7 @@
+ 			_to("readonly", "只读：" + store.ro_reason)
+ 		else:
+ 			pending = w
++			world = w
+ 			_to("halted", "保存故障：" + c["error"])
+ 		return c
+ 	if world.get("catchup") != null and w["catchup"] == null:

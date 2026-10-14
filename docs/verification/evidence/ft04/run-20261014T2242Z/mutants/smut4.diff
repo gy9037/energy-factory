@@ -1,0 +1,11 @@
+--- a/src/formal/session/session.gd
++++ b/src/formal/session/session.gd
+@@ -297,7 +297,7 @@
+ func _batch_run(deadline_us: int) -> bool:
+ 	if _batch.is_empty():
+ 		_batch = world.duplicate(true)
+-		_batch_stop = mini(int(_batch["t"]) + BATCH, int(_batch["catchup"]["target_t"]))
++		_batch_stop = mini(int(_batch["t"]) + BATCH * 2, int(_batch["catchup"]["target_t"]))
+ 		_batch_rep = {"ticks": 0, "repairs": 0, "heat_broken": 0}
+ 	while int(_batch["t"]) < _batch_stop:
+ 		var r := Tick.step(cat, eco, _batch)

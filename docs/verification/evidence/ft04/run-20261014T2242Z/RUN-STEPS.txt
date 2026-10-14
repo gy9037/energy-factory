@@ -1,0 +1,132 @@
+2026-10-15T06:42:39+0800 start ROOT=/tmp/ft04/r4/run-20261014T2242Z NEW=0726aa2 OLD=e9aaa27
+adapted /tmp/ft04/r4/run-20261014T2242Z/ev/drivers/session_probes_adapted.gd
+ead8505d946129b485eb2fba252e9ba8d901d86a02cca087576bff4365421b37  /private/tmp/ft04-full-independent-a3pwo0sd/session_probes.gd
+fb5cf9483cfb61f7c690fb746345e49ca097d439c46a03ccbac559151ebf374c  /tmp/ft04/r4/run-20261014T2242Z/ev/drivers/session_probes_adapted.gd
+2026-10-15T06:42:39+0800 identity
+2026-10-15T06:42:41+0800 snapshots 0726aa2 / e9aaa27
+snapshot files: new      189 old      189
+2026-10-15T06:42:41+0800 defstat before
+P4 SAME lines=      39 sha=c6719d91240a02b5
+F1 default dir absent
+2026-10-15T06:42:41+0800 import
+2026-10-15T06:42:50+0800 counterexample probes (reviewer probe, old e9aaa27 then new 0726aa2)
+2026-10-15T06:42:51+0800 runners on new 0726aa2
+new snapshot changed files after runners:        0
+2026-10-15T06:43:42+0800 revert check: old product e9aaa27 with the new runner, and the old runner
+2026-10-15T06:44:15+0800 mutants on new 0726aa2
+new snapshot changed files after mutants:        0
+2026-10-15T06:47:36+0800 defstat after
+P4 SAME lines=      39 sha=c6719d91240a02b5
+F1 default dir absent
+worktree status unchanged
+2026-10-15T06:47:36+0800 summary + index
+# reviewer probe (session_probes.gd, data root moved to scratch): field  | old e9aaa27 | new 0726aa2
+normal: after.report_new | true | true
+normal: after state/t | ["ready", 100] | ["ready", 100]
+retry: halted attempt state/published_t/pending_t/report_new | ["halted", 0, 100, false] | ["halted", 0, 100, false]
+retry: retry() ok | true | true
+retry: after state/t/catchup/last_report.ticks | ["ready", 100, null, 100] | ["ready", 100, null, 100]
+retry: after.report_new | false | true   <- differs
+retry: after World.validate | [] | []
+anchor: before state/t/anchor/problems | ["ready", 0, "9007199254740491", []] | ["ready", 0, "9007199254740491", []]
+anchor: after state/t/anchor/ckpt_t | ["ready", 1, "9007199254741491", 0] | ["halted", 0, "9007199254740491", 0]   <- differs
+anchor: after World.validate | ["int wall_consumed_ms"] | []   <- differs
+old-product-old-runner  FT04_SESSION checks=120 failures=0 elapsed_ms=14951
+old-product-new-runner  FT04_SESSION checks=176 failures=7 elapsed_ms=15850
+    FAIL [S-09 notice last batch fault, retry] raised by the retry commit :: got false want true
+    FAIL [S-10 anchor reaches 2^53-1 at a published tick] next tick halts :: got ["ready", "已加载存档"] want ["halted", "内部校验失败：int wall_consumed_ms"]
+    FAIL [S-10 anchor reaches 2^53-1 at a published tick] memory unchanged: t 1, anchor 2^53-1 :: got [2, 9007199254741991] want [1, 9007199254740991]
+    FAIL [S-10 anchor reaches 2^53-1 at a published tick] no ticks while halted :: got [5, 9007199254744991] want [1, 9007199254740991]
+    ... 3 more FAIL lines
+fmut0  (-2 +2 lines)  FT04_SESSION checks=176 failures=1 elapsed_ms=12305
+    FAIL [S-09 notice last batch fault, retry] raised by the retry commit :: got false want true
+fmut1  (-3 +0 lines)  FT04_SESSION checks=176 failures=6 elapsed_ms=11705
+    FAIL [S-10 anchor reaches 2^53-1 at a published tick] next tick halts :: got ["ready", "已加载存档"] want ["halted", "内部校验失败：int wall_consumed_ms"]
+    FAIL [S-10 anchor reaches 2^53-1 at a published tick] memory unchanged: t 1, anchor 2^53-1 :: got [2, 9007199254741991] want [1, 9007199254740991]
+    FAIL [S-10 anchor reaches 2^53-1 at a published tick] no ticks while halted :: got [5, 9007199254744991] want [1, 9007199254740991]
+    FAIL [S-10 anchor past 2^53-1 (review counterexample)] halted, nothing published :: got ["ready", 1, 9007199254741491, 0] want ["halted", 0, 9007199254740491, 0]
+    ... 2 more FAIL lines
+fmut2  (-2 +2 lines)  FT04_SESSION checks=176 failures=1 elapsed_ms=11344
+    FAIL [S-09 notice last batch fault, retry] halted at the last batch commit, not raised :: got ["halted", [0], false] want ["halted", [], false]
+fmut3  (-2 +1 lines)  FT04_SESSION checks=176 failures=6 elapsed_ms=11941
+    FAIL [S-10 anchor reaches 2^53-1 at a published tick] next tick halts :: got ["ready", "已加载存档"] want ["halted", "内部校验失败：int wall_consumed_ms"]
+    FAIL [S-10 anchor reaches 2^53-1 at a published tick] memory unchanged: t 1, anchor 2^53-1 :: got [2, 9007199254740991] want [1, 9007199254740991]
+    FAIL [S-10 anchor reaches 2^53-1 at a published tick] no ticks while halted :: got [5, 9007199254740991] want [1, 9007199254740991]
+    FAIL [S-10 anchor reaches 2^53-1 at a published tick] exit commits nothing :: got [5, 2] want [0, 1]
+    ... 2 more FAIL lines
+fmut4  (-1 +1 lines)  FT04_SESSION checks=176 failures=5 elapsed_ms=10480
+    FAIL [S-10 anchor reaches 2^53-1 at a published tick] t 1, anchor 2^53-1 published, valid :: got ["halted", 0, 9007199254739991, []] want ["ready", 1, 9007199254740991, []]
+    FAIL [S-10 anchor reaches 2^53-1 at a published tick] memory unchanged: t 1, anchor 2^53-1 :: got [0, 9007199254739991] want [1, 9007199254740991]
+    FAIL [S-10 anchor reaches 2^53-1 at a published tick] no ticks while halted :: got [0, 9007199254739991] want [1, 9007199254740991]
+    FAIL [S-10 anchor reaches 2^53-1 at a save point] t 15 saved with anchor 2^53-1 :: got ["halted", 0, 9007199254725991, 0] want ["ready", 15, 9007199254740991, 15]
+    ... 1 more FAIL lines
+fmut5  (-1 +1 lines)  FT04_SESSION checks=176 failures=2 elapsed_ms=9704
+    FAIL [S-09 notice normal] 20 s online (save point at t 115): not raised again :: got [1, 120, 115] want [0, 120, 115]
+    FAIL [S-09 notice last batch fault, retry] 20 s online (save point at t 115): not raised again :: got [1, 120, 115] want [0, 120, 115]
+smut0  (-0 +1 lines)  FT04_SESSION checks=176 failures=8 elapsed_ms=10209
+    FAIL [S-04 online save point] memory stays at t 14 :: got 15 want 14
+    FAIL [S-04 online save point] no ticks while halted :: got [15, "{\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"998000000\",\"conte
+    FAIL [S-04 batch] memory at C0 (t 0, job open) :: got [100, false] want [0, true]
+    FAIL [S-04 command] memory without the device :: got [1, 1640000000, 3] want [0, 2000000000, 3]
+    ... 4 more FAIL lines
+smut1  (-1 +1 lines)  FT04_SESSION checks=143 failures=10 elapsed_ms=8449
+    FAIL [S-01 online] disk t values (save every 15) :: got [0, 20, 40] want [0, 15, 30]
+    FAIL [S-01 online] memory leads disk by <= 14 :: got 19 want 14
+    FAIL [S-03 online kill] memory 20, disk 15 :: got [20, 20] want [20, 15]
+    FAIL [S-04 online save point] halted at the save point :: got ready want halted
+    ... 6 more FAIL lines
+smut2  (-1 +1 lines)  FT04_SESSION checks=176 failures=32 elapsed_ms=11254
+    FAIL [S-01 online] anchor += 1000 per tick :: got 1760000000000 want 1760000040000
+    FAIL [S-01 online] exit save anchor :: got 1760000000000 want 1760000040000
+    FAIL [S-03 online kill] reopen recomputes to t 20 :: got 35 want 20
+    FAIL [S-03 online kill] kill econ == 20 plain steps :: got {"achievements":{},"bankrupt":0,"catalog_sha256":"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409","coins_uC":"1022000000","content":"formal-f1-content-1.0.0","devi
+    ... 28 more FAIL lines
+smut3  (-1 +1 lines)  FT04_SESSION checks=172 failures=1 elapsed_ms=6652
+    FAIL [S-02 cap] t = cap :: got 0 want 28800
+smut4  (-1 +1 lines)  FT04_SESSION checks=176 failures=7 elapsed_ms=11084
+    FAIL [S-02 catch-up] gens: seed, C0, 2 batches :: got 3 want 4
+    FAIL [S-02 catch-up] batch 1 commit at t 3600 with open job :: got [7200, false] want [3600, true]
+    FAIL [S-02 catch-up] batch 1 econ == 3600 plain steps :: got {"achievements":{},"bankrupt":0,"catalog_sha256":"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409","coins_uC":"1577600000","content":"formal-f1-content-1.0.0","de
+    FAIL [S-02 cap] gens: seed, C0, 8 batches :: got 6 want 10
+    ... 3 more FAIL lines
+smut5  (-1 +1 lines)  FT04_SESSION checks=176 failures=4 elapsed_ms=11259
+    FAIL [S-05 triggers] skew -> job of 10 :: got [12, 2, 3] want [21, 3, 10]
+    FAIL [S-05 triggers] rollback gives nothing :: got ["ready", 13, 3] want ["ready", 21, 4]
+    FAIL [S-05 triggers] online goes on by mono after rollback :: got 15 want 23
+    FAIL [S-05 triggers] wall back at the anchor: no credit :: got [15, 3, -8000] want [23, 4, 0]
+smut6  (-0 +1 lines)  FT04_SESSION checks=176 failures=17 elapsed_ms=11080
+    FAIL [S-04 online save point] retried payload unchanged :: got  want {"achievements":{},"bankrupt":0,"catalog_sha256":"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409","catchup":null,"coins_uC":"998000000","content":"formal
+    FAIL [S-04 online save point] then 10 s caught up: t 25 :: got ["ready", 26] want ["ready", 25]
+    FAIL [S-04 online save point] no double income: econ == 25 plain steps :: got {"achievements":{},"bankrupt":0,"catalog_sha256":"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409","coins_uC":"1011200000","content":"formal-f1-c
+    FAIL [S-04 batch] online at t 100 :: got ["ready", 101] want ["ready", 100]
+    ... 13 more FAIL lines
+smut7  (-1 +1 lines)  FT03_UI checks=195 failures=2 elapsed_ms=1339
+    FAIL FT-04 R2 UI 3 s online: t=3, +0.60 RP per tick, RP label floors :: got=[0, 0, "科研点 0 RP"] want=[3, 1800000, "科研点 1 RP"]
+    FAIL FT-04 R2 UI resume -> RECOVERING shown with progress, buttons disabled :: ready | 已保存 · 第 2 代（验证目录）
+smut8  (-1 +1 lines)  FT03_UI checks=199 failures=1 elapsed_ms=1523
+    FAIL FT-04 R2 UI resume -> RECOVERING shown with progress, buttons disabled :: recovering | 正在补算离线时间 2 / 200 秒（暂不能操作）
+smut9  (-1 +1 lines)  FT03_UI checks=199 failures=4 elapsed_ms=1247
+    FAIL FT-04 R2 UI priority -> research: one save, field_rev kept, button flips :: 未改为售电优先：已经是售电优先
+    FAIL FT-04 R2 UI 3 s online: t=3, +0.60 RP per tick, RP label floors :: got=[3, 0, "科研点 0 RP"] want=[3, 1800000, "科研点 1 RP"]
+    FAIL FT-04 R2 UI T1-01 now researchable :: T1-01 单座一级改良（120 RP） — 科研点不足，还差 120 RP
+    FAIL FT-04 R2 UI research T1-01 from the menu: -120 RP, one save, notice :: 未研究 T1-01：科研点不足，还差 120 RP
+smut10  (-1 +1 lines)  FT03_UI checks=199 failures=1 elapsed_ms=1229
+    FAIL FT-04 R2 UI research menu: T1-01 disabled, names the RP shortfall :: T1-01 单座一级改良（120 RP） — 科研点不足，还差 120 RP
+smut11  (-1 +1 lines)  FT04_SESSION checks=168 failures=8 elapsed_ms=18018
+    FAIL [S-08 expiry event] t 3: expired at k 2, saved at once :: got ["normal_expired", 2, 0, 1] want ["normal_expired", 2, 3, 2]
+    FAIL [S-08 expiry event] saved econ, memory econ == 3 plain steps :: got ["{\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"coins_uC\":\"980000000\",\"content\":\"
+    FAIL [S-08 expiry event] t 17: no save yet (15 counted from the event save) :: got 15 want 3
+    FAIL [S-08 expiry event] t 18: periodic save :: got [15, 2] want [18, 3]
+    ... 4 more FAIL lines
+smut12  (-1 +1 lines)  FT04_SESSION checks=168 failures=4 elapsed_ms=12407
+    FAIL [S-08 repair event] t 4: repair finished at k 3, saved at once :: got ["ok", <null>, 0, 1] want ["ok", <null>, 4, 2]
+    FAIL [S-08 repair event] saved econ, memory econ == 4 plain steps :: got ["{\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"coins_uC\":\"980000000\",\"content\":\"
+    FAIL [S-08 repair event save fault] halted at the event save point :: got ready want halted
+    FAIL [S-08 repair event save fault] memory keeps t 3: repair not shown as finished :: got [4, "ok", false] want [3, "normal_expired", true]
+smut13  (-1 +1 lines)  FT04_SESSION checks=176 failures=4 elapsed_ms=10701
+    FAIL [S-08 expiry event] t 3: expired at k 2, saved at once :: got ["normal_expired", 2, 0, 1] want ["normal_expired", 2, 3, 2]
+    FAIL [S-08 expiry event] saved econ, memory econ == 3 plain steps :: got ["{\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"coins_uC\":\"980000000\",\"content\":\"
+    FAIL [S-08 expiry event] t 17: no save yet (15 counted from the event save) :: got 15 want 3
+    FAIL [S-08 expiry event] t 18: periodic save :: got [15, 2] want [18, 3]
+index entries: 129
+2026-10-15T06:47:36+0800 done

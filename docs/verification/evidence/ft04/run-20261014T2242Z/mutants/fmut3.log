@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL [S-10 anchor reaches 2^53-1 at a published tick] next tick halts :: got ["ready", "已加载存档"] want ["halted", "内部校验失败：int wall_consumed_ms"]
+FAIL [S-10 anchor reaches 2^53-1 at a published tick] memory unchanged: t 1, anchor 2^53-1 :: got [2, 9007199254740991] want [1, 9007199254740991]
+FAIL [S-10 anchor reaches 2^53-1 at a published tick] no ticks while halted :: got [5, 9007199254740991] want [1, 9007199254740991]
+FAIL [S-10 anchor reaches 2^53-1 at a published tick] exit commits nothing :: got [5, 2] want [0, 1]
+FAIL [S-10 anchor past 2^53-1 (review counterexample)] halted, nothing published :: got ["ready", 1, 9007199254740991, 0] want ["halted", 0, 9007199254740491, 0]
+FAIL [S-10 anchor reaches 2^53-1 at a save point] next tick halts; memory and checkpoint unchanged :: got ["ready", 16, 15, 15, {  }] want ["halted", 15, 15, 15, {  }]
+FT04_SESSION checks=176 failures=6 elapsed_ms=11941

@@ -1,0 +1,11 @@
+--- a/src/formal/session/session.gd
++++ b/src/formal/session/session.gd
+@@ -283,7 +283,7 @@
+ 	var a0: int = c["wall_consumed_ms"]
+ 	var job: int = c["next_job"]
+ 	c["wall_consumed_ms"] = a0 + gap - credit
+-	c["catchup"] = {"job": job, "start_t": c["t"], "target_t": c["t"] + credit / 1000,
++	c["catchup"] = {"job": job, "start_t": c["t"], "target_t": c["t"] + gap / 1000,
+ 		"start_anchor_ms": a0, "trunc_ms": gap - credit, "credit_ms": credit, "wall0_ms": now,
+ 		"rep_ticks": 0, "rep_coins_uC": "0", "rep_rp_uRP": "0", "rep_repairs": 0,
+ 		"rep_first_aid": 0, "rep_heat_broken": 0}

@@ -1,0 +1,11 @@
+--- a/src/formal/formal_main.gd
++++ b/src/formal/formal_main.gd
+@@ -544,7 +544,7 @@
+ 
+ 
+ func _on_priority() -> void:
+-	var to: String = "sale" if World.field_rec(session.world, fid)["priority"] == "research" else "research"
++	var to: String = "sale"
+ 	var r: Dictionary = session.submit("priority", [fid, to])
+ 	var nm: String = "科研" if to == "research" else "售电"
+ 	notice = ("已改为%s优先" % nm) if r["ok"] else ("未改为%s优先：%s" % [nm, Reasons.join(cat, r["reasons"])])

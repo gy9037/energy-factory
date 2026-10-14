@@ -1,0 +1,11 @@
+--- a/src/formal/formal_main.gd
++++ b/src/formal/formal_main.gd
+@@ -81,7 +81,7 @@
+ func _process(_dt: float) -> void:
+ 	if session == null:
+ 		return
+-	session.frame()
++	pass
+ 	if session.state == "recovering":
+ 		_refresh_save()
+ 	if session.report_new:

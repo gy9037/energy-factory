@@ -1,0 +1,11 @@
+--- a/src/formal/session/session.gd
++++ b/src/formal/session/session.gd
+@@ -386,7 +386,7 @@
+ 		_fault("内部校验失败：" + str(r["errors"][0]))
+ 		return
+ 	c["wall_consumed_ms"] = int(c["wall_consumed_ms"]) + 1000
+-	if c["wall_consumed_ms"] > Dec.MAX_JSON_INT:
++	if c["wall_consumed_ms"] >= Dec.MAX_JSON_INT:
+ 		_fault("内部校验失败：int wall_consumed_ms")
+ 		return
+ 	if c["t"] - ckpt_t < SAVE_EVERY and r["repaired"].is_empty() and r["expired"].is_empty():

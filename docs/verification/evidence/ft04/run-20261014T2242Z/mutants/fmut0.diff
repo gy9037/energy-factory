@@ -1,0 +1,20 @@
+--- a/src/formal/session/session.gd
++++ b/src/formal/session/session.gd
+@@ -208,8 +208,6 @@
+ 			pending = w
+ 			_to("halted", "保存故障：" + c["error"])
+ 		return c
+-	if world.get("catchup") != null and w["catchup"] == null:
+-		report_new = true
+ 	_published(c)
+ 	if store.ro_reason != "":
+ 		_to("readonly", "已保存（第 %d 代）；只读：%s" % [c["seq"], store.ro_reason])
+@@ -325,6 +323,8 @@
+ 		b["catchup"] = null
+ 	if not _save_checked(b):
+ 		return false
++	if last:
++		report_new = true
+ 	changed.emit()
+ 	return true
+ 

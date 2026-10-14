@@ -1,0 +1,11 @@
+--- a/src/formal/session/session.gd
++++ b/src/formal/session/session.gd
+@@ -362,7 +362,7 @@
+ 	var dw := now - _wall_last
+ 	_mono_last = mono
+ 	_wall_last = now
+-	if resume_hint or dm < 0 or dm >= LONG_FRAME_US or absi(dw - dm / 1000) > SKEW_MS:
++	if resume_hint or dm < 0 or dm >= LONG_FRAME_US or false:
+ 		resume_hint = false
+ 		_acc_us = 0
+ 		_to("recovering", "正在补算离线时间")

@@ -1,0 +1,11 @@
+--- a/src/formal/session/session.gd
++++ b/src/formal/session/session.gd
+@@ -385,7 +385,7 @@
+ 	if not r["ok"]:
+ 		_fault("内部校验失败：" + str(r["errors"][0]))
+ 		return
+-	c["wall_consumed_ms"] = int(c["wall_consumed_ms"]) + 1000
++	c["wall_consumed_ms"] = int(c["wall_consumed_ms"]) + 0
+ 	if c["wall_consumed_ms"] > Dec.MAX_JSON_INT:
+ 		_fault("内部校验失败：int wall_consumed_ms")
+ 		return
