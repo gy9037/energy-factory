@@ -814,6 +814,31 @@ func r02_catchup() -> void:
 	ok("every violated rule is listed (job number and target both)", "catchup job != next_job - 1" in two
 		and "catchup target_t - start_t != credit_ms // 1000" in two, str(two))
 	ok("money sum at -2^62 accepted", World.validate(cat, mutate(mid, {"c.rep_coins_uC": "-4611686018427387904"})).is_empty(), "")
+	# FT-03 recheck residual: absi(-2^63) wrapped, so -2^63 passed. Every money key of both records,
+	# both sides: ±2^62 valid (validate + codec), ±(2^62+1), -2^63 and 2^63-1 invalid.
+	var c0 := World.new_world(cat, 0)
+	c0["next_job"] = 2
+	var cj := rj.duplicate()
+	cj["target_t"] = 1
+	c0["catchup"] = cj
+	var c0bad := World.validate(cat, c0)
+	ok("review probe C0 (job 1, next_job 2, target 1, credit 1000, anchor 0, money 0) valid", c0bad.is_empty() and decodes_to(c0), str(c0bad))
+	var p63 := mutate(c0, {"c.rep_coins_uC": "-9223372036854775808"})
+	eq("review probe C0 with rep_coins_uC -2^63: validate / codec", [World.validate(cat, p63), Codec.decode(cat, Codec.envelope_bytes(p63))["kind"]],
+		[["catchup range rep_coins_uC"], "invalid"])
+	var money_cases := [["4611686018427387904", true], ["-4611686018427387904", true], ["4611686018427387905", false],
+		["-4611686018427387905", false], ["-9223372036854775808", false], ["9223372036854775807", false]]
+	for rec in [["c.", mid, ["rep_coins_uC", "rep_rp_uRP"]], ["r.", done, ["coins_uC", "rp_uRP"]]]:
+		for mk in rec[2]:
+			for mc in money_cases:
+				var x := mutate(rec[1], {rec[0] + mk: mc[0]})
+				var probs := World.validate(cat, x)
+				var kind: String = Codec.decode(cat, Codec.envelope_bytes(x))["kind"]
+				var want: String = ("catchup range " if rec[0] == "c." else "last_report range ") + mk
+				if mc[1]:
+					ok("money %s%s = %s accepted (validate + codec)" % [rec[0], mk, mc[0]], probs.is_empty() and decodes_to(x), "%s codec=%s" % [str(probs), kind])
+				else:
+					ok("money %s%s = %s rejected -> %s" % [rec[0], mk, mc[0], want], want in probs and kind == "invalid", "%s codec=%s" % [str(probs), kind])
 
 
 # F03-04: device ids are stored exactly up to the declared bound; no 32-bit wrap.

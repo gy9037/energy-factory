@@ -7,6 +7,8 @@ const UC_PER_C := 1000000
 ## Largest JSON-safe integer, 2^53 - 1 (FT-02 §10.1 item 1). Every saved JSON number, the
 ## generation seq and device ids share this bound.
 const MAX_JSON_INT := 9007199254740991
+## Largest canonical balance (int64). A sum that would pass it is rejected, never wrapped.
+const INT64_MAX := 9223372036854775807
 
 
 static func parse(s) -> Dictionary:

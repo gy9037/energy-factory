@@ -890,6 +890,56 @@ func m16_fault_barrier() -> void:
 	o = Flow.route(g)
 	o["class_sold"] = [o["class_sold"][0] - 1, o["class_sold"][1] + 1, o["class_sold"][2]]
 	ok("check() reports a split part above its class request", Flow.check(g, o).size() > 0, "")
+	# FT-04 review P2: coins + income and RP + gain are checked against int64 before anything is
+	# written; one above fails the tick with the world byte-identical (no wrap).
+	var wr := bootstrap()
+	World.field_rec(wr, "F01")["priority"] = "research"
+	wr["coins_uC"] = Dec.fmt(Dec.INT64_MAX)
+	wr["rp_uRP"] = Dec.fmt(Dec.INT64_MAX)
+	var vr := World.validate(cat, wr)
+	var br := JSON.stringify(wr)
+	var rr := Tick.step(eco, wr)
+	ok("review probe: Commands bootstrap, research priority, both balances 2^63-1 (validate=[]): ok=false, 2 errors, world untouched",
+		vr.is_empty() and not rr["ok"] and rr["errors"].size() == 2 and JSON.stringify(wr) == br, [vr, rr["errors"]])
+	var bw := grid_world("F01", 1080)
+	for i in 4:
+		add(bw, "F01", "G1")
+	var bs := add(bw, "F01", "S1")
+	add(bw, "F01", "U1")
+	add(bw, "F01", "R1")
+	var dry: Dictionary = bw.duplicate(true)
+	var rd := Tick.step(eco, dry)
+	var inc := {"coins_uC": rd["income_uC"], "rp_uRP": rd["rp_uRP"]}
+	var st1: int = World.device(dry, bs["id"])["stock_mE"]
+	ok("boundary world: one night tick earns coins and RP and charges the battery", rd["ok"] and inc["coins_uC"] > 0 and inc["rp_uRP"] > 0 and st1 > 0,
+		[rd["errors"], inc, st1])
+	for key in ["coins_uC", "rp_uRP"]:
+		for over in [0, 1]:
+			var wb: Dictionary = bw.duplicate(true)
+			wb[key] = Dec.fmt(Dec.INT64_MAX - inc[key] + over)
+			var bb := JSON.stringify(wb)
+			var rb := Tick.step(eco, wb)
+			if over == 0:
+				eq("%s = 2^63-1 - %d: ok, lands exactly on 2^63-1, battery charged, t+1" % [key, inc[key]],
+					[rb["ok"], wb[key], World.device(wb, bs["id"])["stock_mE"], wb["t"]], [true, "9223372036854775807", st1, 1081])
+			else:
+				ok("%s = 2^63-1 - %d + 1: ok=false, one error, battery/t/balances untouched" % [key, inc[key]],
+					not rb["ok"] and rb["errors"].size() == 1 and JSON.stringify(wb) == bb, rb["errors"])
+	for c in [["coins_uC", "12a"], ["coins_uC", "-0"], ["rp_uRP", "-1"]]:
+		var wi := bootstrap()
+		wi[c[0]] = c[1]
+		var bi := JSON.stringify(wi)
+		var ri := Tick.step(eco, wi)
+		ok("%s = \"%s\" at tick start: ok=false, world untouched" % c, not ri["ok"] and JSON.stringify(wi) == bi, ri["errors"])
+	for c in [[Dec.MAX_JSON_INT - 1, true], [Dec.MAX_JSON_INT, false]]:
+		var wt := bootstrap()
+		wt["t"] = c[0]
+		var bt := JSON.stringify(wt)
+		var rt := Tick.step(eco, wt)
+		if c[1]:
+			eq("t = 2^53-2: ok, t becomes 2^53-1", [rt["ok"], wt["t"]], [true, Dec.MAX_JSON_INT])
+		else:
+			ok("t = 2^53-1: ok=false (t+1 would leave the saved range), world untouched", not rt["ok"] and JSON.stringify(wt) == bt, rt["errors"])
 
 
 # ---------------------------------------------------------------- M-17 timing (economy step only)

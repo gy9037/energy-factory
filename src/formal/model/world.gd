@@ -18,7 +18,7 @@ const HEAT_MAX_MH := 1000000
 const G_STATUS := ["ok", "normal_expired", "heat_broken"]
 ## Schema 1 key sets of the catch-up job and its report (FT-02 §10.1 item 2, §10.7). rep_* are the
 ## committed-batch sums: ticks, coins, RP, finished repairs, first aid uses, heat breakdowns.
-## Money sums are canonical decimal strings like coins_uC, bounded by |v| <= MONEY_ABS.
+## Money sums are canonical decimal strings like coins_uC, bounded by -MONEY_ABS <= v <= MONEY_ABS.
 const CATCHUP_KEYS := ["credit_ms", "job", "rep_coins_uC", "rep_first_aid", "rep_heat_broken",
 	"rep_repairs", "rep_rp_uRP", "rep_ticks", "start_anchor_ms", "start_t", "target_t", "trunc_ms", "wall0_ms"]
 const REPORT_KEYS := ["bankrupt", "coins_uC", "credit_ms", "dropped_ticks", "first_aid", "heat_broken",
@@ -283,8 +283,9 @@ static func catchup_problems(cat, w: Dictionary) -> Array:
 		for k in rec[1]:
 			var v = rec[1][k]
 			if k in MONEY_KEYS:
+				# both bounds compared directly: absi(-2^63) wraps to -2^63 and would pass
 				var m := Dec.parse(v)
-				if not m["ok"] or absi(m["v"]) > MONEY_ABS:
+				if not m["ok"] or m["v"] < -MONEY_ABS or m["v"] > MONEY_ABS:
 					p.append("%s range %s" % [rec[0], k])
 			elif not _int_in(v, 1 if k == "job" else 0, 1 if k == "bankrupt" else Dec.MAX_JSON_INT):
 				p.append("%s range %s" % [rec[0], k])
