@@ -195,6 +195,9 @@ func _published(c: Dictionary) -> void:
 ## checkpoint; a store that turned read-only meanwhile (link found, seq bound) puts the session in
 ## readonly. Failure: memory unchanged; a read-only store -> readonly with nothing to retry,
 ## otherwise HALTED with w frozen as the pending candidate.
+## A committed w that closes the job memory was running is the last batch with its new last_report
+## (FT-02 §10.7): the notice is raised here, after the commit, so the first attempt and a retry() of
+## the same frozen payload raise it alike and once.
 func _save(w: Dictionary) -> Dictionary:
 	var c: Dictionary = store.commit(w)
 	if not c["ok"]:
@@ -205,6 +208,8 @@ func _save(w: Dictionary) -> Dictionary:
 			pending = w
 			_to("halted", "保存故障：" + c["error"])
 		return c
+	if world.get("catchup") != null and w["catchup"] == null:
+		report_new = true
 	_published(c)
 	if store.ro_reason != "":
 		_to("readonly", "已保存（第 %d 代）；只读：%s" % [c["seq"], store.ro_reason])
@@ -320,8 +325,6 @@ func _batch_run(deadline_us: int) -> bool:
 		b["catchup"] = null
 	if not _save_checked(b):
 		return false
-	if last:
-		report_new = true
 	changed.emit()
 	return true
 
@@ -374,6 +377,8 @@ func _online() -> void:
 ## One online tick with anchor += 1000 (FT-02 §10.4, IR-02). Not a save point: published at once.
 ## Save point (15th tick since the last commit, or a repair finished / a unit expired this tick):
 ## committed first and published only on success; on failure memory stays at the tick before.
+## The anchor must stay <= 2^53 - 1 like t (FT-02 §10.1, World.validate; Tick.step guards t): past
+## it the candidate is a failed assertion (§9.5) before any publish or save, and is never clamped.
 func _online_tick() -> void:
 	var c: Dictionary = world.duplicate(true)
 	var r := Tick.step(cat, eco, c)
@@ -381,6 +386,9 @@ func _online_tick() -> void:
 		_fault("内部校验失败：" + str(r["errors"][0]))
 		return
 	c["wall_consumed_ms"] = int(c["wall_consumed_ms"]) + 1000
+	if c["wall_consumed_ms"] > Dec.MAX_JSON_INT:
+		_fault("内部校验失败：int wall_consumed_ms")
+		return
 	if c["t"] - ckpt_t < SAVE_EVERY and r["repaired"].is_empty() and r["expired"].is_empty():
 		world = c
 		changed.emit()

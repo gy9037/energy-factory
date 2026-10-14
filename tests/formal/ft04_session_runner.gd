@@ -54,6 +54,8 @@ func _initialize() -> void:
 	case_crash()
 	case_faults()
 	case_events()
+	case_report_notice()
+	case_time_bound()
 	case_triggers()
 	case_bankrupt_readonly()
 	case_new_save()
@@ -508,6 +510,150 @@ func case_events() -> void:
 	s = open(d)
 	eq("reopen catches up from the seed: t 4, repaired", [s.state, s.world["t"], g1(s.world)["status"]], ["ready", 4, "ok"])
 	eq("crash econ == 4 plain steps", econ(s.world), econ(ref(wr, 4)))
+	s.shutdown()
+
+
+## Stand-in for formal_main._process: one frame, then the offline notice is taken if it was raised.
+func ui_frame(s) -> bool:
+	s.frame()
+	if s.report_new:
+		s.report_new = false
+		return true
+	return false
+
+
+## n online seconds with the UI taking the notice after each frame; returns how often it was raised.
+func ui_run(s, n: int) -> int:
+	var raised := 0
+	for i in n:
+		run(s, 1)
+		if s.report_new:
+			s.report_new = false
+			raised += 1
+	return raised
+
+
+## S-09 offline result notice (FT-02 §10.7; review F04-FULL-01): raised once, after the commit of the
+## last batch, whether that commit succeeds at once or by retry() of the frozen payload; never for a
+## batch that leaves the job open, never while HALTED (the uncommitted report is not shown), and not
+## again by later online ticks or save points.
+func case_report_notice() -> void:
+	var w0 := World.new_world(cat, A0)
+	begin("S-09 notice normal")
+	var d := seed_dir("s09n", w0)
+	wall = A0 + 100000
+	var s = open(d, 0)
+	eq("not raised at open (C0, job open)", [s.state, s.report_new], ["recovering", false])
+	var seen: Array = []
+	while s.state == "recovering":
+		if ui_frame(s):
+			seen.append([s.world["t"], s.world["catchup"], s.world["last_report"] == disk(d)["last_report"]])
+	eq("raised once, with the committed last batch", seen, [[100, null, true]])
+	eq("report of job 1: 100 ticks", [s.world["last_report"]["job"], s.world["last_report"]["ticks"]], [1, 100])
+	eq("20 s online (save point at t 115): not raised again", [ui_run(s, 20), s.world["t"], disk(d)["t"]], [0, 120, 115])
+	s.shutdown()
+	begin("S-09 notice last batch fault, retry")
+	d = seed_dir("s09r", w0)
+	wall = A0 + 100000
+	s = open(d, 0)
+	s.store.fault = {"readback": true}
+	seen = []
+	while s.state == "recovering":
+		if ui_frame(s):
+			seen.append(s.world["t"])
+	eq("halted at the last batch commit, not raised", [s.state, seen, s.report_new], ["halted", [], false])
+	eq("memory at C0, no uncommitted report shown", [s.world["t"], s.world["catchup"] != null, s.world["last_report"]], [0, true, null])
+	eq("frozen last batch: t 100, job closed, report 100 ticks", [s.pending["t"], s.pending["catchup"], s.pending["last_report"]["ticks"]], [100, null, 100])
+	var frozen: String = noseq(s.pending)
+	var halted_raised := 0
+	for i in 5:
+		if ui_frame(s):
+			halted_raised += 1
+	eq("not raised while halted", [halted_raised, s.state], [0, "halted"])
+	s.store.fault = {}
+	var r: Dictionary = s.retry()
+	ok("retry ok", r["ok"], r)
+	eq("retried payload unchanged", noseq(disk(d)), frozen)
+	eq("ready at t 100 with the committed report", [s.state, s.world["t"], s.world["last_report"] == disk(d)["last_report"]], ["ready", 100, true])
+	eq("raised by the retry commit", s.report_new, true)
+	s.report_new = false
+	eq("20 s online (save point at t 115): not raised again", [ui_run(s, 20), s.world["t"], disk(d)["t"]], [0, 120, 115])
+	eq("retry again refused", s.retry()["reasons"][0]["code"], "NOTHING_TO_RETRY")
+	eq("no double income: econ == 120 plain steps", econ(s.world), econ(ref(w0, 120)))
+	s.shutdown()
+	begin("S-09 notice first of two batches fails")
+	d = seed_dir("s09b", w0)
+	wall = A0 + 3700000
+	s = open(d, 0)
+	s.store.fault = {"write": true}
+	seen = []
+	while s.state == "recovering":
+		if ui_frame(s):
+			seen.append(s.world["t"])
+	eq("halted at batch 1 (job open), not raised", [s.state, s.pending["t"], s.pending["catchup"] != null, seen, s.report_new], ["halted", 3600, true, [], false])
+	s.store.fault = {}
+	r = s.retry()
+	ok("retry ok", r["ok"], r)
+	eq("batch 1 committed, job still open: not raised", [s.world["t"], s.world["catchup"] != null, s.report_new], [3600, true, false])
+	seen = []
+	while s.state == "recovering":
+		if ui_frame(s):
+			seen.append([s.world["t"], s.world["catchup"], s.world["last_report"]["ticks"]])
+	eq("raised once, with the committed last batch", seen, [[3700, null, 3700]])
+	eq("no double income: econ == 3700 plain steps", econ(s.world), econ(ref(w0, 3700)))
+	s.shutdown()
+
+
+## S-10 time fields at 2^53 - 1 (FT-02 §10.1, §9.5; review F04-FULL-02): an online tick that would take
+## the anchor (session) or t (Tick.step) past the bound is a failed assertion before it is published
+## or saved: HALTED, memory and checkpoint unchanged, nothing to retry, no clamping. Exactly at the
+## bound is still a normal tick, published or saved. (Normal online ticks: S-01.)
+func case_time_bound() -> void:
+	var m: int = Dec.MAX_JSON_INT
+	begin("S-10 anchor reaches 2^53-1 at a published tick")
+	wall = m - 1000
+	var d := seed_dir("s10a", World.new_world(cat, wall))
+	var s = open(d)
+	eq("opened online at t 0", [s.state, s.world["t"]], ["ready", 0])
+	run(s, 1)
+	eq("t 1, anchor 2^53-1 published, valid", [s.state, s.world["t"], s.world["wall_consumed_ms"], World.validate(cat, s.world)], ["ready", 1, m, []])
+	run(s, 1)
+	eq("next tick halts", [s.state, s.message], ["halted", "内部校验失败：int wall_consumed_ms"])
+	eq("memory unchanged: t 1, anchor 2^53-1", [s.world["t"], s.world["wall_consumed_ms"]], [1, m])
+	eq("checkpoint unchanged: t 0, one generation", [s.ckpt_t, disk(d)["t"], gen_files(d).size()], [0, 0, 1])
+	eq("nothing frozen, nothing to retry", [s.pending, s.retry()["reasons"][0]["code"]], [{}, "NOTHING_TO_RETRY"])
+	run(s, 3)
+	eq("no ticks while halted", [s.world["t"], s.world["wall_consumed_ms"]], [1, m])
+	s.shutdown()
+	eq("exit commits nothing", [disk(d)["t"], gen_files(d).size()], [0, 1])
+	begin("S-10 anchor past 2^53-1 (review counterexample)")
+	wall = m - 500
+	d = seed_dir("s10b", World.new_world(cat, wall))
+	s = open(d)
+	eq("opened online at t 0", [s.state, s.world["t"]], ["ready", 0])
+	run(s, 1)
+	eq("halted, nothing published", [s.state, s.world["t"], s.world["wall_consumed_ms"], s.ckpt_t], ["halted", 0, m - 500, 0])
+	eq("memory still valid, disk unchanged", [World.validate(cat, s.world), disk(d)["t"], gen_files(d).size()], [[], 0, 1])
+	s.shutdown()
+	begin("S-10 anchor reaches 2^53-1 at a save point")
+	wall = m - 15000
+	d = seed_dir("s10c", World.new_world(cat, wall))
+	s = open(d)
+	run(s, 15)
+	eq("t 15 saved with anchor 2^53-1", [s.state, disk(d)["t"], disk(d)["wall_consumed_ms"], s.ckpt_t], ["ready", 15, m, 15])
+	run(s, 1)
+	eq("next tick halts; memory and checkpoint unchanged", [s.state, s.world["t"], s.ckpt_t, disk(d)["t"], s.pending], ["halted", 15, 15, 15, {}])
+	s.shutdown()
+	begin("S-10 t reaches 2^53-1")
+	var wt := World.new_world(cat, A0)
+	wt["t"] = m - 1
+	eq("seed valid", World.validate(cat, wt), [])
+	d = seed_dir("s10t", wt)
+	s = open(d)
+	run(s, 1)
+	eq("t 2^53-1 published, valid", [s.state, s.world["t"], World.validate(cat, s.world)], ["ready", m, []])
+	run(s, 1)
+	eq("next tick halts (Tick.step guard), memory unchanged", [s.state, s.message, s.world["t"], s.world["wall_consumed_ms"], s.ckpt_t], ["halted", "内部校验失败：t + 1 above 2^53 - 1", m, A0 + 1000, m - 1])
 	s.shutdown()
 
 
