@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'not'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] decode (res://src/formal/save/codec.gd:44)
+       [1] _read (res://src/formal/save/world_store.gd:158)
+       [2] open (res://src/formal/save/world_store.gd:106)
+       [3] start (res://src/formal/session/session.gd:44)
+       [4] start_session (res://tests/formal/ft03_model_runner.gd:434)
+       [5] t09 (res://tests/formal/ft03_model_runner.gd:563)
+       [6] _initialize (res://tests/formal/ft03_model_runner.gd:47)
+FT03_MODEL checks=247 failures=0 elapsed_ms=14864

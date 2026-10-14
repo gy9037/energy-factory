@@ -1,0 +1,45 @@
+FT-03 S9-S10 运行记录  run-20261014T1442Z  源 feature/formal-f1-foundation @ bda18fe555b8e214a9913733092d627995083698
+本文件是实现者的运行记录，不是验收结论。时间为本机 +0800，2026-10-14。
+WT = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1
+G  = WT/.tools/godot-macos/Godot.app/Contents/MacOS/Godot（4.7.2.stable.official.ed1daf0bf，sha256 c7cccbf8…8ccf）
+默认目录检查 = drivers/defstat.sh：对 ~/Library/Application Support/EnergyFactoryP4 只做 find + stat（%N|%z|%m），
+  与基线 /tmp/uib/def-before2.txt（39 行）cmp；另报告 EnergyFactoryFormalF1 默认目录是否存在。从不打开文件内容。
+
+== 导入检查（对真实项目文件夹，HOME=/tmp/godot-home，G --headless --path WT --import）
+22:03  tests/import-resume.log         rc 0，0 个 error（恢复时重跑；见 FT-03.md“导入澄清”）
+22:39  tests/import-s8b.log            rc 0，0 个 error（S8 改动后）
+22:59  tests/import-s10-bda18fe.log    rc 0，0 个 error（HEAD bda18fe，S10）   默认目录前后：P4 SAME 39 行，F1 absent
+       （该次导入给 drivers/ft03_t2_probe.gd 生成了 .uid；按惯例 docs/ 下的 .uid 不提交，也不列入 INDEX）
+
+== 导出（S9，22:41，HEAD bda18fe）
+build/export-bda18fe.log      0 个 error / warning
+build/zip-members.txt         7 个成员
+build/pck-members.txt         44 项（build/pck_dir.py 读 pck 目录；name|size|md5）
+build/source-json-md5.txt     5 个内容 JSON 的源文件 md5，与 pck 内逐项相同（U-18）
+build/sha256.txt              zip / pck / 可执行文件
+
+== 源码测试（HEAD bda18fe，HOME=/tmp/godot-home，S10 重跑）
+G --headless --path WT --script tests/formal/ft03_model_runner.gd ++ --scratch=/tmp/ft03/s10-model --out=<tests/model-bda18fe.json>
+   FT03_MODEL checks=247 failures=0   唯一的 ERROR 行是 t09 故意写入 "not json"（ft03_model_runner.gd:562）触发的引擎解析报错
+G --headless --path WT --script tests/formal/ft03_ui_runner.gd ++ --scratch=/tmp/ft03/s10-ui --out=<tests/ui-bda18fe.json>
+   FT03_UI checks=188 failures=0（合成事件，R-18）
+python3 tests/formal/ft03_gates.py（cwd=WT）
+   FT03_GATES files=18 presets=2 failures=0   tests/gates-bda18fe.log
+默认目录前后：P4 SAME 39 行，F1 absent
+
+== 包启动（全部经 FT-02 v1.0.2 预启动守卫 docs/ft02/ft02_launch_guard.py run()，由 drivers/guard_run.py 调用；
+   launcher drivers/ft03run.sh；每次新建 /tmp/ft03-run-20261014T1442Z/<case>/<label>/{home,save}，HOME=home，验证目录=save）
+开始      case/label                           方式  预置档      UI    exit  墙钟s   结果
+22:52:49  K18-argv/bin-headless-new            bin   无          100   0     4.39    save/world-1.json 2057 B（新档）+ godot.log
+22:54:53  K18-argv/bin-headless-expansion-150  bin   expansion   150   0     1.38    world-1.json 未被改写（2087 B，无 world-2）
+22:56:49  T2-probe/expansion-150               t2    expansion   150   0     1.94    state=ready “已加载存档” seq 1，researched T1-00/T1-01/T1-02/T2-00
+22:57:07  T2-probe/new-100                     t2    无          100   0     0.66    state=ready “新档已创建” seq 1
+22:57:12  T2-probe/layout-125                  t2    layout      125   0     0.80    state=ready “已加载存档” seq 1
+bin = 导出模板可执行文件本身，--headless --quit-after 120，无输入。
+t2  = 同版本编辑器引擎 G + --main-pack <导出的 pck> + -s drivers/ft03_t2_probe.gd（外部驱动，不在 pck 内，不注入输入）。
+每次：default-meta-before/after.txt 逐字相同（run.json default_dirs_metadata_unchanged=true），defstat 前后 P4 SAME 39 行、F1 absent；
+  隔离 HOME 下只有引擎创建的空目录 Library/Application Support/EnergyFactoryFormalF1，没有任何文件；
+  验证目录里只有 world-1.json 和 godot.log。
+
+== 未运行
+实窗矩阵（1280×720、1920×1080 × 100/125/150%）、真实鼠标/键盘、触控板手势：未运行，原因见 FT-03.md。
