@@ -25,6 +25,8 @@ var metrics := {}
 var cur := ""
 var scratch := ""
 var now_ms := 1000000
+var wall_ms := 0
+var mono_us := 0
 var sv: SubViewport = null
 var m = null
 
@@ -51,6 +53,7 @@ func _main(out: String) -> void:
 		_finish(out, t0)
 		return
 	DirAccess.make_dir_recursive_absolute(scratch)
+	wall_ms = int(Time.get_unix_time_from_system() * 1000.0)
 	t10_labels()
 	t10_pivot()
 	await t10_views()
@@ -59,6 +62,7 @@ func _main(out: String) -> void:
 	await t_readonly()
 	await t_halt()
 	await t_dialog_buy()
+	await t_session_ui()
 	await unmount()
 	_finish(out, t0)
 
@@ -124,8 +128,16 @@ func mount(dir: String, wsize: Vector2i, pct: int) -> void:
 	m.autostart = false
 	sv.add_child(m)
 	m.input.clock = func(): return now_ms
+	m.session_hook = pin_clocks
 	m.boot(PackedStringArray(["--verification-dir=" + dir, "--ui-scale=%d" % pct]))
 	await frames(3)
+
+
+## Session clocks are pinned: wall_ms is taken before any save is written, so the load gap is 0 and
+## no online tick or catch-up runs unless a test advances wall_ms / mono_us.
+func pin_clocks(s) -> void:
+	s.wall_clock = func(): return wall_ms
+	s.mono_clock = func(): return mono_us
 
 
 func unmount() -> void:
@@ -701,6 +713,7 @@ func t_readonly() -> void:
 	m.autostart = false
 	sv.add_child(m)
 	m.input.clock = func(): return now_ms
+	m.session_hook = pin_clocks
 	m.boot(PackedStringArray(["--verification-dir=" + dir]))
 	await frames(3)
 	var base := snap()
@@ -777,3 +790,60 @@ func t_dialog_buy() -> void:
 	ok("E2 bought: +23 cells (incl. L2), -414 C", World.land_cells(cat, m.session.world, "F01") == 128 and coins() == 1094 and seq() == s + 2, m.notice)
 	eq("L2 fragment is buildable after E2", World.land(cat, m.session.world, "F01", 11, 1)["state"], "buildable")
 	ok("expansion world valid", World.validate(cat, m.session.world).is_empty(), "")
+
+
+func rp_u() -> int:
+	return Dec.parse(m.session.world["rp_uRP"])["v"]
+
+
+## FT-04 R2 in the real scene: priority button, research menu, online ticks from frame(),
+## the RECOVERING display (commands refused) and the offline report notice.
+func t_session_ui() -> void:
+	cur = "FT-04 R2 UI"
+	var dir := fresh("r2-session")
+	var w: Dictionary = MakeSave.write(cat, PackedStringArray(["--verification-dir=" + dir]), "layout")
+	if not ok("layout preset save written", w["ok"], w.get("error", "")):
+		return
+	await mount(dir, WINDOWS[0], 100)
+	if not ok("layout save ready, clocks pinned (no tick on load)", m.session.state == "ready" and m.session.world["t"] == 0, m.session.message):
+		return
+	eq("RP label and priority button on a new save", [m.top_rp.text, m.prio_btn.text], ["科研点 0 RP", "售电优先（改为科研）"])
+	m._fill_research()
+	var pm: PopupMenu = m.research_btn.get_popup()
+	var i: int = m.research_ids.find("T1-01")
+	ok("research menu: T1-01 disabled, names the RP shortfall", i >= 0 and pm.is_item_disabled(i) and pm.get_item_text(i).contains("科研点不足，还差 120 RP"),
+		pm.get_item_text(i) if i >= 0 else str(m.research_ids))
+	var s := seq()
+	var rev: int = World.field_rec(m.session.world, "F01")["field_rev"]
+	m.prio_btn.pressed.emit()
+	var fr: Dictionary = World.field_rec(m.session.world, "F01")
+	ok("priority -> research: one save, field_rev kept, button flips",
+		fr["priority"] == "research" and seq() == s + 1 and fr["field_rev"] == rev and m.prio_btn.text == "科研优先（改为售电）", m.notice)
+	for k in 3:
+		wall_ms += 1000
+		mono_us += 1000000
+		await process_frame
+	eq("3 s online: t=3, +0.60 RP per tick, RP label floors", [m.session.world["t"], rp_u(), m.top_rp.text], [3, 1800000, "科研点 1 RP"])
+	m.session.budget_us = 0
+	wall_ms = int(m.session.world["wall_consumed_ms"]) + 200000  # credit comes from the anchor, not from wall_ms
+	m.session.resume_hint = true
+	await frames(2)  # process_frame resumes before that frame's _process
+	ok("resume -> RECOVERING shown with progress, buttons disabled",
+		m.session.state == "recovering" and m.top_save.text.begins_with("正在补算离线时间") and m.top_save.text.contains("/ 200 秒") and m.prio_btn.disabled and m.research_btn.disabled,
+		"%s | %s" % [m.session.state, m.top_save.text])
+	eq("RECOVERING refuses commands", m.session.submit("priority", ["F01", "sale"])["reasons"][0]["code"], "RECOVERING")
+	m.session.budget_us = 1000000
+	for k in 20:
+		if m.session.state != "recovering":
+			break
+		await process_frame
+	ok("catch-up done: ready, t=203, report notice", m.session.state == "ready" and m.session.world["t"] == 203 and m.notice.begins_with("离线补算 200 秒"),
+		"%s t=%d | %s" % [m.session.state, m.session.world["t"], m.notice])
+	m._fill_research()
+	i = m.research_ids.find("T1-01")
+	ok("T1-01 now researchable", i >= 0 and not pm.is_item_disabled(i), pm.get_item_text(i) if i >= 0 else "")
+	var before := rp_u()
+	s = seq()
+	pm.id_pressed.emit(i)
+	ok("research T1-01 from the menu: -120 RP, one save, notice",
+		"T1-01" in m.session.world["researched"] and rp_u() == before - 120000000 and seq() == s + 1 and m.notice.begins_with("已研究 T1-01"), m.notice)

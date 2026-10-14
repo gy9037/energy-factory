@@ -133,3 +133,23 @@ static func buy_expansion(cat, w: Dictionary, fid: String, eid: String) -> Dicti
 	fr["field_rev"] += 1
 	c["coins_uC"] = Dec.fmt(World.coins_uC(c) - cat.expansions[eid]["cost_C"] * Dec.UC_PER_C)
 	return _done(true, c, [])
+
+
+## Field priority "sale" | "research" (FT-02 §5.1: which demand the delivered energy meets first).
+## Not a layout change, so field_rev is kept (§8.4).
+static func set_priority(w: Dictionary, fid: String, pr: String) -> Dictionary:
+	if World.field_rec(w, fid).is_empty():
+		return _done(false, w, [_r("UNKNOWN_FIELD", fid)])
+	if pr != "sale" and pr != "research":
+		return _done(false, w, [_r("UNKNOWN_PRIORITY", pr)])
+	var fr := World.field_rec(w, fid)
+	var out: Array = []
+	if not fr["enabled"]:
+		out.append(_r("FIELD_DISABLED", fid))
+	if fr["priority"] == pr:
+		out.append(_r("PRIORITY_SAME", pr))
+	if not out.is_empty():
+		return _done(false, w, out)
+	var c: Dictionary = w.duplicate(true)
+	World.field_rec(c, fid)["priority"] = pr
+	return _done(true, c, [])

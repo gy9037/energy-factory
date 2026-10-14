@@ -7,6 +7,7 @@ extends Control
 const Session = preload("res://src/formal/session/session.gd")
 const World = preload("res://src/formal/model/world.gd")
 const Commands = preload("res://src/formal/model/commands.gd")
+const Tech = preload("res://src/formal/model/tech.gd")
 const Dec = preload("res://src/formal/model/dec.gd")
 const GridBasis = preload("res://src/formal/ui/grid_basis.gd")
 const MapInput = preload("res://src/formal/ui/map_input.gd")
@@ -22,6 +23,8 @@ const REPAIR_HINT := "散热连接会变化；维修时间不缩短"
 
 ## Tests set this to false before adding the node, then call boot() themselves.
 var autostart := true
+## Tests may set this to configure the new Session (e.g. fake clocks) before its start().
+var session_hook: Callable
 var args := PackedStringArray()
 var ui_scale := 1.0
 var session = null
@@ -38,6 +41,11 @@ var top_title: Label
 var top_coins: Label
 var top_land: Label
 var top_tech: Label
+var top_rp: Label
+var prio_btn: Button
+var research_btn: MenuButton
+## Node ids of the research popup items, by item id.
+var research_ids: Array = []
 var top_save: Label
 var exp_box: HBoxContainer
 var halt_bar: PanelContainer
@@ -69,6 +77,39 @@ func _exit_tree() -> void:
 		session.shutdown()
 
 
+## The session clock: catch-up slices while RECOVERING, online ticks while ONLINE (FT-02 §10.3).
+func _process(_dt: float) -> void:
+	if session == null:
+		return
+	session.frame()
+	if session.state == "recovering":
+		_refresh_save()
+	if session.report_new:
+		session.report_new = false
+		notice = _report_text(session.world["last_report"])
+		_refresh()
+
+
+## Platform resume / focus-in is recovery trigger 1 (FT-02 §10.3); credit then comes from the anchor.
+func _notification(what: int) -> void:
+	if session != null and (what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_APPLICATION_FOCUS_IN):
+		session.resume_hint = true
+
+
+func _report_text(lr: Dictionary) -> String:
+	var s := "离线补算 %d 秒：金币 %s C，科研点 %s RP" % [lr["ticks"], _signed(lr["coins_uC"]), _signed(lr["rp_uRP"])]
+	if lr["trunc_ms"] > 0:
+		s += "；超出离线上限的 %d 秒未计入" % (lr["trunc_ms"] / 1000)
+	return s
+
+
+## Signed whole units of a canonical µ-amount, rounded toward zero ("+12", "-3", "0").
+static func _signed(d: String) -> String:
+	var v: int = Dec.parse(d)["v"]
+	var u: int = absi(v) / Dec.UC_PER_C
+	return "0" if u == 0 else ("+%d" % u if v > 0 else "-%d" % u)
+
+
 # ------------------------------------------------------------------ boot
 
 
@@ -87,6 +128,8 @@ func boot(a: PackedStringArray) -> void:
 	if bad_scale != "":
 		notice = "忽略无效的 --ui-scale=%s（可用 100/125/150）" % bad_scale
 	session = Session.new()
+	if session_hook.is_valid():
+		session_hook.call(session)
 	session.changed.connect(_on_session)
 	session.start(a)
 	_on_session()
@@ -131,7 +174,22 @@ func _build_ui() -> void:
 	top_coins = _label(th, "")
 	top_coins.name = "Coins"
 	top_land = _label(th, "")
+	top_rp = _label(th, "")
+	top_rp.name = "RP"
 	top_tech = _label(th, "")
+	prio_btn = Button.new()
+	prio_btn.name = "Priority"
+	prio_btn.focus_mode = Control.FOCUS_NONE
+	prio_btn.pressed.connect(_on_priority)
+	th.add_child(prio_btn)
+	research_btn = MenuButton.new()
+	research_btn.name = "Research"
+	research_btn.text = "研究…"
+	research_btn.flat = false
+	research_btn.focus_mode = Control.FOCUS_NONE
+	research_btn.about_to_popup.connect(_fill_research)
+	research_btn.get_popup().id_pressed.connect(_on_research)
+	th.add_child(research_btn)
 	exp_box = HBoxContainer.new()
 	exp_box.name = "Expansions"
 	th.add_child(exp_box)
@@ -293,7 +351,7 @@ func _refresh() -> void:
 	body.visible = has_world
 	blocked_box.visible = not has_world
 	halt_bar.visible = st == "halted"
-	halt_label.text = "%s。地图显示的是最后一次成功保存的状态；所有操作已暂停，请重试保存。" % session.message
+	halt_label.text = "%s。地图停在保存失败之前的状态，时间暂停；所有操作已暂停，请重试保存。" % session.message
 	ro_bar.visible = st == "readonly" or (st == "blocked" and session.lock_conflict)
 	ro_label.text = session.message
 	takeover_btn.visible = session.lock_conflict
@@ -301,20 +359,17 @@ func _refresh() -> void:
 	if not session.notes.is_empty():
 		blocked_label.text += "\n" + "\n".join(PackedStringArray(session.notes))
 	blocked_retry.visible = st == "halted"
-	match st:
-		"ready":
-			top_save.text = "已保存 · 第 %d 代%s" % [session.last_saved_seq, _root_tag()]
-		"halted":
-			top_save.text = "保存故障%s" % _root_tag()
-		"readonly":
-			top_save.text = "只读%s" % _root_tag()
-		_:
-			top_save.text = st
+	_refresh_save()
 	if has_world:
 		var w: Dictionary = session.world
 		top_coins.text = "金币 %d C" % Dec.coins_floor_C(World.coins_uC(w))
+		top_rp.text = "科研点 %d RP" % (Dec.parse(w["rp_uRP"])["v"] / 1000000)
 		top_land.text = "%s 可建 %d 格" % [cat.fields[fid]["name"], World.land_cells(cat, w, fid)]
 		top_tech.text = "已研究 " + " ".join(PackedStringArray(w["researched"]))
+		var pr: String = World.field_rec(w, fid)["priority"]
+		prio_btn.text = "科研优先（改为售电）" if pr == "research" else "售电优先（改为科研）"
+		prio_btn.disabled = not editable()
+		research_btn.disabled = not editable()
 		var bought: Array = World.field_rec(w, fid)["expansions_bought"]
 		for b in exp_box.get_children():
 			var eid: String = String(b.name).substr(4)
@@ -329,6 +384,25 @@ func _refresh() -> void:
 			dialog.set_world(w, Commands.expansion_reasons(cat, w, fid, dialog.eid))
 	_refresh_panel()
 	_refresh_status()
+
+
+## Save / time state in the top bar; while RECOVERING the catch-up progress (committed + running).
+func _refresh_save() -> void:
+	match session.state:
+		"ready":
+			top_save.text = "已保存 · 第 %d 代%s" % [session.last_saved_seq, _root_tag()]
+		"halted":
+			top_save.text = "保存故障%s" % _root_tag()
+		"readonly":
+			top_save.text = "只读%s" % _root_tag()
+		"recovering":
+			var p: Dictionary = session.progress()
+			top_save.text = "正在补算离线时间 %d / %d 秒（暂不能操作）" % [p["done"] + p["running"], p["total"]] \
+				if p["total"] > 0 else "正在补算离线时间"
+		"bankrupt":
+			top_save.text = "已破产 · 存档不再推进%s" % _root_tag()
+		_:
+			top_save.text = session.state
 
 
 func _root_tag() -> String:
@@ -466,6 +540,46 @@ func _on_retry() -> void:
 		notice = "重试成功，已保存（第 %d 代）" % session.last_saved_seq
 	else:
 		notice = "重试未成功：" + Reasons.join(cat, r["reasons"])
+	_refresh()
+
+
+func _on_priority() -> void:
+	var to: String = "sale" if World.field_rec(session.world, fid)["priority"] == "research" else "research"
+	var r: Dictionary = session.submit("priority", [fid, to])
+	var nm: String = "科研" if to == "research" else "售电"
+	notice = ("已改为%s优先" % nm) if r["ok"] else ("未改为%s优先：%s" % [nm, Reasons.join(cat, r["reasons"])])
+	_refresh()
+
+
+func _fill_research() -> void:
+	var pm: PopupMenu = research_btn.get_popup()
+	pm.clear()
+	research_ids.clear()
+	for nid in cat.node_order:
+		if nid in session.world["researched"]:
+			continue
+		var n: Dictionary = cat.nodes[nid]
+		var why: Array = Tech.research_reasons(cat, session.world, nid)
+		var label: String = "%s %s（%d RP）" % [nid, n["name"], n["cost_RP"]]
+		if not why.is_empty():
+			label += " — " + Reasons.join(cat, why, "，")
+		pm.add_item(label, research_ids.size())
+		pm.set_item_disabled(pm.get_item_count() - 1, not why.is_empty() or not editable())
+		research_ids.append(nid)
+	if research_ids.is_empty():
+		pm.add_item("全部科技已研究", 0)
+		pm.set_item_disabled(0, true)
+
+
+func _on_research(id: int) -> void:
+	if id < 0 or id >= research_ids.size():
+		return
+	var nid: String = research_ids[id]
+	var r: Dictionary = session.submit("research", [nid])
+	if r["ok"]:
+		notice = "已研究 %s %s（-%d RP）" % [nid, cat.nodes[nid]["name"], cat.nodes[nid]["cost_RP"]]
+	else:
+		notice = "未研究 %s：%s" % [nid, Reasons.join(cat, r["reasons"])]
 	_refresh()
 
 

@@ -26,7 +26,19 @@ static func text(cat, r: Dictionary) -> String:
 		"NO_CHANGE":
 			return "位置和朝向都没有变化"
 		"PREREQ_MISSING":
-			return "需先购买 %s" % a
+			return ("需先研究 %s" if cat.nodes.has(a) else "需先购买 %s") % a
+		"RP_SHORT":
+			return "科研点不足，还差 %d RP" % a
+		"ALREADY_RESEARCHED":
+			return "%s 已研究" % a
+		"PRIORITY_SAME":
+			return "已经是%s优先" % ("科研" if a == "research" else "售电")
+		"RECOVERING":
+			return "正在补算离线时间，完成后才能操作"
+		"BANKRUPT":
+			return "已破产，本轮不能再操作"
+		"NOTHING_TO_RETRY":
+			return "没有待重试的保存"
 		"ALREADY_BOUGHT":
 			return "%s 已购买" % a
 		"SAVE_FAILED":

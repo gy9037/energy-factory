@@ -444,6 +444,10 @@ func fresh(scratch: String, name: String) -> String:
 
 func start_session(dir: String):
 	var s = Session.new()
+	# FT-04 sessions run time from their clocks. Both are pinned at 0 here, so now - anchor is 0 for
+	# every save (no catch-up) and frame() is never called (no online tick); time is FT-04's runner.
+	s.wall_clock = func(): return 0
+	s.mono_clock = func(): return 0
 	s.start(PackedStringArray(["--verification-dir=" + dir]))
 	return s
 
