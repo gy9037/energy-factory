@@ -1,0 +1,135 @@
+extends RefCounted
+## Schema 1 codec (FT-02 §3.2, §4.3, §9.2, §9.6; K-01, K-04, K-14). Payload text is JSON with sorted
+## keys; devices are stored column-wise {"cols": [...], "rows": [[...]]}. The envelope is
+## {"payload": "<text>", "sha256": "<sha256 of that text>"}. Size is checked on the envelope bytes
+## before any parse. Decoding never repairs: anything unexpected makes the file invalid.
+
+const World = preload("res://src/formal/model/world.gd")
+const Dec = preload("res://src/formal/model/dec.gd")
+const Catalog = preload("res://src/formal/content/catalog.gd")
+
+const MAX_BYTES := 1048576  # U-08: 1 MiB, whole envelope
+const DEMO_FORMATS := ["energy-factory-p0", "energy-factory-p1", "energy-factory-p2",
+	"energy-factory-p3", "energy-factory-p4"]
+const WORLD_KEYS := ["achievements", "bankrupt", "catalog_sha256", "catchup", "coins_uC", "content",
+	"devices", "fields", "first_aid_used", "format", "last_report", "layout_txn_log", "next_device_id",
+	"next_job", "researched", "round_index", "rp_uRP", "rules", "schema", "seq", "t", "tutorial",
+	"wall_consumed_ms"]
+const FIELD_KEYS := ["ach", "auto_maint", "enabled", "expansions_bought", "field_rev", "id", "paused",
+	"priority"]
+
+
+static func payload_text(w: Dictionary) -> String:
+	var p := w.duplicate(true)
+	var rows: Array = []
+	for d in w["devices"]:
+		var r: Array = []
+		for c in World.COLS:
+			r.append(d[c])
+		rows.append(r)
+	p["devices"] = {"cols": World.COLS.duplicate(), "rows": rows}
+	return JSON.stringify(p, "", true)
+
+
+static func envelope_bytes(w: Dictionary) -> PackedByteArray:
+	var txt := payload_text(w)
+	return JSON.stringify({"payload": txt, "sha256": txt.sha256_text()}, "", true).to_utf8_buffer()
+
+
+## Classifies raw file bytes. Returns {kind, world, error} where kind is one of
+## valid | invalid | demo | future | mismatch. Only "valid" carries a world.
+static func decode(cat, bytes: PackedByteArray) -> Dictionary:
+	if bytes.size() > MAX_BYTES:
+		return _res("invalid", "超过 1 MiB 上限")
+	var env = JSON.parse_string(bytes.get_string_from_utf8())
+	if typeof(env) != TYPE_DICTIONARY:
+		return _res("invalid", "信封无法解析")
+	if env.has("format") and env["format"] in DEMO_FORMATS:
+		return _res("demo", "旧 demo 存档")
+	if env.size() != 2 or typeof(env.get("payload")) != TYPE_STRING or typeof(env.get("sha256")) != TYPE_STRING:
+		return _res("invalid", "信封结构不符")
+	var txt: String = env["payload"]
+	if txt.sha256_text() != env["sha256"]:
+		return _res("invalid", "信封哈希不符")
+	var raw = JSON.parse_string(txt)
+	if typeof(raw) != TYPE_DICTIONARY:
+		return _res("invalid", "payload 无法解析")
+	if raw.get("format") in DEMO_FORMATS:
+		return _res("demo", "旧 demo 存档")
+	if raw.get("format") != World.FORMAT:
+		return _res("invalid", "format 不符")
+	var conv := _ints(raw)
+	if not conv["ok"]:
+		return _res("invalid", "数值不是整数：" + conv["at"])
+	var p: Dictionary = conv["v"]
+	if typeof(p.get("schema")) != TYPE_INT:
+		return _res("invalid", "schema 不是整数")
+	if p["schema"] > World.SCHEMA:
+		return _res("future", "存档来自更新版本（schema %d）" % p["schema"])
+	if p["schema"] != World.SCHEMA:
+		return _res("invalid", "schema 不符")
+	if p.get("rules") != World.RULES or p.get("content") != Catalog.CONTENT_ID \
+			or p.get("catalog_sha256") != cat.catalog_sha256:
+		return _res("mismatch", "规则或内容版本不符")
+	var keys: Array = p.keys()
+	keys.sort()
+	if keys != WORLD_KEYS:
+		return _res("invalid", "payload 字段集不符")
+	if typeof(p["fields"]) != TYPE_ARRAY:
+		return _res("invalid", "fields 不是数组")
+	for f in p["fields"]:
+		if typeof(f) != TYPE_DICTIONARY:
+			return _res("invalid", "field 记录类型不符")
+		var fk: Array = f.keys()
+		fk.sort()
+		if fk != FIELD_KEYS:
+			return _res("invalid", "field 记录字段集不符")
+	for k in ["researched", "layout_txn_log"]:
+		if typeof(p[k]) != TYPE_ARRAY:
+			return _res("invalid", k + " 不是数组")
+	var dv = p["devices"]
+	if typeof(dv) != TYPE_DICTIONARY or dv.size() != 2 or dv.get("cols") != World.COLS \
+			or typeof(dv.get("rows")) != TYPE_ARRAY:
+		return _res("invalid", "设备列名表不符")
+	var devs: Array = []
+	for r in dv["rows"]:
+		if typeof(r) != TYPE_ARRAY or r.size() != World.COLS.size():
+			return _res("invalid", "设备行长度不符")
+		var d := {}
+		for i in World.COLS.size():
+			d[World.COLS[i]] = r[i]
+		devs.append(d)
+	p["devices"] = devs
+	var bad := World.validate(cat, p)
+	if not bad.is_empty():
+		return _res("invalid", "不变量：" + str(bad[0]))
+	return {"kind": "valid", "world": p, "error": ""}
+
+
+static func _res(kind: String, err: String) -> Dictionary:
+	return {"kind": kind, "world": null, "error": err}
+
+
+## JSON numbers arrive as float: every number must be an integer within ±2^53 (K-04, K-19).
+static func _ints(v, at: String = "$") -> Dictionary:
+	match typeof(v):
+		TYPE_FLOAT, TYPE_INT:
+			var r := Dec.json_int(v)
+			return {"ok": r["ok"], "v": r["v"], "at": at}
+		TYPE_ARRAY:
+			var out: Array = []
+			for i in v.size():
+				var r := _ints(v[i], "%s[%d]" % [at, i])
+				if not r["ok"]:
+					return r
+				out.append(r["v"])
+			return {"ok": true, "v": out, "at": at}
+		TYPE_DICTIONARY:
+			var out := {}
+			for k in v:
+				var r := _ints(v[k], at + "." + str(k))
+				if not r["ok"]:
+					return r
+				out[k] = r["v"]
+			return {"ok": true, "v": out, "at": at}
+	return {"ok": true, "v": v, "at": at}
