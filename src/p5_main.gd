@@ -9,7 +9,9 @@ const FieldMap=preload("res://src/p5_field_map.gd")
 const Region=preload("res://src/p5_region.gd")
 const Growth=preload("res://src/p4_model.gd")
 const Recovery=preload("res://src/p2_model.gd")
-const SIDE_W:=360.0
+# 400 (was 360): the info-layer batch (U-04/U-10) adds a long upgrade button; at 400 the five
+# detail actions wrap to two rows again and the 1280x720 side column still fits without scrolling.
+const SIDE_W:=400.0
 const GAP:=12.0
 const WIDE:=Vector2(1240,700)
 const MAX_W:=1440.0
@@ -53,6 +55,9 @@ var round_label:Label
 var side_scroll:ScrollContainer
 var side:VBoxContainer
 var detail:Dictionary={}
+var build_card:PanelContainer
+var build_title:Label
+var build_text:Label
 var alert_box:PanelContainer
 var alert_title:Label
 var alert_text:Label
@@ -192,20 +197,32 @@ func _build_header()->void:
 	back_btn=_btn(row,"‹ 区域选择",go_region,"NavButton");back_btn.name="BackButton"
 	title_label=_label(row,"TitleLabel","区域选择")
 	var spacer:=Control.new();spacer.size_flags_horizontal=Control.SIZE_EXPAND_FILL;spacer.mouse_filter=Control.MOUSE_FILTER_IGNORE;row.add_child(spacer)
-	_label(row,"MutedLabel","金币");coins_label=_label(row,"BalanceLabel","")
-	_label(row,"MutedLabel","研究点");research_label=_label(row,"PanelTitle","")
+	# U-03: each resource is its own group, name and value 4 px apart, the groups 24 px apart,
+	# so a value is never read against the other resource's name.
+	var res:=HBoxContainer.new();res.name="Resources";res.add_theme_constant_override("separation",24);row.add_child(res)
+	coins_label=_res_group(res,"Coins","金币","BalanceLabel")
+	research_label=_res_group(res,"Research","研究点","PanelTitle")
 	round_label=_label(row,"MutedLabel","")
 	for c in row.get_children():
 		if c is Control:c.size_flags_vertical=Control.SIZE_SHRINK_CENTER
 	_fix_value_widths()
 
-# A spec §3.1: resource values sit in fixed, right-aligned slots sized for the largest legal
-# value, so growing balances never shift the header and amounts are never cut.
+func _res_group(parent:HBoxContainer,id:String,name_text:String,variation:String)->Label:
+	var grp:=HBoxContainer.new();grp.name=id;grp.add_theme_constant_override("separation",4);parent.add_child(grp)
+	var n:=_label(grp,"MutedLabel",name_text);n.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+	var v:=_label(grp,variation,"");v.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+	return v
+
+# A spec §3.1: resource values sit in fixed slots sized for the largest legal value, so growing
+# balances never shift the header and amounts are never cut. U-03: a value starts right after
+# its own name (the slot's spare width trails it, before the next group); the round stays
+# right-aligned at the end of the row.
 func _fix_value_widths()->void:
 	for pair in [[coins_label,View.money(B.LIMIT)],[research_label,View.money(B.LIMIT)],[round_label,"第 9999 轮"]]:
 		var l:Label=pair[0]
 		var w:float=l.get_theme_font("font").get_string_size(pair[1],HORIZONTAL_ALIGNMENT_LEFT,-1,l.get_theme_font_size("font_size")).x
-		l.custom_minimum_size.x=ceilf(w)+2;l.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+		l.custom_minimum_size.x=ceilf(w)+2
+		l.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT if l==round_label else HORIZONTAL_ALIGNMENT_LEFT
 
 func _build_side()->void:
 	side_scroll=ScrollContainer.new();side_scroll.name="Side";side_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;page.add_child(side_scroll)
@@ -217,9 +234,16 @@ func _build_side()->void:
 		var t:=_btn(tabs,p[1],func():set_side_page(key),"BuildButton");t.name="Tab_"+key
 		t.toggle_mode=true;t.button_group=group;t.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		side_tabs[key]=t
+	# U-04: in build mode the chosen type's rated figures (this field's level applied) sit on top
+	# of the device page; the selected device keeps its own card below. Hidden on the ops page.
+	build_card=PanelContainer.new();build_card.name="BuildPreview";side.add_child(build_card)
+	var bv:=VBoxContainer.new();bv.add_theme_constant_override("separation",4);build_card.add_child(bv)
+	build_title=_label(bv,"PanelTitle","")
+	build_text=_label(bv,"AuxLabel","");build_text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	build_card.visible=false
 	var card:=PanelContainer.new();card.name="DetailCard";side.add_child(card);detail_card=card
 	var v:=VBoxContainer.new();v.add_theme_constant_override("separation",4);card.add_child(v)
-	_label(v,"PanelTitle","选中设备")
+	# The 设备 tab names this page, so the card has no separate title; the device name leads.
 	detail.name=_label(v,"","");detail.name.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	# A1: the actions sit right under the name, which only changes with the selection, so the
 	# lines below (risk, repair, cooling) can appear or vanish without moving them. Buttons whose
@@ -239,7 +263,11 @@ func _build_side()->void:
 		var row:=HBoxContainer.new();row.add_theme_constant_override("separation",8);v.add_child(row);detail[k+"_row"]=row
 		var l:=_label(row,"AuxLabel","");l.custom_minimum_size.x=150;detail[k+"_text"]=l
 		var bar:=_bar(row);bar.size_flags_horizontal=Control.SIZE_EXPAND_FILL;bar.size_flags_vertical=Control.SIZE_SHRINK_CENTER;detail[k]=bar
+	# U-04/U-09: rated figures (this field's level applied; for a battery also the field's
+	# storage and its role), then U-07 cooling, then U-10 the scope of the type upgrade.
+	detail.spec=_label(v,"AuxLabel","");detail.spec.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	detail.cool=_label(v,"AuxLabel","");detail.cool.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	detail.level=_label(v,"AuxLabel","");detail.level.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var opc:=PanelContainer.new();opc.name="OpsCard";side.add_child(opc);ops_card=opc
 	var ov:=VBoxContainer.new();ov.add_theme_constant_override("separation",4);opc.add_child(ov)
 	_label(ov,"PanelTitle","场地运营")
@@ -255,6 +283,9 @@ func _build_side()->void:
 	for k in ["auto","g2","battery","field_b"]:
 		var key:String=k;ops["tech_"+k]=_btn(f2,"",func():send({"action":"research","kind":key}))
 	ops.offline=_btn(f2,"",func():send({"action":"offline_research"}))
+	# U-08: unmet prerequisites of each locked item and one next step, always shown (not only
+	# in the disabled buttons' tooltips).
+	ops.prereq=_label(ov,"AuxLabel","");ops.prereq.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	# A spec §3.1: alerts stay visible under either page and are pinned below the side panel
 	# (outside its scroll), so an over-tall detail scrolls by itself instead of pushing them out.
 	alert_box=PanelContainer.new();alert_box.name="AlertCard";alert_box.theme_type_variation="WarnCard";page.add_child(alert_box)
@@ -463,6 +494,14 @@ func reason_text(reason:String,cmd:Dictionary)->String:
 			if not g.eligible_b:return "需研究场地B科技"
 			return "场地B已启用" if g.active_b else "金币不足（需 %s）"%cost_text("activate")
 		"扩建条件不足":return "场地A已扩建" if g.expanded else "金币不足（需 %s）"%cost_text("expand")
+		"金币不足或已升级":
+			var w:=upgrade_why(g,g.core.fields[field],k,upgrade_price(k))
+			if w!="":return w
+		"离线科技条件不足":
+			if g.bankrupt:return "本轮已破产，请确认重开"
+			if int(session.state.cap)==86400:return "离线上限已满"
+			if not g.active_b:return "需先研究并启用场地B" if not g.eligible_b else "需先在区域选择启用场地B"
+			return "研究点不足"
 	return zh_message(reason)
 
 # F3: Chinese for the save store's messages (p3_store.gd, unchanged). The original text stays
@@ -556,7 +595,11 @@ func cancel_mode()->void:
 
 func choose_build(k:String)->void:
 	if build_kind==k:cancel_mode();return
-	_clear_mode();build_kind=k;sig="";refresh()
+	_clear_mode();build_kind=k
+	# The build preview sits on top of the device page (the ops page keeps its research in view).
+	if side_page!="device":set_side_page("device")
+	side_scroll.scroll_vertical=0
+	sig="";refresh()
 
 func start_move()->void:
 	if selected<0:return
@@ -884,7 +927,7 @@ func _gate(b:Button,cmd:Dictionary)->void:
 
 func _sync_detail()->void:
 	var g:=game();var b:=View.find(g,field,selected);var has:=not b.is_empty()
-	for k in ["state","risk","rep_text","rep","dur_row","heat_row","cool","row"]:detail[k].visible=has
+	for k in ["state","risk","rep_text","rep","dur_row","heat_row","spec","cool","level","row"]:detail[k].visible=has
 	if not has:detail.name.text="未选择设备 · 点击地图上的设备查看详情";return
 	var s:=View.status(g,field,b);var gen:=View.generator(b);var id:=int(b.id)
 	detail.name.text="%s #%d · %s %s"%[View.NAMES[b.kind],id,View.field_name(field),View.coord(int(b.x),int(b.y))]
@@ -898,11 +941,12 @@ func _sync_detail()->void:
 	detail.heat_text.text="温度 %.1f · 超温线 %d"%[int(b.heat)/1000.0,View.OVERHEAT/1000]
 	detail.heat.max_value=View.OVERHEAT*3/2;detail.heat.value=mini(int(b.heat),View.OVERHEAT*3/2)
 	detail.heat.theme_type_variation="DangerBar" if s.hot else ("WarnBar" if int(b.heat)>View.OVERHEAT*4/5 else "")
-	var sides:=[]
-	for o in View.cooling_partners(g,field,b):sides.append(View.side_name(b,o))
+	var f:Dictionary=g.core.fields[field]
+	var spec:=View.spec_text(f,b.kind)
+	if b.kind=="battery":spec+="\n"+View.storage_text(f)+"\n"+View.BATTERY_ROLE
+	detail.spec.text=spec
 	detail.cool.visible=gen or b.kind=="cooler"
-	if gen:detail.cool.text="相邻散热：" +("、".join(sides) if not sides.is_empty() else "无（散热单元需上下左右相邻）")
-	else:detail.cool.text="为相邻机组散热：" +("、".join(sides) if not sides.is_empty() else "无相邻发电机组")
+	if detail.cool.visible:detail.cool.text=View.cooling_text(g,field,b)
 	detail.pause.visible=gen;detail.repair.visible=gen
 	detail.pause.text="恢复发电" if b.paused else "暂停发电"
 	_gate(detail.pause,{"action":"device_pause","id":id})
@@ -916,9 +960,46 @@ func _sync_detail()->void:
 		_gate(detail.repair,rcmd)
 		var d=coin_delta(rcmd)
 		if d!=null and not detail.repair.disabled:detail.repair.tooltip_text="花费 %s 金币"%View.money(-int(d))
-	var u=coin_delta({"action":"upgrade","kind":String(b.kind)})
-	detail.upgrade.text="升级%s（%s）"%[View.NAMES[b.kind],View.money(-int(u))] if u!=null else "%s已升级"%View.NAMES[b.kind]
-	_gate(detail.upgrade,{"action":"upgrade","kind":String(b.kind)})
+	_sync_upgrade(g,f,String(b.kind))
+
+# U-10 (PM triage 2026-10-14 §3): the upgrade is per field and per kind (p1_model writes
+# fields[fi].levels[kind] only, no device id). The level is read from levels, never inferred from
+# a failed dry run; the price is the real rule's charge (upgrade_price); enabled is the real dry
+# run; a disabled button names every unmet fact, on the card itself and in the tooltip.
+func _sync_upgrade(g:Dictionary,f:Dictionary,kind:String)->void:
+	var price:=upgrade_price(kind);var cost:=View.money(price)
+	var texts:=["本场地%s类型：已升级"%View.NAMES[kind],"本场地同类升级（%s 金币）"%cost,"同类升级（需 %s 金币）"%cost]
+	var lv:=View.level(f,kind);var short:bool=int(g.core.coins)<price
+	detail.upgrade.text=texts[0] if lv==1 else (texts[2] if short else texts[1])
+	_fit_btn(detail.upgrade,texts)
+	var r:=dry({"action":"upgrade","kind":kind})
+	var why:="" if r.ok and not locked() else upgrade_why(g,f,kind,price)
+	if why=="" and not r.ok:why=reason_text(r.reason,{"action":"upgrade","kind":kind})
+	detail.upgrade.disabled=why!=""
+	detail.upgrade.tooltip_text=why
+	detail.level.text=View.level_text(f,field,kind)+("\n当前不可升级：%s"%why if why!="" and lv==0 else "")
+
+# Coins the real upgrade rule charges for this kind on this field: run on a discarded copy with
+# a full wallet and every other blocker lifted (level 0, tech owned, not bankrupt, B active).
+func upgrade_price(kind:String)->int:
+	var probe:Dictionary=session.state.duplicate(true);var pg:Dictionary=probe.game
+	pg.core.coins=B.LIMIT;pg.bankrupt=false;pg.active_b=true;pg.core.fields[field].levels[kind]=0
+	if kind in B.TECH and not kind in pg.core.tech:pg.core.tech.append(kind)
+	var r:Dictionary=Growth.command(probe,{"action":"upgrade","kind":kind,"field":field})
+	return B.LIMIT-int(r.state.game.core.coins) if r.ok else 0
+
+# Why the upgrade is refused, in the rules' own order (save lock, p2 bankruptcy, p2 field B, p1
+# level / coins / tech), split where the model joins them: "金币不足或已升级" is told apart by the
+# stored level, and a missing tech is named even when coins are short too. "" = allowed.
+func upgrade_why(g:Dictionary,f:Dictionary,kind:String,price:int)->String:
+	if locked():return lock_text()
+	if g.bankrupt:return "本轮已破产，请确认重开"
+	if field==1 and not g.active_b:return "场地B未启用"
+	if View.level(f,kind)==1:return "本场地%s已是等级 1，每个场地每类只能升级一次"%View.NAMES[kind]
+	var why:=[]
+	if int(g.core.coins)<price:why.append("金币不足（需 %s，还差 %s）"%[View.money(price),View.money(price-int(g.core.coins))])
+	if kind in B.TECH and not kind in g.core.tech:why.append("需先研究%s科技"%View.NAMES[kind])
+	return "；".join(why)
 
 # A spec §4/§5.2 repair facts, all from the model: in progress -> "剩余 X / T 秒" with X =
 # repairs.left and T from the rule; not started -> cost from a dry run of the real command (or
@@ -986,10 +1067,37 @@ func _sync_ops()->void:
 	var hours:=int(session.state.cap)/3600
 	var probe:Dictionary=session.state.duplicate(true);probe.game.core.research=B.LIMIT;probe.game.active_b=true;probe.game.bankrupt=false
 	var r:Dictionary=Growth.command(probe,{"action":"offline_research","field":0})
-	if r.ok:ops.offline.text="离线上限 %dh→%dh %d RP"%[hours,int(r.state.cap)/3600,(B.LIMIT-int(r.state.game.core.research))/1000];_gate(ops.offline,{"action":"offline_research"})
+	var offline_cost:=B.LIMIT-int(r.state.game.core.research) if r.ok else 0
+	if r.ok:ops.offline.text="离线上限 %dh→%dh %d RP"%[hours,int(r.state.cap)/3600,offline_cost/1000];_gate(ops.offline,{"action":"offline_research"})
 	else:ops.offline.text="离线上限 %dh（已满）"%hours;ops.offline.disabled=true;ops.offline.tooltip_text=""
+	_sync_prereq(g,offline_cost)
+
+# U-08 (PM triage §3): every locked research item's own unmet conditions and one next step, on
+# the page (not only in tooltips); the disabled button's tooltip repeats its line. Bankruptcy and
+# the save lock block every item whatever else is met, so they come first.
+func _sync_prereq(g:Dictionary,offline_cost:int)->void:
+	var needs:=View.tech_needs(g,offline_cost,cost_text("activate"))
+	var blocked:bool=locked() or bool(g.bankrupt)
+	var lines:=[]
+	if locked():lines.append(lock_text())
+	elif g.bankrupt:lines.append("本轮已破产：确认重开前不能研究（研究点和已研究科技保留）")
+	for n in needs:
+		lines.append("%s：%s"%[View.TECH_NAMES[n[0]],n[1]])
+		var b:Button=ops["tech_"+n[0]] if n[0]!="offline" else ops.offline
+		if not blocked:b.tooltip_text=n[1]
+	if needs.is_empty():
+		var done:bool=g.expired.has("auto_unlocked") and "g2" in g.core.tech and "battery" in g.core.tech and g.eligible_b and offline_cost==0
+		if done:lines.append("科技已全部研究，离线上限已满")
+		else:lines.append("未研究项目的其余前置均已满足" if blocked else "未研究项目的前置均已满足，可直接研究")
+	ops.prereq.text="\n".join(lines)
 
 func _sync_build()->void:
+	# U-04: the chosen type's rated figures at this field's level, before it is placed.
+	build_card.visible=build_kind!="" and side_page=="device"
+	if build_kind!="":
+		var f:Dictionary=game().core.fields[field]
+		build_title.text="建造预览：%s（%s 金币）"%[View.NAMES[build_kind],View.money(int(B.COST[build_kind]))]
+		build_text.text=View.spec_text(f,build_kind)+"\n"+View.level_short(f,build_kind)+("\n"+View.BATTERY_ROLE if build_kind=="battery" else "")
 	for k in build_btns:
 		var b:Button=build_btns[k];b.set_pressed_no_signal(build_kind==k);b.disabled=locked()
 		# A disabled button says why, not just the price (F7).
