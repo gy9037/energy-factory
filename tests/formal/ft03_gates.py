@@ -6,7 +6,8 @@ G1  inside src/formal/ and formal_main.tscn, "user://" and "EnergyFactoryP4" app
 G2  nothing under src/formal/ or formal_main.tscn loads old code: p1..p5 scripts/scenes, src/main.gd,
     src/save_store.gd, src/simulation.gd, main.tscn.
 G3  project.godot: main scene is formal_main.tscn, custom user dir is EnergyFactoryFormalF1.
-G4  every export preset: include_filter carries the content JSON, exclude_filter drops the old entries.
+G4  every export preset: include_filter carries the content JSON, exclude_filter drops the old entries
+    and builds/ (an unpacked package under builds/ must not be packed again).
 Exit status 0 only if every gate passes.
 """
 import os
@@ -65,7 +66,7 @@ if not blocks:
     FAIL.append("G4 no export presets")
 NEED_EX = ["main.tscn", "p1.tscn", "p2.tscn", "p3.tscn", "p4.tscn", "p5.tscn", "src/main.gd",
            "src/p1_*", "src/p2_*", "src/p3_*", "src/p4_*", "src/p5_*", "src/save_store.gd",
-           "src/simulation.gd", "docs/*", "tests/*"]
+           "src/simulation.gd", "docs/*", "tests/*", "builds/*"]
 for i, b in enumerate(blocks):
     inc = re.search(r'^include_filter="([^"]*)"', b, re.M)
     exc = re.search(r'^exclude_filter="([^"]*)"', b, re.M)
