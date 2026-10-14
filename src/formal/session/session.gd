@@ -43,15 +43,19 @@ func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -
 	store = WorldStore.new(cat, root)
 	var o: Dictionary = store.open()
 	notes = o["notes"]
-	lock_conflict = not store.locked
+	lock_conflict = not store.locked and store.ro_reason == ""
 	match o["status"]:
 		"new":
 			if o["readonly"]:
-				_to("blocked", "存档目录被另一个窗口占用，无法创建新档")
+				_to("blocked", "无法创建新档：" + store.ro_reason if store.ro_reason != "" \
+					else "存档目录被另一个窗口占用，无法创建新档")
 				return
 			var w := World.new_world(cat, WorldStore._now_ms())
 			var c: Dictionary = store.commit(w)
 			if not c["ok"]:
+				if store.ro_reason != "":
+					_to("blocked", "无法创建新档：" + store.ro_reason)
+					return
 				pending = w
 				_to("halted", "保存故障：" + c["error"])
 				return
@@ -62,7 +66,8 @@ func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -
 			world = o["world"]
 			last_saved_seq = world["seq"]
 			if o["readonly"]:
-				_to("readonly", "只读：另一个窗口可能正在使用此存档")
+				_to("readonly", "只读：" + store.ro_reason if store.ro_reason != "" \
+					else "只读：另一个窗口可能正在使用此存档")
 			else:
 				_to("ready", "已从上一份存档恢复" if o["status"] == "recovered" else "已加载存档")
 		"blocked_future":
@@ -110,16 +115,25 @@ func submit(cmd: String, a: Array) -> Dictionary:
 	return _commit(res["world"])
 
 
+## A store that turned read-only during the commit (link found, seq bound reached) puts the
+## session in "readonly": nothing more can be saved, so there is nothing to retry.
 func _commit(w: Dictionary) -> Dictionary:
 	var c: Dictionary = store.commit(w)
 	if not c["ok"]:
+		if store.ro_reason != "":
+			pending = {}
+			_to("readonly", "只读：" + store.ro_reason)
+			return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}
 		pending = w
 		_to("halted", "保存故障：" + c["error"])
 		return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}
 	pending = {}
 	world = c["world"]
 	last_saved_seq = c["seq"]
-	_to("ready", "已保存（第 %d 代）" % c["seq"])
+	if store.ro_reason != "":
+		_to("readonly", "已保存（第 %d 代）；只读：%s" % [c["seq"], store.ro_reason])
+	else:
+		_to("ready", "已保存（第 %d 代）" % c["seq"])
 	return {"ok": true, "reasons": []}
 
 
@@ -132,7 +146,7 @@ func retry() -> Dictionary:
 
 ## Explicit takeover of a stale writer lock, then reopen.
 func takeover(args: PackedStringArray) -> void:
-	if store == null or state != "readonly" and state != "blocked":
+	if store == null or not lock_conflict or state != "readonly" and state != "blocked":
 		return
 	store.takeover()
 	start(args)

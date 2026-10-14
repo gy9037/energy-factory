@@ -65,6 +65,8 @@ static func build(cat, w: Dictionary, fid: String, kind: String, x: int, y: int,
 		var have := World.coins_uC(w)
 		if have < cost:
 			reasons.append(_r("COINS_SHORT", Dec.coins_floor_C(cost - have + Dec.UC_PER_C - 1)))
+	if w["next_device_id"] >= Dec.MAX_JSON_INT:
+		reasons.append(_r("ID_EXHAUSTED"))
 	if not reasons.is_empty():
 		return _done(false, w, reasons)
 	var c: Dictionary = w.duplicate(true)

@@ -16,6 +16,15 @@ const COLS := ["id", "kind", "field", "x", "y", "rot", "level", "paid_C",
 	"carry_heat", "carry_life", "stock_mE"]
 const HEAT_MAX_MH := 1000000
 const G_STATUS := ["ok", "normal_expired", "heat_broken"]
+## Schema 1 key sets of the catch-up job and its report (FT-02 §10.1 item 2, §10.7). rep_* are the
+## committed-batch sums: ticks, coins, RP, finished repairs, first aid uses, heat breakdowns.
+## Money sums are canonical decimal strings like coins_uC, bounded by |v| <= MONEY_ABS.
+const CATCHUP_KEYS := ["credit_ms", "job", "rep_coins_uC", "rep_first_aid", "rep_heat_broken",
+	"rep_repairs", "rep_rp_uRP", "rep_ticks", "start_anchor_ms", "start_t", "target_t", "trunc_ms", "wall0_ms"]
+const REPORT_KEYS := ["bankrupt", "coins_uC", "credit_ms", "dropped_ticks", "first_aid", "heat_broken",
+	"job", "repairs", "rp_uRP", "ticks", "trunc_ms"]
+const MONEY_KEYS := ["rep_coins_uC", "rep_rp_uRP", "coins_uC", "rp_uRP"]
+const MONEY_ABS := 4611686018427387904  # 2^62
 
 
 static func new_world(cat, wall_ms: int) -> Dictionary:
@@ -94,10 +103,11 @@ static func placed_cells(cat, kind: String, x: int, y: int, rot: int) -> Array:
 	return out
 
 
-## Occupancy grid for one field: PackedInt32Array of w*h device ids (0 = empty).
-static func occupancy(cat, w: Dictionary, fid: String) -> PackedInt32Array:
+## Occupancy grid for one field: w*h device ids (0 = empty). 64-bit, so every id up to the
+## declared bound Dec.MAX_JSON_INT is stored exactly.
+static func occupancy(cat, w: Dictionary, fid: String) -> PackedInt64Array:
 	var f: Dictionary = cat.fields[fid]
-	var g := PackedInt32Array()
+	var g := PackedInt64Array()
 	g.resize(f["w"] * f["h"])
 	for d in w["devices"]:
 		if d["field"] != fid:
@@ -156,7 +166,7 @@ static func validate(cat, w: Dictionary) -> Array:
 	if Dec.parse(w.get("rp_uRP"))["v"] < 0:
 		bad.append("rp negative")
 	for k in ["seq", "t", "round_index", "wall_consumed_ms", "next_job", "next_device_id", "first_aid_used", "bankrupt"]:
-		if typeof(w.get(k)) != TYPE_INT or w[k] < 0:
+		if not _int_in(w.get(k), 0, Dec.MAX_JSON_INT):
 			bad.append("int " + k)
 	if bad.size() > 0:
 		return bad
@@ -164,22 +174,10 @@ static func validate(cat, w: Dictionary) -> Array:
 		bad.append("lower bound")
 	if w["first_aid_used"] > 1 or w["bankrupt"] > 1:
 		bad.append("flag range")
-	# FT-02 §10.1 invariants (FT-03 never creates a catch-up job).
-	if w["bankrupt"] == 1 and w["catchup"] != null:
-		bad.append("bankrupt with catchup")
-	if w["catchup"] != null:
-		var cu = w["catchup"]
-		if typeof(cu) != TYPE_DICTIONARY:
-			bad.append("catchup type")
-		else:
-			for k in ["start_t", "target_t", "start_anchor_ms", "trunc_ms"]:
-				if typeof(cu.get(k)) != TYPE_INT:
-					bad.append("catchup " + k)
-			if bad.is_empty():
-				if not (cu["start_t"] <= w["t"] and w["t"] <= cu["target_t"]):
-					bad.append("catchup t range")
-				if w["wall_consumed_ms"] != cu["start_anchor_ms"] + cu["trunc_ms"] + (w["t"] - cu["start_t"]) * 1000:
-					bad.append("catchup anchor")
+	if typeof(w.get("researched")) != TYPE_ARRAY:
+		bad.append("researched type")
+		return bad
+	bad.append_array(catchup_problems(cat, w))
 	var seen_r := {}
 	for r in w["researched"]:
 		if not cat.nodes.has(r) or seen_r.has(r):
@@ -243,6 +241,88 @@ static func validate(cat, w: Dictionary) -> Array:
 					bad.append("overlap %d/%d at %s" % [g[key], d["id"], str(c)])
 				g[key] = d["id"]
 	return bad
+
+
+static func _int_in(v, lo: int, hi: int) -> bool:
+	return typeof(v) == TYPE_INT and v >= lo and v <= hi  # bool and float are other types
+
+
+static func _sorted_keys(d: Dictionary) -> Array:
+	var k: Array = d.keys()
+	k.sort()
+	return k
+
+
+## Catch-up cap in seconds, derived from researched[] (FT-02 §10.1 cap_s): the largest of the
+## content's initial cap and the offline_cap_s of every researched node.
+static func cap_s(cat, researched: Array) -> int:
+	var c: int = cat.offline_cap_initial_s
+	for r in researched:
+		if cat.nodes.has(r):
+			c = maxi(c, cat.nodes[r]["offline_cap_s"])
+	return c
+
+
+## FT-02 v1.0.2 §10.1 load invariants for catchup / last_report (IR-03), same list as
+## problems() in docs/ft02/ft02_r2_anchor_model.py. FT-03 never creates a job, but every loaded
+## generation is checked: a hash-valid generation that breaks any rule is invalid.
+## Expects the top-level ints already checked. Returns every violated rule.
+static func catchup_problems(cat, w: Dictionary) -> Array:
+	var p: Array = []
+	var j = w.get("catchup")
+	var lr = w.get("last_report")
+	if j != null and (typeof(j) != TYPE_DICTIONARY or _sorted_keys(j) != CATCHUP_KEYS):
+		p.append("catchup keys")
+	if lr != null and (typeof(lr) != TYPE_DICTIONARY or _sorted_keys(lr) != REPORT_KEYS):
+		p.append("last_report keys")
+	if not p.is_empty():
+		return p
+	for rec in [["catchup", j], ["last_report", lr]]:
+		if rec[1] == null:
+			continue
+		for k in rec[1]:
+			var v = rec[1][k]
+			if k in MONEY_KEYS:
+				var m := Dec.parse(v)
+				if not m["ok"] or absi(m["v"]) > MONEY_ABS:
+					p.append("%s range %s" % [rec[0], k])
+			elif not _int_in(v, 1 if k == "job" else 0, 1 if k == "bankrupt" else Dec.MAX_JSON_INT):
+				p.append("%s range %s" % [rec[0], k])
+	if not p.is_empty():
+		return p
+	var t: int = w["t"]
+	if j != null:
+		var cap: int = cap_s(cat, w["researched"]) * 1000
+		if w["bankrupt"] == 1:
+			p.append("bankrupt with catchup")
+		if j["job"] != w["next_job"] - 1:
+			p.append("catchup job != next_job - 1")
+		if j["credit_ms"] < 1000 or j["credit_ms"] > cap:
+			p.append("catchup credit_ms not in [1000, cap_ms]")
+		if j["trunc_ms"] > 0 and j["credit_ms"] != cap:
+			p.append("catchup trunc_ms > 0 but credit_ms != cap_ms")
+		if j["wall0_ms"] - j["start_anchor_ms"] != j["credit_ms"] + j["trunc_ms"]:
+			p.append("catchup wall0_ms - start_anchor_ms != credit_ms + trunc_ms")
+		if j["target_t"] - j["start_t"] != j["credit_ms"] / 1000:
+			p.append("catchup target_t - start_t != credit_ms // 1000")
+		if not (j["start_t"] <= t and t <= j["target_t"]):
+			p.append("catchup t not in [start_t, target_t]")
+		if j["rep_ticks"] != t - j["start_t"]:
+			p.append("catchup rep_ticks != t - start_t")
+		if w["wall_consumed_ms"] != j["start_anchor_ms"] + j["trunc_ms"] + (t - j["start_t"]) * 1000:
+			p.append("catchup anchor identity")
+	if lr != null:
+		if lr["job"] >= w["next_job"]:
+			p.append("last_report job >= next_job")
+		if j != null and lr["job"] >= j["job"]:
+			p.append("last_report job >= running job")
+		if lr["credit_ms"] < 1000:
+			p.append("last_report credit_ms < 1000")
+		if lr["ticks"] + lr["dropped_ticks"] != lr["credit_ms"] / 1000:
+			p.append("last_report ticks + dropped_ticks != credit_ms // 1000")
+		if lr["dropped_ticks"] > 0 and lr["bankrupt"] != 1:
+			p.append("last_report dropped_ticks without bankrupt")
+	return p
 
 
 static func _validate_device(cat, w: Dictionary, d) -> String:

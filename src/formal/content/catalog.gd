@@ -25,8 +25,9 @@ var kinds := {}                  # id -> {id,name,role,shape_name,purchase_C,unl
 var field_order: Array = []      # F01..F06
 var fields := {}                 # id -> {id,name,w,h,unlock,activation_C,rows,expansions[],zone_eid{}}
 var expansions := {}             # eid -> {id,field,zone,cells,unit_C,cost_C,prereqs[],tech}
-var nodes := {}                  # tech id -> {id,stage,name,prereqs[],cost_RP,unlock_buildings[],unlock_fields[]}
+var nodes := {}                  # tech id -> {id,stage,name,prereqs[],cost_RP,unlock_buildings[],unlock_fields[],offline_cap_s}
 var node_order: Array = []
+var offline_cap_initial_s := 0   # catch-up cap without T3-02/T5-02 (FT-02 §10.1 cap_s)
 var initial_coins_C := 0
 var initial_research_RP := 0
 var initial_priority := ""
@@ -137,9 +138,11 @@ func _build(data: Dictionary) -> String:
 	for t in data["technology.json"]["nodes"]:
 		nodes[t["id"]] = {"id": t["id"], "stage": _i(t["stage"], t["id"] + " stage"), "name": t["name"],
 			"prereqs": t["prerequisites"], "cost_RP": _i(t["cost_RP"], t["id"] + " cost"),
-			"unlock_buildings": t.get("unlock_buildings", []), "unlock_fields": t.get("unlock_fields", [])}
+			"unlock_buildings": t.get("unlock_buildings", []), "unlock_fields": t.get("unlock_fields", []),
+			"offline_cap_s": _i(t.get("effects", {}).get("offline_cap_s", 0), t["id"] + " offline_cap_s")}
 		node_order.append(t["id"])
 	var eco: Dictionary = data["economy-time.json"]
+	offline_cap_initial_s = _i(eco["offline_cap_initial_s"], "offline_cap_initial_s")
 	initial_coins_C = _i(eco["initial_coins_C"], "initial_coins_C")
 	initial_research_RP = _i(eco["initial_research_RP"], "initial_research_RP")
 	initial_priority = eco["initial_priority"]

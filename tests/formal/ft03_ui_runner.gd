@@ -299,7 +299,7 @@ func t10_views() -> void:
 	var w: Dictionary = MakeSave.write(cat, PackedStringArray(["--verification-dir=" + dir]), "layout")
 	if not ok("layout preset save written to the verification dir", w["ok"], w.get("error", "")):
 		return
-	var ref_occ := PackedInt32Array()
+	var ref_occ := PackedInt64Array()
 	var ref_snap := ""
 	for ws in WINDOWS:
 		for pct in SCALES:

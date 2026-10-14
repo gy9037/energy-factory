@@ -37,6 +37,8 @@ static func text(cat, r: Dictionary) -> String:
 			return "当前只读，不能修改"
 		"INVARIANT":
 			return "内部校验失败：%s" % a
+		"ID_EXHAUSTED":
+			return "设备编号已用尽，不能再新建设备"
 		_:
 			return "%s %s" % [r["code"], "" if a == null else str(a)]
 

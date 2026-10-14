@@ -1,5 +1,6 @@
 extends SceneTree
-## FT-03 headless model/save runner: T-01..T-09 (FT-03 kickoff checklist §9).
+## FT-03 headless model/save runner: T-01..T-09 (FT-03 kickoff checklist §9), plus the regressions
+## for the independent review findings F03-01..F03-06 (research/2026-10-14-FT03-independent-review.md).
 ## Run: HOME=/tmp/godot-home Godot --headless --path <worktree> --script tests/formal/ft03_model_runner.gd \
 ##        ++ --scratch=<abs dir outside default user dirs> --out=<abs json path>
 ## Writes only below --scratch and to --out. Exit code 0 only if every check passed.
@@ -43,8 +44,14 @@ func _initialize() -> void:
 	t06()
 	t07()
 	t08()
+	r02_catchup()
+	r04_ids()
+	r05_literals()
 	if scratch != "":
 		t09(scratch)
+		r01_links(scratch)
+		r03_versions(scratch)
+		r06_seq(scratch)
 	else:
 		cur = "T-09"
 		ok("scratch dir given", false, "T-09 needs ++ --scratch=<abs>")
@@ -623,3 +630,508 @@ func t09(scratch: String) -> void:
 	var bad_sha := good.duplicate()
 	bad_sha[bad_sha.size() - 5] = 48 if bad_sha[bad_sha.size() - 5] != 48 else 49
 	eq("codec rejects wrong envelope sha", Codec.decode(cat, bad_sha)["kind"], "invalid")
+
+
+# ---------------------------------------------------------------- review regressions F03-01..06
+const A0 := 1760000000000  # a wall-clock anchor in ms
+const H_MS := 3600000
+const MAX := 9007199254740991  # 2^53 - 1, same value as Dec.MAX_JSON_INT
+
+
+func write_bytes(path: String, b: PackedByteArray) -> void:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	f.store_buffer(b)
+	f.close()
+
+
+## Valid new-world envelope with the given seq.
+func gen_bytes(seq: int) -> PackedByteArray:
+	var w := World.new_world(cat, 0)
+	w["seq"] = seq
+	return Codec.envelope_bytes(w)
+
+
+func env_of_text(txt: String) -> PackedByteArray:
+	return JSON.stringify({"payload": txt, "sha256": txt.sha256_text()}, "", true).to_utf8_buffer()
+
+
+func decodes_to(w: Dictionary) -> bool:
+	var d := Codec.decode(cat, Codec.envelope_bytes(w))
+	return d["kind"] == "valid" and Codec.payload_text(d["world"]) == Codec.payload_text(w)
+
+
+## Copy of src with changes applied. Keys "c.<k>" / "r.<k>" address catchup / last_report;
+## the value "<erase>" removes the key.
+func mutate(src: Dictionary, ch: Dictionary) -> Dictionary:
+	var x: Dictionary = src.duplicate(true)
+	for k in ch:
+		var key: String = k
+		var tgt: Dictionary = x
+		if key.begins_with("c."):
+			tgt = x["catchup"]
+			key = key.substr(2)
+		elif key.begins_with("r."):
+			tgt = x["last_report"]
+			key = key.substr(2)
+		if typeof(ch[k]) == TYPE_STRING and ch[k] == "<erase>":
+			tgt.erase(key)
+		else:
+			tgt[key] = ch[k]
+	return x
+
+
+func job_rec(job: int, start_t: int, credit_ms: int, trunc_ms: int, rep_ticks: int) -> Dictionary:
+	return {"job": job, "start_t": start_t, "target_t": start_t + credit_ms / 1000, "start_anchor_ms": A0,
+		"trunc_ms": trunc_ms, "credit_ms": credit_ms, "wall0_ms": A0 + credit_ms + trunc_ms, "rep_ticks": rep_ticks,
+		"rep_coins_uC": "-1500000", "rep_rp_uRP": "250000", "rep_repairs": 0, "rep_first_aid": 0, "rep_heat_broken": 0}
+
+
+func report_rec(job: int, ticks: int, dropped: int) -> Dictionary:
+	return {"job": job, "ticks": ticks, "dropped_ticks": dropped, "credit_ms": (ticks + dropped) * 1000, "trunc_ms": 0,
+		"bankrupt": 1 if dropped > 0 else 0, "coins_uC": "123000000", "rp_uRP": "0", "repairs": 0, "first_aid": 0,
+		"heat_broken": 0}
+
+
+## World with job 1 running from t=0 (anchor A0) and t committed ticks done.
+func cu_job(credit_ms: int, trunc_ms: int, t: int) -> Dictionary:
+	var w := World.new_world(cat, A0)
+	w["next_job"] = 2
+	w["t"] = t
+	w["catchup"] = job_rec(1, 0, credit_ms, trunc_ms, t)
+	w["wall_consumed_ms"] = A0 + trunc_ms + t * 1000
+	return w
+
+
+## World after job 1 finished (dropped > 0: bankrupt during catch-up).
+func cu_report(ticks: int, dropped: int) -> Dictionary:
+	var w := World.new_world(cat, A0)
+	w["next_job"] = 2
+	w["t"] = ticks
+	w["wall_consumed_ms"] = A0 + (ticks + dropped) * 1000
+	w["last_report"] = report_rec(1, ticks, dropped)
+	if dropped > 0:
+		w["bankrupt"] = 1
+	return w
+
+
+# F03-02: FT-02 v1.0.2 §10.1 catch-up load list (mirrors problems() and the IR-03 table of
+# docs/ft02/ft02_r2_anchor_model.py with the schema-1 key names).
+func r02_catchup() -> void:
+	cur = "F03-02"
+	eq("cap_s from researched: 28800 / T3-02 57600 / T5-02 86400 / both 86400",
+		[World.cap_s(cat, ["T1-00"]), World.cap_s(cat, ["T1-00", "T3-02"]), World.cap_s(cat, ["T1-00", "T5-02"]),
+			World.cap_s(cat, ["T1-00", "T3-02", "T5-02"])], [28800, 57600, 86400, 86400])
+	var mid := cu_job(3 * H_MS, 0, 3600)
+	var done := cu_report(10800, 0)
+	var brk := cu_report(5000, 5800)
+	var cap2 := cu_job(57600000, 0, 0)
+	cap2["researched"].append("T3-02")
+	var cap3 := cu_job(86400000, 0, 0)
+	cap3["researched"].append("T5-02")
+	var both := cu_job(3 * H_MS, 0, 3600)
+	both["next_job"] = 3
+	both["catchup"]["job"] = 2
+	both["last_report"] = report_rec(1, 10800, 0)
+	var controls := {
+		"C0 (t = start_t, rep_ticks 0)": cu_job(3 * H_MS, 0, 0),
+		"mid job t=3600 of 10800": mid,
+		"job at target t=10800": cu_job(3 * H_MS, 0, 10800),
+		"truncated job (credit = cap 28800 s, trunc 5 s)": cu_job(28800000, 5000, 100),
+		"credit 57600 s with T3-02": cap2,
+		"credit 86400 s with T5-02": cap3,
+		"finished job report": done,
+		"bankrupt report (dropped ticks)": brk,
+		"running job 2 + report of job 1": both,
+	}
+	for k in controls:
+		var w: Dictionary = controls[k]
+		var bad := World.validate(cat, w)
+		ok("valid: " + k, bad.is_empty() and decodes_to(w), str(bad))
+	var rep0 := {"rep_coins_uC": "0", "rep_rp_uRP": "0", "rep_repairs": 0, "rep_first_aid": 0, "rep_heat_broken": 0}
+	var rj := {"job": 1, "start_t": 0, "target_t": 86400, "start_anchor_ms": 0, "trunc_ms": 0, "credit_ms": 1000,
+		"wall0_ms": 1000, "rep_ticks": 0}
+	rj.merge(rep0)
+	var w0 := World.new_world(cat, 0)
+	var c999 := job_rec(1, 0, 999, 0, 0)
+	c999["target_t"] = 0
+	# [name, base, changes, wanted problem]
+	var bad_cases := [
+		["review probe: catchup with 4 keys only", w0, {"catchup": {"start_t": 0, "target_t": 86400, "start_anchor_ms": 0, "trunc_ms": 0}}, "catchup keys"],
+		["review probe: 9 keys with rep_coins, next_job 2", w0, {"next_job": 2, "catchup": {"job": 1, "start_t": 0, "target_t": 86400,
+			"start_anchor_ms": 0, "trunc_ms": 0, "credit_ms": 1000, "wall0_ms": 1000, "rep_ticks": 0, "rep_coins": "0"}}, "catchup keys"],
+		["ir03 reviewer_job_target86400_credit1000_next_job2", w0, {"next_job": 2, "catchup": rj}, "catchup target_t - start_t != credit_ms // 1000"],
+		["ir03 reviewer_job_exact_next_job1", w0, {"next_job": 1, "catchup": rj}, "catchup target_t - start_t != credit_ms // 1000"],
+		["ir03 job_credit_over_cap", mid, {"c.credit_ms": 28801000, "c.target_t": 28801, "c.wall0_ms": A0 + 28801000}, "catchup credit_ms not in [1000, cap_ms]"],
+		["ir03 job_zero_tick_credit999", cu_job(3 * H_MS, 0, 0), {"catchup": c999}, "catchup credit_ms not in [1000, cap_ms]"],
+		["ir03 job_c0_gap_mismatch", mid, {"c.wall0_ms": A0 + 3 * H_MS + 5000}, "catchup wall0_ms - start_anchor_ms != credit_ms + trunc_ms"],
+		["ir03 job_trunc_without_full_credit", mid, {"c.trunc_ms": 1000, "c.wall0_ms": A0 + 3 * H_MS + 1000, "wall_consumed_ms": A0 + 3600000 + 1000}, "catchup trunc_ms > 0 but credit_ms != cap_ms"],
+		["ir03 job_rep_ticks_mismatch", mid, {"c.rep_ticks": 7200}, "catchup rep_ticks != t - start_t"],
+		["ir03 job_number_not_next_job_minus_1", mid, {"next_job": 5}, "catchup job != next_job - 1"],
+		["ir03 job_anchor_identity", mid, {"wall_consumed_ms": A0 + 3600000 + 1000}, "catchup anchor identity"],
+		["ir03 job_t_beyond_target", mid, {"t": 10801}, "catchup t not in [start_t, target_t]"],
+		["ir03 job_negative_trunc", mid, {"c.trunc_ms": -1000}, "catchup range trunc_ms"],
+		["ir03 job_float_credit", mid, {"c.credit_ms": 10800000.0}, "catchup range credit_ms"],
+		["ir03 job_bool_rep_ticks", mid, {"c.rep_ticks": true}, "catchup range rep_ticks"],
+		["ir03 job_missing_key_wall0", mid, {"c.wall0_ms": "<erase>"}, "catchup keys"],
+		["ir03 job_extra_key", mid, {"c.extra": 1}, "catchup keys"],
+		["ir03 bankrupt_save_with_job", mid, {"bankrupt": 1}, "bankrupt with catchup"],
+		["ir03 negative_t", w0, {"t": -1}, "int t"],
+		["ir03 report_ticks_plus_dropped_mismatch", done, {"r.ticks": 10799}, "last_report ticks + dropped_ticks != credit_ms // 1000"],
+		["ir03 report_dropped_without_bankrupt", brk, {"r.bankrupt": 0}, "last_report dropped_ticks without bankrupt"],
+		["ir03 report_job_not_below_next_job", done, {"r.job": 2}, "last_report job >= next_job"],
+		["ir03 report_job_not_below_running_job", mid, {"last_report": report_rec(1, 1, 0)}, "last_report job >= running job"],
+		["credit 57600 s without T3-02", cu_job(57600000, 0, 0), {}, "catchup credit_ms not in [1000, cap_ms]"],
+		["catchup not an object", w0, {"catchup": 5}, "catchup keys"],
+		["last_report missing dropped_ticks", done, {"r.dropped_ticks": "<erase>"}, "last_report keys"],
+		["job 0", mid, {"c.job": 0, "next_job": 1}, "catchup range job"],
+		["report credit_ms 999", done, {"r.credit_ms": 999, "r.ticks": 0}, "last_report credit_ms < 1000"],
+		["report bankrupt 2", brk, {"r.bankrupt": 2}, "last_report range bankrupt"],
+		["money sum not canonical (007)", mid, {"c.rep_coins_uC": "007"}, "catchup range rep_coins_uC"],
+		["money sum as JSON number", mid, {"c.rep_coins_uC": 5}, "catchup range rep_coins_uC"],
+		["money sum above 2^62", done, {"r.coins_uC": "4611686018427387905"}, "last_report range coins_uC"],
+		["start_t above 2^53-1", mid, {"c.start_t": MAX + 1}, "catchup range start_t"],
+	]
+	for bc in bad_cases:
+		var x := mutate(bc[1], bc[2])
+		var probs := World.validate(cat, x)
+		# JSON.stringify writes a whole float as an integer literal, so the codec side of the float
+		# case is the literal-text check right after this loop.
+		var kind: String = "n/a" if bc[0] == "ir03 job_float_credit" else Codec.decode(cat, Codec.envelope_bytes(x))["kind"]
+		ok("reject: %s -> %s" % [bc[0], bc[3]], bc[3] in probs and kind in ["invalid", "n/a"], "%s codec=%s" % [str(probs), kind])
+	var mtxt := Codec.payload_text(mid)
+	if ok("mid payload text carries \"credit_ms\":10800000,", mtxt.contains("\"credit_ms\":10800000,"), ""):
+		eq("codec: mid text valid; literal credit_ms 10800000.0 invalid",
+			[Codec.decode(cat, env_of_text(mtxt))["kind"],
+				Codec.decode(cat, env_of_text(mtxt.replace("\"credit_ms\":10800000,", "\"credit_ms\":10800000.0,")))["kind"]],
+			["valid", "invalid"])
+	var two := World.validate(cat, mutate(w0, {"next_job": 1, "catchup": rj}))
+	ok("every violated rule is listed (job number and target both)", "catchup job != next_job - 1" in two
+		and "catchup target_t - start_t != credit_ms // 1000" in two, str(two))
+	ok("money sum at -2^62 accepted", World.validate(cat, mutate(mid, {"c.rep_coins_uC": "-4611686018427387904"})).is_empty(), "")
+
+
+# F03-04: device ids are stored exactly up to the declared bound; no 32-bit wrap.
+func r04_ids() -> void:
+	cur = "F03-04"
+	for id in [2147483647, 2147483648, 4294967296, MAX - 1]:
+		var w := World.new_world(cat, 0)
+		w["devices"].append(World.new_device(cat, id, "G1", "F01", 2, 2, 0))
+		w["next_device_id"] = id + 1
+		var mv := Commands.move(cat, w, id, 2, 2, 0, 2, 3, 0)
+		eq("id %d: valid, occupant exact, overlap names it, move off itself ok" % id,
+			[World.validate(cat, w), Codec.decode(cat, Codec.envelope_bytes(w))["kind"], World.occupant(cat, w, "F01", 2, 2),
+				codes(Commands.placement_reasons(cat, w, "F01", "C1", 2, 2, 0)), mv["ok"], World.occupant(cat, mv["world"], "F01", 2, 3)],
+			[[], "valid", id, ["OCCUPIED:%d" % id], true, id])
+	var w := World.new_world(cat, 0)
+	w["next_device_id"] = MAX - 1
+	var b1 := Commands.build(cat, w, "F01", "C1", 3, 3, 0)
+	eq("build at next_device_id 2^53-2: id 2^53-2, next 2^53-1, valid", [b1["ok"], b1["world"]["devices"][0]["id"] if b1["ok"] else 0,
+		b1["world"]["next_device_id"], World.validate(cat, b1["world"])], [true, MAX - 1, MAX, []])
+	var b2 := Commands.build(cat, b1["world"], "F01", "C1", 5, 5, 0)
+	eq("build at next_device_id 2^53-1: refused ID_EXHAUSTED, world unchanged", [b2["ok"], codes(b2["reasons"]), b2["world"] == b1["world"]],
+		[false, ["ID_EXHAUSTED"], true])
+	eq("next_device_id 2^53 rejected on load", "int next_device_id" in World.validate(cat, mutate(w, {"next_device_id": MAX + 1})), true)
+
+
+# F03-05: JSON integer bound is 2^53 - 1, checked on the literal text (no rounded value accepted).
+func r05_literals() -> void:
+	cur = "F03-05"
+	eq("json_int: 2^53-1 / -(2^53-1) ok; 2^53, float 2^53 rejected",
+		[Dec.json_int(MAX)["ok"], Dec.json_int(-MAX)["ok"], Dec.json_int(MAX + 1)["ok"], Dec.json_int(9007199254740992.0)["ok"]],
+		[true, true, false, false])
+	var w := World.new_world(cat, 0)
+	w["t"] = MAX
+	w["wall_consumed_ms"] = MAX
+	var d := Codec.decode(cat, Codec.envelope_bytes(w))
+	eq("t = wall_consumed_ms = 2^53-1: valid, exact", [d["kind"], d["world"]["t"] if d["kind"] == "valid" else 0,
+		d["world"]["wall_consumed_ms"] if d["kind"] == "valid" else 0], ["valid", MAX, MAX])
+	for v in [MAX + 1, MAX + 2]:
+		w["t"] = v
+		eq("t = %d (above 2^53-1, review probe 2^53+1) rejected" % v, Codec.decode(cat, Codec.envelope_bytes(w))["kind"], "invalid")
+	var txt := Codec.payload_text(World.new_world(cat, 0))
+	if not ok("payload text carries \"t\":0,", txt.contains("\"t\":0,"), ""):
+		return
+	eq("literal t 9007199254740991 accepted", Codec.decode(cat, env_of_text(txt.replace("\"t\":0,", "\"t\":9007199254740991,")))["kind"], "valid")
+	for lit in ["9007199254740992", "9007199254740993", "12345678901234567", "1e3", "1E3", "1.0e2", "1000.0", "0.5", "9007199254740990.6"]:
+		eq("literal t %s rejected" % lit, Codec.decode(cat, env_of_text(txt.replace("\"t\":0,", "\"t\":%s," % lit)))["kind"], "invalid")
+
+
+## Lists one directory without recursing (links appear by name, nothing is opened through them).
+func names_at(dir: String) -> Array:
+	var out: Array = Array(DirAccess.get_files_at(dir)) + Array(DirAccess.get_directories_at(dir))
+	out.sort()
+	return out
+
+
+func is_link_at(p: String) -> bool:
+	var d := DirAccess.open(p.get_base_dir())
+	return d != null and d.is_link(p)
+
+
+func ln_s(src: String, dst: String) -> bool:
+	return OS.execute("/bin/ln", PackedStringArray(["-s", src, dst])) == 0 and is_link_at(dst)
+
+
+# F03-01: links among the game paths are never followed, moved or removed; the root turns read-only.
+func r01_links(scratch: String) -> void:
+	cur = "F03-01"
+	var base := scratch.path_join("links")
+	OS.execute("/bin/rm", PackedStringArray(["-rf", base]))  # rm does not follow links
+	var out := base.path_join("outside")
+	DirAccess.make_dir_recursive_absolute(out.path_join("qdir"))
+	DirAccess.make_dir_recursive_absolute(out.path_join("lockdir"))
+	write_bytes(out.path_join("valid.json"), gen_bytes(1))
+	write_raw(out.path_join("owner.json"), "{\"pid\":1,\"token\":\"x\",\"wall_ms\":0}")
+	var out_snap := snapshot(out)
+	var build := ["F01", "C1", 3, 3, 0]
+
+	# Plain control: same layout without links -> ready, lock held, bad world-2 quarantined in the root.
+	var d := base.path_join("plain")
+	DirAccess.make_dir_recursive_absolute(d)
+	write_bytes(d.path_join("world-1.json"), gen_bytes(1))
+	write_raw(d.path_join("world-2.json"), "{}")
+	var s = start_session(d)
+	eq("plain paths: ready, lock held, bad world-2 quarantined inside the root",
+		[s.state, s.store.locked, s.store.ro_reason, s.world.get("seq"), Array(DirAccess.get_files_at(d.path_join("quarantine"))).size()],
+		["ready", true, "", 1, 1])
+	s.shutdown()
+
+	# File link as the only generation (review probe root_file_link).
+	d = base.path_join("file-link")
+	DirAccess.make_dir_recursive_absolute(d)
+	ok("setup: world-1.json -> outside valid file", ln_s(out.path_join("valid.json"), d.path_join("world-1.json")))
+	s = start_session(d)
+	var r: Dictionary = s.submit("build", build)
+	eq("file link: not followed (nothing loaded), no lock, blocked with link notice, command refused",
+		[s.state, s.store.locked, s.world.is_empty(), s.message.contains("链接（world-1.json）"), s.lock_conflict, codes(r["reasons"])],
+		["blocked", false, true, true, false, ["READ_ONLY"]])
+	s.shutdown()
+	eq("file link: root holds only the link, link kept, outside untouched",
+		[names_at(d), is_link_at(d.path_join("world-1.json")), snapshot(out) == out_snap], [["world-1.json"], true, true])
+
+	# File link beside a plain valid generation.
+	d = base.path_join("file-link-beside")
+	DirAccess.make_dir_recursive_absolute(d)
+	write_bytes(d.path_join("world-1.json"), gen_bytes(1))
+	var w1sha := FileAccess.get_sha256(d.path_join("world-1.json"))
+	ok("setup: world-2.json -> outside valid file", ln_s(out.path_join("valid.json"), d.path_join("world-2.json")))
+	s = start_session(d)
+	r = s.submit("build", build)
+	eq("link beside plain world-1: world-1 loaded read-only with link notice, no takeover offered, command refused",
+		[s.state, s.world.get("seq"), s.store.locked, s.message.contains("world-2.json"), s.lock_conflict, codes(r["reasons"])],
+		["readonly", 1, false, true, false, ["READ_ONLY"]])
+	s.shutdown()
+	eq("link beside: nothing written, world-1 unchanged, link kept, outside untouched",
+		[names_at(d), FileAccess.get_sha256(d.path_join("world-1.json")) == w1sha, is_link_at(d.path_join("world-2.json")), snapshot(out) == out_snap],
+		[["world-1.json", "world-2.json"], true, true, true])
+
+	# quarantine/ is a link to an outside dir (review probe quarantine_dir_link).
+	d = base.path_join("quarantine-link")
+	DirAccess.make_dir_recursive_absolute(d)
+	write_bytes(d.path_join("world-1.json"), gen_bytes(1))
+	write_raw(d.path_join("world-2.json"), "{}")
+	var w2sha := FileAccess.get_sha256(d.path_join("world-2.json"))
+	ok("setup: quarantine -> outside dir", ln_s(out.path_join("qdir"), d.path_join("quarantine")))
+	s = start_session(d)
+	eq("quarantine/ link: bad world-2 not moved, world-1 loaded read-only with link notice",
+		[s.state, s.world.get("seq"), s.store.locked, s.message.contains("quarantine")], ["readonly", 1, false, true])
+	s.shutdown()
+	eq("quarantine/ link: world-2 still in the root unchanged, outside dir still empty",
+		[names_at(d), FileAccess.get_sha256(d.path_join("world-2.json")) == w2sha, Array(DirAccess.get_files_at(out.path_join("qdir"))), snapshot(out) == out_snap],
+		[["quarantine", "world-1.json", "world-2.json"], true, [], true])
+
+	# A link inside a plain quarantine/.
+	d = base.path_join("quarantine-entry-link")
+	DirAccess.make_dir_recursive_absolute(d.path_join("quarantine"))
+	write_bytes(d.path_join("world-1.json"), gen_bytes(1))
+	write_raw(d.path_join("world-2.json"), "{}")
+	ok("setup: quarantine/world-5.json.q-1-0 -> outside file", ln_s(out.path_join("valid.json"), d.path_join("quarantine/world-5.json.q-1-0")))
+	s = start_session(d)
+	eq("link inside quarantine/: read-only, world-2 not moved",
+		[s.state, s.message.contains("quarantine/world-5.json.q-1-0"), names_at(d), names_at(d.path_join("quarantine"))],
+		["readonly", true, ["quarantine", "world-1.json", "world-2.json"], ["world-5.json.q-1-0"]])
+	s.shutdown()
+
+	# writer.lock is a link to an outside dir: no lock through it, takeover refused.
+	d = base.path_join("lock-link")
+	DirAccess.make_dir_recursive_absolute(d)
+	write_bytes(d.path_join("world-1.json"), gen_bytes(1))
+	ok("setup: writer.lock -> outside dir", ln_s(out.path_join("lockdir"), d.path_join("writer.lock")))
+	s = start_session(d)
+	var tk: bool = s.store.takeover()
+	s.takeover(PackedStringArray(["--verification-dir=" + d]))
+	eq("writer.lock link: read-only, no takeover offered, store takeover refused, still read-only",
+		[s.state, s.lock_conflict, tk, s.store.locked, s.message.contains("writer.lock")], ["readonly", false, false, false, true])
+	s.shutdown()
+	eq("writer.lock link: link kept, nothing written into the outside dir",
+		[names_at(d), is_link_at(d.path_join("writer.lock")), Array(DirAccess.get_files_at(out.path_join("lockdir"))), snapshot(out) == out_snap],
+		[["world-1.json", "writer.lock"], true, [], true])
+
+	# writer.lock/owner.json is a link.
+	d = base.path_join("owner-link")
+	DirAccess.make_dir_recursive_absolute(d.path_join("writer.lock"))
+	write_bytes(d.path_join("world-1.json"), gen_bytes(1))
+	ok("setup: writer.lock/owner.json -> outside file", ln_s(out.path_join("owner.json"), d.path_join("writer.lock/owner.json")))
+	s = start_session(d)
+	tk = s.store.takeover()
+	eq("owner.json link: read-only, no takeover offered, takeover refused", [s.state, s.lock_conflict, tk], ["readonly", false, false])
+	s.shutdown()
+	eq("owner.json link: link kept, outside owner untouched", [is_link_at(d.path_join("writer.lock/owner.json")), snapshot(out) == out_snap], [true, true])
+
+	# .pending is a link.
+	d = base.path_join("pending-link")
+	DirAccess.make_dir_recursive_absolute(d)
+	write_bytes(d.path_join("world-1.json"), gen_bytes(1))
+	ok("setup: world-2.json.pending -> outside file", ln_s(out.path_join("valid.json"), d.path_join("world-2.json.pending")))
+	s = start_session(d)
+	r = s.submit("build", build)
+	eq("pending link: read-only, command refused", [s.state, s.message.contains("world-2.json.pending"), codes(r["reasons"])], ["readonly", true, ["READ_ONLY"]])
+	s.shutdown()
+	eq("pending link: nothing written, outside untouched", [names_at(d), snapshot(out) == out_snap], [["world-1.json", "world-2.json.pending"], true])
+
+	# Dangling link.
+	d = base.path_join("dangling")
+	DirAccess.make_dir_recursive_absolute(d)
+	write_bytes(d.path_join("world-1.json"), gen_bytes(1))
+	ok("setup: world-3.json -> missing outside path", ln_s(out.path_join("missing.json"), d.path_join("world-3.json")))
+	s = start_session(d)
+	eq("dangling link: read-only, link target not created", [s.state, FileAccess.file_exists(out.path_join("missing.json"))], ["readonly", false])
+	s.shutdown()
+
+	# A link that appears at the commit target after open: not written through, session read-only.
+	d = base.path_join("commit-target")
+	DirAccess.make_dir_recursive_absolute(d)
+	s = start_session(d)
+	var ready_first: bool = s.state == "ready" and s.world.get("seq") == 1
+	ok("setup: world-2.json -> outside file after open", ln_s(out.path_join("valid.json"), d.path_join("world-2.json")))
+	r = s.submit("build", build)
+	var r2: Dictionary = s.submit("build", ["F01", "C1", 6, 6, 0])
+	var c1: Array = codes(r["reasons"])
+	eq("link at commit target: save refused, session read-only, world unchanged, next command refused",
+		[ready_first, r["ok"], c1.size() == 1 and String(c1[0]).begins_with("SAVE_FAILED"), s.state, s.world["seq"], s.world["devices"].size(), codes(r2["reasons"])],
+		[true, false, true, "readonly", 1, 0, ["READ_ONLY"]])
+	eq("link at commit target: no pending, own lock released, link kept, outside untouched",
+		[names_at(d), is_link_at(d.path_join("world-2.json")), snapshot(out) == out_snap], [["world-1.json", "world-2.json"], true, true])
+	s.shutdown()
+
+	# Cleanup meets a link: the commit stands, the link is not removed, the root turns read-only.
+	d = base.path_join("cleanup")
+	DirAccess.make_dir_recursive_absolute(d)
+	s = start_session(d)
+	s.submit("build", ["F01", "G1", 2, 2, 0])
+	s.submit("build", ["F01", "C1", 3, 3, 0])
+	var three: bool = s.world.get("seq") == 3 and s.state == "ready"
+	DirAccess.remove_absolute(d.path_join("world-1.json"))
+	ok("setup: world-1.json replaced by a link before the 4th commit", ln_s(out.path_join("valid.json"), d.path_join("world-1.json")))
+	r = s.submit("build", ["F01", "N2", 6, 2, 0])
+	r2 = s.submit("build", ["F01", "C1", 9, 9, 0])
+	eq("cleanup meets link: commit 4 stands, session read-only with link notice, next command refused",
+		[three, r["ok"], s.world["seq"], s.state, s.message.contains("world-1.json"), codes(r2["reasons"])],
+		[true, true, 4, "readonly", true, ["READ_ONLY"]])
+	s.shutdown()
+	eq("cleanup meets link: link kept, generations 2..4 kept, lock released, outside untouched",
+		[names_at(d), is_link_at(d.path_join("world-1.json")), snapshot(out) == out_snap],
+		[["world-1.json", "world-2.json", "world-3.json", "world-4.json"], true, true])
+
+
+# F03-03: a newer schema or other rules/content is classified before any schema-1 number rule.
+func r03_versions(scratch: String) -> void:
+	cur = "F03-03"
+	var cases := [
+		["future schema 2 with a fraction (review probe)", {"seq": 2, "schema": 2, "new_ratio": 0.5}, "future", "blocked"],
+		["future schema 2 without schema-1 keys", {"seq": 2, "schema": 2, "fields": "<erase>", "researched": "<erase>", "t": 0.25}, "future", "blocked"],
+		["other rules with a fraction", {"seq": 2, "rules": "formal-f1-rules-2", "new_ratio": 0.5}, "mismatch", "blocked"],
+		["other content with a fraction", {"seq": 2, "content": "formal-f1-content-9.9.9", "t": 1.5}, "mismatch", "blocked"],
+		["other catalog_sha256 with a big number", {"seq": 2, "catalog_sha256": "0".repeat(64), "t": 1.0e17}, "mismatch", "blocked"],
+	]
+	var i := 0
+	for c in cases:
+		i += 1
+		var d := fresh(scratch, "version-%d" % i)
+		write_bytes(d.path_join("world-1.json"), gen_bytes(1))
+		var fw := mutate(World.new_world(cat, 0), c[1])
+		var fb := Codec.envelope_bytes(fw)
+		var kind: String = Codec.decode(cat, fb)["kind"]
+		write_bytes(d.path_join("world-2.json"), fb)
+		var snap := snapshot(d)
+		var s = start_session(d)
+		var r: Dictionary = s.submit("build", ["F01", "C1", 3, 3, 0])
+		s.shutdown()
+		eq("%s: codec %s; session %s, build refused, no quarantine, no new generation, files untouched" % [c[0], c[2], c[3]],
+			[kind, s.state, codes(r["reasons"]), files_of(d), snapshot(d) == snap],
+			[c[2], c[3], ["READ_ONLY"], ["world-1.json", "world-2.json"], true])
+	var w := World.new_world(cat, 0)
+	for sv in [1.5, "2", 0, true]:
+		eq("schema %s (%s) is invalid, not future" % [str(sv), type_string(typeof(sv))],
+			Codec.decode(cat, Codec.envelope_bytes(mutate(w, {"schema": sv})))["kind"], "invalid")
+
+
+# F03-06: file-name seq range equals the codec's (1..2^53-1); a high generation loads, an
+# exhausted or over-bound root never silently becomes a new save.
+func r06_seq(scratch: String) -> void:
+	cur = "F03-06"
+	eq("name_seq: 16 digits, 2^53-1, 2^53, 17 digits, leading zero, pending suffix",
+		[WorldStore.name_seq("world-1000000000000000.json"), WorldStore.name_seq("world-9007199254740991.json"),
+			WorldStore.name_seq("world-9007199254740992.json"), WorldStore.name_seq("world-10000000000000000.json"),
+			WorldStore.name_seq("world-01.json"), WorldStore.name_seq("world-7.json.pending")],
+		[1000000000000000, MAX, -1, -1, -1, 7])
+
+	# 16-digit generation (review probe sixteen_digit_generation).
+	var d := fresh(scratch, "seq16")
+	var p16 := d.path_join("world-1000000000000000.json")
+	write_bytes(p16, gen_bytes(1000000000000000))
+	var sha16 := FileAccess.get_sha256(p16)
+	var s = start_session(d)
+	eq("16-digit generation loads (not a new save)", [s.state, s.message, s.world.get("seq"), s.store.seq_hw],
+		["ready", "已加载存档", 1000000000000000, 1000000000000000])
+	var r: Dictionary = s.submit("build", ["F01", "C1", 3, 3, 0])
+	eq("next commit is seq 1000000000000001; original unchanged",
+		[r["ok"], s.world["seq"], files_of(d), FileAccess.get_sha256(p16) == sha16],
+		[true, 1000000000000001, ["world-1000000000000000.json", "world-1000000000000001.json", "writer.lock/owner.json"], true])
+	s.shutdown()
+
+	# Generation at the bound: loads read-only, nothing written.
+	d = fresh(scratch, "seq-max")
+	write_bytes(d.path_join("world-9007199254740991.json"), gen_bytes(MAX))
+	var snap := snapshot(d)
+	s = start_session(d)
+	r = s.submit("build", ["F01", "C1", 3, 3, 0])
+	eq("seq 2^53-1: loaded read-only (seq exhausted), no takeover offered, command refused",
+		[s.state, s.world.get("seq"), s.store.locked, s.lock_conflict, s.message.contains("上限"), codes(r["reasons"])],
+		["readonly", MAX, false, false, true, ["READ_ONLY"]])
+	s.shutdown()
+	eq("seq 2^53-1: files untouched", snapshot(d) == snap, true)
+
+	# Commit reaching the bound: it stands, then the session is read-only.
+	d = fresh(scratch, "seq-max-1")
+	write_bytes(d.path_join("world-9007199254740990.json"), gen_bytes(MAX - 1))
+	s = start_session(d)
+	var st0: String = s.state
+	r = s.submit("build", ["F01", "C1", 3, 3, 0])
+	var r2: Dictionary = s.submit("build", ["F01", "C1", 6, 6, 0])
+	eq("commit of seq 2^53-1 stands, then read-only and refused",
+		[st0, r["ok"], s.world["seq"], s.state, s.message.contains("上限"), codes(r2["reasons"])],
+		["ready", true, MAX, "readonly", true, ["READ_ONLY"]])
+	s.shutdown()
+	eq("seq bound: lock released, both generations kept", files_of(d), ["world-9007199254740990.json", "world-9007199254740991.json"])
+
+	# Over-bound names: never read, never a silent new save.
+	d = fresh(scratch, "seq-over-only")
+	write_bytes(d.path_join("world-10000000000000000.json"), gen_bytes(1))
+	snap = snapshot(d)
+	s = start_session(d)
+	var note_ok := false
+	for n in s.notes:
+		note_ok = note_ok or String(n).begins_with("world-10000000000000000.json：编号超出上限")
+	eq("17-digit name only: blocked (no new save), over-bound note, files untouched",
+		[s.state, s.world.is_empty(), note_ok, snapshot(d) == snap], ["blocked", true, true, true])
+	s.shutdown()
+	d = fresh(scratch, "seq-over-beside")
+	write_bytes(d.path_join("world-1.json"), gen_bytes(1))
+	write_raw(d.path_join("world-9007199254740992.json"), "{}")
+	snap = snapshot(d)
+	s = start_session(d)
+	r = s.submit("build", ["F01", "C1", 3, 3, 0])
+	eq("2^53 name beside world-1: world-1 loaded read-only, command refused, files untouched",
+		[s.state, s.world.get("seq"), codes(r["reasons"]), snapshot(d) == snap], ["readonly", 1, ["READ_ONLY"], true])
+	s.shutdown()

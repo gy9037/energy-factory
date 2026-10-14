@@ -58,19 +58,25 @@ static func decode(cat, bytes: PackedByteArray) -> Dictionary:
 		return _res("demo", "旧 demo 存档")
 	if raw.get("format") != World.FORMAT:
 		return _res("invalid", "format 不符")
+	# Minimal identity first (FT-02 §1.2): a newer schema or other rules/content is classified
+	# before any schema-1 rule runs, because a newer payload may legitimately break them.
+	var sch := Dec.json_int(raw.get("schema"))
+	if not sch["ok"]:
+		return _res("invalid", "schema 不是整数")
+	if sch["v"] > World.SCHEMA:
+		return _res("future", "存档来自更新版本（schema %d）" % sch["v"])
+	if sch["v"] != World.SCHEMA:
+		return _res("invalid", "schema 不符")
+	if raw.get("rules") != World.RULES or raw.get("content") != Catalog.CONTENT_ID \
+			or raw.get("catalog_sha256") != cat.catalog_sha256:
+		return _res("mismatch", "规则或内容版本不符")
+	var lit := _bad_number_literal(txt)
+	if lit != "":
+		return _res("invalid", "数值不是范围内的整数：" + lit)
 	var conv := _ints(raw)
 	if not conv["ok"]:
 		return _res("invalid", "数值不是整数：" + conv["at"])
 	var p: Dictionary = conv["v"]
-	if typeof(p.get("schema")) != TYPE_INT:
-		return _res("invalid", "schema 不是整数")
-	if p["schema"] > World.SCHEMA:
-		return _res("future", "存档来自更新版本（schema %d）" % p["schema"])
-	if p["schema"] != World.SCHEMA:
-		return _res("invalid", "schema 不符")
-	if p.get("rules") != World.RULES or p.get("content") != Catalog.CONTENT_ID \
-			or p.get("catalog_sha256") != cat.catalog_sha256:
-		return _res("mismatch", "规则或内容版本不符")
 	var keys: Array = p.keys()
 	keys.sort()
 	if keys != WORLD_KEYS:
@@ -110,7 +116,26 @@ static func _res(kind: String, err: String) -> Dictionary:
 	return {"kind": kind, "world": null, "error": err}
 
 
-## JSON numbers arrive as float: every number must be an integer within ±2^53 (K-04, K-19).
+## Schema 1 writes every number as a plain integer literal. The parser turns numbers into floats,
+## which would silently round e.g. 9007199254740990.6 or 9007199254740993, so the literals are
+## checked on the text: no fraction, exponent or leading zero, |v| <= 2^53 - 1 (K-04, §10.1 item 1).
+## Returns the first offending literal, or "".
+static func _bad_number_literal(txt: String) -> String:
+	var strings := RegEx.create_from_string("\"(?:[^\"\\\\]++|\\\\.)*+\"")
+	var numbers := RegEx.create_from_string("-?[0-9][-+.eE0-9]*")
+	for m in numbers.search_all(strings.sub(txt, "\"\"", true)):
+		var tok := m.get_string()
+		var digits := tok.trim_prefix("-")
+		var ok := digits.length() <= 16 and (digits == "0" or not digits.begins_with("0"))
+		for ch in digits:
+			if ch < "0" or ch > "9":
+				ok = false
+		if not ok or digits.to_int() > Dec.MAX_JSON_INT:
+			return tok
+	return ""
+
+
+## JSON numbers arrive as float: every number must be an integer within ±(2^53 - 1) (K-04, K-19).
 static func _ints(v, at: String = "$") -> Dictionary:
 	match typeof(v):
 		TYPE_FLOAT, TYPE_INT:

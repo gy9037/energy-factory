@@ -4,7 +4,9 @@ extends RefCounted
 ## exactly through str(to_int()) (rejects "+5", "007", "-0", overflow wrap, "12a").
 
 const UC_PER_C := 1000000
-const MAX_JSON_INT := 9007199254740992  # 2^53
+## Largest JSON-safe integer, 2^53 - 1 (FT-02 §10.1 item 1). Every saved JSON number, the
+## generation seq and device ids share this bound.
+const MAX_JSON_INT := 9007199254740991
 
 
 static func parse(s) -> Dictionary:
@@ -23,7 +25,8 @@ static func fmt(v: int) -> String:
 	return str(v)
 
 
-## JSON numbers arrive as float. Accept only integer-valued values within ±2^53, and ints.
+## JSON numbers arrive as float. Accept only integer-valued values within ±(2^53 - 1), and ints.
+## A literal above the bound parses to a float >= 2^53 (round to nearest), so it is rejected here.
 static func json_int(v) -> Dictionary:
 	if typeof(v) == TYPE_INT:
 		return {"ok": absi(v) <= MAX_JSON_INT, "v": v}
