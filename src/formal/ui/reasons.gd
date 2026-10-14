@@ -1,0 +1,48 @@
+extends RefCounted
+## Chinese text for command reason codes (FT-03 checklist §8). Every reason is shown, not only the first.
+
+static func text(cat, r: Dictionary) -> String:
+	var a = r.get("arg")
+	match r["code"]:
+		"OUT_OF_FIELD":
+			return "超出场地边界"
+		"TERRAIN":
+			return "压到岩石等地形（永久不可建）"
+		"UNPURCHASED":
+			return "压到未购土地 %s，需先购买该扩建段" % a
+		"OCCUPIED":
+			return "与已有设备 #%d 重叠" % a
+		"TECH_MISSING":
+			var nm: String = cat.nodes[a]["name"] if cat.nodes.has(a) else ""
+			return "科技未解锁：%s %s" % [a, nm]
+		"FIELD_DISABLED":
+			return "场地未启用"
+		"COINS_SHORT":
+			return "金币不足，还差 %d C" % a
+		"STALE":
+			return "设备位置已变化，操作未执行，请重试"
+		"NOT_FOUND":
+			return "设备已不存在"
+		"NO_CHANGE":
+			return "位置和朝向都没有变化"
+		"PREREQ_MISSING":
+			return "需先购买 %s" % a
+		"ALREADY_BOUGHT":
+			return "%s 已购买" % a
+		"SAVE_FAILED":
+			return "保存失败：%s" % a
+		"HALTED":
+			return "保存故障中，所有操作已暂停，请先重试保存"
+		"READ_ONLY":
+			return "当前只读，不能修改"
+		"INVARIANT":
+			return "内部校验失败：%s" % a
+		_:
+			return "%s %s" % [r["code"], "" if a == null else str(a)]
+
+
+static func join(cat, reasons: Array, sep: String = "；") -> String:
+	var parts: PackedStringArray = []
+	for r in reasons:
+		parts.append(text(cat, r))
+	return sep.join(parts)
