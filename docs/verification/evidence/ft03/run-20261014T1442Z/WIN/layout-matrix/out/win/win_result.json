@@ -1,0 +1,2813 @@
+{
+ "driver": "drivers/ft03_win.gd",
+ "tier": "T2: exported pck + editor engine 4.7.2, one real window; synthetic input via Viewport.push_input (R-18: not real mouse)",
+ "dry_headless": false,
+ "checks": 243,
+ "failures": 0,
+ "elapsed_ms": 6226,
+ "env": {
+  "engine": "4.7.2-stable (official)",
+  "adapter": "Apple M1 Max",
+  "adapter_vendor": "Apple",
+  "api": "4.1 Metal - 89.4",
+  "rendering_method": "gl_compatibility",
+  "user_args": [
+   "--verification-dir=/private/tmp/ft03-run-20261014T1442Z/WIN/layout-matrix/save"
+  ],
+  "screens": [
+   {
+    "index": 0,
+    "size": [
+     1720,
+     1440
+    ],
+    "usable": [
+     0,
+     25,
+     1720,
+     1346
+    ],
+    "scale": 1.0,
+    "dpi": 96
+   }
+  ],
+  "primary_screen": 0,
+  "window_screen": 0,
+  "window_at_start": {
+   "size": [
+    1280,
+    720
+   ],
+   "pos": [
+    220,
+    338
+   ],
+   "root": [
+    1280,
+    720
+   ]
+  },
+  "os_mouse_at_start": [
+   757,
+   1044
+  ],
+  "save_sha256_start": "1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892",
+  "save_sha256_end": "1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892",
+  "vdir_files_at_end": [
+   "godot.log",
+   "world-1.json"
+  ]
+ },
+ "cells": {
+  "1280x720@100": {
+   "window": {
+    "requested": [
+     1280,
+     720
+    ],
+    "os_window_size": [
+     1280,
+     720
+    ],
+    "root_size": [
+     1280,
+     720
+    ],
+    "os_window_pos": [
+     220,
+     338
+    ],
+    "visible_rect": [
+     0.0,
+     0.0,
+     1280.0,
+     720.0
+    ],
+    "screen": 0,
+    "os_mouse": [
+     757,
+     1044
+    ]
+   },
+   "args": [
+    "--verification-dir=/private/tmp/ft03-run-20261014T1442Z/WIN/layout-matrix/save",
+    "--ui-scale=100"
+   ],
+   "session": {
+    "state": "ready",
+    "message": "已加载存档",
+    "root_mode": "verification",
+    "ui_scale": 1.0
+   },
+   "view": {
+    "global_pos": [
+     210,
+     32
+    ],
+    "size": [
+     820.0,
+     665.0
+    ],
+    "hdr": [
+     30,
+     22,
+     13
+    ],
+    "map_rect": [
+     30,
+     22,
+     790,
+     643
+    ]
+   },
+   "initial_view": {
+    "zoom": 100,
+    "origin": [
+     -151,
+     -89
+    ],
+    "land_centre": [
+     425.0,
+     343.0
+    ],
+    "map_centre": [
+     425.0,
+     343.5
+    ],
+    "clamp_held": []
+   },
+   "header_px": {
+    "cols": 8,
+    "rows": 8,
+    "col_max_px": 0.725184715303953,
+    "row_max_px": 0.775775658965614,
+    "col_worst": "E",
+    "row_worst": "4",
+    "no_ink": []
+   },
+   "land_px": {
+    "cells": 24,
+    "bad": 0
+   },
+   "hover": {
+    "points": 529,
+    "none_points": 45,
+    "bad": 0,
+    "label_bad": 0
+   },
+   "clicks": {
+    "devices": 8,
+    "bad": 0,
+    "empty_cell": "D3"
+   },
+   "zoom": {
+    "point": [
+     346.0,
+     375.100006103516
+    ],
+    "zoom_before": 100,
+    "zoom_after": 125,
+    "origin_before": [
+     -151,
+     -89
+    ],
+    "origin_after": [
+     -275,
+     -205
+    ],
+    "pivot_err_px": [
+     0.25,
+     0.024993896484375
+    ],
+    "clamped": false
+   },
+   "pan": {
+    "drag": [
+     -211.0,
+     -133.0
+    ],
+    "origin_before": [
+     -275,
+     -205
+    ],
+    "origin_after": [
+     -486,
+     -338
+    ]
+   },
+   "edge": {
+    "origin": [
+     150,
+     112
+    ],
+    "want": [
+     150,
+     112
+    ]
+   },
+   "back": {
+    "origin": [
+     -151,
+     -89
+    ]
+   },
+   "move": {
+    "device": "#1 G1",
+    "from": "C3",
+    "to_anchor": "E3",
+    "held_ms": 453,
+    "preview_ok": false,
+    "panel_title": "移动 #1 G1"
+   },
+   "real_os_input_events": {}
+  },
+  "1280x720@125": {
+   "window": {
+    "requested": [
+     1280,
+     720
+    ],
+    "os_window_size": [
+     1280,
+     720
+    ],
+    "root_size": [
+     1280,
+     720
+    ],
+    "os_window_pos": [
+     220,
+     338
+    ],
+    "visible_rect": [
+     0.0,
+     0.0,
+     1280.0,
+     720.0
+    ],
+    "screen": 0,
+    "os_mouse": [
+     757,
+     1044
+    ]
+   },
+   "args": [
+    "--verification-dir=/private/tmp/ft03-run-20261014T1442Z/WIN/layout-matrix/save",
+    "--ui-scale=125"
+   ],
+   "session": {
+    "state": "ready",
+    "message": "已加载存档",
+    "root_mode": "verification",
+    "ui_scale": 1.25
+   },
+   "view": {
+    "global_pos": [
+     263,
+     70
+    ],
+    "size": [
+     704.0,
+     622.0
+    ],
+    "hdr": [
+     38,
+     28,
+     16
+    ],
+    "map_rect": [
+     38,
+     28,
+     666,
+     594
+    ]
+   },
+   "initial_view": {
+    "zoom": 100,
+    "origin": [
+     -205,
+     -107
+    ],
+    "land_centre": [
+     371.0,
+     325.0
+    ],
+    "map_centre": [
+     371.0,
+     325.0
+    ],
+    "clamp_held": []
+   },
+   "header_px": {
+    "cols": 6,
+    "rows": 8,
+    "col_max_px": 0.433877614065523,
+    "row_max_px": 1.39623691824369,
+    "col_worst": "I",
+    "row_worst": "6",
+    "no_ink": []
+   },
+   "land_px": {
+    "cells": 18,
+    "bad": 0
+   },
+   "hover": {
+    "points": 418,
+    "none_points": 40,
+    "bad": 0,
+    "label_bad": 0
+   },
+   "clicks": {
+    "devices": 7,
+    "bad": 0,
+    "empty_cell": "D3"
+   },
+   "zoom": {
+    "point": [
+     304.399993896484,
+     354.149993896484
+    ],
+    "zoom_before": 100,
+    "zoom_after": 125,
+    "origin_before": [
+     -205,
+     -108
+    ],
+    "origin_after": [
+     -332,
+     -224
+    ],
+    "pivot_err_px": [
+     0.350006103515625,
+     -0.462493896484375
+    ],
+    "clamped": false
+   },
+   "pan": {
+    "drag": [
+     -211.0,
+     -133.0
+    ],
+    "origin_before": [
+     -332,
+     -224
+    ],
+    "origin_after": [
+     -543,
+     -357
+    ]
+   },
+   "edge": {
+    "origin": [
+     158,
+     118
+    ],
+    "want": [
+     158,
+     118
+    ]
+   },
+   "back": {
+    "origin": [
+     -205,
+     -108
+    ]
+   },
+   "move": {
+    "device": "#2 C1",
+    "from": "D4",
+    "to_anchor": "F4",
+    "held_ms": 453,
+    "preview_ok": false,
+    "panel_title": "移动 #2 C1"
+   },
+   "real_os_input_events": {}
+  },
+  "1280x720@150": {
+   "window": {
+    "requested": [
+     1280,
+     720
+    ],
+    "os_window_size": [
+     1280,
+     720
+    ],
+    "root_size": [
+     1280,
+     720
+    ],
+    "os_window_pos": [
+     220,
+     338
+    ],
+    "visible_rect": [
+     0.0,
+     0.0,
+     1280.0,
+     720.0
+    ],
+    "screen": 0,
+    "os_mouse": [
+     757,
+     1044
+    ]
+   },
+   "args": [
+    "--verification-dir=/private/tmp/ft03-run-20261014T1442Z/WIN/layout-matrix/save",
+    "--ui-scale=150"
+   ],
+   "session": {
+    "state": "ready",
+    "message": "已加载存档",
+    "root_mode": "verification",
+    "ui_scale": 1.5
+   },
+   "view": {
+    "global_pos": [
+     315,
+     82
+    ],
+    "size": [
+     590.0,
+     604.0
+    ],
+    "hdr": [
+     45,
+     33,
+     20
+    ],
+    "map_rect": [
+     45,
+     33,
+     545,
+     571
+    ]
+   },
+   "initial_view": {
+    "zoom": 100,
+    "origin": [
+     -259,
+     -114
+    ],
+    "land_centre": [
+     317.0,
+     318.0
+    ],
+    "map_centre": [
+     317.5,
+     318.5
+    ],
+    "clamp_held": []
+   },
+   "header_px": {
+    "cols": 4,
+    "rows": 6,
+    "col_max_px": 0.937432284421448,
+    "row_max_px": 1.36399506199876,
+    "col_worst": "E",
+    "row_worst": "6",
+    "no_ink": []
+   },
+   "land_px": {
+    "cells": 5,
+    "bad": 0
+   },
+   "hover": {
+    "points": 336,
+    "none_points": 70,
+    "bad": 0,
+    "label_bad": 0
+   },
+   "clicks": {
+    "devices": 3,
+    "bad": 0,
+    "empty_cell": "E5"
+   },
+   "zoom": {
+    "point": [
+     263.0,
+     346.5
+    ],
+    "zoom_before": 100,
+    "zoom_after": 125,
+    "origin_before": [
+     -259,
+     -114
+    ],
+    "origin_after": [
+     -390,
+     -229
+    ],
+    "pivot_err_px": [
+     -0.5,
+     0.125
+    ],
+    "clamped": false
+   },
+   "pan": {
+    "drag": [
+     -211.0,
+     -133.0
+    ],
+    "origin_before": [
+     -390,
+     -229
+    ],
+    "origin_after": [
+     -601,
+     -362
+    ]
+   },
+   "edge": {
+    "origin": [
+     165,
+     123
+    ],
+    "want": [
+     165,
+     123
+    ]
+   },
+   "back": {
+    "origin": [
+     -259,
+     -114
+    ]
+   },
+   "move": {
+    "device": "#6 N4",
+    "from": "E6",
+    "to_anchor": "G6",
+    "held_ms": 456,
+    "preview_ok": false,
+    "panel_title": "移动 #6 N4"
+   },
+   "real_os_input_events": {}
+  },
+  "1920x1080@100": {
+   "window": {
+    "requested": [
+     1920,
+     1080
+    ],
+    "os_window_size": [
+     1920,
+     1080
+    ],
+    "root_size": [
+     1920,
+     1080
+    ],
+    "os_window_pos": [
+     220,
+     338
+    ],
+    "visible_rect": [
+     0.0,
+     0.0,
+     1920.0,
+     1080.0
+    ],
+    "screen": 0,
+    "os_mouse": [
+     757,
+     1044
+    ]
+   },
+   "args": [
+    "--verification-dir=/private/tmp/ft03-run-20261014T1442Z/WIN/layout-matrix/save",
+    "--ui-scale=100"
+   ],
+   "session": {
+    "state": "ready",
+    "message": "已加载存档",
+    "root_mode": "verification",
+    "ui_scale": 1.0
+   },
+   "view": {
+    "global_pos": [
+     210,
+     32
+    ],
+    "size": [
+     1460.0,
+     1025.0
+    ],
+    "hdr": [
+     30,
+     22,
+     13
+    ],
+    "map_rect": [
+     30,
+     22,
+     1430,
+     1003
+    ]
+   },
+   "initial_view": {
+    "zoom": 100,
+    "origin": [
+     126,
+     91
+    ],
+    "land_centre": [
+     702.0,
+     523.0
+    ],
+    "map_centre": [
+     745.0,
+     523.5
+    ],
+    "clamp_held": [
+     "x one empty cell",
+     "y centred"
+    ]
+   },
+   "header_px": {
+    "cols": 13,
+    "rows": 12,
+    "col_max_px": 1.28801879993239,
+    "row_max_px": 0.890409740113682,
+    "col_worst": "L",
+    "row_worst": "2",
+    "no_ink": []
+   },
+   "land_px": {
+    "cells": 24,
+    "bad": 0
+   },
+   "hover": {
+    "points": 1440,
+    "none_points": 396,
+    "bad": 0,
+    "label_bad": 0
+   },
+   "clicks": {
+    "devices": 8,
+    "bad": 0,
+    "empty_cell": "D3"
+   },
+   "zoom": {
+    "point": [
+     602.0,
+     573.100036621094
+    ],
+    "zoom_before": 100,
+    "zoom_after": 125,
+    "origin_before": [
+     126,
+     91
+    ],
+    "origin_after": [
+     7,
+     -30
+    ],
+    "pivot_err_px": [
+     0.0,
+     -0.4749755859375
+    ],
+    "clamped": false
+   },
+   "pan": {
+    "drag": [
+     -211.0,
+     -133.0
+    ],
+    "origin_before": [
+     7,
+     -30
+    ],
+    "origin_after": [
+     -204,
+     -146
+    ]
+   },
+   "edge": {
+    "origin": [
+     150,
+     112
+    ],
+    "want": [
+     150,
+     112
+    ]
+   },
+   "back": {
+    "origin": [
+     126,
+     91
+    ]
+   },
+   "move": {
+    "device": "#1 G1",
+    "from": "C3",
+    "to_anchor": "E3",
+    "held_ms": 456,
+    "preview_ok": false,
+    "panel_title": "移动 #1 G1"
+   },
+   "real_os_input_events": {}
+  },
+  "1920x1080@125": {
+   "window": {
+    "requested": [
+     1920,
+     1080
+    ],
+    "os_window_size": [
+     1920,
+     1080
+    ],
+    "root_size": [
+     1920,
+     1080
+    ],
+    "os_window_pos": [
+     220,
+     338
+    ],
+    "visible_rect": [
+     0.0,
+     0.0,
+     1920.0,
+     1080.0
+    ],
+    "screen": 0,
+    "os_mouse": [
+     757,
+     1044
+    ]
+   },
+   "args": [
+    "--verification-dir=/private/tmp/ft03-run-20261014T1442Z/WIN/layout-matrix/save",
+    "--ui-scale=125"
+   ],
+   "session": {
+    "state": "ready",
+    "message": "已加载存档",
+    "root_mode": "verification",
+    "ui_scale": 1.25
+   },
+   "view": {
+    "global_pos": [
+     263,
+     37
+    ],
+    "size": [
+     1344.0,
+     1015.0
+    ],
+    "hdr": [
+     38,
+     28,
+     16
+    ],
+    "map_rect": [
+     38,
+     28,
+     1306,
+     987
+    ]
+   },
+   "initial_view": {
+    "zoom": 100,
+    "origin": [
+     115,
+     89
+    ],
+    "land_centre": [
+     691.0,
+     521.0
+    ],
+    "map_centre": [
+     691.0,
+     521.5
+    ],
+    "clamp_held": [
+     "y centred"
+    ]
+   },
+   "header_px": {
+    "cols": 12,
+    "rows": 12,
+    "col_max_px": 0.691548181692042,
+    "row_max_px": 1.53583884684414,
+    "col_worst": "L",
+    "row_worst": "2",
+    "no_ink": []
+   },
+   "land_px": {
+    "cells": 24,
+    "bad": 0
+   },
+   "hover": {
+    "points": 1295,
+    "none_points": 338,
+    "bad": 0,
+    "label_bad": 0
+   },
+   "clicks": {
+    "devices": 8,
+    "bad": 0,
+    "empty_cell": "D3"
+   },
+   "zoom": {
+    "point": [
+     560.400024414062,
+     570.299987792969
+    ],
+    "zoom_before": 100,
+    "zoom_after": 125,
+    "origin_before": [
+     115,
+     89
+    ],
+    "origin_after": [
+     4,
+     -31
+    ],
+    "pivot_err_px": [
+     0.3499755859375,
+     0.32501220703125
+    ],
+    "clamped": false
+   },
+   "pan": {
+    "drag": [
+     -211.0,
+     -133.0
+    ],
+    "origin_before": [
+     4,
+     -31
+    ],
+    "origin_after": [
+     -207,
+     -156
+    ]
+   },
+   "edge": {
+    "origin": [
+     158,
+     118
+    ],
+    "want": [
+     158,
+     118
+    ]
+   },
+   "back": {
+    "origin": [
+     115,
+     89
+    ]
+   },
+   "move": {
+    "device": "#1 G1",
+    "from": "C3",
+    "to_anchor": "E3",
+    "held_ms": 454,
+    "preview_ok": false,
+    "panel_title": "移动 #1 G1"
+   },
+   "real_os_input_events": {}
+  },
+  "1920x1080@150": {
+   "window": {
+    "requested": [
+     1920,
+     1080
+    ],
+    "os_window_size": [
+     1920,
+     1080
+    ],
+    "root_size": [
+     1920,
+     1080
+    ],
+    "os_window_pos": [
+     220,
+     338
+    ],
+    "visible_rect": [
+     0.0,
+     0.0,
+     1920.0,
+     1080.0
+    ],
+    "screen": 0,
+    "os_mouse": [
+     757,
+     1044
+    ]
+   },
+   "args": [
+    "--verification-dir=/private/tmp/ft03-run-20261014T1442Z/WIN/layout-matrix/save",
+    "--ui-scale=150"
+   ],
+   "session": {
+    "state": "ready",
+    "message": "已加载存档",
+    "root_mode": "verification",
+    "ui_scale": 1.5
+   },
+   "view": {
+    "global_pos": [
+     315,
+     43
+    ],
+    "size": [
+     1230.0,
+     1003.0
+    ],
+    "hdr": [
+     45,
+     33,
+     20
+    ],
+    "map_rect": [
+     45,
+     33,
+     1185,
+     970
+    ]
+   },
+   "initial_view": {
+    "zoom": 100,
+    "origin": [
+     62,
+     86
+    ],
+    "land_centre": [
+     638.0,
+     518.0
+    ],
+    "map_centre": [
+     637.5,
+     518.0
+    ],
+    "clamp_held": [
+     "y centred"
+    ]
+   },
+   "header_px": {
+    "cols": 12,
+    "rows": 12,
+    "col_max_px": 0.937432284421618,
+    "row_max_px": 1.61625718876138,
+    "col_worst": "E",
+    "row_worst": "2",
+    "no_ink": []
+   },
+   "land_px": {
+    "cells": 24,
+    "bad": 0
+   },
+   "hover": {
+    "points": 1190,
+    "none_points": 230,
+    "bad": 0,
+    "label_bad": 0
+   },
+   "clicks": {
+    "devices": 8,
+    "bad": 0,
+    "empty_cell": "D3"
+   },
+   "zoom": {
+    "point": [
+     519.0,
+     565.950012207031
+    ],
+    "zoom_before": 100,
+    "zoom_after": 125,
+    "origin_before": [
+     62,
+     85
+    ],
+    "origin_after": [
+     -52,
+     -35
+    ],
+    "pivot_err_px": [
+     0.25,
+     0.23748779296875
+    ],
+    "clamped": false
+   },
+   "pan": {
+    "drag": [
+     -211.0,
+     -133.0
+    ],
+    "origin_before": [
+     -52,
+     -35
+    ],
+    "origin_after": [
+     -263,
+     -168
+    ]
+   },
+   "edge": {
+    "origin": [
+     165,
+     123
+    ],
+    "want": [
+     165,
+     123
+    ]
+   },
+   "back": {
+    "origin": [
+     62,
+     85
+    ]
+   },
+   "move": {
+    "device": "#1 G1",
+    "from": "C3",
+    "to_anchor": "E3",
+    "held_ms": 458,
+    "preview_ok": false,
+    "panel_title": "移动 #1 G1"
+   },
+   "real_os_input_events": {}
+  }
+ },
+ "real_os_input_events": {},
+ "window_events": [
+  {
+   "cell": "1280x720@100",
+   "event": "focus_entered",
+   "t_ms": 307,
+   "os_mouse": [
+    757,
+    1044
+   ]
+  },
+  {
+   "cell": "1280x720@100",
+   "event": "mouse_entered",
+   "t_ms": 657,
+   "os_mouse": [
+    757,
+    1044
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "cell": "1280x720@100",
+   "file": "win/1280x720_100_1_init.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@100",
+   "file": "win/1280x720_100_2_select.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@100",
+   "file": "win/1280x720_100_3_zoom.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@100",
+   "file": "win/1280x720_100_4_pan.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@100",
+   "file": "win/1280x720_100_5_edge.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@100",
+   "file": "win/1280x720_100_6_move.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@125",
+   "file": "win/1280x720_125_1_init.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@125",
+   "file": "win/1280x720_125_2_select.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@125",
+   "file": "win/1280x720_125_3_zoom.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@125",
+   "file": "win/1280x720_125_4_pan.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@125",
+   "file": "win/1280x720_125_5_edge.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@125",
+   "file": "win/1280x720_125_6_move.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@150",
+   "file": "win/1280x720_150_1_init.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@150",
+   "file": "win/1280x720_150_2_select.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@150",
+   "file": "win/1280x720_150_3_zoom.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@150",
+   "file": "win/1280x720_150_4_pan.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@150",
+   "file": "win/1280x720_150_5_edge.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1280x720@150",
+   "file": "win/1280x720_150_6_move.png",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "cell": "1920x1080@100",
+   "file": "win/1920x1080_100_1_init.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@100",
+   "file": "win/1920x1080_100_2_select.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@100",
+   "file": "win/1920x1080_100_3_zoom.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@100",
+   "file": "win/1920x1080_100_4_pan.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@100",
+   "file": "win/1920x1080_100_5_edge.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@100",
+   "file": "win/1920x1080_100_6_move.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@125",
+   "file": "win/1920x1080_125_1_init.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@125",
+   "file": "win/1920x1080_125_2_select.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@125",
+   "file": "win/1920x1080_125_3_zoom.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@125",
+   "file": "win/1920x1080_125_4_pan.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@125",
+   "file": "win/1920x1080_125_5_edge.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@125",
+   "file": "win/1920x1080_125_6_move.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@150",
+   "file": "win/1920x1080_150_1_init.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@150",
+   "file": "win/1920x1080_150_2_select.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@150",
+   "file": "win/1920x1080_150_3_zoom.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@150",
+   "file": "win/1920x1080_150_4_pan.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@150",
+   "file": "win/1920x1080_150_5_edge.png",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "cell": "1920x1080@150",
+   "file": "win/1920x1080_150_6_move.png",
+   "size": [
+    1920,
+    1080
+   ]
+  }
+ ],
+ "results": [
+  {
+   "cell": "setup",
+   "name": "verification dir passed by the guard (absolute)",
+   "ok": true,
+   "detail": "/private/tmp/ft03-run-20261014T1442Z/WIN/layout-matrix/save"
+  },
+  {
+   "cell": "setup",
+   "name": "layout preset save present in the verification dir",
+   "ok": true,
+   "detail": "/private/tmp/ft03-run-20261014T1442Z/WIN/layout-matrix/save/world-1.json"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 OS window size and root viewport = requested",
+   "ok": true,
+   "detail": "got=[(1280, 720), (1280, 720)] want=[(1280, 720), (1280, 720)]"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 session ready on the layout save",
+   "ok": true,
+   "detail": "ready 已加载存档"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 view at an integer window position",
+   "ok": true,
+   "detail": "(210.0, 32.0)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 UI scale applied",
+   "ok": true,
+   "detail": "got=1.0 want=1.0"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 header strips follow UI scale",
+   "ok": true,
+   "detail": "got=[30, 22] want=[30, 22]"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 HUD minimum size fits the window",
+   "ok": true,
+   "detail": "(460.0, 219.0)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 map view keeps room",
+   "ok": true,
+   "detail": "(820.0, 665.0)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 initial view: 100 %, initial land centred (or held by the clamp)",
+   "ok": true,
+   "detail": "zoom=100 land=(425.0, 343.0) map=(425.0, 343.5) origin=(-151, -89) held=[]"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 screenshot 1280x720_100_1_init.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 screenshot: every fully visible column / row header has a label (8 cols, 8 rows)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 screenshot: header label ink centre within 2 px of the cell centre",
+   "ok": true,
+   "detail": "col max 0.725 (E) row max 0.776 (4)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 screenshot: free land cells drawn at the gridBasis rect (24 cells)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 pointer over the view: hover = gridBasis cell, NONE over the headers (529 points, 45 on headers/outside)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 status bar names the hovered cell",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 left click on every fully visible device selects it (8 devices)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 screenshot 1280x720_100_2_select.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 click on empty land D3 clears the selection",
+   "ok": true,
+   "detail": "before=8 after=0"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 click on the column header hits nothing",
+   "ok": true,
+   "detail": "selected=0 st=IDLE"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 wheel up zooms one step",
+   "ok": true,
+   "detail": "got=2 want=2"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 wheel zoom keeps the cursor point within 0.5 px",
+   "ok": true,
+   "detail": "(0.25, 0.024994)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 status hover after zoom = cell under the cursor",
+   "ok": true,
+   "detail": "got=(5, 6) want=(5, 6)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 screenshot 1280x720_100_3_zoom.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 middle drag pans by the drag (then clamp)",
+   "ok": true,
+   "detail": "got=(-486, -338) want=(-486, -338)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 input back to IDLE after the pan",
+   "ok": true,
+   "detail": "got=IDLE want=IDLE"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 screenshot 1280x720_100_4_pan.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 far drag: field corner shows at most one empty cell (or the field is centred)",
+   "ok": true,
+   "detail": "got=(150, 112) want=(150, 112)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 screenshot 1280x720_100_5_edge.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 drag back restores the origin",
+   "ok": true,
+   "detail": "got=(-275, -205) want=(-275, -205)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 wheel down returns to 100 %",
+   "ok": true,
+   "detail": "got=100 want=100"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 a device and a target two cells away are both on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 press on a device: PRESS_DEVICE",
+   "ok": true,
+   "detail": "got=PRESS_DEVICE want=PRESS_DEVICE"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 held 453 ms (>= 400) without moving: still PRESS_DEVICE",
+   "ok": true,
+   "detail": "PRESS_DEVICE"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 then 8 px: MOVE_PREVIEW",
+   "ok": true,
+   "detail": "got=MOVE_PREVIEW want=MOVE_PREVIEW"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 preview follows the pointer to E3",
+   "ok": true,
+   "detail": "{ \"kind\": \"G1\", \"x\": 4, \"y\": 2, \"rot\": 0, \"self_id\": 1, \"from\": { \"id\": 1, \"kind\": \"G1\", \"x\": 2, \"y\": 2, \"rot\": 0 } } want={ \"x\": 4, \"y\": 2 }"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 panel shows the move",
+   "ok": true,
+   "detail": "移动 #1 G1"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 screenshot 1280x720_100_6_move.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 Esc cancels the move preview",
+   "ok": true,
+   "detail": "IDLE 已取消移动，设备留在原位"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 device still at its place",
+   "ok": true,
+   "detail": "got=[2, 2] want=[2, 2]"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 world-1.json unchanged (no command committed)",
+   "ok": true,
+   "detail": "got=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892 want=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892"
+  },
+  {
+   "cell": "1280x720@100",
+   "name": "1280x720@100 session still ready",
+   "ok": true,
+   "detail": "got=ready want=ready"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 OS window size and root viewport = requested",
+   "ok": true,
+   "detail": "got=[(1280, 720), (1280, 720)] want=[(1280, 720), (1280, 720)]"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 session ready on the layout save",
+   "ok": true,
+   "detail": "ready 已加载存档"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 view at an integer window position",
+   "ok": true,
+   "detail": "(263.0, 70.0)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 UI scale applied",
+   "ok": true,
+   "detail": "got=1.25 want=1.25"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 header strips follow UI scale",
+   "ok": true,
+   "detail": "got=[38, 28] want=[38, 28]"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 HUD minimum size fits the window",
+   "ok": true,
+   "detail": "(576.0, 292.0)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 map view keeps room",
+   "ok": true,
+   "detail": "(704.0, 622.0)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 initial view: 100 %, initial land centred (or held by the clamp)",
+   "ok": true,
+   "detail": "zoom=100 land=(371.0, 325.0) map=(371.0, 325.0) origin=(-205, -107) held=[]"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 screenshot 1280x720_125_1_init.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 screenshot: every fully visible column / row header has a label (6 cols, 8 rows)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 screenshot: header label ink centre within 2 px of the cell centre",
+   "ok": true,
+   "detail": "col max 0.434 (I) row max 1.396 (6)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 screenshot: free land cells drawn at the gridBasis rect (18 cells)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 pointer over the view: hover = gridBasis cell, NONE over the headers (418 points, 40 on headers/outside)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 status bar names the hovered cell",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 left click on every fully visible device selects it (7 devices)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 screenshot 1280x720_125_2_select.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 click on empty land D3 clears the selection",
+   "ok": true,
+   "detail": "before=8 after=0"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 click on the column header hits nothing",
+   "ok": true,
+   "detail": "selected=0 st=IDLE"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 wheel up zooms one step",
+   "ok": true,
+   "detail": "got=2 want=2"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 wheel zoom keeps the cursor point within 0.5 px",
+   "ok": true,
+   "detail": "(0.350006, -0.462494)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 status hover after zoom = cell under the cursor",
+   "ok": true,
+   "detail": "got=(5, 6) want=(5, 6)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 screenshot 1280x720_125_3_zoom.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 middle drag pans by the drag (then clamp)",
+   "ok": true,
+   "detail": "got=(-543, -357) want=(-543, -357)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 input back to IDLE after the pan",
+   "ok": true,
+   "detail": "got=IDLE want=IDLE"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 screenshot 1280x720_125_4_pan.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 far drag: field corner shows at most one empty cell (or the field is centred)",
+   "ok": true,
+   "detail": "got=(158, 118) want=(158, 118)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 screenshot 1280x720_125_5_edge.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 drag back restores the origin",
+   "ok": true,
+   "detail": "got=(-332, -224) want=(-332, -224)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 wheel down returns to 100 %",
+   "ok": true,
+   "detail": "got=100 want=100"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 a device and a target two cells away are both on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 press on a device: PRESS_DEVICE",
+   "ok": true,
+   "detail": "got=PRESS_DEVICE want=PRESS_DEVICE"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 held 453 ms (>= 400) without moving: still PRESS_DEVICE",
+   "ok": true,
+   "detail": "PRESS_DEVICE"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 then 8 px: MOVE_PREVIEW",
+   "ok": true,
+   "detail": "got=MOVE_PREVIEW want=MOVE_PREVIEW"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 preview follows the pointer to F4",
+   "ok": true,
+   "detail": "{ \"kind\": \"C1\", \"x\": 5, \"y\": 3, \"rot\": 0, \"self_id\": 2, \"from\": { \"id\": 2, \"kind\": \"C1\", \"x\": 3, \"y\": 3, \"rot\": 0 } } want={ \"x\": 5, \"y\": 3 }"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 panel shows the move",
+   "ok": true,
+   "detail": "移动 #2 C1"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 screenshot 1280x720_125_6_move.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 Esc cancels the move preview",
+   "ok": true,
+   "detail": "IDLE 已取消移动，设备留在原位"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 device still at its place",
+   "ok": true,
+   "detail": "got=[3, 3] want=[3, 3]"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 world-1.json unchanged (no command committed)",
+   "ok": true,
+   "detail": "got=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892 want=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892"
+  },
+  {
+   "cell": "1280x720@125",
+   "name": "1280x720@125 session still ready",
+   "ok": true,
+   "detail": "got=ready want=ready"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 OS window size and root viewport = requested",
+   "ok": true,
+   "detail": "got=[(1280, 720), (1280, 720)] want=[(1280, 720), (1280, 720)]"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 session ready on the layout save",
+   "ok": true,
+   "detail": "ready 已加载存档"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 view at an integer window position",
+   "ok": true,
+   "detail": "(315.0, 82.0)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 UI scale applied",
+   "ok": true,
+   "detail": "got=1.5 want=1.5"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 header strips follow UI scale",
+   "ok": true,
+   "detail": "got=[45, 33] want=[45, 33]"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 HUD minimum size fits the window",
+   "ok": true,
+   "detail": "(690.0, 346.0)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 map view keeps room",
+   "ok": true,
+   "detail": "(590.0, 604.0)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 initial view: 100 %, initial land centred (or held by the clamp)",
+   "ok": true,
+   "detail": "zoom=100 land=(317.0, 318.0) map=(317.5, 318.5) origin=(-259, -114) held=[]"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 screenshot 1280x720_150_1_init.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 screenshot: every fully visible column / row header has a label (4 cols, 6 rows)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 screenshot: header label ink centre within 2 px of the cell centre",
+   "ok": true,
+   "detail": "col max 0.937 (E) row max 1.364 (6)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 screenshot: free land cells drawn at the gridBasis rect (5 cells)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 pointer over the view: hover = gridBasis cell, NONE over the headers (336 points, 70 on headers/outside)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 status bar names the hovered cell",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 left click on every fully visible device selects it (3 devices)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 screenshot 1280x720_150_2_select.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 click on empty land E5 clears the selection",
+   "ok": true,
+   "detail": "before=8 after=0"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 click on the column header hits nothing",
+   "ok": true,
+   "detail": "selected=0 st=IDLE"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 wheel up zooms one step",
+   "ok": true,
+   "detail": "got=2 want=2"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 wheel zoom keeps the cursor point within 0.5 px",
+   "ok": true,
+   "detail": "(-0.5, 0.125)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 status hover after zoom = cell under the cursor",
+   "ok": true,
+   "detail": "got=(5, 6) want=(5, 6)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 screenshot 1280x720_150_3_zoom.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 middle drag pans by the drag (then clamp)",
+   "ok": true,
+   "detail": "got=(-601, -362) want=(-601, -362)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 input back to IDLE after the pan",
+   "ok": true,
+   "detail": "got=IDLE want=IDLE"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 screenshot 1280x720_150_4_pan.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 far drag: field corner shows at most one empty cell (or the field is centred)",
+   "ok": true,
+   "detail": "got=(165, 123) want=(165, 123)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 screenshot 1280x720_150_5_edge.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 drag back restores the origin",
+   "ok": true,
+   "detail": "got=(-390, -229) want=(-390, -229)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 wheel down returns to 100 %",
+   "ok": true,
+   "detail": "got=100 want=100"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 a device and a target two cells away are both on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 press on a device: PRESS_DEVICE",
+   "ok": true,
+   "detail": "got=PRESS_DEVICE want=PRESS_DEVICE"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 held 456 ms (>= 400) without moving: still PRESS_DEVICE",
+   "ok": true,
+   "detail": "PRESS_DEVICE"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 then 8 px: MOVE_PREVIEW",
+   "ok": true,
+   "detail": "got=MOVE_PREVIEW want=MOVE_PREVIEW"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 preview follows the pointer to G6",
+   "ok": true,
+   "detail": "{ \"kind\": \"N4\", \"x\": 6, \"y\": 5, \"rot\": 0, \"self_id\": 6, \"from\": { \"id\": 6, \"kind\": \"N4\", \"x\": 4, \"y\": 5, \"rot\": 0 } } want={ \"x\": 6, \"y\": 5 }"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 panel shows the move",
+   "ok": true,
+   "detail": "移动 #6 N4"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 screenshot 1280x720_150_6_move.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1280, 720) root=(1280, 720)"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 Esc cancels the move preview",
+   "ok": true,
+   "detail": "IDLE 已取消移动，设备留在原位"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 device still at its place",
+   "ok": true,
+   "detail": "got=[4, 5] want=[4, 5]"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 world-1.json unchanged (no command committed)",
+   "ok": true,
+   "detail": "got=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892 want=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892"
+  },
+  {
+   "cell": "1280x720@150",
+   "name": "1280x720@150 session still ready",
+   "ok": true,
+   "detail": "got=ready want=ready"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 OS window size and root viewport = requested",
+   "ok": true,
+   "detail": "got=[(1920, 1080), (1920, 1080)] want=[(1920, 1080), (1920, 1080)]"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 session ready on the layout save",
+   "ok": true,
+   "detail": "ready 已加载存档"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 view at an integer window position",
+   "ok": true,
+   "detail": "(210.0, 32.0)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 UI scale applied",
+   "ok": true,
+   "detail": "got=1.0 want=1.0"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 header strips follow UI scale",
+   "ok": true,
+   "detail": "got=[30, 22] want=[30, 22]"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 HUD minimum size fits the window",
+   "ok": true,
+   "detail": "(460.0, 219.0)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 map view keeps room",
+   "ok": true,
+   "detail": "(1460.0, 1025.0)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 initial view: 100 %, initial land centred (or held by the clamp)",
+   "ok": true,
+   "detail": "zoom=100 land=(702.0, 523.0) map=(745.0, 523.5) origin=(126, 91) held=[\"x one empty cell\", \"y centred\"]"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 screenshot 1920x1080_100_1_init.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 screenshot: every fully visible column / row header has a label (13 cols, 12 rows)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 screenshot: header label ink centre within 2 px of the cell centre",
+   "ok": true,
+   "detail": "col max 1.288 (L) row max 0.890 (2)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 screenshot: free land cells drawn at the gridBasis rect (24 cells)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 pointer over the view: hover = gridBasis cell, NONE over the headers (1440 points, 396 on headers/outside)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 status bar names the hovered cell",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 left click on every fully visible device selects it (8 devices)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 screenshot 1920x1080_100_2_select.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 click on empty land D3 clears the selection",
+   "ok": true,
+   "detail": "before=8 after=0"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 click on the column header hits nothing",
+   "ok": true,
+   "detail": "selected=0 st=IDLE"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 wheel up zooms one step",
+   "ok": true,
+   "detail": "got=2 want=2"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 wheel zoom keeps the cursor point within 0.5 px",
+   "ok": true,
+   "detail": "(0.0, -0.474976)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 status hover after zoom = cell under the cursor",
+   "ok": true,
+   "detail": "got=(4, 6) want=(4, 6)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 screenshot 1920x1080_100_3_zoom.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 middle drag pans by the drag (then clamp)",
+   "ok": true,
+   "detail": "got=(-204, -146) want=(-204, -146)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 input back to IDLE after the pan",
+   "ok": true,
+   "detail": "got=IDLE want=IDLE"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 screenshot 1920x1080_100_4_pan.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 far drag: field corner shows at most one empty cell (or the field is centred)",
+   "ok": true,
+   "detail": "got=(150, 112) want=(150, 112)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 screenshot 1920x1080_100_5_edge.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 drag back restores the origin",
+   "ok": true,
+   "detail": "got=(7, -30) want=(7, -30)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 wheel down returns to 100 %",
+   "ok": true,
+   "detail": "got=100 want=100"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 a device and a target two cells away are both on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 press on a device: PRESS_DEVICE",
+   "ok": true,
+   "detail": "got=PRESS_DEVICE want=PRESS_DEVICE"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 held 456 ms (>= 400) without moving: still PRESS_DEVICE",
+   "ok": true,
+   "detail": "PRESS_DEVICE"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 then 8 px: MOVE_PREVIEW",
+   "ok": true,
+   "detail": "got=MOVE_PREVIEW want=MOVE_PREVIEW"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 preview follows the pointer to E3",
+   "ok": true,
+   "detail": "{ \"kind\": \"G1\", \"x\": 4, \"y\": 2, \"rot\": 0, \"self_id\": 1, \"from\": { \"id\": 1, \"kind\": \"G1\", \"x\": 2, \"y\": 2, \"rot\": 0 } } want={ \"x\": 4, \"y\": 2 }"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 panel shows the move",
+   "ok": true,
+   "detail": "移动 #1 G1"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 screenshot 1920x1080_100_6_move.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 Esc cancels the move preview",
+   "ok": true,
+   "detail": "IDLE 已取消移动，设备留在原位"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 device still at its place",
+   "ok": true,
+   "detail": "got=[2, 2] want=[2, 2]"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 world-1.json unchanged (no command committed)",
+   "ok": true,
+   "detail": "got=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892 want=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892"
+  },
+  {
+   "cell": "1920x1080@100",
+   "name": "1920x1080@100 session still ready",
+   "ok": true,
+   "detail": "got=ready want=ready"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 OS window size and root viewport = requested",
+   "ok": true,
+   "detail": "got=[(1920, 1080), (1920, 1080)] want=[(1920, 1080), (1920, 1080)]"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 session ready on the layout save",
+   "ok": true,
+   "detail": "ready 已加载存档"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 view at an integer window position",
+   "ok": true,
+   "detail": "(263.0, 37.0)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 UI scale applied",
+   "ok": true,
+   "detail": "got=1.25 want=1.25"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 header strips follow UI scale",
+   "ok": true,
+   "detail": "got=[38, 28] want=[38, 28]"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 HUD minimum size fits the window",
+   "ok": true,
+   "detail": "(576.0, 259.0)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 map view keeps room",
+   "ok": true,
+   "detail": "(1344.0, 1015.0)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 initial view: 100 %, initial land centred (or held by the clamp)",
+   "ok": true,
+   "detail": "zoom=100 land=(691.0, 521.0) map=(691.0, 521.5) origin=(115, 89) held=[\"y centred\"]"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 screenshot 1920x1080_125_1_init.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 screenshot: every fully visible column / row header has a label (12 cols, 12 rows)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 screenshot: header label ink centre within 2 px of the cell centre",
+   "ok": true,
+   "detail": "col max 0.692 (L) row max 1.536 (2)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 screenshot: free land cells drawn at the gridBasis rect (24 cells)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 pointer over the view: hover = gridBasis cell, NONE over the headers (1295 points, 338 on headers/outside)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 status bar names the hovered cell",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 left click on every fully visible device selects it (8 devices)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 screenshot 1920x1080_125_2_select.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 click on empty land D3 clears the selection",
+   "ok": true,
+   "detail": "before=8 after=0"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 click on the column header hits nothing",
+   "ok": true,
+   "detail": "selected=0 st=IDLE"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 wheel up zooms one step",
+   "ok": true,
+   "detail": "got=2 want=2"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 wheel zoom keeps the cursor point within 0.5 px",
+   "ok": true,
+   "detail": "(0.349976, 0.325012)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 status hover after zoom = cell under the cursor",
+   "ok": true,
+   "detail": "got=(4, 6) want=(4, 6)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 screenshot 1920x1080_125_3_zoom.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 middle drag pans by the drag (then clamp)",
+   "ok": true,
+   "detail": "got=(-207, -156) want=(-207, -156)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 input back to IDLE after the pan",
+   "ok": true,
+   "detail": "got=IDLE want=IDLE"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 screenshot 1920x1080_125_4_pan.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 far drag: field corner shows at most one empty cell (or the field is centred)",
+   "ok": true,
+   "detail": "got=(158, 118) want=(158, 118)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 screenshot 1920x1080_125_5_edge.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 drag back restores the origin",
+   "ok": true,
+   "detail": "got=(4, -31) want=(4, -31)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 wheel down returns to 100 %",
+   "ok": true,
+   "detail": "got=100 want=100"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 a device and a target two cells away are both on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 press on a device: PRESS_DEVICE",
+   "ok": true,
+   "detail": "got=PRESS_DEVICE want=PRESS_DEVICE"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 held 454 ms (>= 400) without moving: still PRESS_DEVICE",
+   "ok": true,
+   "detail": "PRESS_DEVICE"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 then 8 px: MOVE_PREVIEW",
+   "ok": true,
+   "detail": "got=MOVE_PREVIEW want=MOVE_PREVIEW"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 preview follows the pointer to E3",
+   "ok": true,
+   "detail": "{ \"kind\": \"G1\", \"x\": 4, \"y\": 2, \"rot\": 0, \"self_id\": 1, \"from\": { \"id\": 1, \"kind\": \"G1\", \"x\": 2, \"y\": 2, \"rot\": 0 } } want={ \"x\": 4, \"y\": 2 }"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 panel shows the move",
+   "ok": true,
+   "detail": "移动 #1 G1"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 screenshot 1920x1080_125_6_move.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 Esc cancels the move preview",
+   "ok": true,
+   "detail": "IDLE 已取消移动，设备留在原位"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 device still at its place",
+   "ok": true,
+   "detail": "got=[2, 2] want=[2, 2]"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 world-1.json unchanged (no command committed)",
+   "ok": true,
+   "detail": "got=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892 want=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892"
+  },
+  {
+   "cell": "1920x1080@125",
+   "name": "1920x1080@125 session still ready",
+   "ok": true,
+   "detail": "got=ready want=ready"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 OS window size and root viewport = requested",
+   "ok": true,
+   "detail": "got=[(1920, 1080), (1920, 1080)] want=[(1920, 1080), (1920, 1080)]"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 session ready on the layout save",
+   "ok": true,
+   "detail": "ready 已加载存档"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 view at an integer window position",
+   "ok": true,
+   "detail": "(315.0, 43.0)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 UI scale applied",
+   "ok": true,
+   "detail": "got=1.5 want=1.5"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 header strips follow UI scale",
+   "ok": true,
+   "detail": "got=[45, 33] want=[45, 33]"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 HUD minimum size fits the window",
+   "ok": true,
+   "detail": "(690.0, 307.0)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 map view keeps room",
+   "ok": true,
+   "detail": "(1230.0, 1003.0)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 initial view: 100 %, initial land centred (or held by the clamp)",
+   "ok": true,
+   "detail": "zoom=100 land=(638.0, 518.0) map=(637.5, 518.0) origin=(62, 86) held=[\"y centred\"]"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 screenshot 1920x1080_150_1_init.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 screenshot: every fully visible column / row header has a label (12 cols, 12 rows)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 screenshot: header label ink centre within 2 px of the cell centre",
+   "ok": true,
+   "detail": "col max 0.937 (E) row max 1.616 (2)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 screenshot: free land cells drawn at the gridBasis rect (24 cells)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 pointer over the view: hover = gridBasis cell, NONE over the headers (1190 points, 230 on headers/outside)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 status bar names the hovered cell",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 left click on every fully visible device selects it (8 devices)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 screenshot 1920x1080_150_2_select.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 click on empty land D3 clears the selection",
+   "ok": true,
+   "detail": "before=8 after=0"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 click on the column header hits nothing",
+   "ok": true,
+   "detail": "selected=0 st=IDLE"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 wheel up zooms one step",
+   "ok": true,
+   "detail": "got=2 want=2"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 wheel zoom keeps the cursor point within 0.5 px",
+   "ok": true,
+   "detail": "(0.25, 0.237488)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 status hover after zoom = cell under the cursor",
+   "ok": true,
+   "detail": "got=(4, 6) want=(4, 6)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 screenshot 1920x1080_150_3_zoom.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 middle drag pans by the drag (then clamp)",
+   "ok": true,
+   "detail": "got=(-263, -168) want=(-263, -168)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 input back to IDLE after the pan",
+   "ok": true,
+   "detail": "got=IDLE want=IDLE"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 screenshot 1920x1080_150_4_pan.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 far drag: field corner shows at most one empty cell (or the field is centred)",
+   "ok": true,
+   "detail": "got=(165, 123) want=(165, 123)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 screenshot 1920x1080_150_5_edge.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 drag back restores the origin",
+   "ok": true,
+   "detail": "got=(-52, -35) want=(-52, -35)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 wheel down returns to 100 %",
+   "ok": true,
+   "detail": "got=100 want=100"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 a device and a target two cells away are both on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 press on a device: PRESS_DEVICE",
+   "ok": true,
+   "detail": "got=PRESS_DEVICE want=PRESS_DEVICE"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 held 458 ms (>= 400) without moving: still PRESS_DEVICE",
+   "ok": true,
+   "detail": "PRESS_DEVICE"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 then 8 px: MOVE_PREVIEW",
+   "ok": true,
+   "detail": "got=MOVE_PREVIEW want=MOVE_PREVIEW"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 preview follows the pointer to E3",
+   "ok": true,
+   "detail": "{ \"kind\": \"G1\", \"x\": 4, \"y\": 2, \"rot\": 0, \"self_id\": 1, \"from\": { \"id\": 1, \"kind\": \"G1\", \"x\": 2, \"y\": 2, \"rot\": 0 } } want={ \"x\": 4, \"y\": 2 }"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 panel shows the move",
+   "ok": true,
+   "detail": "移动 #1 G1"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 screenshot 1920x1080_150_6_move.png",
+   "ok": true,
+   "detail": "null=false err=0 img=(1920, 1080) root=(1920, 1080)"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 Esc cancels the move preview",
+   "ok": true,
+   "detail": "IDLE 已取消移动，设备留在原位"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 device still at its place",
+   "ok": true,
+   "detail": "got=[2, 2] want=[2, 2]"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 world-1.json unchanged (no command committed)",
+   "ok": true,
+   "detail": "got=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892 want=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892"
+  },
+  {
+   "cell": "1920x1080@150",
+   "name": "1920x1080@150 session still ready",
+   "ok": true,
+   "detail": "got=ready want=ready"
+  },
+  {
+   "cell": "end",
+   "name": "world-1.json unchanged over the whole run",
+   "ok": true,
+   "detail": "got=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892 want=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892"
+  }
+ ]
+}

@@ -1,0 +1,248 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M1 Max
+
+FT03_WIN_CHK PASS verification dir passed by the guard (absolute) :: /private/tmp/ft03-run-20261014T1442Z/WIN/layout-matrix/save
+FT03_WIN_CHK PASS layout preset save present in the verification dir :: /private/tmp/ft03-run-20261014T1442Z/WIN/layout-matrix/save/world-1.json
+FT03_WIN_CHK PASS 1280x720@100 OS window size and root viewport = requested :: got=[(1280, 720), (1280, 720)] want=[(1280, 720), (1280, 720)]
+FT03_WIN_CHK PASS 1280x720@100 session ready on the layout save :: ready 已加载存档
+FT03_WIN_CHK PASS 1280x720@100 view at an integer window position :: (210.0, 32.0)
+FT03_WIN_CHK PASS 1280x720@100 UI scale applied :: got=1.0 want=1.0
+FT03_WIN_CHK PASS 1280x720@100 header strips follow UI scale :: got=[30, 22] want=[30, 22]
+FT03_WIN_CHK PASS 1280x720@100 HUD minimum size fits the window :: (460.0, 219.0)
+FT03_WIN_CHK PASS 1280x720@100 map view keeps room :: (820.0, 665.0)
+FT03_WIN_CHK PASS 1280x720@100 initial view: 100 %, initial land centred (or held by the clamp) :: zoom=100 land=(425.0, 343.0) map=(425.0, 343.5) origin=(-151, -89) held=[]
+FT03_WIN_CHK PASS 1280x720@100 screenshot 1280x720_100_1_init.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@100 screenshot: every fully visible column / row header has a label (8 cols, 8 rows) :: []
+FT03_WIN_CHK PASS 1280x720@100 screenshot: header label ink centre within 2 px of the cell centre :: col max 0.725 (E) row max 0.776 (4)
+FT03_WIN_CHK PASS 1280x720@100 screenshot: free land cells drawn at the gridBasis rect (24 cells) :: []
+FT03_WIN_CHK PASS 1280x720@100 pointer over the view: hover = gridBasis cell, NONE over the headers (529 points, 45 on headers/outside) :: []
+FT03_WIN_CHK PASS 1280x720@100 status bar names the hovered cell :: []
+FT03_WIN_CHK PASS 1280x720@100 left click on every fully visible device selects it (8 devices) :: []
+FT03_WIN_CHK PASS 1280x720@100 screenshot 1280x720_100_2_select.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@100 click on empty land D3 clears the selection :: before=8 after=0
+FT03_WIN_CHK PASS 1280x720@100 click on the column header hits nothing :: selected=0 st=IDLE
+FT03_WIN_CHK PASS 1280x720@100 wheel up zooms one step :: got=2 want=2
+FT03_WIN_CHK PASS 1280x720@100 wheel zoom keeps the cursor point within 0.5 px :: (0.25, 0.024994)
+FT03_WIN_CHK PASS 1280x720@100 status hover after zoom = cell under the cursor :: got=(5, 6) want=(5, 6)
+FT03_WIN_CHK PASS 1280x720@100 screenshot 1280x720_100_3_zoom.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@100 middle drag pans by the drag (then clamp) :: got=(-486, -338) want=(-486, -338)
+FT03_WIN_CHK PASS 1280x720@100 input back to IDLE after the pan :: got=IDLE want=IDLE
+FT03_WIN_CHK PASS 1280x720@100 screenshot 1280x720_100_4_pan.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@100 far drag: field corner shows at most one empty cell (or the field is centred) :: got=(150, 112) want=(150, 112)
+FT03_WIN_CHK PASS 1280x720@100 screenshot 1280x720_100_5_edge.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@100 drag back restores the origin :: got=(-275, -205) want=(-275, -205)
+FT03_WIN_CHK PASS 1280x720@100 wheel down returns to 100 % :: got=100 want=100
+FT03_WIN_CHK PASS 1280x720@100 a device and a target two cells away are both on screen :: 
+FT03_WIN_CHK PASS 1280x720@100 press on a device: PRESS_DEVICE :: got=PRESS_DEVICE want=PRESS_DEVICE
+FT03_WIN_CHK PASS 1280x720@100 held 453 ms (>= 400) without moving: still PRESS_DEVICE :: PRESS_DEVICE
+FT03_WIN_CHK PASS 1280x720@100 then 8 px: MOVE_PREVIEW :: got=MOVE_PREVIEW want=MOVE_PREVIEW
+FT03_WIN_CHK PASS 1280x720@100 preview follows the pointer to E3 :: { "kind": "G1", "x": 4, "y": 2, "rot": 0, "self_id": 1, "from": { "id": 1, "kind": "G1", "x": 2, "y": 2, "rot": 0 } } want={ "x": 4, "y": 2 }
+FT03_WIN_CHK PASS 1280x720@100 panel shows the move :: 移动 #1 G1
+FT03_WIN_CHK PASS 1280x720@100 screenshot 1280x720_100_6_move.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@100 Esc cancels the move preview :: IDLE 已取消移动，设备留在原位
+FT03_WIN_CHK PASS 1280x720@100 device still at its place :: got=[2, 2] want=[2, 2]
+FT03_WIN_CHK PASS 1280x720@100 world-1.json unchanged (no command committed) :: got=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892 want=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892
+FT03_WIN_CHK PASS 1280x720@100 session still ready :: got=ready want=ready
+FT03_WIN_CHK PASS 1280x720@125 OS window size and root viewport = requested :: got=[(1280, 720), (1280, 720)] want=[(1280, 720), (1280, 720)]
+FT03_WIN_CHK PASS 1280x720@125 session ready on the layout save :: ready 已加载存档
+FT03_WIN_CHK PASS 1280x720@125 view at an integer window position :: (263.0, 70.0)
+FT03_WIN_CHK PASS 1280x720@125 UI scale applied :: got=1.25 want=1.25
+FT03_WIN_CHK PASS 1280x720@125 header strips follow UI scale :: got=[38, 28] want=[38, 28]
+FT03_WIN_CHK PASS 1280x720@125 HUD minimum size fits the window :: (576.0, 292.0)
+FT03_WIN_CHK PASS 1280x720@125 map view keeps room :: (704.0, 622.0)
+FT03_WIN_CHK PASS 1280x720@125 initial view: 100 %, initial land centred (or held by the clamp) :: zoom=100 land=(371.0, 325.0) map=(371.0, 325.0) origin=(-205, -107) held=[]
+FT03_WIN_CHK PASS 1280x720@125 screenshot 1280x720_125_1_init.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@125 screenshot: every fully visible column / row header has a label (6 cols, 8 rows) :: []
+FT03_WIN_CHK PASS 1280x720@125 screenshot: header label ink centre within 2 px of the cell centre :: col max 0.434 (I) row max 1.396 (6)
+FT03_WIN_CHK PASS 1280x720@125 screenshot: free land cells drawn at the gridBasis rect (18 cells) :: []
+FT03_WIN_CHK PASS 1280x720@125 pointer over the view: hover = gridBasis cell, NONE over the headers (418 points, 40 on headers/outside) :: []
+FT03_WIN_CHK PASS 1280x720@125 status bar names the hovered cell :: []
+FT03_WIN_CHK PASS 1280x720@125 left click on every fully visible device selects it (7 devices) :: []
+FT03_WIN_CHK PASS 1280x720@125 screenshot 1280x720_125_2_select.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@125 click on empty land D3 clears the selection :: before=8 after=0
+FT03_WIN_CHK PASS 1280x720@125 click on the column header hits nothing :: selected=0 st=IDLE
+FT03_WIN_CHK PASS 1280x720@125 wheel up zooms one step :: got=2 want=2
+FT03_WIN_CHK PASS 1280x720@125 wheel zoom keeps the cursor point within 0.5 px :: (0.350006, -0.462494)
+FT03_WIN_CHK PASS 1280x720@125 status hover after zoom = cell under the cursor :: got=(5, 6) want=(5, 6)
+FT03_WIN_CHK PASS 1280x720@125 screenshot 1280x720_125_3_zoom.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@125 middle drag pans by the drag (then clamp) :: got=(-543, -357) want=(-543, -357)
+FT03_WIN_CHK PASS 1280x720@125 input back to IDLE after the pan :: got=IDLE want=IDLE
+FT03_WIN_CHK PASS 1280x720@125 screenshot 1280x720_125_4_pan.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@125 far drag: field corner shows at most one empty cell (or the field is centred) :: got=(158, 118) want=(158, 118)
+FT03_WIN_CHK PASS 1280x720@125 screenshot 1280x720_125_5_edge.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@125 drag back restores the origin :: got=(-332, -224) want=(-332, -224)
+FT03_WIN_CHK PASS 1280x720@125 wheel down returns to 100 % :: got=100 want=100
+FT03_WIN_CHK PASS 1280x720@125 a device and a target two cells away are both on screen :: 
+FT03_WIN_CHK PASS 1280x720@125 press on a device: PRESS_DEVICE :: got=PRESS_DEVICE want=PRESS_DEVICE
+FT03_WIN_CHK PASS 1280x720@125 held 453 ms (>= 400) without moving: still PRESS_DEVICE :: PRESS_DEVICE
+FT03_WIN_CHK PASS 1280x720@125 then 8 px: MOVE_PREVIEW :: got=MOVE_PREVIEW want=MOVE_PREVIEW
+FT03_WIN_CHK PASS 1280x720@125 preview follows the pointer to F4 :: { "kind": "C1", "x": 5, "y": 3, "rot": 0, "self_id": 2, "from": { "id": 2, "kind": "C1", "x": 3, "y": 3, "rot": 0 } } want={ "x": 5, "y": 3 }
+FT03_WIN_CHK PASS 1280x720@125 panel shows the move :: 移动 #2 C1
+FT03_WIN_CHK PASS 1280x720@125 screenshot 1280x720_125_6_move.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@125 Esc cancels the move preview :: IDLE 已取消移动，设备留在原位
+FT03_WIN_CHK PASS 1280x720@125 device still at its place :: got=[3, 3] want=[3, 3]
+FT03_WIN_CHK PASS 1280x720@125 world-1.json unchanged (no command committed) :: got=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892 want=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892
+FT03_WIN_CHK PASS 1280x720@125 session still ready :: got=ready want=ready
+FT03_WIN_CHK PASS 1280x720@150 OS window size and root viewport = requested :: got=[(1280, 720), (1280, 720)] want=[(1280, 720), (1280, 720)]
+FT03_WIN_CHK PASS 1280x720@150 session ready on the layout save :: ready 已加载存档
+FT03_WIN_CHK PASS 1280x720@150 view at an integer window position :: (315.0, 82.0)
+FT03_WIN_CHK PASS 1280x720@150 UI scale applied :: got=1.5 want=1.5
+FT03_WIN_CHK PASS 1280x720@150 header strips follow UI scale :: got=[45, 33] want=[45, 33]
+FT03_WIN_CHK PASS 1280x720@150 HUD minimum size fits the window :: (690.0, 346.0)
+FT03_WIN_CHK PASS 1280x720@150 map view keeps room :: (590.0, 604.0)
+FT03_WIN_CHK PASS 1280x720@150 initial view: 100 %, initial land centred (or held by the clamp) :: zoom=100 land=(317.0, 318.0) map=(317.5, 318.5) origin=(-259, -114) held=[]
+FT03_WIN_CHK PASS 1280x720@150 screenshot 1280x720_150_1_init.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@150 screenshot: every fully visible column / row header has a label (4 cols, 6 rows) :: []
+FT03_WIN_CHK PASS 1280x720@150 screenshot: header label ink centre within 2 px of the cell centre :: col max 0.937 (E) row max 1.364 (6)
+FT03_WIN_CHK PASS 1280x720@150 screenshot: free land cells drawn at the gridBasis rect (5 cells) :: []
+FT03_WIN_CHK PASS 1280x720@150 pointer over the view: hover = gridBasis cell, NONE over the headers (336 points, 70 on headers/outside) :: []
+FT03_WIN_CHK PASS 1280x720@150 status bar names the hovered cell :: []
+FT03_WIN_CHK PASS 1280x720@150 left click on every fully visible device selects it (3 devices) :: []
+FT03_WIN_CHK PASS 1280x720@150 screenshot 1280x720_150_2_select.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@150 click on empty land E5 clears the selection :: before=8 after=0
+FT03_WIN_CHK PASS 1280x720@150 click on the column header hits nothing :: selected=0 st=IDLE
+FT03_WIN_CHK PASS 1280x720@150 wheel up zooms one step :: got=2 want=2
+FT03_WIN_CHK PASS 1280x720@150 wheel zoom keeps the cursor point within 0.5 px :: (-0.5, 0.125)
+FT03_WIN_CHK PASS 1280x720@150 status hover after zoom = cell under the cursor :: got=(5, 6) want=(5, 6)
+FT03_WIN_CHK PASS 1280x720@150 screenshot 1280x720_150_3_zoom.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@150 middle drag pans by the drag (then clamp) :: got=(-601, -362) want=(-601, -362)
+FT03_WIN_CHK PASS 1280x720@150 input back to IDLE after the pan :: got=IDLE want=IDLE
+FT03_WIN_CHK PASS 1280x720@150 screenshot 1280x720_150_4_pan.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@150 far drag: field corner shows at most one empty cell (or the field is centred) :: got=(165, 123) want=(165, 123)
+FT03_WIN_CHK PASS 1280x720@150 screenshot 1280x720_150_5_edge.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@150 drag back restores the origin :: got=(-390, -229) want=(-390, -229)
+FT03_WIN_CHK PASS 1280x720@150 wheel down returns to 100 % :: got=100 want=100
+FT03_WIN_CHK PASS 1280x720@150 a device and a target two cells away are both on screen :: 
+FT03_WIN_CHK PASS 1280x720@150 press on a device: PRESS_DEVICE :: got=PRESS_DEVICE want=PRESS_DEVICE
+FT03_WIN_CHK PASS 1280x720@150 held 456 ms (>= 400) without moving: still PRESS_DEVICE :: PRESS_DEVICE
+FT03_WIN_CHK PASS 1280x720@150 then 8 px: MOVE_PREVIEW :: got=MOVE_PREVIEW want=MOVE_PREVIEW
+FT03_WIN_CHK PASS 1280x720@150 preview follows the pointer to G6 :: { "kind": "N4", "x": 6, "y": 5, "rot": 0, "self_id": 6, "from": { "id": 6, "kind": "N4", "x": 4, "y": 5, "rot": 0 } } want={ "x": 6, "y": 5 }
+FT03_WIN_CHK PASS 1280x720@150 panel shows the move :: 移动 #6 N4
+FT03_WIN_CHK PASS 1280x720@150 screenshot 1280x720_150_6_move.png :: null=false err=0 img=(1280, 720) root=(1280, 720)
+FT03_WIN_CHK PASS 1280x720@150 Esc cancels the move preview :: IDLE 已取消移动，设备留在原位
+FT03_WIN_CHK PASS 1280x720@150 device still at its place :: got=[4, 5] want=[4, 5]
+FT03_WIN_CHK PASS 1280x720@150 world-1.json unchanged (no command committed) :: got=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892 want=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892
+FT03_WIN_CHK PASS 1280x720@150 session still ready :: got=ready want=ready
+FT03_WIN_CHK PASS 1920x1080@100 OS window size and root viewport = requested :: got=[(1920, 1080), (1920, 1080)] want=[(1920, 1080), (1920, 1080)]
+FT03_WIN_CHK PASS 1920x1080@100 session ready on the layout save :: ready 已加载存档
+FT03_WIN_CHK PASS 1920x1080@100 view at an integer window position :: (210.0, 32.0)
+FT03_WIN_CHK PASS 1920x1080@100 UI scale applied :: got=1.0 want=1.0
+FT03_WIN_CHK PASS 1920x1080@100 header strips follow UI scale :: got=[30, 22] want=[30, 22]
+FT03_WIN_CHK PASS 1920x1080@100 HUD minimum size fits the window :: (460.0, 219.0)
+FT03_WIN_CHK PASS 1920x1080@100 map view keeps room :: (1460.0, 1025.0)
+FT03_WIN_CHK PASS 1920x1080@100 initial view: 100 %, initial land centred (or held by the clamp) :: zoom=100 land=(702.0, 523.0) map=(745.0, 523.5) origin=(126, 91) held=["x one empty cell", "y centred"]
+FT03_WIN_CHK PASS 1920x1080@100 screenshot 1920x1080_100_1_init.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@100 screenshot: every fully visible column / row header has a label (13 cols, 12 rows) :: []
+FT03_WIN_CHK PASS 1920x1080@100 screenshot: header label ink centre within 2 px of the cell centre :: col max 1.288 (L) row max 0.890 (2)
+FT03_WIN_CHK PASS 1920x1080@100 screenshot: free land cells drawn at the gridBasis rect (24 cells) :: []
+FT03_WIN_CHK PASS 1920x1080@100 pointer over the view: hover = gridBasis cell, NONE over the headers (1440 points, 396 on headers/outside) :: []
+FT03_WIN_CHK PASS 1920x1080@100 status bar names the hovered cell :: []
+FT03_WIN_CHK PASS 1920x1080@100 left click on every fully visible device selects it (8 devices) :: []
+FT03_WIN_CHK PASS 1920x1080@100 screenshot 1920x1080_100_2_select.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@100 click on empty land D3 clears the selection :: before=8 after=0
+FT03_WIN_CHK PASS 1920x1080@100 click on the column header hits nothing :: selected=0 st=IDLE
+FT03_WIN_CHK PASS 1920x1080@100 wheel up zooms one step :: got=2 want=2
+FT03_WIN_CHK PASS 1920x1080@100 wheel zoom keeps the cursor point within 0.5 px :: (0.0, -0.474976)
+FT03_WIN_CHK PASS 1920x1080@100 status hover after zoom = cell under the cursor :: got=(4, 6) want=(4, 6)
+FT03_WIN_CHK PASS 1920x1080@100 screenshot 1920x1080_100_3_zoom.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@100 middle drag pans by the drag (then clamp) :: got=(-204, -146) want=(-204, -146)
+FT03_WIN_CHK PASS 1920x1080@100 input back to IDLE after the pan :: got=IDLE want=IDLE
+FT03_WIN_CHK PASS 1920x1080@100 screenshot 1920x1080_100_4_pan.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@100 far drag: field corner shows at most one empty cell (or the field is centred) :: got=(150, 112) want=(150, 112)
+FT03_WIN_CHK PASS 1920x1080@100 screenshot 1920x1080_100_5_edge.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@100 drag back restores the origin :: got=(7, -30) want=(7, -30)
+FT03_WIN_CHK PASS 1920x1080@100 wheel down returns to 100 % :: got=100 want=100
+FT03_WIN_CHK PASS 1920x1080@100 a device and a target two cells away are both on screen :: 
+FT03_WIN_CHK PASS 1920x1080@100 press on a device: PRESS_DEVICE :: got=PRESS_DEVICE want=PRESS_DEVICE
+FT03_WIN_CHK PASS 1920x1080@100 held 456 ms (>= 400) without moving: still PRESS_DEVICE :: PRESS_DEVICE
+FT03_WIN_CHK PASS 1920x1080@100 then 8 px: MOVE_PREVIEW :: got=MOVE_PREVIEW want=MOVE_PREVIEW
+FT03_WIN_CHK PASS 1920x1080@100 preview follows the pointer to E3 :: { "kind": "G1", "x": 4, "y": 2, "rot": 0, "self_id": 1, "from": { "id": 1, "kind": "G1", "x": 2, "y": 2, "rot": 0 } } want={ "x": 4, "y": 2 }
+FT03_WIN_CHK PASS 1920x1080@100 panel shows the move :: 移动 #1 G1
+FT03_WIN_CHK PASS 1920x1080@100 screenshot 1920x1080_100_6_move.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@100 Esc cancels the move preview :: IDLE 已取消移动，设备留在原位
+FT03_WIN_CHK PASS 1920x1080@100 device still at its place :: got=[2, 2] want=[2, 2]
+FT03_WIN_CHK PASS 1920x1080@100 world-1.json unchanged (no command committed) :: got=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892 want=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892
+FT03_WIN_CHK PASS 1920x1080@100 session still ready :: got=ready want=ready
+FT03_WIN_CHK PASS 1920x1080@125 OS window size and root viewport = requested :: got=[(1920, 1080), (1920, 1080)] want=[(1920, 1080), (1920, 1080)]
+FT03_WIN_CHK PASS 1920x1080@125 session ready on the layout save :: ready 已加载存档
+FT03_WIN_CHK PASS 1920x1080@125 view at an integer window position :: (263.0, 37.0)
+FT03_WIN_CHK PASS 1920x1080@125 UI scale applied :: got=1.25 want=1.25
+FT03_WIN_CHK PASS 1920x1080@125 header strips follow UI scale :: got=[38, 28] want=[38, 28]
+FT03_WIN_CHK PASS 1920x1080@125 HUD minimum size fits the window :: (576.0, 259.0)
+FT03_WIN_CHK PASS 1920x1080@125 map view keeps room :: (1344.0, 1015.0)
+FT03_WIN_CHK PASS 1920x1080@125 initial view: 100 %, initial land centred (or held by the clamp) :: zoom=100 land=(691.0, 521.0) map=(691.0, 521.5) origin=(115, 89) held=["y centred"]
+FT03_WIN_CHK PASS 1920x1080@125 screenshot 1920x1080_125_1_init.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@125 screenshot: every fully visible column / row header has a label (12 cols, 12 rows) :: []
+FT03_WIN_CHK PASS 1920x1080@125 screenshot: header label ink centre within 2 px of the cell centre :: col max 0.692 (L) row max 1.536 (2)
+FT03_WIN_CHK PASS 1920x1080@125 screenshot: free land cells drawn at the gridBasis rect (24 cells) :: []
+FT03_WIN_CHK PASS 1920x1080@125 pointer over the view: hover = gridBasis cell, NONE over the headers (1295 points, 338 on headers/outside) :: []
+FT03_WIN_CHK PASS 1920x1080@125 status bar names the hovered cell :: []
+FT03_WIN_CHK PASS 1920x1080@125 left click on every fully visible device selects it (8 devices) :: []
+FT03_WIN_CHK PASS 1920x1080@125 screenshot 1920x1080_125_2_select.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@125 click on empty land D3 clears the selection :: before=8 after=0
+FT03_WIN_CHK PASS 1920x1080@125 click on the column header hits nothing :: selected=0 st=IDLE
+FT03_WIN_CHK PASS 1920x1080@125 wheel up zooms one step :: got=2 want=2
+FT03_WIN_CHK PASS 1920x1080@125 wheel zoom keeps the cursor point within 0.5 px :: (0.349976, 0.325012)
+FT03_WIN_CHK PASS 1920x1080@125 status hover after zoom = cell under the cursor :: got=(4, 6) want=(4, 6)
+FT03_WIN_CHK PASS 1920x1080@125 screenshot 1920x1080_125_3_zoom.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@125 middle drag pans by the drag (then clamp) :: got=(-207, -156) want=(-207, -156)
+FT03_WIN_CHK PASS 1920x1080@125 input back to IDLE after the pan :: got=IDLE want=IDLE
+FT03_WIN_CHK PASS 1920x1080@125 screenshot 1920x1080_125_4_pan.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@125 far drag: field corner shows at most one empty cell (or the field is centred) :: got=(158, 118) want=(158, 118)
+FT03_WIN_CHK PASS 1920x1080@125 screenshot 1920x1080_125_5_edge.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@125 drag back restores the origin :: got=(4, -31) want=(4, -31)
+FT03_WIN_CHK PASS 1920x1080@125 wheel down returns to 100 % :: got=100 want=100
+FT03_WIN_CHK PASS 1920x1080@125 a device and a target two cells away are both on screen :: 
+FT03_WIN_CHK PASS 1920x1080@125 press on a device: PRESS_DEVICE :: got=PRESS_DEVICE want=PRESS_DEVICE
+FT03_WIN_CHK PASS 1920x1080@125 held 454 ms (>= 400) without moving: still PRESS_DEVICE :: PRESS_DEVICE
+FT03_WIN_CHK PASS 1920x1080@125 then 8 px: MOVE_PREVIEW :: got=MOVE_PREVIEW want=MOVE_PREVIEW
+FT03_WIN_CHK PASS 1920x1080@125 preview follows the pointer to E3 :: { "kind": "G1", "x": 4, "y": 2, "rot": 0, "self_id": 1, "from": { "id": 1, "kind": "G1", "x": 2, "y": 2, "rot": 0 } } want={ "x": 4, "y": 2 }
+FT03_WIN_CHK PASS 1920x1080@125 panel shows the move :: 移动 #1 G1
+FT03_WIN_CHK PASS 1920x1080@125 screenshot 1920x1080_125_6_move.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@125 Esc cancels the move preview :: IDLE 已取消移动，设备留在原位
+FT03_WIN_CHK PASS 1920x1080@125 device still at its place :: got=[2, 2] want=[2, 2]
+FT03_WIN_CHK PASS 1920x1080@125 world-1.json unchanged (no command committed) :: got=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892 want=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892
+FT03_WIN_CHK PASS 1920x1080@125 session still ready :: got=ready want=ready
+FT03_WIN_CHK PASS 1920x1080@150 OS window size and root viewport = requested :: got=[(1920, 1080), (1920, 1080)] want=[(1920, 1080), (1920, 1080)]
+FT03_WIN_CHK PASS 1920x1080@150 session ready on the layout save :: ready 已加载存档
+FT03_WIN_CHK PASS 1920x1080@150 view at an integer window position :: (315.0, 43.0)
+FT03_WIN_CHK PASS 1920x1080@150 UI scale applied :: got=1.5 want=1.5
+FT03_WIN_CHK PASS 1920x1080@150 header strips follow UI scale :: got=[45, 33] want=[45, 33]
+FT03_WIN_CHK PASS 1920x1080@150 HUD minimum size fits the window :: (690.0, 307.0)
+FT03_WIN_CHK PASS 1920x1080@150 map view keeps room :: (1230.0, 1003.0)
+FT03_WIN_CHK PASS 1920x1080@150 initial view: 100 %, initial land centred (or held by the clamp) :: zoom=100 land=(638.0, 518.0) map=(637.5, 518.0) origin=(62, 86) held=["y centred"]
+FT03_WIN_CHK PASS 1920x1080@150 screenshot 1920x1080_150_1_init.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@150 screenshot: every fully visible column / row header has a label (12 cols, 12 rows) :: []
+FT03_WIN_CHK PASS 1920x1080@150 screenshot: header label ink centre within 2 px of the cell centre :: col max 0.937 (E) row max 1.616 (2)
+FT03_WIN_CHK PASS 1920x1080@150 screenshot: free land cells drawn at the gridBasis rect (24 cells) :: []
+FT03_WIN_CHK PASS 1920x1080@150 pointer over the view: hover = gridBasis cell, NONE over the headers (1190 points, 230 on headers/outside) :: []
+FT03_WIN_CHK PASS 1920x1080@150 status bar names the hovered cell :: []
+FT03_WIN_CHK PASS 1920x1080@150 left click on every fully visible device selects it (8 devices) :: []
+FT03_WIN_CHK PASS 1920x1080@150 screenshot 1920x1080_150_2_select.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@150 click on empty land D3 clears the selection :: before=8 after=0
+FT03_WIN_CHK PASS 1920x1080@150 click on the column header hits nothing :: selected=0 st=IDLE
+FT03_WIN_CHK PASS 1920x1080@150 wheel up zooms one step :: got=2 want=2
+FT03_WIN_CHK PASS 1920x1080@150 wheel zoom keeps the cursor point within 0.5 px :: (0.25, 0.237488)
+FT03_WIN_CHK PASS 1920x1080@150 status hover after zoom = cell under the cursor :: got=(4, 6) want=(4, 6)
+FT03_WIN_CHK PASS 1920x1080@150 screenshot 1920x1080_150_3_zoom.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@150 middle drag pans by the drag (then clamp) :: got=(-263, -168) want=(-263, -168)
+FT03_WIN_CHK PASS 1920x1080@150 input back to IDLE after the pan :: got=IDLE want=IDLE
+FT03_WIN_CHK PASS 1920x1080@150 screenshot 1920x1080_150_4_pan.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@150 far drag: field corner shows at most one empty cell (or the field is centred) :: got=(165, 123) want=(165, 123)
+FT03_WIN_CHK PASS 1920x1080@150 screenshot 1920x1080_150_5_edge.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@150 drag back restores the origin :: got=(-52, -35) want=(-52, -35)
+FT03_WIN_CHK PASS 1920x1080@150 wheel down returns to 100 % :: got=100 want=100
+FT03_WIN_CHK PASS 1920x1080@150 a device and a target two cells away are both on screen :: 
+FT03_WIN_CHK PASS 1920x1080@150 press on a device: PRESS_DEVICE :: got=PRESS_DEVICE want=PRESS_DEVICE
+FT03_WIN_CHK PASS 1920x1080@150 held 458 ms (>= 400) without moving: still PRESS_DEVICE :: PRESS_DEVICE
+FT03_WIN_CHK PASS 1920x1080@150 then 8 px: MOVE_PREVIEW :: got=MOVE_PREVIEW want=MOVE_PREVIEW
+FT03_WIN_CHK PASS 1920x1080@150 preview follows the pointer to E3 :: { "kind": "G1", "x": 4, "y": 2, "rot": 0, "self_id": 1, "from": { "id": 1, "kind": "G1", "x": 2, "y": 2, "rot": 0 } } want={ "x": 4, "y": 2 }
+FT03_WIN_CHK PASS 1920x1080@150 panel shows the move :: 移动 #1 G1
+FT03_WIN_CHK PASS 1920x1080@150 screenshot 1920x1080_150_6_move.png :: null=false err=0 img=(1920, 1080) root=(1920, 1080)
+FT03_WIN_CHK PASS 1920x1080@150 Esc cancels the move preview :: IDLE 已取消移动，设备留在原位
+FT03_WIN_CHK PASS 1920x1080@150 device still at its place :: got=[2, 2] want=[2, 2]
+FT03_WIN_CHK PASS 1920x1080@150 world-1.json unchanged (no command committed) :: got=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892 want=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892
+FT03_WIN_CHK PASS 1920x1080@150 session still ready :: got=ready want=ready
+FT03_WIN_CHK PASS world-1.json unchanged over the whole run :: got=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892 want=1347342bac3d8b51a58cc63a7613c4a27b4c8af6807ee4194f441f54bc62a892
+FT03_WIN checks=243 failures=0 elapsed_ms=6226
+GUARD SPAWNED exit=0

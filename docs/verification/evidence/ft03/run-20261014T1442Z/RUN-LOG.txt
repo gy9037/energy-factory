@@ -41,5 +41,46 @@ t2  = 同版本编辑器引擎 G + --main-pack <导出的 pck> + -s drivers/ft03
   隔离 HOME 下只有引擎创建的空目录 Library/Application Support/EnergyFactoryFormalF1，没有任何文件；
   验证目录里只有 world-1.json 和 godot.log。
 
+== 实窗矩阵（统筹授权“FT-03 收尾授权”①：补跑一次，跑完即止，失败即报告）
+驱动 drivers/ft03_win.gd（sha256 6d293804…b466），launcher 同上（t2 方式，不加 --headless，PRESET=layout）：
+  PRESET=layout drivers/ft03run.sh t2 WIN layout-matrix 300 <WT>/docs/verification/evidence/ft03/run-20261014T1442Z/drivers/ft03_win.gd
+开始      case/label          方式  预置档  exit  墙钟s   结果
+23:56:41  WIN/layout-matrix   t2    layout  0     21.12   FT03_WIN checks=243 failures=0 elapsed_ms=6226；截图 36 张（6 档 × 6 张）
+方式说明：一个真实窗口（gl_compatibility，Apple M1 Max，Metal 4.1）；一个进程依次跑 6 档；输入全部是 Viewport.push_input
+  合成事件（R-18：不是真实鼠标/键盘）；截图取 root 视口纹理（不是屏幕截图）。
+显示器：只有一块 1720×1440（可用区 0,25 1720×1346，scale 1.0，96 dpi）。窗口位置 (220,338)。
+  1920×1080 三档：OS 报告的窗口尺寸与根视口都是 1920×1080（检查通过），视口按全尺寸渲染、截图完整；
+  但窗口右缘到 x=2140、下缘到 y=1418，超出屏幕（宽 1720）与可用区（下缘 1371），人眼在本机屏幕上看不到整窗。
+每档检查（详见 out/win/win_result.json 的 cells 与 results）：
+  OS 窗口尺寸 = 根视口 = 请求；会话 ready（“已加载存档”）；视图整数位置；ui_scale；表头条 30/22 × 比例；HUD 最小尺寸放得下；
+  初始视角（100 %，初始地块居中或由夹持决定）；截图上的表头标签墨迹中心与格中心距离 ≤ 2 px、空闲地块的填充色/格线位置；
+  37×29 px 网格 hover = gridBasis 格、表头上为 NONE、状态栏以格名开头；每个完整可见设备左键单击即选中；
+  空地单击取消选中；列表头单击无命中；滚轮放大支点 ≤ 0.5 px；中键拖动 = clamp(原点 + 拖动)；远拖到角落符合夹持规则；
+  拖回原点、滚轮缩回 100 %；按住设备 ≥ 450 ms（产品时钟）仍是 PRESS_DEVICE，再移 8 px 进 MOVE_PREVIEW，
+  预览跟到两格外，面板标题“移动 #id”，Esc 取消（“已取消移动…”），设备不动；world-1.json sha256 全程不变。
+档位               视图 global/size        初始原点     表头墨迹最大偏差 列/行 px   地块格  hover 点  单击设备  支点误差 px            移动
+1280×720@100      (210,32) 820×665       (-151,-89)   0.725 / 0.776               24      529       8         (0.25, 0.025)          #1 G1 C3→E3
+1280×720@125      (263,70) 704×622       (-205,-107)  0.434 / 1.396               18      418       7         (0.35, -0.462)         #2 C1 D4→F4
+1280×720@150      (315,82) 590×604       (-259,-114)  0.937 / 1.364               5       336       3         (-0.5, 0.125)          #6 N4 E6→G6
+1920×1080@100     (210,32) 1460×1025     (126,91)     1.288 / 0.890               24      1440      8         (0.0, -0.475)          #1 G1 C3→E3
+1920×1080@125     (263,37) 1344×1015     (115,89)     0.692 / 1.536               24      1295      8         (0.35, 0.325)          #1 G1 C3→E3
+1920×1080@150     (315,43) 1230×1003     (62,86)      0.937 / 1.616               24      1190      8         (0.25, 0.237)          #1 G1 C3→E3
+  1920×1080@100 初始视角 x 轴由夹持决定（左侧恰好露出一格空白，地块中心 702 对地图区中心 745），与 FT-03.md §5 第 5 条一致。
+  6 档的移动目标都与已有设备重叠，预览为“不能放下”（红）；本轮只证明预览跟随与取消，没有覆盖实窗下的绿色可放预览和松手提交。
+前台与真实输入：win_result.json real_os_input_events = {}（全程没有真实 OS 输入事件进入窗口）；
+  window_events：focus_entered 于 307 ms（窗口启动时取得了前台焦点）；mouse_entered 于 657 ms，只有这一次，
+  来源无法区分：驱动每档都发 WM_MOUSE_ENTER 通知，而真实光标当时在 (757,1044)，本就落在 1280×720 窗口范围内。
+  开窗约 21 s，单次，未重跑。
+默认目录：defstat 前后 P4 SAME 39 行、F1 absent；default-meta-before/after.txt 逐字相同（run.json default_dirs_metadata_unchanged=true）。
+隔离 HOME：0 个文件；但实窗运行时引擎在 Library/Application Support/EnergyFactoryFormalF1/shader_cache/ 下建了 14 个着色器子目录，
+  每个下面又有 1 个空子目录，没有任何文件。headless 运行时只有空的 EnergyFactoryFormalF1 目录。
+  不隔离 HOME 时（人工双击）这些空目录会出现在真实 home；归 K-18/U-17/FT-11，FT-03 没有改。
+验证目录结束时只有 world-1.json、godot.log 和驱动写的 win/（截图 + win_result.json）。godot.log 246 行，无 error/warning。
+
+驱动预检（不是证据，日志未入库）：正式运行前在 /tmp/ft03/windry/d1..d3 用 --headless ++ --dry-headless 跑驱动本身，修了驱动的两个问题：
+  d1：headless 虚拟渲染器不发 frame_post_draw，截图处卡住到看门狗 → dry 模式下不等该信号；
+  d2：create_timer(0.45) 按帧增量计时，按产品时钟只过了 316–342 ms，按住期未满 350 ms → 改为按 Time.get_ticks_msec 等满 450 ms。
+  预检中截图/像素类检查在 headless 下必然失败（无渲染），其余检查全部通过。预检前后 defstat：P4 SAME 39 行、F1 absent。
+
 == 未运行
-实窗矩阵（1280×720、1920×1080 × 100/125/150%）、真实鼠标/键盘、触控板手势：未运行，原因见 FT-03.md。
+真实鼠标/键盘（V7，R-18）、触控板手势：未运行，也不声称支持。
