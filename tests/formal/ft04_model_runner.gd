@@ -396,7 +396,7 @@ func m07_bootstrap() -> void:
 # ---------------------------------------------------------------- M-08 grid
 func m08_grid() -> void:
 	cur = "M-08"
-	for k in ["N4", "N1"]:
+	for k in ["N4", "N1", "N2", "N3"]:
 		var w := bootstrap()
 		World.field_rec(w, "F01")["priority"] = "research"
 		var s1 := add(w, "F01", "S1")
@@ -627,6 +627,24 @@ func m12_generator_states() -> void:
 	add(wp, "F01", "U1")
 	World.field_rec(wp, "F01")["paused"] = true
 	eq("paused field: G6 not dispatched", fo(Tick.step(eco, wp))["gas"], 0)
+	# paused field with a stocked battery: no generation, storage still serves sales/research (FT-01 contract line 30)
+	for c in [["sale", 12000, 0, 420000, 0], ["research", 6000, 6000, 210000, 600000]]:
+		var wb := grid_world("F01", 1080)
+		World.field_rec(wb, "F01")["priority"] = c[0]
+		add(wb, "F01", "G1")
+		var sb := add(wb, "F01", "S1")
+		add(wb, "F01", "U1")
+		add(wb, "F01", "R1")
+		sb["stock_mE"] = 600000
+		World.field_rec(wb, "F01")["paused"] = true
+		var c0 := uc(wb)
+		var r0 := urp(wb)
+		var rb := Tick.step(eco, wb)
+		var ob := fo(rb)
+		eq("paused + battery (%s): p0/ch/gas 0, dis 12 E at the rate" % c[0], [rb["ok"], ob["p0"], ob["ch"], ob["gas"], ob["dis"]], [true, 0, 0, 0, 12000])
+		eq("paused + battery (%s): sold/research/income/RP" % c[0], [ob["sold"], ob["research"], rb["income_uC"], rb["rp_uRP"]], [c[1], c[2], c[3], c[4]])
+		eq("paused + battery (%s): coins/RP/stock deltas match the report, dis = sold + research" % c[0],
+			[uc(wb) - c0, urp(wb) - r0, 600000 - sb["stock_mE"], ob["sold"] + ob["research"]], [rb["income_uC"], rb["rp_uRP"], ob["dis"], ob["dis"]])
 	for c in [[1080, 0], [360, 84000], [0, 33600]]:
 		var ws := grid_world("F01", c[0])
 		add(ws, "F01", "G2")
