@@ -1,0 +1,54 @@
+P4 SAME lines=      39 sha=c6719d91240a02b5
+F1 default dir absent
+== 03:17:44 probes-source
+{"mode": "probes-source", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft04-rv-20261014T1917Z/probes-source/home", "cwd": "/private/tmp/ft04-rv-20261014T1917Z/snapshot", "pck": null, "driver": "/private/tmp/ft04-rv-20261014T1917Z/drivers/probes.gd", "wall_s": 0.84}
+stdout_tail: 
+RV_PROBES catalog_ok=true econ_ok=true out=/private/tmp/ft04-rv-20261014T1917Z/probes-source/result.json
+stderr_tail: 
+rc=0
+== 03:17:45 probes-package
+{"mode": "probes-package", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft04-rv-20261014T1917Z/probes-package/home", "cwd": "/private/tmp/ft04-rv-20261014T1917Z/probes-package", "pck": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/b00ea59/macos/unzipped/Energy Factory Formal Test.app/Contents/Resources/Energy Factory Formal Test.pck", "driver": "/private/tmp/ft04-rv-20261014T1917Z/drivers/probes.gd", "wall_s": 0.37}
+stdout_tail: 
+RV_PROBES catalog_ok=true econ_ok=true out=/private/tmp/ft04-rv-20261014T1917Z/probes-package/result.json
+stderr_tail: 
+rc=0
+== 03:17:45 control/probes-package-2253b74
+{"mode": "control/probes-package-2253b74", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft04-rv-20261014T1917Z/control/probes-package-2253b74/home", "cwd": "/private/tmp/ft04-rv-20261014T1917Z/control/probes-package-2253b74", "pck": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/2253b74/macos/unzipped/Energy Factory Formal Test.app/Contents/Resources/Energy Factory Formal Test.pck", "driver": "/private/tmp/ft04-rv-20261014T1917Z/drivers/probes.gd", "wall_s": 0.391}
+stdout_tail: 
+RV_PROBES catalog_ok=true econ_ok=true out=/private/tmp/ft04-rv-20261014T1917Z/control/probes-package-2253b74/result.json
+stderr_tail: 
+rc=0
+== 03:17:46 ft03-model-source
+{"mode": "ft03-model-source", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft04-rv-20261014T1917Z/ft03-model-source/home", "cwd": "/private/tmp/ft04-rv-20261014T1917Z/snapshot", "pck": null, "driver": "/private/tmp/ft04-rv-20261014T1917Z/drivers/ft03_model_runner.gd", "wall_s": 17.283}
+{"checks": 389, "failures": 0, "failed": []}
+stdout_tail: 
+FT03_MODEL checks=389 failures=0 elapsed_ms=16408
+stderr_tail:        [4] start_session (/private/tmp/ft04-rv-20261014T1917Z/drivers/ft03_model_runner.gd:447)
+       [5] t09 (/private/tmp/ft04-rv-20261014T1917Z/drivers/ft03_model_runner.gd:576)
+       [6] _initialize (/private/tmp/ft04-rv-20261014T1917Z/drivers/ft03_model_runner.gd:57)
+rc=0
+== 03:18:03 ft03-model-package
+{"mode": "ft03-model-package", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft04-rv-20261014T1917Z/ft03-model-package/home", "cwd": "/private/tmp/ft04-rv-20261014T1917Z/ft03-model-package", "pck": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/b00ea59/macos/unzipped/Energy Factory Formal Test.app/Contents/Resources/Energy Factory Formal Test.pck", "driver": "/private/tmp/ft04-rv-20261014T1917Z/drivers/ft03_model_runner.gd", "wall_s": 14.753}
+{"checks": 389, "failures": 0, "failed": []}
+stdout_tail: 
+FT03_MODEL checks=389 failures=0 elapsed_ms=13855
+stderr_tail:        [4] start_session (/private/tmp/ft04-rv-20261014T1917Z/drivers/ft03_model_runner.gd:447)
+       [5] t09 (/private/tmp/ft04-rv-20261014T1917Z/drivers/ft03_model_runner.gd:576)
+       [6] _initialize (/private/tmp/ft04-rv-20261014T1917Z/drivers/ft03_model_runner.gd:57)
+rc=0
+== 03:18:18 ft04-model-source
+{"mode": "ft04-model-source", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft04-rv-20261014T1917Z/ft04-model-source/home", "cwd": "/private/tmp/ft04-rv-20261014T1917Z/snapshot", "pck": null, "driver": "/private/tmp/ft04-rv-20261014T1917Z/drivers/ft04_model_runner.gd", "wall_s": 10.954}
+{"checks": 195, "failures": 0, "failed": []}
+stdout_tail: 
+FT04_MODEL checks=195 failures=0 elapsed_ms=10565
+stderr_tail: 
+rc=0
+== 03:18:29 ft04-model-package
+{"mode": "ft04-model-package", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft04-rv-20261014T1917Z/ft04-model-package/home", "cwd": "/private/tmp/ft04-rv-20261014T1917Z/ft04-model-package", "pck": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/b00ea59/macos/unzipped/Energy Factory Formal Test.app/Contents/Resources/Energy Factory Formal Test.pck", "driver": "/private/tmp/ft04-rv-20261014T1917Z/drivers/ft04_model_runner.gd", "wall_s": 10.511}
+{"checks": 195, "failures": 0, "failed": []}
+stdout_tail: 
+FT04_MODEL checks=195 failures=0 elapsed_ms=10121
+stderr_tail: 
+rc=0
+P4 SAME lines=      39 sha=c6719d91240a02b5
+F1 default dir absent

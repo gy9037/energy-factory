@@ -1,0 +1,128 @@
+FT-03 金额下界残留 + FT-04 余额累加边界（P2）定点返修  运行记录  run-20261014T1917Z
+本文件是实现者的运行记录，不是验收结论。时间为本机 +0800，2026-10-15（目录名用 UTC）。
+报告：
+  FT-03 定点复验  /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-15-FT03-fix-recheck.md（低严重度残留：-2^63 通过金额校验）
+  FT-04 独立复核  /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-15-FT04-independent-review.md（P2：余额累加越过 int64 回绕）
+  两份报告提到的复核原始目录 /private/tmp/ft03fix-ft04-independent-ojc_9gq_ 已不存在，反例用本人驱动 drivers/probes.gd 按报告描述重建。
+WT = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1，分支 feature/formal-f1-foundation
+G  = WT/.tools/godot-macos/Godot.app/Contents/MacOS/Godot（4.7.2-stable official，sha256 c7cccbf8…8ccf）
+默认目录检查 = drivers/defstat.sh：对 ~/Library/Application Support/EnergyFactoryP4 只做 find + stat（%N|%z|%m），
+  与基线 /tmp/uib/def-before2.txt（39 行，副本 defstat/baseline-def-before2.txt）cmp；另报告 EnergyFactoryFormalF1 默认目录是否存在。
+  从不打开文件内容。defstat/def-rv-*.txt 是原始 stat 输出（路径前缀替换为 <P4>），6 份全部与基线逐字相同；
+  stdout（含“F1 default dir absent”原文）在 defstat/stdout-export-*.txt、tests/defstat-stdout-*.txt、rerun/all.log。
+
+== 提交
+b00ea591192697f290bd64c9f66f7bd194c1a776  修复（03:06:55）：src/formal/model/world.gd、tick.gd、dec.gd，两个 runner 新增检查
+a2447fb8c17988953269ddb80b06e0ca36d87a55  只改 tests/formal/ft04_model_runner.gd（03:16:19）：M-16 余额边界改在合法世界上做
+  b00ea59 → a2447fb 只改这一个测试文件（rerun/b00ea59-vs-a2447fb.diffstat.txt），产品源、内容、配置相同，所以 b00ea59 的包就是 a2447fb 的包。
+  c99a096（修复前 HEAD）与 2253b74（对照旧包）之间产品源、内容、配置无差异（git diff --stat 2253b74 c99a096 -- src content
+  project.godot export_presets.cfg formal_main.tscn 为空；tick/world/dec 三个 blob 相同），所以旧包就是修复前的产品。
+
+== 修复说明
+① FT-03 金额下界（world.gd catchup_problems）
+   原：not m["ok"] or absi(m["v"]) > MONEY_ABS。absi(-2^63) 在 int64 下仍是 -2^63，不大于 2^62，于是 -2^63 被当成合法。
+   改：not m["ok"] or m["v"] < -MONEY_ABS or m["v"] > MONEY_ABS，两侧直接比较，不再取绝对值。
+   作用于全部 4 个共享金额键：catchup.rep_coins_uC / rep_rp_uRP，last_report.coins_uC / rp_uRP。
+② FT-04 余额累加（tick.gd step）
+   原：提交时 Dec.fmt(coins + income)、Dec.fmt(rp + gain)，int64 溢出时回绕成负数且 ok=true。
+   改：tick 开始时解析 coins_uC / rp_uRP（非规范串或 RP < 0 → 错误）；t >= 2^53-1 → 错误（t+1 会离开存档整数范围）；
+       在写任何库存 / 余额 / t 之前检查 c0 > INT64_MAX - income、r0 > INT64_MAX - gain（income、gain 由 Flow.check 保证 >= 0，
+       所以 INT64_MAX - x 不会回绕）。任一错误 → ok=false、返回、世界一字不改（FT-02 §9.5 故障屏障）。
+       提交时直接用 c0 / r0 加，不再二次解析。dec.gd 新增 INT64_MAX 常量。
+
+== 新增检查
+FT-03 model runner r02_catchup：+26 项（363 → 389）
+  - 复核探针 C0（job 1、next_job 2、target 1、credit 1000、anchor 0、金额 0）合法；
+  - C0 + rep_coins_uC = -2^63 → validate ["catchup range rep_coins_uC"]、codec invalid；
+  - 金额矩阵：catchup（进行中作业 mid）与 last_report（已完成报告 done）各 2 键 × 6 值 = 24 项：
+    ±2^62 接受（validate [] 且 codec valid）；±(2^62+1)、-2^63、2^63-1 拒绝（对应 range 原因且 codec invalid）。
+FT-04 model runner M-16：+12 项（183 → 195；M-16 共 17 项）
+  - 复核探针：Commands bootstrap、研究优先、两个余额都 2^63-1（validate []）→ ok=false、2 条错误、世界不变；
+  - 合法边界世界：Commands bootstrap → 注入 660 RP 用研究命令买 T1-01、T1-02、T2-00 → 注入 10000 C 用 Commands.build
+    依次放 3 台 G1 + 1 台 S1（行优先第一个可放锚点，旋转 0）→ 余额清零。World.validate = []；
+    一 tick：收入 3000000 µC、RP 600000 µRP、电池充到 12000 mE；
+  - coins = 2^63-1 - 3000000 → ok，正好落在 2^63-1，电池充电、t+1、仍合法；+1 → ok=false、1 条错误、世界逐字节不变；
+  - rp    = 2^63-1 - 600000  → 同上；+1 → 同上；
+  - 开始时非规范余额 "12a"、"-0"（coins）与 "-1"（rp）→ ok=false、世界不变；
+  - t = 2^53-2 → ok，t 变为 2^53-1；t = 2^53-1 → ok=false、世界不变。
+
+== 导出（drivers/export.sh；HEAD = b00ea59，产品树干净 build/status-before.txt 为空）
+03:10:04–03:10:24  HOME=/tmp/godot-home G --headless --path WT --export-release macOS builds/formal-f1/b00ea59/macos/EnergyFactoryFormalF1.zip
+  build/export-b00ea59.log        rc 0，0 个 error / warning 行
+  build/zip-members-b00ea59.txt   zip 60587548 B
+  build/pck-members-b00ea59.txt   52 项（build/pck_dir.py 读 pck 目录；name|size|md5）
+  build/pck-diff-2253b74-b00ea59.txt  与旧包 2253b74 逐项比较：只有 .godot/uid_cache.bin、dec.gdc、tick.gdc、world.gdc 不同，其余 48 项相同
+  build/sha256.txt、build/zip-member-sha256.txt（unzip -p 直接从 zip 读出，与解包副本相同）
+  新包：zip  32b508b5d723afa1b973ef76995f4a8e8b95f67716f2d4981ac943955372bd7e
+        pck  616164c2c589610b20981d98f6c3903ea83166eec0336143486bc076c75af240（175448 B）
+             实际 PCK 路径：WT/builds/formal-f1/b00ea59/macos/unzipped/Energy Factory Formal Test.app/Contents/Resources/Energy Factory Formal Test.pck
+        可执行文件 42845d84eea911329da661ce554be4df74c22371f8031a560c116510d7a7ba77
+  对照旧包 2253b74：pck d23e200e7e2b24794ba3614d9dec4b85b51feaafc4b35c0df0eef28f116cd27a（未改动）
+  defstat：导出前后 P4 SAME 39 行，F1 默认目录不存在。
+
+== 反例复跑（复跑根 /private/tmp/ft04-rv-20261014T1917Z，临时产物；入库副本在 rerun/）
+准备：rerun/setup.sh <ROOT>
+  - snapshot/ = git archive a2447fb 的 content、src、tests、docs/ft02 和配置文件，187 个文件（rerun/snapshot-sha256.txt，快照本身未入库）；
+  - drivers/probes.gd = 本人反例驱动（只记录原始观测，不判 pass/fail；不用 Dec.INT64_MAX，所以旧包也能跑）；
+  - drivers/ft03_model_runner.gd、ft04_model_runner.gd = git show a2447fb（sha256 97535b02…、fcb7cd58…）；
+  - 各文件 sha256 见 rerun/setup-sha256.txt。
+执行：rerun/run-rv.py <ROOT> <mode>，rerun/all.sh 依次跑全部模式（rerun/all.log，含前后 defstat stdout）。
+  每个模式新建 <ROOT>/<mode>/{home,verification}，HOME=home，argv 由 FT-02 v1.0.2 预启动守卫
+  （snapshot/docs/ft02/ft02_launch_guard.py 的 run()）生成，原样存于 <mode>/argv.json；结果 run.json、result.json、stdout/stderr、verification/godot.log。
+  源码模式：--path snapshot，cwd = snapshot；包模式：同版本引擎 + --main-pack <pck>，cwd = 运行目录（无项目文件，res:// 只有 pck）。
+  ft03-model-package 加 ++ --fixture-dir=<ROOT>/snapshot/tests/formal/fixtures（tests/ 不在包内）。
+
+开始      模式                              pck               exit  结果
+03:17:44  probes-source                     —（快照）          0     见下表“新”列
+03:17:45  probes-package                    新 b00ea59 616164c2  0     result.json 与 probes-source 逐字节相同（sha256 59461337…）
+03:17:45  control/probes-package-2253b74    旧 2253b74 d23e200e  0     复现两项缺陷（见下表“旧”列；sha256 89b9c35d…）
+03:17:46  ft03-model-source                 —                 0     FT03_MODEL checks=389 failures=0
+03:18:03  ft03-model-package                新                0     FT03_MODEL checks=389 failures=0
+03:18:18  ft04-model-source                 —                 0     FT04_MODEL checks=195 failures=0
+03:18:29  ft04-model-package                新                0     FT04_MODEL checks=195 failures=0
+  紧凑视图：rerun/probes-compact.txt（drivers/show.py）。stderr：probes 与 ft04 runner 0 行；ft03 runner 唯一的 ERROR 是 t09 故意写入
+  "not json" 触发的引擎解析报错（与上一轮相同）。各隔离 HOME 下只有引擎建的空目录 Library/Application Support/EnergyFactoryFormalF1
+  （rerun/lstat-listing-homes.txt），归 FT-11。
+
+反例                                        旧包 2253b74（= 修复前）                         新（源码快照 = 新 pck）
+FT-03 C0                                    validate []、codec valid                         相同（正常作业不受影响）
+FT-03 C0 + rep_coins_uC = -2^63             validate []、codec valid                         ["catchup range rep_coins_uC"]、codec invalid
+FT-03 正常作业 mid / 已完成报告 done          [] / valid                                       相同
+FT-03 4 个金额键 = -2^63                     4 项全部 [] / valid                              4 项全部 range 原因 / invalid
+FT-03 4 个金额键 = ±2^62                     接受                                             接受
+FT-03 4 个金额键 = ±(2^62+1)、2^63-1          拒绝                                             拒绝
+FT-04 复核探针（bootstrap、研究优先、         ok=true，coins -9223372036853875809、             ok=false，2 条错误（coins / rp above int64），
+      两余额 2^63-1；income 900000、RP 600000）  rp -9223372036854175809，t 0→1，              世界逐字节不变，validate_after []
+                                            validate_after ["rp negative"]
+FT-04 合法边界世界空跑                        ok，+3000000 µC、+600000 µRP、电池 12000          相同
+FT-04 coins = 2^63-1 - 3000000               ok，落在 9223372036854775807                       相同
+FT-04 coins = 2^63-1 - 3000000 + 1           ok=true，coins 回绕为 -9223372036854775808，     ok=false，1 条错误，世界逐字节不变（电池 0、t 0、rp 0）
+                                            电池仍充电、t+1
+FT-04 rp = 2^63-1 - 600000                   ok，落在 9223372036854775807                       相同
+FT-04 rp = 2^63-1 - 600000 + 1               ok=true，rp 回绕为 -9223372036854775808，         ok=false，1 条错误，世界逐字节不变
+                                            validate_after ["rp negative"]
+上述“新”列中，每个被拒的 FT-04 情形在 tick 前 World.validate = []（合法世界），拒绝后 validate 仍为 []。
+
+== 源码测试（HEAD a2447fb，HOME=/tmp/godot-home，03:19:49–03:21:01，drivers/final-tests.sh）
+tests/head.txt            HEAD、产品/测试路径 git status（开始与结束均为空）、tick/world/dec/两个 runner/引擎 sha256、起止时间
+tests/import.log          G --headless --path WT --import                                    rc 0，0 个 error / warning
+tests/model.{log,json}    ft03_model_runner.gd ++ --scratch=… --out=…                         FT03_MODEL checks=389 failures=0（唯一 ERROR 是 t09 的 "not json"）
+tests/ui.{log,json}       ft03_ui_runner.gd                                                  FT03_UI checks=188 failures=0
+tests/gates.log           python3 -B tests/formal/ft03_gates.py（cwd=WT）                     FT03_GATES files=22 presets=2 failures=0
+tests/ft04.{log,json}     ft04_model_runner.gd                                               FT04_MODEL checks=195 failures=0
+tests/rc.txt              5 个 rc 都是 0
+tests/defstat-stdout-before/after.txt  P4 SAME 39 行，F1 default dir absent
+回退检查（drivers/revert_check.sh：把一个产品文件换成 c99a096 版本，用 HEAD runner 跑，再还原并核对 sha256）
+tests/revert-tick-c99a096.txt   tick.gd = c99a096（fc964d72…）：FT04_MODEL 195 项 7 项失败：复核探针、coins +1、rp +1、"12a"、"-0"、"-1"、t = 2^53-1；
+                                还原 OK f19807a7…
+tests/revert-world-c99a096.txt  world.gd = c99a096（09d5f331…）：FT03_MODEL 389 项 5 项失败：C0 + -2^63 探针、4 个金额键 = -2^63（validate []、codec valid）；
+                                还原 OK f6c91e54…
+tests/revert/<tag>/{run.log,out.json}  两次回退运行的原始输出
+tests/lstat-listing-scratch.txt  两个 scratch 目录的列表（scratch 本身未入库）
+
+== 未入库 / 说明
+- 提交前的开发自检（/tmp/ft04/rv/dev-*.json，以及 03:14–03:16 对未提交工作树的回归与回退检查）不是证据，已被上面 HEAD a2447fb 的运行取代。
+- rerun/run-rv.py 在 setup 之前只改了文档字符串（快照来源写成 a2447fb）；入库副本即实际使用的版本（rerun/setup-sha256.txt）。
+- 驱动引用 /tmp 路径（PM R2 仍然成立）：drivers/ 下是同字节副本；lslist.py 副本在 rerun/。
+- 本目录的 .gd 副本在下次导入时会得到 .uid，不提交。
+- 在本目录内执行 shasum -a 256 -c INDEX-SHA256SUMS.txt 可核对全部入库文件（索引不含自身）。索引由 drivers/index.py 生成（遇到链接即拒绝；按字节序排序）。

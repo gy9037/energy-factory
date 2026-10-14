@@ -1,0 +1,108 @@
+probes-source  engine 4.7.2-stable (official) catalog_ok True econ_ok True
+probes-source  FT03 C0 {"validate": [], "codec": "valid"}
+probes-source  FT03 C0_rep_coins_minus_2^63 {"validate": ["catchup range rep_coins_uC"], "codec": "invalid"}
+probes-source  FT03 normal_job_mid {"validate": [], "codec": "valid"}
+probes-source  FT03 normal_report_done {"validate": [], "codec": "valid"}
+probes-source  FT03 matrix catchup     rep_coins_uC   4611686018427387904 [] valid
+probes-source  FT03 matrix catchup     rep_coins_uC  -4611686018427387904 [] valid
+probes-source  FT03 matrix catchup     rep_coins_uC   4611686018427387905 ['catchup range rep_coins_uC'] invalid
+probes-source  FT03 matrix catchup     rep_coins_uC  -4611686018427387905 ['catchup range rep_coins_uC'] invalid
+probes-source  FT03 matrix catchup     rep_coins_uC  -9223372036854775808 ['catchup range rep_coins_uC'] invalid
+probes-source  FT03 matrix catchup     rep_coins_uC   9223372036854775807 ['catchup range rep_coins_uC'] invalid
+probes-source  FT03 matrix catchup     rep_rp_uRP     4611686018427387904 [] valid
+probes-source  FT03 matrix catchup     rep_rp_uRP    -4611686018427387904 [] valid
+probes-source  FT03 matrix catchup     rep_rp_uRP     4611686018427387905 ['catchup range rep_rp_uRP'] invalid
+probes-source  FT03 matrix catchup     rep_rp_uRP    -4611686018427387905 ['catchup range rep_rp_uRP'] invalid
+probes-source  FT03 matrix catchup     rep_rp_uRP    -9223372036854775808 ['catchup range rep_rp_uRP'] invalid
+probes-source  FT03 matrix catchup     rep_rp_uRP     9223372036854775807 ['catchup range rep_rp_uRP'] invalid
+probes-source  FT03 matrix last_report coins_uC       4611686018427387904 [] valid
+probes-source  FT03 matrix last_report coins_uC      -4611686018427387904 [] valid
+probes-source  FT03 matrix last_report coins_uC       4611686018427387905 ['last_report range coins_uC'] invalid
+probes-source  FT03 matrix last_report coins_uC      -4611686018427387905 ['last_report range coins_uC'] invalid
+probes-source  FT03 matrix last_report coins_uC      -9223372036854775808 ['last_report range coins_uC'] invalid
+probes-source  FT03 matrix last_report coins_uC       9223372036854775807 ['last_report range coins_uC'] invalid
+probes-source  FT03 matrix last_report rp_uRP         4611686018427387904 [] valid
+probes-source  FT03 matrix last_report rp_uRP        -4611686018427387904 [] valid
+probes-source  FT03 matrix last_report rp_uRP         4611686018427387905 ['last_report range rp_uRP'] invalid
+probes-source  FT03 matrix last_report rp_uRP        -4611686018427387905 ['last_report range rp_uRP'] invalid
+probes-source  FT03 matrix last_report rp_uRP        -9223372036854775808 ['last_report range rp_uRP'] invalid
+probes-source  FT03 matrix last_report rp_uRP         9223372036854775807 ['last_report range rp_uRP'] invalid
+probes-source  FT04 review_probe_bootstrap_research_both_2^63-1 {"ok": false, "errors": ["coins_uC 9223372036854775807 + income 900000 above int64", "rp_uRP 9223372036854775807 + 600000 above int64"], "income_uC": 900000, "rp_gain_uRP": 600000, "coins_uC_after": "9223372036854775807", "rp_uRP_after": "9223372036854775807", "t_after": 0, "world_byte_identical": true, "validate_before_n": 0, "validate_after": []}
+probes-source  FT04 boundary_world {"devices": ["1 G1 (2,2)", "2 C1 (3,3)", "3 N1 (4,2)", "4 N2 (6,2)", "5 N3 (7,2)", "6 N4 (4,5)", "7 U1 (6,5)", "8 R1 (7,5)", "9 G1 (9,2)", "10 G1 (3,4)", "11 G1 (5,4)", "12 S1 (3,2)"], "researched": ["T1-00", "T1-01", "T1-02", "T2-00"], "t": 0, "priority": "sale"}
+probes-source  FT04 boundary_dry_run {"ok": true, "errors": [], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "3000000", "rp_uRP_after": "600000", "t_after": 1, "world_byte_identical": false, "battery_stock_after": 12000, "validate_before_n": 0, "validate_after": []}
+probes-source  FT04 coins_uC_at_2^63-1-3000000 {"ok": true, "errors": [], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "9223372036854775807", "rp_uRP_after": "600000", "t_after": 1, "world_byte_identical": false, "battery_stock_after": 12000, "start_coins_uC": "9223372036851775807", "validate_before_n": 0, "validate_after": []}
+probes-source  FT04 coins_uC_at_2^63-1-3000000+1 {"ok": false, "errors": ["coins_uC 9223372036851775808 + income 3000000 above int64"], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "9223372036851775808", "rp_uRP_after": "0", "t_after": 0, "world_byte_identical": true, "battery_stock_after": 0, "start_coins_uC": "9223372036851775808", "validate_before_n": 0, "validate_after": []}
+probes-source  FT04 rp_uRP_at_2^63-1-600000 {"ok": true, "errors": [], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "3000000", "rp_uRP_after": "9223372036854775807", "t_after": 1, "world_byte_identical": false, "battery_stock_after": 12000, "start_rp_uRP": "9223372036854175807", "validate_before_n": 0, "validate_after": []}
+probes-source  FT04 rp_uRP_at_2^63-1-600000+1 {"ok": false, "errors": ["rp_uRP 9223372036854175808 + 600000 above int64"], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "0", "rp_uRP_after": "9223372036854175808", "t_after": 0, "world_byte_identical": true, "battery_stock_after": 0, "start_rp_uRP": "9223372036854175808", "validate_before_n": 0, "validate_after": []}
+probes-package  engine 4.7.2-stable (official) catalog_ok True econ_ok True
+probes-package  FT03 C0 {"validate": [], "codec": "valid"}
+probes-package  FT03 C0_rep_coins_minus_2^63 {"validate": ["catchup range rep_coins_uC"], "codec": "invalid"}
+probes-package  FT03 normal_job_mid {"validate": [], "codec": "valid"}
+probes-package  FT03 normal_report_done {"validate": [], "codec": "valid"}
+probes-package  FT03 matrix catchup     rep_coins_uC   4611686018427387904 [] valid
+probes-package  FT03 matrix catchup     rep_coins_uC  -4611686018427387904 [] valid
+probes-package  FT03 matrix catchup     rep_coins_uC   4611686018427387905 ['catchup range rep_coins_uC'] invalid
+probes-package  FT03 matrix catchup     rep_coins_uC  -4611686018427387905 ['catchup range rep_coins_uC'] invalid
+probes-package  FT03 matrix catchup     rep_coins_uC  -9223372036854775808 ['catchup range rep_coins_uC'] invalid
+probes-package  FT03 matrix catchup     rep_coins_uC   9223372036854775807 ['catchup range rep_coins_uC'] invalid
+probes-package  FT03 matrix catchup     rep_rp_uRP     4611686018427387904 [] valid
+probes-package  FT03 matrix catchup     rep_rp_uRP    -4611686018427387904 [] valid
+probes-package  FT03 matrix catchup     rep_rp_uRP     4611686018427387905 ['catchup range rep_rp_uRP'] invalid
+probes-package  FT03 matrix catchup     rep_rp_uRP    -4611686018427387905 ['catchup range rep_rp_uRP'] invalid
+probes-package  FT03 matrix catchup     rep_rp_uRP    -9223372036854775808 ['catchup range rep_rp_uRP'] invalid
+probes-package  FT03 matrix catchup     rep_rp_uRP     9223372036854775807 ['catchup range rep_rp_uRP'] invalid
+probes-package  FT03 matrix last_report coins_uC       4611686018427387904 [] valid
+probes-package  FT03 matrix last_report coins_uC      -4611686018427387904 [] valid
+probes-package  FT03 matrix last_report coins_uC       4611686018427387905 ['last_report range coins_uC'] invalid
+probes-package  FT03 matrix last_report coins_uC      -4611686018427387905 ['last_report range coins_uC'] invalid
+probes-package  FT03 matrix last_report coins_uC      -9223372036854775808 ['last_report range coins_uC'] invalid
+probes-package  FT03 matrix last_report coins_uC       9223372036854775807 ['last_report range coins_uC'] invalid
+probes-package  FT03 matrix last_report rp_uRP         4611686018427387904 [] valid
+probes-package  FT03 matrix last_report rp_uRP        -4611686018427387904 [] valid
+probes-package  FT03 matrix last_report rp_uRP         4611686018427387905 ['last_report range rp_uRP'] invalid
+probes-package  FT03 matrix last_report rp_uRP        -4611686018427387905 ['last_report range rp_uRP'] invalid
+probes-package  FT03 matrix last_report rp_uRP        -9223372036854775808 ['last_report range rp_uRP'] invalid
+probes-package  FT03 matrix last_report rp_uRP         9223372036854775807 ['last_report range rp_uRP'] invalid
+probes-package  FT04 review_probe_bootstrap_research_both_2^63-1 {"ok": false, "errors": ["coins_uC 9223372036854775807 + income 900000 above int64", "rp_uRP 9223372036854775807 + 600000 above int64"], "income_uC": 900000, "rp_gain_uRP": 600000, "coins_uC_after": "9223372036854775807", "rp_uRP_after": "9223372036854775807", "t_after": 0, "world_byte_identical": true, "validate_before_n": 0, "validate_after": []}
+probes-package  FT04 boundary_world {"devices": ["1 G1 (2,2)", "2 C1 (3,3)", "3 N1 (4,2)", "4 N2 (6,2)", "5 N3 (7,2)", "6 N4 (4,5)", "7 U1 (6,5)", "8 R1 (7,5)", "9 G1 (9,2)", "10 G1 (3,4)", "11 G1 (5,4)", "12 S1 (3,2)"], "researched": ["T1-00", "T1-01", "T1-02", "T2-00"], "t": 0, "priority": "sale"}
+probes-package  FT04 boundary_dry_run {"ok": true, "errors": [], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "3000000", "rp_uRP_after": "600000", "t_after": 1, "world_byte_identical": false, "battery_stock_after": 12000, "validate_before_n": 0, "validate_after": []}
+probes-package  FT04 coins_uC_at_2^63-1-3000000 {"ok": true, "errors": [], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "9223372036854775807", "rp_uRP_after": "600000", "t_after": 1, "world_byte_identical": false, "battery_stock_after": 12000, "start_coins_uC": "9223372036851775807", "validate_before_n": 0, "validate_after": []}
+probes-package  FT04 coins_uC_at_2^63-1-3000000+1 {"ok": false, "errors": ["coins_uC 9223372036851775808 + income 3000000 above int64"], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "9223372036851775808", "rp_uRP_after": "0", "t_after": 0, "world_byte_identical": true, "battery_stock_after": 0, "start_coins_uC": "9223372036851775808", "validate_before_n": 0, "validate_after": []}
+probes-package  FT04 rp_uRP_at_2^63-1-600000 {"ok": true, "errors": [], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "3000000", "rp_uRP_after": "9223372036854775807", "t_after": 1, "world_byte_identical": false, "battery_stock_after": 12000, "start_rp_uRP": "9223372036854175807", "validate_before_n": 0, "validate_after": []}
+probes-package  FT04 rp_uRP_at_2^63-1-600000+1 {"ok": false, "errors": ["rp_uRP 9223372036854175808 + 600000 above int64"], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "0", "rp_uRP_after": "9223372036854175808", "t_after": 0, "world_byte_identical": true, "battery_stock_after": 0, "start_rp_uRP": "9223372036854175808", "validate_before_n": 0, "validate_after": []}
+control/probes-package-2253b74  engine 4.7.2-stable (official) catalog_ok True econ_ok True
+control/probes-package-2253b74  FT03 C0 {"validate": [], "codec": "valid"}
+control/probes-package-2253b74  FT03 C0_rep_coins_minus_2^63 {"validate": [], "codec": "valid"}
+control/probes-package-2253b74  FT03 normal_job_mid {"validate": [], "codec": "valid"}
+control/probes-package-2253b74  FT03 normal_report_done {"validate": [], "codec": "valid"}
+control/probes-package-2253b74  FT03 matrix catchup     rep_coins_uC   4611686018427387904 [] valid
+control/probes-package-2253b74  FT03 matrix catchup     rep_coins_uC  -4611686018427387904 [] valid
+control/probes-package-2253b74  FT03 matrix catchup     rep_coins_uC   4611686018427387905 ['catchup range rep_coins_uC'] invalid
+control/probes-package-2253b74  FT03 matrix catchup     rep_coins_uC  -4611686018427387905 ['catchup range rep_coins_uC'] invalid
+control/probes-package-2253b74  FT03 matrix catchup     rep_coins_uC  -9223372036854775808 [] valid
+control/probes-package-2253b74  FT03 matrix catchup     rep_coins_uC   9223372036854775807 ['catchup range rep_coins_uC'] invalid
+control/probes-package-2253b74  FT03 matrix catchup     rep_rp_uRP     4611686018427387904 [] valid
+control/probes-package-2253b74  FT03 matrix catchup     rep_rp_uRP    -4611686018427387904 [] valid
+control/probes-package-2253b74  FT03 matrix catchup     rep_rp_uRP     4611686018427387905 ['catchup range rep_rp_uRP'] invalid
+control/probes-package-2253b74  FT03 matrix catchup     rep_rp_uRP    -4611686018427387905 ['catchup range rep_rp_uRP'] invalid
+control/probes-package-2253b74  FT03 matrix catchup     rep_rp_uRP    -9223372036854775808 [] valid
+control/probes-package-2253b74  FT03 matrix catchup     rep_rp_uRP     9223372036854775807 ['catchup range rep_rp_uRP'] invalid
+control/probes-package-2253b74  FT03 matrix last_report coins_uC       4611686018427387904 [] valid
+control/probes-package-2253b74  FT03 matrix last_report coins_uC      -4611686018427387904 [] valid
+control/probes-package-2253b74  FT03 matrix last_report coins_uC       4611686018427387905 ['last_report range coins_uC'] invalid
+control/probes-package-2253b74  FT03 matrix last_report coins_uC      -4611686018427387905 ['last_report range coins_uC'] invalid
+control/probes-package-2253b74  FT03 matrix last_report coins_uC      -9223372036854775808 [] valid
+control/probes-package-2253b74  FT03 matrix last_report coins_uC       9223372036854775807 ['last_report range coins_uC'] invalid
+control/probes-package-2253b74  FT03 matrix last_report rp_uRP         4611686018427387904 [] valid
+control/probes-package-2253b74  FT03 matrix last_report rp_uRP        -4611686018427387904 [] valid
+control/probes-package-2253b74  FT03 matrix last_report rp_uRP         4611686018427387905 ['last_report range rp_uRP'] invalid
+control/probes-package-2253b74  FT03 matrix last_report rp_uRP        -4611686018427387905 ['last_report range rp_uRP'] invalid
+control/probes-package-2253b74  FT03 matrix last_report rp_uRP        -9223372036854775808 [] valid
+control/probes-package-2253b74  FT03 matrix last_report rp_uRP         9223372036854775807 ['last_report range rp_uRP'] invalid
+control/probes-package-2253b74  FT04 review_probe_bootstrap_research_both_2^63-1 {"ok": true, "errors": [], "income_uC": 900000, "rp_gain_uRP": 600000, "coins_uC_after": "-9223372036853875809", "rp_uRP_after": "-9223372036854175809", "t_after": 1, "world_byte_identical": false, "validate_before_n": 0, "validate_after": ["rp negative"]}
+control/probes-package-2253b74  FT04 boundary_world {"devices": ["1 G1 (2,2)", "2 C1 (3,3)", "3 N1 (4,2)", "4 N2 (6,2)", "5 N3 (7,2)", "6 N4 (4,5)", "7 U1 (6,5)", "8 R1 (7,5)", "9 G1 (9,2)", "10 G1 (3,4)", "11 G1 (5,4)", "12 S1 (3,2)"], "researched": ["T1-00", "T1-01", "T1-02", "T2-00"], "t": 0, "priority": "sale"}
+control/probes-package-2253b74  FT04 boundary_dry_run {"ok": true, "errors": [], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "3000000", "rp_uRP_after": "600000", "t_after": 1, "world_byte_identical": false, "battery_stock_after": 12000, "validate_before_n": 0, "validate_after": []}
+control/probes-package-2253b74  FT04 coins_uC_at_2^63-1-3000000 {"ok": true, "errors": [], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "9223372036854775807", "rp_uRP_after": "600000", "t_after": 1, "world_byte_identical": false, "battery_stock_after": 12000, "start_coins_uC": "9223372036851775807", "validate_before_n": 0, "validate_after": []}
+control/probes-package-2253b74  FT04 coins_uC_at_2^63-1-3000000+1 {"ok": true, "errors": [], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "-9223372036854775808", "rp_uRP_after": "600000", "t_after": 1, "world_byte_identical": false, "battery_stock_after": 12000, "start_coins_uC": "9223372036851775808", "validate_before_n": 0, "validate_after": []}
+control/probes-package-2253b74  FT04 rp_uRP_at_2^63-1-600000 {"ok": true, "errors": [], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "3000000", "rp_uRP_after": "9223372036854775807", "t_after": 1, "world_byte_identical": false, "battery_stock_after": 12000, "start_rp_uRP": "9223372036854175807", "validate_before_n": 0, "validate_after": []}
+control/probes-package-2253b74  FT04 rp_uRP_at_2^63-1-600000+1 {"ok": true, "errors": [], "income_uC": 3000000, "rp_gain_uRP": 600000, "coins_uC_after": "3000000", "rp_uRP_after": "-9223372036854775808", "t_after": 1, "world_byte_identical": false, "battery_stock_after": 12000, "start_rp_uRP": "9223372036854175808", "validate_before_n": 0, "validate_after": ["rp negative"]}

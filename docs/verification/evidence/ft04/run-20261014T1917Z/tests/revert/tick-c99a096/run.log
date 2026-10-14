@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL M-16 review probe: Commands bootstrap, research priority, both balances 2^63-1 (validate=[]): ok=false, 2 errors, world untouched :: [[], []]
+FAIL M-16 coins_uC = 2^63-1 - 3000000 + 1 (valid world): ok=false, one error, battery/t/balances untouched :: [[], []]
+FAIL M-16 rp_uRP = 2^63-1 - 600000 + 1 (valid world): ok=false, one error, battery/t/balances untouched :: [[], []]
+FAIL M-16 coins_uC = "12a" at tick start: ok=false, world untouched :: []
+FAIL M-16 coins_uC = "-0" at tick start: ok=false, world untouched :: []
+FAIL M-16 rp_uRP = "-1" at tick start: ok=false, world untouched :: []
+FAIL M-16 t = 2^53-1: ok=false (t+1 would leave the saved range), world untouched :: []
+FT04_MODEL checks=195 failures=7 elapsed_ms=12440

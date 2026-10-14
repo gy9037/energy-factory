@@ -1,0 +1,11 @@
+running ft04 against c99a096:src/formal/model/tick.gd (fc964d72211cfa26424cbdc6a82a81d2aef17634f0308d7fa9dd841f812b68f4); runner fcb7cd580813dc23
+godot rc=1
+FAIL M-16 review probe: Commands bootstrap, research priority, both balances 2^63-1 (validate=[]): ok=false, 2 errors, world untouched :: [[], []]
+FAIL M-16 coins_uC = 2^63-1 - 3000000 + 1 (valid world): ok=false, one error, battery/t/balances untouched :: [[], []]
+FAIL M-16 rp_uRP = 2^63-1 - 600000 + 1 (valid world): ok=false, one error, battery/t/balances untouched :: [[], []]
+FAIL M-16 coins_uC = "12a" at tick start: ok=false, world untouched :: []
+FAIL M-16 coins_uC = "-0" at tick start: ok=false, world untouched :: []
+FAIL M-16 rp_uRP = "-1" at tick start: ok=false, world untouched :: []
+FAIL M-16 t = 2^53-1: ok=false (t+1 would leave the saved range), world untouched :: []
+FT04_MODEL checks=195 failures=7 elapsed_ms=12440
+restored OK f19807a748d400e3f5105d9df4ff9478e7b806f89fbe325617a2b5ee7349a339

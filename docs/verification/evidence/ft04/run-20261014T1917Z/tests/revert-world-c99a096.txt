@@ -1,0 +1,9 @@
+running ft03 against c99a096:src/formal/model/world.gd (09d5f33101b6480e1a6d6653e023937227f0c1def1f1907715637343d9dc5cc4); runner 97535b02872c070d
+godot rc=1
+FAIL F03-02 review probe C0 with rep_coins_uC -2^63: validate / codec :: got=[[], "valid"] want=[["catchup range rep_coins_uC"], "invalid"]
+FAIL F03-02 money c.rep_coins_uC = -9223372036854775808 rejected -> catchup range rep_coins_uC :: [] codec=valid
+FAIL F03-02 money c.rep_rp_uRP = -9223372036854775808 rejected -> catchup range rep_rp_uRP :: [] codec=valid
+FAIL F03-02 money r.coins_uC = -9223372036854775808 rejected -> last_report range coins_uC :: [] codec=valid
+FAIL F03-02 money r.rp_uRP = -9223372036854775808 rejected -> last_report range rp_uRP :: [] codec=valid
+FT03_MODEL checks=389 failures=5 elapsed_ms=20716
+restored OK f6c91e5409998ff503e0939000e86682d30398ad96dca48d493cf8fb2ea088f9

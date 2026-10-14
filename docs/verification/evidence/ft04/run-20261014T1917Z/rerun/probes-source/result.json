@@ -1,0 +1,341 @@
+{
+ "engine": "4.7.2-stable (official)",
+ "catalog_ok": true,
+ "econ_ok": true,
+ "ft03": {
+  "C0": {
+   "validate": [],
+   "codec": "valid"
+  },
+  "C0_rep_coins_minus_2^63": {
+   "validate": [
+    "catchup range rep_coins_uC"
+   ],
+   "codec": "invalid"
+  },
+  "normal_job_mid": {
+   "validate": [],
+   "codec": "valid"
+  },
+  "normal_report_done": {
+   "validate": [],
+   "codec": "valid"
+  },
+  "money_matrix": [
+   {
+    "record": "catchup",
+    "key": "rep_coins_uC",
+    "value": "4611686018427387904",
+    "validate": [],
+    "codec": "valid"
+   },
+   {
+    "record": "catchup",
+    "key": "rep_coins_uC",
+    "value": "-4611686018427387904",
+    "validate": [],
+    "codec": "valid"
+   },
+   {
+    "record": "catchup",
+    "key": "rep_coins_uC",
+    "value": "4611686018427387905",
+    "validate": [
+     "catchup range rep_coins_uC"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "catchup",
+    "key": "rep_coins_uC",
+    "value": "-4611686018427387905",
+    "validate": [
+     "catchup range rep_coins_uC"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "catchup",
+    "key": "rep_coins_uC",
+    "value": "-9223372036854775808",
+    "validate": [
+     "catchup range rep_coins_uC"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "catchup",
+    "key": "rep_coins_uC",
+    "value": "9223372036854775807",
+    "validate": [
+     "catchup range rep_coins_uC"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "catchup",
+    "key": "rep_rp_uRP",
+    "value": "4611686018427387904",
+    "validate": [],
+    "codec": "valid"
+   },
+   {
+    "record": "catchup",
+    "key": "rep_rp_uRP",
+    "value": "-4611686018427387904",
+    "validate": [],
+    "codec": "valid"
+   },
+   {
+    "record": "catchup",
+    "key": "rep_rp_uRP",
+    "value": "4611686018427387905",
+    "validate": [
+     "catchup range rep_rp_uRP"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "catchup",
+    "key": "rep_rp_uRP",
+    "value": "-4611686018427387905",
+    "validate": [
+     "catchup range rep_rp_uRP"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "catchup",
+    "key": "rep_rp_uRP",
+    "value": "-9223372036854775808",
+    "validate": [
+     "catchup range rep_rp_uRP"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "catchup",
+    "key": "rep_rp_uRP",
+    "value": "9223372036854775807",
+    "validate": [
+     "catchup range rep_rp_uRP"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "last_report",
+    "key": "coins_uC",
+    "value": "4611686018427387904",
+    "validate": [],
+    "codec": "valid"
+   },
+   {
+    "record": "last_report",
+    "key": "coins_uC",
+    "value": "-4611686018427387904",
+    "validate": [],
+    "codec": "valid"
+   },
+   {
+    "record": "last_report",
+    "key": "coins_uC",
+    "value": "4611686018427387905",
+    "validate": [
+     "last_report range coins_uC"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "last_report",
+    "key": "coins_uC",
+    "value": "-4611686018427387905",
+    "validate": [
+     "last_report range coins_uC"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "last_report",
+    "key": "coins_uC",
+    "value": "-9223372036854775808",
+    "validate": [
+     "last_report range coins_uC"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "last_report",
+    "key": "coins_uC",
+    "value": "9223372036854775807",
+    "validate": [
+     "last_report range coins_uC"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "last_report",
+    "key": "rp_uRP",
+    "value": "4611686018427387904",
+    "validate": [],
+    "codec": "valid"
+   },
+   {
+    "record": "last_report",
+    "key": "rp_uRP",
+    "value": "-4611686018427387904",
+    "validate": [],
+    "codec": "valid"
+   },
+   {
+    "record": "last_report",
+    "key": "rp_uRP",
+    "value": "4611686018427387905",
+    "validate": [
+     "last_report range rp_uRP"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "last_report",
+    "key": "rp_uRP",
+    "value": "-4611686018427387905",
+    "validate": [
+     "last_report range rp_uRP"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "last_report",
+    "key": "rp_uRP",
+    "value": "-9223372036854775808",
+    "validate": [
+     "last_report range rp_uRP"
+    ],
+    "codec": "invalid"
+   },
+   {
+    "record": "last_report",
+    "key": "rp_uRP",
+    "value": "9223372036854775807",
+    "validate": [
+     "last_report range rp_uRP"
+    ],
+    "codec": "invalid"
+   }
+  ]
+ },
+ "ft04": {
+  "review_probe_bootstrap_research_both_2^63-1": {
+   "validate_before": [],
+   "ok": false,
+   "errors": [
+    "coins_uC 9223372036854775807 + income 900000 above int64",
+    "rp_uRP 9223372036854775807 + 600000 above int64"
+   ],
+   "income_uC": 900000,
+   "rp_gain_uRP": 600000,
+   "coins_uC_after": "9223372036854775807",
+   "rp_uRP_after": "9223372036854775807",
+   "t_after": 0,
+   "world_byte_identical": true,
+   "validate_after": []
+  },
+  "boundary_world": {
+   "devices": [
+    "1 G1 (2,2)",
+    "2 C1 (3,3)",
+    "3 N1 (4,2)",
+    "4 N2 (6,2)",
+    "5 N3 (7,2)",
+    "6 N4 (4,5)",
+    "7 U1 (6,5)",
+    "8 R1 (7,5)",
+    "9 G1 (9,2)",
+    "10 G1 (3,4)",
+    "11 G1 (5,4)",
+    "12 S1 (3,2)"
+   ],
+   "researched": [
+    "T1-00",
+    "T1-01",
+    "T1-02",
+    "T2-00"
+   ],
+   "t": 0,
+   "priority": "sale"
+  },
+  "boundary_dry_run": {
+   "validate_before": [],
+   "ok": true,
+   "errors": [],
+   "income_uC": 3000000,
+   "rp_gain_uRP": 600000,
+   "coins_uC_after": "3000000",
+   "rp_uRP_after": "600000",
+   "t_after": 1,
+   "world_byte_identical": false,
+   "validate_after": [],
+   "battery_stock_after": 12000
+  },
+  "coins_uC_at_2^63-1-3000000": {
+   "validate_before": [],
+   "ok": true,
+   "errors": [],
+   "income_uC": 3000000,
+   "rp_gain_uRP": 600000,
+   "coins_uC_after": "9223372036854775807",
+   "rp_uRP_after": "600000",
+   "t_after": 1,
+   "world_byte_identical": false,
+   "validate_after": [],
+   "battery_stock_after": 12000,
+   "start_coins_uC": "9223372036851775807"
+  },
+  "coins_uC_at_2^63-1-3000000+1": {
+   "validate_before": [],
+   "ok": false,
+   "errors": [
+    "coins_uC 9223372036851775808 + income 3000000 above int64"
+   ],
+   "income_uC": 3000000,
+   "rp_gain_uRP": 600000,
+   "coins_uC_after": "9223372036851775808",
+   "rp_uRP_after": "0",
+   "t_after": 0,
+   "world_byte_identical": true,
+   "validate_after": [],
+   "battery_stock_after": 0,
+   "start_coins_uC": "9223372036851775808"
+  },
+  "rp_uRP_at_2^63-1-600000": {
+   "validate_before": [],
+   "ok": true,
+   "errors": [],
+   "income_uC": 3000000,
+   "rp_gain_uRP": 600000,
+   "coins_uC_after": "3000000",
+   "rp_uRP_after": "9223372036854775807",
+   "t_after": 1,
+   "world_byte_identical": false,
+   "validate_after": [],
+   "battery_stock_after": 12000,
+   "start_rp_uRP": "9223372036854175807"
+  },
+  "rp_uRP_at_2^63-1-600000+1": {
+   "validate_before": [],
+   "ok": false,
+   "errors": [
+    "rp_uRP 9223372036854175808 + 600000 above int64"
+   ],
+   "income_uC": 3000000,
+   "rp_gain_uRP": 600000,
+   "coins_uC_after": "0",
+   "rp_uRP_after": "9223372036854175808",
+   "t_after": 0,
+   "world_byte_identical": true,
+   "validate_after": [],
+   "battery_stock_after": 0,
+   "start_rp_uRP": "9223372036854175808"
+  }
+ }
+}
