@@ -1,0 +1,264 @@
+{
+  "scope": "FT-02 proposal micro-benchmarks. Synthetic struct-of-arrays model, NOT the product model; sizing input only.",
+  "machine": {
+    "hw_model": "MacBookPro18,2",
+    "cpu": "Apple M1 Max",
+    "memsize_bytes": 34359738368,
+    "ncpu": 10,
+    "os": "15.7.4 (24G517)"
+  },
+  "engine": {
+    "binary": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory/.tools/godot-macos/Godot.app/Contents/MacOS/Godot",
+    "version_reported": "4.7.2-stable (official)",
+    "binary_sha256": "c7cccbf8fb143e34e02fd6521e09be2c2b974f0d5db080b19071c9c570718ccf"
+  },
+  "throwaway_project": "/tmp/ft02-probe (custom_user_dir_name FT02ProbeTmp, HOME=/tmp/godot-home); scripts copied from docs/ft02, hashes equal",
+  "script_sha256": {
+    "docs/ft02/ft02_tick_bench.gd": "1e0426d9022cac655d2e909666e1df82cac2761e9004c9be669ac04f08df903d",
+    "docs/ft02/ft02_save_bench.gd": "e0d5188542c6dea50f91b4d4a288dec39358b0c2550a7cec8e48c708f708ec49"
+  },
+  "tick_bench": [
+    {
+      "argv": "--headless --path /tmp/ft02-probe --script ft02_tick_bench.gd ++ --devices=1885 --ticks=3000 --seed=1",
+      "result": {
+        "C": 563,
+        "G": 753,
+        "R": 91,
+        "S": 186,
+        "coins": 2696966020000,
+        "cool_rounds_max": 3,
+        "cool_rounds_mean": 3.0,
+        "devices": 1885,
+        "edges": 1383,
+        "engine": "4.7.2-stable (official)",
+        "est_86400_ticks_s": 220.1,
+        "rp": 1140447266200,
+        "ticks": 3000,
+        "usec_per_tick": 2547.5
+      }
+    },
+    {
+      "argv": "--headless --path /tmp/ft02-probe --script ft02_tick_bench.gd ++ --devices=1885 --ticks=3000 --seed=2",
+      "result": {
+        "C": 563,
+        "G": 753,
+        "R": 91,
+        "S": 186,
+        "coins": 2681717360000,
+        "cool_rounds_max": 3,
+        "cool_rounds_mean": 3.0,
+        "devices": 1885,
+        "edges": 1378,
+        "engine": "4.7.2-stable (official)",
+        "est_86400_ticks_s": 247.2,
+        "rp": 1150567494000,
+        "ticks": 3000,
+        "usec_per_tick": 2861.0
+      }
+    },
+    {
+      "argv": "--headless --path /tmp/ft02-probe --script ft02_tick_bench.gd ++ --devices=900 --ticks=3000 --seed=1",
+      "result": {
+        "C": 268,
+        "G": 357,
+        "R": 42,
+        "S": 88,
+        "coins": 1287027840000,
+        "cool_rounds_max": 3,
+        "cool_rounds_mean": 3.0,
+        "devices": 900,
+        "edges": 638,
+        "engine": "4.7.2-stable (official)",
+        "est_86400_ticks_s": 112.4,
+        "rp": 519025587860,
+        "ticks": 3000,
+        "usec_per_tick": 1300.9
+      }
+    },
+    {
+      "argv": "--headless --path /tmp/ft02-probe --script ft02_tick_bench.gd ++ --devices=900 --ticks=3000 --seed=2",
+      "result": {
+        "C": 268,
+        "G": 357,
+        "R": 42,
+        "S": 88,
+        "coins": 1278124260000,
+        "cool_rounds_max": 2,
+        "cool_rounds_mean": 2.0,
+        "devices": 900,
+        "edges": 653,
+        "engine": "4.7.2-stable (official)",
+        "est_86400_ticks_s": 103.0,
+        "rp": 568401056400,
+        "ticks": 3000,
+        "usec_per_tick": 1192.4
+      }
+    },
+    {
+      "argv": "--headless --path /tmp/ft02-probe --script ft02_tick_bench.gd ++ --devices=600 --ticks=3000 --seed=1",
+      "result": {
+        "C": 176,
+        "G": 237,
+        "R": 27,
+        "S": 57,
+        "coins": 873676580000,
+        "cool_rounds_max": 2,
+        "cool_rounds_mean": 2.0,
+        "devices": 600,
+        "edges": 426,
+        "engine": "4.7.2-stable (official)",
+        "est_86400_ticks_s": 65.8,
+        "rp": 367161482400,
+        "ticks": 3000,
+        "usec_per_tick": 762.0
+      }
+    },
+    {
+      "argv": "--headless --path /tmp/ft02-probe --script ft02_tick_bench.gd ++ --devices=600 --ticks=3000 --seed=2",
+      "result": {
+        "C": 176,
+        "G": 237,
+        "R": 27,
+        "S": 57,
+        "coins": 815547460000,
+        "cool_rounds_max": 3,
+        "cool_rounds_mean": 3.0,
+        "devices": 600,
+        "edges": 449,
+        "engine": "4.7.2-stable (official)",
+        "est_86400_ticks_s": 67.4,
+        "rp": 346537912680,
+        "ticks": 3000,
+        "usec_per_tick": 780.0
+      }
+    },
+    {
+      "argv": "--headless --path /tmp/ft02-probe --script ft02_tick_bench.gd ++ --devices=300 --ticks=3000 --seed=1",
+      "result": {
+        "C": 86,
+        "G": 117,
+        "R": 11,
+        "S": 27,
+        "coins": 407363520270,
+        "cool_rounds_max": 2,
+        "cool_rounds_mean": 2.0,
+        "devices": 300,
+        "edges": 204,
+        "engine": "4.7.2-stable (official)",
+        "est_86400_ticks_s": 30.7,
+        "rp": 160995425300,
+        "ticks": 3000,
+        "usec_per_tick": 355.9
+      }
+    },
+    {
+      "argv": "--headless --path /tmp/ft02-probe --script ft02_tick_bench.gd ++ --devices=300 --ticks=3000 --seed=2",
+      "result": {
+        "C": 86,
+        "G": 117,
+        "R": 11,
+        "S": 27,
+        "coins": 440363665000,
+        "cool_rounds_max": 2,
+        "cool_rounds_mean": 2.0,
+        "devices": 300,
+        "edges": 200,
+        "engine": "4.7.2-stable (official)",
+        "est_86400_ticks_s": 28.3,
+        "rp": 162314978800,
+        "ticks": 3000,
+        "usec_per_tick": 327.4
+      }
+    },
+    {
+      "argv": "--headless --path /tmp/ft02-probe --script ft02_tick_bench.gd ++ --devices=8 --ticks=3000 --seed=1",
+      "result": {
+        "C": 6,
+        "G": 12,
+        "R": 6,
+        "S": 6,
+        "coins": 49123200000,
+        "cool_rounds_max": 1,
+        "cool_rounds_mean": 1.0,
+        "devices": 8,
+        "edges": 9,
+        "engine": "4.7.2-stable (official)",
+        "est_86400_ticks_s": 2.2,
+        "rp": 20840760000,
+        "ticks": 3000,
+        "usec_per_tick": 24.9
+      }
+    },
+    {
+      "argv": "--headless --path /tmp/ft02-probe --script ft02_tick_bench.gd ++ --devices=8 --ticks=3000 --seed=2",
+      "result": {
+        "C": 6,
+        "G": 12,
+        "R": 6,
+        "S": 6,
+        "coins": 38997199500,
+        "cool_rounds_max": 1,
+        "cool_rounds_mean": 1.0,
+        "devices": 8,
+        "edges": 10,
+        "engine": "4.7.2-stable (official)",
+        "est_86400_ticks_s": 2.8,
+        "rp": 17788910000,
+        "ticks": 3000,
+        "usec_per_tick": 32.5
+      }
+    }
+  ],
+  "save_bench": [
+    {
+      "argv": "--headless --path /tmp/ft02-probe --script ft02_save_bench.gd ++ --dir=/tmp/ft02-savebench-dir --devices=1885 --reps=5",
+      "result": {
+        "bytes": 106630,
+        "devices": 1885,
+        "engine": "4.7.2-stable (official)",
+        "ok": true,
+        "readback_parse_validate_ms": 6.501,
+        "rename_ms": 0.184,
+        "reps": 5,
+        "sha256_ms": 0.436,
+        "stringify_ms": 2.806,
+        "write_ms": 0.319
+      }
+    },
+    {
+      "argv": "--headless --path /tmp/ft02-probe --script ft02_save_bench.gd ++ --dir=/tmp/ft02-savebench-dir --devices=600 --reps=5",
+      "result": {
+        "bytes": 33850,
+        "devices": 600,
+        "engine": "4.7.2-stable (official)",
+        "ok": true,
+        "readback_parse_validate_ms": 2.122,
+        "rename_ms": 0.136,
+        "reps": 5,
+        "sha256_ms": 0.139,
+        "stringify_ms": 0.871,
+        "write_ms": 0.141
+      }
+    },
+    {
+      "argv": "--headless --path /tmp/ft02-probe --script ft02_save_bench.gd ++ --dir=/tmp/ft02-savebench-dir --devices=60 --reps=5",
+      "result": {
+        "bytes": 3665,
+        "devices": 60,
+        "engine": "4.7.2-stable (official)",
+        "ok": true,
+        "readback_parse_validate_ms": 0.275,
+        "rename_ms": 0.137,
+        "reps": 5,
+        "sha256_ms": 0.015,
+        "stringify_ms": 0.098,
+        "write_ms": 0.084
+      }
+    }
+  ],
+  "notes": [
+    "Wall-clock single run per argv, warm-up 200 ticks then 3000 timed ticks; run-to-run variance on this machine was observed up to about +/-30% (an earlier uncommitted same-day run gave 2490.7/2594.9 us/tick at 1885 devices and 478.9/482.2 at 300).",
+    "save_bench reports the per-stage minimum over --reps; the backup copy step of the proposed commit protocol is not included.",
+    "est_86400_ticks_s = usec_per_tick * 86400 / 1e6, a linear extrapolation, not a measured 24h run."
+  ]
+}
