@@ -123,6 +123,37 @@ func bootstrap() -> Dictionary:
 	return w
 
 
+## Legal F01 world (World.validate = []): Commands bootstrap; RP injected and T1-01, T1-02, T2-00
+## bought with the research command; coins injected and 3 more G1 + 1 S1 placed with Commands.build
+## at the first free anchor (row-major scan, rotation 0); then coins / RP set to 0. At t=0 one tick
+## sells, researches and charges the battery.
+func legal_storage_world() -> Dictionary:
+	var w := bootstrap()
+	w["rp_uRP"] = Dec.fmt(660 * Tech.URP_PER_RP)
+	for n in ["T1-01", "T1-02", "T2-00"]:
+		var r := Tech.research(cat, w, n)
+		if not r["ok"]:
+			push_error("legal_storage_world research %s failed %s" % [n, str(r["reasons"])])
+			return {}
+		w = r["world"]
+	w["coins_uC"] = Dec.fmt(10000 * Dec.UC_PER_C)
+	for kind in ["G1", "G1", "G1", "S1"]:
+		var placed := false
+		for y in 32:
+			for x in 32:
+				if not placed:
+					var r := Commands.build(cat, w, "F01", kind, x, y, 0)
+					if r["ok"]:
+						w = r["world"]
+						placed = true
+		if not placed:
+			push_error("legal_storage_world: no free anchor for " + kind)
+			return {}
+	w["coins_uC"] = "0"
+	w["rp_uRP"] = "0"
+	return w
+
+
 ## Device row appended without placement rules (the step reads kind/level/field only).
 func add(w: Dictionary, fid: String, kind: String, level := 0) -> Dictionary:
 	var d := World.new_device(cat, w["next_device_id"], kind, fid, 0, 0, 0)
@@ -901,30 +932,7 @@ func m16_fault_barrier() -> void:
 	var rr := Tick.step(eco, wr)
 	ok("review probe: Commands bootstrap, research priority, both balances 2^63-1 (validate=[]): ok=false, 2 errors, world untouched",
 		vr.is_empty() and not rr["ok"] and rr["errors"].size() == 2 and JSON.stringify(wr) == br, [vr, rr["errors"]])
-	var bw := grid_world("F01", 1080)
-	for i in 4:
-		add(bw, "F01", "G1")
-	var bs := add(bw, "F01", "S1")
-	add(bw, "F01", "U1")
-	add(bw, "F01", "R1")
-	var dry: Dictionary = bw.duplicate(true)
-	var rd := Tick.step(eco, dry)
-	var inc := {"coins_uC": rd["income_uC"], "rp_uRP": rd["rp_uRP"]}
-	var st1: int = World.device(dry, bs["id"])["stock_mE"]
-	ok("boundary world: one night tick earns coins and RP and charges the battery", rd["ok"] and inc["coins_uC"] > 0 and inc["rp_uRP"] > 0 and st1 > 0,
-		[rd["errors"], inc, st1])
-	for key in ["coins_uC", "rp_uRP"]:
-		for over in [0, 1]:
-			var wb: Dictionary = bw.duplicate(true)
-			wb[key] = Dec.fmt(Dec.INT64_MAX - inc[key] + over)
-			var bb := JSON.stringify(wb)
-			var rb := Tick.step(eco, wb)
-			if over == 0:
-				eq("%s = 2^63-1 - %d: ok, lands exactly on 2^63-1, battery charged, t+1" % [key, inc[key]],
-					[rb["ok"], wb[key], World.device(wb, bs["id"])["stock_mE"], wb["t"]], [true, "9223372036854775807", st1, 1081])
-			else:
-				ok("%s = 2^63-1 - %d + 1: ok=false, one error, battery/t/balances untouched" % [key, inc[key]],
-					not rb["ok"] and rb["errors"].size() == 1 and JSON.stringify(wb) == bb, rb["errors"])
+	m16_balance_bound()
 	for c in [["coins_uC", "12a"], ["coins_uC", "-0"], ["rp_uRP", "-1"]]:
 		var wi := bootstrap()
 		wi[c[0]] = c[1]
@@ -940,6 +948,39 @@ func m16_fault_barrier() -> void:
 			eq("t = 2^53-2: ok, t becomes 2^53-1", [rt["ok"], wt["t"]], [true, Dec.MAX_JSON_INT])
 		else:
 			ok("t = 2^53-1: ok=false (t+1 would leave the saved range), world untouched", not rt["ok"] and JSON.stringify(wt) == bt, rt["errors"])
+
+
+## Coins and RP each exactly at the int64 bound (success) and one above (rejected) in a legal world
+## whose tick also charges a battery.
+func m16_balance_bound() -> void:
+	var bw := legal_storage_world()
+	var bs := -1
+	for dv in bw.get("devices", []):
+		if dv["kind"] == "S1":
+			bs = dv["id"]
+	if not eq("boundary world legal (Commands bootstrap + research command + Commands.build 3 G1 / S1): World.validate",
+			World.validate(cat, bw) if bs >= 0 else ["not built"], []):
+		return
+	var dry: Dictionary = bw.duplicate(true)
+	var rd := Tick.step(eco, dry)
+	var inc := {"coins_uC": rd["income_uC"], "rp_uRP": rd["rp_uRP"]}
+	var st1: int = World.device(dry, bs)["stock_mE"]
+	ok("boundary world: one tick earns coins and RP and charges the battery", rd["ok"] and inc["coins_uC"] > 0 and inc["rp_uRP"] > 0 and st1 > 0,
+		[rd["errors"], inc, st1])
+	for key in ["coins_uC", "rp_uRP"]:
+		for over in [0, 1]:
+			var wb: Dictionary = bw.duplicate(true)
+			wb[key] = Dec.fmt(Dec.INT64_MAX - inc[key] + over)
+			var vb := World.validate(cat, wb)
+			var bb := JSON.stringify(wb)
+			var rb := Tick.step(eco, wb)
+			if over == 0:
+				eq("%s = 2^63-1 - %d (valid world): ok, lands exactly on 2^63-1, battery charged, t+1, still valid" % [key, inc[key]],
+					[vb, rb["ok"], wb[key], World.device(wb, bs)["stock_mE"], wb["t"], World.validate(cat, wb)],
+					[[], true, "9223372036854775807", st1, bw["t"] + 1, []])
+			else:
+				ok("%s = 2^63-1 - %d + 1 (valid world): ok=false, one error, battery/t/balances untouched" % [key, inc[key]],
+					vb.is_empty() and not rb["ok"] and rb["errors"].size() == 1 and JSON.stringify(wb) == bb, [vb, rb["errors"]])
 
 
 # ---------------------------------------------------------------- M-17 timing (economy step only)
