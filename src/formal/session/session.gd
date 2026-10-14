@@ -23,6 +23,8 @@ var root_mode := ""
 var world: Dictionary = {}
 var pending: Dictionary = {}
 var last_saved_seq := 0
+## true when another writer holds the lock (readonly, or new-save blocked); takeover() applies.
+var lock_conflict := false
 
 
 func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -> void:
@@ -41,6 +43,7 @@ func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -
 	store = WorldStore.new(cat, root)
 	var o: Dictionary = store.open()
 	notes = o["notes"]
+	lock_conflict = not store.locked
 	match o["status"]:
 		"new":
 			if o["readonly"]:
