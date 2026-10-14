@@ -3,6 +3,9 @@ extends SceneTree
 ## for the independent review findings F03-01..F03-06 (research/2026-10-14-FT03-independent-review.md).
 ## Run: HOME=/tmp/godot-home Godot --headless --path <worktree> --script tests/formal/ft03_model_runner.gd \
 ##        ++ --scratch=<abs dir outside default user dirs> --out=<abs json path>
+## Against an exported package (tests/ is not in the pck, so the fixture comes from the worktree):
+##      Godot --headless --main-pack <pck> --script <abs path of this file> \
+##        ++ --scratch=<abs dir> --out=<abs json path> --fixture-dir=<worktree>/tests/formal/fixtures
 ## Writes only below --scratch and to --out. Exit code 0 only if every check passed.
 
 const Catalog = preload("res://src/formal/content/catalog.gd")
@@ -18,6 +21,7 @@ const SaveRoot = preload("res://src/formal/save/save_root.gd")
 var cat
 var results: Array = []
 var cur := ""
+var fixture_dir := "res://tests/formal/fixtures"
 
 
 func _initialize() -> void:
@@ -28,6 +32,8 @@ func _initialize() -> void:
 			scratch = a.substr(10)
 		elif a.begins_with("--out="):
 			out = a.substr(6)
+		elif a.begins_with("--fixture-dir="):
+			fixture_dir = a.substr(14)
 	var t0 := Time.get_ticks_msec()
 	var lr: Dictionary = Catalog.load_dir()
 	cur = "T-00"
@@ -162,7 +168,7 @@ func t01() -> void:
 
 # ---------------------------------------------------------------- T-02 / T-03
 func t02_t03() -> void:
-	var fx = JSON.parse_string(FileAccess.get_file_as_string("res://tests/formal/fixtures/ft01_layout_proofs.json"))
+	var fx = JSON.parse_string(FileAccess.get_file_as_string(fixture_dir.path_join("ft01_layout_proofs.json")))
 	cur = "T-02"
 	ok("fixture loaded", typeof(fx) == TYPE_DICTIONARY, "")
 	for proof in fx["field_layout_proofs"]:
