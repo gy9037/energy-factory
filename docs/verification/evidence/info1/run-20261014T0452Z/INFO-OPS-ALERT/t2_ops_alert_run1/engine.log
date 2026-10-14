@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+P5_READY ticks=0 revision=1 anchor_ms=1791954074920 report={}
+PASS fresh_verification_dir
+M no-alert need=486.0 have=520.0 scroll=0 alert=false alert_h=61.0 tech_in_view=true prereq_visible_px=144.0/144.0
+   alert:  | 
+PASS ops_fits_without_alert [486.0, 520.0]
+M one-alert-overheat need=507.0 have=450.0 scroll=0 alert=true alert_h=62.0 tech_in_view=true prereq_visible_px=124.0/165.0
+   alert: △ 超温 | 超温：A1 基础机组 · 耐久快速下降
+PASS tech_in_view_one_alert [507.0, 450.0]
+M two-alerts-overheat-expired need=507.0 have=429.0 scroll=0 alert=true alert_h=83.0 tech_in_view=true prereq_visible_px=103.0/165.0
+   alert: △ 超温 | 超温：A1 基础机组 · 耐久快速下降 / 寿命耗尽：C1 基础机组 · 维修后恢复
+PASS tech_in_view_two_alerts [507.0, 429.0]
+M three-alerts-overheat-expired-heatbroken need=507.0 have=387.0 scroll=0 alert=true alert_h=125.0 tech_in_view=true prereq_visible_px=61.0/165.0
+   alert: △ 热损坏 | 热损坏：D3 基础机组 · 须手动确认维修 / 超温：A1 基础机组 · 耐久快速下降 / 超温：D3 基础机组 · 残热超温 / 另有 1 项
+PASS tech_in_view_three_alerts [507.0, 387.0]
+RECORDED ops page scrolls with alerts (known limitation, not a failure): ["one-alert-overheat 507/450", "two-alerts-overheat-expired 507/429", "three-alerts-overheat-expired-heatbroken 507/387"]
+INFO_OPS_ALERT_RESULT failures=0

@@ -1,0 +1,37 @@
+# run_all.sh start 2026-10-14T05:01:03Z (local 2026-10-14 13:01:03 CST)
+INFO/p5_info_runner                          13:01:03-13:01:11 exit=0 P5_INFO_RESULT failures=0
+INFO-OPS-ALERT/t2_ops_alert_run1             13:01:11-13:01:15 exit=0 INFO_OPS_ALERT_RESULT failures=0
+INFO-GLYPHS/t2_glyphs_run1                   13:01:15-13:01:19 exit=0 INFO_GLYPHS_RESULT failures=0
+E1-10/p5_ui_runner                           13:01:19-13:01:24 exit=0 P5_UI_RESULT failures=0
+E1-10/p5_d1_runner                           13:01:24-13:01:33 exit=0 P5_D1_RESULT failures=0
+E1-10/p5_theme_runner                        13:01:33-13:01:37 exit=1 P5_THEME_RESULT failures=1
+# run_all.sh end 2026-10-14T05:01:37Z
+#
+# ---- Steps around the runs (added after run_all.sh; times UTC, from the step's own records / file mtimes) ----
+# Before commit (not evidence; scratch copy /tmp/uib/cur of the P5 src/tests, editor 4.7.2 headless, isolated HOME,
+# no package): runner development and side-column measurements (probes under /tmp/uib/cur/probes/, not kept).
+#   Final source runs of the committed tree, ~04:51Z: /tmp/uib/src3-info.log 35/0, src3-ui 38/0, src3-d1 44/0,
+#   src3-theme 31/0 (source run, so D5 passes there).
+#   The pck run INFO/p5_info_runner below prints the same PASS/FAIL lines as src3-info.log, byte for byte
+#   including the detail values (diff of the PASS/FAIL lines: 0 lines).
+# 04:52:03Z commit aa84450 (src/p5_main.gd, src/p5_view.gd, tests/p5_info_runner.gd, docs/verification/P5.md), pushed.
+# 04:52:24Z pre-export-state.txt (HEAD = origin = aa84450, tracked diff 0).
+# 04:52:49-04:56:25Z build/export.sh, exit 0 (build/export-cmd.txt).
+# ~04:56:51-04:57:04Z build/post_export.sh: zip copied to builds/macos/EnergyFactoryP5-aa84450.zip, unpacked to
+#          p5-fixed-aa84450/, manifest, codesign, pck compare with 7d7278b, unsigned executable compare,
+#          engine/template, source boundary. pck_dir.py / pck_extract.py / uid_cache_compare.py copied from r2v2.
+# 04:58:09Z build/cache_diff.sh -> build/pck-cache-diff.txt (same class/path pairs, same 66 uids, different order).
+# 04:58:17Z drivers/static_strings_aa84450.json (locked e1 generator on /tmp/info1-run-20261014T0452Z/src-aa84450,
+#          the archive copy the package was exported from); STRINGS-compare-7d7278b.txt (r2v2 strings_compare.py;
+#          positional, so hard to read when the counts differ); 04:58:28Z STRINGS-delta-7d7278b.txt
+#          (drivers/strings_delta.py, multiset: 9 removed, 91 added, 0 English added).
+# 04:59:04Z drivers/info1.sh (r2v2.sh copy). 04:59:30Z drivers/info_ops_alert.gd, tried once from source
+#          (/tmp/uib/runs/opsalert-try1: 5/0, same figures as the pck run). 05:00:24Z drivers/info_glyphs.gd, tried
+#          once from source (/tmp/uib/runs/glyphs-try1: 4/0). 05:00:53Z drivers/run_all.sh; 05:01:03Z started (above).
+# 05:01:42Z RUN-TABLE.txt (drivers/run_table.py, r2v2 copy).
+# 05:02:16Z build/old-packages-check.txt (build/old_packages_check.sh).
+# Default user dir: after run_all.sh also listed with the dispatch-rule command (find -exec stat, no maxdepth) and
+# compared with the session baseline /tmp/uib/def-before2.txt: 39 lines, identical.
+# 05:05:47Z LOCK.md; 05:07:18Z HANDOFF.md. 05:07:31Z default user dir listed again the same way before the
+#          evidence commit (/tmp/uib/def-final-info1.txt): 39 lines, identical to /tmp/uib/def-before2.txt.
+# INDEX-SHA256SUMS.txt is written last (all files in this directory except itself).

@@ -1,0 +1,64 @@
+{
+  "fixtures": "real g1 builds via ui.send; heat/durability/damage set directly on those units (fixture) then session.checkpoint()",
+  "no-alert": {
+    "need": 486.0,
+    "have": 520.0,
+    "scroll": 0,
+    "alert": false,
+    "alert_h": 61.0,
+    "alert_in_window": true,
+    "tech_in_view": true,
+    "prereq_visible_px": 144.0,
+    "prereq_h": 144.0,
+    "alert_title": "",
+    "alert_text": "",
+    "fits": true
+  },
+  "one-alert-overheat": {
+    "need": 507.0,
+    "have": 450.0,
+    "scroll": 0,
+    "alert": true,
+    "alert_h": 62.0,
+    "alert_in_window": true,
+    "tech_in_view": true,
+    "prereq_visible_px": 124.0,
+    "prereq_h": 165.0,
+    "alert_title": "△ 超温",
+    "alert_text": "超温：A1 基础机组 · 耐久快速下降",
+    "fits": false
+  },
+  "two-alerts-overheat-expired": {
+    "need": 507.0,
+    "have": 429.0,
+    "scroll": 0,
+    "alert": true,
+    "alert_h": 83.0,
+    "alert_in_window": true,
+    "tech_in_view": true,
+    "prereq_visible_px": 103.0,
+    "prereq_h": 165.0,
+    "alert_title": "△ 超温",
+    "alert_text": "超温：A1 基础机组 · 耐久快速下降\n寿命耗尽：C1 基础机组 · 维修后恢复",
+    "fits": false
+  },
+  "three-alerts-overheat-expired-heatbroken": {
+    "need": 507.0,
+    "have": 387.0,
+    "scroll": 0,
+    "alert": true,
+    "alert_h": 125.0,
+    "alert_in_window": true,
+    "tech_in_view": true,
+    "prereq_visible_px": 61.0,
+    "prereq_h": 165.0,
+    "alert_title": "△ 热损坏",
+    "alert_text": "热损坏：D3 基础机组 · 须手动确认维修\n超温：A1 基础机组 · 耐久快速下降\n超温：D3 基础机组 · 残热超温\n另有 1 项",
+    "fits": false
+  },
+  "known_limitation_ops_scrolls_with_alerts": [
+    "one-alert-overheat 507/450",
+    "two-alerts-overheat-expired 507/429",
+    "three-alerts-overheat-expired-heatbroken 507/387"
+  ]
+}

@@ -1,0 +1,1394 @@
+{
+  "fixtures": "synthetic coins/research (checkpointed); in-memory coins-short, bankrupt, tech-removed display fixtures restored before any save; save lock via configure_failure(write) + real retry; upgrade presses with the runner clock held (no tick between read and press)",
+  "fresh_verification_dir": true,
+  "u04_rated_figures_match_model_step": {
+    "ok": true,
+    "detail": {
+      "g1": [
+        {
+          "fig": [
+            10000,
+            4000
+          ]
+        },
+        {
+          "fig": [
+            12500,
+            5000
+          ]
+        }
+      ],
+      "g2": [
+        {
+          "fig": [
+            30000,
+            14000
+          ]
+        },
+        {
+          "fig": [
+            37500,
+            17500
+          ]
+        }
+      ],
+      "cooler": [
+        {
+          "fig": [
+            10000
+          ]
+        },
+        {
+          "fig": [
+            12500
+          ]
+        }
+      ],
+      "seller": [
+        {
+          "fig": [
+            20000
+          ],
+          "gain": 2000
+        },
+        {
+          "fig": [
+            25000
+          ],
+          "gain": 2500
+        }
+      ],
+      "battery": [
+        {
+          "fig": [
+            600000,
+            10000,
+            10000
+          ]
+        },
+        {
+          "fig": [
+            750000,
+            12500,
+            12500
+          ]
+        }
+      ],
+      "lab": [
+        {
+          "fig": [
+            2000
+          ],
+          "gain": 200
+        },
+        {
+          "fig": [
+            2500
+          ],
+          "gain": 250
+        }
+      ]
+    }
+  },
+  "u04_spec_text_levels_0_1": true,
+  "u07_shared_cooler_split_by_heat_model": {
+    "ok": true,
+    "detail": {
+      "1": 7500,
+      "2": 2500
+    }
+  },
+  "u09_battery_role_text_pm_wording": true,
+  "u08_fresh_rp_and_qualifications": {
+    "ok": true,
+    "detail": {
+      "lines": [
+        "自动维护：研究点 0/60 · 下一步：还差 60 研究点",
+        "高载机组：未研究 自动维护 · 研究点 0/80 · 下一步：先研究自动维护",
+        "储能柜：未研究 自动维护 · 研究点 0/40 · 下一步：先研究自动维护",
+        "场地B：未完成 扩建场地A · 未研究 高载机组、储能柜 · 研究点 0/240 · 下一步：先扩建场地A",
+        "离线上限：未完成 启用场地B · 研究点 0/100 · 下一步：先研究并启用场地B"
+      ],
+      "consistency": {
+        "auto": {
+          "listed": true,
+          "refused": true,
+          "ok": true
+        },
+        "g2": {
+          "listed": true,
+          "refused": true,
+          "ok": true
+        },
+        "battery": {
+          "listed": true,
+          "refused": true,
+          "ok": true
+        },
+        "field_b": {
+          "listed": true,
+          "refused": true,
+          "ok": true
+        },
+        "offline": {
+          "listed": true,
+          "refused": true,
+          "ok": true
+        }
+      }
+    }
+  },
+  "u03_header_100%": {
+    "names": [
+      "金币",
+      "研究点"
+    ],
+    "separate": true,
+    "name_to_value": [
+      4.0,
+      4.0
+    ],
+    "group_gap": 24.0,
+    "left": [
+      true,
+      true
+    ],
+    "limit_fits": [
+      true,
+      true
+    ],
+    "before_round": true,
+    "ok": true
+  },
+  "u03_header_groups_1280x720": {
+    "ok": true,
+    "detail": {
+      "names": [
+        "金币",
+        "研究点"
+      ],
+      "separate": true,
+      "name_to_value": [
+        4.0,
+        4.0
+      ],
+      "group_gap": 24.0,
+      "left": [
+        true,
+        true
+      ],
+      "limit_fits": [
+        true,
+        true
+      ],
+      "before_round": true,
+      "ok": true
+    }
+  },
+  "u04_build_preview_level0_no_side_effect": {
+    "ok": true,
+    "detail": {
+      "g1": [
+        "device",
+        true,
+        "建造预览：基础机组（100.00 金币）",
+        "额定（每台）：发电 10/秒 · 产热 4/秒\n本场地同类等级 0（未升级）"
+      ],
+      "g2": [
+        "device",
+        true,
+        "建造预览：高载机组（350.00 金币）",
+        "额定（每台）：发电 30/秒 · 产热 14/秒\n本场地同类等级 0（未升级）"
+      ],
+      "cooler": [
+        "device",
+        true,
+        "建造预览：散热单元（80.00 金币）",
+        "额定散热 10/秒（每台）：按相邻机组当前热量比例分配，用不完的再分给仍有热量的相邻机组；机组只靠相邻散热单元降温\n本场地同类等级 0（未升级）"
+      ],
+      "seller": [
+        "device",
+        true,
+        "建造预览：售电站（100.00 金币）",
+        "额定（每台）：有电时最多售电 20/秒，每单位 0.10 金币（最多 2.00 金币/秒）\n本场地同类等级 0（未升级）"
+      ],
+      "battery": [
+        "device",
+        true,
+        "建造预览：储能柜（150.00 金币）",
+        "本柜额定：容量 600 · 充电、放电各最多 10/秒\n本场地同类等级 0（未升级）\n满足售电和科研后，余电自动存入；发电不足时自动放电，仍按本场地优先级分配，可缓冲停机维修。容量和充放速率有限，充满后的余电仍会浪费。储能本身不产生电能。"
+      ],
+      "battery_then_ops_page": [
+        "battery",
+        false
+      ],
+      "lab": [
+        "device",
+        true,
+        "建造预览：研究室（150.00 金币）",
+        "额定（每台）：有电时最多用电 2/秒，每单位得 0.10 研究点（最多 0.20/秒）\n本场地同类等级 0（未升级）"
+      ]
+    }
+  },
+  "u08_qualifications_only": {
+    "ok": true,
+    "detail": {
+      "lines": [
+        "高载机组：未研究 自动维护 · 下一步：先研究自动维护",
+        "储能柜：未研究 自动维护 · 下一步：先研究自动维护",
+        "场地B：未完成 扩建场地A · 未研究 高载机组、储能柜 · 下一步：先扩建场地A",
+        "离线上限：未完成 启用场地B · 下一步：先研究并启用场地B"
+      ],
+      "consistency": {
+        "auto": {
+          "listed": false,
+          "refused": false,
+          "ok": true
+        },
+        "g2": {
+          "listed": true,
+          "refused": true,
+          "ok": true
+        },
+        "battery": {
+          "listed": true,
+          "refused": true,
+          "ok": true
+        },
+        "field_b": {
+          "listed": true,
+          "refused": true,
+          "ok": true
+        },
+        "offline": {
+          "listed": true,
+          "refused": true,
+          "ok": true
+        }
+      }
+    }
+  },
+  "u08_rp_only_and_several_missing": {
+    "ok": true,
+    "detail": {
+      "lines": [
+        "高载机组：研究点 50/80 · 下一步：还差 30 研究点",
+        "场地B：未完成 扩建场地A · 未研究 高载机组、储能柜 · 研究点 50/240 · 下一步：先扩建场地A",
+        "离线上限：未完成 启用场地B · 研究点 50/100 · 下一步：先研究并启用场地B"
+      ],
+      "consistency": {
+        "g2": {
+          "listed": true,
+          "refused": true,
+          "ok": true
+        },
+        "battery": {
+          "listed": false,
+          "refused": false,
+          "ok": true
+        },
+        "field_b": {
+          "listed": true,
+          "refused": true,
+          "ok": true
+        },
+        "offline": {
+          "listed": true,
+          "refused": true,
+          "ok": true
+        }
+      }
+    }
+  },
+  "u08_bankrupt_first": {
+    "ok": true,
+    "detail": [
+      [
+        "本轮已破产：确认重开前不能研究（研究点和已研究科技保留）",
+        "高载机组：研究点 50/80 · 下一步：还差 30 研究点",
+        "场地B：未完成 扩建场地A · 未研究 高载机组、储能柜 · 研究点 50/240 · 下一步：先扩建场地A",
+        "离线上限：未完成 启用场地B · 研究点 50/100 · 下一步：先研究并启用场地B"
+      ],
+      true,
+      "本轮已破产，请确认重开"
+    ]
+  },
+  "u08_save_lock_first": {
+    "ok": true,
+    "detail": [
+      true,
+      [
+        "尚未保存，经营已暂停：请先重试保存",
+        "高载机组：研究点 50/80 · 下一步：还差 30 研究点",
+        "场地B：未完成 扩建场地A · 未研究 高载机组、储能柜 · 研究点 50/240 · 下一步：先扩建场地A",
+        "离线上限：未完成 启用场地B · 研究点 50/100 · 下一步：先研究并启用场地B"
+      ],
+      true,
+      "尚未保存，经营已暂停：请先重试保存",
+      "尚未保存，经营已暂停：请先重试保存"
+    ]
+  },
+  "u08_offline_needs_b": {
+    "ok": true,
+    "detail": {
+      "lines": [
+        "离线上限：未完成 启用场地B · 下一步：先研究并启用场地B"
+      ],
+      "consistency": {
+        "field_b": {
+          "listed": false,
+          "refused": false,
+          "ok": true
+        },
+        "offline": {
+          "listed": true,
+          "refused": true,
+          "ok": true
+        }
+      }
+    }
+  },
+  "u08_qualified_not_activated": {
+    "ok": true,
+    "detail": {
+      "lines": [
+        "离线上限：未启用 场地B（已研究） · 下一步：在区域选择启用场地B（600.00 金币）"
+      ],
+      "consistency": {
+        "offline": {
+          "listed": true,
+          "refused": true,
+          "ok": true
+        }
+      }
+    }
+  },
+  "u08_all_met": {
+    "ok": true,
+    "detail": {
+      "lines": [
+        "未研究项目的前置均已满足，可直接研究"
+      ],
+      "consistency": {
+        "offline": {
+          "listed": false,
+          "refused": false,
+          "ok": true
+        }
+      }
+    }
+  },
+  "u08_full": {
+    "ok": true,
+    "detail": [
+      "科技已全部研究，离线上限已满"
+    ]
+  },
+  "u07_cooling_shared_or_exclusive": {
+    "ok": true,
+    "detail": {
+      "A_g1": "相邻散热：右侧（2 台共享 10/秒） · 共享时按各机热量比例分配",
+      "A_cooler": "为相邻机组散热：左侧、右侧（2 台共享本台）",
+      "A_g1_far": "相邻散热：无（散热单元需上下左右相邻）",
+      "B_g1": "相邻散热：右侧（独享 10/秒）",
+      "B_cooler": "为相邻机组散热：左侧（独享本台）",
+      "B_g2": "相邻散热：无（散热单元需上下左右相邻）",
+      "B_seller": ""
+    }
+  },
+  "u10_level0_text_scope_price_both_fields": {
+    "ok": true,
+    "detail": {
+      "场地A_g1": {
+        "name": "基础机组 #1 · 场地A A1",
+        "spec": "额定（每台）：发电 10/秒 · 产热 4/秒",
+        "cool": "相邻散热：右侧（2 台共享 10/秒） · 共享时按各机热量比例分配",
+        "level": "同类等级 0：升级作用于本场地全部基础机组（含以后新建），发电和产热提升 25%；场地B不变；不恢复耐久",
+        "up": "本场地同类升级（200.00 金币）",
+        "up_off": false,
+        "up_tip": ""
+      },
+      "场地A_g2": {
+        "name": "高载机组 #3 · 场地A C1",
+        "spec": "额定（每台）：发电 30/秒 · 产热 14/秒",
+        "cool": "相邻散热：左侧（2 台共享 10/秒） · 共享时按各机热量比例分配",
+        "level": "同类等级 0：升级作用于本场地全部高载机组（含以后新建），发电和产热提升 25%；场地B不变；不恢复耐久",
+        "up": "本场地同类升级（700.00 金币）",
+        "up_off": false,
+        "up_tip": ""
+      },
+      "场地A_cooler": {
+        "name": "散热单元 #2 · 场地A B1",
+        "spec": "额定散热 10/秒（每台）：按相邻机组当前热量比例分配，用不完的再分给仍有热量的相邻机组；机组只靠相邻散热单元降温",
+        "cool": "为相邻机组散热：左侧、右侧（2 台共享本台）",
+        "level": "同类等级 0：升级作用于本场地全部散热单元（含以后新建），散热量提升 25%；场地B不变",
+        "up": "本场地同类升级（160.00 金币）",
+        "up_off": false,
+        "up_tip": ""
+      },
+      "场地A_seller": {
+        "name": "售电站 #5 · 场地A A4",
+        "spec": "额定（每台）：有电时最多售电 20/秒，每单位 0.10 金币（最多 2.00 金币/秒）",
+        "cool": "",
+        "level": "同类等级 0：升级作用于本场地全部售电站（含以后新建），售电吞吐（电价不变）提升 25%；场地B不变",
+        "up": "本场地同类升级（200.00 金币）",
+        "up_off": false,
+        "up_tip": ""
+      },
+      "场地A_battery": {
+        "name": "储能柜 #6 · 场地A B4",
+        "spec": "本柜额定：容量 600 · 充电、放电各最多 10/秒\n本场地储能（2 柜合计）：已存 0 / 1200 · 尚未运行\n满足售电和科研后，余电自动存入；发电不足时自动放电，仍按本场地优先级分配，可缓冲停机维修。容量和充放速率有限，充满后的余电仍会浪费。储能本身不产生电能。",
+        "cool": "",
+        "level": "同类等级 0：升级作用于本场地全部储能柜（含以后新建），容量和充放电速率提升 25%；场地B不变",
+        "up": "本场地同类升级（300.00 金币）",
+        "up_off": false,
+        "up_tip": ""
+      },
+      "场地A_lab": {
+        "name": "研究室 #7 · 场地A C4",
+        "spec": "额定（每台）：有电时最多用电 2/秒，每单位得 0.10 研究点（最多 0.20/秒）",
+        "cool": "",
+        "level": "同类等级 0：升级作用于本场地全部研究室（含以后新建），用电上限提升 25%；场地B不变",
+        "up": "本场地同类升级（300.00 金币）",
+        "up_off": false,
+        "up_tip": ""
+      },
+      "场地B_g1": {
+        "name": "基础机组 #9 · 场地B A1",
+        "spec": "额定（每台）：发电 10/秒 · 产热 4/秒",
+        "cool": "相邻散热：右侧（独享 10/秒）",
+        "level": "同类等级 0：升级作用于本场地全部基础机组（含以后新建），发电和产热提升 25%；场地A不变；不恢复耐久",
+        "up": "本场地同类升级（200.00 金币）",
+        "up_off": false,
+        "up_tip": ""
+      },
+      "场地B_g2": {
+        "name": "高载机组 #11 · 场地B E1",
+        "spec": "额定（每台）：发电 30/秒 · 产热 14/秒",
+        "cool": "相邻散热：无（散热单元需上下左右相邻）",
+        "level": "同类等级 0：升级作用于本场地全部高载机组（含以后新建），发电和产热提升 25%；场地A不变；不恢复耐久",
+        "up": "本场地同类升级（700.00 金币）",
+        "up_off": false,
+        "up_tip": ""
+      },
+      "场地B_cooler": {
+        "name": "散热单元 #10 · 场地B B1",
+        "spec": "额定散热 10/秒（每台）：按相邻机组当前热量比例分配，用不完的再分给仍有热量的相邻机组；机组只靠相邻散热单元降温",
+        "cool": "为相邻机组散热：左侧（独享本台）",
+        "level": "同类等级 0：升级作用于本场地全部散热单元（含以后新建），散热量提升 25%；场地A不变",
+        "up": "本场地同类升级（160.00 金币）",
+        "up_off": false,
+        "up_tip": ""
+      },
+      "场地B_seller": {
+        "name": "售电站 #12 · 场地B A6",
+        "spec": "额定（每台）：有电时最多售电 20/秒，每单位 0.10 金币（最多 2.00 金币/秒）",
+        "cool": "",
+        "level": "同类等级 0：升级作用于本场地全部售电站（含以后新建），售电吞吐（电价不变）提升 25%；场地A不变",
+        "up": "本场地同类升级（200.00 金币）",
+        "up_off": false,
+        "up_tip": ""
+      },
+      "场地B_battery": {
+        "name": "储能柜 #13 · 场地B B6",
+        "spec": "本柜额定：容量 600 · 充电、放电各最多 10/秒\n本场地储能（1 柜合计）：已存 0 / 600 · 尚未运行\n满足售电和科研后，余电自动存入；发电不足时自动放电，仍按本场地优先级分配，可缓冲停机维修。容量和充放速率有限，充满后的余电仍会浪费。储能本身不产生电能。",
+        "cool": "",
+        "level": "同类等级 0：升级作用于本场地全部储能柜（含以后新建），容量和充放电速率提升 25%；场地A不变",
+        "up": "本场地同类升级（300.00 金币）",
+        "up_off": false,
+        "up_tip": ""
+      },
+      "场地B_lab": {
+        "name": "研究室 #14 · 场地B F6",
+        "spec": "额定（每台）：有电时最多用电 2/秒，每单位得 0.10 研究点（最多 0.20/秒）",
+        "cool": "",
+        "level": "同类等级 0：升级作用于本场地全部研究室（含以后新建），用电上限提升 25%；场地A不变",
+        "up": "本场地同类升级（300.00 金币）",
+        "up_off": false,
+        "up_tip": ""
+      }
+    }
+  },
+  "u10_reason_coins_short_with_gap": {
+    "ok": true,
+    "detail": {
+      "name": "基础机组 #1 · 场地A A1",
+      "spec": "额定（每台）：发电 10/秒 · 产热 4/秒",
+      "cool": "相邻散热：右侧（2 台共享 10/秒） · 共享时按各机热量比例分配",
+      "level": "同类等级 0：升级作用于本场地全部基础机组（含以后新建），发电和产热提升 25%；场地B不变；不恢复耐久\n当前不可升级：金币不足（需 200.00，还差 10.00）",
+      "up": "同类升级（需 200.00 金币）",
+      "up_off": true,
+      "up_tip": "金币不足（需 200.00，还差 10.00）"
+    }
+  },
+  "u10_reason_bankrupt_first": {
+    "ok": true,
+    "detail": {
+      "name": "基础机组 #1 · 场地A A1",
+      "spec": "额定（每台）：发电 10/秒 · 产热 4/秒",
+      "cool": "相邻散热：右侧（2 台共享 10/秒） · 共享时按各机热量比例分配",
+      "level": "同类等级 0：升级作用于本场地全部基础机组（含以后新建），发电和产热提升 25%；场地B不变；不恢复耐久\n当前不可升级：本轮已破产，请确认重开",
+      "up": "同类升级（需 200.00 金币）",
+      "up_off": true,
+      "up_tip": "本轮已破产，请确认重开"
+    }
+  },
+  "u10_reason_missing_tech": {
+    "ok": true,
+    "detail": {
+      "name": "高载机组 #3 · 场地A C1",
+      "spec": "额定（每台）：发电 30/秒 · 产热 14/秒",
+      "cool": "相邻散热：左侧（2 台共享 10/秒） · 共享时按各机热量比例分配",
+      "level": "同类等级 0：升级作用于本场地全部高载机组（含以后新建），发电和产热提升 25%；场地B不变；不恢复耐久\n当前不可升级：需先研究高载机组科技",
+      "up": "本场地同类升级（700.00 金币）",
+      "up_off": true,
+      "up_tip": "需先研究高载机组科技"
+    }
+  },
+  "u10_reason_missing_tech_and_coins": {
+    "ok": true,
+    "detail": {
+      "name": "高载机组 #3 · 场地A C1",
+      "spec": "额定（每台）：发电 30/秒 · 产热 14/秒",
+      "cool": "相邻散热：左侧（2 台共享 10/秒） · 共享时按各机热量比例分配",
+      "level": "同类等级 0：升级作用于本场地全部高载机组（含以后新建），发电和产热提升 25%；场地B不变；不恢复耐久\n当前不可升级：金币不足（需 700.00，还差 700.00）；需先研究高载机组科技",
+      "up": "同类升级（需 700.00 金币）",
+      "up_off": true,
+      "up_tip": "金币不足（需 700.00，还差 700.00）；需先研究高载机组科技"
+    }
+  },
+  "u10_in_memory_fixtures_restored": true,
+  "u10_reason_b_inactive": {
+    "ok": true,
+    "detail": [
+      "场地B未启用",
+      "场地B未启用"
+    ]
+  },
+  "u10_reason_save_lock": {
+    "ok": true,
+    "detail": {
+      "name": "基础机组 #1 · 场地A A1",
+      "spec": "额定（每台）：发电 10/秒 · 产热 4/秒",
+      "cool": "相邻散热：右侧（2 台共享 10/秒） · 共享时按各机热量比例分配",
+      "level": "同类等级 0：升级作用于本场地全部基础机组（含以后新建），发电和产热提升 25%；场地B不变；不恢复耐久\n当前不可升级：尚未保存，经营已暂停：请先重试保存",
+      "up": "本场地同类升级（200.00 金币）",
+      "up_off": true,
+      "up_tip": "尚未保存，经营已暂停：请先重试保存"
+    }
+  },
+  "view_and_page_switch_no_state_or_save_change": true,
+  "u03_header_125%": {
+    "names": [
+      "金币",
+      "研究点"
+    ],
+    "separate": true,
+    "name_to_value": [
+      4.0,
+      4.0
+    ],
+    "group_gap": 24.0,
+    "left": [
+      true,
+      true
+    ],
+    "limit_fits": [
+      true,
+      true
+    ],
+    "before_round": true,
+    "ok": true
+  },
+  "u03_header_150%": {
+    "names": [
+      "金币",
+      "研究点"
+    ],
+    "separate": true,
+    "name_to_value": [
+      4.0,
+      4.0
+    ],
+    "group_gap": 24.0,
+    "left": [
+      true,
+      true
+    ],
+    "limit_fits": [
+      true,
+      true
+    ],
+    "before_round": true,
+    "ok": true
+  },
+  "u10_u04_readable_100_125_150": {
+    "ok": true,
+    "detail": {
+      "100%_ready": {
+        "upgrade": [
+          "本场地同类升级（200.00 金币）",
+          true
+        ],
+        "spec": [
+          1,
+          true
+        ],
+        "cool": [
+          1,
+          true
+        ],
+        "level": [
+          2,
+          true
+        ],
+        "ok": true
+      },
+      "100%_short": {
+        "upgrade": [
+          "同类升级（需 200.00 金币）",
+          true
+        ],
+        "spec": [
+          1,
+          true
+        ],
+        "cool": [
+          1,
+          true
+        ],
+        "level": [
+          3,
+          true
+        ],
+        "ok": true
+      },
+      "100%_battery": {
+        "upgrade": [
+          "本场地同类升级（300.00 金币）",
+          true
+        ],
+        "spec": [
+          6,
+          true
+        ],
+        "level": [
+          2,
+          true
+        ],
+        "ok": true
+      },
+      "125%_ready": {
+        "upgrade": [
+          "本场地同类升级（200.00 金币）",
+          true
+        ],
+        "spec": [
+          1,
+          true
+        ],
+        "cool": [
+          1,
+          true
+        ],
+        "level": [
+          1,
+          true
+        ],
+        "ok": true
+      },
+      "125%_short": {
+        "upgrade": [
+          "同类升级（需 200.00 金币）",
+          true
+        ],
+        "spec": [
+          1,
+          true
+        ],
+        "cool": [
+          1,
+          true
+        ],
+        "level": [
+          2,
+          true
+        ],
+        "ok": true
+      },
+      "125%_battery": {
+        "upgrade": [
+          "本场地同类升级（300.00 金币）",
+          true
+        ],
+        "spec": [
+          3,
+          true
+        ],
+        "level": [
+          1,
+          true
+        ],
+        "ok": true
+      },
+      "150%_ready": {
+        "upgrade": [
+          "本场地同类升级（200.00 金币）",
+          true
+        ],
+        "spec": [
+          1,
+          true
+        ],
+        "cool": [
+          1,
+          true
+        ],
+        "level": [
+          1,
+          true
+        ],
+        "ok": true
+      },
+      "150%_short": {
+        "upgrade": [
+          "同类升级（需 200.00 金币）",
+          true
+        ],
+        "spec": [
+          1,
+          true
+        ],
+        "cool": [
+          1,
+          true
+        ],
+        "level": [
+          2,
+          true
+        ],
+        "ok": true
+      },
+      "150%_battery": {
+        "upgrade": [
+          "本场地同类升级（300.00 金币）",
+          true
+        ],
+        "spec": [
+          4,
+          true
+        ],
+        "level": [
+          1,
+          true
+        ],
+        "ok": true
+      }
+    }
+  },
+  "u03_header_groups_125_150": {
+    "ok": true,
+    "detail": [
+      {
+        "names": [
+          "金币",
+          "研究点"
+        ],
+        "separate": true,
+        "name_to_value": [
+          4.0,
+          4.0
+        ],
+        "group_gap": 24.0,
+        "left": [
+          true,
+          true
+        ],
+        "limit_fits": [
+          true,
+          true
+        ],
+        "before_round": true,
+        "ok": true
+      },
+      {
+        "names": [
+          "金币",
+          "研究点"
+        ],
+        "separate": true,
+        "name_to_value": [
+          4.0,
+          4.0
+        ],
+        "group_gap": 24.0,
+        "left": [
+          true,
+          true
+        ],
+        "limit_fits": [
+          true,
+          true
+        ],
+        "before_round": true,
+        "ok": true
+      }
+    ]
+  },
+  "u09_battery_rating_field_totals_role": {
+    "ok": true,
+    "detail": {
+      "before": "本柜额定：容量 600 · 充电、放电各最多 10/秒\n本场地储能（2 柜合计）：已存 20 / 1200 · 上一秒充电 20/秒、余电浪费 8/秒（超出充电速率）\n满足售电和科研后，余电自动存入；发电不足时自动放电，仍按本场地优先级分配，可缓冲停机维修。容量和充放速率有限，充满后的余电仍会浪费。储能本身不产生电能。",
+      "after": "本柜额定：容量 600 · 充电、放电各最多 10/秒\n本场地储能（2 柜合计）：已存 40 / 1200 · 上一秒充电 20/秒、余电浪费 8/秒（超出充电速率）\n满足售电和科研后，余电自动存入；发电不足时自动放电，仍按本场地优先级分配，可缓冲停机维修。容量和充放速率有限，充满后的余电仍会浪费。储能本身不产生电能。",
+      "flow": {
+        "produced": 50000,
+        "discharged": 0,
+        "sold": 20000,
+        "researched": 2000,
+        "charged": 20000,
+        "wasted": 8000,
+        "stored": 40000
+      },
+      "stored": 40000
+    }
+  },
+  "u04_rated_line_constant_across_ticks": true,
+  "u10_upgrade_scope_per_field_kind_real_button": {
+    "ok": true,
+    "detail": {
+      "场地A_g1": {
+        "flash": "",
+        "level": 1,
+        "other_level": 0,
+        "coins_paid": 200000,
+        "ticks": 0,
+        "durability": [
+          297,
+          297
+        ],
+        "card": {
+          "name": "基础机组 #1 · 场地A A1",
+          "spec": "额定（每台）：发电 12.5/秒 · 产热 5/秒",
+          "cool": "相邻散热：右侧（2 台共享 10/秒） · 共享时按各机热量比例分配",
+          "level": "同类等级 1：本场地全部基础机组（含以后新建）发电和产热已提升 25%；场地B不受影响",
+          "up": "本场地基础机组类型：已升级",
+          "up_off": true,
+          "up_tip": "本场地基础机组已是等级 1，每个场地每类只能升级一次"
+        }
+      },
+      "场地A_g2": {
+        "flash": "",
+        "level": 1,
+        "other_level": 0,
+        "coins_paid": 700000,
+        "ticks": 0,
+        "durability": [
+          297,
+          297
+        ],
+        "card": {
+          "name": "高载机组 #3 · 场地A C1",
+          "spec": "额定（每台）：发电 37.5/秒 · 产热 17.5/秒",
+          "cool": "相邻散热：左侧（2 台共享 10/秒） · 共享时按各机热量比例分配",
+          "level": "同类等级 1：本场地全部高载机组（含以后新建）发电和产热已提升 25%；场地B不受影响",
+          "up": "本场地高载机组类型：已升级",
+          "up_off": true,
+          "up_tip": "本场地高载机组已是等级 1，每个场地每类只能升级一次"
+        }
+      },
+      "场地A_cooler": {
+        "flash": "",
+        "level": 1,
+        "other_level": 0,
+        "coins_paid": 160000,
+        "ticks": 0,
+        "durability": [
+          300,
+          300
+        ],
+        "card": {
+          "name": "散热单元 #2 · 场地A B1",
+          "spec": "额定散热 12.5/秒（每台）：按相邻机组当前热量比例分配，用不完的再分给仍有热量的相邻机组；机组只靠相邻散热单元降温",
+          "cool": "为相邻机组散热：左侧、右侧（2 台共享本台）",
+          "level": "同类等级 1：本场地全部散热单元（含以后新建）散热量已提升 25%；场地B不受影响",
+          "up": "本场地散热单元类型：已升级",
+          "up_off": true,
+          "up_tip": "本场地散热单元已是等级 1，每个场地每类只能升级一次"
+        }
+      },
+      "场地A_seller": {
+        "flash": "",
+        "level": 1,
+        "other_level": 0,
+        "coins_paid": 200000,
+        "ticks": 0,
+        "durability": [
+          300,
+          300
+        ],
+        "card": {
+          "name": "售电站 #5 · 场地A A4",
+          "spec": "额定（每台）：有电时最多售电 25/秒，每单位 0.10 金币（最多 2.50 金币/秒）",
+          "cool": "",
+          "level": "同类等级 1：本场地全部售电站（含以后新建）售电吞吐（电价不变）已提升 25%；场地B不受影响",
+          "up": "本场地售电站类型：已升级",
+          "up_off": true,
+          "up_tip": "本场地售电站已是等级 1，每个场地每类只能升级一次"
+        }
+      },
+      "场地A_battery": {
+        "flash": "",
+        "level": 1,
+        "other_level": 0,
+        "coins_paid": 300000,
+        "ticks": 0,
+        "durability": [
+          300,
+          300
+        ],
+        "card": {
+          "name": "储能柜 #6 · 场地A B4",
+          "spec": "本柜额定：容量 750 · 充电、放电各最多 12.5/秒\n本场地储能（2 柜合计）：已存 60 / 1500 · 上一秒充电 20/秒、余电浪费 8/秒（超出充电速率）\n满足售电和科研后，余电自动存入；发电不足时自动放电，仍按本场地优先级分配，可缓冲停机维修。容量和充放速率有限，充满后的余电仍会浪费。储能本身不产生电能。",
+          "cool": "",
+          "level": "同类等级 1：本场地全部储能柜（含以后新建）容量和充放电速率已提升 25%；场地B不受影响",
+          "up": "本场地储能柜类型：已升级",
+          "up_off": true,
+          "up_tip": "本场地储能柜已是等级 1，每个场地每类只能升级一次"
+        }
+      },
+      "场地A_lab": {
+        "flash": "",
+        "level": 1,
+        "other_level": 0,
+        "coins_paid": 300000,
+        "ticks": 0,
+        "durability": [
+          300,
+          300
+        ],
+        "card": {
+          "name": "研究室 #7 · 场地A C4",
+          "spec": "额定（每台）：有电时最多用电 2.5/秒，每单位得 0.10 研究点（最多 0.25/秒）",
+          "cool": "",
+          "level": "同类等级 1：本场地全部研究室（含以后新建）用电上限已提升 25%；场地B不受影响",
+          "up": "本场地研究室类型：已升级",
+          "up_off": true,
+          "up_tip": "本场地研究室已是等级 1，每个场地每类只能升级一次"
+        }
+      },
+      "A_second_g1": {
+        "name": "基础机组 #4 · 场地A F2",
+        "spec": "额定（每台）：发电 12.5/秒 · 产热 5/秒",
+        "cool": "相邻散热：无（散热单元需上下左右相邻）",
+        "level": "同类等级 1：本场地全部基础机组（含以后新建）发电和产热已提升 25%；场地B不受影响",
+        "up": "本场地基础机组类型：已升级",
+        "up_off": true,
+        "up_tip": "本场地基础机组已是等级 1，每个场地每类只能升级一次"
+      },
+      "B_before_its_upgrades": {
+        "g1": {
+          "name": "基础机组 #9 · 场地B A1",
+          "spec": "额定（每台）：发电 10/秒 · 产热 4/秒",
+          "cool": "相邻散热：右侧（独享 10/秒）",
+          "level": "同类等级 0：升级作用于本场地全部基础机组（含以后新建），发电和产热提升 25%；场地A不变；不恢复耐久",
+          "up": "本场地同类升级（200.00 金币）",
+          "up_off": false,
+          "up_tip": ""
+        },
+        "g2": {
+          "name": "高载机组 #11 · 场地B E1",
+          "spec": "额定（每台）：发电 30/秒 · 产热 14/秒",
+          "cool": "相邻散热：无（散热单元需上下左右相邻）",
+          "level": "同类等级 0：升级作用于本场地全部高载机组（含以后新建），发电和产热提升 25%；场地A不变；不恢复耐久",
+          "up": "本场地同类升级（700.00 金币）",
+          "up_off": false,
+          "up_tip": ""
+        },
+        "cooler": {
+          "name": "散热单元 #10 · 场地B B1",
+          "spec": "额定散热 10/秒（每台）：按相邻机组当前热量比例分配，用不完的再分给仍有热量的相邻机组；机组只靠相邻散热单元降温",
+          "cool": "为相邻机组散热：左侧（独享本台）",
+          "level": "同类等级 0：升级作用于本场地全部散热单元（含以后新建），散热量提升 25%；场地A不变",
+          "up": "本场地同类升级（160.00 金币）",
+          "up_off": false,
+          "up_tip": ""
+        },
+        "seller": {
+          "name": "售电站 #12 · 场地B A6",
+          "spec": "额定（每台）：有电时最多售电 20/秒，每单位 0.10 金币（最多 2.00 金币/秒）",
+          "cool": "",
+          "level": "同类等级 0：升级作用于本场地全部售电站（含以后新建），售电吞吐（电价不变）提升 25%；场地A不变",
+          "up": "本场地同类升级（200.00 金币）",
+          "up_off": false,
+          "up_tip": ""
+        },
+        "battery": {
+          "name": "储能柜 #13 · 场地B B6",
+          "spec": "本柜额定：容量 600 · 充电、放电各最多 10/秒\n本场地储能（1 柜合计）：已存 30 / 600 · 上一秒充电 10/秒、余电浪费 8/秒（超出充电速率）\n满足售电和科研后，余电自动存入；发电不足时自动放电，仍按本场地优先级分配，可缓冲停机维修。容量和充放速率有限，充满后的余电仍会浪费。储能本身不产生电能。",
+          "cool": "",
+          "level": "同类等级 0：升级作用于本场地全部储能柜（含以后新建），容量和充放电速率提升 25%；场地A不变",
+          "up": "本场地同类升级（300.00 金币）",
+          "up_off": false,
+          "up_tip": ""
+        },
+        "lab": {
+          "name": "研究室 #14 · 场地B F6",
+          "spec": "额定（每台）：有电时最多用电 2/秒，每单位得 0.10 研究点（最多 0.20/秒）",
+          "cool": "",
+          "level": "同类等级 0：升级作用于本场地全部研究室（含以后新建），用电上限提升 25%；场地A不变",
+          "up": "本场地同类升级（300.00 金币）",
+          "up_off": false,
+          "up_tip": ""
+        }
+      },
+      "previews_after_A": {
+        "A_g1": "额定（每台）：发电 12.5/秒 · 产热 5/秒\n本场地同类等级 1：数值已含 +25%，新建同类同样生效",
+        "A_g2": "额定（每台）：发电 37.5/秒 · 产热 17.5/秒\n本场地同类等级 1：数值已含 +25%，新建同类同样生效",
+        "A_cooler": "额定散热 12.5/秒（每台）：按相邻机组当前热量比例分配，用不完的再分给仍有热量的相邻机组；机组只靠相邻散热单元降温\n本场地同类等级 1：数值已含 +25%，新建同类同样生效",
+        "A_seller": "额定（每台）：有电时最多售电 25/秒，每单位 0.10 金币（最多 2.50 金币/秒）\n本场地同类等级 1：数值已含 +25%，新建同类同样生效",
+        "A_battery": "本柜额定：容量 750 · 充电、放电各最多 12.5/秒\n本场地同类等级 1：数值已含 +25%，新建同类同样生效\n满足售电和科研后，余电自动存入；发电不足时自动放电，仍按本场地优先级分配，可缓冲停机维修。容量和充放速率有限，充满后的余电仍会浪费。储能本身不产生电能。",
+        "A_lab": "额定（每台）：有电时最多用电 2.5/秒，每单位得 0.10 研究点（最多 0.25/秒）\n本场地同类等级 1：数值已含 +25%，新建同类同样生效",
+        "B_g1": "额定（每台）：发电 10/秒 · 产热 4/秒\n本场地同类等级 0（未升级）",
+        "B_g2": "额定（每台）：发电 30/秒 · 产热 14/秒\n本场地同类等级 0（未升级）",
+        "B_cooler": "额定散热 10/秒（每台）：按相邻机组当前热量比例分配，用不完的再分给仍有热量的相邻机组；机组只靠相邻散热单元降温\n本场地同类等级 0（未升级）",
+        "B_seller": "额定（每台）：有电时最多售电 20/秒，每单位 0.10 金币（最多 2.00 金币/秒）\n本场地同类等级 0（未升级）",
+        "B_battery": "本柜额定：容量 600 · 充电、放电各最多 10/秒\n本场地同类等级 0（未升级）\n满足售电和科研后，余电自动存入；发电不足时自动放电，仍按本场地优先级分配，可缓冲停机维修。容量和充放速率有限，充满后的余电仍会浪费。储能本身不产生电能。",
+        "B_lab": "额定（每台）：有电时最多用电 2/秒，每单位得 0.10 研究点（最多 0.20/秒）\n本场地同类等级 0（未升级）"
+      },
+      "场地B_g1": {
+        "flash": "",
+        "level": 1,
+        "other_level": 1,
+        "coins_paid": 200000,
+        "ticks": 0,
+        "durability": [
+          297,
+          297
+        ],
+        "card": {
+          "name": "基础机组 #9 · 场地B A1",
+          "spec": "额定（每台）：发电 12.5/秒 · 产热 5/秒",
+          "cool": "相邻散热：右侧（独享 10/秒）",
+          "level": "同类等级 1：本场地全部基础机组（含以后新建）发电和产热已提升 25%；场地A不受影响",
+          "up": "本场地基础机组类型：已升级",
+          "up_off": true,
+          "up_tip": "本场地基础机组已是等级 1，每个场地每类只能升级一次"
+        }
+      },
+      "场地B_g2": {
+        "flash": "",
+        "level": 1,
+        "other_level": 1,
+        "coins_paid": 700000,
+        "ticks": 0,
+        "durability": [
+          297,
+          297
+        ],
+        "card": {
+          "name": "高载机组 #11 · 场地B E1",
+          "spec": "额定（每台）：发电 37.5/秒 · 产热 17.5/秒",
+          "cool": "相邻散热：无（散热单元需上下左右相邻）",
+          "level": "同类等级 1：本场地全部高载机组（含以后新建）发电和产热已提升 25%；场地A不受影响",
+          "up": "本场地高载机组类型：已升级",
+          "up_off": true,
+          "up_tip": "本场地高载机组已是等级 1，每个场地每类只能升级一次"
+        }
+      },
+      "场地B_cooler": {
+        "flash": "",
+        "level": 1,
+        "other_level": 1,
+        "coins_paid": 160000,
+        "ticks": 0,
+        "durability": [
+          300,
+          300
+        ],
+        "card": {
+          "name": "散热单元 #10 · 场地B B1",
+          "spec": "额定散热 12.5/秒（每台）：按相邻机组当前热量比例分配，用不完的再分给仍有热量的相邻机组；机组只靠相邻散热单元降温",
+          "cool": "为相邻机组散热：左侧（独享本台）",
+          "level": "同类等级 1：本场地全部散热单元（含以后新建）散热量已提升 25%；场地A不受影响",
+          "up": "本场地散热单元类型：已升级",
+          "up_off": true,
+          "up_tip": "本场地散热单元已是等级 1，每个场地每类只能升级一次"
+        }
+      },
+      "场地B_seller": {
+        "flash": "",
+        "level": 1,
+        "other_level": 1,
+        "coins_paid": 200000,
+        "ticks": 0,
+        "durability": [
+          300,
+          300
+        ],
+        "card": {
+          "name": "售电站 #12 · 场地B A6",
+          "spec": "额定（每台）：有电时最多售电 25/秒，每单位 0.10 金币（最多 2.50 金币/秒）",
+          "cool": "",
+          "level": "同类等级 1：本场地全部售电站（含以后新建）售电吞吐（电价不变）已提升 25%；场地A不受影响",
+          "up": "本场地售电站类型：已升级",
+          "up_off": true,
+          "up_tip": "本场地售电站已是等级 1，每个场地每类只能升级一次"
+        }
+      },
+      "场地B_battery": {
+        "flash": "",
+        "level": 1,
+        "other_level": 1,
+        "coins_paid": 300000,
+        "ticks": 0,
+        "durability": [
+          300,
+          300
+        ],
+        "card": {
+          "name": "储能柜 #13 · 场地B B6",
+          "spec": "本柜额定：容量 750 · 充电、放电各最多 12.5/秒\n本场地储能（1 柜合计）：已存 30 / 750 · 上一秒充电 10/秒、余电浪费 8/秒（超出充电速率）\n满足售电和科研后，余电自动存入；发电不足时自动放电，仍按本场地优先级分配，可缓冲停机维修。容量和充放速率有限，充满后的余电仍会浪费。储能本身不产生电能。",
+          "cool": "",
+          "level": "同类等级 1：本场地全部储能柜（含以后新建）容量和充放电速率已提升 25%；场地A不受影响",
+          "up": "本场地储能柜类型：已升级",
+          "up_off": true,
+          "up_tip": "本场地储能柜已是等级 1，每个场地每类只能升级一次"
+        }
+      },
+      "场地B_lab": {
+        "flash": "",
+        "level": 1,
+        "other_level": 1,
+        "coins_paid": 300000,
+        "ticks": 0,
+        "durability": [
+          300,
+          300
+        ],
+        "card": {
+          "name": "研究室 #14 · 场地B F6",
+          "spec": "额定（每台）：有电时最多用电 2.5/秒，每单位得 0.10 研究点（最多 0.25/秒）",
+          "cool": "",
+          "level": "同类等级 1：本场地全部研究室（含以后新建）用电上限已提升 25%；场地A不受影响",
+          "up": "本场地研究室类型：已升级",
+          "up_off": true,
+          "up_tip": "本场地研究室已是等级 1，每个场地每类只能升级一次"
+        }
+      }
+    }
+  },
+  "u10_later_build_gets_level": {
+    "ok": true,
+    "detail": {
+      "name": "基础机组 #15 · 场地A E1",
+      "spec": "额定（每台）：发电 12.5/秒 · 产热 5/秒",
+      "cool": "相邻散热：无（散热单元需上下左右相邻）",
+      "level": "同类等级 1：本场地全部基础机组（含以后新建）发电和产热已提升 25%；场地B不受影响",
+      "up": "本场地基础机组类型：已升级",
+      "up_off": true,
+      "up_tip": "本场地基础机组已是等级 1，每个场地每类只能升级一次"
+    }
+  },
+  "u09_field_capacity_follows_level": {
+    "ok": true,
+    "detail": "本柜额定：容量 750 · 充电、放电各最多 12.5/秒\n本场地储能（2 柜合计）：已存 60 / 1500 · 上一秒充电 20/秒、余电浪费 8/秒（超出充电速率）\n满足售电和科研后，余电自动存入；发电不足时自动放电，仍按本场地优先级分配，可缓冲停机维修。容量和充放速率有限，充满后的余电仍会浪费。储能本身不产生电能。"
+  },
+  "device_selected_battery_lv1_plus_battery_preview": {
+    "need": 537.0,
+    "have": 520.0,
+    "scroll": 0,
+    "preview_in_view": true,
+    "selected_kept": true,
+    "no_state_change": true
+  },
+  "u04_preview_in_view_with_longest_selection": {
+    "ok": true,
+    "detail": {
+      "need": 537.0,
+      "have": 520.0,
+      "scroll": 0,
+      "preview_in_view": true,
+      "selected_kept": true,
+      "no_state_change": true
+    }
+  },
+  "side_fits_1280x720_headless": {
+    "ok": true,
+    "detail": {
+      "early-ops": {
+        "need": 486.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "early-build-battery-device": {
+        "need": 261.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "early-build-battery-ops": {
+        "need": 486.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "ops-full": {
+        "need": 360.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地A-g1-lv0": {
+        "need": 325.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地A-g2-lv0": {
+        "need": 325.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地A-cooler-lv0": {
+        "need": 302.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地A-seller-lv0": {
+        "need": 280.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地A-battery-lv0": {
+        "need": 343.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地A-lab-lv0": {
+        "need": 280.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地B-g1-lv0": {
+        "need": 325.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地B-g2-lv0": {
+        "need": 325.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地B-cooler-lv0": {
+        "need": 302.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地B-seller-lv0": {
+        "need": 280.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地B-battery-lv0": {
+        "need": 343.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地B-lab-lv0": {
+        "need": 280.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地A-g1-lv1": {
+        "need": 325.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地A-g2-lv1": {
+        "need": 325.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地A-cooler-lv1": {
+        "need": 302.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地A-seller-lv1": {
+        "need": 280.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地A-battery-lv1": {
+        "need": 364.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地A-lab-lv1": {
+        "need": 280.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地B-g1-lv1": {
+        "need": 325.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地B-g2-lv1": {
+        "need": 325.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地B-cooler-lv1": {
+        "need": 302.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地B-seller-lv1": {
+        "need": 280.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地B-battery-lv1": {
+        "need": 364.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "device-场地B-lab-lv1": {
+        "need": 280.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      },
+      "ops-after-upgrades": {
+        "need": 360.0,
+        "have": 520.0,
+        "compact": false,
+        "ok": true
+      }
+    }
+  }
+}

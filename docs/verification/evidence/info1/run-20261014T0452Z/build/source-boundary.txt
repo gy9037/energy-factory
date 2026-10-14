@@ -1,0 +1,415 @@
+# Source boundary: 7d7278b (last locked package, r2v2) -> aa84450 (this package). Generated 2026-10-14T04:57:03Z.
+## commits
+aa84450 P5 info layer (user playtest P1): U-03 resource groups, U-04 rated figures and build preview, U-07 cooling sharing, U-08 prerequisites and next step, U-09 battery rating and field totals, U-10 upgrade scope and reasons
+d116856 docs: P5 v2 package evidence (EnergyFactoryP5-7d7278b, run-20261013T1938Z)
+## changed paths outside docs/ (git diff --stat 7d7278b aa84450 -- . ":(exclude)docs")
+ src/p5_main.gd          | 142 ++++++++++++++--
+ src/p5_view.gd          | 116 +++++++++++++
+ tests/p5_info_runner.gd | 430 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 671 insertions(+), 17 deletions(-)
+## changed paths under docs/: count
+558
+## per-area check (0 = unchanged)
+assets: 0 changed file(s)
+tests: 1 changed file(s)
+src/p1_model.gd: 0 changed file(s)
+src/p2_model.gd: 0 changed file(s)
+src/p3_model.gd: 0 changed file(s)
+src/p4_model.gd: 0 changed file(s)
+src/p3_store.gd: 0 changed file(s)
+src/p3_session.gd: 0 changed file(s)
+src/p4_session.gd: 0 changed file(s)
+src/p3_main.gd: 0 changed file(s)
+src/p4_main.gd: 0 changed file(s)
+src/save_store.gd: 0 changed file(s)
+src/simulation.gd: 0 changed file(s)
+src/p5_main.gd: 1 changed file(s)
+src/p5_view.gd: 1 changed file(s)
+src/p5_field_map.gd: 0 changed file(s)
+src/p5_theme.gd: 0 changed file(s)
+project.godot: 0 changed file(s)
+export_presets.cfg: 0 changed file(s)
+## all src/ files changed
+src/p5_main.gd
+src/p5_view.gd
+## full src diff
+diff --git a/src/p5_main.gd b/src/p5_main.gd
+index b01b0dc..2bd6296 100644
+--- a/src/p5_main.gd
++++ b/src/p5_main.gd
+@@ -9,7 +9,9 @@ const FieldMap=preload("res://src/p5_field_map.gd")
+ const Region=preload("res://src/p5_region.gd")
+ const Growth=preload("res://src/p4_model.gd")
+ const Recovery=preload("res://src/p2_model.gd")
+-const SIDE_W:=360.0
++# 400 (was 360): the info-layer batch (U-04/U-10) adds a long upgrade button; at 400 the five
++# detail actions wrap to two rows again and the 1280x720 side column still fits without scrolling.
++const SIDE_W:=400.0
+ const GAP:=12.0
+ const WIDE:=Vector2(1240,700)
+ const MAX_W:=1440.0
+@@ -53,6 +55,9 @@ var round_label:Label
+ var side_scroll:ScrollContainer
+ var side:VBoxContainer
+ var detail:Dictionary={}
++var build_card:PanelContainer
++var build_title:Label
++var build_text:Label
+ var alert_box:PanelContainer
+ var alert_title:Label
+ var alert_text:Label
+@@ -192,20 +197,32 @@ func _build_header()->void:
+ 	back_btn=_btn(row,"‹ 区域选择",go_region,"NavButton");back_btn.name="BackButton"
+ 	title_label=_label(row,"TitleLabel","区域选择")
+ 	var spacer:=Control.new();spacer.size_flags_horizontal=Control.SIZE_EXPAND_FILL;spacer.mouse_filter=Control.MOUSE_FILTER_IGNORE;row.add_child(spacer)
+-	_label(row,"MutedLabel","金币");coins_label=_label(row,"BalanceLabel","")
+-	_label(row,"MutedLabel","研究点");research_label=_label(row,"PanelTitle","")
++	# U-03: each resource is its own group, name and value 4 px apart, the groups 24 px apart,
++	# so a value is never read against the other resource's name.
++	var res:=HBoxContainer.new();res.name="Resources";res.add_theme_constant_override("separation",24);row.add_child(res)
++	coins_label=_res_group(res,"Coins","金币","BalanceLabel")
++	research_label=_res_group(res,"Research","研究点","PanelTitle")
+ 	round_label=_label(row,"MutedLabel","")
+ 	for c in row.get_children():
+ 		if c is Control:c.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+ 	_fix_value_widths()
+ 
+-# A spec §3.1: resource values sit in fixed, right-aligned slots sized for the largest legal
+-# value, so growing balances never shift the header and amounts are never cut.
++func _res_group(parent:HBoxContainer,id:String,name_text:String,variation:String)->Label:
++	var grp:=HBoxContainer.new();grp.name=id;grp.add_theme_constant_override("separation",4);parent.add_child(grp)
++	var n:=_label(grp,"MutedLabel",name_text);n.size_flags_vertical=Control.SIZE_SHRINK_CENTER
++	var v:=_label(grp,variation,"");v.size_flags_vertical=Control.SIZE_SHRINK_CENTER
++	return v
++
++# A spec §3.1: resource values sit in fixed slots sized for the largest legal value, so growing
++# balances never shift the header and amounts are never cut. U-03: a value starts right after
++# its own name (the slot's spare width trails it, before the next group); the round stays
++# right-aligned at the end of the row.
+ func _fix_value_widths()->void:
+ 	for pair in [[coins_label,View.money(B.LIMIT)],[research_label,View.money(B.LIMIT)],[round_label,"第 9999 轮"]]:
+ 		var l:Label=pair[0]
+ 		var w:float=l.get_theme_font("font").get_string_size(pair[1],HORIZONTAL_ALIGNMENT_LEFT,-1,l.get_theme_font_size("font_size")).x
+-		l.custom_minimum_size.x=ceilf(w)+2;l.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
++		l.custom_minimum_size.x=ceilf(w)+2
++		l.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT if l==round_label else HORIZONTAL_ALIGNMENT_LEFT
+ 
+ func _build_side()->void:
+ 	side_scroll=ScrollContainer.new();side_scroll.name="Side";side_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;page.add_child(side_scroll)
+@@ -217,9 +234,16 @@ func _build_side()->void:
+ 		var t:=_btn(tabs,p[1],func():set_side_page(key),"BuildButton");t.name="Tab_"+key
+ 		t.toggle_mode=true;t.button_group=group;t.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+ 		side_tabs[key]=t
++	# U-04: in build mode the chosen type's rated figures (this field's level applied) sit on top
++	# of the device page; the selected device keeps its own card below. Hidden on the ops page.
++	build_card=PanelContainer.new();build_card.name="BuildPreview";side.add_child(build_card)
++	var bv:=VBoxContainer.new();bv.add_theme_constant_override("separation",4);build_card.add_child(bv)
++	build_title=_label(bv,"PanelTitle","")
++	build_text=_label(bv,"AuxLabel","");build_text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
++	build_card.visible=false
+ 	var card:=PanelContainer.new();card.name="DetailCard";side.add_child(card);detail_card=card
+ 	var v:=VBoxContainer.new();v.add_theme_constant_override("separation",4);card.add_child(v)
+-	_label(v,"PanelTitle","选中设备")
++	# The 设备 tab names this page, so the card has no separate title; the device name leads.
+ 	detail.name=_label(v,"","");detail.name.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+ 	# A1: the actions sit right under the name, which only changes with the selection, so the
+ 	# lines below (risk, repair, cooling) can appear or vanish without moving them. Buttons whose
+@@ -239,7 +263,11 @@ func _build_side()->void:
+ 		var row:=HBoxContainer.new();row.add_theme_constant_override("separation",8);v.add_child(row);detail[k+"_row"]=row
+ 		var l:=_label(row,"AuxLabel","");l.custom_minimum_size.x=150;detail[k+"_text"]=l
+ 		var bar:=_bar(row);bar.size_flags_horizontal=Control.SIZE_EXPAND_FILL;bar.size_flags_vertical=Control.SIZE_SHRINK_CENTER;detail[k]=bar
++	# U-04/U-09: rated figures (this field's level applied; for a battery also the field's
++	# storage and its role), then U-07 cooling, then U-10 the scope of the type upgrade.
++	detail.spec=_label(v,"AuxLabel","");detail.spec.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+ 	detail.cool=_label(v,"AuxLabel","");detail.cool.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
++	detail.level=_label(v,"AuxLabel","");detail.level.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+ 	var opc:=PanelContainer.new();opc.name="OpsCard";side.add_child(opc);ops_card=opc
+ 	var ov:=VBoxContainer.new();ov.add_theme_constant_override("separation",4);opc.add_child(ov)
+ 	_label(ov,"PanelTitle","场地运营")
+@@ -255,6 +283,9 @@ func _build_side()->void:
+ 	for k in ["auto","g2","battery","field_b"]:
+ 		var key:String=k;ops["tech_"+k]=_btn(f2,"",func():send({"action":"research","kind":key}))
+ 	ops.offline=_btn(f2,"",func():send({"action":"offline_research"}))
++	# U-08: unmet prerequisites of each locked item and one next step, always shown (not only
++	# in the disabled buttons' tooltips).
++	ops.prereq=_label(ov,"AuxLabel","");ops.prereq.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+ 	# A spec §3.1: alerts stay visible under either page and are pinned below the side panel
+ 	# (outside its scroll), so an over-tall detail scrolls by itself instead of pushing them out.
+ 	alert_box=PanelContainer.new();alert_box.name="AlertCard";alert_box.theme_type_variation="WarnCard";page.add_child(alert_box)
+@@ -463,6 +494,14 @@ func reason_text(reason:String,cmd:Dictionary)->String:
+ 			if not g.eligible_b:return "需研究场地B科技"
+ 			return "场地B已启用" if g.active_b else "金币不足（需 %s）"%cost_text("activate")
+ 		"扩建条件不足":return "场地A已扩建" if g.expanded else "金币不足（需 %s）"%cost_text("expand")
++		"金币不足或已升级":
++			var w:=upgrade_why(g,g.core.fields[field],k,upgrade_price(k))
++			if w!="":return w
++		"离线科技条件不足":
++			if g.bankrupt:return "本轮已破产，请确认重开"
++			if int(session.state.cap)==86400:return "离线上限已满"
++			if not g.active_b:return "需先研究并启用场地B" if not g.eligible_b else "需先在区域选择启用场地B"
++			return "研究点不足"
+ 	return zh_message(reason)
+ 
+ # F3: Chinese for the save store's messages (p3_store.gd, unchanged). The original text stays
+@@ -556,7 +595,11 @@ func cancel_mode()->void:
+ 
+ func choose_build(k:String)->void:
+ 	if build_kind==k:cancel_mode();return
+-	_clear_mode();build_kind=k;sig="";refresh()
++	_clear_mode();build_kind=k
++	# The build preview sits on top of the device page (the ops page keeps its research in view).
++	if side_page!="device":set_side_page("device")
++	side_scroll.scroll_vertical=0
++	sig="";refresh()
+ 
+ func start_move()->void:
+ 	if selected<0:return
+@@ -884,7 +927,7 @@ func _gate(b:Button,cmd:Dictionary)->void:
+ 
+ func _sync_detail()->void:
+ 	var g:=game();var b:=View.find(g,field,selected);var has:=not b.is_empty()
+-	for k in ["state","risk","rep_text","rep","dur_row","heat_row","cool","row"]:detail[k].visible=has
++	for k in ["state","risk","rep_text","rep","dur_row","heat_row","spec","cool","level","row"]:detail[k].visible=has
+ 	if not has:detail.name.text="未选择设备 · 点击地图上的设备查看详情";return
+ 	var s:=View.status(g,field,b);var gen:=View.generator(b);var id:=int(b.id)
+ 	detail.name.text="%s #%d · %s %s"%[View.NAMES[b.kind],id,View.field_name(field),View.coord(int(b.x),int(b.y))]
+@@ -898,11 +941,12 @@ func _sync_detail()->void:
+ 	detail.heat_text.text="温度 %.1f · 超温线 %d"%[int(b.heat)/1000.0,View.OVERHEAT/1000]
+ 	detail.heat.max_value=View.OVERHEAT*3/2;detail.heat.value=mini(int(b.heat),View.OVERHEAT*3/2)
+ 	detail.heat.theme_type_variation="DangerBar" if s.hot else ("WarnBar" if int(b.heat)>View.OVERHEAT*4/5 else "")
+-	var sides:=[]
+-	for o in View.cooling_partners(g,field,b):sides.append(View.side_name(b,o))
++	var f:Dictionary=g.core.fields[field]
++	var spec:=View.spec_text(f,b.kind)
++	if b.kind=="battery":spec+="\n"+View.storage_text(f)+"\n"+View.BATTERY_ROLE
++	detail.spec.text=spec
+ 	detail.cool.visible=gen or b.kind=="cooler"
+-	if gen:detail.cool.text="相邻散热：" +("、".join(sides) if not sides.is_empty() else "无（散热单元需上下左右相邻）")
+-	else:detail.cool.text="为相邻机组散热：" +("、".join(sides) if not sides.is_empty() else "无相邻发电机组")
++	if detail.cool.visible:detail.cool.text=View.cooling_text(g,field,b)
+ 	detail.pause.visible=gen;detail.repair.visible=gen
+ 	detail.pause.text="恢复发电" if b.paused else "暂停发电"
+ 	_gate(detail.pause,{"action":"device_pause","id":id})
+@@ -916,9 +960,46 @@ func _sync_detail()->void:
+ 		_gate(detail.repair,rcmd)
+ 		var d=coin_delta(rcmd)
+ 		if d!=null and not detail.repair.disabled:detail.repair.tooltip_text="花费 %s 金币"%View.money(-int(d))
+-	var u=coin_delta({"action":"upgrade","kind":String(b.kind)})
+-	detail.upgrade.text="升级%s（%s）"%[View.NAMES[b.kind],View.money(-int(u))] if u!=null else "%s已升级"%View.NAMES[b.kind]
+-	_gate(detail.upgrade,{"action":"upgrade","kind":String(b.kind)})
++	_sync_upgrade(g,f,String(b.kind))
++
++# U-10 (PM triage 2026-10-14 §3): the upgrade is per field and per kind (p1_model writes
++# fields[fi].levels[kind] only, no device id). The level is read from levels, never inferred from
++# a failed dry run; the price is the real rule's charge (upgrade_price); enabled is the real dry
++# run; a disabled button names every unmet fact, on the card itself and in the tooltip.
++func _sync_upgrade(g:Dictionary,f:Dictionary,kind:String)->void:
++	var price:=upgrade_price(kind);var cost:=View.money(price)
++	var texts:=["本场地%s类型：已升级"%View.NAMES[kind],"本场地同类升级（%s 金币）"%cost,"同类升级（需 %s 金币）"%cost]
++	var lv:=View.level(f,kind);var short:bool=int(g.core.coins)<price
++	detail.upgrade.text=texts[0] if lv==1 else (texts[2] if short else texts[1])
++	_fit_btn(detail.upgrade,texts)
++	var r:=dry({"action":"upgrade","kind":kind})
++	var why:="" if r.ok and not locked() else upgrade_why(g,f,kind,price)
++	if why=="" and not r.ok:why=reason_text(r.reason,{"action":"upgrade","kind":kind})
++	detail.upgrade.disabled=why!=""
++	detail.upgrade.tooltip_text=why
++	detail.level.text=View.level_text(f,field,kind)+("\n当前不可升级：%s"%why if why!="" and lv==0 else "")
++
++# Coins the real upgrade rule charges for this kind on this field: run on a discarded copy with
++# a full wallet and every other blocker lifted (level 0, tech owned, not bankrupt, B active).
++func upgrade_price(kind:String)->int:
++	var probe:Dictionary=session.state.duplicate(true);var pg:Dictionary=probe.game
++	pg.core.coins=B.LIMIT;pg.bankrupt=false;pg.active_b=true;pg.core.fields[field].levels[kind]=0
++	if kind in B.TECH and not kind in pg.core.tech:pg.core.tech.append(kind)
++	var r:Dictionary=Growth.command(probe,{"action":"upgrade","kind":kind,"field":field})
++	return B.LIMIT-int(r.state.game.core.coins) if r.ok else 0
++
++# Why the upgrade is refused, in the rules' own order (save lock, p2 bankruptcy, p2 field B, p1
++# level / coins / tech), split where the model joins them: "金币不足或已升级" is told apart by the
++# stored level, and a missing tech is named even when coins are short too. "" = allowed.
++func upgrade_why(g:Dictionary,f:Dictionary,kind:String,price:int)->String:
++	if locked():return lock_text()
++	if g.bankrupt:return "本轮已破产，请确认重开"
++	if field==1 and not g.active_b:return "场地B未启用"
++	if View.level(f,kind)==1:return "本场地%s已是等级 1，每个场地每类只能升级一次"%View.NAMES[kind]
++	var why:=[]
++	if int(g.core.coins)<price:why.append("金币不足（需 %s，还差 %s）"%[View.money(price),View.money(price-int(g.core.coins))])
++	if kind in B.TECH and not kind in g.core.tech:why.append("需先研究%s科技"%View.NAMES[kind])
++	return "；".join(why)
+ 
+ # A spec §4/§5.2 repair facts, all from the model: in progress -> "剩余 X / T 秒" with X =
+ # repairs.left and T from the rule; not started -> cost from a dry run of the real command (or
+@@ -986,10 +1067,37 @@ func _sync_ops()->void:
+ 	var hours:=int(session.state.cap)/3600
+ 	var probe:Dictionary=session.state.duplicate(true);probe.game.core.research=B.LIMIT;probe.game.active_b=true;probe.game.bankrupt=false
+ 	var r:Dictionary=Growth.command(probe,{"action":"offline_research","field":0})
+-	if r.ok:ops.offline.text="离线上限 %dh→%dh %d RP"%[hours,int(r.state.cap)/3600,(B.LIMIT-int(r.state.game.core.research))/1000];_gate(ops.offline,{"action":"offline_research"})
++	var offline_cost:=B.LIMIT-int(r.state.game.core.research) if r.ok else 0
++	if r.ok:ops.offline.text="离线上限 %dh→%dh %d RP"%[hours,int(r.state.cap)/3600,offline_cost/1000];_gate(ops.offline,{"action":"offline_research"})
+ 	else:ops.offline.text="离线上限 %dh（已满）"%hours;ops.offline.disabled=true;ops.offline.tooltip_text=""
++	_sync_prereq(g,offline_cost)
++
++# U-08 (PM triage §3): every locked research item's own unmet conditions and one next step, on
++# the page (not only in tooltips); the disabled button's tooltip repeats its line. Bankruptcy and
++# the save lock block every item whatever else is met, so they come first.
++func _sync_prereq(g:Dictionary,offline_cost:int)->void:
++	var needs:=View.tech_needs(g,offline_cost,cost_text("activate"))
++	var blocked:bool=locked() or bool(g.bankrupt)
++	var lines:=[]
++	if locked():lines.append(lock_text())
++	elif g.bankrupt:lines.append("本轮已破产：确认重开前不能研究（研究点和已研究科技保留）")
++	for n in needs:
++		lines.append("%s：%s"%[View.TECH_NAMES[n[0]],n[1]])
++		var b:Button=ops["tech_"+n[0]] if n[0]!="offline" else ops.offline
++		if not blocked:b.tooltip_text=n[1]
++	if needs.is_empty():
++		var done:bool=g.expired.has("auto_unlocked") and "g2" in g.core.tech and "battery" in g.core.tech and g.eligible_b and offline_cost==0
++		if done:lines.append("科技已全部研究，离线上限已满")
++		else:lines.append("未研究项目的其余前置均已满足" if blocked else "未研究项目的前置均已满足，可直接研究")
++	ops.prereq.text="\n".join(lines)
+ 
+ func _sync_build()->void:
++	# U-04: the chosen type's rated figures at this field's level, before it is placed.
++	build_card.visible=build_kind!="" and side_page=="device"
++	if build_kind!="":
++		var f:Dictionary=game().core.fields[field]
++		build_title.text="建造预览：%s（%s 金币）"%[View.NAMES[build_kind],View.money(int(B.COST[build_kind]))]
++		build_text.text=View.spec_text(f,build_kind)+"\n"+View.level_short(f,build_kind)+("\n"+View.BATTERY_ROLE if build_kind=="battery" else "")
+ 	for k in build_btns:
+ 		var b:Button=build_btns[k];b.set_pressed_no_signal(build_kind==k);b.disabled=locked()
+ 		# A disabled button says why, not just the price (F7).
+diff --git a/src/p5_view.gd b/src/p5_view.gd
+index 3d46787..dbd0351 100644
+--- a/src/p5_view.gd
++++ b/src/p5_view.gd
+@@ -3,6 +3,7 @@ extends RefCounted
+ # the save, or decides buildability (that is always the real model's answer).
+ const Base=preload("res://src/p1_model.gd")
+ const Recovery=preload("res://src/p2_model.gd")
++const Growth=preload("res://src/p4_model.gd")
+ const NAMES:={"g1":"基础机组","g2":"高载机组","cooler":"散热单元","seller":"售电站","battery":"储能柜","lab":"研究室"}
+ # Overheat rule used by p1_model.step (b.heat>60000). tests/p5_ui_runner.gd probes the real
+ # model to confirm this display constant matches the rule.
+@@ -142,6 +143,121 @@ static func side_name(b:Dictionary,o:Dictionary)->String:
+ 	var d:=Vector2i(int(o.x)-int(b.x),int(o.y)-int(b.y))
+ 	return {Vector2i(-1,0):"左侧",Vector2i(1,0):"右侧",Vector2i(0,-1):"上方",Vector2i(0,1):"下方"}.get(d,"相邻")
+ 
++# U-07: who shares a cooler. Each adjacent cooler of a generator, with how many generators it
++# serves (the same |dx|+|dy|==1 rule p1_model.step uses); its capacity is split in proportion
++# to their heat (p1_model.cooling). A description only: no allocation is computed here.
++static func cooling_text(g:Dictionary,fi:int,b:Dictionary)->String:
++	var cap:=num(Base.quantity(g.core.fields[fi],"cooler",RATED.cooler[0]))
++	var parts:=[];var shared:=false
++	if generator(b):
++		for o in cooling_partners(g,fi,b):
++			var n:=cooling_partners(g,fi,o).size();shared=shared or n>1
++			parts.append("%s（%s）"%[side_name(b,o),"独享 %s/秒"%cap if n==1 else "%d 台共享 %s/秒"%[n,cap]])
++		if parts.is_empty():return "相邻散热：无（散热单元需上下左右相邻）"
++		return "相邻散热："+"、".join(parts)+(" · 共享时按各机热量比例分配" if shared else "")
++	for o in cooling_partners(g,fi,b):parts.append(side_name(b,o))
++	if parts.is_empty():return "为相邻机组散热：无相邻发电机组"
++	return "为相邻机组散热："+"、".join(parts)+("（%d 台共享本台）"%parts.size() if parts.size()>1 else "（独享本台）")
++
++# U-04 / U-09 / U-10 (PM triage 2026-10-14 §3). Base per-device figures of p1_model.step, in
++# 1/1000 game units per tick (1 tick = 1 s): g1/g2 [power, heat], cooler [cooling], seller and
++# lab [power drawn], battery [capacity, charge = discharge rate]. The field's type level is
++# applied by p1_model.quantity itself; coins and research grow by sold/10 and researched/10.
++# tests/p5_info_runner.gd steps the real model to confirm these match the rule.
++const RATED:={"g1":[10000,4000],"g2":[30000,14000],"cooler":[10000],"seller":[20000],"lab":[2000],"battery":[600000,10000]}
++const PER_UNIT:=10
++const EFFECT:={"g1":"发电和产热","g2":"发电和产热","cooler":"散热量","seller":"售电吞吐（电价不变）","battery":"容量和充放电速率","lab":"用电上限"}
++# PM triage §3 U-09 short text, plus the table's "不产生额外电能".
++const BATTERY_ROLE:="满足售电和科研后，余电自动存入；发电不足时自动放电，仍按本场地优先级分配，可缓冲停机维修。容量和充放速率有限，充满后的余电仍会浪费。储能本身不产生电能。"
++
++# 1/1000 units as a short decimal: 10000 -> "10", 12500 -> "12.5", 2500 -> "2.5".
++static func num(v:int)->String:
++	return ("%d.%03d"%[v/1000,v%1000]).rstrip("0").rstrip(".")
++
++static func level(f:Dictionary,kind:String)->int:return int(f.levels.get(kind,0))
++
++static func spec_text(f:Dictionary,kind:String)->String:
++	var r:Array=RATED[kind];var q:=func(i:int)->int:return Base.quantity(f,kind,int(r[i]))
++	match kind:
++		"g1","g2":return "额定（每台）：发电 %s/秒 · 产热 %s/秒"%[num(q.call(0)),num(q.call(1))]
++		"cooler":return "额定散热 %s/秒（每台）：按相邻机组当前热量比例分配，用不完的再分给仍有热量的相邻机组；机组只靠相邻散热单元降温"%num(q.call(0))
++		"seller":return "额定（每台）：有电时最多售电 %s/秒，每单位 %s 金币（最多 %s 金币/秒）"%[num(q.call(0)),money(1000/PER_UNIT),money(q.call(0)/PER_UNIT)]
++		"lab":return "额定（每台）：有电时最多用电 %s/秒，每单位得 %s 研究点（最多 %s/秒）"%[num(q.call(0)),money(1000/PER_UNIT),money(q.call(0)/PER_UNIT)]
++		"battery":return "本柜额定：容量 %s · 充电、放电各最多 %s/秒"%[num(q.call(0)),num(q.call(1))]
++	return ""
++
++# Scope of the type upgrade (p1_model.command "upgrade" writes fields[fi].levels[kind] only):
++# every device of this kind on this field, later ones included; the other field keeps its own
++# level; durability is not restored. The factor is read from quantity, not written here.
++static func level_text(f:Dictionary,fi:int,kind:String)->String:
++	var other:=field_name(1-fi)
++	if level(f,kind)==1:return "同类等级 1：本场地全部%s（含以后新建）%s已提升 %d%%；%s不受影响"%[NAMES[kind],EFFECT[kind],upgrade_percent(kind),other]
++	return "同类等级 0：升级作用于本场地全部%s（含以后新建），%s提升 %d%%；%s不变%s"%[NAMES[kind],EFFECT[kind],upgrade_percent(kind),other,"；不恢复耐久" if generator({"kind":kind}) else ""]
++
++# What the type level adds, read from p1_model.quantity (base*5/4 at level 1 -> 25).
++static func upgrade_percent(kind:String)->int:
++	return (Base.quantity({"levels":{kind:1}},kind,1000)-1000)/10
++
++# Build preview (U-04): this field's level of the kind, short; spec_text already applies it.
++static func level_short(f:Dictionary,kind:String)->String:
++	if level(f,kind)==1:return "本场地同类等级 1：数值已含 +%d%%，新建同类同样生效"%upgrade_percent(kind)
++	return "本场地同类等级 0（未升级）"
++
++# U-08: what each locked research item still needs, in the real rules' own conditions:
++# 自动维护 only RP (p2_model); 高载/储能 the 自动维护 tech and RP (p4_model); 场地B expansion, both
++# techs (p4_model) and RP (p2_model); the offline cap 场地B *active* and RP (p3_model). Costs are
++# the model constants the buttons show; the offline cost (inline in p3_model) and the activation
++# price come from the caller's probes of the rule. Items already done or currently allowed are
++# not listed; offline_cost<=0 means the cap is full. Returns [key, text] pairs, text being
++# "未研究 X、Y · 未完成 Z · 研究点 x/y · 下一步：one next step" (the first unmet part's step).
++# A condition is [name, met, step, group]; unmet names are listed under their group.
++static func tech_needs(g:Dictionary,offline_cost:int,activate_price:String)->Array:
++	var rp:=int(g.core.research);var auto:bool=g.expired.has("auto_unlocked");var tech:Array=g.core.tech
++	var out:=[]
++	var add:=func(key:String,quals:Array,cost:int)->void:
++		var groups:={};var step:=""
++		for q in quals:
++			if q[1]:continue
++			if not groups.has(q[3]):groups[q[3]]=[]
++			groups[q[3]].append(q[0])
++			if step=="":step=q[2]
++		var parts:=[]
++		for k in groups:parts.append("%s %s"%[k,"、".join(groups[k])])
++		if rp<cost:
++			parts.append("研究点 %s/%s"%[num(rp),num(cost)])
++			if step=="":step="还差 %s 研究点"%num(cost-rp)
++		if not parts.is_empty():out.append([key,"%s · 下一步：%s"%[" · ".join(parts),step]])
++	var need_auto:=["自动维护",auto,"先研究自动维护","未研究"]
++	if not auto:add.call("auto",[],int(Recovery.TECH_COST.auto))
++	if not "g2" in tech:add.call("g2",[need_auto],int(Growth.PRICES.g2))
++	if not "battery" in tech:add.call("battery",[need_auto],int(Growth.PRICES.battery))
++	if not g.eligible_b:
++		add.call("field_b",[["扩建场地A",bool(g.expanded),"先扩建场地A","未完成"],["高载机组","g2" in tech,"先研究高载机组","未研究"],
++			["储能柜","battery" in tech,"先研究储能柜","未研究"]],int(Recovery.TECH_COST.field_b))
++	if offline_cost>0:
++		var act:Array=["启用场地B",bool(g.active_b),"先研究并启用场地B","未完成"]
++		if g.eligible_b and not g.active_b:act=["场地B（已研究）",false,"在区域选择启用场地B（%s 金币）"%activate_price,"未启用"]
++		add.call("offline",[act],offline_cost)
++	return out
++
++const TECH_NAMES:={"auto":"自动维护","g2":"高载机组","battery":"储能柜","field_b":"场地B","offline":"离线上限"}
++
++# U-09: f.stored and f.flow are whole-field totals (p1_model.route_energy); there is no
++# per-battery store, so this line is about the field, next to the battery's own rating.
++static func storage_text(f:Dictionary)->String:
++	var n:=0
++	for b in f.buildings:n+=1 if b.kind=="battery" else 0
++	var cap:=Base.capacity(f);var fl:Dictionary=f.flow;var stored:=int(f.stored)
++	var s:="本场地储能（%d 柜合计）：已存 %s / %s"%[n,num(stored),num(cap)]
++	if fl.is_empty():return s+" · 尚未运行"
++	var parts:=[]
++	if int(fl.charged)>0:parts.append("充电 %s/秒"%num(int(fl.charged)))
++	if int(fl.discharged)>0:parts.append("放电 %s/秒"%num(int(fl.discharged)))
++	if parts.is_empty():parts.append("未充放电")
++	if int(fl.wasted)>0:parts.append("余电浪费 %s/秒（%s）"%[num(int(fl.wasted)),"已充满" if stored>=cap else "超出充电速率"])
++	elif stored==0:parts.append("储量已空")
++	return s+" · 上一秒"+"、".join(parts)
++
+ # Total repair seconds T for this device, read from the real rule by running
+ # p2_model.start_repair on a discarded copy (never on the live state).
+ static func repair_total(g:Dictionary,fi:int,id:int)->int:
