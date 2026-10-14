@@ -53,6 +53,7 @@ func _initialize() -> void:
 	case_catchup()
 	case_crash()
 	case_faults()
+	case_events()
 	case_triggers()
 	case_bankrupt_readonly()
 	case_new_save()
@@ -430,6 +431,83 @@ func case_faults() -> void:
 	r = s.retry()
 	eq("retry publishes the build once", [r["ok"], s.world["devices"].size()], [true, 1])
 	eq("paid once", coins(s.world), coins(Commands.build(cat, ref(World.new_world(cat, A0), 3), b[0], b[1], b[2], b[3], b[4])["world"]))
+	s.shutdown()
+
+
+## The bootstrap G1 record of w (the only generator of bootstrap_F01).
+func g1(w: Dictionary) -> Dictionary:
+	for d in w["devices"]:
+		if d["kind"] == "G1":
+			return d
+	return {}
+
+
+## S-08 event save points (FT-02 §10.3 table, §10.4; U-13): a tick in which a repair finishes or a
+## unit expires is a save point before the 15th tick, committed before it is published; on a failed
+## commit memory keeps the tick before (no unsaved repair / expiry shown). The next periodic save
+## counts 15 from the event save. (Bankruptcy is not produced by the FT-04 tick.)
+func case_events() -> void:
+	begin("S-08 expiry event")
+	var we := boot_world(A0)
+	g1(we)["life_ms"] = 3000
+	eq("expiry world valid", World.validate(cat, we), [])
+	var d := seed_dir("s08e", we)
+	var s = open(d)
+	run(s, 2)
+	eq("t 2: G1 ok, life 1 s, nothing saved", [s.world["t"], g1(s.world)["status"], g1(s.world)["life_ms"], disk(d)["t"]], [2, "ok", 1000, 0])
+	run(s, 1)
+	eq("t 3: expired at k 2, saved at once", [g1(s.world)["status"], g1(s.world)["expired_t"], disk(d)["t"], s.last_saved_seq], ["normal_expired", 2, 3, 2])
+	eq("saved econ, memory econ == 3 plain steps", [econ(disk(d)), econ(s.world)], [econ(ref(we, 3)), econ(ref(we, 3))])
+	run(s, 14)
+	eq("t 17: no save yet (15 counted from the event save)", disk(d)["t"], 3)
+	run(s, 1)
+	eq("t 18: periodic save", [disk(d)["t"], s.last_saved_seq], [18, 3])
+	s.shutdown()
+	begin("S-08 repair event")
+	var wr := boot_world(A0)
+	var g := g1(wr)
+	g["status"] = "normal_expired"
+	g["life_ms"] = 0
+	g["expired_t"] = 0
+	g["repair"] = {"kind": "normal", "end_t": 3, "paid_C": 45}
+	eq("repair world valid", World.validate(cat, wr), [])
+	d = seed_dir("s08r", wr)
+	s = open(d)
+	run(s, 3)
+	eq("t 3: repair pending, nothing saved", [s.world["t"], g1(s.world)["status"], disk(d)["t"]], [3, "normal_expired", 0])
+	run(s, 1)
+	eq("t 4: repair finished at k 3, saved at once", [g1(s.world)["status"], g1(s.world)["repair"], disk(d)["t"], s.last_saved_seq], ["ok", null, 4, 2])
+	eq("saved econ, memory econ == 4 plain steps", [econ(disk(d)), econ(s.world)], [econ(ref(wr, 4)), econ(ref(wr, 4))])
+	s.shutdown()
+	begin("S-08 repair event save fault")
+	d = seed_dir("s08f", wr)
+	s = open(d)
+	run(s, 3)
+	s.store.fault = {"write": true}
+	run(s, 1)
+	eq("halted at the event save point", s.state, "halted")
+	eq("memory keeps t 3: repair not shown as finished", [s.world["t"], g1(s.world)["status"], g1(s.world)["repair"] != null], [3, "normal_expired", true])
+	eq("frozen candidate t 4 with the repair finished", [s.pending["t"], g1(s.pending)["status"]], [4, "ok"])
+	var frozen: String = noseq(s.pending)
+	run(s, 5)
+	eq("no ticks while halted", [s.world["t"], noseq(s.pending)], [3, frozen])
+	s.store.fault = {}
+	var r: Dictionary = s.retry()
+	ok("retry ok", r["ok"], r)
+	eq("retried payload unchanged", noseq(gen_at(d, 4)), frozen)
+	eq("then 5 s caught up: t 9", [s.state, s.world["t"]], ["ready", 9])
+	eq("repair finished once: econ == 9 plain steps", econ(s.world), econ(ref(wr, 9)))
+	s.shutdown()
+	begin("S-08 repair event save fault then crash")
+	d = seed_dir("s08c", wr)
+	s = open(d)
+	run(s, 3)
+	s.store.fault = {"write": true}
+	run(s, 1)
+	crash(s)
+	s = open(d)
+	eq("reopen catches up from the seed: t 4, repaired", [s.state, s.world["t"], g1(s.world)["status"]], ["ready", 4, "ok"])
+	eq("crash econ == 4 plain steps", econ(s.world), econ(ref(wr, 4)))
 	s.shutdown()
 
 
