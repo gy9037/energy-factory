@@ -1,4 +1,4 @@
-"""FT-02 v1.0.1: extract the Godot 4.7.2-stable source lines cited by the proposal.
+"""FT-02 v1.0.1/v1.0.2: extract the Godot 4.7.2-stable source lines cited by the proposal.
 
 Reads local copies of the tagged raw files (default /tmp/gsrc), checks each file's
 sha256 against the recorded value, and writes the cited line ranges verbatim with
@@ -26,6 +26,7 @@ FILES = {
     "main/main.cpp": "1831257f5c8eb0707d278f04b21b1e4b3ba863f8dca5cab36022d4b19e36b8c1",
     "core/os/time.cpp": "002ab44a4406ebff0766bd3d5e5e843e140e420de7562313bf516e2a6596540a",
     "scene/main/node.h": "e2825e0196dfe645b872adab78f8039ddc4de4032f975e1d7d8370fe2cadf528",
+    "core/io/logger.cpp": "0e62bdfbc75ee6eb99e208bc96d9cca847e3118db9b52b3081ad2dc6c784d6d7",
 }
 
 CITES = [
@@ -46,6 +47,8 @@ CITES = [
     ("core/os/time.cpp", 380, 382, "get_unix_time_from_system returns double"),
     ("core/os/time.cpp", 388, 390, "get_ticks_usec"),
     ("scene/main/node.h", 502, 505, "application resumed/paused/focus notifications"),
+    ("core/io/logger.cpp", 144, 171, "rotate_file: make_dir_recursive(base_dir), then open base_path for WRITE"),
+    ("core/io/logger.cpp", 173, 177, "RotatedFileLogger constructor calls rotate_file"),
 ]
 
 

@@ -1,0 +1,28 @@
+T = <temp>; protected = [$T/home/.../EnergyFactoryFormalF1, $T/home/.../EnergyFactoryP4]
+PASS REJECT-expected  relative path                                    -> REJECT: not an absolute path
+PASS REJECT-expected  vdir = protected U                               -> REJECT: overlaps protected dir $T/home/Library/Application Support/EnergyFactoryFormalF1
+PASS REJECT-expected  vdir inside U (absent subdir)                    -> REJECT: overlaps protected dir $T/home/Library/Application Support/EnergyFactoryFormalF1
+PASS REJECT-expected  vdir = data root (ancestor of U)                 -> REJECT: overlaps protected dir $T/home/Library/Application Support/EnergyFactoryFormalF1
+PASS REJECT-expected  vdir = filesystem root                           -> REJECT: overlaps protected dir $T/home/Library/Application Support/EnergyFactoryFormalF1
+PASS REJECT-expected  absolute link alias -> U                         -> REJECT: overlaps protected dir $T/home/Library/Application Support/EnergyFactoryFormalF1
+PASS REJECT-expected  relative link alias -> U                         -> REJECT: overlaps protected dir $T/home/Library/Application Support/EnergyFactoryFormalF1
+PASS REJECT-expected  link alias -> ancestor of U                      -> REJECT: overlaps protected dir $T/home/Library/Application Support/EnergyFactoryFormalF1
+PASS REJECT-expected  link in a middle segment, into U                 -> REJECT: overlaps protected dir $T/home/Library/Application Support/EnergyFactoryFormalF1
+PASS REJECT-expected  dot-dot into U                                   -> REJECT: overlaps protected dir $T/home/Library/Application Support/EnergyFactoryFormalF1
+PASS REJECT-expected  case variant of U                                -> REJECT: overlaps protected dir $T/home/Library/Application Support/EnergyFactoryFormalF1
+PASS REJECT-expected  raw path names legacy dir                        -> REJECT: path names the legacy demo dir
+PASS REJECT-expected  link alias -> P4                                 -> REJECT: real path names the legacy demo dir
+PASS REJECT-expected  link loop                                        -> REJECT: cannot canonicalise (link loop or unreadable link)
+PASS REJECT-expected  godot.log is a link to a protected file          -> REJECT: godot.log is a link
+PASS REJECT-expected  godot.log is a dangling link into U              -> REJECT: godot.log is a link
+PASS REJECT-expected  godot.log is a directory                         -> REJECT: godot.log is not a regular file
+PASS REJECT-expected  godot.log is a hard link of a protected file     -> REJECT: godot.log has another hard link
+PASS REJECT-expected  vdir is a regular file                           -> REJECT: exists and is not a directory
+PASS REJECT-expected  caller passes its own --log-file                 -> REJECT: launcher owns --log-file
+PASS REJECT-expected  caller passes its own --verification-dir         -> REJECT: launcher owns --verification-dir
+PASS SPAWN-expected   control: absent safe dir                         -> SPAWNED: GODOT --log-file $T/work/new1/godot.log --headless ++ --verification-dir=$T/work/new1 --x
+PASS SPAWN-expected   control: safe dir with a regular godot.log       -> SPAWNED: GODOT --log-file $T/work/exist/godot.log --headless ++ --verification-dir=$T/work/exist --x
+PASS SPAWN-expected   control: link alias -> safe dir (argv uses the real path) -> SPAWNED: GODOT --log-file $T/work/target/godot.log --headless ++ --verification-dir=$T/work/target --x
+PASS protected tree $T/home unchanged: 7 entries, diff=[]
+default_protected(env) = ['/Users/guoyong/Library/Application Support/EnergyFactoryFormalF1', '/Users/guoyong/Library/Application Support/EnergyFactoryP4']
+selftest: ALL PASS

@@ -1,6 +1,6 @@
 {
- "scope": "Author logic model of proposed FT-02 v1.0.1 §10; not product code, not a platform clock test, not independent test",
- "script_sha256": "d95999d38d69cf8b80a9489346006134dffc0e7638f5f016d4aafa962f24ad80",
+ "scope": "Author logic model of proposed FT-02 v1.0.2 §9.2/§9.4/§10; not product code, not a platform clock test, not independent test",
+ "script_sha256": "7dca6e3851334a96823d28605db185e370871f66e0b358502306a12fa4982852",
  "params": {
   "BATCH": 3600,
   "LONG_FRAME_US": 5000000,
@@ -1580,6 +1580,776 @@
     "chain": 120567015263061608
    },
    "equal": true
+  },
+  {
+   "case": "ir02_online_periodic_save_fail_t15_retry_+10s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 25000,
+   "d_mono": "16ms 帧 + 10 s 停在 HALTED",
+   "ticks": 25,
+   "anchor_after_ms": 1791900025000,
+   "anchor_delta_ms": 25000,
+   "effective_ms": 10000,
+   "truncated_ms": 0,
+   "online_ticks": 15,
+   "rebase_ms": 0,
+   "coins_delta_uC": 25069000,
+   "mode": "ONLINE",
+   "commits": 4,
+   "tick_calls": 25,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 10000,
+     "cap_ms": 28800000,
+     "credit_ms": 10000,
+     "truncated_ms": 0,
+     "ticks": 10,
+     "applied_ms": 10000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "at_halt": {
+    "live_t": 14,
+    "live_coins_uC": 2014042000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 15,
+    "candidate_bankrupt": 0,
+    "candidate_repairs": 0,
+    "candidate_round": 0,
+    "pending_kind": "periodic",
+    "disk_t": 0,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 14,
+     "coins": 2014042000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 2
+   },
+   "retry_payload_equal": true,
+   "retry_seq": 3,
+   "note": "retry commits t=15 unchanged, then recovery credits the 10 s halted"
+  },
+  {
+   "case": "ir02_online_periodic_save_fail_t15_then_crash_reopen_+10s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 25000,
+   "d_mono": "进程被杀",
+   "ticks": 25,
+   "anchor_after_ms": 1791900025000,
+   "anchor_delta_ms": 25000,
+   "effective_ms": 25000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 25069000,
+   "mode": "ONLINE",
+   "commits": 3,
+   "tick_calls": 25,
+   "calc_last_open": [
+    {
+     "gap_ms": 25000,
+     "cap_ms": 28800000,
+     "credit_ms": 25000,
+     "truncated_ms": 0,
+     "ticks": 25,
+     "applied_ms": 25000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "at_halt": {
+    "live_t": 14,
+    "live_coins_uC": 2014042000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 15,
+    "candidate_bankrupt": 0,
+    "candidate_repairs": 0,
+    "candidate_round": 0,
+    "pending_kind": "periodic",
+    "disk_t": 0,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 14,
+     "coins": 2014042000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 2
+   },
+   "mode_after_reopen": "ONLINE",
+   "note": "memory (t=14) and candidate (t=15) dropped; disk t=0; 25 s re-credited offline"
+  },
+  {
+   "case": "ir02_online_bankrupt_event_save_fail_retry_+5s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 15000,
+   "d_mono": "16ms 帧 + 5 s 停在 HALTED",
+   "ticks": 8,
+   "anchor_after_ms": 1791900008000,
+   "anchor_delta_ms": 8000,
+   "effective_ms": 0,
+   "truncated_ms": 0,
+   "online_ticks": 8,
+   "rebase_ms": 0,
+   "coins_delta_uC": 8021000,
+   "mode": "BANKRUPT",
+   "commits": 1,
+   "tick_calls": 0,
+   "calc_last_open": [],
+   "at_halt": {
+    "live_t": 7,
+    "live_coins_uC": 2007021000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 8,
+    "candidate_bankrupt": 1,
+    "candidate_repairs": 0,
+    "candidate_round": 0,
+    "pending_kind": "event",
+    "disk_t": 0,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 7,
+     "coins": 2007021000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 2
+   },
+   "mode_after_retry": "BANKRUPT"
+  },
+  {
+   "case": "ir02_online_bankrupt_event_save_fail_then_crash_reopen_+5s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 15000,
+   "d_mono": "进程被杀",
+   "ticks": 8,
+   "anchor_after_ms": 1791900008000,
+   "anchor_delta_ms": 8000,
+   "effective_ms": 8000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 8021000,
+   "mode": "BANKRUPT",
+   "commits": 2,
+   "tick_calls": 8,
+   "calc_last_open": [
+    {
+     "gap_ms": 15000,
+     "cap_ms": 28800000,
+     "credit_ms": 15000,
+     "truncated_ms": 0,
+     "ticks": 15,
+     "applied_ms": 15000,
+     "remainder_ms": 0
+    }
+   ],
+   "at_halt": {
+    "live_t": 7,
+    "live_coins_uC": 2007021000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 8,
+    "candidate_bankrupt": 1,
+    "candidate_repairs": 0,
+    "candidate_round": 0,
+    "pending_kind": "event",
+    "disk_t": 0,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 7,
+     "coins": 2007021000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 2
+   },
+   "mode_after_reopen": "BANKRUPT"
+  },
+  {
+   "case": "ir02_online_repair_event_save_fail_retry_+5s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 16000,
+   "d_mono": "16ms 帧 + 5 s 停在 HALTED",
+   "ticks": 16,
+   "anchor_after_ms": 1791900016000,
+   "anchor_delta_ms": 16000,
+   "effective_ms": 7000,
+   "truncated_ms": 0,
+   "online_ticks": 9,
+   "rebase_ms": 0,
+   "coins_delta_uC": 16043000,
+   "mode": "ONLINE",
+   "commits": 4,
+   "tick_calls": 16,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 7000,
+     "cap_ms": 28800000,
+     "credit_ms": 7000,
+     "truncated_ms": 0,
+     "ticks": 7,
+     "applied_ms": 7000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "at_halt": {
+    "live_t": 7,
+    "live_coins_uC": 2007021000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 8,
+    "candidate_bankrupt": 0,
+    "candidate_repairs": 1,
+    "candidate_round": 0,
+    "pending_kind": "event",
+    "disk_t": 0,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 7,
+     "coins": 2007021000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 2
+   },
+   "mode_after_retry": "ONLINE"
+  },
+  {
+   "case": "ir02_online_repair_event_save_fail_then_crash_reopen_+5s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 15000,
+   "d_mono": "进程被杀",
+   "ticks": 15,
+   "anchor_after_ms": 1791900015000,
+   "anchor_delta_ms": 15000,
+   "effective_ms": 15000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 15042000,
+   "mode": "ONLINE",
+   "commits": 3,
+   "tick_calls": 15,
+   "calc_last_open": [
+    {
+     "gap_ms": 15000,
+     "cap_ms": 28800000,
+     "credit_ms": 15000,
+     "truncated_ms": 0,
+     "ticks": 15,
+     "applied_ms": 15000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "at_halt": {
+    "live_t": 7,
+    "live_coins_uC": 2007021000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 8,
+    "candidate_bankrupt": 0,
+    "candidate_repairs": 1,
+    "candidate_round": 0,
+    "pending_kind": "event",
+    "disk_t": 0,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 7,
+     "coins": 2007021000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 2
+   },
+   "mode_after_reopen": "ONLINE"
+  },
+  {
+   "case": "ir04_online_manual_new_round_save_fail_retry_+1h",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 3620000,
+   "d_mono": "16ms 帧 + 1 h 停在 HALTED",
+   "ticks": 20,
+   "anchor_after_ms": 1791903620000,
+   "anchor_delta_ms": 3620000,
+   "effective_ms": 0,
+   "truncated_ms": 0,
+   "online_ticks": 20,
+   "rebase_ms": 3600000,
+   "coins_delta_uC": null,
+   "mode": "ONLINE",
+   "commits": 3,
+   "tick_calls": 20,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "at_halt": {
+    "live_t": 20,
+    "live_coins_uC": 2020057000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 20,
+    "candidate_bankrupt": 0,
+    "candidate_repairs": 0,
+    "candidate_round": 1,
+    "pending_kind": "new_round",
+    "disk_t": 15,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 20,
+     "coins": 2020057000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 3
+   },
+   "retry_anchor_ms": 1791903620000,
+   "round_after_retry": 1
+  },
+  {
+   "case": "ir04_online_manual_new_round_save_fail_then_crash_reopen_+1h",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 3620000,
+   "d_mono": "进程被杀",
+   "ticks": 3620,
+   "anchor_after_ms": 1791903620000,
+   "anchor_delta_ms": 3620000,
+   "effective_ms": 3605000,
+   "truncated_ms": 0,
+   "online_ticks": 15,
+   "rebase_ms": 0,
+   "coins_delta_uC": 3630857000,
+   "mode": "ONLINE",
+   "commits": 5,
+   "tick_calls": 3605,
+   "calc_last_open": [
+    {
+     "gap_ms": 3605000,
+     "cap_ms": 28800000,
+     "credit_ms": 3605000,
+     "truncated_ms": 0,
+     "ticks": 3605,
+     "applied_ms": 3605000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "at_halt": {
+    "live_t": 20,
+    "live_coins_uC": 2020057000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 20,
+    "candidate_bankrupt": 0,
+    "candidate_repairs": 0,
+    "candidate_round": 1,
+    "pending_kind": "new_round",
+    "disk_t": 15,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 20,
+     "coins": 2020057000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 3
+   },
+   "mode_after_reopen": "ONLINE",
+   "round_after_reopen": 0
+  },
+  {
+   "case": "ir03_valid_mid_job_t3600",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "valid",
+   "reasons": []
+  },
+  {
+   "case": "ir03_valid_finished_job_report",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "valid",
+   "reasons": []
+  },
+  {
+   "case": "ir03_valid_bankrupt_report",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "valid",
+   "reasons": []
+  },
+  {
+   "case": "ir03_reviewer_job_target86400_credit1000_next_job2",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "target_t - start_t != credit // 1000",
+   "reasons": [
+    "target_t - start_t != credit // 1000"
+   ]
+  },
+  {
+   "case": "ir03_reviewer_job_exact_next_job1",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "target_t - start_t != credit // 1000",
+   "reasons": [
+    "job != next_job - 1",
+    "target_t - start_t != credit // 1000"
+   ]
+  },
+  {
+   "case": "ir03_job_credit_over_cap",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "credit not in [1000, cap_ms]",
+   "reasons": [
+    "credit not in [1000, cap_ms]"
+   ]
+  },
+  {
+   "case": "ir03_job_zero_tick_credit999",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "credit not in [1000, cap_ms]",
+   "reasons": [
+    "credit not in [1000, cap_ms]"
+   ]
+  },
+  {
+   "case": "ir03_job_c0_gap_mismatch",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "wall0 - start_anchor != credit + trunc",
+   "reasons": [
+    "wall0 - start_anchor != credit + trunc"
+   ]
+  },
+  {
+   "case": "ir03_job_trunc_without_full_credit",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "trunc > 0 but credit != cap_ms",
+   "reasons": [
+    "trunc > 0 but credit != cap_ms"
+   ]
+  },
+  {
+   "case": "ir03_job_rep_ticks_mismatch",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "rep_ticks != t - start_t",
+   "reasons": [
+    "rep_ticks != t - start_t"
+   ]
+  },
+  {
+   "case": "ir03_job_number_not_next_job_minus_1",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "job != next_job - 1",
+   "reasons": [
+    "job != next_job - 1"
+   ]
+  },
+  {
+   "case": "ir03_job_anchor_identity",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "job anchor identity",
+   "reasons": [
+    "job anchor identity"
+   ]
+  },
+  {
+   "case": "ir03_job_t_beyond_target",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "t not in [start_t, target_t]",
+   "reasons": [
+    "t not in [start_t, target_t]",
+    "rep_ticks != t - start_t",
+    "job anchor identity"
+   ]
+  },
+  {
+   "case": "ir03_job_negative_trunc",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "job int range trunc",
+   "reasons": [
+    "job int range trunc"
+   ]
+  },
+  {
+   "case": "ir03_job_float_credit",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "job int range credit",
+   "reasons": [
+    "job int range credit"
+   ]
+  },
+  {
+   "case": "ir03_job_bool_rep_ticks",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "job int range rep_ticks",
+   "reasons": [
+    "job int range rep_ticks"
+   ]
+  },
+  {
+   "case": "ir03_job_missing_key_wall0",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "job keys",
+   "reasons": [
+    "job keys"
+   ]
+  },
+  {
+   "case": "ir03_job_extra_key",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "job keys",
+   "reasons": [
+    "job keys"
+   ]
+  },
+  {
+   "case": "ir03_bankrupt_save_with_job",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "bankrupt save holds a job",
+   "reasons": [
+    "bankrupt save holds a job"
+   ]
+  },
+  {
+   "case": "ir03_negative_t",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "int range t",
+   "reasons": [
+    "int range t"
+   ]
+  },
+  {
+   "case": "ir03_report_ticks_plus_dropped_mismatch",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "report ticks + dropped != credit // 1000",
+   "reasons": [
+    "report ticks + dropped != credit // 1000"
+   ]
+  },
+  {
+   "case": "ir03_report_dropped_without_bankrupt",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "report dropped ticks without bankrupt",
+   "reasons": [
+    "report dropped ticks without bankrupt"
+   ]
+  },
+  {
+   "case": "ir03_report_job_not_below_next_job",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "report job >= next_job",
+   "reasons": [
+    "report job >= next_job"
+   ]
+  },
+  {
+   "case": "ir03_report_job_not_below_running_job",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "report job >= running job",
+   "reasons": [
+    "report job >= running job"
+   ]
+  },
+  {
+   "case": "ir03_hash_valid_bad_job_on_top_fallback_reopen_+1s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 1000,
+   "d_mono": "进程未运行",
+   "ticks": 1,
+   "anchor_after_ms": 1791900001000,
+   "anchor_delta_ms": 1000,
+   "effective_ms": 1000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 1000000,
+   "mode": "ONLINE",
+   "commits": 3,
+   "tick_calls": 1,
+   "calc_last_open": [
+    {
+     "gap_ms": 1000,
+     "cap_ms": 28800000,
+     "credit_ms": 1000,
+     "truncated_ms": 0,
+     "ticks": 1,
+     "applied_ms": 1000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "quarantined": [
+    {
+     "seq": 2,
+     "reasons": [
+      "target_t - start_t != credit // 1000"
+     ]
+    }
+   ],
+   "note": "the bad job (credit 1000, target 86400) is never run; real gap 1000 ms -> 1 tick"
   }
  ],
  "failures": [],

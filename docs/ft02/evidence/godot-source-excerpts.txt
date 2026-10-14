@@ -11,6 +11,7 @@ file editor/editor_node.cpp sha256 ca8e106bffb9501c82cacc196075dfa968a7b9a44130b
 file main/main.cpp sha256 1831257f5c8eb0707d278f04b21b1e4b3ba863f8dca5cab36022d4b19e36b8c1
 file core/os/time.cpp sha256 002ab44a4406ebff0766bd3d5e5e843e140e420de7562313bf516e2a6596540a
 file scene/main/node.h sha256 e2825e0196dfe645b872adab78f8039ddc4de4032f975e1d7d8370fe2cadf528
+file core/io/logger.cpp sha256 0e62bdfbc75ee6eb99e208bc96d9cca847e3118db9b52b3081ad2dc6c784d6d7
 
 === core/io/file_access.h:145-145  (backup_save defaults to false)
 https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/core/io/file_access.h#L145-L145
@@ -231,3 +232,42 @@ https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c0
   503| 		NOTIFICATION_APPLICATION_PAUSED = 2015,
   504| 		NOTIFICATION_APPLICATION_FOCUS_IN = 2016,
   505| 		NOTIFICATION_APPLICATION_FOCUS_OUT = 2017,
+
+=== core/io/logger.cpp:144-171  (rotate_file: make_dir_recursive(base_dir), then open base_path for WRITE)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/core/io/logger.cpp#L144-L171
+  144| void RotatedFileLogger::rotate_file() {
+  145| 	file.unref();
+  146| 
+  147| 	if (FileAccess::exists(base_path)) {
+  148| 		if (max_files > 1) {
+  149| 			String timestamp = Time::get_singleton()->get_datetime_string_from_system().replace_char(':', '.');
+  150| 			String backup_name = base_path.get_basename() + timestamp;
+  151| 			if (!base_path.get_extension().is_empty()) {
+  152| 				backup_name += "." + base_path.get_extension();
+  153| 			}
+  154| 
+  155| 			Ref<DirAccess> da = DirAccess::open(base_path.get_base_dir());
+  156| 			if (da.is_valid()) {
+  157| 				da->copy(base_path, backup_name);
+  158| 			}
+  159| 			clear_old_backups();
+  160| 		}
+  161| 	} else {
+  162| 		Ref<DirAccess> da = DirAccess::create(DirAccess::ACCESS_USERDATA);
+  163| 		if (da.is_valid()) {
+  164| 			da->make_dir_recursive(base_path.get_base_dir());
+  165| 		}
+  166| 	}
+  167| 
+  168| 	file = FileAccess::open(base_path, FileAccess::WRITE);
+  169| 	ERR_FAIL_COND_MSG(file.is_null(), "Failed to open log file for writing: " + base_path);
+  170| 	file->detach_from_objectdb(); // Note: This FileAccess instance will exist longer than ObjectDB, therefore can't be registered in ObjectDB.
+  171| }
+
+=== core/io/logger.cpp:173-177  (RotatedFileLogger constructor calls rotate_file)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/core/io/logger.cpp#L173-L177
+  173| RotatedFileLogger::RotatedFileLogger(const String &p_base_path, int p_max_files) :
+  174| 		base_path(p_base_path.simplify_path()),
+  175| 		max_files(p_max_files > 0 ? p_max_files : 1) {
+  176| 	rotate_file();
+  177| 

@@ -1,9 +1,12 @@
-"""FT-02 v1.0.1 R2 author check: executable logic model of the time-anchor state machine (§10).
+"""FT-02 v1.0.2 R2 author check: executable logic model of the time-anchor state machine (§10).
 
 Pure Python 3. Simulated wall clock (int ms) and monotonic clock (int us), a toy deterministic tick,
-an in-memory generation store with commit-failure and kill injection. No Godot, no files except --output.
+an in-memory generation store (sha256 envelopes, seq high-water mark, §9.4 load selection with quarantine)
+with commit-failure and kill injection. No Godot, no files except --output.
 This models the PROPOSED protocol; it is NOT product code, NOT a platform clock/sleep test, NOT an
 independent test. Real sleep/Windows behaviour stays open for FT-11.
+v1.0.2: IR-02 online ticks run on a candidate (save-triggering ticks are published only after commit);
+IR-03 load invariants (problems()) plus hash-valid relational-error rejection cases.
 
 usage: python3 -B ft02_r2_anchor_model.py --output <out.json>
 """
@@ -19,6 +22,10 @@ SAVE_EVERY = 15              # U-13: periodic save every 15 committed online tic
 A0 = 1_791_900_000_000       # an epoch-ms anchor of realistic magnitude
 H = 3_600_000
 CAPS = {28800: "8h", 57600: "16h", 86400: "24h"}
+MAXI = (1 << 53) - 1         # integer range of every time/count field (JSON-safe)
+MONEY = 1 << 62              # |coins| bound in the toy state
+JOB_KEYS = {"job", "start_t", "target_t", "start_anchor", "trunc", "credit", "wall0", "rep_ticks", "rep_coins"}
+REPORT_KEYS = {"job", "ticks", "coins", "trunc", "credit", "bankrupt", "dropped_ticks"}
 FAILS = []
 
 
@@ -36,13 +43,20 @@ def income(k):
 
 
 def tick(st, stats):
+    """One tick on st. Returns True if it produced a save-worthy event (§9.7)."""
     stats["calls"] += 1
     k = st["t"]
     st["coins"] += income(k)
     st["chain"] = (st["chain"] * 1000003 + k + 1) % (1 << 61)
     st["t"] = k + 1
+    ev = False
     if st["bankrupt_at"] == k:
         st["bankrupt"] = 1                     # stands in for "second aid failure" (§6)
+        ev = True
+    if st["repair_at"] == k:
+        st["repairs"] += 1                     # stands in for "repair finished" (§9.7 event save)
+        ev = True
+    return ev
 
 
 def ref(t0, t1, chain=0):
@@ -53,20 +67,119 @@ def ref(t0, t1, chain=0):
     return coins, chain
 
 
-def initial(anchor=A0, cap_s=28800, t=0, bankrupt=0, bankrupt_at=None):
+def initial(anchor=A0, cap_s=28800, t=0, bankrupt=0, bankrupt_at=None, repair_at=None):
     return dict(t=t, anchor=anchor, coins=2_000_000_000, chain=0, round=0, bankrupt=bankrupt,
-                bankrupt_at=bankrupt_at, cap_s=cap_s, catchup=None, last_report=None, next_job=1)
+                bankrupt_at=bankrupt_at, cap_s=cap_s, catchup=None, last_report=None, next_job=1,
+                repairs=0, repair_at=repair_at)
+
+
+def isint(v, lo=0, hi=MAXI):
+    return type(v) is int and lo <= v <= hi        # bool and float are rejected
+
+
+def problems(st):
+    """§10.1 load invariants (v1.0.2, IR-03). Returns every violated rule; empty list = valid."""
+    p = []
+    if type(st) is not dict:
+        return ["state type"]
+    for k in ("t", "anchor", "round", "repairs"):
+        if not isint(st.get(k)):
+            p.append("int range " + k)
+    if not isint(st.get("next_job"), 1):
+        p.append("int range next_job")
+    if not isint(st.get("bankrupt"), 0, 1):
+        p.append("bankrupt not 0/1")
+    if not isint(st.get("coins"), -MONEY, MONEY):
+        p.append("int range coins")
+    if not isint(st.get("chain"), 0, (1 << 61) - 1):
+        p.append("int range chain")
+    if st.get("cap_s") not in CAPS or type(st.get("cap_s")) is not int:
+        p.append("cap_s not a content cap")
+    for k in ("bankrupt_at", "repair_at"):             # model-only test hooks
+        if st.get(k) is not None and not isint(st[k]):
+            p.append("int range " + k)
+    j, lr = st.get("catchup"), st.get("last_report")
+    if j is not None and (type(j) is not dict or set(j) != JOB_KEYS):
+        p.append("job keys")
+    if lr is not None and (type(lr) is not dict or set(lr) != REPORT_KEYS):
+        p.append("report keys")
+    if p:
+        return p
+    if j is not None:
+        for k in sorted(JOB_KEYS - {"rep_coins"}):
+            if not isint(j[k], 1 if k == "job" else 0):
+                p.append("job int range " + k)
+        if not isint(j["rep_coins"], -MONEY, MONEY):
+            p.append("job int range rep_coins")
+    if lr is not None:
+        for k in ("job", "ticks", "trunc", "credit", "dropped_ticks"):
+            if not isint(lr[k], 1 if k == "job" else 0):
+                p.append("report int range " + k)
+        if not isint(lr["bankrupt"], 0, 1):
+            p.append("report bankrupt not 0/1")
+        if not isint(lr["coins"], -MONEY, MONEY):
+            p.append("report int range coins")
+    if p:
+        return p
+    cap = st["cap_s"] * 1000
+    if j is not None:
+        if st["bankrupt"]:
+            p.append("bankrupt save holds a job")
+        if j["job"] != st["next_job"] - 1:
+            p.append("job != next_job - 1")
+        if not 1000 <= j["credit"] <= cap:
+            p.append("credit not in [1000, cap_ms]")
+        if j["trunc"] > 0 and j["credit"] != cap:
+            p.append("trunc > 0 but credit != cap_ms")
+        if j["wall0"] - j["start_anchor"] != j["credit"] + j["trunc"]:
+            p.append("wall0 - start_anchor != credit + trunc")
+        if j["target_t"] - j["start_t"] != j["credit"] // 1000:
+            p.append("target_t - start_t != credit // 1000")
+        if not j["start_t"] <= st["t"] <= j["target_t"]:
+            p.append("t not in [start_t, target_t]")
+        if j["rep_ticks"] != st["t"] - j["start_t"]:
+            p.append("rep_ticks != t - start_t")
+        if st["anchor"] != j["start_anchor"] + j["trunc"] + (st["t"] - j["start_t"]) * 1000:
+            p.append("job anchor identity")
+    if lr is not None:
+        if lr["job"] >= st["next_job"]:
+            p.append("report job >= next_job")
+        if j is not None and lr["job"] >= j["job"]:
+            p.append("report job >= running job")
+        if lr["credit"] < 1000:
+            p.append("report credit < 1000")
+        if lr["ticks"] + lr["dropped_ticks"] != lr["credit"] // 1000:
+            p.append("report ticks + dropped != credit // 1000")
+        if lr["dropped_ticks"] > 0 and not lr["bankrupt"]:
+            p.append("report dropped ticks without bankrupt")
+    return p
 
 
 def validate(st):
-    if st["bankrupt"] and st["catchup"]:
-        raise ValueError("bankrupt save must not hold a catch-up job")
-    j = st["catchup"]
-    if j:
-        if not (j["start_t"] <= st["t"] <= j["target_t"]):
-            raise ValueError("job t range")
-        if st["anchor"] != j["start_anchor"] + j["trunc"] + (st["t"] - j["start_t"]) * 1000:
-            raise ValueError("job anchor identity")
+    p = problems(st)
+    if p:
+        raise ValueError("; ".join(p))
+
+
+def sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def envelope(st, seq):
+    payload = json.dumps(dict(st, seq=seq), sort_keys=True)
+    return json.dumps(dict(payload=payload, sha256=sha(payload)), sort_keys=True)
+
+
+def load_env(text, seq):
+    """§9.4 per-file check: envelope hash, payload seq == file seq, then the §10.1 invariants."""
+    e = json.loads(text)
+    if sha(e["payload"]) != e["sha256"]:
+        return "invalid", ["envelope sha256"], None
+    st = json.loads(e["payload"])
+    if st.pop("seq", None) != seq:
+        return "invalid", ["payload seq != file seq"], None
+    p = problems(st)
+    return ("invalid" if p else "valid"), p, st
 
 
 class Clock:
@@ -80,27 +193,55 @@ class Clock:
 
 class Store:
     def __init__(self, st):
-        self.gens = [json.dumps(st, sort_keys=True)]
-        self.kinds = ["init"]          # commit kind of each generation, for the committed ledger
+        self.gens, self.seqs, self.kinds = [], [], []   # committed envelopes, their file seq, commit kind
+        self.quarantine = []           # (seq, reasons) of generations rejected by §9.4 load selection
+        self.seq_hw = 0                # §9.2 high-water mark: a failed attempt still consumes its seq
+        self.attempts = []             # (kind, seq, ok) of every commit attempt
         self.fail = 0
         self.kill = None               # (phase, kind, nth) -> raise Crash
         self.seen = {}
+        self.inject(st, "init")
+
+    def inject(self, st, kind):
+        """Write a generation without validating it (init, or a test's hash-valid bad payload)."""
+        self.seq_hw += 1
+        env = envelope(st, self.seq_hw)
+        self.gens.append(env)
+        self.seqs.append(self.seq_hw)
+        self.kinds.append(kind)
+        return env
 
     def disk(self):
-        st = json.loads(self.gens[-1])
-        validate(st)
-        return st
+        """§9.4: highest valid generation; higher invalid ones move to quarantine (seq stays counted)."""
+        while self.gens:
+            verdict, why, st = load_env(self.gens[-1], self.seqs[-1])
+            if verdict == "valid":
+                return st
+            self.quarantine.append((self.seqs[-1], why))
+            self.gens.pop(), self.seqs.pop(), self.kinds.pop()
+        raise ValueError("no valid generation")
+
+    def states(self):
+        return [load_env(g, n)[2] for g, n in zip(self.gens, self.seqs)]
+
+    def payload(self, i):
+        return load_env(self.gens[i], self.seqs[i])[2]
 
     def commit(self, cand, kind):
         n = self.seen[kind] = self.seen.get(kind, 0) + 1
+        self.seq_hw += 1
+        seq = self.seq_hw
         if self.kill == ("before", kind, n):
             raise Crash()
         if self.fail:
             self.fail -= 1
+            self.attempts.append((kind, seq, False))
             return False
         validate(cand)
-        self.gens.append(json.dumps(cand, sort_keys=True))
+        self.gens.append(envelope(cand, seq))
+        self.seqs.append(seq)
         self.kinds.append(kind)
+        self.attempts.append((kind, seq, True))
         if self.kill == ("after", kind, n):
             raise Crash()              # renamed on disk, never swapped into memory
         return True
@@ -122,11 +263,17 @@ class Session:
         self.recover()
 
     def commit(self, cand, kind):
-        if self.s.commit(cand, kind):
-            self.mem, self.pending, self.pending_kind = cand, None, None
+        if self.s.commit(cand, kind):          # every candidate is a full copy, so memory == disk now
+            self.mem, self.pending, self.pending_kind, self.since_save = cand, None, None, 0
             return True
         self.mode, self.pending, self.pending_kind = "HALTED", cand, kind
         return False
+
+    def display(self):
+        """What the player sees: always the published memory state, never a pending candidate."""
+        return dict(source="memory", t=self.mem["t"], coins=self.mem["coins"], round=self.mem["round"],
+                    bankrupt=self.mem["bankrupt"], repairs=self.mem["repairs"],
+                    footer="保存故障·重试" if self.mode == "HALTED" else "")
 
     def enter_online(self):
         self.mode, self.acc = "ONLINE", 0
@@ -199,16 +346,19 @@ class Session:
         self.acc += dm
         while self.acc >= 1_000_000:
             self.acc -= 1_000_000
-            tick(self.mem, self.stats)
-            self.mem["anchor"] += 1000
-            self.since_save += 1
-            if self.mem["bankrupt"] or self.since_save >= SAVE_EVERY:
-                if not self.commit(copy.deepcopy(self.mem), "periodic"):
-                    return
-                self.since_save = 0
-                if self.mem["bankrupt"]:
-                    self.mode = "BANKRUPT"
-                    return
+            cand = copy.deepcopy(self.mem)     # IR-02: every online tick runs on a candidate
+            ev = tick(cand, self.stats)
+            cand["anchor"] += 1000
+            if not ev and self.since_save + 1 < SAVE_EVERY:
+                self.mem = cand                # no save due: publish now (memory leads disk by <= 14 ticks)
+                self.since_save += 1
+                check(self.since_save == self.mem["t"] - self.s.disk()["t"] < SAVE_EVERY, "online lead over disk")
+                continue
+            if not self.commit(cand, "event" if ev else "periodic"):
+                return                         # memory keeps the pre-tick state; cand is the frozen pending
+            if self.mem["bankrupt"]:
+                self.mode = "BANKRUPT"
+                return
 
     def run_online(self, seconds, step_ms=16):
         total = seconds * 1000                 # exactly `seconds` of both clocks, 16 ms frames + one remainder frame
@@ -241,7 +391,7 @@ class Session:
         kind, cand = self.pending_kind, self.pending
         if kind == "new_round":
             return self.new_round()            # same reset, anchor rebased to max(now_retry, old anchor)
-        if not self.commit(cand, kind):        # fixed candidate: identical bytes, ticks not recomputed
+        if not self.commit(cand, kind):        # fixed payload, ticks not recomputed; only seq (and so the envelope hash) is new
             return False
         if self.mem["bankrupt"]:
             self.mode = "BANKRUPT"
@@ -252,8 +402,8 @@ class Session:
 
 def global_invariants(store, name):
     prev = None
-    for g in store.gens:
-        st = json.loads(g)
+    check(store.seqs == sorted(set(store.seqs)), name + ": generation seqs not strictly increasing")
+    for st in store.states():
         validate(st)
         if prev is not None:
             check(st["anchor"] >= prev["anchor"], name + ": anchor decreased on disk")
@@ -266,8 +416,9 @@ def ledger(store):
     # C0 / new_round may also carry online ticks still in memory (anchor +1000 each), the rest of their anchor move
     # is truncation (C0) or the rebase over the bankrupt gap (new_round)
     led = dict(offline_ticks=0, online_ticks=0, truncated_ms=0, rebase_ms=0)
-    for i in range(1, len(store.gens)):
-        a, b, kind = json.loads(store.gens[i - 1]), json.loads(store.gens[i]), store.kinds[i]
+    sts = store.states()
+    for i in range(1, len(sts)):
+        a, b, kind = sts[i - 1], sts[i], store.kinds[i]
         dt, da = b["t"] - a["t"], b["anchor"] - a["anchor"]
         if kind in ("C0", "new_round"):
             led["online_ticks"] += dt
@@ -295,6 +446,8 @@ def row(name, store, sess, a_in, dw, dm, t0=0, expect_ticks=None, extra=None):
     if d["round"] == 0:
         check(d["coins"] - 2_000_000_000 == coins_ref, name + ": coins differ from exact tick sum")
     check(d["chain"] == chain_ref, name + ": tick sequence duplicated or skipped")
+    ra = d["repair_at"]
+    check(d["repairs"] == (1 if ra is not None and t0 <= ra < d["t"] else 0), name + ": repair event duplicated or lost")
     if expect_ticks is not None:
         check(r["ticks"] == expect_ticks, "%s: ticks %d != %d" % (name, r["ticks"], expect_ticks))
     if extra:
@@ -374,7 +527,7 @@ def cases():
     st = Store(initial()); clk = Clock(A0 + 9 * H); st.fail = 1; s = Session(st, clk, dict(calls=0)); s.open()
     pend = json.dumps(s.pending, sort_keys=True); clk.adv(10 * 60_000, 0); s.retry()
     rows.append(row("C0_commit_fail_retry_same_candidate_+10min", st, s, A0, 9 * H + 600_000, "进程未运行",
-                    expect_ticks=28800 + 600, extra=dict(retry_candidate_fixed=json.loads(st.gens[1]) == json.loads(pend))))
+                    expect_ticks=28800 + 600, extra=dict(retry_candidate_fixed=st.payload(1) == json.loads(pend))))
     # batch commit failure + retry: fixed candidate, no recomputation
     st = Store(initial()); clk = Clock(A0 + 3 * H); s = Session(st, clk, dict(calls=0)); s.s.fail = 0
     orig = st.commit
@@ -464,6 +617,201 @@ def cases():
     rows.append(dict(case="online_3600s_vs_offline_3600s", online=dict(t=d1["t"], coins=d1["coins"], chain=d1["chain"]),
                      offline=dict(t=d2["t"], coins=d2["coins"], chain=d2["chain"]), equal=same))
     check(same, "online vs offline differ")
+    rows += ir02_cases()
+    rows += ir03_cases()
+    return rows
+
+
+def halt_snapshot(s, st):
+    d = st.disk()
+    return dict(live_t=s.mem["t"], live_coins_uC=s.mem["coins"], live_bankrupt=s.mem["bankrupt"],
+                live_repairs=s.mem["repairs"], live_round=s.mem["round"],
+                candidate_t=s.pending["t"] if s.pending else None,
+                candidate_bankrupt=s.pending["bankrupt"] if s.pending else None,
+                candidate_repairs=s.pending["repairs"] if s.pending else None,
+                candidate_round=s.pending["round"] if s.pending else None,
+                pending_kind=s.pending_kind, disk_t=d["t"], disk_round=d["round"], mode=s.mode,
+                display=s.display(), failed_seq=st.attempts[-1][1] if st.attempts and not st.attempts[-1][2] else None)
+
+
+def ir02_cases():
+    """IR-02: a save-triggering online tick is published only after its commit succeeds."""
+    rows = []
+    want_14 = 2_000_000_000 + ref(0, 14)[0]
+
+    def periodic(crash):
+        st = Store(initial()); clk = Clock(A0); s = Session(st, clk, dict(calls=0)); s.open(); s.run_online(14)
+        st.fail = 1; s.run_online(1)                       # reviewer repro: the 15th tick's periodic save fails
+        h = halt_snapshot(s, st)
+        check(h["live_t"] == 14 and h["live_coins_uC"] == want_14 and h["candidate_t"] == 15 and h["disk_t"] == 0
+              and h["mode"] == "HALTED" and h["pending_kind"] == "periodic", "IR-02 periodic: live/candidate/disk %s" % h)
+        check(h["display"]["t"] == 14 and h["display"]["footer"], "IR-02 periodic: display must be memory t=14 + fault")
+        pend = json.dumps(s.pending, sort_keys=True)
+        if crash:
+            clk.adv(10_000, 0); s2 = Session(st, clk, dict(calls=0)); s2.open(); s2.exit()
+            return row("ir02_online_periodic_save_fail_t15_then_crash_reopen_+10s", st, s2, A0, 25_000, "进程被杀",
+                       expect_ticks=25, extra=dict(at_halt=h, mode_after_reopen=s2.mode,
+                                                  note="memory (t=14) and candidate (t=15) dropped; disk t=0; 25 s re-credited offline"))
+        clk.adv(10_000, 10_000_000); s.retry()
+        i = st.kinds.index("periodic")
+        same = st.payload(i) == json.loads(pend)
+        check(same and st.seqs[i] == h["failed_seq"] + 1, "IR-02 periodic retry: payload fixed, seq new")
+        s.exit()
+        return row("ir02_online_periodic_save_fail_t15_retry_+10s", st, s, A0, 25_000, "16ms 帧 + 10 s 停在 HALTED",
+                   expect_ticks=25, extra=dict(at_halt=h, retry_payload_equal=same, retry_seq=st.seqs[i],
+                                              tick_calls=s.stats["calls"],
+                                              note="retry commits t=15 unchanged, then recovery credits the 10 s halted"))
+    rows += [periodic(False), periodic(True)]
+
+    def event(kind, crash):
+        hook = dict(bankrupt_at=7) if kind == "bankrupt" else dict(repair_at=7)
+        st = Store(initial(**hook)); clk = Clock(A0); s = Session(st, clk, dict(calls=0)); s.open()
+        st.fail = 1; s.run_online(10)                      # tick 8 (k=7) raises the event; its event save fails
+        h = halt_snapshot(s, st)
+        check(h["live_t"] == 7 and h["candidate_t"] == 8 and h["disk_t"] == 0 and h["mode"] == "HALTED"
+              and h["pending_kind"] == "event", "IR-02 %s event: live/candidate/disk %s" % (kind, h))
+        if kind == "bankrupt":
+            check(h["live_bankrupt"] == 0 and h["candidate_bankrupt"] == 1 and not h["display"]["bankrupt"],
+                  "IR-02 bankrupt event: memory must not be bankrupt before commit")
+        else:
+            check(h["live_repairs"] == 0 and h["candidate_repairs"] == 1, "IR-02 repair event: memory must not count it")
+        name = "ir02_online_%s_event_save_fail_" % kind
+        if crash:
+            clk.adv(5000, 0); s2 = Session(st, clk, dict(calls=0)); s2.open(); s2.exit()
+            r = row(name + "then_crash_reopen_+5s", st, s2, A0, 15_000, "进程被杀",
+                    expect_ticks=8 if kind == "bankrupt" else 15, extra=dict(at_halt=h, mode_after_reopen=s2.mode))
+            check(s2.mode == ("BANKRUPT" if kind == "bankrupt" else "ONLINE"), name + "crash: reopen mode")
+            return r
+        clk.adv(5000, 5_000_000); s.retry()
+        if kind == "bankrupt":
+            check(s.mode == "BANKRUPT", "IR-02 bankrupt retry -> BANKRUPT")
+            s2 = Session(st, clk, dict(calls=0)); s2.open()
+            check(s2.mode == "BANKRUPT" and s2.stats["calls"] == 0, "IR-02 bankrupt retry: reopen stays bankrupt")
+            return row(name + "retry_+5s", st, s2, A0, 15_000, "16ms 帧 + 5 s 停在 HALTED", expect_ticks=8,
+                       extra=dict(at_halt=h, mode_after_retry=s.mode))
+        s.run_online(1); s.exit()
+        return row(name + "retry_+5s", st, s, A0, 16_000, "16ms 帧 + 5 s 停在 HALTED", expect_ticks=16,
+                   extra=dict(at_halt=h, mode_after_retry=s.mode))
+    for kind in ("bankrupt", "repair"):
+        rows += [event(kind, False), event(kind, True)]
+    b_retry, b_crash = rows[2], rows[3]
+    check(b_retry["ticks"] == b_crash["ticks"] and b_retry["coins_delta_uC"] == b_crash["coins_delta_uC"],
+          "IR-02 bankrupt: retry and crash paths must end in the same committed state")
+
+    # IR-04: ONLINE manual end-round whose save fails keeps the ORIGINAL round (not bankrupt) and HALTs
+    def manual(crash):
+        st = Store(initial()); clk = Clock(A0); s = Session(st, clk, dict(calls=0)); s.open(); s.run_online(20)
+        st.fail = 1; ok = s.new_round()
+        h = halt_snapshot(s, st)
+        check(not ok and h["mode"] == "HALTED" and h["live_round"] == 0 and h["live_bankrupt"] == 0 and h["live_t"] == 20
+              and h["candidate_round"] == 1 and h["disk_t"] == 15 and h["disk_round"] == 0,
+              "IR-04 manual end-round fail: original round kept %s" % h)
+        clk.adv(H, 0 if crash else H * 1000)
+        if crash:
+            s2 = Session(st, clk, dict(calls=0)); s2.open(); s2.exit()
+            check(s2.mode == "ONLINE" and st.disk()["round"] == 0, "IR-04 crash: reopen loads the original round")
+            return row("ir04_online_manual_new_round_save_fail_then_crash_reopen_+1h", st, s2, A0, 20_000 + H, "进程被杀",
+                       expect_ticks=20 + 3600, extra=dict(at_halt=h, mode_after_reopen=s2.mode, round_after_reopen=0))
+        s.retry(); a_nr = st.disk()["anchor"]; s.exit()
+        check(st.disk()["round"] == 1 and a_nr == A0 + 20_000 + H, "IR-04 retry: new round anchored at retry time")
+        return row("ir04_online_manual_new_round_save_fail_retry_+1h", st, s, A0, 20_000 + H, "16ms 帧 + 1 h 停在 HALTED",
+                   expect_ticks=20, extra=dict(at_halt=h, retry_anchor_ms=a_nr, round_after_retry=1))
+    rows += [manual(False), manual(True)]
+    return rows
+
+
+def ir03_cases():
+    """IR-03: generations whose envelope hash is correct but whose fields contradict each other are rejected."""
+    rows = []
+    # real, valid sources from the protocol itself
+    st = Store(initial()); clk = Clock(A0 + 3 * H); st.kill = ("after", "batch", 1); s = Session(st, clk, dict(calls=0))
+    try:
+        s.open()
+    except Crash:
+        pass
+    mid = st.disk()                                        # job 1, t=3600 of 10800
+    st = Store(initial()); s = Session(st, Clock(A0 + 3 * H), dict(calls=0)); s.open()
+    done = st.disk()                                       # job finished, last_report set
+    st = Store(initial(bankrupt_at=5000)); s = Session(st, Clock(A0 + 3 * H), dict(calls=0)); s.open()
+    brk = st.disk()                                        # bankrupt during catch-up, dropped_ticks > 0
+    reviewer_job = dict(job=1, start_t=0, target_t=86400, start_anchor=A0, trunc=0, credit=1000, wall0=A0 + 1000,
+                        rep_ticks=0, rep_coins=0)
+
+    def m_reviewer(x, nj):
+        x["catchup"] = dict(reviewer_job); x["next_job"] = nj
+
+    def m_set(where, **kv):
+        def f(x):
+            (x if where is None else x[where]).update(kv)
+        return f
+
+    def m_del(where, key):
+        return lambda x: x[where].pop(key)
+
+    def m_both(*fs):
+        def f(x):
+            for g in fs:
+                g(x)
+        return f
+    controls = [("valid_mid_job_t3600", mid), ("valid_finished_job_report", done), ("valid_bankrupt_report", brk)]
+    bad = [
+        ("reviewer_job_target86400_credit1000_next_job2", initial(), lambda x: m_reviewer(x, 2),
+         "target_t - start_t != credit // 1000"),
+        ("reviewer_job_exact_next_job1", initial(), lambda x: m_reviewer(x, 1), "target_t - start_t != credit // 1000"),
+        ("job_credit_over_cap", mid, m_set("catchup", credit=28_801_000, target_t=28801, wall0=A0 + 28_801_000),
+         "credit not in [1000, cap_ms]"),
+        ("job_zero_tick_credit999", initial(), lambda x: x.update(next_job=2, catchup=dict(
+            job=1, start_t=0, target_t=0, start_anchor=A0, trunc=0, credit=999, wall0=A0 + 999, rep_ticks=0, rep_coins=0)),
+         "credit not in [1000, cap_ms]"),
+        ("job_c0_gap_mismatch", mid, m_set("catchup", wall0=A0 + 3 * H + 5000), "wall0 - start_anchor != credit + trunc"),
+        ("job_trunc_without_full_credit", mid, m_both(m_set("catchup", trunc=1000, wall0=A0 + 3 * H + 1000),
+                                                      lambda x: x.update(anchor=x["anchor"] + 1000)),
+         "trunc > 0 but credit != cap_ms"),
+        ("job_rep_ticks_mismatch", mid, m_set("catchup", rep_ticks=7200), "rep_ticks != t - start_t"),
+        ("job_number_not_next_job_minus_1", mid, m_set(None, next_job=5), "job != next_job - 1"),
+        ("job_anchor_identity", mid, lambda x: x.update(anchor=x["anchor"] + 1000), "job anchor identity"),
+        ("job_t_beyond_target", mid, m_set(None, t=10801), "t not in [start_t, target_t]"),
+        ("job_negative_trunc", mid, m_set("catchup", trunc=-1000), "job int range trunc"),
+        ("job_float_credit", mid, m_set("catchup", credit=10_800_000.0), "job int range credit"),
+        ("job_bool_rep_ticks", mid, m_set("catchup", rep_ticks=True), "job int range rep_ticks"),
+        ("job_missing_key_wall0", mid, m_del("catchup", "wall0"), "job keys"),
+        ("job_extra_key", mid, m_set("catchup", extra=1), "job keys"),
+        ("bankrupt_save_with_job", mid, m_set(None, bankrupt=1), "bankrupt save holds a job"),
+        ("negative_t", initial(), m_set(None, t=-1), "int range t"),
+        ("report_ticks_plus_dropped_mismatch", done, m_set("last_report", ticks=10799), "report ticks + dropped != credit // 1000"),
+        ("report_dropped_without_bankrupt", brk, m_set("last_report", bankrupt=0), "report dropped ticks without bankrupt"),
+        ("report_job_not_below_next_job", done, m_set("last_report", job=2), "report job >= next_job"),
+        ("report_job_not_below_running_job", mid, m_set(None, last_report=dict(job=1, ticks=1, coins=0, trunc=0, credit=1000,
+                                                                               bankrupt=0, dropped_ticks=0)),
+         "report job >= running job"),
+    ]
+    for name, src in controls:
+        env = envelope(src, 7)
+        verdict, why, _ = load_env(env, 7)
+        check(verdict == "valid", "IR-03 control %s rejected: %s" % (name, why))
+        rows.append(dict(case="ir03_" + name, group="IR-03", hash_ok=sha(json.loads(env)["payload"]) == json.loads(env)["sha256"],
+                         verdict=verdict, reasons=why))
+    for name, src, mut, want in bad:
+        x = copy.deepcopy(src)
+        mut(x)
+        env = envelope(x, 7)
+        e = json.loads(env)
+        verdict, why, _ = load_env(env, 7)
+        check(verdict == "invalid" and want in why, "IR-03 %s: want '%s', got %s %s" % (name, want, verdict, why))
+        rows.append(dict(case="ir03_" + name, group="IR-03", hash_ok=sha(e["payload"]) == e["sha256"],
+                         verdict=verdict, expected_reason=want, reasons=why))
+    # load selection: a hash-valid bad top generation is quarantined, the previous one is used, no 86400-tick run
+    st = Store(initial())
+    x = initial(); m_reviewer(x, 2)
+    bad_seq = st.seq_hw + 1
+    st.inject(x, "injected_bad_job")
+    clk = Clock(A0 + 1000); s = Session(st, clk, dict(calls=0)); s.open(); s.exit()
+    check(st.quarantine and st.quarantine[0][0] == bad_seq and min(st.seqs[1:]) > bad_seq,
+          "IR-03 fallback: bad generation quarantined, later seqs above it")
+    rows.append(row("ir03_hash_valid_bad_job_on_top_fallback_reopen_+1s", st, s, A0, 1000, "进程未运行", expect_ticks=1,
+                    extra=dict(quarantined=[dict(seq=q, reasons=w) for q, w in st.quarantine], tick_calls=s.stats["calls"],
+                               note="the bad job (credit 1000, target 86400) is never run; real gap 1000 ms -> 1 tick")))
+    check(s.stats["calls"] == 1, "IR-03 fallback: bad job must not run")
     return rows
 
 
@@ -472,8 +820,8 @@ def main():
     ap.add_argument("--output", required=True)
     a = ap.parse_args()
     rows = cases()
-    rep = dict(scope="Author logic model of proposed FT-02 v1.0.1 §10; not product code, not a platform clock test, "
-                     "not independent test",
+    rep = dict(scope="Author logic model of proposed FT-02 v1.0.2 §9.2/§9.4/§10; not product code, not a platform clock "
+                     "test, not independent test",
                script_sha256=hashlib.sha256(open(__file__, "rb").read()).hexdigest(),
                params=dict(BATCH=BATCH, LONG_FRAME_US=LONG_FRAME_US, DRIFT_MS=DRIFT_MS, SAVE_EVERY=SAVE_EVERY, A0=A0),
                cases=rows, failures=FAILS, ok=not FAILS)

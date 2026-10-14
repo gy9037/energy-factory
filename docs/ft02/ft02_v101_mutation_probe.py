@@ -1,4 +1,5 @@
-"""FT-02 v1.0.1 author sensitivity probe: plant known-wrong rules into the R1/R2 checkers and confirm each is caught.
+"""FT-02 v1.0.1/v1.0.2 author sensitivity probe: plant known-wrong rules into the R1/R2 checkers and confirm each is caught.
+v1.0.2 adds mutants D/E: the v1.0.1 online loop (IR-02) and the v1.0.1 load check (IR-03).
 
 Not product code, not an independent test. Prints one line per mutant; exit 0 only if every mutant is detected.
 usage: python3 -B ft02_v101_mutation_probe.py --content <FT-01 v1.0.0 dir>
@@ -83,12 +84,53 @@ def early_report(m):
     m.Session.run_job = run_job
 
 
+def live_tick(m):
+    # R2 mutant D (v1.0.2, IR-02): the v1.0.1 online loop -- tick live memory first, then copy and commit
+    def frame(self, resume=False):
+        if self.mode != "ONLINE":
+            return
+        dm, dw = self.clk.mono - self.mono_last, self.clk.wall - self.wall_last
+        self.mono_last, self.wall_last = self.clk.mono, self.clk.wall
+        if resume or dm < 0 or dm >= m.LONG_FRAME_US or abs(dw - dm // 1000) > m.DRIFT_MS:
+            self.acc = 0
+            self.recover()
+            return
+        self.acc += dm
+        while self.acc >= 1_000_000:
+            self.acc -= 1_000_000
+            ev = m.tick(self.mem, self.stats)
+            self.mem["anchor"] += 1000
+            self.since_save += 1
+            if ev or self.since_save >= m.SAVE_EVERY:
+                if not self.commit(copy.deepcopy(self.mem), "event" if ev else "periodic"):
+                    return
+                if self.mem["bankrupt"]:
+                    self.mode = "BANKRUPT"
+                    return
+    m.Session.frame = frame
+
+
+def weak_load(m):
+    # R2 mutant E (v1.0.2, IR-03): the v1.0.1 load check -- bankrupt/job, t range and anchor identity only
+    def problems(st):
+        j = st["catchup"]
+        if st["bankrupt"] and j:
+            return ["bankrupt save holds a job"]
+        if j and not (j["start_t"] <= st["t"] <= j["target_t"]):
+            return ["t not in [start_t, target_t]"]
+        if j and st["anchor"] != j["start_anchor"] + j["trunc"] + (st["t"] - j["start_t"]) * 1000:
+            return ["job anchor identity"]
+        return []
+    m.problems = problems
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--content", required=True)
     a = ap.parse_args()
     res = [("R1_v0.1_carry", r1_v01(a.content)), ("R2_A_mono_credit_no_detection", r2(mono_credit)),
-           ("R2_B_new_round_keeps_anchor", r2(keep_anchor)), ("R2_C_report_before_commit", r2(early_report))]
+           ("R2_B_new_round_keeps_anchor", r2(keep_anchor)), ("R2_C_report_before_commit", r2(early_report)),
+           ("R2_D_v101_online_tick_on_live_memory", r2(live_tick)), ("R2_E_v101_weak_load_invariants", r2(weak_load))]
     for name, msg in res:
         print(name, "->", msg)
     raise SystemExit(0 if all(msg != "not detected" for _, msg in res) else 1)

@@ -1,8 +1,37 @@
-# FT-02 数据/保存/事务与预算合同——技术提案 v1.0.1
+# FT-02 数据/保存/事务与预算合同——技术提案 v1.0.2
 
-日期：2026-10-14；作者：Claude（实现方）；工作树 `/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1`，分支 `feature/formal-f1-foundation`。v0.1 基于 HEAD `aa84450`，提交于 `1aa0638`；v1.0.1 基于 HEAD `2ea7b4a`，按 PM 核稿 `/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-14-FT02-pm-check.md`（结论“需定点修改”）做定点修改。
+日期：2026-10-14；作者：Claude（实现方）；工作树 `/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1`，分支 `feature/formal-f1-foundation`。v0.1 基于 HEAD `aa84450`，提交于 `1aa0638`；v1.0.1 基于 HEAD `2ea7b4a`，按 PM 核稿 `/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-14-FT02-pm-check.md`（结论“需定点修改”）做定点修改，提交于 `4f70ca4`。v1.0.2 基于 HEAD `844a544`（其中本提案与 `4f70ca4` 逐字节相同，sha256 `f21ceecd…0060`），按独立复核 `/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-14-FT02-independent-review.md`（结论“保留”，3 中 2 低）定点返修 IR-01～IR-03，同步 IR-04 的文字；IR-05 按复核归属留到 FT-07 前闭合。
 
-**状态：技术提案 v1.0.1，交关键契约独立测试会话复核。不是实现、不是验收、不是独立测试，也不是 PM 通过。** 本稿只提出 FT-03 起实现时必须遵守的数据/保存/事务/算术/时间/预算契约。标【供独立测试会话审】的条目是关键契约，应由未参与本稿的独立测试会话按条核对。§15 已同步 PM 核稿 §5 的口径；其中“待补充”“后置”“统筹决定”的条目本稿没有自行选定。作者检查（§4.4、§5.4、§10.8、§12、附录）都只是作者自查，不能算独立验证。
+**状态：技术提案 v1.0.2，交统筹安排复核闭合。不是实现、不是验收、不是独立测试，也不是 PM 通过。** 本稿只提出 FT-03 起实现时必须遵守的数据/保存/事务/算术/时间/预算契约。标【供独立测试会话审】的条目是关键契约，应由未参与本稿的独立测试会话按条核对。§15 已同步 PM 核稿 §5 的口径；其中“待补充”“后置”“统筹决定”的条目本稿没有自行选定。作者检查（§4.4、§5.4、§10.8、§11、§12、附录）都只是作者自查，不能算独立验证。
+
+## v1.0.2 变更记录（相对 v1.0.1 / `4f70ca4`；独立复核 IR-01～IR-04）
+
+| # | 复核项 | 位置 | 改了什么 | 为何（复核出处） | 如何核对（作者自查，不是独立验证） |
+| --- | --- | --- | --- | --- | --- |
+| 1 | IR-01【中】K-18 | §11、§14 K-18 / FI-33、附录 A/B、新增 `docs/ft02/ft02_launch_guard.py` | 新增**引擎启动前**的路径与日志目标检查协议（§11.1）。验证运行的 argv 只能由启动器生成。启动器在创建进程前求 vdir 的规范路径，以下情况一律拒绝：<br>① 与受保护目录重叠（本应用默认目录 U、旧目录 P4，含其祖先和子孙）；<br>② 经链接或别名到达受保护目录（逐段解析，并比对设备号/inode）；<br>③ `<vdir>/godot.log` 已存在，且是链接、非普通文件或硬链接数 > 1；<br>④ 调用者自带 `--log-file` 或 `--verification-dir`。<br>通过后先建目录再复检，规范路径必须不变，然后才创建进程。应用内 SaveRoot 检查保留，作为第二层。 | 固定引擎在启动初始化中建文件日志器（`main.cpp:2325-2342`）。其构造函数调用 `rotate_file`（`logger.cpp:173-177`）：文件不存在时先 `make_dir_recursive(base_dir)`，再以 WRITE 截断打开（`logger.cpp:144-171`）。这些都发生在任何游戏脚本之前，所以 SaveRoot 拒绝已经太晚（复核 IR-01） | `selftest`：临时夹具上 21 个拒绝例全部拒绝，3 个放行对照都放行，受保护替身树前后相同。<br>`engine-demo`：真实引擎 4.7.2 headless，HOME 指向临时目录。不加守卫时，v1.0.1 的 argv 对三个替身都实际改动了受保护替身目录：别名指向 U → 截断 U/godot.log；U 下不存在的子目录 → 在 U 内建目录和日志；godot.log 是指向 U 内文件的链接 → 覆盖该文件。加守卫后三者都在创建进程前被拒绝，替身树无差异；安全对照正常写日志。<br>两者退出码都是 0。真实默认目录没有参与；其递归 stat 前后相同（附录 B） |
+| 2 | IR-02【中】K-15/16/17 | §9.2、§9.5、§10.3、§10.4、§14 K-15/16/17 / FI-31、模型 `Session.frame()` | 在线时每个 tick 都在内存的副本（候选）上跑：<br>• 不到保存点的 tick 立即发布，内存最多领先磁盘 14 tick（与 v1.0.1 相同）；<br>• 到保存点的 tick（每第 15 个，或破产、维修等事件 tick）先提交，**成功后才发布**。<br>提交失败时，内存保持该 tick 之前的状态，候选冻结为待提交，进入 HALTED。界面显示内存（不显示候选），并提示保存故障 | v1.0.1 模型先在 live memory 上 tick，再复制提交，失败后内存已是 t=15，与“失败不换入”不一致。复核反例输出 `15 15 0 HALTED` | 复核反例原样复跑：v1.0.1 输出 `15 15 0 HALTED`，v1.0.2 输出 `14 15 0 HALTED`。<br>新增 6 例：周期保存、在线破产事件、在线维修事件三种保存失败，各做“重试”和“崩溃后重开”，核对 live、候选、磁盘、显示来源及之后的结果（§10.8 表 B）。<br>植入错误 D（v1.0.1 在线循环）被检出 12 处 |
+| 3 | IR-03【中】K-01/04/14/16 | §10.1、§14 K-01/04/14/16 / FI-32、模型 `problems()/validate()` | 加载不变量补全为完整列表（§10.1），见下方注 a。写明**信封哈希正确不等于这一代有效** | v1.0.1 只查破产无 job、t 区间和锚恒等式。复核构造的坏 job（额度 1 000 ms、目标 86 400 tick）被接受 | 复核坏 job 复跑：v1.0.1 输出 ACCEPTED；v1.0.2 输出 REJECTED（`job != next_job - 1; target_t - start_t != credit // 1000`）。<br>新增 25 例：<br>• 3 个由协议真实产生的有效代；<br>• 21 个信封哈希正确、但字段关联错误的代，全部拒绝；<br>• 1 例坏代位于最高 seq 时，回退上一代并隔离，坏 job 从未运行。<br>原因见 §10.8 表 C。植入错误 E（v1.0.1 弱校验）被检出 21 处 |
+| 4 | IR-04【低】K-15/16 | §9.2、§9.5、§10.3、§10.4、§10.6、FI-23、FI-28 | 两处澄清：<br>① ONLINE 下手动结束本轮的提交失败：保持原轮（内存仍是原轮的在线状态）并进入 HALTED；重开时加载原轮。“仍是破产档 / 仍 BANKRUPT”只指从 BANKRUPT 确认新一轮的情形。<br>② 原“同一候选字节相同”改为：重试时固定的是经营/时间载荷；存储代号 seq，以及依赖 seq 的信封哈希，每次重新取。新一轮按重试时刻重基，是已声明的例外 | PM 定点复核已指出这两处；复核仍在 v1.0.1 的 614/616 行和 564/590 行看到 | 新增 2 例：手动新一轮保存失败后重试，以及崩溃后重开（§10.8 表 B）。不改经营规则 |
+| 5 | 统计与证据 | §10.8、§14、§17、附录 A/B | 模型用例 44 → 77；植入错误 4 → 6 种；FI 新增 31–33；源码摘录加入 `core/io/logger.cpp`；附录哈希与证据表同步更新 | 随 1–4 | `ft02_source_excerpts.py` 核对 11 份源码，0 不符；`shasum -c` 全部 OK（附录 B） |
+
+注 a（IR-03 补全的加载不变量）：
+- 所有时间、计数字段都必须是整数，拒绝 bool 和 float；范围为 [0, 2⁵³−1]。
+- job 和 report 的键集合必须精确一致。
+- `job == next_job − 1`。
+- `1000 ≤ credit_ms ≤ cap_ms`；`trunc_ms > 0 ⇒ credit_ms == cap_ms`。
+- `wall0_ms − start_anchor_ms == credit_ms + trunc_ms`（C0 的 gap 关系）。
+- `target_t − start_t == credit_ms // 1000`。
+- `rep_ticks == t − start_t`。
+- 报告：`ticks + dropped_ticks == credit_ms // 1000`；`dropped_ticks > 0 ⇒ bankrupt`；报告的 job 必须小于 next_job，也小于运行中的 job。
+
+**未改**：经营规则与数值；§1–§8；§9.1、§9.3、§9.4、§9.6、§9.7；§12 性能；R1 模型及其结果；静态校核、两个基准和探针脚本及其结果（哈希与 v1.0.1 相同）。§10.8 表 A 的前 44 例与 v1.0.1 逐行相同。
+
+**IR-05（低，K-12/K-13）本版不改**，按复核的完成标准在 FT-07 前补齐。待补的是：图纸 `rules` 字段的位置与缺失处理；nonce 日志是否存 field；已签发未提交的 nonce 改变意图时的准入分支；以及成功、取消、重新报价时从“未结束”集合移除的时机。
+
+**限制**：
+- IR-01 的守卫是 POSIX（Mac/Linux）实现，只在本机 Mac 上对临时替身运行过。Windows 版（junction、不区分大小写、`GetFinalPathNameByHandleW`）和两平台真实导出包的启动验证留给后续任务（FT-03 S9 / FT-11）。
+- IR-02、IR-03 的核对仍是纯 Python 逻辑模型，不是产品实现。产品 `world.gd` 的加载校验要在 FT-03 的 schema/恢复读取落地时按 §10.1 的完整列表实现，并由独立测试会话核对。
+- v1.0.2 运行过 Godot，但只用于 `engine-demo`（临时 HOME 和临时项目），没有运行游戏，也没有在 Windows 上运行。
 
 ## v1.0.1 变更记录（相对 v0.1 / `1aa0638`）
 
@@ -452,9 +481,10 @@ blueprints/…  settings.cfg  quarantine/  migrated-from-s<n>/
 - 文件不存在：视为未提交。保留 pending 不删（它的 seq 已计入 `seq_hw`），进入 fault barrier。
 - 文件存在但哈希不同，或者无法读取：进入 fault barrier，不当作成功。**“目录里有任意一个有效文件”不等于本次提交成功。**
 
-**重试**：
-- 候选的世界状态固定，除 `seq` 外逐字段相同，不重算 tick（§10.4）。
-- `seq` 重新取 `seq_hw + 1`；失败那次的 n 已计入 `seq_hw`，不会被覆盖。
+**重试**（v1.0.2 按 IR-04 澄清）：
+- 固定的是候选的**经营/时间载荷**：世界状态、`t`、锚、`catchup`、报告累计都不变，也不重算 tick（§10.4）。
+- `seq` 重新取 `seq_hw + 1`；失败那次的 n 已计入 `seq_hw`，不会被覆盖。依赖 seq 的存储字节和信封 sha256 因此每次都是新的，`cand_sha` 按本次重交的字节重新计算。
+- 唯一的例外是新一轮：重试时按重试时刻的 now 重新生成候选（§10.6）。
 
 **矩阵**（逻辑注入，FT-03 实现、独立测试会话审，见 FI 表）：
 - 存在更高 seq 的坏代或 pending 时，新代号要高于它们；
@@ -490,11 +520,11 @@ v0.1 写过“断电只丢最后一次提交、上一代必定安全”，**现�
 
 ### 9.5 故障屏障
 任何一次提交失败，或运行中断言失败：
-- 不换入内存；
+- 不换入内存：内存保持提交前的已发布状态（在线保存 tick 失败时就是该 tick 之前的状态，§10.4）；
 - 进入 HALTED：停止推进 tick，拒绝所有命令；
 - 磁盘上的 `wall_consumed_ms` 不前进。halted 期间的真实时间留在 `now − wall_consumed_ms` 里，重试成功后由 §10.3 的恢复路径按上限补算，不会丢也不会重复；
-- 待提交候选固定，重试时只换 `seq`，不重算 tick（§9.2、§10.4）。重开进程则丢弃候选，从磁盘最后一代重来；
-- 页脚优先显示“保存故障”，并提供重试。建议另外每 5 s 自动重试一次，是本稿的假设。
+- 待提交候选的经营/时间载荷固定，重试时只换 `seq`（以及随之变化的信封哈希），不重算 tick（§9.2、§10.4）。新一轮是例外（§10.6）。重开进程则丢弃候选，从磁盘最后一代重来；
+- 界面显示内存状态，不显示候选。页脚优先显示“保存故障”，并提供重试。建议另外每 5 s 自动重试一次，是本稿的假设。
 
 这沿用旧 `p3_session.gd:40-59` 的 halted 思想，但不重用旧代码。
 
@@ -515,7 +545,7 @@ v0.1 写过“断电只丢最后一次提交、上一代必定安全”，**现�
 - 离线追赶时每批保存（§10.2，包括 C0）；
 - 退出时保存。
 
-## 10. 时间锚与离线【K-15（在线与磁盘边界）、K-16、K-17，供独立测试会话审；v1.0.1 按 PM R2 整节重写】
+## 10. 时间锚与离线【K-15（在线与磁盘边界）、K-16、K-17，供独立测试会话审；v1.0.1 按 PM R2 整节重写；v1.0.2 按独立复核 IR-02/IR-03/IR-04 定点修改 §10.1、§10.3、§10.4、§10.6、§10.8】
 
 v0.1 的缺陷（PM R2）：gap 用毫秒、cap 用秒，单位混用；睡眠只比较两钟差值，两钟同时前进时查不出；“新一轮 t 和锚都连续”不能排除把破产停机的时间补到新设备上；没有区分内存、检查点和待提交候选。本节整体替换 v0.1 的 §10.1–10.5。
 
@@ -531,11 +561,37 @@ v0.1 的缺陷（PM R2）：gap 用毫秒、cap 用秒，单位混用；睡眠�
 | `last_report` | 存档 | 最近一次已完成追赶的报告（破产时含 `dropped_ticks`） |
 | `next_job` | int | 任务编号，不复用 |
 
-**每一代都必须满足的不变量**（加载时校验，不满足则该代无效，按 §9.4 处理）：
-- `bankrupt = 1` 时 `catchup` 必须为 null；
-- 有 `catchup` 时 `start_t ≤ t ≤ target_t`，并且 `anchor_ms == start_anchor_ms + trunc_ms + (t − start_t) × 1000`。
+**每一代都必须满足的不变量**（加载时校验，不满足则该代无效，按 §9.4 处理；v1.0.2 按 IR-03 补全）。
+
+**信封哈希正确只说明文件没有在写入后损坏，不说明内容自洽。** 下面每一条都要在哈希校验之后独立检查。任何一条不成立，这一代就无效，不能“信任固定目标”继续运行。
+
+1. **类型与范围**：
+   - 时间、计数类字段（`t`、`anchor_ms`、`next_job`、`round_index`，以及 job、report 的各整数字段）必须是 JSON 整数，拒绝 bool、小数和字符串；
+   - 取值在 [0, 2⁵³−1]，`next_job ≥ 1`、`job ≥ 1`；`bankrupt` 只能是 0 或 1；
+   - 金额字段（`rep_coins`、报告金币）是有符号整数 µC，绝对值有界；
+   - `cap_s` 必须是由 `researched[]` 推导出的三个值之一。
+2. **键集合**：`catchup` 为 null 或恰好含 `{job, start_t, target_t, start_anchor_ms, trunc_ms, credit_ms, wall0_ms, rep_*}`；`last_report` 为 null 或恰好含其规定字段。缺键、多键都无效。
+3. **job 与编号**：
+   - `bankrupt = 1` 时 `catchup` 必须为 null；
+   - 有 `catchup` 时 `job == next_job − 1`。编号只在 C0 时分配，不复用。
+4. **C0 的额度关系**（`wall0_ms` 是 C0 时读到的 now）：
+   - `1000 ≤ credit_ms ≤ cap_s × 1000`：没有整 tick 的额度不建 job；
+   - `wall0_ms − start_anchor_ms == credit_ms + trunc_ms`，即 C0 的 gap；
+   - `trunc_ms > 0` 时 `credit_ms == cap_s × 1000`：只有超过上限才截断；
+   - `target_t − start_t == credit_ms // 1000`：目标由额度决定，不能单独存一个更大的目标。
+5. **进度**：
+   - `start_t ≤ t ≤ target_t`；
+   - `rep_ticks == t − start_t`：报告只累计已提交批；
+   - `anchor_ms == start_anchor_ms + trunc_ms + (t − start_t) × 1000`。
+6. **报告**（`last_report` 非空时）：
+   - `credit_ms ≥ 1000`；
+   - `ticks + dropped_ticks == credit_ms // 1000`；
+   - `dropped_ticks > 0` 时 `bankrupt = 1`；
+   - `job < next_job`；有运行中的 job 时，还要 `job` 小于它的编号。
 
 跨代看，锚和 `t` 都只增不减（模型对每个用例的所有代都检查了这一点）。
+
+模型实现见 `ft02_r2_anchor_model.py` 的 `problems()`。它把所有不成立的条目都列出来，不是只报第一条；§10.8 表 C 给出 21 个信封哈希正确、但违反上述某条的拒绝例。产品的 schema 和恢复读取（FT-03 起）必须实现同一列表，由独立测试会话核对。上面这些是**最低**要求；全量 schema 的列名、初值和数字上界，在 codec 落地时补充，并且不能弱于本列表。
 
 ### 10.2 补算公式
 ```
@@ -562,8 +618,8 @@ rem_ms    = credit_ms − n × 1000       # 0..999，不提交也不丢弃
 | RECOVERING | 无 `catchup` | 按 §10.2 计算 n。n > 0 时做 C0。 | 成功：RECOVERING；失败：HALTED |
 | RECOVERING | 无 `catchup` 且 n = 0 | 重建单调基准：`mono_last = mono`、`wall_last = now`、`acc = 0` | ONLINE |
 | ONLINE | 帧内命中恢复触发（见下） | `acc = 0`：本帧的单调增量和不足 1 s 的余量都**不消费**，额度只由 `now − anchor` 决定 | RECOVERING |
-| ONLINE | 普通帧 | `acc += dm`。每满 1 000 000 µs：跑 1 tick，`anchor += 1000`。每 15 tick、或破产时提交一次。 | ONLINE / BANKRUPT / HALTED |
-| HALTED | 玩家重试 | 原样重交**同一候选**（字节相同，不重算 tick）。成功后若已破产，进入 BANKRUPT；否则回到 RECOVERING，按新的 now 补剩余部分。 | 见左 |
+| ONLINE | 普通帧 | `acc += dm`。每满 1 000 000 µs，在内存的副本（候选）上跑 1 tick，`anchor += 1000`（v1.0.2，IR-02）：<br>• 不是保存点：立即发布候选为内存；<br>• 是保存点（距上次提交第 15 个 tick，或本 tick 发生破产、维修完成等事件）：先提交候选，**成功后才发布**；失败时内存保持本 tick 之前的状态，候选冻结为待提交。 | ONLINE / BANKRUPT（破产 tick 提交成功）/ HALTED（提交失败） |
+| HALTED | 玩家重试 | 重交**同一候选**：经营/时间载荷固定，不重算 tick，只换 seq 和随之变化的信封哈希（§9.2）。成功后若已破产，进入 BANKRUPT；否则回到 RECOVERING，按新的 now 补剩余部分。待提交的是新一轮时按 §10.6 重新生成候选。 | 见左 |
 | HALTED / 任意 | 进程结束或被杀 | 内存和候选都丢弃，下次从检查点开始 | 打开 |
 | BANKRUPT，或 ONLINE 下手动结束本轮 | 玩家确认新一轮 | 见 §10.6 | ONLINE / HALTED |
 | ONLINE | 退出 | 提交 | — |
@@ -581,13 +637,21 @@ rem_ms    = credit_ms − n × 1000       # 0..999，不提交也不丢弃
 
 ### 10.4 运行中 tick、内存、检查点、待提交候选
 - **检查点**：磁盘上的最高有效代。
-- **内存状态**：当前世界。在线时它最多领先检查点 14 tick（每 15 tick 提交一次，U-13）。
-- **候选**：内存的副本，在上面跑完一批或执行完一条命令后等待提交。提交成功才换入内存（§9.5）。
-- **运行中 tick**：正在候选上执行、尚未提交的 tick。它们不对玩家显示，也不计入报告。
+- **内存状态**：当前已发布的世界，也是界面显示的唯一来源。在线时它最多领先检查点 14 tick（每 15 tick 提交一次，U-13）。
+- **候选**：内存的副本，在上面跑完一批、执行完一条命令或跑完一个在线 tick 后等待发布或提交。需要提交的候选，提交成功才换入内存（§9.5）。
+- **在线 tick 的发布点（v1.0.2，IR-02）**：
+  - 每个在线 tick 都在候选上跑；
+  - 不是保存点的 tick，跑完立即发布为内存，所以内存可以领先磁盘，但领先不超过 14 tick；
+  - 保存点 tick（第 15 个，或破产、维修完成等事件 tick，U-13）先提交，成功后才发布；
+  - 失败时内存仍是该 tick 之前的状态，界面不会出现未落盘的破产、维修或第 15 个 tick。
+- **运行中 tick**：正在候选上执行、尚未发布或提交的 tick。它们不对玩家显示，也不计入报告。
 - C0 和新一轮的候选都是从内存复制的，所以会顺带提交内存里尚未保存的在线 tick。账本把这部分计为在线 tick，其余的锚移动计为截断或重基。
 
 失败与崩溃时的规则：
-- **提交失败**：候选冻结，字节固定，进入 HALTED。重试时原样重交，内存中已算过的 tick 不再算（用例 batch2_commit_fail_retry：重试前已调用 tick 7 200 次，最终 10 800，重算 0）。
+- **提交失败**：候选冻结，经营/时间载荷固定，进入 HALTED。
+  - 重试时重交同一载荷，只换 seq 和随之变化的信封哈希（§9.2）。内存中已算过的 tick 不再算（用例 batch2_commit_fail_retry：重试前已调用 tick 7 200 次，最终 10 800，重算 0）。
+  - 新一轮是唯一按重试时刻重新生成候选的例外（§10.6）。
+  - 在线保存 tick 失败时：内存 t 比候选少 1，界面显示内存并提示保存故障；重试成功后才发布候选（§10.8 表 B，如复核反例：内存 14，候选 15，磁盘 0）。
 - **崩溃**：内存和候选都丢弃。重开后：
   - 若检查点里有 job，就按 job 的固定目标继续；
   - job 以外的时间，以及在线时尚未保存的 tick，由 `now − anchor` 重新补算。
@@ -603,7 +667,9 @@ rem_ms    = credit_ms − n × 1000       # 0..999，不提交也不丢弃
 ### 10.6 破产与新一轮
 - **加载**：先看持久化的 `bankrupt`。为 1 时进入 BANKRUPT：不建追赶任务、不跑 tick、不写盘，锚不动。
 - **追赶中破产**：本批在破产那个 tick 停下，写入 `last_report`（含 `dropped_ticks`），清空 job，进入 BANKRUPT，剩余额度作废。之后再打开仍是 BANKRUPT，不补算。
-- **在线破产**：立即提交，进入 BANKRUPT。
+- **在线破产**：破产 tick 是保存点，先提交，成功后才发布并进入 BANKRUPT。提交失败时内存仍是破产前一 tick，进入 HALTED（§10.4）：
+  - 重试成功后进入 BANKRUPT；
+  - 崩溃后重开，从检查点补算，破产 tick 重新算出，进入 BANKRUPT（§10.8 表 B）。
 - **确认新一轮**（来自 BANKRUPT，或 ONLINE 下手动结束本轮）：在一个候选上一次完成以下全部修改，并作为**同一次成功提交**写盘：
   - 保留经营 `t`；
   - 资金、设备等按 FT-01 新一轮规则重置（2 000 C）；
@@ -611,9 +677,10 @@ rem_ms    = credit_ms − n × 1000       # 0..999，不提交也不丢弃
   - `anchor_ms = max(now_ms, 旧 anchor_ms)`。
 
   只有这一代提交成功后，才换入内存、重建单调基准、进入 ONLINE。
-- **新一轮提交失败**：内存仍是破产档，不发 2 000 C，也不开新轮。
-  - 重试时按**重试时刻的 now** 重新生成候选。这是唯一会重算的候选；它只包含重置和锚，没有 tick，所以重算不会造成重复结算。
-  - 若此时崩溃，下次打开仍是 BANKRUPT。
+- **新一轮提交失败**：不发 2 000 C，也不开新轮，内存保持确认前的状态，进入 HALTED。按来源分两种（v1.0.2，IR-04）：
+  - **来自 BANKRUPT**：内存仍是破产档。若此时崩溃，下次打开仍是 BANKRUPT。
+  - **来自 ONLINE 手动结束本轮**：内存仍是原轮的在线状态，可能含至多 14 个未保存的在线 tick，**不是**破产档。若此时崩溃，下次打开加载原轮的检查点，按 §10.3 正常恢复，不进入 BANKRUPT。例如磁盘 t=15、内存 t=20 时失败，1 h 后重开：原轮，离线补 3 605 tick。
+  - 两种情况的重试都按**重试时刻的 now** 重新生成候选。这是唯一会重算的候选；它只包含重置和锚，没有 tick，所以重算不会造成重复结算。停机期间的时间按 `anchor = max(now, 旧锚)` 重基，不补到新一轮。
 - **墙钟落后于旧锚**：新一轮的锚取旧锚，不后退。
 - **结论**：关掉游戏数小时的破产间隔不会补到新设备上。用例：破产档放置 9 h 后确认新一轮，新锚等于确认时刻，之后 10 s 只补 10 tick。
 
@@ -623,7 +690,10 @@ rem_ms    = credit_ms − n × 1000       # 0..999，不提交也不丢弃
 - 所有字段只来自已提交的批（`catchup.rep_*` → `last_report`）。
 
 ### 10.8 作者核对（逻辑模型；**不是**平台时钟测试，也**不是**独立测试）
-- 命令：`python3 -B docs/ft02/ft02_r2_anchor_model.py --output docs/ft02/ft02-r2-anchor-model-result.json`，退出码 0。结果：44 例，0 失败。连跑两次，结果字节相同。
+- 命令：`python3 -B docs/ft02/ft02_r2_anchor_model.py --output docs/ft02/ft02-r2-anchor-model-result.json`，退出码 0。v1.0.2 结果：77 例，0 失败，连跑三次结果字节相同。其中：
+  - 表 A 是 v1.0.1 的 44 例，逐行与 v1.0.1 结果相同，参数也相同；
+  - 表 B 是 IR-02/IR-04 新增的 8 例；
+  - 表 C 是 IR-03 新增的 25 例。
 - 模型内容：
   - 模拟墙钟（int ms）和单调钟（int µs）；
   - 一个确定性的玩具 tick：收入依赖 t，并维护序列哈希链，所以任何重复或遗漏的 tick 都会改变金币和链值；
@@ -634,17 +704,25 @@ rem_ms    = credit_ms − n × 1000       # 0..999，不提交也不丢弃
   - 每代满足 §10.1 的不变量，锚和 t 跨代不减；
   - **已提交账本**恒等式成立：锚增量 = 1000 × tick 增量 + 截断 + 新轮重基。
 - 下表的“有效 / 截断 / 重基”**都从已提交代逐代推导**，不取自某一次打开时的计算。
-- 敏感性：`ft02_v101_mutation_probe.py` 植入三种 R2 错误规则，各自都被检出（附录 A）：
-  - 只用单调钟、不做检测；
-  - 新一轮沿用旧锚；
-  - 提交前就计入报告。
+- 敏感性：`ft02_v101_mutation_probe.py` 植入五种 R2 错误规则，各自都被检出（附录 A，输出见附录 B）：
+  - A 只用单调钟、不做检测（8 处）；
+  - B 新一轮沿用旧锚（3 处）；
+  - C 提交前就计入报告（1 处）；
+  - D v1.0.1 的在线循环，即先在 live memory 上 tick 再复制提交（v1.0.2 新增，12 处）；
+  - E v1.0.1 的弱加载校验，只查破产无 job、t 区间和锚恒等式（v1.0.2 新增，21 处）。
+- 复核反例原样复跑（`docs/ft02/evidence/ir-repro/`，见附录 B）：
+
+  | 模型 | IR-02：live t / 候选 t / 磁盘 t / 状态 | IR-03：复核坏 job |
+  | --- | --- | --- |
+  | v1.0.1（`git show 4f70ca4:docs/ft02/ft02_r2_anchor_model.py`） | `15 15 0 HALTED` | ACCEPTED |
+  | v1.0.2 | `14 15 0 HALTED` | REJECTED：`job != next_job - 1; target_t - start_t != credit // 1000` |
 - 以下仍待 FT-11 实测（**U-15**），不能把本表称为平台通过：
   - 真实睡眠时两平台的时钟行为；
   - 桌面平台是否发出恢复通知；
   - Windows 下的行为；
   - 5 s / 2 s 两个阈值。
 
-表注：
+**表 A**（v1.0.1 的 44 例，v1.0.2 结果逐行相同）。表注：
 - A0 = 1 791 900 000 000 ms。
 - 在线类用例先在线运行 10 s 再施加扰动，扰动后再运行 1 s。“输入锚”列是扰动前的锚；tick 增量和金额从 t=0、A0 起算。
 - “重基”是新一轮把锚移到确认时刻的距离。
@@ -697,10 +775,61 @@ rem_ms    = credit_ms − n × 1000       # 0..999，不提交也不丢弃
 | new_round_with_wall_1h_behind_anchor | A0 | -3600000 | 进程未运行 | 0（0+0） | A0 | 0 | 0 | 0 | 新轮重置 | 1 | anchor_not_decreased=true |
 | online_3600s_vs_offline_3600s | | | | | | | | | | | online={"t":3600,"coins":5610795000,"chain":120567015263061608}; offline={"t":3600,"coins":5610795000,"chain":120567015263061608}; equal=true |
 
-## 11. 默认目录保护【K-18，供独立测试会话审】
+**表 B**（v1.0.2，IR-02 / IR-04：在线保存失败）。说明：
+- “停机时”是保存失败、进入 HALTED 那一刻的快照。显示来源一律是内存，不是候选。
+- 周期例：先在线 14 s，第 15 个 tick 保存失败，停 10 s 后重试或崩溃重开。
+- 破产/维修例：第 8 个 tick 是事件 tick，保存失败。时钟共走 10 s（失败后的 2 s 处于 HALTED），再停 5 s，然后重试或崩溃重开。所以重试后要补的停机时间是 7 s。
+- 手动新一轮例：先在线 20 s（磁盘 t=15），确认新一轮时保存失败，停 1 h 后重试或崩溃重开。
+- 每例同样核对金币精确和、哈希链、各代不变量和已提交账本。
+
+| 用例 | 停机时 内存 t / 候选 t / 磁盘 t | 停机时显示 | 候选内容 | 之后 | 结果 | tick 总数（离线+在线） | 有效 ms | 重基 ms |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ir02_online_periodic_save_fail_t15_retry_+10s | 14 / 15 / 0 | 内存 t=14，保存故障·重试 | 周期保存 | 重试 | 载荷相同，新 seq=3（失败的是 2）；随后补 10 s；ONLINE | 25（10+15） | 10000 | 0 |
+| ir02_online_periodic_save_fail_t15_then_crash_reopen_+10s | 14 / 15 / 0 | 内存 t=14，保存故障·重试 | 周期保存 | 崩溃重开 | 内存和候选都丢弃，从磁盘 t=0 补 25 s；ONLINE | 25（25+0） | 25000 | 0 |
+| ir02_online_bankrupt_event_save_fail_retry_+5s | 7 / 8 / 0 | 内存 t=7，未破产，保存故障·重试 | bankrupt=1，事件 | 重试 | BANKRUPT，不补停机时间 | 8（0+8） | 0 | 0 |
+| ir02_online_bankrupt_event_save_fail_then_crash_reopen_+5s | 7 / 8 / 0 | 内存 t=7，未破产，保存故障·重试 | bankrupt=1，事件 | 崩溃重开 | 补算重新算到第 8 tick 破产，余量作废；BANKRUPT | 8（8+0） | 8000 | 0 |
+| ir02_online_repair_event_save_fail_retry_+5s | 7 / 8 / 0 | 内存 t=7，维修 0，保存故障·重试 | repairs=1，事件 | 重试 | 提交 t=8，补停机的 7 s，再在线 1 s；ONLINE | 16（7+9） | 7000 | 0 |
+| ir02_online_repair_event_save_fail_then_crash_reopen_+5s | 7 / 8 / 0 | 内存 t=7，维修 0，保存故障·重试 | repairs=1，事件 | 崩溃重开 | 从磁盘 t=0 补 15 s；ONLINE | 15（15+0） | 15000 | 0 |
+| ir04_online_manual_new_round_save_fail_retry_+1h | 20 / 20 / 15 | 内存 t=20，原轮 0，保存故障·重试 | 轮次 0→1，新一轮 | 重试 | 按重试时刻重新生成，锚 = A0+3 620 000，轮次 1；ONLINE | 20（0+20） | 0 | 3600000 |
+| ir04_online_manual_new_round_save_fail_then_crash_reopen_+1h | 20 / 20 / 15 | 内存 t=20，原轮 0，保存故障·重试 | 轮次 0→1，新一轮 | 崩溃重开 | 加载原轮 0（磁盘 t=15），补 3 605 s；ONLINE，不是 BANKRUPT | 3620（3605+15） | 3605000 | 0 |
+
+**表 C**（v1.0.2，IR-03：加载不变量）。说明：
+- 每一行都是用模型自己的 `envelope()` 写出的完整信封，**sha256 全部正确**；判定只来自 §10.1 的不变量。
+- 3 个有效对照取自协议真实产生的代：追赶中第 1 批后被杀、追赶完成、追赶中破产。
+- 其余 21 行在这些代或新档上改一处或几处字段；“原因”列是 `problems()` 返回的全部条目。
+
+| 用例 | 判定 | 原因 |
+| --- | --- | --- |
+| ir03_valid_mid_job_t3600 | 有效 | — |
+| ir03_valid_finished_job_report | 有效 | — |
+| ir03_valid_bankrupt_report | 有效 | — |
+| ir03_reviewer_job_target86400_credit1000_next_job2（复核坏 job，next_job 置为 2） | 无效 | target_t - start_t != credit // 1000 |
+| ir03_reviewer_job_exact_next_job1（复核坏 job 原样，next_job=1） | 无效 | job != next_job - 1; target_t - start_t != credit // 1000 |
+| ir03_job_credit_over_cap | 无效 | credit not in [1000, cap_ms] |
+| ir03_job_zero_tick_credit999 | 无效 | credit not in [1000, cap_ms] |
+| ir03_job_c0_gap_mismatch | 无效 | wall0 - start_anchor != credit + trunc |
+| ir03_job_trunc_without_full_credit | 无效 | trunc > 0 but credit != cap_ms |
+| ir03_job_rep_ticks_mismatch | 无效 | rep_ticks != t - start_t |
+| ir03_job_number_not_next_job_minus_1 | 无效 | job != next_job - 1 |
+| ir03_job_anchor_identity | 无效 | job anchor identity |
+| ir03_job_t_beyond_target | 无效 | t not in [start_t, target_t]; rep_ticks != t - start_t; job anchor identity |
+| ir03_job_negative_trunc | 无效 | job int range trunc |
+| ir03_job_float_credit | 无效 | job int range credit |
+| ir03_job_bool_rep_ticks | 无效 | job int range rep_ticks |
+| ir03_job_missing_key_wall0 | 无效 | job keys |
+| ir03_job_extra_key | 无效 | job keys |
+| ir03_bankrupt_save_with_job | 无效 | bankrupt save holds a job |
+| ir03_negative_t | 无效 | int range t |
+| ir03_report_ticks_plus_dropped_mismatch | 无效 | report ticks + dropped != credit // 1000 |
+| ir03_report_dropped_without_bankrupt | 无效 | report dropped ticks without bankrupt |
+| ir03_report_job_not_below_next_job | 无效 | report job >= next_job |
+| ir03_report_job_not_below_running_job | 无效 | report job >= running job |
+| ir03_hash_valid_bad_job_on_top_fallback_reopen_+1s | 打开时回退 | 复核坏 job 写成最高 seq 的代（哈希正确）。打开时它因 `target_t - start_t != credit // 1000` 无效，被移入隔离区（seq 2）；回退到上一代，坏 job 从未运行。按真实间隔 1 000 ms 补 1 tick，ONLINE |
+
+## 11. 默认目录保护【K-18，供独立测试会话审；v1.0.2 按 IR-01 增补引擎层事实和 §11.1】
 
 - **新身份**：`config/name="Energy Factory Formal Test"`，`custom_user_dir_name="EnergyFactoryFormalF1"`，bundle `org.energylab.energyfactory.formaltest`，导出到 `builds/formal-f1/<source-SHA>/<os>/`（F1 方案 §7）。新代码中不出现 `EnergyFactoryP4`；旧 format 名只出现在 §1.2 的拒绝表里。门禁用 `grep` 静态检查。
-- **唯一路径解析器**：所有游戏文件（存档各代、图纸、设置、隔离区）都经由一个 `SaveRoot` 解析。
+- **唯一路径解析器**：所有游戏文件（存档各代、图纸、设置、隔离区）都经由一个 `SaveRoot` 解析。它是游戏内的第二层检查；引擎日志在它之前就已写盘，由 §11.1 的启动前检查负责。
   - 若有 `++ --verification-dir=<绝对路径>`，就用它，并拒绝相对路径、默认用户目录内的路径、以及任何包含 `EnergyFactoryP4` 的路径。
   - 否则用 `user://`。
   - 门禁：`src/` 中除解析器外出现 `user://` 即失败。
@@ -717,9 +846,14 @@ rem_ms    = credit_ms − n × 1000       # 0..999，不提交也不丢弃
   - 两平台的实现由 FT-03 落地；Windows 的 junction 和大小写场景由 FT-11 实测。以上只是源码阅读得出的结论，**未在 Windows 上运行过**。
 - **引擎层事实（附录 B）**：
   - `main.cpp:2261` 每次启动都会创建应用的默认用户目录，即使给了 `--verification-dir`；
-  - 文件日志默认开启并写在用户目录下，只有引擎参数 `--log-file <path>` 能改。
+  - 文件日志默认开启并写在用户目录下，只有引擎参数 `--log-file <path>` 能改；
+  - **（v1.0.2，IR-01）日志目标在任何游戏脚本运行前就被写入**：
+    - `main.cpp:2325-2342` 在启动初始化中创建 `RotatedFileLogger`；给了 `--log-file` 时只保留 1 份；
+    - 其构造函数立即调用 `rotate_file`（`logger.cpp:173-177`）；
+    - `rotate_file` 在目标不存在时先 `make_dir_recursive(base_dir)`，然后以 WRITE 打开目标，已存在的文件会被截断（`logger.cpp:144-171`）；
+    - 打开会跟随链接：本机 Mac 的 engine-demo A3 实测，`godot.log` 是指向另一文件的链接时，那个文件被覆盖（§11.1）。
 
-  因此验证运行的 argv 必须是 `--log-file <vdir>/godot.log … ++ --verification-dir=<vdir>`。
+  因此验证运行的 argv 必须是 `--log-file <vdir>/godot.log … ++ --verification-dir=<vdir>`，而且**只能由 §11.1 的启动前检查生成**。应用内 SaveRoot 拒绝 vdir 时，日志器早已创建目录并截断目标，只靠 SaveRoot 保护不了 `--log-file` 指向的路径。
 - **目录元数据对比必须递归（v1.0.1，PM §4）**：只 stat 根目录发现不了深层的缓存写入。
   - 验证前后对 `EnergyFactoryP4` 和 `EnergyFactoryFormalF1` 两棵目录树各列一次**全部子路径**的路径、大小、mtime，**不读文件内容**，排序后逐字节比较。
   - Mac 上用 `find <dir> -exec stat -f "%N|%z|%m" {} \; | LC_ALL=C sort`。Windows 上的等价命令（`Get-ChildItem -Recurse -Force` 输出 FullName / Length / LastWriteTimeUtc）由 FT-11 定稿并实测。
@@ -728,7 +862,56 @@ rem_ms    = credit_ms − n × 1000       # 0..999，不提交也不丢弃
 - GUI 运行时，着色器或管线缓存是否写入用户目录**未验证**：**U-17**，FT-11 用同样的递归对比实测，需附 argv 和目录元数据。导出包里 JSON 成员的哈希（**U-18**）由 FT-03 实测。两者都不在本稿声称通过的范围内。
 - 因为改用了新目录名，旧 demo 目录 `EnergyFactoryP4` 在构造上就不会被正式版触及。
 
-## 12. 性能：实测与候选预算
+### 11.1 引擎启动前的路径与日志目标检查（v1.0.2，IR-01）
+
+验证运行分两层检查：
+- **第一层**：启动器在**创建 Godot 进程之前**检查。参考实现是 `docs/ft02/ft02_launch_guard.py`，POSIX 版。
+- **第二层**：游戏内的 SaveRoot，即上文的检查，保留不变。
+
+FT-03 起所有带 `--verification-dir` 的运行（导出包验证、窗口矩阵、独立测试会话的复跑）都必须经由第一层启动。直接手写 argv 不再允许。
+
+**受保护目录**：
+- 在引擎看到的 HOME 下，以及账户真实 home 下，各自的用户数据根（macOS 是 `Library/Application Support`；Linux 是 `$XDG_DATA_HOME` 或 `.local/share`）中的 `EnergyFactoryFormalF1`（U）和 `EnergyFactoryP4`（P4）；
+- 调用者可以用 `--protect` 追加，但不能减少。
+
+**检查**（`check`，只读，不写任何东西）。依次判定，任一条成立就拒绝，并且不创建目录、不启动进程：
+1. vdir 不是绝对路径；
+2. 原始路径含 `EnergyFactoryP4`，不区分大小写；
+3. 规范化失败：逐段解析链接（与 `save_root.gd` 同一走法），最多 40 跳；遇到环或读不出的链接就失败；
+4. 规范路径含 `EnergyFactoryP4`，用于挡住指向 P4 的别名；
+5. 规范路径与任一受保护目录（也已规范化）重叠：
+   - 相等，或一方是另一方的子孙；
+   - 字符串比较不区分大小写；
+   - 另外逐级比对已存在祖先的 `(st_dev, st_ino)`，挡住大小写变体等字符串比不出的别名；
+   - 因此 vdir 等于数据根、`/` 或 U 的祖先也会被拒绝；
+6. vdir 已存在但不是目录；
+7. `<vdir>/godot.log` 已存在，且是链接（含悬空链接）、不是普通文件，或硬链接数 > 1。
+
+**启动**（`run`）：
+1. 调用者参数里出现 `--log-file` 或 `--verification-dir` 就拒绝，这两个只能由启动器生成；
+2. 执行上面的检查；
+3. 用规范路径 `makedirs` 创建目录；
+4. 再检查一次，此时目录已存在，身份比对也生效。规范路径必须与第一次相同，否则拒绝；
+5. 生成 `[godot, --log-file, <C>/godot.log, <引擎参数…>, ++, --verification-dir=<C>, <游戏参数…>]`，两处都用规范路径 C，然后启动进程。
+
+**不防范的**：与 §11 相同，不防同一用户的其它进程在检查与启动之间替换路径（TOCTOU）。复核 IR-01 的反例（误传的 vdir、预先存在的别名、根内 `godot.log` 链接）都不依赖 TOCTOU，由上面的检查覆盖。
+
+**作者核对**（附录 B `launch-guard/`；都只在临时目录里进行，真实默认目录没有参与）：
+- `selftest`：临时夹具里放 U、P4 替身，以及别名、链接环、悬空链接、硬链接、目录型 `godot.log` 等。
+  - 21 个应拒绝的例子全部拒绝，且 spawn 次数为 0；
+  - 3 个放行对照都放行；其中别名指向安全目录时，argv 用的是真实路径；
+  - 受保护替身树前后 7 项完全相同。
+- `engine-demo`：真实引擎（`.tools/godot-macos`，4.7.2.stable），`HOME` 指向临时目录，用临时项目，脚本只打印一行就退出。
+  - **A 组**：不加守卫，用 v1.0.1 的 argv。三个替身都被实际改动：
+    - vdir 是指向 U 的别名：U/godot.log 被截断重写；
+    - vdir 是 U 下不存在的子目录：U 内被建出 `run1/godot.log`；
+    - `godot.log` 是指向 U 内文件的链接：该文件被覆盖为引擎日志。
+    - 这证实了复核由源码推出的反例。
+  - **B 组**：同样三种输入经守卫，全部在启动前被拒绝，替身树无差异；安全对照正常启动，日志含探针行。
+- 限制：
+  - Windows 版（reparse point、不区分大小写、`GetFinalPathNameByHandleW`）未实现、未运行，归 FT-11；
+  - 两平台导出包的实际启动验证，归 FT-03 S9 / FT-11。
+  - 本节是作者自查，不是独立测试。
 
 ### 12.1 实测（作者在单机上测量，合成模型，附录 A `ft02-bench-results.json`）
 - 机器：MacBookPro18,2 / Apple M1 Max / 32 GB / macOS 15.7.4，Godot 4.7.2 headless。
@@ -808,10 +991,10 @@ v0.1 的“建议整体删除”在此仅作为提交给统筹的备选之一，
 
 | ID | 契约 | 对应验收 | 独立核法要点 |
 | --- | --- | --- | --- |
-| K-01 | 四标识，demo/未来 schema 的处理 | V8 / C08 | 放入各 demo format 文件、未来 schema 文件，确认不改、不写、提示正确 |
+| K-01 | 四标识，demo/未来 schema 的处理；加载时逐代校验 §10.1 不变量，信封哈希正确不等于有效（v1.0.2，IR-03） | V8 / C08 | 放入各 demo format 文件、未来 schema 文件，确认不改、不写、提示正确；哈希正确但字段关联错误的代判无效并按 §9.4 回退（FI-32） |
 | K-02 | 内容哈希 fail-closed、十进制无 float、444 项整除 | C01 | 篡改一个 JSON 字节应拒绝启动；重跑 static check |
 | K-03 | ID 不复用、占格推导、四向、校验不自动修复；维修与 `gen_on` 的语义（§3.1，v1.0.1） | C04 / V2 | 22×4 向枚举；构造重叠或越界档应回退；维修中切换开关、取消、正常修到期、热修到期、保存重开这五种情况下 `gen_on` 都与 §3.1 表述一致 |
-| K-04 | 量子、大数字符串严格解析 | C03 / V4 | `"+5"`、`"007"`、2^63、`"12a"` 都应判无效 |
+| K-04 | 量子、大数字符串严格解析；时间/计数字段为 JSON 整数且在范围内（§10.1 第 1 条，v1.0.2） | C03 / V4 | `"+5"`、`"007"`、2^63、`"12a"` 都应判无效；时间/计数字段为 bool、小数、负数或超 2⁵³−1 都应判无效 |
 | K-05 | 分摊总和精确、不超单台额度、id 平局 | C03 | 性质测试 |
 | K-06 | §3.3 整数定序与逐 tick 守恒断言 | C03 / V4 | EV01–08 整数相等；断网、限流、满电、科研优先、夜价、边界 tick |
 | K-07 | G6 比例余数：固定分母 D = 340 340 000 的余数（§5.4，v1.0.1 按 R1 重写；旧算法 PM 不接受） | C03 | 任意升级、科技、移动、暂停、维修序列下，累计与有理数理想值之差 < 1 量子；维修完成时寿命余数清零；越界或非整数余数被拒 |
@@ -821,11 +1004,11 @@ v0.1 的“建议整体删除”在此仅作为提交给统筹的备选之一，
 | K-11 | 命令只在 tick 间执行、CAS、保存后才换入 | V6 / V8 | 双击升级只升一级；注入保存失败时世界不变 |
 | K-12 | 图纸只含允许字段、独立版本、不覆盖写 | C06 / V6 | 图纸中不得出现经济字段 |
 | K-13 | 对应算法确定、quote_key 范围、资金式、nonce 准入四分支（§8.3 第 0 步，跨重启） | C06 / V6 | 20+36≥50 / 10+36<50；同 nonce 同意图重放；同 nonce 异意图得 NONCE_CONFLICT；第 33 笔挤出后得 NONCE_UNKNOWN；重启后重放；报价变化需再确认 |
-| K-14 | 单写者锁、seq 高水位（含隔离区与 .pending）、永不覆盖、提交点＝改名成功、改名报错后按 sha 判定、重试只换 seq、加载取最高有效代 | V8 / C08 | 下表 FI 全部；第二进程得只读；旧坏代 seq 不被复用 |
-| K-15 | 故障屏障：不换入、HALTED、候选固定不重算；在线与磁盘边界（≤14 tick 只在内存，崩溃后按锚补算） | V8 | 只读目录；注入读回失败后重试；§10.8 表中 batch2_commit_fail_retry、online_20s_kill |
-| K-16 | 锚：整数 ms 单位与公式（§10.2）、C0 截断与任务同一次提交、倒退不重复、恢复触发、破产先判、新一轮同一次提交重基 | V8 | §10.8 全表：0/999/1000/1999 ms、8/16/24 h ± 1 ms、两钟同增 9 h、仅墙钟、仅单调钟、倒退、C0 失败、批前/批后中断、重复恢复、破产 9 h 后新一轮、新一轮保存失败重试 |
-| K-17 | 离线与在线同一函数、分批提交、任务目标固定、报告只计已提交批、<60 s 不弹卡、追赶中禁经营命令（U-06） | V8 | N tick 在线 == N tick 离线（状态哈希相等）；HALTED 时报告不超前 |
-| K-18 | 默认目录保护与验证 argv | V8 / C08 | 两个目录 stat 对比 |
+| K-14 | 单写者锁、seq 高水位（含隔离区与 .pending）、永不覆盖、提交点＝改名成功、改名报错后按 sha 判定、重试只换 seq（载荷固定，seq 与信封哈希新取）、加载取最高有效代（有效含 §10.1 全部不变量，v1.0.2） | V8 / C08 | 下表 FI 全部；第二进程得只读；旧坏代 seq 不被复用；最高 seq 为哈希正确但关联错误的代时回退并隔离（§10.8 表 C 最后一行） |
+| K-15 | 故障屏障：不换入、HALTED、候选载荷固定不重算；在线与磁盘边界（≤14 tick 只在内存，崩溃后按锚补算）；在线 tick 发布点：保存点 tick 提交成功后才发布，失败时内存保持前一 tick、显示内存（v1.0.2，IR-02）；ONLINE 手动结束本轮失败保持原轮（IR-04） | V8 | 只读目录；注入读回失败后重试；§10.8 表 A 中 batch2_commit_fail_retry、online_20s_kill；表 B 全部 8 例（FI-31、FI-28） |
+| K-16 | 锚：整数 ms 单位与公式（§10.2）、C0 截断与任务同一次提交、倒退不重复、恢复触发、破产先判、新一轮同一次提交重基；job 额度/目标/输入墙钟/截断的加载关系（§10.1 第 3–6 条，v1.0.2，IR-03） | V8 | §10.8 表 A 全部：0/999/1000/1999 ms、8/16/24 h ± 1 ms、两钟同增 9 h、仅墙钟、仅单调钟、倒退、C0 失败、批前/批后中断、重复恢复、破产 9 h 后新一轮、新一轮保存失败重试；表 B 的在线破产与手动新一轮；表 C 全部 |
+| K-17 | 离线与在线同一函数、分批提交、任务目标固定、报告只计已提交批、<60 s 不弹卡、追赶中禁经营命令（U-06）；在线事件 tick（破产、维修）保存失败时不显示未落盘的结果（v1.0.2） | V8 | N tick 在线 == N tick 离线（状态哈希相等）；HALTED 时报告不超前；表 B 中停机时显示的是内存，不是候选 |
+| K-18 | 默认目录保护与验证 argv；**引擎启动前**的路径与日志目标检查（§11.1，v1.0.2，IR-01），SaveRoot 为第二层 | V8 / C08 | 两个目录的递归 stat 对比；FI-33：在**临时替身**的受保护目录上，别名、子目录、`godot.log` 链接/硬链接/非普通文件、自带 `--log-file` 都在启动前被拒绝，替身树不变；不得用真实默认目录做破坏测试 |
 | K-19 | 确定性：模型无 float、无随机数、不依赖字典顺序 | V4 | 相同输入运行 100 次，状态哈希相同 |
 | K-20 | 性能候选预算（数字待锁） | V9 | 六场合法密集布局实测 |
 
@@ -854,12 +1037,15 @@ v0.1 的“建议整体删除”在此仅作为提交给统筹的备选之一，
 | 20 | 目标代文件或 `.pending` 已存在 | 不覆盖、原文件不动，进入屏障；重试时 seq 取高水位 + 1 |
 | 21 | 第二个进程打开同一存档根 | `writer.lock` 已存在 → 第二进程只读；只有用户显式接管才可写 |
 | 22 | 改名报错，目标存在但 sha 不等于候选 | 不认定提交，屏障，原文件不删 |
-| 23 | 提交失败后重试 | 候选字节除 `seq` 外相同，tick 不重算 |
+| 23 | 提交失败后重试 | 候选的经营/时间载荷相同，tick 不重算；`seq` 新取，依赖它的存储字节和信封哈希随之不同（v1.0.2 按 IR-04 澄清）；新一轮按重试时刻重新生成（FI-28） |
 | 24 | 布局 nonce：第 33 笔挤出最早一笔后，再重放该 nonce | NONCE_UNKNOWN，要求重新报价，不成交 |
 | 25 | 同 nonce 不同意图 | NONCE_CONFLICT，世界不变 |
 | 26 | C0 提交失败 → 崩溃 / 重试 | 崩溃：重开后按新 now 补算，不跑旧 tick；重试：同一候选 |
 | 27 | 追赶任一批提交前或后被 kill | 只有未提交部分被重算，总 tick 不重不漏 |
-| 28 | 破产档放置数小时后打开、确认新一轮、新一轮保存失败 | 不补算破产间隔；失败不发钱、不开新轮；崩溃后仍破产 |
+| 28 | 破产档放置数小时后打开、确认新一轮、新一轮保存失败；ONLINE 下手动结束本轮、保存失败（v1.0.2 按 IR-04 补） | 不补算破产间隔；失败不发钱、不开新轮。来自 BANKRUPT：内存仍是破产档，崩溃后仍破产。来自 ONLINE：保持原轮在线状态并 HALTED，崩溃后重开加载原轮、正常恢复，不进入 BANKRUPT。两种的重试都按重试时刻重基 |
+| 31 | 在线保存点 tick（第 15 个 tick 周期保存、破产事件、维修完成事件）提交失败 → 重试 / 崩溃（v1.0.2，IR-02） | 内存保持该 tick 之前的状态，候选冻结，磁盘不变，界面显示内存并提示保存故障。重试：载荷不变、新 seq，成功后才发布，之后补停机时间（破产则进入 BANKRUPT，不补）。崩溃：内存与候选都丢弃，从检查点按锚补算，事件 tick 重新算出（§10.8 表 B） |
+| 32 | 信封哈希正确、但字段关联错误的代（复核坏 job：额度 1 000 ms、目标 86 400；额度超上限、C0 gap 不符、无满额却截断、`rep_ticks` 不符、job 编号不符、报告 tick+丢弃不符等，v1.0.2，IR-03） | 该代判无效，`problems()` 列出全部原因；位于最高 seq 时回退上一代并隔离，坏 job 从不运行（§10.8 表 C） |
+| 33 | 验证运行的 vdir 或日志目标指向受保护目录：别名、受保护目录下的子目录、`..`、大小写变体、链接环、`godot.log` 为链接/悬空链接/硬链接/目录、调用者自带 `--log-file`（v1.0.2，IR-01） | 在**创建引擎进程之前**拒绝，不建目录、不写日志；只在临时替身上测试，不用真实默认目录（§11.1） |
 | 29 | 睡眠：两钟同增 / 仅墙钟 / 仅单调钟 / 恢复通知 | 按 §10.3 恢复触发；真实平台行为由 FT-11 实测（U-15） |
 | 30 | 存档根内出现符号链接或 junction | 不跟随，该根切只读并提示 |
 
@@ -931,8 +1117,13 @@ F1 方案 §8 要求“不先设未经执行者估算的日期”，所以这里
 ## 17. 本稿未做的事
 - 没有写或改任何产品代码、场景、导出配置，也没有导出包。只新增了本文件和 `docs/ft02/` 中的作者自查材料。v1.0.1 同样只改文档和作者自查材料（新增 `docs/ft02/evidence/`），另外同步了 `docs/FT-03-kickoff-checklist.md` 的五行：输入行、时间锚字段、G6 余数、U-08、Q-11/U-12。FT-03 没有开工。
 - 所有基准都在 `/tmp/ft02-probe` 临时工程中进行（`custom_user_dir_name=FT02ProbeTmp`，`HOME=/tmp/godot-home`），没有在游戏工程或默认存档目录中运行。v1.0.1 没有运行 Godot。
-- 没有读写 `/Users/guoyong/Library/Application Support/EnergyFactoryP4`。只做了递归元数据 stat 对比；v0.1 前、v0.1 后、FT-03 预写后、v1.0.1 后四份记录逐字节相同，见附录 B。
-- 没有在 Windows 上运行，没有 GUI 运行，没有测真实六场布局，没有独立复核。
+- 没有读写 `/Users/guoyong/Library/Application Support/EnergyFactoryP4`。只做了递归元数据 stat 对比；v0.1 前、v0.1 后、FT-03 预写后、v1.0.1 后、v1.0.2 后五份记录逐字节相同，见附录 B。
+- **v1.0.2**：
+  - 修改了本文件和 `docs/ft02/` 中的作者自查材料：R2 模型及结果、植入错误探针、源码摘录脚本；新增启动前检查脚本，以及 `evidence/` 下的 `launch-guard/`、`ir-repro/` 两个目录。没有改产品代码、场景、配置或 FT-01。
+  - 运行过 Godot，但只为 `ft02_launch_guard.py engine-demo`：引擎为 `.tools/godot-macos`（4.7.2.stable.official.ed1daf0bf），headless，`HOME` 指向临时目录，用临时项目和临时替身目录。它只写临时目录；默认目录和 F1 默认目录都没有参与，前后递归 stat 相同，F1 默认目录不存在。
+  - 返修期间，FT-03 停在安全点（S6–S8 的界面文件未提交，也不在本次提交中），待复核闭合后再继续。
+- 产品 `world.gd` 的加载校验尚未按 §10.1 完整列表收紧，属于 FT-03 schema/恢复读取的工作，本稿不声称已实现。
+- 没有在 Windows 上运行，没有 GUI 运行，没有测真实六场布局。v1.0.1 经过一轮独立复核（结论“保留”）；v1.0.2 尚未复核。
 - 不自行关闭任务，不合并。
 
 ## 附录 A：作者自查材料（`docs/ft02/`）
@@ -948,13 +1139,14 @@ F1 方案 §8 要求“不先设未经执行者估算的日期”，所以这里
 | `ft02-godot-facts.json` | `562defed7252037bd706632cecb7313a25ca7c3dd333567f79f97198e57762ef` | 探针输出，以及 4.7.2-stable 源码 8 个文件的哈希和行号事实 |
 | `ft02_r1_carry_check.py`（v1.0.1 新增） | `cfbf01b0b17cecfae744bba300167bf7e3c7987d161ed03ba53937d8f6b79818` | `python3 -B docs/ft02/ft02_r1_carry_check.py --content "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/FT-01-formal-content/v1.0.0" --output <out.json>`，退出码 0（默认 300 条序列 × 600 tick，种子固定） |
 | `ft02-r1-carry-check-result.json`（v1.0.1 新增） | `f6c28a60c839471f6081ea639eeae7399fa20266d1dc30221b2d430a793092b6` | 上一行的输出：`ok=true`、0 失败；PM 40 000 步复放最大分子 3 267 296 925 600，与 PM 报告一致；576 个边界例；28 800 步额定切换；180 000 世界 tick；在线与分批哈希相同 |
-| `ft02_r2_anchor_model.py`（v1.0.1 新增） | `d95999d38d69cf8b80a9489346006134dffc0e7638f5f016d4aafa962f24ad80` | `python3 -B docs/ft02/ft02_r2_anchor_model.py --output <out.json>`，退出码 0 |
-| `ft02-r2-anchor-model-result.json`（v1.0.1 新增） | `f6f63108e5a19ed06318766f46d02cb3c8ce372ddb5374a3102facd621e5f144` | 上一行的输出：44 例、0 失败；逐例表见 §10.8 |
-| `ft02_v101_mutation_probe.py`（v1.0.1 新增） | `58c15d98976a03f1b1f70359aeee189fd203cc93f1648fc1c96b3a896e456730` | `python3 -B docs/ft02/ft02_v101_mutation_probe.py --content <同上>`，退出码 0 表示 4 个植入错误（R1 v0.1 余数、R2-A/B/C）**全部被检出**；原始输出见 `evidence/mutation-probe-stdout.txt` |
-| `ft02_source_excerpts.py`（v1.0.1 新增） | `a3d5d9a3dd98abec5694393e05af294bc0d33620b84e4a0151d96573b0bf8ad8` | `python3 -B docs/ft02/ft02_source_excerpts.py --src /tmp/gsrc --output <out.txt>`：先核 10 份源码的 sha256，再按行号原样摘录；退出码 0，0 不符 |
-| `evidence/SHA256SUMS`（v1.0.1 新增） | `b172dee6cbbefca69e6b002cd79ed336993341bf27000f3a2c0e649d13ab7f9e` | `cd docs/ft02/evidence && shasum -a 256 -c SHA256SUMS`，16 个文件全部 OK；清单见附录 B 末 |
+| `ft02_r2_anchor_model.py`（v1.0.1 新增，v1.0.2 修改） | `7dca6e3851334a96823d28605db185e370871f66e0b358502306a12fa4982852`（v1.0.1 为 `d95999d3…2f24ad80`） | `python3 -B docs/ft02/ft02_r2_anchor_model.py --output <out.json>`，退出码 0 |
+| `ft02-r2-anchor-model-result.json`（v1.0.1 新增，v1.0.2 重新生成） | `e19b7b935866248cc6613a548083f09c981d7bee46f44396dcb0917b679d7e08`（v1.0.1 的 44 例版本为 `f6f63108…21e5f144`） | 上一行的输出：77 例、0 失败；逐例表见 §10.8 表 A/B/C |
+| `ft02_v101_mutation_probe.py`（v1.0.1 新增，v1.0.2 修改） | `58b0436c3b439ceeb4fd011e0e52d171ba61844f592900f26858d973f65b6656` | `python3 -B docs/ft02/ft02_v101_mutation_probe.py --content <同上>`，退出码 0 表示 6 个植入错误（R1 v0.1 余数、R2-A/B/C，以及 v1.0.2 新增的 R2-D“在线 tick 直接改活内存”、R2-E“v1.0.1 的弱加载不变量”）**全部被检出**；原始输出见 `evidence/mutation-probe-stdout.txt` |
+| `ft02_source_excerpts.py`（v1.0.1 新增，v1.0.2 修改） | `4e764367429d52183ff20b095e18c2d923de5f9dab3bf9197e99cb2a9401dcd7` | `python3 -B docs/ft02/ft02_source_excerpts.py --src /tmp/gsrc --output <out.txt>`：先核 11 份源码的 sha256（v1.0.2 加入 `core/io/logger.cpp`），再按行号原样摘录 19 处；退出码 0，0 不符 |
+| `ft02_launch_guard.py`（v1.0.2 新增） | `9c969b4d8b3f172983a495453d1e9e3cdc33f19b23e3844b706996b083d09330` | `python3 -B docs/ft02/ft02_launch_guard.py selftest`：只用临时目录，不启动进程；`python3 -B docs/ft02/ft02_launch_guard.py engine-demo --godot <Godot 4.7.2 可执行文件>`：只用临时目录，HOME 指向临时目录。两者退出码都是 0，输出见 `evidence/launch-guard/`。仅 POSIX，Windows 版归 FT-11 |
+| `evidence/SHA256SUMS`（v1.0.1 新增，v1.0.2 重新生成） | `bb0174342c1efbe4b2f35716b1bec781775b03674903a93169f6c3e536731431` | `cd docs/ft02/evidence && shasum -a 256 -c SHA256SUMS`，21 个文件全部 OK；清单见附录 B 末 |
 
-v1.0.1 复跑（2026-10-14，同一台 Mac）：R1、R2 结果与已提交 JSON **逐字节相同**（`cmp` 无差异）；静态校核脚本与结果未改。以上都是作者自查，不是独立测试。
+v1.0.2 复跑（2026-10-14，同一台 Mac）：R2 模型连跑三次，结果与已提交 JSON **逐字节相同**；R1 碳进位脚本、静态校核脚本及其结果未改。以上都是作者自查，不是独立测试。
 
 ## 附录 B：引擎事实摘要（详见 `ft02-godot-facts.json` 与 `evidence/godot-source-excerpts.txt`）
 
@@ -978,6 +1170,8 @@ v1.0.1 复跑（2026-10-14，同一台 Mac）：R1、R2 结果与已提交 JSON 
 | 墙钟返回 double 秒 | [core/os/time.cpp#L380-L382](https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/core/os/time.cpp#L380-L382) |
 | 单调钟 µs | [core/os/time.cpp#L388-L390](https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/core/os/time.cpp#L388-L390) |
 | 应用恢复、暂停、焦点通知（2014–2017） | [scene/main/node.h#L502-L505](https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/scene/main/node.h#L502-L505) |
+| （v1.0.2）日志器 `rotate_file`：目标不存在时 `make_dir_recursive(base_dir)`，再以 WRITE 打开 | [core/io/logger.cpp#L144-L171](https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/core/io/logger.cpp#L144-L171) |
+| （v1.0.2）`RotatedFileLogger` 构造时即调用 `rotate_file` | [core/io/logger.cpp#L173-L177](https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/core/io/logger.cpp#L173-L177) |
 
 关键原文摘录（全文见 `evidence/godot-source-excerpts.txt`）：
 - `file_access.h:145`：`static inline bool backup_save = false;`
@@ -987,6 +1181,7 @@ v1.0.1 复跑（2026-10-14，同一台 Mac）：R1、R2 结果与已提交 JSON 
 - `dir_access_windows.cpp:478`：`return (attr & FILE_ATTRIBUTE_REPARSE_POINT);`
 - `time.cpp:380`：`double Time::get_unix_time_from_system() const`；`time.cpp:388`：`uint64_t Time::get_ticks_usec() const`
 - `main.cpp:2261`：`OS::get_singleton()->ensure_user_data_dir();`；`main.cpp:2317`：`GLOBAL_DEF("debug/file_logging/enable_file_logging.pc", true);`
+- （v1.0.2）`logger.cpp:162-168`：`da->make_dir_recursive(base_path.get_base_dir());` … `file = FileAccess::open(base_path, FileAccess::WRITE);`。`logger.cpp:173-177`：构造函数 `RotatedFileLogger(const String &p_base_path, int p_max_files)` 的函数体调用 `rotate_file()`。
 
 对 §11 的含义：Windows 的 `is_link` 对所有 reparse point 都返回真，包括 junction；云盘占位文件是否也算在内属于推断，没有实测。所以它只能当作“不是普通目录或文件”的信号，不能当作“符号链接”的精确判定。§11 已按此处理：根路径上的链接按规范化规则判定，根内遇到就切只读，不跟随。Windows 行为由 FT-11 实测。
 
@@ -997,9 +1192,11 @@ v1.0.1 复跑（2026-10-14，同一台 Mac）：R1、R2 结果与已提交 JSON 
 | 引擎探针原始 stdout / stderr | `docs/ft02/evidence/probe/godot-probe-stdout.txt`、`godot-probe-stderr.txt`（空） | `/tmp/ft02-probe-out2.txt`、`/tmp/ft02-probe-err2.txt` | 含引擎横幅行；其余 9 行与 `ft02-godot-facts.json` 的 `probe.output` 逐行一致 |
 | 探针临时工程配置 | `docs/ft02/evidence/probe/project.godot.txt` | `/tmp/ft02-probe/project.godot` | 改了扩展名，避免被当成子工程；`custom_user_dir_name=FT02ProbeTmp` |
 | 基准原始运行 | `docs/ft02/evidence/bench-run/`（tick / save 的 argv、jsonl、stderr，以及 hashes.txt） | `/tmp/ft02-bench-run/` | tick 10 行、save 3 行，逐行包含在 `ft02-bench-results.json` 中；stderr 都为空 |
-| 默认目录元数据 | `docs/ft02/evidence/default-dir-stat/def-before2.txt`、`def-ft02-after.txt`、`def-ft03prep-after.txt`、`def-ft02v101-after.txt` | `/tmp/uib/` | 命令为 `find "/Users/guoyong/Library/Application Support/EnergyFactoryP4" -exec stat -f "%N\|%z\|%m" {} \; \| LC_ALL=C sort`，递归列出每个子路径的路径、大小、mtime，不读文件内容。共 39 行，四份 sha256 都是 `c6719d91…a252c`，彼此相同 |
-| R1/R2 植入错误探针输出 | `docs/ft02/evidence/mutation-probe-stdout.txt` | 本次运行 | 4 行，每个植入错误各一行 |
-| 源码摘录 | `docs/ft02/evidence/godot-source-excerpts.txt` | 由 `/tmp/gsrc` 生成 | 见上 |
+| 默认目录元数据 | `docs/ft02/evidence/default-dir-stat/def-before2.txt`、`def-ft02-after.txt`、`def-ft03prep-after.txt`、`def-ft02v101-after.txt`、`def-ft02v102-after.txt`（v1.0.2） | `/tmp/uib/`、`/tmp/ft03/` | 命令为 `find "/Users/guoyong/Library/Application Support/EnergyFactoryP4" -exec stat -f "%N\|%z\|%m" {} \; \| LC_ALL=C sort`，递归列出每个子路径的路径、大小、mtime，不读文件内容。共 39 行，五份 sha256 都是 `c6719d91…a252c`，彼此相同。v1.0.2 记录时，本应用默认目录 `EnergyFactoryFormalF1` 不存在 |
+| R1/R2 植入错误探针输出 | `docs/ft02/evidence/mutation-probe-stdout.txt` | 本次运行 | 6 行，每个植入错误各一行（v1.0.2 新增 R2-D 12 处、R2-E 21 处检出） |
+| （v1.0.2）启动前检查 | `docs/ft02/evidence/launch-guard/selftest-stdout.txt`、`engine-demo-stdout.txt` | 本次运行 | 临时路径统一替换为 `$T`。`selftest`：21 个拒绝例、3 个放行对照，`ALL PASS`。`engine-demo`：A1–A3 不加守卫时实际改动了受保护替身目录，B 组加守卫后全部拒绝且替身树无差异，B4 安全对照正常写日志，`ALL PASS` |
+| （v1.0.2）复核反例复跑 | `docs/ft02/evidence/ir-repro/repro_ir02_ir03.py`、`repro-stdout.txt` | 本次运行 | 同一段复核反例，分别跑 v1.0.1 模型（`git show 4f70ca4:…` 取出）与 v1.0.2 模型。IR-02：`15 15 0 HALTED` → `14 15 0 HALTED`；IR-03：`ACCEPTED` → `REJECTED`（`job != next_job - 1; target_t - start_t != credit // 1000`） |
+| 源码摘录 | `docs/ft02/evidence/godot-source-excerpts.txt` | 由 `/tmp/gsrc` 生成 | 见上；v1.0.2 为 11 份文件、19 处引用 |
 
 探针与引擎事实：
 - `JSON.parse_string` 的数字一律为 float：`9007199254740993` 读回为 `9007199254740992.0`。`stringify` 输出整数是精确的。
