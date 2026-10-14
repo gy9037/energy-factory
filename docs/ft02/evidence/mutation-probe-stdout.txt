@@ -1,0 +1,4 @@
+R1_v0.1_carry -> too many failures: counterexample; pm replay; pm replay; pm replay; pm replay
+R2_A_mono_credit_no_detection -> 5 failures: sleep_both_clocks_+9h: ticks 32411 != 28811; sleep both: truncation missing; sleep_wall_only_+9h_mono_paused: ticks 11 != 28811
+R2_B_new_round_keeps_anchor -> 2 failures: bankrupt_left_9h_load_new_round_then_10s: ticks 28800 != 10; new_round_save_fail_retry_after_1h: ticks 28800 != 5
+R2_C_report_before_commit -> 1 failures: report must count committed batches only

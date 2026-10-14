@@ -13,7 +13,7 @@
 | A-02 尺寸契约提案（`status=proposed`） | `research/2026-10-12-A02-art-contract-proposal.md` | `f406a515c048bbadcebb0fe1aee513dfdd2bc609691fc228aa9859eea8cb7d54` |
 | FT-09 美术批次登记 | `research/FT-09-art-batch-register.md` | `a93eb42827608ee0d5e7e200a2d20285d8241e94beed4073f6d9ea28b61511dc` |
 | FT-01 数据 | `research/FT-01-formal-content/v1.0.0/*.json`（以该目录 `SHA256SUMS` 为准） | — |
-| FT-02 技术提案 v0.1（PM 核稿中） | `product/energy-factory-formal-f1/docs/FT-02-technical-proposal.md`，提交 `1aa0638` | — |
+| FT-02 技术提案（v0.1 提交 `1aa0638`；PM 核稿结论“需定点修改”后出 v1.0.1，待独立测试会话复核关键契约） | `product/energy-factory-formal-f1/docs/FT-02-technical-proposal.md` | — |
 
 F1 方案对 FT-03 的定义（第 206 行）是：新档、16×12 首场 mask 与 8×8 购地、至少两个扩建段、真实 3/4 格的旋转/移动/选择、平移/缩放；分辨率和 UI 缩放不能改变占格。交付物必须是**可操作的包**，不能只交数据测试。
 
@@ -89,7 +89,7 @@ F1 方案对 FT-03 的定义（第 206 行）是：新档、16×12 首场 mask �
 | `seq` | 1 | FT-02 §9.2 |
 | `t` | 0 | FT-01 §1 |
 | `round_index` | 待定（FT-02 没写初值，建议 1） | 小项，随 Q-03 一起定 |
-| `wall_consumed_ms` | 创建时刻的墙钟 ms | FT-03 不推进它，见 Q-03 |
+| 时间锚（FT-02 v1.0.1 §3.2、§10.1） | `wall_consumed_ms` = 创建时刻的墙钟，int ms；`catchup=null`；`last_report=null`；`next_job` 初值 FT-02 没写，建议 1 | FT-03 不推进锚；单位是 ms，不是 s；加载时校验 §10.1 不变量。FT-03 档能否被 FT-04 接受，见 Q-03 |
 | `coins_uC` | `"2000000000"`（规范十进制字符串） | 2000 C；K-04 |
 | `rp_uRP` | `"0"` | |
 | `researched` | `["T1-00"]` | |
@@ -107,7 +107,7 @@ F1 方案对 FT-03 的定义（第 206 行）是：新档、16×12 首场 mask �
 | --- | --- |
 | 所有设备 | `level=0`，`paid_C=purchase_C` |
 | G | `life_ms=running_s×1000`，`heat_mH=0`，`status=ok`，`gen_on=true`，`repair=null`，`expired_t=null` |
-| G6 | 另有 `carry_*=0` |
+| G6 | 另有 `carry_heat=0`、`carry_life=0`。两者都是 int，取值 `[0, D)`，`D = 340 340 000`；升级和科技不换算（FT-02 v1.0.1 §5.4，按 PM R1 改写；v0.1 的 `< rated_mE` 已作废） |
 | S | `stock_mE=0` |
 
 ### 3.3 新档检查点
@@ -280,7 +280,7 @@ E1、E2 阶段另有 `new_layout_proofs`：G4、G2、G3 加 C1 使用新地块�
 | K-16/K-17 时间 | 只存字段，不推进（Q-03） | 归 FT-04 |
 | K-18 默认目录 | 新身份、唯一 SaveRoot、验证 argv `--log-file <vdir>/godot.log … ++ --verification-dir=<vdir>`、两个目录做 stat 对比、grep 门禁 | GUI 缓存写入问题（U-17），归 FT-11 |
 | K-19 确定性 | 模型不用 float；占格和枚举不依赖字典顺序 | — |
-| U-08 | 存储按 1 MiB 上限实现，常量单处定义 | 数值等 PM 定 |
+| U-08 | 存储按 1 MiB 上限实现，常量单处定义 | PM 已接受：1 MiB，按完整信封的实际字节在解析前检查（FT-02 v1.0.1 §9.6） |
 | U-13 | FT-03 每条命令后保存 | 周期保存，归 FT-04 |
 | U-18 | **由 FT-03 实测**：导出包是否带上 JSON，留成员清单证据 | — |
 | U-19 | 只移入 quarantine，不清理 | — |
@@ -386,7 +386,7 @@ E1、E2 阶段另有 `new_layout_proofs`：G4、G2、G3 加 C1 使用新地块�
 | Q-08 | 初始视角、夹持边距、是否加“适配视口”档、拖动到边缘是否自动卷动 | 见 §6.2 | PM |
 | Q-09 | UI 缩放是否放大地图格像素；6 px 阈值按哪一层像素计 | 提议：地图只跟地图缩放；阈值按视口逻辑 px | PM |
 | Q-10 | 占位资产的样式与登记；B01 若中途验收，是否在 FT-03 内接入 | — | 统筹 |
-| Q-11 | U-12 旧代码处理（同时决定门禁写法） | FT-02 §13 建议在新主场景就位后一个提交整体删除 | 统筹 |
+| Q-11 | U-12 旧代码处理（同时决定门禁写法） | PM 口径（FT-02 v1.0.1 §13）：新入口不得 preload 旧模型或校验器，旧入口不导出；PM 不授权整体删除。v0.1 的“整体删除”只是备选之一 | 统筹 |
 | Q-12 | `round_index` 初值 | 提议 1 | PM |
 | Q-13 | square4 按 R 改变 `rot` 但占格不变，界面怎样表达 | 显示朝向标记，或等美术分朝向 | PM |
 
