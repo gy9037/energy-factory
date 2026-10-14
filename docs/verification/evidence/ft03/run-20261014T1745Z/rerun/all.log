@@ -1,0 +1,96 @@
+== probes 01:50:17
+{"mode": "probes", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft03-fixrerun-20261015T0200/probes/home", "cwd": "/private/tmp/ft03-fixrerun-20261015T0200/snapshot", "pck": null, "driver": "/private/tmp/ft03-fixrerun-20261015T0200/probes.gd", "wall_s": 0.878}
+stdout_tail: 
+INDEPENDENT_PROBES {"credit_target_mismatch":{"codec_kind":"invalid","world_problems":["catchup keys"]},"fail_closed_content":{"message":"内容校验失败：buildings.json：内容文件哈希不符","save_created":false,"state":"error"},"future_schema_with_fraction":{"build_accepted":false,"codec_error":"存档来自更新版本（schema 2）","codec_kind":"future","notes":["world-2.json：存档来自更新版本（schema 2），原文件已保留"],"quarantined":[],"root_files":["world-1.json","world-2.json"],"state_after_open":"blocked"},"id_narrowing":[{"codec_kind":"valid","id":2147483648,"occupant":2147483648,"placement_reasons":[{"arg":2147483648,"code":"OCCUPIED"}],"self_move_reasons":[],"world_problems":[]},{"codec_kind":"valid","id":4294967296,"occupant":4294967296,"placement_reasons":[{"arg":4294967296,"code":"OCCUPIED"}],"self_move_reasons":[],"world_problems":[]}],"incomplete_catchup":{"catchup":{"start_anchor_ms":0,"start_t":0,"target_t":86400,"trunc_ms":0},"codec_kind":"invalid","world_problems":["catchup keys"]},"quarantine_dir_link":{"link_exit":0,"locked":false,"notes":["存档目录内发现链接（quarantine），不跟随、不移动、不删除，本次只读","world-2.json 无效：信封结构不符","已从上一份存档恢复（world-1）"],"outside_files":[],"state":"readonly"},"root_file_link":{"link_exit":0,"locked":false,"message":"无法创建新档：存档目录内发现链接（world-1.json），不跟随、不移动、不删除，本次只读","state":"blocked","world_seq":null}}
+stderr_tail:    at: get_files_at (core/io/dir_access.cpp:578)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (/private/tmp/ft03-fixrerun-20261015T0200/probes.gd:82)
+exit=0
+== package-probes 01:50:18
+{"mode": "package-probes", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft03-fixrerun-20261015T0200/package-probes/home", "cwd": "/private/tmp/ft03-fixrerun-20261015T0200/package-probes", "pck": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/2253b74/macos/unzipped/Energy Factory Formal Test.app/Contents/Resources/Energy Factory Formal Test.pck", "driver": "/private/tmp/ft03-fixrerun-20261015T0200/probes.gd", "wall_s": 0.539}
+stdout_tail: 
+INDEPENDENT_PROBES {"credit_target_mismatch":{"codec_kind":"invalid","world_problems":["catchup keys"]},"fail_closed_content":{"message":"内容校验失败：buildings.json：内容文件哈希不符","save_created":false,"state":"error"},"future_schema_with_fraction":{"build_accepted":false,"codec_error":"存档来自更新版本（schema 2）","codec_kind":"future","notes":["world-2.json：存档来自更新版本（schema 2），原文件已保留"],"quarantined":[],"root_files":["world-1.json","world-2.json"],"state_after_open":"blocked"},"id_narrowing":[{"codec_kind":"valid","id":2147483648,"occupant":2147483648,"placement_reasons":[{"arg":2147483648,"code":"OCCUPIED"}],"self_move_reasons":[],"world_problems":[]},{"codec_kind":"valid","id":4294967296,"occupant":4294967296,"placement_reasons":[{"arg":4294967296,"code":"OCCUPIED"}],"self_move_reasons":[],"world_problems":[]}],"incomplete_catchup":{"catchup":{"start_anchor_ms":0,"start_t":0,"target_t":86400,"trunc_ms":0},"codec_kind":"invalid","world_problems":["catchup keys"]},"quarantine_dir_link":{"link_exit":0,"locked":false,"notes":["存档目录内发现链接（quarantine），不跟随、不移动、不删除，本次只读","world-2.json 无效：信封结构不符","已从上一份存档恢复（world-1）"],"outside_files":[],"state":"readonly"},"root_file_link":{"link_exit":0,"locked":false,"message":"无法创建新档：存档目录内发现链接（world-1.json），不跟随、不移动、不删除，本次只读","state":"blocked","world_seq":null}}
+stderr_tail:    at: get_files_at (core/io/dir_access.cpp:578)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (/private/tmp/ft03-fixrerun-20261015T0200/probes.gd:82)
+exit=0
+== boundary-source 01:50:18
+Traceback (most recent call last):
+  File "/private/tmp/ft03-fixrerun-20261015T0200/run-rerun.py", line 73, in <module>
+    verdict, info = guard.run(str(G), str(out / 'verification'), guard.default_protected(os.environ), rest, spawn)
+                    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/ft03-fixrerun-20261015T0200/snapshot/docs/ft02/ft02_launch_guard.py", line 163, in run
+    return "SPAWNED", (argv, spawn(argv))
+                             ~~~~~^^^^^^
+  File "/private/tmp/ft03-fixrerun-20261015T0200/run-rerun.py", line 67, in spawn
+    p = subprocess.run(argv, cwd=cwd, env=os.environ.copy(), capture_output=True, timeout=300)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1222, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 2155, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1269, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/.tools/godot-macos/Godot.app/Contents/MacOS/Godot', '--log-file', '/private/tmp/ft03-fixrerun-20261015T0200/boundary-source/verification/godot.log', '--headless', '--path', '/private/tmp/ft03-fixrerun-20261015T0200/snapshot', '--script', '/private/tmp/ft03-fixrerun-20261015T0200/boundaries.gd', '++', '--verification-dir=/private/tmp/ft03-fixrerun-20261015T0200/boundary-source/verification']' timed out after 300 seconds
+exit=1
+== boundary-package 01:55:18
+Traceback (most recent call last):
+  File "/private/tmp/ft03-fixrerun-20261015T0200/run-rerun.py", line 73, in <module>
+    verdict, info = guard.run(str(G), str(out / 'verification'), guard.default_protected(os.environ), rest, spawn)
+                    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/ft03-fixrerun-20261015T0200/snapshot/docs/ft02/ft02_launch_guard.py", line 163, in run
+    return "SPAWNED", (argv, spawn(argv))
+                             ~~~~~^^^^^^
+  File "/private/tmp/ft03-fixrerun-20261015T0200/run-rerun.py", line 67, in spawn
+    p = subprocess.run(argv, cwd=cwd, env=os.environ.copy(), capture_output=True, timeout=300)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1222, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 2155, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1269, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/.tools/godot-macos/Godot.app/Contents/MacOS/Godot', '--log-file', '/private/tmp/ft03-fixrerun-20261015T0200/boundary-package/verification/godot.log', '--headless', '--main-pack', '/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/2253b74/macos/unzipped/Energy Factory Formal Test.app/Contents/Resources/Energy Factory Formal Test.pck', '--script', '/private/tmp/ft03-fixrerun-20261015T0200/boundaries.gd', '++', '--verification-dir=/private/tmp/ft03-fixrerun-20261015T0200/boundary-package/verification', '--boundary-package']' timed out after 300 seconds
+exit=1
+== control/package-probes 02:00:18
+{"mode": "control/package-probes", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft03-fixrerun-20261015T0200/control/package-probes/home", "cwd": "/private/tmp/ft03-fixrerun-20261015T0200/control/package-probes", "pck": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/bda18fe/macos/unzipped/Energy Factory Formal Test.app/Contents/Resources/Energy Factory Formal Test.pck", "driver": "/private/tmp/ft03-fixrerun-20261015T0200/control/probes.gd", "wall_s": 0.607}
+stdout_tail: 
+INDEPENDENT_PROBES {"credit_target_mismatch":{"codec_kind":"valid","world_problems":[]},"fail_closed_content":{"message":"内容校验失败：buildings.json：内容文件哈希不符","save_created":false,"state":"error"},"future_schema_with_fraction":{"build_accepted":true,"codec_error":"数值不是整数：$.new_ratio","codec_kind":"invalid","notes":["world-2.json 无效：数值不是整数：$.new_ratio","已从上一份存档恢复（world-1）","已隔离 world-2.json → /private/tmp/ft03-fixrerun-20261015T0200/control/package-probe-data/future-schema-root/quarantine/world-2.json.q-1792000819648-0"],"quarantined":["world-2.json.q-1792000819648-0"],"root_files":["world-1.json","world-3.json"],"state_after_open":"ready"},"id_narrowing":[{"codec_kind":"valid","id":2147483648,"occupant":-2147483648,"placement_reasons":[{"arg":-2147483648,"code":"OCCUPIED"}],"self_move_reasons":[{"arg":-2147483648,"code":"OCCUPIED"}],"world_problems":[]},{"codec_kind":"valid","id":4294967296,"occupant":0,"placement_reasons":[],"self_move_reasons":[],"world_problems":[]}],"incomplete_catchup":{"catchup":{"start_anchor_ms":0,"start_t":0,"target_t":86400,"trunc_ms":0},"codec_kind":"valid","world_problems":[]},"quarantine_dir_link":{"link_exit":0,"locked":true,"notes":["world-2.json 无效：信封结构不符","已从上一份存档恢复（world-1）","已隔离 world-2.json → /private/tmp/ft03-fixrerun-20261015T0200/control/package-probe-data/quarantine-root/quarantine/world-2.json.q-1792000819630-0"],"outside_files":["world-2.json.q-1792000819630-0"],"state":"ready"},"root_file_link":{"link_exit":0,"locked":true,"message":"已加载存档","state":"ready","world_seq":1}}
+stderr_tail: 
+exit=0
+== control/boundary-package 02:00:19
+{"mode": "control/boundary-package", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft03-fixrerun-20261015T0200/control/boundary-package/home", "cwd": "/private/tmp/ft03-fixrerun-20261015T0200/control/boundary-package", "pck": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/bda18fe/macos/unzipped/Energy Factory Formal Test.app/Contents/Resources/Energy Factory Formal Test.pck", "driver": "/private/tmp/ft03-fixrerun-20261015T0200/control/boundaries.gd", "wall_s": 0.498}
+stdout_tail: 
+INDEPENDENT_BOUNDARIES {"json_int_2pow53":{"ok":true,"v":9007199254740992},"sixteen_digit_generation":{"codec_kind":"valid","files":["world-1.json","world-1000000000000000.json"],"loaded_seq":"1","message":"新档已创建","original_unchanged":true,"seq_hw":"1","session_state":"ready"},"unsafe_t_roundtrip":{"codec_kind":"valid","decode_keys":["kind","world","error"],"decoded_t":"9007199254740992","input_t":"9007199254740993"}}
+stderr_tail: 
+exit=0
+== model-source 02:00:20
+{"mode": "model-source", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft03-fixrerun-20261015T0200/model-source/home", "cwd": "/private/tmp/ft03-fixrerun-20261015T0200/snapshot", "pck": null, "driver": "/private/tmp/ft03-fixrerun-20261015T0200/drivers/ft03_model_runner.gd", "wall_s": 19.609}
+{"checks": 363, "failures": 0, "failed": []}
+stdout_tail: 
+FT03_MODEL checks=363 failures=0 elapsed_ms=18902
+stderr_tail:        [4] start_session (/private/tmp/ft03-fixrerun-20261015T0200/drivers/ft03_model_runner.gd:447)
+       [5] t09 (/private/tmp/ft03-fixrerun-20261015T0200/drivers/ft03_model_runner.gd:576)
+       [6] _initialize (/private/tmp/ft03-fixrerun-20261015T0200/drivers/ft03_model_runner.gd:57)
+exit=0
+== model-package 02:00:40
+{"mode": "model-package", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft03-fixrerun-20261015T0200/model-package/home", "cwd": "/private/tmp/ft03-fixrerun-20261015T0200/model-package", "pck": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/2253b74/macos/unzipped/Energy Factory Formal Test.app/Contents/Resources/Energy Factory Formal Test.pck", "driver": "/private/tmp/ft03-fixrerun-20261015T0200/drivers/ft03_model_runner.gd", "wall_s": 14.479}
+{"checks": 363, "failures": 0, "failed": []}
+stdout_tail: 
+FT03_MODEL checks=363 failures=0 elapsed_ms=13947
+stderr_tail:        [4] start_session (/private/tmp/ft03-fixrerun-20261015T0200/drivers/ft03_model_runner.gd:447)
+       [5] t09 (/private/tmp/ft03-fixrerun-20261015T0200/drivers/ft03_model_runner.gd:576)
+       [6] _initialize (/private/tmp/ft03-fixrerun-20261015T0200/drivers/ft03_model_runner.gd:57)
+exit=0

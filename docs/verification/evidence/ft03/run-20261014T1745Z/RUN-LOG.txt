@@ -1,0 +1,128 @@
+FT-03 独立复核返修（F03-01..06） 运行记录  run-20261014T1745Z
+本文件是实现者的运行记录，不是验收结论。时间为本机 +0800，2026-10-15（目录名用 UTC）。
+复核报告：/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-14-FT03-independent-review.md
+WT = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1，分支 feature/formal-f1-foundation
+G  = WT/.tools/godot-macos/Godot.app/Contents/MacOS/Godot（4.7.2.stable.official.ed1daf0bf，sha256 c7cccbf8…8ccf）
+默认目录检查 = drivers/defstat.sh：对 ~/Library/Application Support/EnergyFactoryP4 只做 find + stat（%N|%z|%m），
+  与基线 /tmp/uib/def-before2.txt（39 行，副本 defstat/baseline-def-before2.txt）cmp；另报告 EnergyFactoryFormalF1 默认目录是否存在。
+  从不打开文件内容。defstat/ 下是每一步前后的原始 stat 输出（路径前缀替换为 <P4>），13 份全部与基线逐字相同，F1 默认目录始终不存在。
+
+== 提交
+dbf92fb20c1afdced93944c108592ade0ad680e6  F03-01..06 产品修复 + runner r01–r06（01:44:56）
+2253b7471f3fe63d89ff5cd160883bb0f3636657  export_presets.cfg 两个预设的 exclude_filter 加 builds/*；ft03_gates.py 同步要求该项
+6fb909c6421e0027ad49d12903b928af303452c7  ft03_model_runner.gd 加 --fixture-dir（只动测试；tests/ 不进包）
+2253b74 → 6fb909c 只改 tests/formal/ft03_model_runner.gd（git diff --stat 1 个文件），产品源、内容、配置与 2253b74 相同。
+
+== 导出
+01:44:10–01:44:42  导出前导入（提交 dbf92fb 之前的工作树），rc 0、0 error；日志未入库；defstat/def-fix-import-*。
+01:45:04–01:45:20  导出 dbf92fb → builds/formal-f1/dbf92fb/（作废，未用于任何复跑）。
+   build/superseded-dbf92fb/pck-members.txt 第 5 行：pck 内混入
+   builds/formal-f1/bda18fe/macos/unzipped/Energy Factory Formal Test.app/Contents/Resources/icon.icns（67500 B）。
+   原因：导出过滤没有排除 builds/，旧包的解包目录里的 icns 被当作资源打进去。修复为 2253b74。
+01:46:43–01:47:07  导出 2253b74 → builds/formal-f1/2253b74/macos/EnergyFactoryFormalF1.zip，并解包到 unzipped/。
+   HOME=/tmp/godot-home G --headless --path WT --export-release macOS <zip>
+   build/export-2253b74.log            0 个 error / warning
+   build/zip-members-2253b74.txt       7 个成员；zip 60587453 B
+   build/pck-members-2253b74.txt       52 项（build/pck_dir.py 读 pck 目录；name|size|md5）；无 builds/、tests/、docs/、p1–p5、main.gd、save_store、simulation
+   build/pck-diff-2253b74.txt          与 bda18fe 包逐项比较：变化的 .gdc 为 catalog、commands、dec、world、codec、world_store、session、
+                                       field_view、reasons，另有 .godot/uid_cache.bin；新增 econ/flow/tech/tick（FT-04 模型 433e0ab，已在分支上）
+   build/source-json-md5.txt           5 个内容 JSON：2253b74 源文件（git show）与 pck 内逐项大小、md5 相同（build/jsonmd5.py）
+   build/sha256.txt                    新包 zip / pck / 可执行文件，对照包 bda18fe 的三项，以及引擎
+   build/zip-member-sha256.txt         直接从 zip 读出（unzip -p）的 pck 和可执行文件 sha256，与解包副本相同
+   新包：zip  2fc581c68ceb08a46dda65699246da74b9f0389acd6e0c03481d5f571175f7ad
+         pck  d23e200e7e2b24794ba3614d9dec4b85b51feaafc4b35c0df0eef28f116cd27a（175000 B）
+              WT/builds/formal-f1/2253b74/macos/unzipped/Energy Factory Formal Test.app/Contents/Resources/Energy Factory Formal Test.pck
+         可执行文件 aef26c5e6f7db7ea5d7170326f54fddf6439adccfc2480c6829d383821e151fa
+   对照包（复核时的旧包）：bda18fe，zip 1444efde…8bb、pck 2b966b81…964d、可执行文件 d12ff135…b80e，未改动。
+01:48  开发自检（不是证据，日志未入库）：同版本引擎 + --main-pack 跑 model runner，363/0。正式结果见下面 model-package。
+
+== 反例复跑（复跑根 /private/tmp/ft03-fixrerun-20261015T0200，临时产物；入库副本在 rerun/）
+准备：rerun/setup.sh <ROOT>
+  - snapshot/ = git archive 2253b74 的 content、src、tests、docs/ft02 和配置文件，187 个文件（rerun/snapshot-sha256.txt，未入库）；
+  - reviewer-orig/ = 复核会话原驱动 probes.gd、boundaries.gd、run-independent.py 的原样副本（来自 /private/tmp/ft03-independent-7yo2o7bn）；
+  - probes.gd、boundaries.gd（根目录与 control/ 各一份）只把硬编码根路径换成本复跑根，差异见 rerun/diff-*.txt；
+  - drivers/ft03_model_runner.gd = 6fb909c 的 runner（sha256 c034188b…44a8，与 HEAD 相同）；
+  - 各文件 sha256 见 rerun/setup-sha256.txt。
+执行：rerun/run-rerun.py <ROOT> <mode>，rerun/all.sh 依次跑全部模式（rerun/all.log）。
+  每个模式新建 <ROOT>/<mode>/{home,verification}，HOME=home，argv 由 FT-02 v1.0.2 预启动守卫
+  （snapshot/docs/ft02/ft02_launch_guard.py 的 run()）生成，原样存于 <mode>/argv.json；结果 run.json、stdout/stderr、verification/godot.log。
+  模式：probes / boundary-source / model-source = 源码快照（--path snapshot）；
+        package-probes / boundary-package / model-package = 新 pck（同版本引擎 + --main-pack）；
+        control/package-probes / control/boundary-package = 旧 bda18fe pck，驱动同上（对照）。
+  model-package 加 ++ --fixture-dir=<ROOT>/snapshot/tests/formal/fixtures（tests/ 不在包内）。
+
+开始      模式                         exit  结果
+01:50:17  probes                       0     见下表“新”列
+01:50:18  package-probes               0     与 probes 结果相同（只有路径不同）
+01:50:18  boundary-source（第 1 次）    超时  300 s 后被 run-rerun.py 的 timeout 结束，见下
+01:55:18  boundary-package（第 1 次）   超时  同上
+02:00:18  control/package-probes       0     复现复核结果（见下）
+02:00:19  control/boundary-package     0     复现复核结果
+02:00:20  model-source                 0     FT03_MODEL checks=363 failures=0
+02:00:40  model-package                0     FT03_MODEL checks=363 failures=0
+  第 1 次 boundary 超时的原因：复核原驱动 boundaries.gd 第 22 行 decoded.get("world",{}).get("t") 假定 world 非 null。
+    修复后的 codec 拒绝 t = 2^53+1，返回 world = null（codec 的通常拒绝形状），该行报
+    "Nonexistent function 'get' in base 'Nil'"，_initialize 在 quit() 之前中止，Godot 空转到超时。
+    第 1 次的 argv 与 godot.log 保留为 rerun/attempt1-boundary-*，驱动保留为 rerun/boundaries-v1.gd。
+  02:01 rerun/fix-boundaries.sh：只把这一个表达式改成 null 安全
+    (decoded.get("world") if decoded.get("world") != null else {}).get("t")，其余不变（rerun/diff-boundaries-v2.gd.txt）。
+    对照组 control/boundaries.gd 未改（旧 codec 不返回 null world）。
+02:01:42  boundary-source（v2）        0     rerun/all2.log
+02:01:44  boundary-package（v2）       0     与 boundary-source 结果逐字节相同
+02:01  rerun/cmp_control.py → rerun/cmp-control.txt：control/package-probe-results.json、control/boundary-package/result.json
+       与复核会话自己的 package-probe-results.json、boundary-package/result.json 比较（路径与隔离文件名中的毫秒戳归一化），两项 SAME。
+       即本复跑的驱动和夹具在旧包上得到与复核完全相同的失败结果。
+
+反例         旧包（control，= 复核结果）                                   新（源码快照 = 新 pck）
+root_file_link  ready，locked=true，“已加载存档”，world_seq 1（经链接读入根外档）   blocked，locked=false，“无法创建新档：存档目录内发现链接（world-1.json），不跟随、不移动、不删除，本次只读”，world_seq null
+quarantine_dir_link  ready，locked=true，坏 world-2 被移到根外（outside_files 1 个）    readonly，locked=false，outside_files=[]，提示“存档目录内发现链接（quarantine）…本次只读”
+future_schema_with_fraction  invalid“数值不是整数：$.new_ratio”，隔离 world-2，ready，  codec future“存档来自更新版本（schema 2）”，state blocked，build_accepted=false，
+                     建造成功并写出 world-3                                       quarantined=[]，根内仍只有 world-1、world-2，提示“原文件已保留”
+incomplete_catchup   valid                                                         invalid，world_problems ["catchup keys"]
+credit_target_mismatch  valid                                                      invalid，["catchup keys"]（复核夹具用了 rep_coins 键名，先在键集合一条被拒；
+                                                                                    同一关系反例换成本版键名后在 runner r02 中按 target_t − start_t != credit_ms // 1000 被拒）
+id_narrowing 2^31    occupant -2147483648，自身移动误报 OCCUPIED                    occupant 2147483648（原值），OCCUPIED 报原 id，自身移动 []
+id_narrowing 2^32    occupant 0，已有占格当空地                                     occupant 4294967296，OCCUPIED 报原 id，自身移动 []
+fail_closed_content  error，未建存档目录                                            相同（未回退）
+json_int(2^53)       ok=true                                                        ok=false
+unsafe_t 2^53+1      valid，t 被舍入为 9007199254740992                              invalid，world null
+16 位 seq 代         “新档已创建”，seq_hw 1，另写 world-1                             “已加载存档”，loaded_seq = seq_hw = 1000000000000000，原文件不变，没有新建 world-1
+stderr：probes 在新代码下有一条引擎 ERROR（probes.gd:82 对不存在的 quarantine 目录调 get_files_at），因为新代码没有隔离任何文件；
+  model runner 的唯一 ERROR 是 t09 故意写入 "not json" 触发的解析报错。
+
+== 导出模板可执行文件本身（无输入，--headless --quit-after 120，经守卫，新 HOME，cwd = 运行目录）
+rerun/run-bin.py <ROOT> <mode>；种子 world-1 / world-2 取自 probes 运行时 codec 写出的同一字节；rerun/bin.log。
+before.txt / after.txt 是验证目录和根外目录的 lstat 列表（名称、类型、大小、sha256、链接目标）。
+可执行文件只输出引擎版本行（stdout.log、godot.log），会话状态不打印；这里只用文件系统前后对比作证据，状态的正面证据是上面同一 pck 的 probes。
+开始      模式               可执行文件     exit  结果
+02:03:45  bin-new            新 aef26c5e   0     验证目录新建 world-1.json（2057 B）
+02:03:50  bin-qlink          新            0     quarantine → 根外 outside-q 的链接保留；world-2（"{}"）仍在根内未动；outside-q 为空；world-1 未改写
+02:03:52  bin-future         新            0     schema 2 的 world-2 原地保留，没有 quarantine/，没有新代；world-1 未改写
+02:03:53  control/bin-qlink  旧 d12ff135   0     world-2 被移到根外：outside-q/world-2.json.q-1792001034641-0（复现 F03-01）
+02:03:55  control/bin-future 旧            0     world-2 被隔离到 quarantine/world-2.json.q-1792001036215-0（复现 F03-03）
+完整列表见 rerun/lstat-listing.txt（含三个 probe-data 夹具目录与各隔离 HOME）。各隔离 HOME 下只有引擎建的空目录
+Library/Application Support/EnergyFactoryFormalF1，没有文件（与上一轮 §4 观察相同，归 FT-11）。
+model runner 两次运行的 scratch 列表见 rerun/lstat-listing-model-scratch.txt。
+入库时不复制任何链接（rsync --no-links）；snapshot/、scratch/、probe-data/、空 home/ 只留列表（drivers/assemble.sh）。
+
+== 源码测试（HEAD 6fb909c，HOME=/tmp/godot-home，02:06:43–02:07:22，drivers/final-tests.sh）
+tests/head.txt            HEAD、产品/测试路径的 git status（干净）、引擎 sha256、起止时间
+tests/import.log          G --headless --path WT --import                                         rc 0，0 个 error
+tests/model.{log,json}    ft03_model_runner.gd ++ --scratch=/tmp/ft03fix/final/model --out=…      FT03_MODEL checks=363 failures=0
+                          （T-00..T-09 共 247 项，与上一轮相同；新增 F03-01 29、F03-02 47、F03-03 9、F03-04 7、F03-05 15、F03-06 9 项）
+                          唯一的 ERROR 行是 t09 故意写入 "not json"（ft03_model_runner.gd:575）触发的引擎解析报错
+tests/ui.{log,json}       ft03_ui_runner.gd                                                       FT03_UI checks=188 failures=0（合成事件，R-18）
+tests/ft04.{log,json}     ft04_model_runner.gd                                                    FT04_MODEL checks=171 failures=0
+tests/gates.log           python3 -B tests/formal/ft03_gates.py（cwd=WT）                          FT03_GATES files=22 presets=2 failures=0
+tests/rc.txt              5 个 rc 都是 0
+tests/defstat-before/after.txt  P4 SAME 39 行，F1 absent
+
+== 未入库 / 说明
+- 上一轮证据目录 run-20261014T1442Z 下的 36 个 *.png.import（10-15 00:37:58）和 drivers/ft03_win.gd.uid（00:37:57）：
+  时间与本人 FT-04 回归脚本 /tmp/ft04/regress.sh（00:37 写成，第一步就是对 WT 的 --import）吻合，判断由该次导入生成，不是复核会话。
+  同目录另一个 drivers/ft03_t2_probe.gd.uid 的出生时间是 10-14 22:59:08，与本人 S10 对 HEAD bda18fe 的导入
+  （run-20261014T1442Z/tests/import-s10-bda18fe.log，22:59）吻合，也是本人导入生成。复核报告所说“2 个驱动 .uid”即这两个。
+  *.png.import 被 .gitignore 第 5 行忽略；.uid 按惯例不提交。均未提交，也不在任何索引中。
+- 本目录的 .gd 副本（rerun/ 下）在下次导入时会得到 .uid，同样不提交。
+- 在本目录内执行 shasum -a 256 -c INDEX-SHA256SUMS.txt 可核对全部入库文件（索引不含自身）。
+  索引由 drivers/index.py 生成（遇到链接即拒绝；按字节序排序）。

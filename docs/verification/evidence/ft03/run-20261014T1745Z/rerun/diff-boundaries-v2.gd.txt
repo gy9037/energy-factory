@@ -1,0 +1,8 @@
+13c13
+< 	var root := "/private/tmp/ft03-independent-7yo2o7bn/".path_join(label)
+---
+> 	var root := "/private/tmp/ft03-fixrerun-20261015T0200/".path_join(label)
+22c22
+< 	report["unsafe_t_roundtrip"] = {"input_t":str(w["t"]),"codec_kind":decoded["kind"],"decoded_t":str(decoded.get("world",{}).get("t")),"decode_keys":Array(decoded.keys())}
+---
+> 	report["unsafe_t_roundtrip"] = {"input_t":str(w["t"]),"codec_kind":decoded["kind"],"decoded_t":str((decoded.get("world") if decoded.get("world") != null else {}).get("t")),"decode_keys":Array(decoded.keys())}

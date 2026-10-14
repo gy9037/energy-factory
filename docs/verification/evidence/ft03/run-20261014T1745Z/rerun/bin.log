@@ -1,0 +1,89 @@
+== bin-new 02:03:45
+{"mode": "bin-new", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft03-fixrerun-20261015T0200/bin-new/home", "cwd": "/private/tmp/ft03-fixrerun-20261015T0200/bin-new", "binary": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/2253b74/macos/unzipped/Energy Factory Formal Test.app/Contents/MacOS/Energy Factory Formal Test", "binary_sha256": "aef26c5e6f7db7ea5d7170326f54fddf6439adccfc2480c6829d383821e151fa", "wall_s": 5.307}
+# before
+## verification
+verification: absent
+## outside-q
+outside-q: absent
+
+# after
+## verification
+godot.log|file|73|6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e
+world-1.json|file|2057|8c42d98e27f6bd5f32a7df9f675acb628f0dc60fc39a84a9fa8026e9e39484c8
+## outside-q
+outside-q: absent
+
+exit=0
+== bin-qlink 02:03:50
+{"mode": "bin-qlink", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft03-fixrerun-20261015T0200/bin-qlink/home", "cwd": "/private/tmp/ft03-fixrerun-20261015T0200/bin-qlink", "binary": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/2253b74/macos/unzipped/Energy Factory Formal Test.app/Contents/MacOS/Energy Factory Formal Test", "binary_sha256": "aef26c5e6f7db7ea5d7170326f54fddf6439adccfc2480c6829d383821e151fa", "wall_s": 1.519}
+# before
+## verification
+quarantine|link|-> /private/tmp/ft03-fixrerun-20261015T0200/bin-qlink/outside-q
+world-1.json|file|2045|ce72ff5e7854a63b63d16285f62ee2b4cf3cfa716e327eee46a6bd9d783ed6d4
+world-2.json|file|2|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+## outside-q
+
+# after
+## verification
+godot.log|file|73|6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e
+quarantine|link|-> /private/tmp/ft03-fixrerun-20261015T0200/bin-qlink/outside-q
+world-1.json|file|2045|ce72ff5e7854a63b63d16285f62ee2b4cf3cfa716e327eee46a6bd9d783ed6d4
+world-2.json|file|2|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+## outside-q
+
+exit=0
+== bin-future 02:03:52
+{"mode": "bin-future", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft03-fixrerun-20261015T0200/bin-future/home", "cwd": "/private/tmp/ft03-fixrerun-20261015T0200/bin-future", "binary": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/2253b74/macos/unzipped/Energy Factory Formal Test.app/Contents/MacOS/Energy Factory Formal Test", "binary_sha256": "aef26c5e6f7db7ea5d7170326f54fddf6439adccfc2480c6829d383821e151fa", "wall_s": 1.415}
+# before
+## verification
+world-1.json|file|2045|ce72ff5e7854a63b63d16285f62ee2b4cf3cfa716e327eee46a6bd9d783ed6d4
+world-2.json|file|2063|8ca099f2af53ef6bebf779d87a2aaef91eb4ec7c1751aa843c5d543007933d7c
+## outside-q
+outside-q: absent
+
+# after
+## verification
+godot.log|file|73|6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e
+world-1.json|file|2045|ce72ff5e7854a63b63d16285f62ee2b4cf3cfa716e327eee46a6bd9d783ed6d4
+world-2.json|file|2063|8ca099f2af53ef6bebf779d87a2aaef91eb4ec7c1751aa843c5d543007933d7c
+## outside-q
+outside-q: absent
+
+exit=0
+== control/bin-qlink 02:03:53
+{"mode": "control/bin-qlink", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft03-fixrerun-20261015T0200/control/bin-qlink/home", "cwd": "/private/tmp/ft03-fixrerun-20261015T0200/control/bin-qlink", "binary": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/bda18fe/macos/unzipped/Energy Factory Formal Test.app/Contents/MacOS/Energy Factory Formal Test", "binary_sha256": "d12ff13511ee16325c0abdfbf1ef32d6a9c651ab157e29bce0c5dbbd63c9b80e", "wall_s": 1.696}
+# before
+## verification
+quarantine|link|-> /private/tmp/ft03-fixrerun-20261015T0200/control/bin-qlink/outside-q
+world-1.json|file|2045|ce72ff5e7854a63b63d16285f62ee2b4cf3cfa716e327eee46a6bd9d783ed6d4
+world-2.json|file|2|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+## outside-q
+
+# after
+## verification
+godot.log|file|73|6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e
+quarantine|link|-> /private/tmp/ft03-fixrerun-20261015T0200/control/bin-qlink/outside-q
+world-1.json|file|2045|ce72ff5e7854a63b63d16285f62ee2b4cf3cfa716e327eee46a6bd9d783ed6d4
+## outside-q
+world-2.json.q-1792001034641-0|file|2|44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+
+exit=0
+== control/bin-future 02:03:55
+{"mode": "control/bin-future", "verdict": "SPAWNED", "exit": 0, "HOME": "/private/tmp/ft03-fixrerun-20261015T0200/control/bin-future/home", "cwd": "/private/tmp/ft03-fixrerun-20261015T0200/control/bin-future", "binary": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/bda18fe/macos/unzipped/Energy Factory Formal Test.app/Contents/MacOS/Energy Factory Formal Test", "binary_sha256": "d12ff13511ee16325c0abdfbf1ef32d6a9c651ab157e29bce0c5dbbd63c9b80e", "wall_s": 1.428}
+# before
+## verification
+world-1.json|file|2045|ce72ff5e7854a63b63d16285f62ee2b4cf3cfa716e327eee46a6bd9d783ed6d4
+world-2.json|file|2063|8ca099f2af53ef6bebf779d87a2aaef91eb4ec7c1751aa843c5d543007933d7c
+## outside-q
+outside-q: absent
+
+# after
+## verification
+godot.log|file|73|6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e
+quarantine/world-2.json.q-1792001036215-0|file|2063|8ca099f2af53ef6bebf779d87a2aaef91eb4ec7c1751aa843c5d543007933d7c
+quarantine|dir
+world-1.json|file|2045|ce72ff5e7854a63b63d16285f62ee2b4cf3cfa716e327eee46a6bd9d783ed6d4
+## outside-q
+outside-q: absent
+
+exit=0
