@@ -1,0 +1,108 @@
+{
+  "checks": 20,
+  "failures": 13,
+  "input": "controlled-clock Session fixtures, real main UI; rendered screenshots when windowed",
+  "results": [
+    {
+      "detail": "",
+      "name": "fixture legal sale",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture committed sale",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "IR01 operating time visible",
+      "ok": false
+    },
+    {
+      "detail": "",
+      "name": "IR01 actual field flow visible",
+      "ok": false
+    },
+    {
+      "detail": "格锚 E3 · 朝向 r0 ↑\n占格 4 格：E3 F3 E4 F4\n等级 L0 · 已付 120 C",
+      "name": "IR01 network real input/capacity #3",
+      "ok": false
+    },
+    {
+      "detail": "格锚 G3 · 朝向 r0 ↑\n占格 2 格：G3 G4\n等级 L0 · 已付 80 C",
+      "name": "IR01 network real input/capacity #4",
+      "ok": false
+    },
+    {
+      "detail": "格锚 H3 · 朝向 r0 ↑\n占格 4 格：H3 I3 H4 I4\n等级 L0 · 已付 120 C",
+      "name": "IR01 network real input/capacity #5",
+      "ok": false
+    },
+    {
+      "detail": "格锚 E6 · 朝向 r0 ↑\n占格 3 格：E6 E7 E8\n等级 L0 · 已付 80 C",
+      "name": "IR01 network real input/capacity #6",
+      "ok": false
+    },
+    {
+      "detail": "",
+      "name": "fixture legal repair61",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture committed repair61",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "IR02 >=60s card visible",
+      "ok": false
+    },
+    {
+      "detail": "",
+      "name": "IR02 repair count visible",
+      "ok": false
+    },
+    {
+      "detail": "",
+      "name": "IR02 exact net money visible",
+      "ok": false
+    },
+    {
+      "detail": "",
+      "name": "IR02 long card survives short recovery",
+      "ok": false
+    },
+    {
+      "detail": "",
+      "name": "IR02 complete recovery includes 62 seconds",
+      "ok": false
+    },
+    {
+      "detail": "",
+      "name": "fixture legal short59",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture committed short59",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "IR02 <60s does not pop",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "IR02 short result can be opened",
+      "ok": false
+    },
+    {
+      "detail": "",
+      "name": "IR02 short result available on request",
+      "ok": false
+    }
+  ],
+  "runner": "m1_feedback_runner.gd"
+}

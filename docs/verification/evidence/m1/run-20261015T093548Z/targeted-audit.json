@@ -1,0 +1,152 @@
+{
+  "source_sha": "6a6f80cae25718f98b62129d63d291f6197421d8",
+  "nonpresentation_product_inputs_unchanged": true,
+  "static_gate": {
+    "exit": 0,
+    "stdout": "FT03_GATES files=27 presets=2 failures=0\n",
+    "stderr": ""
+  },
+  "old_zip_sha256": "f575c994971d20022d048929f1fd38ebcc869dc1e222c975d8d80fc46ddbf3e7",
+  "default_comparisons": [
+    {
+      "file": "package/protected-attemptaffected-session-default-comparison.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-attemptfixed-feedback-pack-default-comparison.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-attemptgreen1-feedback-default-comparison.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-attemptmatrix1-feedback-default-comparison.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-attemptred-feedback-default-comparison.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-attemptsource-feedback-window-default-comparison.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-export-default-comparison.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-normal-startup-default-comparison.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-real-long-default-comparison.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-real-parse-default-comparison.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-real-seed-default-comparison.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-real-short-default-comparison.json",
+      "pass": true
+    }
+  ],
+  "process_gates": [
+    {
+      "file": "package/protected-attemptaffected-session-process-gate.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-attemptfixed-feedback-pack-process-gate.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-attemptgreen1-feedback-process-gate.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-attemptmatrix1-feedback-process-gate.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-attemptred-feedback-process-gate.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-attemptsource-feedback-window-process-gate.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-export-process-gate.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-real-long-process-gate.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-real-parse-process-gate.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-real-seed-process-gate.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-real-short-process-gate.json",
+      "pass": true
+    },
+    {
+      "file": "package/protected-startup-process-gate.json",
+      "pass": true
+    }
+  ],
+  "real_recovery": {
+    "pids": [
+      73217,
+      76238,
+      76643
+    ],
+    "separate_pids": true,
+    "seed_exit_to_long_start_s": 115.656,
+    "long_exit_to_short_start_s": 15.79,
+    "long": {
+      "bankrupt": 0,
+      "coins_uC": "132000000",
+      "dropped_ticks": 0,
+      "first_aid": 0,
+      "heat_broken": 0,
+      "repairs": 1,
+      "rp_uRP": "0",
+      "ticks": 115,
+      "trunc_ms": 0
+    },
+    "short": {
+      "bankrupt": 0,
+      "coins_uC": "20400000",
+      "dropped_ticks": 0,
+      "first_aid": 0,
+      "heat_broken": 0,
+      "repairs": 0,
+      "rp_uRP": "0",
+      "ticks": 17,
+      "trunc_ms": 0
+    },
+    "clock_overrides": false
+  },
+  "operator_errors": [
+    {
+      "stage": "first export invocation",
+      "issue": "manually mistyped full source SHA; git rejected bad object before engine launch or ZIP creation",
+      "attempted_sha": "6a6f80c369c43b057d105d52b3bff0f573f494a6",
+      "resolution": "read git rev-parse HEAD, reran with actual full SHA"
+    }
+  ],
+  "historical_red_driver": "initial 20-check driver hash/result retained; source was not copied per revision. Final 71-check driver committed at source SHA."
+}

@@ -153,6 +153,7 @@ if MODE == "real-parse":
     launch(MODE,GODOT,["--headless","--check-only","--path",str(ROOT),"--script","tests/formal/m1_recovery_realtime.gd"])
 elif MODE in ("real-seed", "real-long", "real-short"):
     name = PREFIX+MODE
+    (OUT/name).mkdir(parents=True,exist_ok=True)
     driver = ROOT/"tests/formal/m1_recovery_realtime.gd"
     put(name+"-driver.json",{"path":str(driver),"sha256":sha(driver),"product_source_sha":SOURCE})
     launch(MODE,GODOT,["--main-pack",str(APP/"Contents/Resources/Energy Factory Formal Test.pck"),"--script",str(driver)],
