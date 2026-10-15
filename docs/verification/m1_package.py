@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Export and probe the fixed M1 macOS package through the FT02 launch guard.
-Usage: python3 -B docs/verification/m1_package.py RUN_ID export|manifest|probe|startup|parse [--source=FULL_SHA]
+Usage: python3 -B docs/verification/m1_package.py RUN_ID MODE [--source=FULL_SHA] [--attempt=LABEL]
+MODE: export|manifest|probe|startup|parse|feedback|feedback-window|feedback-pack|session|real-parse|real-seed|real-long|real-short|final
+macOS engine processes always deny writes to both default game directories (M1-IR-03).
 Run only in the F1 worktree. A new source SHA gets its own immutable build directory.
 """
 import hashlib
@@ -17,7 +19,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 RUN, MODE = sys.argv[1:3]
-PROTECT_DEFAULTS = "--protect-defaults" in sys.argv[3:]
+PROTECT_DEFAULTS = sys.platform == "darwin"
 PREFIX = "protected-" if PROTECT_DEFAULTS else ""
 ATTEMPT = next((a[10:] for a in sys.argv[3:] if a.startswith("--attempt=")), "")
 assert not ATTEMPT or re.fullmatch(r"[a-z0-9]+", ATTEMPT)
@@ -106,10 +108,10 @@ def spawn(name, argv):
     return p.returncode
 
 
-def launch(name, executable, engine, game=()):
+def launch(name, executable, engine, game=(), save_root=None):
     exclusive()
     name = PREFIX + name
-    status, result = guard.run(str(executable),str(OUT/name/"save"),guard.default_protected(os.environ),
+    status, result = guard.run(str(executable),str(save_root or OUT/name/"save"),guard.default_protected(os.environ),
         engine+["++"]+list(game),lambda argv:spawn(name,argv))
     if status != "SPAWNED" or result[1]:
         raise SystemExit("Launch failed: " + str(result))
@@ -147,7 +149,28 @@ def pck_members(path):
     return {"format":fmt,"engine":engine,"members":members}
 
 
-if MODE == "parse":
+if MODE == "real-parse":
+    launch(MODE,GODOT,["--headless","--check-only","--path",str(ROOT),"--script","tests/formal/m1_recovery_realtime.gd"])
+elif MODE in ("real-seed", "real-long", "real-short"):
+    name = PREFIX+MODE
+    driver = ROOT/"tests/formal/m1_recovery_realtime.gd"
+    put(name+"-driver.json",{"path":str(driver),"sha256":sha(driver),"product_source_sha":SOURCE})
+    launch(MODE,GODOT,["--main-pack",str(APP/"Contents/Resources/Energy Factory Formal Test.pck"),"--script",str(driver)],
+        ["--recovery-mode="+MODE.removeprefix("real-"),"--out="+str(OUT/name/"result.json"),"--screens="+str(OUT/name/"screens")],
+        save_root=OUT/"real-recovery/save")
+    result = json.loads((OUT/name/"result.json").read_text())
+    assert result["failures"] == 0
+elif MODE in ("feedback", "feedback-window", "feedback-pack", "session"):
+    name = PREFIX+MODE
+    driver = ROOT/("tests/formal/ft04_session_runner.gd" if MODE == "session" else "tests/formal/m1_feedback_runner.gd")
+    put(name+"-driver.json",{"path":str(driver),"sha256":sha(driver)})
+    engine = ["--headless"] if MODE in ("feedback", "session") else []
+    engine += (["--main-pack",str(APP/"Contents/Resources/Energy Factory Formal Test.pck")] if MODE == "feedback-pack" else ["--path",str(ROOT)])
+    engine += ["--script",str(driver)]
+    launch(MODE,GODOT,engine,["--scratch="+str(OUT/name/"scratch"),"--out="+str(OUT/name/"result.json"),"--screens="+str(OUT/name/"screens")])
+    result = json.loads((OUT/name/"result.json").read_text())
+    assert result["failures"] == 0
+elif MODE == "parse":
     launch("probe-parse",GODOT,["--headless","--check-only","--path",str(ROOT),"--script","tests/formal/m1_package_probe.gd"])
 elif MODE in ("export", "manifest"):
     if MODE == "export":

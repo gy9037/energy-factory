@@ -19,6 +19,8 @@ const BuildMenu = preload("res://src/formal/ui/build_menu.gd")
 const SelectionPanel = preload("res://src/formal/ui/selection_panel.gd")
 const ExpansionDialog = preload("res://src/formal/ui/expansion_dialog.gd")
 const Reasons = preload("res://src/formal/ui/reasons.gd")
+const Feedback = preload("res://src/formal/ui/operating_feedback.gd")
+const RecoveryResults = preload("res://src/formal/ui/recovery_results.gd")
 
 const UI_SCALES := [100, 125, 150]
 const ROT_MARK := ["↑", "→", "↓", "←"]
@@ -52,6 +54,11 @@ var top_coins: Label
 var top_land: Label
 var top_tech: Label
 var top_rp: Label
+var operating_time: Label
+var operating_feedback: Label
+var recovery_btn: Button
+var recovery_results
+var recovery_records: Array = []
 var prio_btn: Button
 var research_btn: MenuButton
 ## Node ids of the research popup items, by item id.
@@ -103,9 +110,17 @@ func _process(dt: float) -> void:
 	session.frame()
 	if session.state == "recovering":
 		_refresh_save()
-	if session.report_new:
-		session.report_new = false
-		notice = _report_text(session.world["last_report"])
+	# Consume complete recovery episodes, not only world.last_report (the final short tail job).
+	session.report_new = false
+	for records in session.take_recoveries():
+		if recovery_results.visible:
+			recovery_records.append_array(records)
+		else:
+			recovery_records = records.duplicate(true)
+		var total := Feedback.totals(recovery_records)
+		notice = "离线经营结果已保存：有效 %d 秒，维修完成 %d 次，热坏 %d 台；可查看“离线结果”" % [total["ticks"],total["repairs"],total["heat_broken"]]
+		if total["ticks"] >= 60 or recovery_results.visible:
+			_open_recovery_results()
 		_refresh()
 
 
@@ -116,10 +131,12 @@ func _notification(what: int) -> void:
 
 
 func _report_text(lr: Dictionary) -> String:
-	var s := "离线补算 %d 秒：金币 %s C，科研点 %s RP" % [lr["ticks"], _signed(lr["coins_uC"]), _signed(lr["rp_uRP"])]
-	if lr["trunc_ms"] > 0:
-		s += "；超出离线上限的 %d 秒未计入" % (lr["trunc_ms"] / 1000)
-	return s
+	return "\n".join(Feedback.report_lines([lr]))
+
+
+func _open_recovery_results() -> void:
+	if not recovery_records.is_empty():
+		recovery_results.show_report(Feedback.report_lines(recovery_records))
 
 
 ## Signed whole units of a canonical µ-amount, rounded toward zero ("+12", "-3", "0").
@@ -216,6 +233,8 @@ func _build_ui() -> void:
 	top_rp = _label(th, "")
 	top_rp.name = "RP"
 	top_tech = _label(th, "")
+	operating_time = _label(th, "")
+	operating_time.name = "OperatingTime"
 	prio_btn = Button.new()
 	prio_btn.name = "Priority"
 	prio_btn.focus_mode = Control.FOCUS_NONE
@@ -239,6 +258,16 @@ func _build_ui() -> void:
 	th.add_child(round_btn)
 	top_save = _label(th, "")
 	top_save.name = "SaveState"
+	recovery_btn = Button.new()
+	recovery_btn.name = "RecoveryHistory"
+	recovery_btn.text = "离线结果…"
+	recovery_btn.focus_mode = Control.FOCUS_NONE
+	recovery_btn.pressed.connect(_open_recovery_results)
+	th.add_child(recovery_btn)
+	operating_feedback = Label.new()
+	operating_feedback.name = "OperatingFeedback"
+	operating_feedback.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	root.add_child(operating_feedback)
 	# Save-fault bar (K-15): shown while halted; every command is refused until retry succeeds.
 	halt_bar = PanelContainer.new()
 	halt_bar.name = "HaltBar"
@@ -320,6 +349,10 @@ func _build_ui() -> void:
 	confirm = ConfirmDialog.new()
 	confirm.name = "ConfirmDialog"
 	add_child(confirm)
+	recovery_results = RecoveryResults.new()
+	recovery_results.name = "RecoveryResults"
+	add_child(recovery_results)
+	recovery_results.closed.connect(func(): view.grab_focus())
 	input = MapInput.new(self)
 	view.input = input
 	view.hover_changed.connect(func(_c): _refresh_status())
@@ -414,9 +447,15 @@ func _refresh() -> void:
 		blocked_label.text += "\n" + "\n".join(PackedStringArray(session.notes))
 	blocked_retry.visible = st == "halted"
 	_refresh_save()
+	recovery_btn.disabled = recovery_records.is_empty()
+	operating_feedback.visible = has_world
 	round_btn.visible = has_world
 	if has_world:
 		var w: Dictionary = session.world
+		var step: Dictionary = session.last_step
+		var perf := Feedback.field(step,fid) if step.get("t",-2)+1 == w["t"] else {}
+		operating_time.text = Feedback.clock(step["t"] if not perf.is_empty() else w["t"],session.eco)
+		operating_feedback.text = Feedback.summary(perf,step["t"]) if not perf.is_empty() else "本场实绩：暂无当前状态下的已结算秒，下一经营秒更新"
 		top_coins.text = "金币 %d C" % Dec.coins_floor_C(World.coins_uC(w))
 		top_rp.text = "科研点 %d RP" % (Dec.parse(w["rp_uRP"])["v"] / 1000000)
 		top_land.text = "%s 可建 %d 格" % [cat.fields[fid]["name"], World.land_cells(cat, w, fid)]
@@ -561,6 +600,14 @@ func _refresh_panel() -> void:
 			g = _gen_info(w, d, kd, lines, dbad, warn)
 		if kd["role"] == "storage":
 			lines.append("库存 %d mE" % d["stock_mE"])
+		if kd["role"] == "network":
+			var step: Dictionary = session.last_step
+			var perf := Feedback.field(step,fid) if step.get("t",-2)+1 == w["t"] else {}
+			var cap: int = session.eco.rates(w["researched"])["kind"][d["kind"]][d["level"]]["thr"]
+			if perf.is_empty():
+				lines.append("单座额定容量 %s E/s；本场网段实绩待下一经营秒" % Feedback.amount(cap))
+			else:
+				lines.append_array(Feedback.network(perf,session.eco.stage[d["kind"]],cap,step["t"]))
 		var h := "按住 350 ms 并拖动 6 px 移动；或按 M 用方向键移动" if editable() else "当前不能修改"
 		panel.show_info("#%d %s %s" % [d["id"], d["kind"], kd["name"]], lines, dbad, h, editable(), true, warn)
 		panel.show_gen(g)
@@ -860,10 +907,11 @@ func _on_takeover() -> void:
 func _unhandled_key_input(ev: InputEvent) -> void:
 	if not ev is InputEventKey:
 		return
-	if dialog.visible or confirm.visible:
+	if dialog.visible or confirm.visible or recovery_results.visible:
 		if ev.pressed and ev.keycode == KEY_ESCAPE:
 			dialog.close()
 			confirm.close()
+			recovery_results.close()
 			get_viewport().set_input_as_handled()
 		return
 	if session != null and not session.world.is_empty() and input.key(ev.keycode, ev.pressed, ev.echo):

@@ -56,6 +56,14 @@ var budget_us := 8000
 var resume_hint := false
 ## true after a catch-up job finished with a report the UI has not shown yet.
 var report_new := false
+## Presentation only; never saved or used by Tick. A step is exposed only with its published world.
+var last_step: Dictionary = {}
+var _saving_step: Dictionary = {}
+var _batch_step: Dictionary = {}
+## Completed, committed jobs from one recovery episode. Keep all jobs until ONLINE, so a short
+## tail job cannot replace the long recovery result. This does not change persisted last_report.
+var _recovery_reports: Array = []
+var _completed_recoveries: Array = []
 var _mono_last := 0
 var _wall_last := 0
 var _acc_us := 0
@@ -71,6 +79,11 @@ func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -
 	_batch = {}
 	resume_hint = false
 	report_new = false
+	last_step = {}
+	_saving_step = {}
+	_batch_step = {}
+	_recovery_reports = []
+	_completed_recoveries = []
 	var lr: Dictionary = Catalog.load_dir(content_dir)
 	if not lr["ok"]:
 		# Fail closed before the save root is even resolved.
@@ -196,6 +209,8 @@ func _fault(msg: String) -> void:
 	pending = {}
 	pending_new_round = false
 	_batch = {}
+	_saving_step = {}
+	_batch_step = {}
 	_to("halted", msg)
 
 
@@ -205,6 +220,8 @@ func _published(c: Dictionary) -> void:
 	world = c["world"]
 	last_saved_seq = c["seq"]
 	ckpt_t = world["t"]
+	last_step = _saving_step.duplicate(true) if _saving_step.get("t", -2) + 1 == world["t"] else {}
+	_saving_step = {}
 
 
 ## Commits candidate w (FT-02 §9.5) and returns the store result. Success: w becomes memory and the
@@ -227,6 +244,7 @@ func _save(w: Dictionary) -> Dictionary:
 		return c
 	if world.get("catchup") != null and w["catchup"] == null:
 		report_new = true
+		_recovery_reports.append(c["world"]["last_report"].duplicate(true))
 	_published(c)
 	if store.ro_reason != "":
 		_to("readonly", "已保存（第 %d 代）；只读：%s" % [c["seq"], store.ro_reason])
@@ -275,6 +293,7 @@ func retry() -> Dictionary:
 func new_round() -> Dictionary:
 	if state != "ready" and state != "bankrupt":
 		return {"ok": false, "reasons": [_refusal()]}
+	_saving_step = {}
 	var cand: Dictionary = Commands.new_round(cat, world, wall_clock.call())["world"]
 	var bad := World.validate(cat, cand)
 	if not bad.is_empty():
@@ -323,6 +342,9 @@ func _recover(deadline_us: int) -> void:
 			_mono_last = mono_clock.call()
 			_wall_last = now
 			_acc_us = 0
+			if not _recovery_reports.is_empty():
+				_completed_recoveries.append(_recovery_reports)
+				_recovery_reports = []
 			_to("ready", message)
 			return
 		_c0(now, gap, credit)
@@ -355,6 +377,7 @@ func _batch_run(deadline_us: int) -> bool:
 		if not r["ok"]:
 			_fault("内部校验失败：" + str(r["errors"][0]))
 			return false
+		_batch_step = r
 		_batch["wall_consumed_ms"] = int(_batch["wall_consumed_ms"]) + 1000
 		_count(_batch_rep, r)
 		if int(_batch["t"]) < _batch_stop and Time.get_ticks_usec() >= deadline_us:
@@ -374,6 +397,7 @@ func _batch_run(deadline_us: int) -> bool:
 			"rp_uRP": j["rep_rp_uRP"], "repairs": j["rep_repairs"], "first_aid": j["rep_first_aid"],
 			"heat_broken": j["rep_heat_broken"]}
 		b["catchup"] = null
+	_saving_step = _batch_step
 	if not _save_checked(b):
 		return false
 	changed.emit()
@@ -442,10 +466,19 @@ func _online_tick() -> void:
 		return
 	if c["t"] - ckpt_t < SAVE_EVERY and r["repaired"].is_empty() and r["expired"].is_empty():
 		world = c
+		last_step = r
 		changed.emit()
 		return
+	_saving_step = r
 	if _save_checked(c):
 		_to("ready", "已保存（第 %d 代）" % last_saved_seq)
+
+
+## Drain presentation notifications; acknowledgement never changes world, money or time.
+func take_recoveries() -> Array:
+	var ready := _completed_recoveries
+	_completed_recoveries = []
+	return ready
 
 
 ## Catch-up progress for display: committed ticks of the running job, its total, and the ticks
