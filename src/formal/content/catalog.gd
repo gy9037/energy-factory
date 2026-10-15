@@ -18,6 +18,9 @@ const FILE_SHA := {
 }
 const CATALOG_SHA := "87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409"
 const TERRAIN := ["~", "^", "t"]
+## Generator repair (FT-01 §4, FT-02 §2): fee = ceil(base × {1, 6/5, 3/2}[level]) whole C.
+const MAINT_KEYS := ["normal_C_L0", "thermal_C_L0", "normal_duration_s", "thermal_duration_s"]
+const MAINT_FACTORS := ["1", "1.20", "1.50"]
 
 var catalog_sha256 := ""
 var kind_order: Array = []      # 22 ids in JSON order
@@ -90,7 +93,8 @@ func _build(data: Dictionary) -> String:
 		var sizes: Array = []
 		for s in four:
 			sizes.append(Shapes.bbox(s))
-		var life = b["maintenance"].get("life_running_s")  # null for non-generators
+		var m: Dictionary = b["maintenance"]
+		var life = m.get("life_running_s")  # null for non-generators
 		if life == null:
 			life = 0
 		kinds[b["id"]] = {
@@ -99,9 +103,16 @@ func _build(data: Dictionary) -> String:
 			"cells": four, "size": sizes,
 			"life_running_s": _i(life, b["id"] + " life"),
 		}
+		for k in MAINT_KEYS:
+			kinds[b["id"]][k] = _i(m[k], b["id"] + " " + k)
+		if b["role"] == "generator" and (kinds[b["id"]]["normal_C_L0"] <= 0 or kinds[b["id"]]["thermal_C_L0"] <= 0 \
+				or kinds[b["id"]]["normal_duration_s"] <= 0 or kinds[b["id"]]["thermal_duration_s"] <= 0):
+			return "buildings.json|%s 维修费或时长不是正整数" % b["id"]
 		kind_order.append(b["id"])
 	if kind_order.size() != 22:
 		return "buildings.json|建筑种类数不是 22"
+	if data["buildings.json"]["level_factors"]["maintenance_cost"] != MAINT_FACTORS:
+		return "buildings.json|维修费等级倍率不是 1/1.20/1.50"
 	for f in data["fields.json"]["fields"]:
 		var w := _i(f["width"], f["id"] + " width")
 		var h := _i(f["height"], f["id"] + " height")
@@ -157,6 +168,22 @@ func cells(kind: String, rot: int) -> Array:
 
 func size(kind: String, rot: int) -> Vector2i:
 	return kinds[kind]["size"][rot]
+
+
+## Repair fee in whole C for a generator of `level` (0..2): ceil(base × 1 | 6/5 | 3/2).
+func repair_fee_C(kind: String, level: int, thermal: bool) -> int:
+	var base: int = kinds[kind]["thermal_C_L0" if thermal else "normal_C_L0"]
+	match level:
+		0:
+			return base
+		1:
+			return (base * 6 + 4) / 5
+		_:
+			return (base * 3 + 1) / 2
+
+
+func repair_duration_s(kind: String, thermal: bool) -> int:
+	return kinds[kind]["thermal_duration_s" if thermal else "normal_duration_s"]
 
 
 ## Zone char at (x,y) or "" if outside the field.

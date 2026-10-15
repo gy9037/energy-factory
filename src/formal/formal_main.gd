@@ -1,14 +1,17 @@
 extends Control
-## FT-03 formal main: the minimal operable shell. Session + field view + build menu + selection
-## panel + expansion dialog + save-fault bar. Implements the MapInput host callbacks (h_*).
-## Placeholder visuals only (not B01 art). Optional ++ --ui-scale=100|125|150 scales the HUD and
-## the header strips only; map cells follow the map zoom only (Q-09 proposal, PM to confirm).
+## Formal main (FT-03 shell + M1): session + field view + build menu + selection panel + expansion
+## dialog + save-fault bar, and for M1 the generator repair / cancel / 暂停发电 controls, heat-risk
+## hints and the manual end of round. Implements the MapInput host callbacks (h_*).
+## Optional ++ --ui-scale=100|125|150 scales the HUD and the header strips only; map cells follow
+## the map zoom only (Q-09 proposal, PM to confirm).
 
 const Session = preload("res://src/formal/session/session.gd")
 const World = preload("res://src/formal/model/world.gd")
 const Commands = preload("res://src/formal/model/commands.gd")
 const Tech = preload("res://src/formal/model/tech.gd")
 const Dec = preload("res://src/formal/model/dec.gd")
+const Thermal = preload("res://src/formal/model/thermal.gd")
+const ConfirmDialog = preload("res://src/formal/ui/confirm_dialog.gd")
 const GridBasis = preload("res://src/formal/ui/grid_basis.gd")
 const MapInput = preload("res://src/formal/ui/map_input.gd")
 const FieldView = preload("res://src/formal/ui/field_view.gd")
@@ -20,6 +23,10 @@ const Reasons = preload("res://src/formal/ui/reasons.gd")
 const UI_SCALES := [100, 125, 150]
 const ROT_MARK := ["↑", "→", "↓", "←"]
 const REPAIR_HINT := "散热连接会变化；维修时间不缩短"
+const STATUS_TEXT := {"ok": "正常", "normal_expired": "寿命耗尽", "heat_broken": "热损坏"}
+const REPAIR_TEXT := {"normal": "普通维修", "thermal": "热修"}
+const OVERHEAT_WARN := "⚠ 超温（高于 100 H）：继续发电，但每秒另扣 10 寿命秒；暂停发电后残热仍超温也照扣；只有相邻散热设施能降温"
+const NO_COOLER_WARN := "⚠ 没有相邻散热设施：运行时热量只升不降，超过 100 H 后每秒另扣 10 寿命秒，寿命耗尽时变为热损坏（热修更贵，修后暂停）"
 
 ## Tests set this to false before adding the node, then call boot() themselves.
 var autostart := true
@@ -36,6 +43,9 @@ var preview: Dictionary = {}
 var preview_reasons: Array = []
 var notice := ""
 var _view_ready := false
+## "" = follow the local clock; "day" / "night" from ++ --theme=.
+var theme_fixed := ""
+var _theme_acc := 0.0
 
 var top_title: Label
 var top_coins: Label
@@ -59,6 +69,11 @@ var view
 var menu
 var panel
 var dialog
+## Heat repair / cancel repair / end of round confirmation, and what it was opened for:
+## {id, status} captured at open time (the repair CAS uses the status the player confirmed).
+var confirm
+var confirm_args: Dictionary = {}
+var round_btn: Button
 var hover_label: Label
 var notice_label: Label
 var blocked_box: CenterContainer
@@ -78,9 +93,13 @@ func _exit_tree() -> void:
 
 
 ## The session clock: catch-up slices while RECOVERING, online ticks while ONLINE (FT-02 §10.3).
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
 	if session == null:
 		return
+	_theme_acc += dt
+	if _theme_acc >= 1.0:
+		_theme_acc = 0.0
+		_apply_theme()
 	session.frame()
 	if session.state == "recovering":
 		_refresh_save()
@@ -117,6 +136,8 @@ func boot(a: PackedStringArray) -> void:
 	args = a
 	var pct := 100
 	var bad_scale := ""
+	var bad_theme := ""
+	theme_fixed = ""
 	for s in a:
 		if s.begins_with("--ui-scale="):
 			var v := s.substr(11)
@@ -124,9 +145,18 @@ func boot(a: PackedStringArray) -> void:
 				pct = int(v)
 			else:
 				bad_scale = v
+		elif s.begins_with("--theme="):
+			var v := s.substr(8)
+			if v in ["day", "night"]:
+				theme_fixed = v
+			else:
+				bad_theme = v
 	set_ui_scale(pct / 100.0)
+	_apply_theme()
 	if bad_scale != "":
 		notice = "忽略无效的 --ui-scale=%s（可用 100/125/150）" % bad_scale
+	if bad_theme != "":
+		notice += ("；" if notice != "" else "") + "忽略无效的 --theme=%s（可用 day/night）" % bad_theme
 	session = Session.new()
 	if session_hook.is_valid():
 		session_hook.call(session)
@@ -137,6 +167,15 @@ func boot(a: PackedStringArray) -> void:
 		notice = "；".join(PackedStringArray(session.notes)) + ("；" + notice if notice != "" else "")
 		_refresh()
 	view.grab_focus()
+
+
+## Map art theme: ++ --theme=day|night fixes it, otherwise the local clock decides (re-checked
+## once a second). Visual only: no model, save or market input reads it.
+func _apply_theme() -> void:
+	var t := theme_fixed
+	if t == "":
+		t = FieldView.theme_for_hour(Time.get_datetime_dict_from_system()["hour"])
+	view.set_art_theme(t)
 
 
 func set_ui_scale(s: float) -> void:
@@ -170,7 +209,7 @@ func _build_ui() -> void:
 	var th := HFlowContainer.new()
 	th.add_theme_constant_override("h_separation", 16)
 	tb.add_child(th)
-	top_title = _label(th, "能源工厂 FT-03（占位图形）")
+	top_title = _label(th, "能源工厂 M1")
 	top_coins = _label(th, "")
 	top_coins.name = "Coins"
 	top_land = _label(th, "")
@@ -193,6 +232,11 @@ func _build_ui() -> void:
 	exp_box = HBoxContainer.new()
 	exp_box.name = "Expansions"
 	th.add_child(exp_box)
+	round_btn = Button.new()
+	round_btn.name = "NewRound"
+	round_btn.focus_mode = Control.FOCUS_NONE
+	round_btn.pressed.connect(_open_new_round)
+	th.add_child(round_btn)
 	top_save = _label(th, "")
 	top_save.name = "SaveState"
 	# Save-fault bar (K-15): shown while halted; every command is refused until retry succeeds.
@@ -273,6 +317,9 @@ func _build_ui() -> void:
 	dialog = ExpansionDialog.new()
 	dialog.name = "ExpansionDialog"
 	add_child(dialog)
+	confirm = ConfirmDialog.new()
+	confirm.name = "ConfirmDialog"
+	add_child(confirm)
 	input = MapInput.new(self)
 	view.input = input
 	view.hover_changed.connect(func(_c): _refresh_status())
@@ -282,6 +329,13 @@ func _build_ui() -> void:
 	panel.clear_requested.connect(func(): h_select(0))
 	dialog.confirmed.connect(_on_buy)
 	dialog.closed.connect(func(): view.grab_focus())
+	panel.repair_requested.connect(_on_repair)
+	panel.cancel_repair_requested.connect(_open_cancel_repair)
+	panel.gen_toggle_requested.connect(_on_gen_toggle)
+	confirm.confirmed.connect(_on_confirm)
+	confirm.closed.connect(func():
+		confirm_args = {}
+		view.grab_focus())
 
 
 static func _label(parent: Node, t: String) -> Label:
@@ -360,6 +414,7 @@ func _refresh() -> void:
 		blocked_label.text += "\n" + "\n".join(PackedStringArray(session.notes))
 	blocked_retry.visible = st == "halted"
 	_refresh_save()
+	round_btn.visible = has_world
 	if has_world:
 		var w: Dictionary = session.world
 		top_coins.text = "金币 %d C" % Dec.coins_floor_C(World.coins_uC(w))
@@ -382,6 +437,10 @@ func _refresh() -> void:
 		menu.refresh(w, editable(), building_kind())
 		if dialog.visible:
 			dialog.set_world(w, Commands.expansion_reasons(cat, w, fid, dialog.eid))
+		round_btn.text = "开始新一轮…" if st == "bankrupt" else "结束本轮…"
+		round_btn.disabled = not (st == "ready" or st == "bankrupt")
+		if confirm.visible:
+			_fill_confirm()
 	_refresh_panel()
 	_refresh_status()
 
@@ -459,10 +518,18 @@ func _refresh_panel() -> void:
 			"价格 %d C（L0）" % kd["purchase_C"],
 			"格锚 %s · 朝向 r%d %s" % [GridBasis.coord(preview["x"], preview["y"]), preview["rot"], ROT_MARK[preview["rot"]]],
 			"占格 %d 格：%s" % [cells.size(), _cells_text(cells)],
-			"可以建造" if bad.is_empty() else "不能建造：",
 		]
+		var warn: PackedStringArray = []
+		if kd["role"] == "generator":
+			# FT-01 §1: the no-C heat risk is shown already while placing.
+			var hr := _heat_rate(preview["kind"], 0)
+			var adj := Commands.adjacent_coolers(cat, w, fid, preview["kind"], preview["x"], preview["y"], preview["rot"])
+			lines.append("运行时每秒最多产热 %s H · %s" % [_h(hr), _cool_text(adj, hr)])
+			if hr > 0 and adj.is_empty():
+				warn.append(NO_COOLER_WARN)
+		lines.append("可以建造" if bad.is_empty() else "不能建造：")
 		panel.show_info("建造 %s %s" % [preview["kind"], kd["name"]], lines, bad,
-			"左键或 Enter 建造（模式保持）；R 旋转；方向键移动格锚；Esc 或“结束建造”退出", false, false)
+			"左键或 Enter 建造（模式保持）；R 旋转；方向键移动格锚；Esc 或“结束建造”退出", false, false, warn)
 		return
 	if (st == input.MOVE_PREVIEW or st == input.KEY_MOVE) and not preview.is_empty():
 		var f: Dictionary = preview["from"]
@@ -487,16 +554,75 @@ func _refresh_panel() -> void:
 			"占格 %d 格：%s" % [cells.size(), _cells_text(cells)],
 			"等级 L%d · 已付 %d C" % [d["level"], d["paid_C"]],
 		]
+		var dbad: PackedStringArray = []
+		var warn: PackedStringArray = []
+		var g := {}
 		if kd["role"] == "generator":
-			lines.append("寿命 %d s · 热 %d mH · 状态 %s" % [d["life_ms"] / 1000, d["heat_mH"], d["status"]])
+			g = _gen_info(w, d, kd, lines, dbad, warn)
 		if kd["role"] == "storage":
 			lines.append("库存 %d mE" % d["stock_mE"])
-		if d.get("repair") != null:
-			lines.append("维修中（%s）：可以移动；%s" % [d["repair"]["kind"], REPAIR_HINT])
 		var h := "按住 350 ms 并拖动 6 px 移动；或按 M 用方向键移动" if editable() else "当前不能修改"
-		panel.show_info("#%d %s %s" % [d["id"], d["kind"], kd["name"]], lines, [], h, editable(), true)
+		panel.show_info("#%d %s %s" % [d["id"], d["kind"], kd["name"]], lines, dbad, h, editable(), true, warn)
+		panel.show_gen(g)
 		return
 	panel.show_info("未选中", ["单击设备选中", "按住拖动：移动设备", "中键或 Space+左键拖动：平移", "滚轮：缩放 75/100/125/150%"], [], "", false, false)
+
+
+## Generator detail (FT-01 §1, §4): status, switch, life, heat, cooling, repair; heat warnings;
+## and the generator button row. Healthy units get a disabled repair button with the reason.
+func _gen_info(w: Dictionary, d: Dictionary, kd: Dictionary, lines: PackedStringArray, bad: PackedStringArray, warn: PackedStringArray) -> Dictionary:
+	var st: String = d["status"]
+	var rep = d["repair"]
+	var hr := _heat_rate(d["kind"], d["level"])
+	var adj := Commands.adjacent_coolers(cat, w, d["field"], d["kind"], d["x"], d["y"], d["rot"])
+	lines.append("状态 %s · 发电开关 %s" % [STATUS_TEXT[st], "开" if d["gen_on"] else "已暂停"])
+	lines.append("寿命 %d / %d 秒 · 温度 %s H（高于 100 H 为超温）" % [d["life_ms"] / 1000, kd["life_running_s"], _h(d["heat_mH"])])
+	lines.append("散热：" + _cool_text(adj, hr))
+	if d["heat_mH"] > Thermal.OVERHEAT_MH:
+		warn.append(OVERHEAT_WARN)
+	if hr > 0 and adj.is_empty():
+		warn.append(NO_COOLER_WARN)
+	var g := {"repair_on": rep == null, "cancel_on": rep != null, "cancel_ok": editable(),
+		"gen_text": "暂停发电" if d["gen_on"] else "恢复发电", "gen_ok": editable()}
+	if rep != null:
+		lines.append("%s中：剩 %d 秒，已付 %d C；可以移动；%s" % [REPAIR_TEXT[rep["kind"]], maxi(0, rep["end_t"] - w["t"]), rep["paid_C"], REPAIR_HINT])
+		if rep["kind"] == "thermal":
+			lines.append("热修完成后暂停发电，需手动恢复；维修不降温")
+		return g
+	var why: Array = Commands.repair_reasons(cat, w, d["id"], st)
+	if st == "ok":
+		g["repair_text"] = "维修"
+		lines.append("维修：" + Reasons.join(cat, why))
+		return g
+	var q := Commands.repair_quote(cat, d)
+	g["repair_text"] = ("热修…（%d C · %d 秒）" if q["kind"] == "thermal" else "维修（%d C · %d 秒）") % [q["fee_C"], q["dur_s"]]
+	g["repair_ok"] = editable() and why.is_empty()
+	lines.append("%s：%d C（L%d），%d 秒；期间不发电，散热继续" % [REPAIR_TEXT[q["kind"]], q["fee_C"], d["level"], q["dur_s"]])
+	for r in why:
+		bad.append("· 不能维修：" + Reasons.text(cat, r))
+	return g
+
+
+## Heat a generator kind adds per running second at full output (mH), current research.
+func _heat_rate(kind: String, level: int) -> int:
+	return session.eco.rates(session.world["researched"])["kind"][kind][level]["heat"]
+
+
+func _cool_text(adj: Array, heat_rate: int) -> String:
+	if adj.is_empty():
+		return "没有相邻散热设施" + ("" if heat_rate > 0 else "（本机不产热）")
+	var ids: PackedStringArray = []
+	for id in adj:
+		ids.append("#%d" % id)
+	return "相邻散热设施 %d 台（%s）" % [adj.size(), " ".join(ids)]
+
+
+## Heat in H from mH, exact ("12", "100.5", "0.125").
+static func _h(mh: int) -> String:
+	var s := "%d" % (mh / 1000)
+	if mh % 1000 != 0:
+		s += (".%03d" % (mh % 1000)).rstrip("0")
+	return s
 
 
 # ------------------------------------------------------------------ UI actions
@@ -535,12 +661,153 @@ func _on_buy(eid: String) -> void:
 
 
 func _on_retry() -> void:
+	var nr: bool = session.pending_new_round
 	var r: Dictionary = session.retry()
 	if r["ok"]:
-		notice = "重试成功，已保存（第 %d 代）" % session.last_saved_seq
+		if nr:
+			notice = "新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [session.world["round_index"], session.last_saved_seq]
+		else:
+			notice = "重试成功，已保存（第 %d 代）" % session.last_saved_seq
 	else:
 		notice = "重试未成功：" + Reasons.join(cat, r["reasons"])
 	_refresh()
+
+
+# ---- generator: repair / cancel repair / switch (FT-01 §1, §4)
+
+
+func _on_repair() -> void:
+	var d := World.device(session.world, selected)
+	if d.is_empty():
+		return
+	if d["status"] == "heat_broken":
+		# Heat repair needs an explicit confirmation (FT-01 §4).
+		_open_confirm({"tag": "heat_repair", "id": d["id"], "status": d["status"]})
+		return
+	_submit_repair(d["id"], d["status"])
+
+
+## CAS repair with the status the player saw / confirmed. Returns ok.
+func _submit_repair(id: int, expect: String) -> bool:
+	var r: Dictionary = session.submit("repair", [id, expect])
+	if r["ok"]:
+		var rep: Dictionary = World.device(session.world, id)["repair"]
+		notice = "已开始%s #%d：-%d C，%d 秒后完成" % [REPAIR_TEXT[rep["kind"]], id, rep["paid_C"], rep["end_t"] - session.world["t"]]
+		if rep["kind"] == "thermal":
+			notice += "；修完后暂停发电，需手动恢复；维修不降温"
+	else:
+		notice = "未维修 #%d：%s" % [id, Reasons.join(cat, r["reasons"])]
+	_refresh()
+	return r["ok"]
+
+
+func _open_cancel_repair() -> void:
+	var d := World.device(session.world, selected)
+	if d.is_empty() or d["repair"] == null:
+		return
+	_open_confirm({"tag": "cancel_repair", "id": d["id"], "status": d["status"]})
+
+
+func _on_gen_toggle() -> void:
+	var d := World.device(session.world, selected)
+	if d.is_empty():
+		return
+	var on: bool = not d["gen_on"]
+	var r: Dictionary = session.submit("gen_on", [d["id"], on])
+	var what: String = "恢复发电" if on else "暂停发电"
+	notice = ("#%d 已%s" % [d["id"], what]) if r["ok"] else ("#%d 未%s：%s" % [d["id"], what, Reasons.join(cat, r["reasons"])])
+	_refresh()
+
+
+# ---- end of round (FT-01 §1/§4, FT-02 §10.6)
+
+
+func _open_new_round() -> void:
+	if session.state != "ready" and session.state != "bankrupt":
+		return
+	if input.st != input.IDLE and input.st != input.BUILD:
+		return
+	if input.st == input.BUILD:
+		input.end_build()
+	dialog.close()
+	_open_confirm({"tag": "new_round"})
+
+
+# ---- confirmation dialog
+
+
+func _open_confirm(a: Dictionary) -> void:
+	confirm_args = a
+	_fill_confirm()
+
+
+## (Re)composes the open confirmation from the current world (temperature, coins, time left).
+func _fill_confirm() -> void:
+	var w: Dictionary = session.world
+	var tag: String = confirm_args.get("tag", "")
+	var lines: PackedStringArray = []
+	match tag:
+		"heat_repair":
+			var d := World.device(w, confirm_args["id"])
+			if d.is_empty():
+				confirm.open(tag, "热修", ["设备已不存在"], "确认热修")
+				return
+			var q := Commands.repair_quote(cat, d)
+			var adj := Commands.adjacent_coolers(cat, w, d["field"], d["kind"], d["x"], d["y"], d["rot"])
+			var have: int = Dec.coins_floor_C(World.coins_uC(w))
+			lines.append("设备：#%d %s %s（L%d）" % [d["id"], d["kind"], cat.kinds[d["kind"]]["name"], d["level"]])
+			lines.append("类别：%s" % STATUS_TEXT[confirm_args["status"]])
+			lines.append("费用：%d C（一次付清，取消不退）" % q["fee_C"])
+			lines.append("时长：%d 秒（期间不发电，散热继续）" % q["dur_s"])
+			lines.append("当前温度 %s H；维修不降温；热修后暂停" % _h(d["heat_mH"]))
+			lines.append("散热：" + _cool_text(adj, _heat_rate(d["kind"], d["level"])))
+			lines.append("修完后需手动“恢复发电”；温度仍高于 100 H 时发电，每秒另扣 10 寿命秒")
+			lines.append("当前金币 %d C，%s" % [have, "维修后剩余 %d C" % (have - q["fee_C"]) if have >= q["fee_C"] else "不足（还差 %d C）" % (q["fee_C"] - have)])
+			confirm.open(tag, "热修 #%d" % d["id"], lines, "确认热修")
+		"cancel_repair":
+			var d := World.device(w, confirm_args["id"])
+			if d.is_empty() or d["repair"] == null:
+				confirm.open(tag, "取消维修", ["设备已不在维修中"], "确认取消维修")
+				return
+			var rep: Dictionary = d["repair"]
+			lines.append("取消 #%d %s 的%s（还剩 %d 秒）" % [d["id"], d["kind"], REPAIR_TEXT[rep["kind"]], maxi(0, rep["end_t"] - w["t"])])
+			lines.append("已付 %d C 不退还" % rep["paid_C"])
+			lines.append("保留当前温度 %s H 和剩余寿命，回到“%s”" % [_h(d["heat_mH"]), STATUS_TEXT[d["status"]]])
+			lines.append("取消后这台暂停发电，不会自动再修；需要时请手动维修或恢复发电")
+			confirm.open(tag, "取消维修 #%d" % d["id"], lines, "确认取消维修")
+		"new_round":
+			var bk: bool = session.state == "bankrupt"
+			lines.append(("本轮已破产。" if bk else "") + "结束第 %d 轮，开始第 %d 轮。此操作不可撤销。" % [w["round_index"], w["round_index"] + 1])
+			lines.append("清除：金币（重置为 %d C）、全部设备（含库存、单座等级和维修）、已购扩建土地、已付费启用的场地、各场暂停与自动维护开关" % cat.initial_coins_C)
+			lines.append("保留：科技（已研究 %d 项）、科研点 %d RP、成就、图纸" % [w["researched"].size(), Dec.parse(w["rp_uRP"])["v"] / 1000000])
+			lines.append("新一轮只启用 %s，回到初始土地" % cat.fields["F01"]["name"])
+			lines.append("保存成功才开始新一轮；保存失败会停在本轮并提示重试")
+			confirm.open(tag, "开始新一轮" if bk else "结束本轮", lines, "确认开始新一轮" if bk else "确认结束本轮")
+
+
+func _on_confirm(tag: String) -> void:
+	var a: Dictionary = confirm_args
+	confirm.close()
+	match tag:
+		"heat_repair":
+			_submit_repair(a["id"], a["status"])
+		"cancel_repair":
+			var d := World.device(session.world, a["id"])
+			var r: Dictionary = session.submit("cancel_repair", [a["id"]])
+			if r["ok"]:
+				var nd := World.device(session.world, a["id"])
+				notice = "已取消 #%d 维修：已付 %d C 不退，回到“%s”，已暂停发电" % [a["id"], d["repair"]["paid_C"], STATUS_TEXT[nd["status"]]]
+			else:
+				notice = "未取消 #%d 维修：%s" % [a["id"], Reasons.join(cat, r["reasons"])]
+			_refresh()
+		"new_round":
+			var r: Dictionary = session.new_round()
+			if r["ok"]:
+				h_select(0)
+				notice = "新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [session.world["round_index"], session.last_saved_seq]
+			else:
+				notice = "未开始新一轮，仍在本轮：%s" % Reasons.join(cat, r["reasons"])
+			_refresh()
 
 
 func _on_priority() -> void:
@@ -593,9 +860,10 @@ func _on_takeover() -> void:
 func _unhandled_key_input(ev: InputEvent) -> void:
 	if not ev is InputEventKey:
 		return
-	if dialog.visible:
+	if dialog.visible or confirm.visible:
 		if ev.pressed and ev.keycode == KEY_ESCAPE:
 			dialog.close()
+			confirm.close()
 			get_viewport().set_input_as_handled()
 		return
 	if session != null and not session.world.is_empty() and input.key(ev.keycode, ev.pressed, ev.echo):

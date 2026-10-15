@@ -1,17 +1,25 @@
 extends PanelContainer
 ## Selection / build / move detail panel (FT-03 minimal version; FT-08 redoes the information
 ## layer). The host composes the text; this panel only lays it out. Buttons never take keyboard
-## focus, so they do not cancel a keyboard move on the map.
+## focus, so they do not cancel a keyboard move on the map. M1 adds the generator row (repair,
+## cancel repair, 暂停发电/恢复发电) and a separate heat-risk warning line.
 
 signal move_requested
 signal clear_requested
+signal repair_requested
+signal cancel_repair_requested
+signal gen_toggle_requested
 
 var title: Label
 var body: Label
 var problems: Label
+var warn: Label
 var hint: Label
 var move_btn: Button
 var clear_btn: Button
+var repair_btn: Button
+var cancel_repair_btn: Button
+var gen_btn: Button
 
 
 func _ready() -> void:
@@ -20,14 +28,27 @@ func _ready() -> void:
 	title = Label.new()
 	title.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	v.add_child(title)
+	# Details and long risk explanations may scroll; repair/pause actions stay in view.
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(scroll)
+	var details := VBoxContainer.new()
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(details)
 	body = Label.new()
 	body.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
-	v.add_child(body)
+	details.add_child(body)
 	problems = Label.new()
 	problems.name = "Problems"
 	problems.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	problems.add_theme_color_override("font_color", Color("#ff8a7a"))
-	v.add_child(problems)
+	details.add_child(problems)
+	warn = Label.new()
+	warn.name = "Warn"
+	warn.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	warn.add_theme_color_override("font_color", Color("#f2c14e"))
+	details.add_child(warn)
 	var hb := HBoxContainer.new()
 	v.add_child(hb)
 	move_btn = Button.new()
@@ -42,17 +63,52 @@ func _ready() -> void:
 	clear_btn.focus_mode = Control.FOCUS_NONE
 	clear_btn.pressed.connect(func(): clear_requested.emit())
 	hb.add_child(clear_btn)
+	# Generator row (FT-01 §1, §4): repair / cancel repair / single-unit switch.
+	var gb := HFlowContainer.new()
+	gb.name = "GenButtons"
+	v.add_child(gb)
+	repair_btn = _btn(gb, "RepairBtn", repair_requested)
+	cancel_repair_btn = _btn(gb, "CancelRepairBtn", cancel_repair_requested)
+	cancel_repair_btn.text = "取消维修…"
+	gen_btn = _btn(gb, "GenBtn", gen_toggle_requested)
 	hint = Label.new()
 	hint.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	hint.modulate = Color(1, 1, 1, 0.7)
-	v.add_child(hint)
+	details.add_child(hint)
 
 
-func show_info(t: String, lines: PackedStringArray, bad: PackedStringArray, h: String, can_move: bool, can_clear: bool) -> void:
+## `w`: risk warnings (heat), shown apart from the refusal reasons in `bad`.
+func show_info(t: String, lines: PackedStringArray, bad: PackedStringArray, h: String, can_move: bool, can_clear: bool,
+		w: PackedStringArray = PackedStringArray()) -> void:
 	title.text = t
 	body.text = "\n".join(lines)
 	problems.text = "\n".join(bad)
 	problems.visible = not bad.is_empty()
+	warn.text = "\n".join(w)
+	warn.visible = not w.is_empty()
 	hint.text = h
 	move_btn.visible = can_move
 	clear_btn.visible = can_clear
+	show_gen({})
+
+
+func _btn(parent: Node, n: String, sig: Signal) -> Button:
+	var b := Button.new()
+	b.name = n
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(func(): sig.emit())
+	parent.add_child(b)
+	return b
+
+
+## Generator buttons; {} hides them (non-G devices get no repair entry). Keys: repair_text,
+## repair_on (visible), repair_ok (enabled), cancel_on, gen_text, gen_ok.
+func show_gen(g: Dictionary) -> void:
+	repair_btn.visible = g.get("repair_on", false)
+	repair_btn.text = g.get("repair_text", "")
+	repair_btn.disabled = not g.get("repair_ok", false)
+	cancel_repair_btn.visible = g.get("cancel_on", false)
+	cancel_repair_btn.disabled = not g.get("cancel_ok", false)
+	gen_btn.visible = g.has("gen_text")
+	gen_btn.text = g.get("gen_text", "")
+	gen_btn.disabled = not g.get("gen_ok", false)

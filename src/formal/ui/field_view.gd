@@ -1,35 +1,34 @@
 extends Control
-## Field map view (FT-03 checklist §6). One node draws terrain, land zones, grid lines,
-## placeholder buildings, selection/preview overlays and the row/column header strips, all through
+## Field map view (FT-03 checklist §6; M1 art). One node draws terrain, land zones, buildings,
+## status icons, selection/preview overlays and the row/column header strips, all through
 ## GridBasis. Hit-testing uses the same basis and only real footprint cells (L/T holes miss, header
-## strips miss). Visuals are temporary placeholders, not B01 art.
+## strips miss); the art never changes what a click hits. M1 draws the FT09 B01/B02 v004 sources
+## (assets/formal/art-v004, geometry in art_v004.gd): one display scale 0.96 x map zoom maps the
+## 100x75 art cell onto the 96x72 game cell, and the source placement anchor lands exactly on the
+## footprint's top-left cell. Day/night is visual only (theme_for_hour, set by the host).
 
 const GridBasis = preload("res://src/formal/ui/grid_basis.gd")
 const World = preload("res://src/formal/model/world.gd")
+const Thermal = preload("res://src/formal/model/thermal.gd")
+const Art = preload("res://src/formal/ui/art_v004.gd")
 
 const BASE_HDR_W := 30
 const BASE_HDR_H := 22
 const BASE_HDR_FS := 13
 const LABEL_FS := 13
 const C_BG := Color("#2b2f33")
-const C_ROCK := Color("#6e655c")
 const C_WATER := Color("#4f7fa6")
 const C_TREE := Color("#4d6e45")
-const C_LAND := Color("#ebe7d9")
-const C_GRID := Color("#c6bfa9")
-const C_ZONE := [Color("#bcd0ea"), Color("#ecc9ae"), Color("#cfe3c0")]
+## Rock ground under the outcrop tiles (B01 v004 authoring TERRAIN rockDark).
+const C_ROCK := {"day": Color("#657367"), "night": Color("#3e4b50")}
 const C_ZONE_LINE := [Color("#8fa9cc"), Color("#c99f80"), Color("#9fbf8c")]
 const C_HDR := Color("#1d2125")
 const C_HDR_TXT := Color("#d6dbe0")
 const C_HDR_HOT := Color("#f2c14e")
-const C_EDGE := Color("#22262a")
 const C_SEL := Color("#1d5fd1")
-const C_OK := Color(0.18, 0.66, 0.33, 0.55)
-const C_BAD := Color(0.86, 0.24, 0.2, 0.55)
-const ROLE := {
-	"generator": Color("#d98c3a"), "cooler": Color("#5fa8d3"), "storage": Color("#8a6fc0"),
-	"customer": Color("#5fb36b"), "research": Color("#cdb84a"), "network": Color("#8e959c"),
-}
+const C_OK := Color(0.18, 0.66, 0.33, 0.45)
+const C_BAD := Color(0.86, 0.24, 0.2, 0.45)
+const C_TAG := Color(0.08, 0.1, 0.12, 0.72)
 const L_OUT := 0
 const L_ROCK := 1
 const L_WATER := 2
@@ -60,8 +59,73 @@ var ui_scale := 1.0
 var hdr_w := BASE_HDR_W
 var hdr_h := BASE_HDR_H
 var hdr_fs := BASE_HDR_FS
+## "day" or "night": picks the art variant only.
+## (Not Control.theme, which is the UI Theme resource.)
+var art_theme := "day"
+var _tex := {}
 
 signal hover_changed(cell: Vector2i)
+
+
+## Local clock rule (as P5): 06:00 <= t < 18:00 is day.
+static func theme_for_hour(h: int) -> String:
+	return "day" if h >= 6 and h < 18 else "night"
+
+
+func set_art_theme(t: String) -> void:
+	if t != art_theme:
+		art_theme = t
+		queue_redraw()
+
+
+## Texture under assets/formal/art-v004/, e.g. "terrain/meadow-floor" (theme and version appended).
+func art(name: String) -> Texture2D:
+	var p := "%s%s-%s-v004.svg" % [Art.DIR, name, art_theme]
+	if not _tex.has(p):
+		_tex[p] = load(p)
+	return _tex[p]
+
+
+func building_art(kind: String, rot: int) -> Texture2D:
+	return art("buildings/%s-r%d" % [kind.to_lower(), rot * 90])
+
+
+## Display scale from art units to view px (one source: 0.96 x map zoom).
+func art_scale() -> float:
+	return Art.RATIO * basis.zoom_pct() / 100.0
+
+
+## Sprite rect of a building whose footprint top-left cell is (x, y): the source placement anchor
+## sits exactly on that cell's top-left corner.
+func sprite_rect(kind: String, x: int, y: int, rot: int) -> Rect2:
+	var g: Array = Art.GEOM[kind][rot]
+	var s := art_scale()
+	return Rect2(Vector2(basis.cell_pos(x, y)) - Vector2(g[2], g[3]) * s, Vector2(g[0], g[1]) * s)
+
+
+## Status icon rect: the 30x30 source icon's top-left at the source status anchor.
+func status_rect(kind: String, x: int, y: int, rot: int) -> Rect2:
+	var g: Array = Art.GEOM[kind][rot]
+	var s := art_scale()
+	return Rect2(sprite_rect(kind, x, y, rot).position + Vector2(g[4], g[5]) * s, Vector2.ONE * Art.STATE_SIZE * s)
+
+
+## Map icon of a generator row ("" = none): one icon, most urgent first; the panel lists the rest.
+## Non-generator rows carry status = null (World.COLS).
+static func status_icon(d: Dictionary) -> String:
+	if d["status"] == null:
+		return ""
+	if d["repair"] != null:
+		return "repairing"
+	if d["status"] == "heat_broken":
+		return "heat-broken"
+	if d["status"] == "normal_expired":
+		return "normal-expired"
+	if d["heat_mH"] > Thermal.OVERHEAT_MH:
+		return "overheat"
+	if not d["gen_on"]:
+		return "paused"
+	return ""
 
 
 func set_ui_scale(s: float) -> void:
@@ -94,6 +158,8 @@ func setup(catalog, field_id: String) -> void:
 		_user_view = false
 	comps = zone_components(cat, fid)
 	clip_contents = true
+	# SVGs are imported at 2x with mipmaps; zoom 75 % draws them at 0.36 of the texture.
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	focus_mode = Control.FOCUS_CLICK
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_place_initial()
@@ -347,6 +413,20 @@ func _arrow(center: Vector2, rot: int, s: float, col: Color) -> void:
 	draw_colored_polygon(out, col)
 
 
+## Painter's order: footprint bottom row, then left column, then id.
+func _draw_key(d: Dictionary) -> Array:
+	var bb: Vector2i = cat.size(d["kind"], d["rot"])
+	return [d["y"] + bb.y, d["x"], d["id"]]
+
+
+## Small dark chip with white text; `right` anchors the chip's top-right corner at p.
+func _tag(font: Font, p: Vector2, txt: String, right := false) -> void:
+	var sz := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_FS)
+	var box := Rect2(p - Vector2(sz.x + 8 if right else 0, 0), Vector2(sz.x + 8, font.get_height(LABEL_FS) + 2))
+	draw_rect(box, C_TAG)
+	draw_string(font, box.position + Vector2(4, 1 + font.get_ascent(LABEL_FS)), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_FS, Color.WHITE)
+
+
 func _label_cell(cells: Array) -> Vector2i:
 	var best: Vector2i = cells[0]
 	for c in cells:
@@ -362,34 +442,39 @@ func _draw() -> void:
 	var font := get_theme_default_font()
 	var vr := _visible_range()
 	var fw: int = basis.w
-	# Terrain, land, unpurchased zones, grid lines (grid only on land cells).
+	var s := art_scale()
+	# Terrain (B01 v004 F01 components): meadow + weak grid corners on land, the purchase overlay on
+	# unpurchased zones, outcrops on rock with a fringe above buildable ground.
 	for y in range(vr.position.y, vr.end.y):
 		for x in range(vr.position.x, vr.end.x):
 			var r := Rect2(basis.cell_rect(x, y))
 			var l := lands[y * fw + x]
 			match l:
 				L_ROCK:
-					draw_rect(r, C_ROCK)
+					draw_rect(r, C_ROCK[art_theme])
+					draw_texture_rect(art("terrain/rock-outcrop"), r, false)
+					if y + 1 < basis.h and (lands[(y + 1) * fw + x] == L_LAND or lands[(y + 1) * fw + x] >= L_ZONE):
+						draw_texture_rect(art("terrain/rock-fringe"), r, false)
 				L_WATER:
 					draw_rect(r, C_WATER)
 				L_TREE:
 					draw_rect(r, C_TREE)
 				L_LAND:
-					draw_rect(r, C_LAND)
-					draw_rect(r, C_GRID, false, 1.0)
+					draw_texture_rect(art("terrain/meadow-floor"), r, false)
+					if (x * 5 + y * 11) % 6 == 0:
+						draw_texture_rect(art("terrain/grass-cluster"), Rect2(r.position + Vector2(8, 2) * s, Vector2(50, 37.5) * s), false)
+					draw_texture_rect(art("terrain/land-grid-corners"), r, false)
 				_:
 					if l >= L_ZONE:
-						var k: int = (l - L_ZONE) % C_ZONE.size()
-						draw_rect(r, C_ZONE[k])
-						draw_rect(r.grow(-3), C_ZONE_LINE[k], false, 1.0)
+						draw_texture_rect(art("terrain/meadow-floor"), r, false)
+						draw_texture_rect(art("terrain/land-purchase-overlay"), r, false)
 	# Unpurchased segment outlines and labels (every part, so the E2 one-cell fragment shows).
-	var f: Dictionary = cat.fields[fid]
 	var first := {}
 	for comp in comps:
 		var eid: String = comp["eid"]
 		if eid in World.field_rec(world, fid)["expansions_bought"]:
 			continue
-		var k: int = comp["k"] % C_ZONE.size()
+		var k: int = comp["k"] % C_ZONE_LINE.size()
 		_outline(comp["cells"], C_ZONE_LINE[k].darkened(0.35), 2.0)
 		var lc: Vector2i = comp["cells"][0]
 		var r := _rect(lc)
@@ -398,39 +483,40 @@ func _draw() -> void:
 		if not first.has(eid):
 			first[eid] = true
 			txt = "%s 未购 %d C" % [short, cat.expansions[eid]["cost_C"]] if comp["cells"].size() > 1 else short
-		draw_string(font, r.position + Vector2(4, 4 + font.get_ascent(LABEL_FS)), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_FS, C_ZONE_LINE[k].darkened(0.55))
-	# Devices (real footprint cells only; L/T holes stay empty).
+		_tag(font, r.position + Vector2(4, 4), txt)
+	# Buildings, back to front (lower footprint bottom first) so tall sprites overlap correctly.
 	var moving: int = preview.get("self_id", 0)
+	var devs: Array = []
 	for d in world["devices"]:
-		if d["field"] != fid:
-			continue
-		var cells := World.placed_cells(cat, d["kind"], d["x"], d["y"], d["rot"])
-		var col: Color = ROLE.get(cat.kinds[d["kind"]]["role"], Color.GRAY)
-		if d["id"] == moving:
-			col.a = 0.35
-		for c in cells:
-			draw_rect(_rect(c).grow(-1), col)
-		_outline(cells, C_EDGE, 2.0)
-		var lc := _label_cell(cells)
-		var r := _rect(lc)
-		draw_string(font, r.position + Vector2(5, 4 + font.get_ascent(LABEL_FS)), d["kind"], HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_FS, C_EDGE)
-		_arrow(r.position + Vector2(r.size.x - 12, 14), d["rot"], 7.0, C_EDGE)
-		if d.get("repair") != null:
-			draw_string(font, r.position + Vector2(5, r.size.y - 6), "维修中", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, C_EDGE)
+		if d["field"] == fid:
+			devs.append(d)
+	devs.sort_custom(func(a, b): return _draw_key(a) < _draw_key(b))
+	for d in devs:
+		var mod := Color(1, 1, 1, 0.35 if d["id"] == moving else 1.0)
+		draw_texture_rect(building_art(d["kind"], d["rot"]), sprite_rect(d["kind"], d["x"], d["y"], d["rot"]), false, mod)
 	if selected != 0:
 		var sd := World.device(world, selected)
 		if not sd.is_empty() and sd["field"] == fid:
 			_outline(World.placed_cells(cat, sd["kind"], sd["x"], sd["y"], sd["rot"]), C_SEL, 4.0)
-	# Preview (build or move).
+	# Status icons and name tags above every sprite.
+	for d in devs:
+		var ic := status_icon(d)
+		if ic != "":
+			draw_texture_rect(art("states/" + ic), status_rect(d["kind"], d["x"], d["y"], d["rot"]), false)
+		var lc := _label_cell(World.placed_cells(cat, d["kind"], d["x"], d["y"], d["rot"]))
+		var r := _rect(lc)
+		_tag(font, Vector2(r.end.x, r.position.y) + Vector2(-4, 4), d["kind"], true)
+	# Preview (build or move): footprint tint, translucent sprite, outline, name and direction.
 	if not preview.is_empty():
 		var pc := World.placed_cells(cat, preview["kind"], preview["x"], preview["y"], preview["rot"])
 		var pcol := C_OK if preview_ok else C_BAD
 		for c in pc:
 			draw_rect(_rect(c), pcol)
+		draw_texture_rect(building_art(preview["kind"], preview["rot"]), sprite_rect(preview["kind"], preview["x"], preview["y"], preview["rot"]), false, Color(1, 1, 1, 0.6))
 		_outline(pc, pcol.darkened(0.4), 3.0)
 		var lc := _label_cell(pc)
 		var r := _rect(lc)
-		draw_string(font, r.position + Vector2(5, 4 + font.get_ascent(LABEL_FS)), preview["kind"], HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_FS, Color.WHITE)
+		_tag(font, r.position + Vector2(4, 4), preview["kind"])
 		_arrow(r.position + Vector2(r.size.x - 12, 14), preview["rot"], 7.0, Color.WHITE)
 	if hover != GridBasis.NONE:
 		draw_rect(_rect(hover), Color(1, 1, 1, 0.9), false, 2.0)

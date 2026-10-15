@@ -5,7 +5,8 @@ extends RefCounted
 ## new generation and only then published to memory. A failed commit enters HALTED: memory keeps the
 ## state before the candidate, every command is refused and the candidate is kept fixed for retry().
 ## States (FT-02 §10.3): boot | error | blocked | readonly | recovering | ready (= ONLINE) | bankrupt
-## | halted. Auto-maintenance, first aid, bankruptcy and the new round are FT-05 (not here).
+## | halted. Manual repair / cancel / generator switch and the manual new round (§10.6) are here;
+## auto-maintenance, first aid and bankruptcy detection are FT-05 (not here).
 
 signal changed
 
@@ -38,6 +39,8 @@ var root_mode := ""
 var world: Dictionary = {}
 ## Candidate frozen by a failed commit (HALTED); retry() commits exactly this payload again.
 var pending: Dictionary = {}
+## true when the frozen candidate is a new round: retry() rebuilds it with the retry-time now.
+var pending_new_round := false
 var last_saved_seq := 0
 ## t of the checkpoint (highest committed generation). Online, memory leads it by at most 14 ticks.
 var ckpt_t := 0
@@ -64,6 +67,7 @@ var _batch_rep := {}
 
 func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -> void:
 	pending = {}
+	pending_new_round = false
 	_batch = {}
 	resume_hint = false
 	report_new = false
@@ -132,23 +136,27 @@ static func _r(code: String, arg = null) -> Dictionary:
 	return {"code": code, "arg": arg}
 
 
+## Why a command is refused in the current (non-ONLINE) state.
+func _refusal() -> Dictionary:
+	match state:
+		"halted":
+			return _r("HALTED")
+		"recovering":
+			return _r("RECOVERING")
+		"bankrupt":
+			return _r("BANKRUPT")
+	return _r("READ_ONLY")
+
+
 ## cmd: "build" [fid, kind, x, y, rot] | "move" [id, fx, fy, frot, tx, ty, trot]
-##    | "buy_expansion" [fid, eid] | "research" [node id] | "priority" [fid, "sale"|"research"].
-## Returns {ok, reasons}.
+##    | "buy_expansion" [fid, eid] | "research" [node id] | "priority" [fid, "sale"|"research"]
+##    | "repair" [id, expect_status] | "cancel_repair" [id] | "gen_on" [id, bool].
+## Returns {ok, reasons}. The new round is new_round(), not a submit command.
 ## Only ONLINE accepts commands (U-06: none while RECOVERING). A command runs on a copy of memory
 ## (which may lead the checkpoint by unsaved online ticks) and is saved at once (U-13).
 func submit(cmd: String, a: Array) -> Dictionary:
-	match state:
-		"ready":
-			pass
-		"halted":
-			return {"ok": false, "reasons": [_r("HALTED")]}
-		"recovering":
-			return {"ok": false, "reasons": [_r("RECOVERING")]}
-		"bankrupt":
-			return {"ok": false, "reasons": [_r("BANKRUPT")]}
-		_:
-			return {"ok": false, "reasons": [_r("READ_ONLY")]}
+	if state != "ready":
+		return {"ok": false, "reasons": [_refusal()]}
 	var res: Dictionary
 	match cmd:
 		"build":
@@ -161,6 +169,12 @@ func submit(cmd: String, a: Array) -> Dictionary:
 			res = Tech.research(cat, world, a[0])
 		"priority":
 			res = Commands.set_priority(world, a[0], a[1])
+		"repair":
+			res = Commands.repair(cat, world, a[0], a[1])
+		"cancel_repair":
+			res = Commands.cancel_repair(cat, world, a[0])
+		"gen_on":
+			res = Commands.set_gen_on(cat, world, a[0], a[1])
 		_:
 			return {"ok": false, "reasons": [_r("UNKNOWN_COMMAND", cmd)]}
 	if not res["ok"]:
@@ -180,12 +194,14 @@ func submit(cmd: String, a: Array) -> Dictionary:
 ## A model fault (invariant or tick assertion): nothing is published or saved, nothing to retry.
 func _fault(msg: String) -> void:
 	pending = {}
+	pending_new_round = false
 	_batch = {}
 	_to("halted", msg)
 
 
 func _published(c: Dictionary) -> void:
 	pending = {}
+	pending_new_round = false
 	world = c["world"]
 	last_saved_seq = c["seq"]
 	ckpt_t = world["t"]
@@ -206,6 +222,7 @@ func _save(w: Dictionary) -> Dictionary:
 			_to("readonly", "只读：" + store.ro_reason)
 		else:
 			pending = w
+			pending_new_round = false
 			_to("halted", "保存故障：" + c["error"])
 		return c
 	if world.get("catchup") != null and w["catchup"] == null:
@@ -227,14 +244,48 @@ func _save_checked(w: Dictionary) -> bool:
 
 ## Retry the frozen candidate after a save fault: the same payload, only seq (and the envelope hash)
 ## change (FT-02 §9.2, §10.4); no tick is run again. Then RECOVERING for the time since its anchor.
+## A pending new round is the one exception: it is built again from memory with the retry-time now
+## (FT-02 §10.6, IR-04).
 func retry() -> Dictionary:
 	if state != "halted" or pending.is_empty():
 		return {"ok": false, "reasons": [_r("NOTHING_TO_RETRY")]}
-	var c := _save(pending)
+	var cand: Dictionary = pending
+	var nr := pending_new_round
+	if nr:
+		cand = Commands.new_round(cat, world, wall_clock.call())["world"]
+		var bad := World.validate(cat, cand)
+		if not bad.is_empty():
+			_fault("内部校验失败：" + str(bad[0]))
+			return {"ok": false, "reasons": [_r("INVARIANT", str(bad[0]))]}
+	var c := _save(cand)
 	if not c["ok"]:
+		pending_new_round = nr and not pending.is_empty()
 		return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}
 	if state != "readonly":
-		_resume("重试成功，已保存（第 %d 代）" % c["seq"])
+		_resume(("新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [world["round_index"], c["seq"]]) if nr \
+			else ("重试成功，已保存（第 %d 代）" % c["seq"]))
+	return {"ok": true, "reasons": []}
+
+
+## Manual end of round in ONLINE, or confirming the new round from BANKRUPT (FT-02 §10.6): one
+## candidate built from memory (unsaved online ticks included) with anchor = max(now, old anchor),
+## committed as one generation; only then memory, the monotonic base and ONLINE. A failed commit
+## pays nothing and starts nothing: memory stays the round before, HALTED, and retry() rebuilds the
+## candidate with the retry-time now.
+func new_round() -> Dictionary:
+	if state != "ready" and state != "bankrupt":
+		return {"ok": false, "reasons": [_refusal()]}
+	var cand: Dictionary = Commands.new_round(cat, world, wall_clock.call())["world"]
+	var bad := World.validate(cat, cand)
+	if not bad.is_empty():
+		_fault("内部校验失败：" + str(bad[0]))
+		return {"ok": false, "reasons": [_r("INVARIANT", str(bad[0]))]}
+	var c := _save(cand)
+	if not c["ok"]:
+		pending_new_round = not pending.is_empty()
+		return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}
+	if state != "readonly":
+		_resume("新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [world["round_index"], c["seq"]])
 	return {"ok": true, "reasons": []}
 
 

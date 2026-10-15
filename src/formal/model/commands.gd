@@ -5,6 +5,7 @@ extends RefCounted
 
 const World = preload("res://src/formal/model/world.gd")
 const Dec = preload("res://src/formal/model/dec.gd")
+const Thermal = preload("res://src/formal/model/thermal.gd")
 
 
 static func _r(code: String, arg = null) -> Dictionary:
@@ -152,4 +153,121 @@ static func set_priority(w: Dictionary, fid: String, pr: String) -> Dictionary:
 		return _done(false, w, out)
 	var c: Dictionary = w.duplicate(true)
 	World.field_rec(c, fid)["priority"] = pr
+	return _done(true, c, [])
+
+
+## The generator row `id`, or a reason why the command cannot target it.
+static func _gen(cat, w: Dictionary, id: int) -> Dictionary:
+	var d := World.device(w, id)
+	if d.is_empty():
+		return {"d": d, "r": _r("NOT_FOUND", id)}
+	if cat.kinds[d["kind"]]["role"] != "generator":
+		return {"d": d, "r": _r("NOT_GENERATOR", id)}
+	return {"d": d, "r": null}
+
+
+## Repair kind and price for a broken generator row: {kind: normal|thermal, fee_C, dur_s}.
+static func repair_quote(cat, d: Dictionary) -> Dictionary:
+	var th: bool = d["status"] == "heat_broken"
+	return {"kind": "thermal" if th else "normal", "fee_C": cat.repair_fee_C(d["kind"], d["level"], th),
+		"dur_s": cat.repair_duration_s(d["kind"], th)}
+
+
+## Reasons why repair(id, expect_status) is refused now (all of them). Empty = allowed.
+## FT-01 §4: only a normal_expired / heat_broken generator, never twice, fee paid once.
+static func repair_reasons(cat, w: Dictionary, id: int, expect_status: String) -> Array:
+	var g := _gen(cat, w, id)
+	if g["r"] != null:
+		return [g["r"]]
+	var d: Dictionary = g["d"]
+	if d["repair"] != null:
+		return [_r("ALREADY_REPAIRING", id)]
+	if d["status"] != expect_status:
+		return [_r("STATUS_CHANGED", id)]
+	if d["status"] == "ok":
+		return [_r("NOT_BROKEN", id)]
+	var out: Array = []
+	var cost: int = repair_quote(cat, d)["fee_C"] * Dec.UC_PER_C
+	var have := World.coins_uC(w)
+	if have < cost:
+		out.append(_r("COINS_SHORT", Dec.coins_floor_C(cost - have + Dec.UC_PER_C - 1)))
+	return out
+
+
+## CAS repair(id, expect_status) (FT-02 §7): starts at the committed t, ends at t + 5 / t + 10.
+## The fee is paid now and once; gen_on, heat and the layout (field_rev) are kept (FT-02 §3.1).
+static func repair(cat, w: Dictionary, id: int, expect_status: String) -> Dictionary:
+	var reasons := repair_reasons(cat, w, id, expect_status)
+	if not reasons.is_empty():
+		return _done(false, w, reasons)
+	var c: Dictionary = w.duplicate(true)
+	var d := World.device(c, id)
+	var q := repair_quote(cat, d)
+	d["repair"] = {"kind": q["kind"], "end_t": c["t"] + q["dur_s"], "paid_C": q["fee_C"]}
+	c["coins_uC"] = Dec.fmt(World.coins_uC(c) - q["fee_C"] * Dec.UC_PER_C)
+	return _done(true, c, [])
+
+
+## Cancel a running repair: no refund, heat and life kept, back to the broken status it had, and the
+## unit switched off so it is not repaired again on its own (FT-01 §4, FT-02 §3.1).
+static func cancel_repair(cat, w: Dictionary, id: int) -> Dictionary:
+	var g := _gen(cat, w, id)
+	if g["r"] != null:
+		return _done(false, w, [g["r"]])
+	if g["d"]["repair"] == null:
+		return _done(false, w, [_r("NOT_REPAIRING", id)])
+	var c: Dictionary = w.duplicate(true)
+	var d := World.device(c, id)
+	d["repair"] = null
+	d["gen_on"] = false
+	return _done(true, c, [])
+
+
+## Single-generator switch (FT-01 §1 "暂停发电"). Only gen_on changes, also during a repair; a
+## switch to the value it already has is refused (a stale double click). Not a layout change.
+static func set_gen_on(cat, w: Dictionary, id: int, on: bool) -> Dictionary:
+	var g := _gen(cat, w, id)
+	if g["r"] != null:
+		return _done(false, w, [g["r"]])
+	if g["d"]["gen_on"] == on:
+		return _done(false, w, [_r("GEN_SAME", on)])
+	var c: Dictionary = w.duplicate(true)
+	World.device(c, id)["gen_on"] = on
+	return _done(true, c, [])
+
+
+## Ids of the coolers on `fid` with a real cell orthogonally next to the placement (kind, x, y, rot).
+static func adjacent_coolers(cat, w: Dictionary, fid: String, kind: String, x: int, y: int, rot: int) -> Array:
+	var cools: Array = []
+	for d in w["devices"]:
+		if d["field"] == fid and cat.kinds[d["kind"]]["role"] == "cooler":
+			cools.append(d)
+	var adj := Thermal.adjacency(cat, [{"kind": kind, "x": x, "y": y, "rot": rot}], cools)
+	var out: Array = []
+	for i in cools.size():
+		if not adj[i].is_empty():
+			out.append(cools[i]["id"])
+	return out
+
+
+## New round (FT-01 §1, FT-02 §10.6), one candidate for one commit: t kept; 2000 C; devices, levels,
+## stock, paid field enables, expansions and maintenance switches cleared, only F01 enabled with its
+## initial land; RP, research, achievements, tutorial and priority kept; first aid restored,
+## bankrupt = 0, round_index + 1, catchup = null, anchor = max(now, old anchor). next_device_id is
+## not reset (U-14). field_rev goes up, as for any layout change.
+static func new_round(cat, w: Dictionary, now_ms: int) -> Dictionary:
+	var c: Dictionary = w.duplicate(true)
+	c["round_index"] += 1
+	c["coins_uC"] = Dec.fmt(cat.initial_coins_C * Dec.UC_PER_C)
+	c["devices"] = []
+	c["first_aid_used"] = 0
+	c["bankrupt"] = 0
+	c["catchup"] = null
+	c["wall_consumed_ms"] = maxi(now_ms, int(w["wall_consumed_ms"]))
+	for f in c["fields"]:
+		f["enabled"] = f["id"] == "F01"
+		f["expansions_bought"] = []
+		f["paused"] = false
+		f["auto_maint"] = false
+		f["field_rev"] += 1
 	return _done(true, c, [])

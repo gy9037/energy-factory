@@ -51,6 +51,18 @@ static func text(cat, r: Dictionary) -> String:
 			return "内部校验失败：%s" % a
 		"ID_EXHAUSTED":
 			return "设备编号已用尽，不能再新建设备"
+		"NOT_GENERATOR":
+			return "只有发电设备需要维修或暂停发电"
+		"NOT_BROKEN":
+			return "设备完好，寿命耗尽或热损坏后才能维修"
+		"ALREADY_REPAIRING":
+			return "已在维修中，不会重复收费"
+		"STATUS_CHANGED":
+			return "设备状态已变化，操作未执行，请重新查看"
+		"NOT_REPAIRING":
+			return "设备不在维修中"
+		"GEN_SAME":
+			return "发电已经是%s状态" % ("开启" if a else "暂停")
 		_:
 			return "%s %s" % [r["code"], "" if a == null else str(a)]
 
