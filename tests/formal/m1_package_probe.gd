@@ -38,14 +38,19 @@ func screenshot(name_: String) -> void:
 func click(p: Vector2) -> void:
 	var motion := InputEventMouseMotion.new()
 	motion.position = p
-	root.push_input(motion)
+	motion.global_position = p
+	root.push_input(motion, true)
 	for down in [true,false]:
 		var e := InputEventMouseButton.new()
 		e.position = p
+		e.global_position = p
 		e.button_index = MOUSE_BUTTON_LEFT
 		e.pressed = down
-		root.push_input(e)
-		await frames(2)
+		e.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+		root.push_input(e, true)
+	# Complete one synthetic click before native pointer polling between frames can change hover.
+	# Same event timing as the established FT03 SubViewport harness.
+	await frames(4)
 
 
 func snapshot(name_: String) -> void:

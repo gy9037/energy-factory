@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Export and probe the fixed M1 macOS package through the FT02 launch guard.
-Usage: python3 -B docs/verification/m1_package.py RUN_ID export|probe|startup|parse
+Usage: python3 -B docs/verification/m1_package.py RUN_ID export|manifest|probe|startup|parse [--source=FULL_SHA]
 Run only in the F1 worktree. A new source SHA gets its own immutable build directory.
 """
 import hashlib
@@ -17,6 +17,12 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 RUN, MODE = sys.argv[1:3]
+PROTECT_DEFAULTS = "--protect-defaults" in sys.argv[3:]
+PREFIX = "protected-" if PROTECT_DEFAULTS else ""
+ATTEMPT = next((a[10:] for a in sys.argv[3:] if a.startswith("--attempt=")), "")
+assert not ATTEMPT or re.fullmatch(r"[a-z0-9]+", ATTEMPT)
+if ATTEMPT:
+    PREFIX += "attempt" + ATTEMPT + "-"
 assert re.fullmatch(r"run-[0-9TZ]+", RUN)
 OUT = ROOT / "docs/verification/evidence/m1" / RUN / "package"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -24,7 +30,9 @@ spec = importlib.util.spec_from_file_location("guard", ROOT / "docs/ft02/ft02_la
 guard = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(guard)
 GODOT = ROOT / ".tools/godot-macos/Godot.app/Contents/MacOS/Godot"
-SOURCE = subprocess.check_output(["git","rev-parse","HEAD"], cwd=ROOT, text=True).strip()
+SOURCE = next((a[9:] for a in sys.argv[3:] if a.startswith("--source=")),
+              subprocess.check_output(["git","rev-parse","HEAD"], cwd=ROOT, text=True).strip())
+assert re.fullmatch(r"[0-9a-f]{40}", SOURCE)
 BUILD = ROOT / "builds/formal-f1" / SOURCE / "macos"
 ZIP = BUILD / "EnergyFactoryFormalF1-M1.zip"
 APP = BUILD / "unzipped/Energy Factory Formal Test.app"
@@ -43,18 +51,42 @@ def sha(path):
     return h.hexdigest()
 
 
+def default_metadata():
+    data = {}
+    for base in guard.default_protected(os.environ):
+        p = Path(base)
+        data[base] = None if not p.exists() else {
+            str(f.relative_to(p)): dict(mode=(s := f.lstat()).st_mode,size=s.st_size,
+                mtime_ns=s.st_mtime_ns,inode=s.st_ino,nlink=s.st_nlink)
+            for f in [p] + sorted(p.rglob("*"))}
+    return data
+
+
 def exclusive():
     rows = subprocess.check_output(["ps","-axo","pid=,command="],text=True).splitlines()
     matches = [r for r in rows if re.search(r"^\s*\d+ .*?/Contents/MacOS/(Godot|Energy)",r)
                and not re.search(r"^\s*\d+ (?:/bin/[^ ]+|.*?python[^ /]*|.*?codex|.*?opencode) ",r)]
-    put(MODE + "-process-gate.json", {"matches":matches,"pass":not matches,"EF-P5-TEST_checked":True})
+    put(PREFIX+MODE + "-process-gate.json", {"matches":matches,"pass":not matches,"EF-P5-TEST_checked":True})
     if matches:
         raise SystemExit("A game/editor instance is running; do not overlap")
 
 
 def spawn(name, argv):
     put(name + "-argv.json", argv)
-    p = subprocess.Popen(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+    actual = argv
+    before = None
+    if PROTECT_DEFAULTS:
+        assert sys.platform == "darwin", "This process sandbox is macOS-only"
+        profile = "(version 1)\n(allow default)\n" + "".join(
+            "(deny file-write* (subpath " + json.dumps(p,ensure_ascii=False) + "))\n"
+            for p in guard.default_protected(os.environ))
+        sb = OUT / "deny-default-writes.sb"
+        sb.write_text(profile)
+        actual = ["/usr/bin/sandbox-exec","-f",str(sb)] + argv
+        before = default_metadata()
+        put(name+"-default-before.json",before)
+    put(name+"-actual-argv.json",actual)
+    p = subprocess.Popen(actual,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
     put(name + "-process.json", {"pid":p.pid,"argv":argv})
     try:
         stdout, stderr = p.communicate(timeout=180)
@@ -65,12 +97,18 @@ def spawn(name, argv):
     (OUT / (name+"-stdout.txt")).write_text(stdout)
     (OUT / (name+"-stderr.txt")).write_text(stderr)
     put(name+"-exit.json", {"exit":p.returncode,"pid_ended":p.poll() is not None})
+    if before is not None:
+        after = default_metadata()
+        put(name+"-default-after.json",after)
+        put(name+"-default-comparison.json",{"metadata_identical":before == after,"contents_read":False})
+        assert before == after, "Process sandbox run changed protected directory metadata"
     print(name, "exit",p.returncode,(stdout+stderr)[-2000:],flush=True)
     return p.returncode
 
 
 def launch(name, executable, engine, game=()):
     exclusive()
+    name = PREFIX + name
     status, result = guard.run(str(executable),str(OUT/name/"save"),guard.default_protected(os.environ),
         engine+["++"]+list(game),lambda argv:spawn(name,argv))
     if status != "SPAWNED" or result[1]:
@@ -111,28 +149,30 @@ def pck_members(path):
 
 if MODE == "parse":
     launch("probe-parse",GODOT,["--headless","--check-only","--path",str(ROOT),"--script","tests/formal/m1_package_probe.gd"])
-elif MODE == "export":
-    assert not ZIP.exists(), "Never overwrite an existing fixed package"
+elif MODE in ("export", "manifest"):
+    if MODE == "export":
+        assert not ZIP.exists(), "Never overwrite an existing fixed package"
     # Only committed product/asset/config inputs may enter the fixed pack.
-    subprocess.run(["git","diff","--exit-code","HEAD","--","src/formal","assets/formal","project.godot","export_presets.cfg","content"],cwd=ROOT,check=True)
+    subprocess.run(["git","diff","--exit-code",SOURCE,"--","src/formal","assets/formal","project.godot","export_presets.cfg","content"],cwd=ROOT,check=True)
     BUILD.mkdir(parents=True,exist_ok=True)
-    launch("export",GODOT,["--headless","--path",str(ROOT),"--export-debug","macOS",str(ZIP)])
-    with zipfile.ZipFile(ZIP) as z:
-        z.extractall(BUILD/"unzipped")
-        for info in z.infolist():
-            mode = info.external_attr >> 16
-            if mode:
-                os.chmod(BUILD/"unzipped"/info.filename,mode)
+    if MODE == "export":
+        launch("export",GODOT,["--headless","--path",str(ROOT),"--export-debug","macOS",str(ZIP)])
+        with zipfile.ZipFile(ZIP) as z:
+            z.extractall(BUILD/"unzipped")
+            for info in z.infolist():
+                mode = info.external_attr >> 16
+                if mode:
+                    os.chmod(BUILD/"unzipped"/info.filename,mode)
     members = pck_members(APP/"Contents/Resources/Energy Factory Formal Test.pck")
     put("pck-members.json",members)
-    names = [m["path"] for m in members["members"]]
-    forbidden = [n for n in names if n.startswith(("res://tests/","res://docs/","res://assets/p5/","res://p1.","res://p2.","res://p3.","res://p4.","res://p5."))
-                 or (n.startswith("res://src/") and not n.startswith("res://src/formal/"))]
-    jsons = [m for m in members["members"] if m["path"].startswith("res://content/") and m["path"].endswith(".json")]
+    names = [m["path"].removeprefix("res://") for m in members["members"]]
+    forbidden = [n for n in names if n.startswith(("tests/","docs/","assets/p5/","p1.","p2.","p3.","p4.","p5."))
+                 or (n.startswith("src/") and not n.startswith("src/formal/"))]
+    jsons = [m for m in members["members"] if m["path"].removeprefix("res://").startswith("content/") and m["path"].endswith(".json")]
     assert len(jsons) == 5 and not forbidden, (len(jsons),forbidden)
     for m in jsons:
         assert m["sha256"] == sha(ROOT/m["path"].removeprefix("res://"))
-    logical_art = [n for n in names if n.startswith("res://assets/formal/") and n.endswith((".svg", ".svg.remap"))]
+    logical_art = [n for n in names if n.startswith("assets/formal/") and n.endswith((".svg", ".svg.remap", ".svg.import"))]
     assert len(logical_art) == 198, len(logical_art)
     manifest = dict(source_sha=SOURCE,branch="feature/formal-f1-foundation",zip=str(ZIP),zip_sha256=sha(ZIP),
         zip_bytes=ZIP.stat().st_size,engine_sha256=sha(GODOT),template_sha256=sha(ROOT/".tools/export-templates/templates/macos.zip"),
@@ -144,14 +184,28 @@ elif MODE == "export":
     (BUILD/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
     print("Fixed package",SOURCE,manifest["zip_sha256"],"pack members",len(names))
 elif MODE == "probe":
-    launch("window-probe",BIN,["--script",str(ROOT/"tests/formal/m1_package_probe.gd")],
-           ["--probe-out="+str(OUT/"window-probe/out"),"--theme=day"])
-    result = json.loads((OUT/"window-probe/out/result.json").read_text())
+    put("probe-driver.json",{"path":str(ROOT/"tests/formal/m1_package_probe.gd"),"sha256":sha(ROOT/"tests/formal/m1_package_probe.gd"),"product_source_sha":SOURCE})
+    # Export templates ignore external script flags. Drive the immutable PCK with the pinned
+    # editor engine; the template binary's ordinary entry is a separate startup test.
+    launch("pack-window-probe",GODOT,["--main-pack",str(APP/"Contents/Resources/Energy Factory Formal Test.pck"),
+        "--script",str(ROOT/"tests/formal/m1_package_probe.gd")],
+           ["--probe-out="+str(OUT/(PREFIX+"pack-window-probe")/"out"),"--theme=day"])
+    result = json.loads((OUT/(PREFIX+"pack-window-probe")/"out/result.json").read_text())
     assert result["failures"] == 0, result
 elif MODE == "startup":
     launch("normal-startup",BIN,["--headless","--quit-after","8"])
-    worlds = list((OUT/"normal-startup/save").glob("world-*.json"))
+    worlds = list((OUT/(PREFIX+"normal-startup")/"save").glob("world-*.json"))
     assert worlds, "No formal generation at the verification root"
-    put("startup-result.json",{"verification_dir_generations":[p.name for p in worlds],"native_mouse":False,"windows_tested":False})
+    put(PREFIX+"startup-result.json",{"verification_dir_generations":[p.name for p in worlds],"native_mouse":False,"windows_tested":False})
+elif MODE == "final":
+    exclusive()
+    manifest = json.loads((OUT/"manifest.json").read_text())
+    product_same = subprocess.run(["git","diff","--quiet",SOURCE,"--","src/formal","assets/formal","content","project.godot","export_presets.cfg"],cwd=ROOT).returncode == 0
+    zip_same = sha(ZIP) == manifest["zip_sha256"]
+    pack_same = all(sha(BUILD/"unzipped"/m["path"]) == m["sha256"] for m in manifest["members"])
+    put("final-integrity.json",dict(source_sha=SOURCE,product_tree_identical=product_same,zip_identical=zip_same,
+        app_members_identical=pack_same,default_metadata=default_metadata(),pending_native_mouse=True,pending_windows=True))
+    assert product_same and zip_same and pack_same
+    print("Final source/ZIP/app integrity: PASS; no game instances")
 else:
     raise SystemExit("Unknown mode")
