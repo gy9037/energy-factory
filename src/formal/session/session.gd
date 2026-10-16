@@ -286,6 +286,8 @@ func retry() -> Dictionary:
 	if not c["ok"]:
 		pending_new_round = nr and not pending.is_empty()
 		return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}
+	if nr:
+		operating.forecast_cache.clear()
 	if state != "readonly":
 		_resume(("新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [world["round_index"], c["seq"]]) if nr \
 			else ("重试成功，已保存（第 %d 代）" % c["seq"]))
@@ -297,6 +299,8 @@ func retry() -> Dictionary:
 ## committed as one generation; only then memory, the monotonic base and ONLINE. A failed commit
 ## pays nothing and starts nothing: memory stays the round before, HALTED, and retry() rebuilds the
 ## candidate with the retry-time now.
+## The forecast cache (FT05 design v2 R2) is cleared only once the new round is published, here or
+## in retry(); a failed commit keeps memory, and so the cache, at the round before.
 func new_round() -> Dictionary:
 	if state != "ready" and state != "bankrupt":
 		return {"ok": false, "reasons": [_refusal()]}
@@ -310,6 +314,7 @@ func new_round() -> Dictionary:
 	if not c["ok"]:
 		pending_new_round = not pending.is_empty()
 		return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}
+	operating.forecast_cache.clear()
 	if state != "readonly":
 		_resume("新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [world["round_index"], c["seq"]])
 	return {"ok": true, "reasons": []}

@@ -931,6 +931,91 @@ func sessions() -> void:
 		eq("online/offline aid equivalence "+key,s.world[key],off[key])
 	s.shutdown()
 
+func tick_both(lanes: Array) -> void:
+	wall += 1000
+	mono += 1000000
+	for x in lanes: x.frame()
+
+func same(label: String, a, b) -> void:
+	eq(label+" cached == reference",
+		[a.state,hash_(a.world),a.last_saved_seq,a.store.seq_hw,a.last_step.get("recovery_reason")],
+		[b.state,hash_(b.world),b.last_saved_seq,b.store.seq_hw,b.last_step.get("recovery_reason")])
+
+## R-L1 (design v2 R2 cache lifecycle): a new round published from ONLINE or BANKRUPT, at once or by
+## retry() after a failed commit, leaves an empty forecast cache; the failed commit publishes nothing.
+## Each case runs a cached session and a use_cache=false reference on the same fixture, clocks and
+## commands, and compares state/world/seq/decision after every action.
+func cache_lifecycle() -> void:
+	records["V05_cache_lifecycle"] = []
+	var initial := Dec.fmt(cat.initial_coins_C*Dec.UC_PER_C)
+	for origin in ["ready","bankrupt"]:
+		for retried in [false,true]:
+			var label := "R-L1 %s %s" % [origin,"retry" if retried else "direct"]
+			var w := expired()
+			w["t"] = 1080 # midnight: the expired G1 waits for the G2 at 06:00, a positive forecast
+			w["first_aid_used"] = 1 if origin == "bankrupt" else 0
+			var solar := place(w,"G2")
+			var a = new_session(w,label.replace(" ","-"))
+			var b = new_session(w,label.replace(" ","-")+"-ref")
+			b.operating.use_cache = false
+			var lanes := [a,b]
+			tick_both(lanes)
+			eq(label+" first tick waits",a.last_step.get("recovery_reason"),"waiting_for_existing_capacity")
+			same(label+" tick 1",a,b)
+			tick_both(lanes)
+			same(label+" tick 2",a,b)
+			ok(label+" cache entry hit before round",a.operating.cache_hits > 0,a.operating.cache_hits)
+			if origin == "bankrupt":
+				for x in lanes: ok(label+" solar off",x.submit("gen_on",[solar,false])["ok"])
+				tick_both(lanes)
+				eq(label+" second condition bankrupt",[a.state,a.world["bankrupt"]],["bankrupt",1])
+				same(label+" bankrupt tick",a,b)
+			var filled: int = a.operating.forecast_cache.size()
+			ok(label+" cache filled before round",filled > 0,filled)
+			var seq0: int = a.store.seq_hw
+			var held := hash_(a.world)
+			var rec := {"case":label,"cache_before":filled,"hits_before":a.operating.cache_hits,"seq_before":seq0,
+				"state_before":a.state,"anchor_before":a.world["wall_consumed_ms"]}
+			if retried:
+				for x in lanes:
+					x.store.fault = {"write":true}
+					ok(label+" failed commit refused",not x.new_round()["ok"])
+				eq(label+" failure halts unpublished",[a.state,hash_(a.world),a.pending_new_round,a.world["round_index"]],
+					["halted",held,true,1])
+				same(label+" after failure",a,b)
+				rec["cache_after_failure"] = a.operating.forecast_cache.size()
+				rec["seq_after_failure"] = a.store.seq_hw
+				wall += 5000
+				mono += 5000000
+				for x in lanes:
+					x.store.fault = {}
+					ok(label+" retry",x.retry()["ok"])
+			else:
+				for x in lanes: ok(label+" new round",x.new_round()["ok"])
+			eq(label+" cache cleared on published round",a.operating.forecast_cache.size(),0)
+			var seq1 := seq0+(2 if retried else 1)
+			eq(label+" published round",
+				[a.state,a.world["round_index"],a.world["coins_uC"],a.world["devices"].size(),a.world["first_aid_used"],
+					a.world["bankrupt"],a.world["wall_consumed_ms"],a.last_saved_seq,a.store.seq_hw,a.pending.is_empty()],
+				["ready",2,initial,0,0,0,wall,seq1,seq1,true])
+			same(label+" after round",a,b)
+			rec["cache_after"] = a.operating.forecast_cache.size()
+			rec["seq_after"] = a.store.seq_hw
+			rec["anchor_after"] = a.world["wall_consumed_ms"]
+			rec["wall_at_commit"] = wall
+			for i in 3:
+				tick_both(lanes)
+				same(label+" new round tick "+str(i+1),a,b)
+			rec["world_sha"] = hash_(a.world)
+			rec["reference_world_sha"] = hash_(b.world)
+			var ra = reopen(a)
+			var rb = reopen(b)
+			eq(label+" readback cached == reference",hash_(ra.world),hash_(rb.world))
+			eq(label+" readback round/anchor",[ra.world["round_index"],ra.world["wall_consumed_ms"],ra.world["coins_uC"]],[2,wall,initial])
+			records["V05_cache_lifecycle"].append(rec)
+			ra.shutdown()
+			rb.shutdown()
+
 func capture(sv: SubViewport, name_: String) -> void:
 	if DisplayServer.get_name() == "headless": return
 	for i in 4: await process_frame
@@ -1045,6 +1130,7 @@ func run() -> void:
 	maintenance()
 	recovery()
 	sessions()
+	cache_lifecycle()
 	await ui()
 	var fails := results.filter(func(r):return not r["ok"]).size()
 	var f := FileAccess.open(out,FileAccess.WRITE)
