@@ -105,6 +105,9 @@ func _build(data: Dictionary) -> String:
 		}
 		for k in MAINT_KEYS:
 			kinds[b["id"]][k] = _i(m[k], b["id"] + " " + k)
+		var u: Dictionary = b["upgrades"]
+		kinds[b["id"]]["upgrade_C"] = [_i(u["0_to_1_C"], b["id"]+" upgrade1"), _i(u["1_to_2_C"], b["id"]+" upgrade2")]
+		kinds[b["id"]]["upgrade_tech"] = [u["level1_requires"], u["level2_requires"]]
 		if b["role"] == "generator" and (kinds[b["id"]]["normal_C_L0"] <= 0 or kinds[b["id"]]["thermal_C_L0"] <= 0 \
 				or kinds[b["id"]]["normal_duration_s"] <= 0 or kinds[b["id"]]["thermal_duration_s"] <= 0):
 			return "buildings.json|%s 维修费或时长不是正整数" % b["id"]

@@ -9,6 +9,7 @@ signal clear_requested
 signal repair_requested
 signal cancel_repair_requested
 signal gen_toggle_requested
+signal upgrade_requested
 
 var title: Label
 var body: Label
@@ -20,6 +21,7 @@ var clear_btn: Button
 var repair_btn: Button
 var cancel_repair_btn: Button
 var gen_btn: Button
+var upgrade_btn: Button
 
 
 func _ready() -> void:
@@ -71,6 +73,7 @@ func _ready() -> void:
 	cancel_repair_btn = _btn(gb, "CancelRepairBtn", cancel_repair_requested)
 	cancel_repair_btn.text = "取消维修…"
 	gen_btn = _btn(gb, "GenBtn", gen_toggle_requested)
+	upgrade_btn = _btn(v, "UpgradeBtn", upgrade_requested)
 	hint = Label.new()
 	hint.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	hint.modulate = Color(1, 1, 1, 0.7)
@@ -90,6 +93,13 @@ func show_info(t: String, lines: PackedStringArray, bad: PackedStringArray, h: S
 	move_btn.visible = can_move
 	clear_btn.visible = can_clear
 	show_gen({})
+	show_upgrade({})
+
+
+func show_upgrade(u: Dictionary) -> void:
+	upgrade_btn.visible = not u.is_empty()
+	upgrade_btn.text = u.get("text", "")
+	upgrade_btn.disabled = not u.get("enabled",false)
 
 
 func _btn(parent: Node, n: String, sig: Signal) -> Button:

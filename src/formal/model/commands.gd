@@ -166,6 +166,45 @@ static func _gen(cat, w: Dictionary, id: int) -> Dictionary:
 	return {"d": d, "r": null}
 
 
+## FT01 §2.2 / FT02 §7: per-device CAS, no skipped levels and no healing/refilling.
+static func upgrade_reasons(cat, w: Dictionary, id: int, from_level: int) -> Array:
+	var d := World.device(w,id)
+	if d.is_empty(): return [_r("NOT_FOUND",id)]
+	if d["level"] != from_level: return [_r("LEVEL_CHANGED",id)]
+	if from_level >= 2: return [_r("MAX_LEVEL")]
+	var k: Dictionary = cat.kinds[d["kind"]]
+	var out: Array = []
+	if not (k["upgrade_tech"][from_level] in w["researched"]): out.append(_r("TECH_MISSING",k["upgrade_tech"][from_level]))
+	if k["role"] == "generator" and (d["status"] != "ok" or d["repair"] != null): out.append(_r("REPAIR_BEFORE_UPGRADE"))
+	var fee: int = k["upgrade_C"][from_level] * Dec.UC_PER_C
+	if World.coins_uC(w) < fee: out.append(_r("COINS_SHORT",(fee-World.coins_uC(w)+Dec.UC_PER_C-1)/Dec.UC_PER_C))
+	return out
+
+
+static func upgrade(cat, w: Dictionary, id: int, from_level: int) -> Dictionary:
+	var reasons := upgrade_reasons(cat,w,id,from_level)
+	if not reasons.is_empty(): return _done(false,w,reasons)
+	var c: Dictionary = w.duplicate(true)
+	var d := World.device(c,id)
+	c["coins_uC"] = Dec.fmt(World.coins_uC(c)-cat.kinds[d["kind"]]["upgrade_C"][from_level]*Dec.UC_PER_C)
+	d["level"] += 1
+	World.field_rec(c,d["field"])["field_rev"] += 1
+	return _done(true,c,[])
+
+
+## Stored field switches: generation pause does not pause cooling, paid repair or stock delivery.
+static func field_switch(cat, w: Dictionary, fid: String, key: String, value: bool) -> Dictionary:
+	var f := World.field_rec(w,fid)
+	if f.is_empty(): return _done(false,w,[_r("UNKNOWN_FIELD",fid)])
+	if not f["enabled"]: return _done(false,w,[_r("FIELD_DISABLED",fid)])
+	if not (key in ["paused","auto_maint"]): return _done(false,w,[_r("UNKNOWN_COMMAND",key)])
+	if key == "auto_maint" and value and not ("T2-01" in w["researched"]): return _done(false,w,[_r("TECH_MISSING","T2-01")])
+	if f[key] == value: return _done(false,w,[_r("SWITCH_SAME")])
+	var c: Dictionary = w.duplicate(true)
+	World.field_rec(c,fid)[key] = value
+	return _done(true,c,[])
+
+
 ## Repair kind and price for a broken generator row: {kind: normal|thermal, fee_C, dur_s}.
 static func repair_quote(cat, d: Dictionary) -> Dictionary:
 	var th: bool = d["status"] == "heat_broken"

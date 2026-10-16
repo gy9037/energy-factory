@@ -81,6 +81,9 @@ var dialog
 var confirm
 var confirm_args: Dictionary = {}
 var round_btn: Button
+var auto_btn: Button
+var field_gen_btn: Button
+var last_recovery_notice_t := -1
 var hover_label: Label
 var notice_label: Label
 var blocked_box: CenterContainer
@@ -179,6 +182,10 @@ func boot(a: PackedStringArray) -> void:
 		session_hook.call(session)
 	session.changed.connect(_on_session)
 	session.start(a)
+	# A loaded, stopped bankrupt round has no new recovery episode. Keep its committed receipt
+	# manually accessible without auto-opening an old report or re-crediting anything.
+	if session.state == "bankrupt" and session.world["last_report"] != null:
+		recovery_records = [session.world["last_report"].duplicate(true)]
 	_on_session()
 	if not session.notes.is_empty():
 		notice = "；".join(PackedStringArray(session.notes)) + ("；" + notice if notice != "" else "")
@@ -264,6 +271,16 @@ func _build_ui() -> void:
 	recovery_btn.focus_mode = Control.FOCUS_NONE
 	recovery_btn.pressed.connect(_open_recovery_results)
 	th.add_child(recovery_btn)
+	auto_btn = Button.new()
+	auto_btn.name = "AutoMaintenance"
+	auto_btn.focus_mode = Control.FOCUS_NONE
+	auto_btn.pressed.connect(func(): _field_switch("auto_maint"))
+	th.add_child(auto_btn)
+	field_gen_btn = Button.new()
+	field_gen_btn.name = "FieldGeneration"
+	field_gen_btn.focus_mode = Control.FOCUS_NONE
+	field_gen_btn.pressed.connect(func(): _field_switch("paused"))
+	th.add_child(field_gen_btn)
 	operating_feedback = Label.new()
 	operating_feedback.name = "OperatingFeedback"
 	operating_feedback.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
@@ -365,6 +382,7 @@ func _build_ui() -> void:
 	panel.repair_requested.connect(_on_repair)
 	panel.cancel_repair_requested.connect(_open_cancel_repair)
 	panel.gen_toggle_requested.connect(_on_gen_toggle)
+	panel.upgrade_requested.connect(_open_upgrade)
 	confirm.confirmed.connect(_on_confirm)
 	confirm.closed.connect(func():
 		confirm_args = {}
@@ -392,6 +410,14 @@ static func _box(c: Color) -> StyleBoxFlat:
 
 
 func _on_session() -> void:
+	if session.last_step.get("t",-1) != last_recovery_notice_t:
+		var r: Dictionary = session.last_step
+		if r.get("first_aid",0) > 0:
+			notice = "本轮一次救助：为 #%d 补维修差额 %s C 并立即付费开修，余额为0；再次无力恢复将结束本轮" % [r["aid_device"],Feedback.amount(r["aid_grant_uC"],6)]
+		elif not r.get("auto_repairs",[]).is_empty():
+			notice = "自动维护已付费开始：" + str(r["auto_repairs"]) + "；正常维修5秒，不清热，可选中查看"
+		if r.get("bankrupt",0) > 0: notice = "本轮再次因正常耗尽无力恢复，已破产；经营停止，请确认开始新一轮"
+		last_recovery_notice_t = r.get("t",-1)
 	if session.cat != null and not _view_ready:
 		_view_ready = true
 		cat = session.cat
@@ -435,6 +461,8 @@ func _refresh() -> void:
 		return
 	var st: String = session.state
 	var has_world: bool = not session.world.is_empty()
+	view.build_mode = building_kind() != ""
+	view.queue_redraw()
 	body.visible = has_world
 	blocked_box.visible = not has_world
 	halt_bar.visible = st == "halted"
@@ -452,6 +480,13 @@ func _refresh() -> void:
 	round_btn.visible = has_world
 	if has_world:
 		var w: Dictionary = session.world
+		var fr := World.field_rec(w,fid)
+		auto_btn.text = "自动维护：" + ("开（点击关闭）" if fr["auto_maint"] else "关（点击开启）")
+		auto_btn.disabled = not editable() or not ("T2-01" in w["researched"])
+		auto_btn.tooltip_text = "需T2-01；只自动付费修正常耗尽，不修热坏、不清热；取消后该机暂停"
+		field_gen_btn.text = "恢复本场发电" if fr["paused"] else "暂停本场发电"
+		field_gen_btn.disabled = not editable()
+		field_gen_btn.tooltip_text = "只暂停发电；储能交付、科研、散热与已付维修继续，残热仍会损耗"
 		var step: Dictionary = session.last_step
 		var perf := Feedback.field(step,fid) if step.get("t",-2)+1 == w["t"] else {}
 		operating_time.text = Feedback.clock(step["t"] if not perf.is_empty() else w["t"],session.eco)
@@ -519,11 +554,11 @@ func _hover_text(c: Vector2i) -> String:
 	var s := GridBasis.coord(c.x, c.y) + " · "
 	match l["state"]:
 		"terrain":
-			s += "地形（不可建）"
+			s += "地形（不可建）" if building_kind() != "" else "地形"
 		"unpurchased":
 			s += "未购 %s" % l["eid"]
 		"buildable":
-			s += "可建地"
+			s += "可建地" if building_kind() != "" else "草地"
 		_:
 			s += "场地外"
 	var o: int = view.occ_at(c)
@@ -611,6 +646,13 @@ func _refresh_panel() -> void:
 		var h := "按住 350 ms 并拖动 6 px 移动；或按 M 用方向键移动" if editable() else "当前不能修改"
 		panel.show_info("#%d %s %s" % [d["id"], d["kind"], kd["name"]], lines, dbad, h, editable(), true, warn)
 		panel.show_gen(g)
+		var ur := Commands.upgrade_reasons(cat,w,d["id"],d["level"])
+		var utext := "已达 L2" if d["level"] == 2 else "升级到 L%d（%d C）…" % [d["level"]+1,kd["upgrade_C"][d["level"]]]
+		panel.show_upgrade({"text":utext,"enabled":editable() and ur.is_empty()})
+		if not ur.is_empty():
+			panel.body.text += "\n升级：" + Reasons.join(cat,ur)
+		else:
+			panel.body.text += "\n本座可升级；" + _upgrade_effect(d)
 		return
 	panel.show_info("未选中", ["单击设备选中", "按住拖动：移动设备", "中键或 Space+左键拖动：平移", "滚轮：缩放 75/100/125/150%"], [], "", false, false)
 
@@ -722,6 +764,39 @@ func _on_retry() -> void:
 
 # ---- generator: repair / cancel repair / switch (FT-01 §1, §4)
 
+func _field_switch(key: String) -> void:
+	var f := World.field_rec(session.world,fid)
+	var r: Dictionary = session.submit(key,[fid,not f[key]])
+	notice = "本场设置已保存" if r["ok"] else Reasons.join(cat,r["reasons"])
+	_refresh()
+
+
+func _upgrade_effect(d: Dictionary) -> String:
+	var role: String = cat.kinds[d["kind"]]["role"]
+	var tab: Array = session.eco.rates(session.world["researched"])["kind"][d["kind"]]
+	var a: Dictionary = tab[d["level"]]
+	var b: Dictionary = tab[mini(2,d["level"]+1)]
+	var keys: Array
+	match role:
+		"generator": keys = [["power","出力","E/s"],["heat","新增热","H/s"]]
+		"cooler": keys = [["cool","散热","H/s"]]
+		"storage": keys = [["cap","容量","E"],["chg","充电","E/s"],["dis","放电","E/s"]]
+		"research": keys = [["load","科研耗电上限","E/s"]]
+		"customer": keys = [["svc","接入吞吐","E/s"]]
+		_: keys = [["thr","吞吐","E/s"]]
+	var lines: PackedStringArray = []
+	for item in keys:
+		var av: int = a[item[0]][session.eco.phase_index(session.world["t"])] if item[0] == "power" else a[item[0]]
+		var bv: int = b[item[0]][session.eco.phase_index(session.world["t"])] if item[0] == "power" else b[item[0]]
+		lines.append("%s %s→%s %s" % [item[1],Feedback.amount(av),Feedback.amount(bv),item[2]])
+	return "；".join(lines)
+
+
+func _open_upgrade() -> void:
+	var d := World.device(session.world,selected)
+	if d.is_empty() or not editable(): return
+	_open_confirm({"tag":"upgrade","id":d["id"],"level":d["level"]})
+
 
 func _on_repair() -> void:
 	var d := World.device(session.world, selected)
@@ -793,7 +868,18 @@ func _fill_confirm() -> void:
 	var w: Dictionary = session.world
 	var tag: String = confirm_args.get("tag", "")
 	var lines: PackedStringArray = []
+	confirm.ok_btn.disabled = false
 	match tag:
+		"upgrade":
+			var d := World.device(w,confirm_args["id"])
+			var rs := Commands.upgrade_reasons(cat,w,confirm_args["id"],confirm_args["level"])
+			if not d.is_empty():
+				lines.append("仅升级 #%d %s：L%d→L%d" % [d["id"],d["kind"],confirm_args["level"],mini(2,confirm_args["level"]+1)])
+				if confirm_args["level"] < 2: lines.append("本次费用 %d C；%s" % [cat.kinds[d["kind"]]["upgrade_C"][confirm_args["level"]],_upgrade_effect(d)])
+			lines.append("占地、位置、温度、剩余寿命、现有库存与实际建造购价保持；同类其它设备不变，新建仍为L0")
+			if not rs.is_empty(): lines.append(Reasons.join(cat,rs))
+			confirm.open(tag,"单座升级",lines,"确认升级")
+			confirm.ok_btn.disabled = not editable() or not rs.is_empty()
 		"heat_repair":
 			var d := World.device(w, confirm_args["id"])
 			if d.is_empty():
@@ -836,6 +922,10 @@ func _on_confirm(tag: String) -> void:
 	var a: Dictionary = confirm_args
 	confirm.close()
 	match tag:
+		"upgrade":
+			var r: Dictionary = session.submit("upgrade",[a["id"],a["level"]])
+			notice = "本座升级已保存" if r["ok"] else "未升级："+Reasons.join(cat,r["reasons"])
+			_refresh()
 		"heat_repair":
 			_submit_repair(a["id"], a["status"])
 		"cancel_repair":
@@ -953,6 +1043,8 @@ func h_can_edit() -> bool:
 
 
 func h_preview(p: Dictionary) -> void:
+	view.build_mode = building_kind() != ""
+	_refresh_status()
 	preview = p
 	preview_reasons = []
 	if not p.is_empty():

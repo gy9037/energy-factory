@@ -63,6 +63,14 @@ static func text(cat, r: Dictionary) -> String:
 			return "设备不在维修中"
 		"GEN_SAME":
 			return "发电已经是%s状态" % ("开启" if a else "暂停")
+		"LEVEL_CHANGED":
+			return "单座等级已变化，请重新选择升级；不会重复扣费"
+		"MAX_LEVEL":
+			return "已达本轮最高等级 L2"
+		"REPAIR_BEFORE_UPGRADE":
+			return "发电设备受损或正在维修，修好后才能升级"
+		"SWITCH_SAME":
+			return "开关状态已相同"
 		_:
 			return "%s %s" % [r["code"], "" if a == null else str(a)]
 

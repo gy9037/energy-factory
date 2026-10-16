@@ -19,6 +19,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 RUN, MODE = sys.argv[1:3]
+SUITE = next((a[8:] for a in sys.argv[3:] if a.startswith("--suite=")), "m1")
+assert SUITE in ("m1","ft05")
 PROTECT_DEFAULTS = sys.platform == "darwin"
 PREFIX = "protected-" if PROTECT_DEFAULTS else ""
 ATTEMPT = next((a[10:] for a in sys.argv[3:] if a.startswith("--attempt=")), "")
@@ -26,7 +28,7 @@ assert not ATTEMPT or re.fullmatch(r"[a-z0-9]+", ATTEMPT)
 if ATTEMPT:
     PREFIX += "attempt" + ATTEMPT + "-"
 assert re.fullmatch(r"run-[0-9TZ]+", RUN)
-OUT = ROOT / "docs/verification/evidence/m1" / RUN / "package"
+OUT = ROOT / "docs/verification/evidence" / SUITE / RUN / "package"
 OUT.mkdir(parents=True, exist_ok=True)
 spec = importlib.util.spec_from_file_location("guard", ROOT / "docs/ft02/ft02_launch_guard.py")
 guard = importlib.util.module_from_spec(spec)
@@ -36,7 +38,7 @@ SOURCE = next((a[9:] for a in sys.argv[3:] if a.startswith("--source=")),
               subprocess.check_output(["git","rev-parse","HEAD"], cwd=ROOT, text=True).strip())
 assert re.fullmatch(r"[0-9a-f]{40}", SOURCE)
 BUILD = ROOT / "builds/formal-f1" / SOURCE / "macos"
-ZIP = BUILD / "EnergyFactoryFormalF1-M1.zip"
+ZIP = BUILD / ("EnergyFactoryFormalF1-FT05.zip" if SUITE == "ft05" else "EnergyFactoryFormalF1-M1.zip")
 APP = BUILD / "unzipped/Energy Factory Formal Test.app"
 BIN = APP / "Contents/MacOS/Energy Factory Formal Test"
 
@@ -149,7 +151,22 @@ def pck_members(path):
     return {"format":fmt,"engine":engine,"members":members}
 
 
-if MODE == "real-parse":
+if MODE in ("ft05", "ft05-window", "ft05-pack", "ft05-parse"):
+    assert SUITE == "ft05"
+    name = PREFIX+MODE
+    driver = ROOT/"tests/formal/ft05_runner.gd"
+    assert not (OUT/(name+"-argv.json")).exists(), "Use a fresh --attempt= label; preserve failed evidence"
+    (OUT/(name+"-driver.gd")).write_bytes(driver.read_bytes())
+    put(name+"-driver.json",{"path":str(driver),"sha256":sha(driver)})
+    engine = ["--headless"] if MODE in ("ft05","ft05-parse") else []
+    if MODE == "ft05-parse": engine += ["--check-only"]
+    engine += (["--main-pack",str(APP/"Contents/Resources/Energy Factory Formal Test.pck")] if MODE == "ft05-pack" else ["--path",str(ROOT)])
+    engine += ["--script",str(driver)]
+    launch(MODE,GODOT,engine,["--scratch="+str(OUT/name/"scratch"),"--out="+str(OUT/name/"result.json"),"--screens="+str(OUT/name/"screens")])
+    if MODE != "ft05-parse":
+        result = json.loads((OUT/name/"result.json").read_text())
+        assert result["failures"] == 0
+elif MODE == "real-parse":
     launch(MODE,GODOT,["--headless","--check-only","--path",str(ROOT),"--script","tests/formal/m1_recovery_realtime.gd"])
 elif MODE in ("real-seed", "real-long", "real-short"):
     name = PREFIX+MODE
@@ -221,6 +238,9 @@ elif MODE == "startup":
     worlds = list((OUT/(PREFIX+"normal-startup")/"save").glob("world-*.json"))
     assert worlds, "No formal generation at the verification root"
     put(PREFIX+"startup-result.json",{"verification_dir_generations":[p.name for p in worlds],"native_mouse":False,"windows_tested":False})
+elif MODE == "status":
+    exclusive()
+    print("No game/editor instances; no engine launched")
 elif MODE == "final":
     exclusive()
     manifest = json.loads((OUT/"manifest.json").read_text())

@@ -1,7 +1,7 @@
 extends RefCounted
 ## Session: the only path from player intent and elapsed time to the world (FT-02 §7, §9.5, §10;
 ## K-11, K-15..K-17, U-06, U-13). Commands, online ticks and catch-up batches all run on a candidate
-## copy; online and offline use the same Tick.step. A candidate that must be saved is committed as a
+## copy; online and offline use the same OperatingStep (core Tick + FT05 recovery). A candidate that must be saved is committed as a
 ## new generation and only then published to memory. A failed commit enters HALTED: memory keeps the
 ## state before the candidate, every command is refused and the candidate is kept fixed for retry().
 ## States (FT-02 §10.3): boot | error | blocked | readonly | recovering | ready (= ONLINE) | bankrupt
@@ -17,6 +17,7 @@ const World = preload("res://src/formal/model/world.gd")
 const Commands = preload("res://src/formal/model/commands.gd")
 const Econ = preload("res://src/formal/model/econ.gd")
 const Tick = preload("res://src/formal/model/tick.gd")
+const OperatingStep = preload("res://src/formal/model/operating_step.gd")
 const Tech = preload("res://src/formal/model/tech.gd")
 const Dec = preload("res://src/formal/model/dec.gd")
 
@@ -71,9 +72,11 @@ var _acc_us := 0
 var _batch: Dictionary = {}
 var _batch_stop := 0
 var _batch_rep := {}
+var operating = OperatingStep.new()
 
 
 func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -> void:
+	operating = OperatingStep.new()
 	pending = {}
 	pending_new_round = false
 	_batch = {}
@@ -188,6 +191,10 @@ func submit(cmd: String, a: Array) -> Dictionary:
 			res = Commands.cancel_repair(cat, world, a[0])
 		"gen_on":
 			res = Commands.set_gen_on(cat, world, a[0], a[1])
+		"upgrade":
+			res = Commands.upgrade(cat, world, a[0], a[1])
+		"auto_maint", "paused":
+			res = Commands.field_switch(cat, world, a[0], cmd, a[1])
 		_:
 			return {"ok": false, "reasons": [_r("UNKNOWN_COMMAND", cmd)]}
 	if not res["ok"]:
@@ -312,6 +319,9 @@ func new_round() -> Dictionary:
 ## otherwise RECOVERING, which goes straight to ONLINE (keeping msg) when there is no job and n = 0.
 func _resume(msg: String) -> void:
 	if world["bankrupt"] == 1:
+		if not _recovery_reports.is_empty():
+			_completed_recoveries.append(_recovery_reports)
+			_recovery_reports = []
 		_to("bankrupt", "已破产：本轮已结束，存档不再推进")
 		return
 	_to("recovering", msg)
@@ -331,6 +341,12 @@ func frame() -> void:
 ## now), then C0 for the gap since the anchor (FT-02 §10.2), then ONLINE. Stops at the deadline.
 func _recover(deadline_us: int) -> void:
 	while state == "recovering":
+		if world["bankrupt"] == 1:
+			if not _recovery_reports.is_empty():
+				_completed_recoveries.append(_recovery_reports)
+				_recovery_reports = []
+			_to("bankrupt", "正常耗尽后再次无力恢复售电，本轮已破产；可确认开始新一轮")
+			return
 		if world["catchup"] != null:
 			if not _batch_run(deadline_us):
 				return
@@ -371,15 +387,16 @@ func _batch_run(deadline_us: int) -> bool:
 	if _batch.is_empty():
 		_batch = world.duplicate(true)
 		_batch_stop = mini(int(_batch["t"]) + BATCH, int(_batch["catchup"]["target_t"]))
-		_batch_rep = {"ticks": 0, "repairs": 0, "heat_broken": 0}
+		_batch_rep = {"ticks": 0, "repairs": 0, "heat_broken": 0, "first_aid": 0}
 	while int(_batch["t"]) < _batch_stop:
-		var r := Tick.step(cat, eco, _batch)
+		var r: Dictionary = operating.step(cat, eco, _batch)
 		if not r["ok"]:
 			_fault("内部校验失败：" + str(r["errors"][0]))
 			return false
 		_batch_step = r
 		_batch["wall_consumed_ms"] = int(_batch["wall_consumed_ms"]) + 1000
 		_count(_batch_rep, r)
+		if _batch["bankrupt"] == 1: break
 		if int(_batch["t"]) < _batch_stop and Time.get_ticks_usec() >= deadline_us:
 			return false
 	var b: Dictionary = _batch
@@ -388,12 +405,13 @@ func _batch_run(deadline_us: int) -> bool:
 	j["rep_ticks"] += _batch_rep["ticks"]
 	j["rep_repairs"] += _batch_rep["repairs"]
 	j["rep_heat_broken"] += _batch_rep["heat_broken"]
+	j["rep_first_aid"] += _batch_rep["first_aid"]
 	j["rep_coins_uC"] = _dsum(j["rep_coins_uC"], b["coins_uC"], world["coins_uC"])
 	j["rep_rp_uRP"] = _dsum(j["rep_rp_uRP"], b["rp_uRP"], world["rp_uRP"])
-	var last: bool = b["t"] == j["target_t"]
+	var last: bool = b["t"] == j["target_t"] or b["bankrupt"] == 1
 	if last:
 		b["last_report"] = {"job": j["job"], "credit_ms": j["credit_ms"], "trunc_ms": j["trunc_ms"],
-			"ticks": j["rep_ticks"], "dropped_ticks": 0, "bankrupt": 0, "coins_uC": j["rep_coins_uC"],
+			"ticks": j["rep_ticks"], "dropped_ticks": j["target_t"]-b["t"], "bankrupt": b["bankrupt"], "coins_uC": j["rep_coins_uC"],
 			"rp_uRP": j["rep_rp_uRP"], "repairs": j["rep_repairs"], "first_aid": j["rep_first_aid"],
 			"heat_broken": j["rep_heat_broken"]}
 		b["catchup"] = null
@@ -407,6 +425,7 @@ func _batch_run(deadline_us: int) -> bool:
 static func _count(sums: Dictionary, r: Dictionary) -> void:
 	sums["ticks"] += 1
 	sums["repairs"] += r["repaired"].size()
+	sums["first_aid"] += r.get("first_aid",0)
 	for e in r["expired"]:
 		if e["status"] == "heat_broken":
 			sums["heat_broken"] += 1
@@ -456,7 +475,7 @@ func _online() -> void:
 ## it the candidate is a failed assertion (§9.5) before any publish or save, and is never clamped.
 func _online_tick() -> void:
 	var c: Dictionary = world.duplicate(true)
-	var r := Tick.step(cat, eco, c)
+	var r: Dictionary = operating.step(cat, eco, c)
 	if not r["ok"]:
 		_fault("内部校验失败：" + str(r["errors"][0]))
 		return
@@ -464,14 +483,14 @@ func _online_tick() -> void:
 	if c["wall_consumed_ms"] > Dec.MAX_JSON_INT:
 		_fault("内部校验失败：int wall_consumed_ms")
 		return
-	if c["t"] - ckpt_t < SAVE_EVERY and r["repaired"].is_empty() and r["expired"].is_empty():
+	if c["t"] - ckpt_t < SAVE_EVERY and r["repaired"].is_empty() and r["expired"].is_empty() and r["auto_repairs"].is_empty() and r["first_aid"] == 0 and c["bankrupt"] == 0:
 		world = c
 		last_step = r
 		changed.emit()
 		return
 	_saving_step = r
 	if _save_checked(c):
-		_to("ready", "已保存（第 %d 代）" % last_saved_seq)
+		_to("bankrupt" if world["bankrupt"] == 1 else "ready", "本轮已破产，可开始新一轮" if world["bankrupt"] == 1 else "已保存（第 %d 代）" % last_saved_seq)
 
 
 ## Drain presentation notifications; acknowledgement never changes world, money or time.

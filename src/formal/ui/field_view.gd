@@ -47,6 +47,7 @@ var selected := 0
 var hover := GridBasis.NONE
 var preview: Dictionary = {}
 var preview_ok := true
+var build_mode := false
 var input = null  # MapInput
 var last_p := Vector2.ZERO
 var _pan_rem := Vector2.ZERO
@@ -435,6 +436,19 @@ func _label_cell(cells: Array) -> Vector2i:
 	return best
 
 
+## Land availability marks are transient building aids, never normal terrain decoration.
+func _placement_mark(r: Rect2, available: bool) -> void:
+	var p := r.position + r.size*Vector2(0.8,0.78)
+	var s := minf(r.size.x,r.size.y)*0.12
+	var col := Color(0.12,0.42,0.2,0.85) if available else Color(0.62,0.22,0.18,0.85)
+	if available:
+		draw_line(p+Vector2(-s,0),p+Vector2(-s*0.2,s*0.65),col,2,true)
+		draw_line(p+Vector2(-s*0.2,s*0.65),p+Vector2(s,-s*0.7),col,2,true)
+	else:
+		draw_line(p-Vector2(s,s),p+Vector2(s,s),col,2,true)
+		draw_line(p+Vector2(-s,s),p+Vector2(s,-s),col,2,true)
+
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), C_BG)
 	if basis == null or cat == null or world.is_empty():
@@ -468,6 +482,8 @@ func _draw() -> void:
 					if l >= L_ZONE:
 						draw_texture_rect(art("terrain/meadow-floor"), r, false)
 						draw_texture_rect(art("terrain/land-purchase-overlay"), r, false)
+			if build_mode:
+				_placement_mark(r,l == L_LAND and occ[y*fw+x] == 0)
 	# Unpurchased segment outlines and labels (every part, so the E2 one-cell fragment shows).
 	var first := {}
 	for comp in comps:
@@ -509,9 +525,9 @@ func _draw() -> void:
 	# Preview (build or move): footprint tint, translucent sprite, outline, name and direction.
 	if not preview.is_empty():
 		var pc := World.placed_cells(cat, preview["kind"], preview["x"], preview["y"], preview["rot"])
-		var pcol := C_OK if preview_ok else C_BAD
-		for c in pc:
-			draw_rect(_rect(c), pcol)
+		var pcol := (C_OK if preview_ok else C_BAD) if build_mode else Color(0.7,0.85,1,0.7)
+		if build_mode:
+			for c in pc: draw_rect(_rect(c), pcol)
 		draw_texture_rect(building_art(preview["kind"], preview["rot"]), sprite_rect(preview["kind"], preview["x"], preview["y"], preview["rot"]), false, Color(1, 1, 1, 0.6))
 		_outline(pc, pcol.darkened(0.4), 3.0)
 		var lc := _label_cell(pc)
