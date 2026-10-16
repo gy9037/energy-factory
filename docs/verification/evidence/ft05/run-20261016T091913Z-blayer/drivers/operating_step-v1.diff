@@ -1,0 +1,59 @@
+diff --git a/src/formal/model/operating_step.gd b/src/formal/model/operating_step.gd
+index d7f643c..5ac4b32 100644
+--- a/src/formal/model/operating_step.gd
++++ b/src/formal/model/operating_step.gd
+@@ -13,10 +13,12 @@ var forecast_ticks := 0
+ var candidate_ticks := 0
+ var cache_hits := 0
+ 
++## Advances w IN PLACE. w must be the caller's private candidate (Session passes a deep copy and
++## publishes it only on success); on ok=false it may be partly advanced and must be discarded.
+ func step(cat, eco, w: Dictionary) -> Dictionary:
+ 	if w["bankrupt"] == 1:
+ 		return {"ok":false,"errors":["bankrupt world cannot advance"],"t":w["t"]}
+-	var c: Dictionary = w.duplicate(true)
++	var c: Dictionary = w
+ 	var r := Tick.step(cat,eco,c)
+ 	r["auto_repairs"] = []
+ 	r["first_aid"] = 0
+@@ -46,7 +48,6 @@ func step(cat, eco, w: Dictionary) -> Dictionary:
+ 		else:
+ 			c["bankrupt"] = 1
+ 			r["bankrupt"] = 1
+-	w.merge(c,true)
+ 	return r
+ 
+ 
+@@ -174,21 +175,26 @@ func future_sale(cat, eco, w: Dictionary) -> Dictionary:
+ 		if d["status"] == "ok" or (d["repair"] != null and d["repair"]["kind"] == "normal"): source = true
+ 		if d["status"] == "normal_expired" and f["auto_maint"] and "T2-01" in w["researched"] and World.coins_uC(w) >= Commands.repair_quote(cat,d)["fee_C"]*Dec.UC_PER_C: source = true
+ 	if not source: return {"ok":true,"sale":false}
+-	var c: Dictionary = w.duplicate(true)
++	# Design v2 R2: the cache is consulted ONLY at this entry. A miss runs the full window; a hit
++	# in mid-window could extend it past cycle_s (stored suffix distance is not kept). Path keys
++	# are built only to store the positive suffix, and not at all without the cache.
+ 	var path: Array = []
+-	for i in eco.cycle_s:
+-		var key := forecast_key(c)
+-		if use_cache and forecast_cache.has(key):
++	if use_cache:
++		var k0 := forecast_key(w)
++		if forecast_cache.has(k0):
+ 			cache_hits += 1
+ 			return {"ok":true,"sale":true}
+-		path.append(key)
++		path.append(k0)
++	var c: Dictionary = w.duplicate(true)
++	for i in eco.cycle_s:
+ 		var r := Tick.step(cat,eco,c)
+ 		forecast_ticks += 1
+ 		if not r["ok"]: return {"ok":false,"error":"aid future projection: "+str(r["errors"])}
+ 		automatic(cat,c)
+ 		if r["income_uC"] > 0:
+-			if forecast_cache.size()+path.size() > eco.cycle_s: forecast_cache.clear()
+ 			if use_cache:
++				if forecast_cache.size()+path.size() > eco.cycle_s: forecast_cache.clear()
+ 				for k in path: forecast_cache[k] = true
+ 			return {"ok":true,"sale":true}
++		if use_cache and i+1 < eco.cycle_s: path.append(forecast_key(c))
+ 	return {"ok":true,"sale":false}

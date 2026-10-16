@@ -1,0 +1,142 @@
+{
+  "cases": [
+    {
+      "case": "large-c",
+      "commands": [],
+      "engines": {
+        "new_cache": {
+          "cache_entries": 0,
+          "cache_hits": 0,
+          "candidate_ticks": 1914,
+          "diff_steps": 0,
+          "final_sha": "a90aff6023be11b1104be5ec302747cd57ceef1093f1a3fd9521d968b34e9eec",
+          "first_diffs": [],
+          "forecast_ticks": 1440,
+          "max_window": 1440
+        },
+        "new_nocache": {
+          "cache_entries": 0,
+          "cache_hits": 0,
+          "candidate_ticks": 1914,
+          "diff_steps": 0,
+          "final_sha": "a90aff6023be11b1104be5ec302747cd57ceef1093f1a3fd9521d968b34e9eec",
+          "first_diffs": [],
+          "forecast_ticks": 1440,
+          "max_window": 1440
+        },
+        "ref": {
+          "cache_entries": 0,
+          "cache_hits": 0,
+          "candidate_ticks": 1914,
+          "diff_steps": 0,
+          "final_sha": "a90aff6023be11b1104be5ec302747cd57ceef1093f1a3fd9521d968b34e9eec",
+          "first_diffs": [],
+          "forecast_ticks": 1440,
+          "max_window": 1440
+        }
+      },
+      "final_sha": "a90aff6023be11b1104be5ec302747cd57ceef1093f1a3fd9521d968b34e9eec",
+      "ref_forecast_ticks_per_step": [
+        1440
+      ],
+      "start_sha": "eec3a2a4e7d3d46f3559df35fd64a29cdcc66b27192b43e2825a147dd884e449",
+      "steps": 1,
+      "trace": [
+        [
+          1081,
+          true,
+          "normal_expiry_no_funds",
+          1,
+          522,
+          [],
+          0,
+          0,
+          0
+        ]
+      ],
+      "trace_cols": [
+        "t_after",
+        "ok",
+        "recovery_reason",
+        "first_aid",
+        "aid_device",
+        "auto_repairs",
+        "bankrupt",
+        "income_uC",
+        "n_errors"
+      ]
+    }
+  ],
+  "checks": 6,
+  "contract": {},
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "ref_cache_info": [],
+  "results": [
+    {
+      "detail": "",
+      "name": "large-c new_cache == ref every step (report+world, 1)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "large-c new_nocache == ref every step (report+world, 1)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "large-c new_nocache forecast ticks per step == ref",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "large-c new_cache forecast ticks <= ref",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "large-c ref max forecast window 1440",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "large-c covers first aid",
+      "ok": true
+    }
+  ],
+  "runner": "ft05_equiv.gd",
+  "scenario": "large-c",
+  "timing": {
+    "large-c/new_cache": {
+      "max_step_ms": 37272.971,
+      "steps_ms": [
+        37272.971
+      ],
+      "total_ms": 37272.971
+    },
+    "large-c/new_nocache": {
+      "max_step_ms": 32135.235,
+      "steps_ms": [
+        32135.235
+      ],
+      "total_ms": 32135.235
+    },
+    "large-c/ref": {
+      "max_step_ms": 37821.548,
+      "steps_ms": [
+        37821.548
+      ],
+      "total_ms": 37821.548
+    }
+  }
+}

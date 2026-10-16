@@ -1,0 +1,157 @@
+{
+  "cases": [
+    {
+      "case": "large-d",
+      "commands": [],
+      "engines": {
+        "new_cache": {
+          "cache_entries": 360,
+          "cache_hits": 1,
+          "candidate_ticks": 3852,
+          "diff_steps": 0,
+          "final_sha": "66ad306a0bd50f9290775cf14842ece97dae862b77c905a93d860e75c65323f0",
+          "first_diffs": [],
+          "forecast_ticks": 360,
+          "max_window": 360
+        },
+        "new_nocache": {
+          "cache_entries": 0,
+          "cache_hits": 0,
+          "candidate_ticks": 3852,
+          "diff_steps": 0,
+          "final_sha": "66ad306a0bd50f9290775cf14842ece97dae862b77c905a93d860e75c65323f0",
+          "first_diffs": [],
+          "forecast_ticks": 719,
+          "max_window": 360
+        },
+        "ref": {
+          "cache_entries": 0,
+          "cache_hits": 0,
+          "candidate_ticks": 3852,
+          "diff_steps": 0,
+          "final_sha": "66ad306a0bd50f9290775cf14842ece97dae862b77c905a93d860e75c65323f0",
+          "first_diffs": [],
+          "forecast_ticks": 719,
+          "max_window": 360
+        }
+      },
+      "final_sha": "66ad306a0bd50f9290775cf14842ece97dae862b77c905a93d860e75c65323f0",
+      "ref_forecast_ticks_per_step": [
+        360,
+        359
+      ],
+      "start_sha": "48a9520b158c57f0034aee82e2c61e14b669b6252d83f5eb409540b7e780161f",
+      "steps": 2,
+      "trace": [
+        [
+          1081,
+          true,
+          "waiting_for_existing_capacity",
+          0,
+          0,
+          [],
+          0,
+          0,
+          0
+        ],
+        [
+          1082,
+          true,
+          "waiting_for_existing_capacity",
+          0,
+          0,
+          [],
+          0,
+          0,
+          0
+        ]
+      ],
+      "trace_cols": [
+        "t_after",
+        "ok",
+        "recovery_reason",
+        "first_aid",
+        "aid_device",
+        "auto_repairs",
+        "bankrupt",
+        "income_uC",
+        "n_errors"
+      ]
+    }
+  ],
+  "checks": 6,
+  "contract": {},
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "ref_cache_info": [],
+  "results": [
+    {
+      "detail": "",
+      "name": "large-d new_cache == ref every step (report+world, 2)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "large-d new_nocache == ref every step (report+world, 2)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "large-d new_nocache forecast ticks per step == ref",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "large-d new_cache forecast ticks <= ref",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "large-d covers reason waiting_for_existing_capacity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "large-d new_cache entry hit used",
+      "ok": true
+    }
+  ],
+  "runner": "ft05_equiv.gd",
+  "scenario": "large-d",
+  "timing": {
+    "large-d/new_cache": {
+      "max_step_ms": 23397.674,
+      "steps_ms": [
+        23397.674,
+        16261.901
+      ],
+      "total_ms": 39659.575
+    },
+    "large-d/new_nocache": {
+      "max_step_ms": 22667.039,
+      "steps_ms": [
+        18619.818,
+        22667.039
+      ],
+      "total_ms": 41286.857
+    },
+    "large-d/ref": {
+      "max_step_ms": 23445.978,
+      "steps_ms": [
+        23445.978,
+        21054.109
+      ],
+      "total_ms": 44500.087
+    }
+  }
+}
