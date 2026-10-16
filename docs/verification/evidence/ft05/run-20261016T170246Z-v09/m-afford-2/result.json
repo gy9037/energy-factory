@@ -1,0 +1,354 @@
+{
+  "args": [
+    "--verification-dir=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/m-afford-2/save",
+    "--scratch=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/m-afford-2/scratch",
+    "--out=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/m-afford-2/result.json",
+    "--mode=matrix",
+    "--fixture=afford",
+    "--cold=1"
+  ],
+  "budget_us": 8000,
+  "checks": 6,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "fixture": "afford",
+  "fixture_info": {
+    "coins_uC": "1000000000",
+    "devices_N": 784,
+    "enabled_fields_F": 6,
+    "envelope_bytes": 68295,
+    "fields": [
+      {
+        "id": "F01",
+        "kinds": {
+          "G1": 29,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 20
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F02",
+        "kinds": {
+          "G1": 57,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 18
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F03",
+        "kinds": {
+          "G1": 66,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 27
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F04",
+        "kinds": {
+          "G1": 66,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 31
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F05",
+        "kinds": {
+          "G1": 102,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 31
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F06",
+        "kinds": {
+          "G1": 202,
+          "G2": 1,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 62
+        },
+        "priority": "sale"
+      }
+    ],
+    "fixture": "afford",
+    "key_input_bytes": 178330,
+    "normal_expired": 522,
+    "profile_scenario": "d",
+    "t": 1080,
+    "timing": {
+      "build_and_info_us": 427134,
+      "forecast_key_us": [
+        6132,
+        5958,
+        5968,
+        6010,
+        5986
+      ]
+    },
+    "validation_errors": [],
+    "world_hash": "e1b762d5a7191ba26d2d7b69aee9b42c21f1c0e8792043e73c6b3a761ffb40f4"
+  },
+  "hot_is_exact_cached_entry": false,
+  "miss_references": [],
+  "mode": "matrix",
+  "pid": 9196,
+  "processor_count": 10,
+  "reference": {
+    "aid_device": 0,
+    "candidate_ticks": 3132,
+    "candidates_probed": 522,
+    "first_aid": 0,
+    "first_eligible": 321,
+    "first_sale_tick": 0,
+    "forecast_ticks": 0,
+    "ok": true,
+    "reason": "can_afford",
+    "sha": "5dee873a7617b750efda680fb5415ca04135e894a596d858300292f2ea290cb8",
+    "timing": {
+      "us": 27711424
+    }
+  },
+  "results": [
+    {
+      "detail": "",
+      "name": "fixture valid (World.validate)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "afford fixture = d with coins 1000 C",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reference step ok",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cold+warm: every sample ok, world and report (except reason) == no-cache/no-prune reference, reason == reference or documented early exit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cold+warm: identical decision and counters in every sample",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cold: reason / candidate_ticks / forecast_ticks == earlier record [\"can_afford\", 0, 0]",
+      "ok": true
+    }
+  ],
+  "rows": [
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 0,
+      "cache_entries_before": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "first_eligible": 0,
+      "forecast_ticks": 0,
+      "future_calls": 0,
+      "future_sale": null,
+      "i": 0,
+      "income_uC": 0,
+      "kind": "cold",
+      "ok": true,
+      "process_first": true,
+      "q": 0,
+      "reason": "can_afford",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "can_afford",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 1081,
+      "timing": {
+        "dup_us": 6609,
+        "future_us": 0,
+        "probe_us": 0,
+        "rest_us": 22390,
+        "step_us": 22390
+      },
+      "world_equal_ref": true
+    }
+  ],
+  "runner": "ft05_v09_runner.gd",
+  "summary_timing": {
+    "cold": {
+      "dup_us": {
+        "max": 6609,
+        "mean": 6609.0,
+        "min": 6609,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          0,
+          0
+        ],
+        "p50": 6609,
+        "p95": 6609
+      },
+      "future_us": {
+        "max": 0,
+        "mean": 0.0,
+        "min": 0,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          0,
+          0,
+          0
+        ],
+        "p50": 0,
+        "p95": 0
+      },
+      "probe_us": {
+        "max": 0,
+        "mean": 0.0,
+        "min": 0,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          0,
+          0,
+          0
+        ],
+        "p50": 0,
+        "p95": 0
+      },
+      "rest_us": {
+        "max": 22390,
+        "mean": 22390.0,
+        "min": 22390,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          0
+        ],
+        "p50": 22390,
+        "p95": 22390
+      },
+      "step_us": {
+        "max": 22390,
+        "mean": 22390.0,
+        "min": 22390,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          0
+        ],
+        "p50": 22390,
+        "p95": 22390
+      }
+    },
+    "process_first": {
+      "dup_us": {
+        "max": 6609,
+        "mean": 6609.0,
+        "min": 6609,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          0,
+          0
+        ],
+        "p50": 6609,
+        "p95": 6609
+      },
+      "future_us": {
+        "max": 0,
+        "mean": 0.0,
+        "min": 0,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          0,
+          0,
+          0
+        ],
+        "p50": 0,
+        "p95": 0
+      },
+      "probe_us": {
+        "max": 0,
+        "mean": 0.0,
+        "min": 0,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          0,
+          0,
+          0
+        ],
+        "p50": 0,
+        "p95": 0
+      },
+      "rest_us": {
+        "max": 22390,
+        "mean": 22390.0,
+        "min": 22390,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          0
+        ],
+        "p50": 22390,
+        "p95": 22390
+      },
+      "step_us": {
+        "max": 22390,
+        "mean": 22390.0,
+        "min": 22390,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          0
+        ],
+        "p50": 22390,
+        "p95": 22390
+      }
+    }
+  }
+}

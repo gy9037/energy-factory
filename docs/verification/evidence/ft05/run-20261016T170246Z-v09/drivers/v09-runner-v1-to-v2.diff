@@ -1,0 +1,20 @@
+--- ft05_v09_runner-under-test-v1.gd	2026-10-17 01:04:13
++++ ft05_v09_runner-under-test-v2.gd	2026-10-17 01:05:09
+@@ -406,8 +406,15 @@
+ 			ok("hot: no positive suffix stored, so a plain repeat (0 hits, cache empty)",
+ 				hot.all(func(r): return r["cache_hits"] == 0 and r["cache_entries_after"] == 0), hot.map(func(r): return counters(r)).slice(0, 3))
+ 	if not miss.is_empty():
+-		ok("miss: every changed entry misses (0 hits) and runs the forecast", miss.all(func(r): return r["cache_hits"] == 0 and r["forecast_ticks"] > 0),
+-			miss.map(func(r): return counters(r)).slice(0, 3))
++		# An early-exit fixture (selling / no candidate / can_afford) never reaches the forecast, so a
++		# miss there can only be checked for 0 hits and 0 forecast ticks (v1 asked for ft > 0 everywhere).
++		var cold_ft: int = cold[0]["forecast_ticks"] if not cold.is_empty() else 1
++		if cold_ft > 0:
++			ok("miss: every changed entry misses (0 hits) and runs the forecast", miss.all(func(r): return r["cache_hits"] == 0 and r["forecast_ticks"] > 0),
++				miss.map(func(r): return counters(r)).slice(0, 3))
++		else:
++			ok("miss: cold never reaches the forecast here, so every miss has 0 hits and 0 forecast ticks",
++				miss.all(func(r): return r["cache_hits"] == 0 and r["forecast_ticks"] == 0), miss.map(func(r): return counters(r)).slice(0, 3))
+ 	var summ := {}
+ 	for part in [["cold", cold.filter(func(r): return r["kind"] == "cold")], ["warm", rows.filter(func(r): return r["kind"] == "warm")],
+ 			["hot", hot], ["miss", miss], ["process_first", rows.filter(func(r): return r["process_first"])]]:

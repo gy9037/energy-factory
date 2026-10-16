@@ -1,0 +1,374 @@
+{
+  "args": [
+    "--verification-dir=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/p-d-s/save",
+    "--scratch=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/p-d-s/scratch",
+    "--out=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/p-d-s/result.json",
+    "--mode=pump",
+    "--fixture=d",
+    "--gap=120",
+    "--frames=3"
+  ],
+  "budget_us": 8000,
+  "checks": 10,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "fixture": "d",
+  "fixture_info": {
+    "coins_uC": "0",
+    "devices_N": 784,
+    "enabled_fields_F": 6,
+    "envelope_bytes": 68286,
+    "fields": [
+      {
+        "id": "F01",
+        "kinds": {
+          "G1": 29,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 20
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F02",
+        "kinds": {
+          "G1": 57,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 18
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F03",
+        "kinds": {
+          "G1": 66,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 27
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F04",
+        "kinds": {
+          "G1": 66,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 31
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F05",
+        "kinds": {
+          "G1": 102,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 31
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F06",
+        "kinds": {
+          "G1": 202,
+          "G2": 1,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 62
+        },
+        "priority": "sale"
+      }
+    ],
+    "fixture": "d",
+    "key_input_bytes": 178321,
+    "normal_expired": 522,
+    "profile_scenario": "d",
+    "t": 1080,
+    "timing": {
+      "build_and_info_us": 413823,
+      "forecast_key_us": [
+        5774,
+        5613,
+        5436,
+        5363,
+        5691
+      ]
+    },
+    "validation_errors": [],
+    "world_hash": "48a9520b158c57f0034aee82e2c61e14b669b6252d83f5eb409540b7e780161f"
+  },
+  "frame_columns": [
+    "i",
+    "0 (wall clock moved to timing.call_us / timing.process_us)",
+    "ticks",
+    "committed",
+    "state",
+    "candidate_ticks",
+    "forecast_ticks",
+    "cache_hits",
+    "last reason",
+    "batch_t"
+  ],
+  "frames": [
+    [
+      0,
+      0,
+      1,
+      false,
+      "recovering",
+      1926,
+      0,
+      1,
+      "waiting_for_existing_capacity",
+      1082
+    ],
+    [
+      1,
+      0,
+      1,
+      false,
+      "recovering",
+      1926,
+      0,
+      1,
+      "waiting_for_existing_capacity",
+      1083
+    ],
+    [
+      2,
+      0,
+      1,
+      false,
+      "recovering",
+      1926,
+      0,
+      1,
+      "waiting_for_existing_capacity",
+      1084
+    ]
+  ],
+  "mode": "pump",
+  "model_chain": {
+    "timing": {
+      "us": 69224736
+    },
+    "trace": [
+      [
+        1081,
+        "waiting_for_existing_capacity",
+        0,
+        0,
+        1926,
+        360,
+        0,
+        "f8f3f05f0c6a15b3f8684858a4e5d522de4356c591a29b1bb622d7104fd03d5b"
+      ],
+      [
+        1082,
+        "waiting_for_existing_capacity",
+        0,
+        0,
+        1926,
+        0,
+        1,
+        "593a918b8084c22a23d5aa9c6780cfee1b788a5f2e27a2f3b8398745cdd20243"
+      ],
+      [
+        1083,
+        "waiting_for_existing_capacity",
+        0,
+        0,
+        1926,
+        0,
+        1,
+        "a65aaac35b79064d7e196cca2b60170d13c7ee371ff07bc749e2f4b6d65be9a9"
+      ],
+      [
+        1084,
+        "waiting_for_existing_capacity",
+        0,
+        0,
+        1926,
+        0,
+        1,
+        "30767f044bb20323bb745aee5a4f13fd8accd42cc59e1086862773715559249b"
+      ]
+    ]
+  },
+  "outcome": {
+    "complete": false,
+    "credit_ticks": 120,
+    "frames": 3,
+    "seq": 2,
+    "start_ticks": 1,
+    "state": "recovering",
+    "ticks_done": 4
+  },
+  "pid": 91230,
+  "processor_count": 10,
+  "pump_trace": [
+    [
+      1081,
+      "waiting_for_existing_capacity",
+      0,
+      0,
+      1926
+    ],
+    [
+      1082,
+      "waiting_for_existing_capacity",
+      0,
+      0,
+      1926
+    ],
+    [
+      1083,
+      "waiting_for_existing_capacity",
+      0,
+      0,
+      1926
+    ],
+    [
+      1084,
+      "waiting_for_existing_capacity",
+      0,
+      0,
+      1926
+    ]
+  ],
+  "results": [
+    {
+      "detail": "",
+      "name": "fixture valid (World.validate)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture hash == profile world_hash",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pump: fixture committed to a fresh verification dir",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "start: C0 committed (seq 2) and a slice ran at least one tick",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "every pumped frame advanced at least one tick",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "incomplete pump: exactly one tick per slice (start and every frame)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "incomplete pump: per tick t / reason / candidate_ticks == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "incomplete pump: per tick gameplay world == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "first ticks == R-V1 / blayer reference trace",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shutdown while RECOVERING commits nothing",
+      "ok": true
+    }
+  ],
+  "runner": "ft05_v09_runner.gd",
+  "start": {
+    "aid_device": 0,
+    "batch_t": 1081,
+    "ct": 1926,
+    "done": 0,
+    "first_aid": 0,
+    "ft": 360,
+    "h": 0,
+    "reason": "waiting_for_existing_capacity",
+    "running": 1,
+    "seq": 2,
+    "state": "recovering",
+    "t": 1080,
+    "total": 120
+  },
+  "timing": {
+    "call_stats": {
+      "max": 17700769,
+      "mean": 17031160.3,
+      "min": 16547373,
+      "n": 3,
+      "over_4ms_15ms_33ms": [
+        3,
+        3,
+        3
+      ],
+      "p50": 16845339,
+      "p95": 17700769
+    },
+    "call_stats_commit": {
+      "n": 0
+    },
+    "call_stats_no_commit": {
+      "max": 17700769,
+      "mean": 17031160.3,
+      "min": 16547373,
+      "n": 3,
+      "over_4ms_15ms_33ms": [
+        3,
+        3,
+        3
+      ],
+      "p50": 16845339,
+      "p95": 17700769
+    },
+    "call_us": [
+      16547373,
+      17700769,
+      16845339
+    ],
+    "start_or_boot_us": 21213947
+  }
+}

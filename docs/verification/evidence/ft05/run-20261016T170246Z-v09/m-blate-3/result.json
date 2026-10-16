@@ -1,0 +1,348 @@
+{
+  "args": [
+    "--verification-dir=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/m-blate-3/save",
+    "--scratch=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/m-blate-3/scratch",
+    "--out=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/m-blate-3/result.json",
+    "--mode=matrix",
+    "--fixture=blate",
+    "--cold=1"
+  ],
+  "budget_us": 8000,
+  "checks": 5,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "fixture": "blate",
+  "fixture_info": {
+    "coins_uC": "0",
+    "devices_N": 783,
+    "enabled_fields_F": 6,
+    "envelope_bytes": 68217,
+    "fields": [
+      {
+        "id": "F01",
+        "kinds": {
+          "G1": 29,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 20
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F02",
+        "kinds": {
+          "G1": 57,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 18
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F03",
+        "kinds": {
+          "G1": 66,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 27
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F04",
+        "kinds": {
+          "G1": 66,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 31
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F05",
+        "kinds": {
+          "G1": 102,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 31
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F06",
+        "kinds": {
+          "G1": 204,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 60
+        },
+        "priority": "sale"
+      }
+    ],
+    "fixture": "blate",
+    "key_input_bytes": 178107,
+    "normal_expired": 524,
+    "profile_scenario": "blate",
+    "t": 1080,
+    "timing": {
+      "build_and_info_us": 439272,
+      "forecast_key_us": [
+        5991,
+        6368,
+        6446,
+        5811,
+        6177
+      ]
+    },
+    "validation_errors": [],
+    "world_hash": "85001a1af7b58005707c40f1079b01ae105c1f79742ea4373b5887c84684787f"
+  },
+  "hot_is_exact_cached_entry": false,
+  "miss_references": [],
+  "mode": "matrix",
+  "pid": 15753,
+  "processor_count": 10,
+  "reference": {
+    "aid_device": 521,
+    "candidate_ticks": 3144,
+    "candidates_probed": 524,
+    "first_aid": 1,
+    "first_eligible": 321,
+    "first_sale_tick": 0,
+    "forecast_ticks": 1440,
+    "ok": true,
+    "reason": "normal_expiry_no_funds",
+    "sha": "d10aff2e962e948afce07d248d0a50956fff6c986d487217ad491131b450e7b5",
+    "timing": {
+      "us": 37035316
+    }
+  },
+  "results": [
+    {
+      "detail": "",
+      "name": "fixture valid (World.validate)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture hash == profile world_hash",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reference step ok",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cold+warm: every sample ok, world and report (except reason) == no-cache/no-prune reference, reason == reference or documented early exit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cold+warm: identical decision and counters in every sample",
+      "ok": true
+    }
+  ],
+  "rows": [
+    {
+      "aid_device": 521,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 0,
+      "cache_entries_before": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 1,
+      "first_eligible": 321,
+      "forecast_ticks": 0,
+      "future_calls": 1,
+      "future_sale": false,
+      "i": 0,
+      "income_uC": 0,
+      "kind": "cold",
+      "ok": true,
+      "process_first": true,
+      "q": 321,
+      "reason": "normal_expiry_no_funds",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "normal_expiry_no_funds",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": true,
+      "t_after": 1081,
+      "timing": {
+        "dup_us": 3057,
+        "future_us": 1901,
+        "probe_us": 15525291,
+        "rest_us": 23744,
+        "step_us": 15550936
+      },
+      "world_equal_ref": true
+    }
+  ],
+  "runner": "ft05_v09_runner.gd",
+  "summary_timing": {
+    "cold": {
+      "dup_us": {
+        "max": 3057,
+        "mean": 3057.0,
+        "min": 3057,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          0,
+          0,
+          0
+        ],
+        "p50": 3057,
+        "p95": 3057
+      },
+      "future_us": {
+        "max": 1901,
+        "mean": 1901.0,
+        "min": 1901,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          0,
+          0,
+          0
+        ],
+        "p50": 1901,
+        "p95": 1901
+      },
+      "probe_us": {
+        "max": 15525291,
+        "mean": 15525291.0,
+        "min": 15525291,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 15525291,
+        "p95": 15525291
+      },
+      "rest_us": {
+        "max": 23744,
+        "mean": 23744.0,
+        "min": 23744,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          0
+        ],
+        "p50": 23744,
+        "p95": 23744
+      },
+      "step_us": {
+        "max": 15550936,
+        "mean": 15550936.0,
+        "min": 15550936,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 15550936,
+        "p95": 15550936
+      }
+    },
+    "process_first": {
+      "dup_us": {
+        "max": 3057,
+        "mean": 3057.0,
+        "min": 3057,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          0,
+          0,
+          0
+        ],
+        "p50": 3057,
+        "p95": 3057
+      },
+      "future_us": {
+        "max": 1901,
+        "mean": 1901.0,
+        "min": 1901,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          0,
+          0,
+          0
+        ],
+        "p50": 1901,
+        "p95": 1901
+      },
+      "probe_us": {
+        "max": 15525291,
+        "mean": 15525291.0,
+        "min": 15525291,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 15525291,
+        "p95": 15525291
+      },
+      "rest_us": {
+        "max": 23744,
+        "mean": 23744.0,
+        "min": 23744,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          0
+        ],
+        "p50": 23744,
+        "p95": 23744
+      },
+      "step_us": {
+        "max": 15550936,
+        "mean": 15550936.0,
+        "min": 15550936,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 15550936,
+        "p95": 15550936
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+--- ft05_v09_runner-under-test-v2.gd	2026-10-17 01:05:09
++++ ft05_v09_runner-under-test-v3.gd	2026-10-17 03:38:45
+@@ -1,8 +1,10 @@
+ extends SceneTree
+ ## FT05 V09 measurement driver (test-only, never loaded by the game; no product file is changed).
+ ## Fixtures: the explicit all-tech, paid-land data fixtures of run-20261016T060545Z-profile, rebuilt
+-## with the same order and values (world hash asserted); "afford" = d with 1000 C (not a profile
+-## fixture). Product: HEAD OperatingStep / Session / FormalMain. Reference: the no-cache/no-prune
++## with the same order and values (world hash asserted); "afford" = d with 1000 C, "dusk" = d with
++## t = 720 (operating hour 18, sun 0 until the tick that starts at t = 1440, so the first future sale
++## is at forecast tick 720, the latest a sun-driven sale can be); neither is a profile fixture.
++## Product: HEAD OperatingStep / Session / FormalMain. Reference: the no-cache/no-prune
+ ## tests/formal/ft05_ref_noprune_step.gd (V05).
+ ## --mode=matrix --fixture=F [--cold=K] [--hot=M] [--miss=J]
+ ##   cold  K samples; each a NEW OperatingStep (empty forecast cache) stepping a fresh deep copy of the
+@@ -39,7 +41,7 @@
+ 	"c": "eec3a2a4e7d3d46f3559df35fd64a29cdcc66b27192b43e2825a147dd884e449",
+ 	"d": "48a9520b158c57f0034aee82e2c61e14b669b6252d83f5eb409540b7e780161f",
+ 	"replica": "77fc9e12dae1119e89703edf2e72793bc49682d98c38a015a411fd2a9c50741a"}
+-const SCENARIO := {"dense": "regular", "solar": "regular-solar", "afford": "d"}
++const SCENARIO := {"dense": "regular", "solar": "regular-solar", "afford": "d", "dusk": "d"}
+ ## Expected per-step decisions/counters already recorded by earlier runs (R-V1 / blayer trace) or
+ ## implied by the early exits: [reason, candidate_ticks, forecast_ticks of a cold step].
+ const EXPECT := {"dense": ["selling", 0, 0], "solar": ["no_normal_sale_candidate", 0, 0],
+@@ -242,6 +244,8 @@
+ 	var w := build(SCENARIO.get(fixture, fixture))
+ 	if fixture == "afford":
+ 		w["coins_uC"] = "1000000000"
++	if fixture == "dusk":
++		w["t"] = 720
+ 	return w
+ 
+ func fixture_info(w: Dictionary) -> Dictionary:
+@@ -356,6 +360,9 @@
+ 	var rr := ref_step(w0)
+ 	record["reference"] = public_ref(rr)
+ 	ok("reference step ok", rr["ok"], rr["reason"])
++	if fixture == "dusk":
++		ok("dusk reference: first future sale at forecast tick 720 after a 720-tick forecast",
++			rr["first_sale_tick"] == 720 and rr["forecast_ticks"] == 720, public_ref(rr))
+ 	save_out()
+ 	var rows: Array = []
+ 	record["rows"] = rows
+@@ -649,7 +656,7 @@
+ 	record = {"runner": "ft05_v09_runner.gd", "mode": mode, "fixture": fixture, "args": OS.get_cmdline_user_args(),
+ 		"engine": Engine.get_version_info(), "processor_count": OS.get_processor_count(), "pid": OS.get_process_id(),
+ 		"budget_us": Session.new().budget_us}
+-	if not (fixture in HASH or fixture == "afford") or not (mode in ["matrix", "pump"]):
++	if not (fixture in HASH or fixture in ["afford", "dusk"]) or not (mode in ["matrix", "pump"]):
+ 		ok("known mode and fixture", false, [mode, fixture])
+ 		save_out()
+ 		quit(1)
+@@ -662,8 +669,10 @@
+ 	ok("fixture valid (World.validate)", fi["validation_errors"].is_empty(), fi["validation_errors"])
+ 	if HASH.has(fixture):
+ 		ok("fixture hash == profile world_hash", fi["world_hash"] == HASH[fixture], fi["world_hash"])
+-	else:
++	elif fixture == "afford":
+ 		ok("afford fixture = d with coins 1000 C", fi["world_hash"] != HASH["d"] and fi["coins_uC"] == "1000000000")
++	else:
++		ok("dusk fixture = d with t 720", fi["world_hash"] != HASH["d"] and fi["t"] == 720 and fi["coins_uC"] == "0")
+ 	save_out()
+ 	if mode == "matrix":
+ 		matrix(w0)

@@ -1,0 +1,660 @@
+{
+  "args": [
+    "--verification-dir=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/m-dusk-1/save",
+    "--scratch=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/m-dusk-1/scratch",
+    "--out=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/m-dusk-1/result.json",
+    "--mode=matrix",
+    "--fixture=dusk",
+    "--cold=10"
+  ],
+  "budget_us": 8000,
+  "checks": 6,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "fixture": "dusk",
+  "fixture_info": {
+    "coins_uC": "0",
+    "devices_N": 784,
+    "enabled_fields_F": 6,
+    "envelope_bytes": 68285,
+    "fields": [
+      {
+        "id": "F01",
+        "kinds": {
+          "G1": 29,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 20
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F02",
+        "kinds": {
+          "G1": 57,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 18
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F03",
+        "kinds": {
+          "G1": 66,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 27
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F04",
+        "kinds": {
+          "G1": 66,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 31
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F05",
+        "kinds": {
+          "G1": 102,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 31
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F06",
+        "kinds": {
+          "G1": 202,
+          "G2": 1,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 62
+        },
+        "priority": "sale"
+      }
+    ],
+    "fixture": "dusk",
+    "key_input_bytes": 178320,
+    "normal_expired": 522,
+    "profile_scenario": "d",
+    "t": 720,
+    "timing": {
+      "build_and_info_us": 495581,
+      "forecast_key_us": [
+        6558,
+        7871,
+        5657,
+        6881,
+        6696
+      ]
+    },
+    "validation_errors": [],
+    "world_hash": "05a9da1f3708cbc1c6f9ba68c909bc7d316cad9057b2a4aa5c9cca381b27fd16"
+  },
+  "hot_is_exact_cached_entry": false,
+  "miss_references": [],
+  "mode": "matrix",
+  "pid": 18216,
+  "processor_count": 10,
+  "reference": {
+    "aid_device": 0,
+    "candidate_ticks": 3132,
+    "candidates_probed": 522,
+    "first_aid": 0,
+    "first_eligible": 321,
+    "first_sale_tick": 720,
+    "forecast_ticks": 720,
+    "ok": true,
+    "reason": "waiting_for_existing_capacity",
+    "sha": "be5c11a040b9d29de38409c8456a760a1bc596418fdb31006d20e61778eb37d2",
+    "timing": {
+      "us": 31874584
+    }
+  },
+  "results": [
+    {
+      "detail": "",
+      "name": "fixture valid (World.validate)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dusk fixture = d with t 720",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reference step ok",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dusk reference: first future sale at forecast tick 720 after a 720-tick forecast",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cold+warm: every sample ok, world and report (except reason) == no-cache/no-prune reference, reason == reference or documented early exit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cold+warm: identical decision and counters in every sample",
+      "ok": true
+    }
+  ],
+  "rows": [
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 720,
+      "cache_entries_before": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 720,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 0,
+      "income_uC": 0,
+      "kind": "cold",
+      "ok": true,
+      "process_first": true,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 721,
+      "timing": {
+        "dup_us": 4659,
+        "future_us": 9852320,
+        "probe_us": 16534973,
+        "rest_us": 23823,
+        "step_us": 26411116
+      },
+      "world_equal_ref": true
+    },
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 720,
+      "cache_entries_before": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 720,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 1,
+      "income_uC": 0,
+      "kind": "cold",
+      "ok": true,
+      "process_first": false,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 721,
+      "timing": {
+        "dup_us": 1995,
+        "future_us": 10445376,
+        "probe_us": 15364349,
+        "rest_us": 22914,
+        "step_us": 25832639
+      },
+      "world_equal_ref": true
+    },
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 720,
+      "cache_entries_before": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 720,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 2,
+      "income_uC": 0,
+      "kind": "cold",
+      "ok": true,
+      "process_first": false,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 721,
+      "timing": {
+        "dup_us": 2163,
+        "future_us": 10056553,
+        "probe_us": 15783967,
+        "rest_us": 24169,
+        "step_us": 25864689
+      },
+      "world_equal_ref": true
+    },
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 720,
+      "cache_entries_before": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 720,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 3,
+      "income_uC": 0,
+      "kind": "cold",
+      "ok": true,
+      "process_first": false,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 721,
+      "timing": {
+        "dup_us": 1626,
+        "future_us": 10983525,
+        "probe_us": 15788383,
+        "rest_us": 24237,
+        "step_us": 26796145
+      },
+      "world_equal_ref": true
+    },
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 720,
+      "cache_entries_before": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 720,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 4,
+      "income_uC": 0,
+      "kind": "cold",
+      "ok": true,
+      "process_first": false,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 721,
+      "timing": {
+        "dup_us": 2073,
+        "future_us": 10778595,
+        "probe_us": 17384817,
+        "rest_us": 23457,
+        "step_us": 28186869
+      },
+      "world_equal_ref": true
+    },
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 720,
+      "cache_entries_before": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 720,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 5,
+      "income_uC": 0,
+      "kind": "cold",
+      "ok": true,
+      "process_first": false,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 721,
+      "timing": {
+        "dup_us": 1330,
+        "future_us": 10545296,
+        "probe_us": 15695204,
+        "rest_us": 22551,
+        "step_us": 26263051
+      },
+      "world_equal_ref": true
+    },
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 720,
+      "cache_entries_before": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 720,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 6,
+      "income_uC": 0,
+      "kind": "cold",
+      "ok": true,
+      "process_first": false,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 721,
+      "timing": {
+        "dup_us": 1917,
+        "future_us": 9701485,
+        "probe_us": 16201576,
+        "rest_us": 25207,
+        "step_us": 25928268
+      },
+      "world_equal_ref": true
+    },
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 720,
+      "cache_entries_before": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 720,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 7,
+      "income_uC": 0,
+      "kind": "cold",
+      "ok": true,
+      "process_first": false,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 721,
+      "timing": {
+        "dup_us": 2005,
+        "future_us": 9825961,
+        "probe_us": 15382441,
+        "rest_us": 23614,
+        "step_us": 25232016
+      },
+      "world_equal_ref": true
+    },
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 720,
+      "cache_entries_before": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 720,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 8,
+      "income_uC": 0,
+      "kind": "cold",
+      "ok": true,
+      "process_first": false,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 721,
+      "timing": {
+        "dup_us": 1570,
+        "future_us": 13298473,
+        "probe_us": 16708699,
+        "rest_us": 25741,
+        "step_us": 30032913
+      },
+      "world_equal_ref": true
+    },
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 720,
+      "cache_entries_before": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 720,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 9,
+      "income_uC": 0,
+      "kind": "cold",
+      "ok": true,
+      "process_first": false,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 721,
+      "timing": {
+        "dup_us": 2008,
+        "future_us": 10757891,
+        "probe_us": 17029002,
+        "rest_us": 38830,
+        "step_us": 27825723
+      },
+      "world_equal_ref": true
+    }
+  ],
+  "runner": "ft05_v09_runner.gd",
+  "summary_timing": {
+    "cold": {
+      "dup_us": {
+        "max": 4659,
+        "mean": 2134.6,
+        "min": 1330,
+        "n": 10,
+        "over_4ms_15ms_33ms": [
+          1,
+          0,
+          0
+        ],
+        "p50": 2005,
+        "p95": 4659
+      },
+      "future_us": {
+        "max": 13298473,
+        "mean": 10624547.5,
+        "min": 9701485,
+        "n": 10,
+        "over_4ms_15ms_33ms": [
+          10,
+          10,
+          10
+        ],
+        "p50": 10545296,
+        "p95": 13298473
+      },
+      "probe_us": {
+        "max": 17384817,
+        "mean": 16187341.1,
+        "min": 15364349,
+        "n": 10,
+        "over_4ms_15ms_33ms": [
+          10,
+          10,
+          10
+        ],
+        "p50": 16201576,
+        "p95": 17384817
+      },
+      "rest_us": {
+        "max": 38830,
+        "mean": 25454.3,
+        "min": 22551,
+        "n": 10,
+        "over_4ms_15ms_33ms": [
+          10,
+          10,
+          1
+        ],
+        "p50": 24169,
+        "p95": 38830
+      },
+      "step_us": {
+        "max": 30032913,
+        "mean": 26837342.9,
+        "min": 25232016,
+        "n": 10,
+        "over_4ms_15ms_33ms": [
+          10,
+          10,
+          10
+        ],
+        "p50": 26411116,
+        "p95": 30032913
+      }
+    },
+    "process_first": {
+      "dup_us": {
+        "max": 4659,
+        "mean": 4659.0,
+        "min": 4659,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          0,
+          0
+        ],
+        "p50": 4659,
+        "p95": 4659
+      },
+      "future_us": {
+        "max": 9852320,
+        "mean": 9852320.0,
+        "min": 9852320,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 9852320,
+        "p95": 9852320
+      },
+      "probe_us": {
+        "max": 16534973,
+        "mean": 16534973.0,
+        "min": 16534973,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 16534973,
+        "p95": 16534973
+      },
+      "rest_us": {
+        "max": 23823,
+        "mean": 23823.0,
+        "min": 23823,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          0
+        ],
+        "p50": 23823,
+        "p95": 23823
+      },
+      "step_us": {
+        "max": 26411116,
+        "mean": 26411116.0,
+        "min": 26411116,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 26411116,
+        "p95": 26411116
+      }
+    }
+  }
+}

@@ -1,0 +1,750 @@
+{
+  "args": [
+    "--verification-dir=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/m-d-7/save",
+    "--scratch=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/m-d-7/scratch",
+    "--out=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T170246Z-v09/m-d-7/result.json",
+    "--mode=matrix",
+    "--fixture=d",
+    "--cold=1",
+    "--miss=4"
+  ],
+  "budget_us": 8000,
+  "checks": 12,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "fixture": "d",
+  "fixture_info": {
+    "coins_uC": "0",
+    "devices_N": 784,
+    "enabled_fields_F": 6,
+    "envelope_bytes": 68286,
+    "fields": [
+      {
+        "id": "F01",
+        "kinds": {
+          "G1": 29,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 20
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F02",
+        "kinds": {
+          "G1": 57,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 18
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F03",
+        "kinds": {
+          "G1": 66,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 27
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F04",
+        "kinds": {
+          "G1": 66,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 31
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F05",
+        "kinds": {
+          "G1": 102,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 31
+        },
+        "priority": "research"
+      },
+      {
+        "id": "F06",
+        "kinds": {
+          "G1": 202,
+          "G2": 1,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "R1": 8,
+          "U1": 62
+        },
+        "priority": "sale"
+      }
+    ],
+    "fixture": "d",
+    "key_input_bytes": 178321,
+    "normal_expired": 522,
+    "profile_scenario": "d",
+    "t": 1080,
+    "timing": {
+      "build_and_info_us": 457349,
+      "forecast_key_us": [
+        6105,
+        6235,
+        6146,
+        6181,
+        6826
+      ]
+    },
+    "validation_errors": [],
+    "world_hash": "48a9520b158c57f0034aee82e2c61e14b669b6252d83f5eb409540b7e780161f"
+  },
+  "hot_is_exact_cached_entry": true,
+  "miss_references": [
+    {
+      "aid_device": 0,
+      "candidate_ticks": 3132,
+      "candidates_probed": 522,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "first_sale_tick": 360,
+      "forecast_ticks": 360,
+      "ok": true,
+      "reason": "waiting_for_existing_capacity",
+      "sha": "8785f2bdcef5e8f2dff59fad59018976d09078b9f6804518f2825f5f75e37df3",
+      "timing": {
+        "us": 29164808
+      }
+    },
+    {
+      "aid_device": 0,
+      "candidate_ticks": 3132,
+      "candidates_probed": 522,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "first_sale_tick": 360,
+      "forecast_ticks": 360,
+      "ok": true,
+      "reason": "waiting_for_existing_capacity",
+      "sha": "46096bd43ff8152d67de2b9591bbbfddcb3b235814322dceb987e21774608657",
+      "timing": {
+        "us": 30752957
+      }
+    },
+    {
+      "aid_device": 0,
+      "candidate_ticks": 3132,
+      "candidates_probed": 522,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "first_sale_tick": 360,
+      "forecast_ticks": 360,
+      "ok": true,
+      "reason": "waiting_for_existing_capacity",
+      "sha": "ae949c59d5cd40357e90542b2a4e28897862daefbf3f27a79ddd3465a42cceeb",
+      "timing": {
+        "us": 30944424
+      }
+    },
+    {
+      "aid_device": 0,
+      "candidate_ticks": 3132,
+      "candidates_probed": 522,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "first_sale_tick": 360,
+      "forecast_ticks": 360,
+      "ok": true,
+      "reason": "waiting_for_existing_capacity",
+      "sha": "e95a6fa35f89aa38951981bb1332aed76fc019de0f874800bbc135b0fa80b498",
+      "timing": {
+        "us": 29373861
+      }
+    }
+  ],
+  "mode": "matrix",
+  "pid": 81223,
+  "processor_count": 10,
+  "reference": {
+    "aid_device": 0,
+    "candidate_ticks": 3132,
+    "candidates_probed": 522,
+    "first_aid": 0,
+    "first_eligible": 321,
+    "first_sale_tick": 360,
+    "forecast_ticks": 360,
+    "ok": true,
+    "reason": "waiting_for_existing_capacity",
+    "sha": "6750faf6fe154821dc6942659e06441c62e12c91a1db609de8475b7af99fb253",
+    "timing": {
+      "us": 31981055
+    }
+  },
+  "results": [
+    {
+      "detail": "",
+      "name": "fixture valid (World.validate)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture hash == profile world_hash",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reference step ok",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "miss 0: mutated input legal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "miss 1: mutated input legal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "miss 2: mutated input legal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "miss 3: mutated input legal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cold+warm: every sample ok, world and report (except reason) == no-cache/no-prune reference, reason == reference or documented early exit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "miss: every sample ok, world and report (except reason) == no-cache/no-prune reference, reason == reference or documented early exit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cold+warm: identical decision and counters in every sample",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cold: reason / candidate_ticks / forecast_ticks == earlier record [\"waiting_for_existing_capacity\", 1926, 360]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "miss: every changed entry misses (0 hits) and runs the forecast",
+      "ok": true
+    }
+  ],
+  "rows": [
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 360,
+      "cache_entries_before": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 360,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 0,
+      "income_uC": 0,
+      "kind": "cold",
+      "ok": true,
+      "process_first": true,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 1081,
+      "timing": {
+        "dup_us": 2314,
+        "future_us": 4959509,
+        "probe_us": 15818102,
+        "rest_us": 24366,
+        "step_us": 20801977
+      },
+      "world_equal_ref": true
+    },
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 360,
+      "cache_entries_before": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 360,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 0,
+      "income_uC": 0,
+      "kind": "warm",
+      "ok": true,
+      "process_first": false,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 1081,
+      "timing": {
+        "dup_us": 1509,
+        "future_us": 4833232,
+        "probe_us": 17671150,
+        "rest_us": 22637,
+        "step_us": 22527019
+      },
+      "world_equal_ref": true
+    },
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 720,
+      "cache_entries_before": 360,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 360,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 0,
+      "income_uC": 0,
+      "kind": "miss",
+      "ok": true,
+      "process_first": false,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 1081,
+      "timing": {
+        "dup_us": 1747,
+        "future_us": 5059462,
+        "probe_us": 15344522,
+        "rest_us": 23488,
+        "step_us": 20427472
+      },
+      "world_equal_ref": true
+    },
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 1080,
+      "cache_entries_before": 720,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 360,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 1,
+      "income_uC": 0,
+      "kind": "miss",
+      "ok": true,
+      "process_first": false,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 1081,
+      "timing": {
+        "dup_us": 14211,
+        "future_us": 5975477,
+        "probe_us": 20558285,
+        "rest_us": 37601,
+        "step_us": 26571363
+      },
+      "world_equal_ref": true
+    },
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 1440,
+      "cache_entries_before": 1080,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 360,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 2,
+      "income_uC": 0,
+      "kind": "miss",
+      "ok": true,
+      "process_first": false,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 1081,
+      "timing": {
+        "dup_us": 2268,
+        "future_us": 5242748,
+        "probe_us": 16939660,
+        "rest_us": 22853,
+        "step_us": 22205261
+      },
+      "world_equal_ref": true
+    },
+    {
+      "aid_device": 0,
+      "auto_repairs": 0,
+      "bankrupt": 0,
+      "cache_entries_after": 360,
+      "cache_entries_before": 1440,
+      "cache_hits": 0,
+      "candidate_ticks": 1926,
+      "first_aid": 0,
+      "first_eligible": 321,
+      "forecast_ticks": 360,
+      "future_calls": 1,
+      "future_sale": true,
+      "i": 3,
+      "income_uC": 0,
+      "kind": "miss",
+      "ok": true,
+      "process_first": false,
+      "q": 321,
+      "reason": "waiting_for_existing_capacity",
+      "reason_equal_ref_or_documented_early_exit": true,
+      "ref_reason": "waiting_for_existing_capacity",
+      "report_equal_ref_except_reason": true,
+      "source_pruned": false,
+      "t_after": 1081,
+      "timing": {
+        "dup_us": 3821,
+        "future_us": 5814673,
+        "probe_us": 15724284,
+        "rest_us": 22305,
+        "step_us": 21561262
+      },
+      "world_equal_ref": true
+    }
+  ],
+  "runner": "ft05_v09_runner.gd",
+  "summary_timing": {
+    "cold": {
+      "dup_us": {
+        "max": 2314,
+        "mean": 2314.0,
+        "min": 2314,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          0,
+          0,
+          0
+        ],
+        "p50": 2314,
+        "p95": 2314
+      },
+      "future_us": {
+        "max": 4959509,
+        "mean": 4959509.0,
+        "min": 4959509,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 4959509,
+        "p95": 4959509
+      },
+      "probe_us": {
+        "max": 15818102,
+        "mean": 15818102.0,
+        "min": 15818102,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 15818102,
+        "p95": 15818102
+      },
+      "rest_us": {
+        "max": 24366,
+        "mean": 24366.0,
+        "min": 24366,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          0
+        ],
+        "p50": 24366,
+        "p95": 24366
+      },
+      "step_us": {
+        "max": 20801977,
+        "mean": 20801977.0,
+        "min": 20801977,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 20801977,
+        "p95": 20801977
+      }
+    },
+    "miss": {
+      "dup_us": {
+        "max": 14211,
+        "mean": 5511.8,
+        "min": 1747,
+        "n": 4,
+        "over_4ms_15ms_33ms": [
+          1,
+          0,
+          0
+        ],
+        "p50": 3821,
+        "p95": 14211
+      },
+      "future_us": {
+        "max": 5975477,
+        "mean": 5523090.0,
+        "min": 5059462,
+        "n": 4,
+        "over_4ms_15ms_33ms": [
+          4,
+          4,
+          4
+        ],
+        "p50": 5814673,
+        "p95": 5975477
+      },
+      "probe_us": {
+        "max": 20558285,
+        "mean": 17141687.8,
+        "min": 15344522,
+        "n": 4,
+        "over_4ms_15ms_33ms": [
+          4,
+          4,
+          4
+        ],
+        "p50": 16939660,
+        "p95": 20558285
+      },
+      "rest_us": {
+        "max": 37601,
+        "mean": 26561.8,
+        "min": 22305,
+        "n": 4,
+        "over_4ms_15ms_33ms": [
+          4,
+          4,
+          1
+        ],
+        "p50": 23488,
+        "p95": 37601
+      },
+      "step_us": {
+        "max": 26571363,
+        "mean": 22691339.5,
+        "min": 20427472,
+        "n": 4,
+        "over_4ms_15ms_33ms": [
+          4,
+          4,
+          4
+        ],
+        "p50": 22205261,
+        "p95": 26571363
+      }
+    },
+    "process_first": {
+      "dup_us": {
+        "max": 2314,
+        "mean": 2314.0,
+        "min": 2314,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          0,
+          0,
+          0
+        ],
+        "p50": 2314,
+        "p95": 2314
+      },
+      "future_us": {
+        "max": 4959509,
+        "mean": 4959509.0,
+        "min": 4959509,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 4959509,
+        "p95": 4959509
+      },
+      "probe_us": {
+        "max": 15818102,
+        "mean": 15818102.0,
+        "min": 15818102,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 15818102,
+        "p95": 15818102
+      },
+      "rest_us": {
+        "max": 24366,
+        "mean": 24366.0,
+        "min": 24366,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          0
+        ],
+        "p50": 24366,
+        "p95": 24366
+      },
+      "step_us": {
+        "max": 20801977,
+        "mean": 20801977.0,
+        "min": 20801977,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 20801977,
+        "p95": 20801977
+      }
+    },
+    "warm": {
+      "dup_us": {
+        "max": 1509,
+        "mean": 1509.0,
+        "min": 1509,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          0,
+          0,
+          0
+        ],
+        "p50": 1509,
+        "p95": 1509
+      },
+      "future_us": {
+        "max": 4833232,
+        "mean": 4833232.0,
+        "min": 4833232,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 4833232,
+        "p95": 4833232
+      },
+      "probe_us": {
+        "max": 17671150,
+        "mean": 17671150.0,
+        "min": 17671150,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 17671150,
+        "p95": 17671150
+      },
+      "rest_us": {
+        "max": 22637,
+        "mean": 22637.0,
+        "min": 22637,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          0
+        ],
+        "p50": 22637,
+        "p95": 22637
+      },
+      "step_us": {
+        "max": 22527019,
+        "mean": 22527019.0,
+        "min": 22527019,
+        "n": 1,
+        "over_4ms_15ms_33ms": [
+          1,
+          1,
+          1
+        ],
+        "p50": 22527019,
+        "p95": 22527019
+      }
+    }
+  }
+}
