@@ -1,0 +1,4175 @@
+{
+  "checks": 10,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "fixture": {
+    "coins_uC": "1000000000",
+    "devices_N": 1783,
+    "enabled_fields_F": 6,
+    "envelope_bytes": 142376,
+    "fields": [
+      {
+        "devices": 111,
+        "id": "F01",
+        "priority": "sale"
+      },
+      {
+        "devices": 193,
+        "id": "F02",
+        "priority": "sale"
+      },
+      {
+        "devices": 229,
+        "id": "F03",
+        "priority": "sale"
+      },
+      {
+        "devices": 233,
+        "id": "F04",
+        "priority": "sale"
+      },
+      {
+        "devices": 341,
+        "id": "F05",
+        "priority": "sale"
+      },
+      {
+        "devices": 676,
+        "id": "F06",
+        "priority": "sale"
+      }
+    ],
+    "normal_expired": 0,
+    "t": 360,
+    "validation_errors": [],
+    "world_hash": "0b895b5945244b981e9599cf56cce31203b2939777c3c312800ce2b64e5c1cc1"
+  },
+  "model_rows": [
+    {
+      "commit_ok": true,
+      "commit_seq": 1,
+      "envelope_bytes": 142433,
+      "i": 0,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 360,
+      "timing": {
+        "commit_us": 134712,
+        "envelope_bytes_us": 17755,
+        "new": {
+          "caller_dup_us": 3878,
+          "step_us": 8313
+        },
+        "payload_text_us": 11493,
+        "plain": {
+          "caller_dup_us": 3046,
+          "step_us": 8013
+        },
+        "ref": {
+          "caller_dup_us": 3726,
+          "step_us": 11544
+        },
+        "validate_us": 16920
+      },
+      "valid": true,
+      "world_sha": "4982176e5bf3427a8d1c496df3a377b999ece94d3ea10ae9ecfdc4f5f083d92a"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 2,
+      "envelope_bytes": 142433,
+      "i": 1,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 361,
+      "timing": {
+        "commit_us": 125811,
+        "envelope_bytes_us": 13385,
+        "new": {
+          "caller_dup_us": 2883,
+          "step_us": 8456
+        },
+        "payload_text_us": 10860,
+        "plain": {
+          "caller_dup_us": 2876,
+          "step_us": 7936
+        },
+        "ref": {
+          "caller_dup_us": 2608,
+          "step_us": 12832
+        },
+        "validate_us": 19251
+      },
+      "valid": true,
+      "world_sha": "5ed7ef42fd8844ecf3bdc0fe173d237c5b0296f42e187e55e96f04f78528fcb5"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 3,
+      "envelope_bytes": 142433,
+      "i": 2,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 362,
+      "timing": {
+        "commit_us": 134408,
+        "envelope_bytes_us": 13080,
+        "new": {
+          "caller_dup_us": 3213,
+          "step_us": 7582
+        },
+        "payload_text_us": 11274,
+        "plain": {
+          "caller_dup_us": 3074,
+          "step_us": 7266
+        },
+        "ref": {
+          "caller_dup_us": 2718,
+          "step_us": 13098
+        },
+        "validate_us": 16727
+      },
+      "valid": true,
+      "world_sha": "04d9a32f61e645ac9c258fbb5da50001e1ad33beaff20a069b938a8b8d02991b"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 4,
+      "envelope_bytes": 142433,
+      "i": 3,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 363,
+      "timing": {
+        "commit_us": 130318,
+        "envelope_bytes_us": 11683,
+        "new": {
+          "caller_dup_us": 2887,
+          "step_us": 10506
+        },
+        "payload_text_us": 10925,
+        "plain": {
+          "caller_dup_us": 2787,
+          "step_us": 7347
+        },
+        "ref": {
+          "caller_dup_us": 3187,
+          "step_us": 12474
+        },
+        "validate_us": 17392
+      },
+      "valid": true,
+      "world_sha": "a0fba652c70f853631b27070d47c2bace94a776dc114032937602e97cca6f03d"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 5,
+      "envelope_bytes": 142433,
+      "i": 4,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 364,
+      "timing": {
+        "commit_us": 135912,
+        "envelope_bytes_us": 12087,
+        "new": {
+          "caller_dup_us": 2772,
+          "step_us": 8975
+        },
+        "payload_text_us": 10815,
+        "plain": {
+          "caller_dup_us": 3052,
+          "step_us": 7261
+        },
+        "ref": {
+          "caller_dup_us": 2880,
+          "step_us": 12894
+        },
+        "validate_us": 18899
+      },
+      "valid": true,
+      "world_sha": "e952331e49190f7b032252130233f6a3920d3da94edb9f756028b98c3348fb16"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 6,
+      "envelope_bytes": 142433,
+      "i": 5,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 365,
+      "timing": {
+        "commit_us": 146513,
+        "envelope_bytes_us": 12877,
+        "new": {
+          "caller_dup_us": 2824,
+          "step_us": 7602
+        },
+        "payload_text_us": 11196,
+        "plain": {
+          "caller_dup_us": 2683,
+          "step_us": 7294
+        },
+        "ref": {
+          "caller_dup_us": 3786,
+          "step_us": 14059
+        },
+        "validate_us": 16996
+      },
+      "valid": true,
+      "world_sha": "4c4062fc0564e3a43eac1e8d7323a80097bcb4f7f86952d0fa4692a31743bf55"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 7,
+      "envelope_bytes": 142433,
+      "i": 6,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 366,
+      "timing": {
+        "commit_us": 163541,
+        "envelope_bytes_us": 13121,
+        "new": {
+          "caller_dup_us": 2988,
+          "step_us": 9837
+        },
+        "payload_text_us": 11107,
+        "plain": {
+          "caller_dup_us": 2776,
+          "step_us": 7282
+        },
+        "ref": {
+          "caller_dup_us": 2980,
+          "step_us": 14123
+        },
+        "validate_us": 18767
+      },
+      "valid": true,
+      "world_sha": "9f5694df19eff5735adfcaa7f2e53adaf14deae270fc595528ec1ab4e440d2a0"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 8,
+      "envelope_bytes": 142433,
+      "i": 7,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 367,
+      "timing": {
+        "commit_us": 227858,
+        "envelope_bytes_us": 19165,
+        "new": {
+          "caller_dup_us": 5756,
+          "step_us": 11429
+        },
+        "payload_text_us": 25841,
+        "plain": {
+          "caller_dup_us": 4540,
+          "step_us": 11632
+        },
+        "ref": {
+          "caller_dup_us": 3987,
+          "step_us": 14808
+        },
+        "validate_us": 29757
+      },
+      "valid": true,
+      "world_sha": "80c8649fa3a7a93382fc5c18a1c3890c589a47d0387aad210aeac7784b272f28"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 9,
+      "envelope_bytes": 142433,
+      "i": 8,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 368,
+      "timing": {
+        "commit_us": 214921,
+        "envelope_bytes_us": 18333,
+        "new": {
+          "caller_dup_us": 5235,
+          "step_us": 40327
+        },
+        "payload_text_us": 18247,
+        "plain": {
+          "caller_dup_us": 8206,
+          "step_us": 26180
+        },
+        "ref": {
+          "caller_dup_us": 3564,
+          "step_us": 29946
+        },
+        "validate_us": 23359
+      },
+      "valid": true,
+      "world_sha": "c03b8e4cf473b75c84affad15d2149a756ea787fd58c1446280553c5ee270b58"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 10,
+      "envelope_bytes": 142452,
+      "i": 9,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 369,
+      "timing": {
+        "commit_us": 135407,
+        "envelope_bytes_us": 12616,
+        "new": {
+          "caller_dup_us": 3077,
+          "step_us": 9131
+        },
+        "payload_text_us": 13214,
+        "plain": {
+          "caller_dup_us": 3128,
+          "step_us": 8681
+        },
+        "ref": {
+          "caller_dup_us": 2943,
+          "step_us": 12753
+        },
+        "validate_us": 18567
+      },
+      "valid": true,
+      "world_sha": "c2ee67748c2122625230c008fe033c3c1b79c8a71965951dd03f2c35ffa858a2"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 11,
+      "envelope_bytes": 142452,
+      "i": 10,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 370,
+      "timing": {
+        "commit_us": 138657,
+        "envelope_bytes_us": 13386,
+        "new": {
+          "caller_dup_us": 2687,
+          "step_us": 7763
+        },
+        "payload_text_us": 11315,
+        "plain": {
+          "caller_dup_us": 2671,
+          "step_us": 7065
+        },
+        "ref": {
+          "caller_dup_us": 2802,
+          "step_us": 12114
+        },
+        "validate_us": 16931
+      },
+      "valid": true,
+      "world_sha": "639ea242f185486bc2707f897fc22b941a1e7fdfb37a60b0652df473061249da"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 12,
+      "envelope_bytes": 142452,
+      "i": 11,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 371,
+      "timing": {
+        "commit_us": 140486,
+        "envelope_bytes_us": 14926,
+        "new": {
+          "caller_dup_us": 2910,
+          "step_us": 7639
+        },
+        "payload_text_us": 12043,
+        "plain": {
+          "caller_dup_us": 3408,
+          "step_us": 7538
+        },
+        "ref": {
+          "caller_dup_us": 2864,
+          "step_us": 13968
+        },
+        "validate_us": 17324
+      },
+      "valid": true,
+      "world_sha": "3129ca7da417b37ca164c6532c855a0f4609ceaa4f96a2dddec8bec1292a631c"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 13,
+      "envelope_bytes": 142452,
+      "i": 12,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 372,
+      "timing": {
+        "commit_us": 136089,
+        "envelope_bytes_us": 11706,
+        "new": {
+          "caller_dup_us": 3178,
+          "step_us": 10964
+        },
+        "payload_text_us": 10536,
+        "plain": {
+          "caller_dup_us": 3024,
+          "step_us": 8365
+        },
+        "ref": {
+          "caller_dup_us": 4822,
+          "step_us": 13610
+        },
+        "validate_us": 20095
+      },
+      "valid": true,
+      "world_sha": "ddbbf7c68425deaf1c92e8600040a60d6035df4069e7b375e5793f2d832d2c51"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 14,
+      "envelope_bytes": 142452,
+      "i": 13,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 373,
+      "timing": {
+        "commit_us": 153773,
+        "envelope_bytes_us": 11770,
+        "new": {
+          "caller_dup_us": 2967,
+          "step_us": 8194
+        },
+        "payload_text_us": 11308,
+        "plain": {
+          "caller_dup_us": 2762,
+          "step_us": 8846
+        },
+        "ref": {
+          "caller_dup_us": 2977,
+          "step_us": 13099
+        },
+        "validate_us": 16805
+      },
+      "valid": true,
+      "world_sha": "5a396bc4afaca3dbea6a6224022cace9a799b097caf2ecaadde3d7e9ca4fb738"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 15,
+      "envelope_bytes": 142452,
+      "i": 14,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 374,
+      "timing": {
+        "commit_us": 132336,
+        "envelope_bytes_us": 12674,
+        "new": {
+          "caller_dup_us": 3230,
+          "step_us": 7862
+        },
+        "payload_text_us": 12665,
+        "plain": {
+          "caller_dup_us": 3288,
+          "step_us": 8362
+        },
+        "ref": {
+          "caller_dup_us": 2951,
+          "step_us": 13558
+        },
+        "validate_us": 20000
+      },
+      "valid": true,
+      "world_sha": "34d1d015f9afb63fd647efb55821f1f6c45055dab9cd737f88c582efb8e75952"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 16,
+      "envelope_bytes": 142452,
+      "i": 15,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 375,
+      "timing": {
+        "commit_us": 142652,
+        "envelope_bytes_us": 12725,
+        "new": {
+          "caller_dup_us": 3317,
+          "step_us": 8244
+        },
+        "payload_text_us": 11465,
+        "plain": {
+          "caller_dup_us": 2932,
+          "step_us": 7941
+        },
+        "ref": {
+          "caller_dup_us": 3045,
+          "step_us": 13721
+        },
+        "validate_us": 16773
+      },
+      "valid": true,
+      "world_sha": "32c3cdddfdbbf6316ca1978a88727ff52c02db8d85d1df8b493a487ae735ad19"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 17,
+      "envelope_bytes": 142452,
+      "i": 16,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 376,
+      "timing": {
+        "commit_us": 132831,
+        "envelope_bytes_us": 13026,
+        "new": {
+          "caller_dup_us": 3012,
+          "step_us": 7279
+        },
+        "payload_text_us": 11840,
+        "plain": {
+          "caller_dup_us": 2819,
+          "step_us": 7452
+        },
+        "ref": {
+          "caller_dup_us": 2867,
+          "step_us": 13302
+        },
+        "validate_us": 64790
+      },
+      "valid": true,
+      "world_sha": "35c0729554e84359f57b60ab664a6379278140f88aca9f7cde725795d78a9729"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 18,
+      "envelope_bytes": 142452,
+      "i": 17,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 377,
+      "timing": {
+        "commit_us": 150707,
+        "envelope_bytes_us": 20541,
+        "new": {
+          "caller_dup_us": 3015,
+          "step_us": 7613
+        },
+        "payload_text_us": 15710,
+        "plain": {
+          "caller_dup_us": 3145,
+          "step_us": 8216
+        },
+        "ref": {
+          "caller_dup_us": 3085,
+          "step_us": 14455
+        },
+        "validate_us": 22109
+      },
+      "valid": true,
+      "world_sha": "551bba0fcb4c2f98e0d975b7955a716ea4e7d32c4afea0f3bdd46f65c13f142c"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 19,
+      "envelope_bytes": 142452,
+      "i": 18,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 378,
+      "timing": {
+        "commit_us": 138869,
+        "envelope_bytes_us": 13431,
+        "new": {
+          "caller_dup_us": 3829,
+          "step_us": 8207
+        },
+        "payload_text_us": 10662,
+        "plain": {
+          "caller_dup_us": 3084,
+          "step_us": 8889
+        },
+        "ref": {
+          "caller_dup_us": 5446,
+          "step_us": 20853
+        },
+        "validate_us": 16492
+      },
+      "valid": true,
+      "world_sha": "3d7c9550c42f936cf985b162a587bdfd8774a5aab5c18d51470cf55a6b2d8f6b"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 20,
+      "envelope_bytes": 142452,
+      "i": 19,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 379,
+      "timing": {
+        "commit_us": 139290,
+        "envelope_bytes_us": 14061,
+        "new": {
+          "caller_dup_us": 4678,
+          "step_us": 9732
+        },
+        "payload_text_us": 12523,
+        "plain": {
+          "caller_dup_us": 2842,
+          "step_us": 8196
+        },
+        "ref": {
+          "caller_dup_us": 2869,
+          "step_us": 13099
+        },
+        "validate_us": 17602
+      },
+      "valid": true,
+      "world_sha": "bcf96601a46770a2c319b29c08cb3e21d6f6e662bcd021ed1e1b9875a731c8b2"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 21,
+      "envelope_bytes": 142452,
+      "i": 20,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 380,
+      "timing": {
+        "commit_us": 133019,
+        "envelope_bytes_us": 14368,
+        "new": {
+          "caller_dup_us": 2960,
+          "step_us": 9045
+        },
+        "payload_text_us": 15242,
+        "plain": {
+          "caller_dup_us": 3044,
+          "step_us": 8119
+        },
+        "ref": {
+          "caller_dup_us": 4379,
+          "step_us": 12528
+        },
+        "validate_us": 17219
+      },
+      "valid": true,
+      "world_sha": "5009def4f1ce91c390d33484b6f83b4bf00d9cd2ed39a7e444b89a555035cd36"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 22,
+      "envelope_bytes": 142452,
+      "i": 21,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 381,
+      "timing": {
+        "commit_us": 133605,
+        "envelope_bytes_us": 11726,
+        "new": {
+          "caller_dup_us": 2760,
+          "step_us": 9000
+        },
+        "payload_text_us": 12558,
+        "plain": {
+          "caller_dup_us": 5022,
+          "step_us": 7815
+        },
+        "ref": {
+          "caller_dup_us": 2871,
+          "step_us": 13980
+        },
+        "validate_us": 18441
+      },
+      "valid": true,
+      "world_sha": "6d09b105b872df3ff46b524c44a4d710dfca328699e8134cd9d67b8e56560b00"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 23,
+      "envelope_bytes": 142452,
+      "i": 22,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 382,
+      "timing": {
+        "commit_us": 136573,
+        "envelope_bytes_us": 13257,
+        "new": {
+          "caller_dup_us": 2910,
+          "step_us": 8019
+        },
+        "payload_text_us": 11723,
+        "plain": {
+          "caller_dup_us": 2810,
+          "step_us": 8670
+        },
+        "ref": {
+          "caller_dup_us": 2822,
+          "step_us": 12601
+        },
+        "validate_us": 16586
+      },
+      "valid": true,
+      "world_sha": "0a130e7997ddcd931713ac0c0856b2659f0a9d0b744cb16df58cf6611ae518df"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 24,
+      "envelope_bytes": 142452,
+      "i": 23,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 383,
+      "timing": {
+        "commit_us": 140288,
+        "envelope_bytes_us": 14442,
+        "new": {
+          "caller_dup_us": 2725,
+          "step_us": 7879
+        },
+        "payload_text_us": 11099,
+        "plain": {
+          "caller_dup_us": 2927,
+          "step_us": 8013
+        },
+        "ref": {
+          "caller_dup_us": 2852,
+          "step_us": 12022
+        },
+        "validate_us": 17330
+      },
+      "valid": true,
+      "world_sha": "82dd4d981604e5b122f0b3a89063db6d60b7d966d6fb53edc581ebf8d4046650"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 25,
+      "envelope_bytes": 142452,
+      "i": 24,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 384,
+      "timing": {
+        "commit_us": 135584,
+        "envelope_bytes_us": 13456,
+        "new": {
+          "caller_dup_us": 2743,
+          "step_us": 8410
+        },
+        "payload_text_us": 12794,
+        "plain": {
+          "caller_dup_us": 2821,
+          "step_us": 7574
+        },
+        "ref": {
+          "caller_dup_us": 2762,
+          "step_us": 13475
+        },
+        "validate_us": 18136
+      },
+      "valid": true,
+      "world_sha": "bf64f3772b9dd3a8796b392706c5613db8d5cdd42242b523400332db22136f0f"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 26,
+      "envelope_bytes": 142452,
+      "i": 25,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 385,
+      "timing": {
+        "commit_us": 144162,
+        "envelope_bytes_us": 22701,
+        "new": {
+          "caller_dup_us": 5856,
+          "step_us": 9310
+        },
+        "payload_text_us": 19024,
+        "plain": {
+          "caller_dup_us": 3830,
+          "step_us": 8062
+        },
+        "ref": {
+          "caller_dup_us": 7865,
+          "step_us": 21829
+        },
+        "validate_us": 20371
+      },
+      "valid": true,
+      "world_sha": "08784f31c94f458216a3f059f13219282dc7d559b65260b43d4b4ef94fc56d1a"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 27,
+      "envelope_bytes": 142452,
+      "i": 26,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 386,
+      "timing": {
+        "commit_us": 138138,
+        "envelope_bytes_us": 12781,
+        "new": {
+          "caller_dup_us": 2879,
+          "step_us": 8629
+        },
+        "payload_text_us": 12268,
+        "plain": {
+          "caller_dup_us": 5778,
+          "step_us": 8853
+        },
+        "ref": {
+          "caller_dup_us": 3084,
+          "step_us": 14335
+        },
+        "validate_us": 17761
+      },
+      "valid": true,
+      "world_sha": "d4fcd9ae0cd2f942346c4f3dd5c4bddc954c97fac011bfd8cea08a97484a9bf2"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 28,
+      "envelope_bytes": 142452,
+      "i": 27,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 387,
+      "timing": {
+        "commit_us": 161649,
+        "envelope_bytes_us": 30564,
+        "new": {
+          "caller_dup_us": 2733,
+          "step_us": 7473
+        },
+        "payload_text_us": 46408,
+        "plain": {
+          "caller_dup_us": 3031,
+          "step_us": 7104
+        },
+        "ref": {
+          "caller_dup_us": 3598,
+          "step_us": 11491
+        },
+        "validate_us": 18539
+      },
+      "valid": true,
+      "world_sha": "8cd87d58bd461be65ac378b224034e65fa942707f48660db943cdfb93e909184"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 29,
+      "envelope_bytes": 142452,
+      "i": 28,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 388,
+      "timing": {
+        "commit_us": 138508,
+        "envelope_bytes_us": 13770,
+        "new": {
+          "caller_dup_us": 3332,
+          "step_us": 9149
+        },
+        "payload_text_us": 15743,
+        "plain": {
+          "caller_dup_us": 3011,
+          "step_us": 7403
+        },
+        "ref": {
+          "caller_dup_us": 2881,
+          "step_us": 14662
+        },
+        "validate_us": 19003
+      },
+      "valid": true,
+      "world_sha": "605f460ab5c00bfc2bf55d9ccb5e4015a76cf54669451179be97f3fa8aa08a8b"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 30,
+      "envelope_bytes": 142452,
+      "i": 29,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 389,
+      "timing": {
+        "commit_us": 173659,
+        "envelope_bytes_us": 18374,
+        "new": {
+          "caller_dup_us": 2955,
+          "step_us": 10006
+        },
+        "payload_text_us": 16715,
+        "plain": {
+          "caller_dup_us": 3291,
+          "step_us": 9009
+        },
+        "ref": {
+          "caller_dup_us": 4653,
+          "step_us": 12028
+        },
+        "validate_us": 20835
+      },
+      "valid": true,
+      "world_sha": "bb439135ea8da09d44a54c4190c53ace26437969bcb53a37c93ababdf05075f2"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 31,
+      "envelope_bytes": 142452,
+      "i": 30,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 390,
+      "timing": {
+        "commit_us": 144984,
+        "envelope_bytes_us": 14142,
+        "new": {
+          "caller_dup_us": 2815,
+          "step_us": 8317
+        },
+        "payload_text_us": 11013,
+        "plain": {
+          "caller_dup_us": 3759,
+          "step_us": 9788
+        },
+        "ref": {
+          "caller_dup_us": 3414,
+          "step_us": 20306
+        },
+        "validate_us": 17294
+      },
+      "valid": true,
+      "world_sha": "5de5c27fd707a916d58ef0bc129af93b79d1f87af7ff7c1288871bf227570f8f"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 32,
+      "envelope_bytes": 142452,
+      "i": 31,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 391,
+      "timing": {
+        "commit_us": 195421,
+        "envelope_bytes_us": 13079,
+        "new": {
+          "caller_dup_us": 2860,
+          "step_us": 7816
+        },
+        "payload_text_us": 11563,
+        "plain": {
+          "caller_dup_us": 2768,
+          "step_us": 6696
+        },
+        "ref": {
+          "caller_dup_us": 2934,
+          "step_us": 12144
+        },
+        "validate_us": 17038
+      },
+      "valid": true,
+      "world_sha": "01c5268b6cdf5fbfdb095a9a549d5da3839c2c23fae5132e191ab0fc885c0413"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 33,
+      "envelope_bytes": 142452,
+      "i": 32,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 392,
+      "timing": {
+        "commit_us": 156242,
+        "envelope_bytes_us": 11954,
+        "new": {
+          "caller_dup_us": 2869,
+          "step_us": 9573
+        },
+        "payload_text_us": 11341,
+        "plain": {
+          "caller_dup_us": 3272,
+          "step_us": 8128
+        },
+        "ref": {
+          "caller_dup_us": 2962,
+          "step_us": 12851
+        },
+        "validate_us": 19255
+      },
+      "valid": true,
+      "world_sha": "c86ee0700bc8aa99124ca0f7322709657d5652668155aa1e3a9c344ee742bf2f"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 34,
+      "envelope_bytes": 142452,
+      "i": 33,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 393,
+      "timing": {
+        "commit_us": 196835,
+        "envelope_bytes_us": 30570,
+        "new": {
+          "caller_dup_us": 2962,
+          "step_us": 8305
+        },
+        "payload_text_us": 13472,
+        "plain": {
+          "caller_dup_us": 2989,
+          "step_us": 7077
+        },
+        "ref": {
+          "caller_dup_us": 3036,
+          "step_us": 12175
+        },
+        "validate_us": 18319
+      },
+      "valid": true,
+      "world_sha": "4e49b44fb165cc1abda2304e6f1c12dc3e25b77f65abbd6b7bb1cdeb9215df55"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 35,
+      "envelope_bytes": 142452,
+      "i": 34,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 394,
+      "timing": {
+        "commit_us": 128207,
+        "envelope_bytes_us": 12550,
+        "new": {
+          "caller_dup_us": 2738,
+          "step_us": 7972
+        },
+        "payload_text_us": 12072,
+        "plain": {
+          "caller_dup_us": 3088,
+          "step_us": 7496
+        },
+        "ref": {
+          "caller_dup_us": 2800,
+          "step_us": 12516
+        },
+        "validate_us": 18329
+      },
+      "valid": true,
+      "world_sha": "d0b18974a9b87e8b6f658ea40cd1d94af48456f39dd3e81bda2815b25c21f39f"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 36,
+      "envelope_bytes": 142452,
+      "i": 35,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 395,
+      "timing": {
+        "commit_us": 132788,
+        "envelope_bytes_us": 12030,
+        "new": {
+          "caller_dup_us": 3049,
+          "step_us": 7931
+        },
+        "payload_text_us": 11299,
+        "plain": {
+          "caller_dup_us": 2896,
+          "step_us": 7363
+        },
+        "ref": {
+          "caller_dup_us": 2847,
+          "step_us": 13097
+        },
+        "validate_us": 17206
+      },
+      "valid": true,
+      "world_sha": "ad39df6e7ae5ccf1f954736fefe32aaeed6dbcb02db14fde6e5f8c8b4d3bd2f5"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 37,
+      "envelope_bytes": 142452,
+      "i": 36,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 396,
+      "timing": {
+        "commit_us": 205489,
+        "envelope_bytes_us": 17979,
+        "new": {
+          "caller_dup_us": 2943,
+          "step_us": 13918
+        },
+        "payload_text_us": 11494,
+        "plain": {
+          "caller_dup_us": 3552,
+          "step_us": 8352
+        },
+        "ref": {
+          "caller_dup_us": 2829,
+          "step_us": 14169
+        },
+        "validate_us": 24007
+      },
+      "valid": true,
+      "world_sha": "e6afdd49cb7181579fee3b645daab792d5cac758205a1aa07d963822bd0953ac"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 38,
+      "envelope_bytes": 142452,
+      "i": 37,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 397,
+      "timing": {
+        "commit_us": 133756,
+        "envelope_bytes_us": 12042,
+        "new": {
+          "caller_dup_us": 3232,
+          "step_us": 16943
+        },
+        "payload_text_us": 11035,
+        "plain": {
+          "caller_dup_us": 2718,
+          "step_us": 8472
+        },
+        "ref": {
+          "caller_dup_us": 3764,
+          "step_us": 17068
+        },
+        "validate_us": 17334
+      },
+      "valid": true,
+      "world_sha": "84badb7a9749e23fdb60dab7caed63b4735b08a7fcde7f6c324a5ada92dafb48"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 39,
+      "envelope_bytes": 142452,
+      "i": 38,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 398,
+      "timing": {
+        "commit_us": 153500,
+        "envelope_bytes_us": 13084,
+        "new": {
+          "caller_dup_us": 4526,
+          "step_us": 8393
+        },
+        "payload_text_us": 11444,
+        "plain": {
+          "caller_dup_us": 3002,
+          "step_us": 10204
+        },
+        "ref": {
+          "caller_dup_us": 3908,
+          "step_us": 12405
+        },
+        "validate_us": 17281
+      },
+      "valid": true,
+      "world_sha": "91c2360185bf8cc9e6f2a5dc706d9a43bab7a934dc6c214b209943ddea1f594f"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 40,
+      "envelope_bytes": 142452,
+      "i": 39,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 399,
+      "timing": {
+        "commit_us": 146521,
+        "envelope_bytes_us": 12104,
+        "new": {
+          "caller_dup_us": 3716,
+          "step_us": 19112
+        },
+        "payload_text_us": 11471,
+        "plain": {
+          "caller_dup_us": 3532,
+          "step_us": 7874
+        },
+        "ref": {
+          "caller_dup_us": 3118,
+          "step_us": 13509
+        },
+        "validate_us": 27606
+      },
+      "valid": true,
+      "world_sha": "b2a0e82e35fc2fd12cc6b29fcca33abfe7aabb738d6d26d7188cc307559a926b"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 41,
+      "envelope_bytes": 142452,
+      "i": 40,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 400,
+      "timing": {
+        "commit_us": 136385,
+        "envelope_bytes_us": 12944,
+        "new": {
+          "caller_dup_us": 5723,
+          "step_us": 9706
+        },
+        "payload_text_us": 12387,
+        "plain": {
+          "caller_dup_us": 3377,
+          "step_us": 8353
+        },
+        "ref": {
+          "caller_dup_us": 4162,
+          "step_us": 13611
+        },
+        "validate_us": 19495
+      },
+      "valid": true,
+      "world_sha": "8501c7f90654003b6c596b3342eed2d754459ee06f666c0c26a8a72033b93fd5"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 42,
+      "envelope_bytes": 142452,
+      "i": 41,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 401,
+      "timing": {
+        "commit_us": 233984,
+        "envelope_bytes_us": 14297,
+        "new": {
+          "caller_dup_us": 2929,
+          "step_us": 8650
+        },
+        "payload_text_us": 11132,
+        "plain": {
+          "caller_dup_us": 2829,
+          "step_us": 8640
+        },
+        "ref": {
+          "caller_dup_us": 2894,
+          "step_us": 12094
+        },
+        "validate_us": 18318
+      },
+      "valid": true,
+      "world_sha": "668be19aee75893be6da0b98b32ed3d78d6f89f6a713c8b0cdae13e891841861"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 43,
+      "envelope_bytes": 142452,
+      "i": 42,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "plain",
+        "ref",
+        "new"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 402,
+      "timing": {
+        "commit_us": 156800,
+        "envelope_bytes_us": 12503,
+        "new": {
+          "caller_dup_us": 3137,
+          "step_us": 9306
+        },
+        "payload_text_us": 12852,
+        "plain": {
+          "caller_dup_us": 3510,
+          "step_us": 9002
+        },
+        "ref": {
+          "caller_dup_us": 3038,
+          "step_us": 12794
+        },
+        "validate_us": 16508
+      },
+      "valid": true,
+      "world_sha": "e067abce5a312dded2c2d68ba4b5bad6d173ac43a0556a299939c68159efebea"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 44,
+      "envelope_bytes": 142452,
+      "i": 43,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "ref",
+        "new",
+        "plain"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 403,
+      "timing": {
+        "commit_us": 235728,
+        "envelope_bytes_us": 11608,
+        "new": {
+          "caller_dup_us": 2805,
+          "step_us": 8168
+        },
+        "payload_text_us": 10705,
+        "plain": {
+          "caller_dup_us": 2741,
+          "step_us": 9605
+        },
+        "ref": {
+          "caller_dup_us": 2729,
+          "step_us": 12206
+        },
+        "validate_us": 17318
+      },
+      "valid": true,
+      "world_sha": "031a69fa43d8e4ba3048dac3357699a826d9fd95f65d2adc86ffda7f2cad9c28"
+    },
+    {
+      "commit_ok": true,
+      "commit_seq": 45,
+      "envelope_bytes": 142452,
+      "i": 44,
+      "income_uC": 17262000,
+      "ok": true,
+      "order": [
+        "new",
+        "plain",
+        "ref"
+      ],
+      "plain_world_equal": true,
+      "reason": "selling",
+      "ref_report_equal": true,
+      "ref_world_equal": true,
+      "t_before": 404,
+      "timing": {
+        "commit_us": 129346,
+        "envelope_bytes_us": 16441,
+        "new": {
+          "caller_dup_us": 3456,
+          "step_us": 8442
+        },
+        "payload_text_us": 15265,
+        "plain": {
+          "caller_dup_us": 2812,
+          "step_us": 10511
+        },
+        "ref": {
+          "caller_dup_us": 2824,
+          "step_us": 17401
+        },
+        "validate_us": 20546
+      },
+      "valid": true,
+      "world_sha": "0bf06fe25f4c206e1b796ce0ca324fb38dcb13f87aceed15a27fefab1ceeb91d"
+    }
+  ],
+  "processor_count": 10,
+  "results": [
+    {
+      "detail": "",
+      "name": "fixture valid (World.validate)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture hash == profile world_hash",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "model: every sample ok, old == new (world + report), plain == new world, valid, committed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "model: every sample selling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "session fixture committed to a fresh verification dir",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "session: ready after open",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "session: one tick per call, ready, saved exactly every 15th tick, same gameplay world as the model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ui fixture committed to a fresh verification dir",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ui: session ready after mount",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ui: one tick per call, ready, saved exactly every 15th tick, same gameplay world as the model chain",
+      "ok": true
+    }
+  ],
+  "runner": "rv1_dense.gd",
+  "scenario": "dense",
+  "session_rows": [
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "52381f6030f57e9ccdcc86d4974d8753278c9db676e2e11884fc636227006bf2",
+      "i": 0,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 361,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14410,
+        "operating_step_us": 8410,
+        "outside_operating_step_us": 6000
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "716c941d8b03ad7e850d5eea5544576bb097aae352bf43539e4fcdabf6b02f68",
+      "i": 1,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 362,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16020,
+        "operating_step_us": 9915,
+        "outside_operating_step_us": 6105
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "5e45e9c944ac39e07cf352c13c2cd881683593ab930b8fc3ab2aba7b45633226",
+      "i": 2,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 363,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16019,
+        "operating_step_us": 10159,
+        "outside_operating_step_us": 5860
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "0486c1f246a9249320bc53198b5907049801cfca01ff0d34419e9097c02c15ac",
+      "i": 3,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 364,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 15175,
+        "operating_step_us": 9361,
+        "outside_operating_step_us": 5814
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "9dd80546ac133410acb4a8cddb1f432ac896dd9505df6790dfcb37248f2620a3",
+      "i": 4,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 365,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16158,
+        "operating_step_us": 9558,
+        "outside_operating_step_us": 6600
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "02f6b625abbe9e71560b583b8eb04aeb85d32c499f35f74da115f210ffc2a104",
+      "i": 5,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 366,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 15973,
+        "operating_step_us": 9368,
+        "outside_operating_step_us": 6605
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "6283e03aa97d5aa33473220c199acebdf08e7ef884fe6aa16b37c92281f77891",
+      "i": 6,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 367,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14941,
+        "operating_step_us": 8567,
+        "outside_operating_step_us": 6374
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "200b51ecc99d18da0c58bf77d9511c9694b64e6739e864c56f9d32a6948a3313",
+      "i": 7,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 368,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16707,
+        "operating_step_us": 9774,
+        "outside_operating_step_us": 6933
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "c95f52f0c9459035517ad67cdea209ba9814a68e04260a67f5bea67ec5f32bd8",
+      "i": 8,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 369,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13811,
+        "operating_step_us": 8389,
+        "outside_operating_step_us": 5422
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "234fb59e1ab23598f967bd7d6d5a0600e14eeb73a23f8ba7c8ab3801d70ef880",
+      "i": 9,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 370,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 15276,
+        "operating_step_us": 8805,
+        "outside_operating_step_us": 6471
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "56517ed62cba7b2644fdcc4e26f8be4994ce026461112b53ea94e1d23f93cf03",
+      "i": 10,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 371,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16032,
+        "operating_step_us": 9283,
+        "outside_operating_step_us": 6749
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "129031624fbce278c5715266149e064444cd3d5ce6f7309c73800700fa91f4fc",
+      "i": 11,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 372,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13358,
+        "operating_step_us": 8128,
+        "outside_operating_step_us": 5230
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "b93b86a1f1a34982cf41fc9326c5613b0273081d21dcce7a5a18a2583eb74e22",
+      "i": 12,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 373,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14279,
+        "operating_step_us": 8981,
+        "outside_operating_step_us": 5298
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "5d2e644bc22467363e4649d55a497529befc8c1de60490d3f6dc2447ef378037",
+      "i": 13,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 374,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 17796,
+        "operating_step_us": 12188,
+        "outside_operating_step_us": 5608
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "afe8f710225aa9456b1906f3d6b12744297db1e9bd5d0358cf0b767eaa6ec085",
+      "i": 14,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": true,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 375,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 201047,
+        "operating_step_us": 10732,
+        "outside_operating_step_us": 190315
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "180b114d69037582da56c79f72e11daa4c7b3e441837d9625ac39f57927ab369",
+      "i": 15,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 376,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16517,
+        "operating_step_us": 9597,
+        "outside_operating_step_us": 6920
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "1dd85105da39571ae8a7937eb4c17d6937d34afaebfc1cd641e7509cbf7002ce",
+      "i": 16,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 377,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 15177,
+        "operating_step_us": 8996,
+        "outside_operating_step_us": 6181
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "260c36cd4dbd93b9e846802a1584b6a2181c795af5b60f9928cfacb1fcb6104d",
+      "i": 17,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 378,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16154,
+        "operating_step_us": 8487,
+        "outside_operating_step_us": 7667
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "c4b7e156496d15ef7c4bc8258a7c67e46fa8b119b6af1186e57661a27a35c14e",
+      "i": 18,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 379,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13325,
+        "operating_step_us": 8085,
+        "outside_operating_step_us": 5240
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "93944e7650648fd939e547c0a75b7c51b46959cebe2ab718e704cfc71fd5d9b1",
+      "i": 19,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 380,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13081,
+        "operating_step_us": 8278,
+        "outside_operating_step_us": 4803
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "91988cdc4f55ed93f428e68a7be59d35f192ed84c8bf6155274c101d1a9c2e0a",
+      "i": 20,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 381,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13076,
+        "operating_step_us": 8193,
+        "outside_operating_step_us": 4883
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "dc8980a12b6201dbfc65fd7f01a493fb884553789bb59a3c15df1fcc24499603",
+      "i": 21,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 382,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 15615,
+        "operating_step_us": 8545,
+        "outside_operating_step_us": 7070
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "e11493fef36084338deecb4302181b66af168fba74352a55d55f4deb36d81626",
+      "i": 22,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 383,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13168,
+        "operating_step_us": 7868,
+        "outside_operating_step_us": 5300
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "87fc9b15168141514e9aeced30cb99d025d5ce2f064a41df537459b124ea7732",
+      "i": 23,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 384,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 12657,
+        "operating_step_us": 7845,
+        "outside_operating_step_us": 4812
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "7d5367f7eb1490034438b18b1e9ac354b37ac76a8ba86b8e567ca471a0a1f068",
+      "i": 24,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 385,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13797,
+        "operating_step_us": 7837,
+        "outside_operating_step_us": 5960
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "93e7551d4e4259fe5360e7a4a6d6bd550146e9e7ba6cab6619c032c3d382449d",
+      "i": 25,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 386,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13909,
+        "operating_step_us": 8441,
+        "outside_operating_step_us": 5468
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "d8d2b8ff1f0ca8eee4f91742962247f3cee0931cb48ea690ec0c638f79bfa992",
+      "i": 26,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 387,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13213,
+        "operating_step_us": 8063,
+        "outside_operating_step_us": 5150
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "a85d58325501e010ef2b99e3b55a8cdafc6668bd98b626aaa702500eab3f2048",
+      "i": 27,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 388,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 17521,
+        "operating_step_us": 11655,
+        "outside_operating_step_us": 5866
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "6a74b949c8e92a266800eec5cdc3152d67ad08e309b51905de4a876c20f593ce",
+      "i": 28,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 389,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14130,
+        "operating_step_us": 8937,
+        "outside_operating_step_us": 5193
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "867d9bc06cd62ff23a665b96135aeb0904946e395abcd8e622bf375bac51ecf8",
+      "i": 29,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": true,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 390,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 169927,
+        "operating_step_us": 9081,
+        "outside_operating_step_us": 160846
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "7db932b48d94a6604fa2865d0fb6a915f76ca3d728b7ec341b4a519d0fe6c098",
+      "i": 30,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 391,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13087,
+        "operating_step_us": 8521,
+        "outside_operating_step_us": 4566
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "3f65733424979567437d9cd9e30c8d2eee4d1c6e68201c881ba4c6e1b0389eb1",
+      "i": 31,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 392,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13893,
+        "operating_step_us": 8275,
+        "outside_operating_step_us": 5618
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "4be9ef03261f297e922e86c903f1cd3527b8eb485149d3132708c68849829eab",
+      "i": 32,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 393,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 15160,
+        "operating_step_us": 10524,
+        "outside_operating_step_us": 4636
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "a7b391398276ba3fa4e147ea12beb546b4164c961ec1fe00a8b97393a0c16ecf",
+      "i": 33,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 394,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 12957,
+        "operating_step_us": 8470,
+        "outside_operating_step_us": 4487
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "71572c388f39e2147b040dc06ae822a8153693a01c72286f0f7f7f996affba96",
+      "i": 34,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 395,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14183,
+        "operating_step_us": 8145,
+        "outside_operating_step_us": 6038
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "783e25f0a2e71839b2b30c6338bde919fa15693be60df0e3e0b712e042a137ce",
+      "i": 35,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 396,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 20435,
+        "operating_step_us": 15110,
+        "outside_operating_step_us": 5325
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "b3b0e4a3813ce201266597e2ec8e42063dcde289366bd24cef07efe4625e9b18",
+      "i": 36,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 397,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 19608,
+        "operating_step_us": 10633,
+        "outside_operating_step_us": 8975
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "d49fca75ae02c576537d57815b1aa2321c7f263325ad6526cdc14df0d7b99cb6",
+      "i": 37,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 398,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16604,
+        "operating_step_us": 11317,
+        "outside_operating_step_us": 5287
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "9570a7e2e558eab2efdf8097ad7c1637c7107f5ece514c20b60d592ff303516b",
+      "i": 38,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 399,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 22122,
+        "operating_step_us": 15689,
+        "outside_operating_step_us": 6433
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "80911ad47f42f6c9211f99abbccf82d8cdc622f781bb7061c55823887457a19d",
+      "i": 39,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 400,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 19766,
+        "operating_step_us": 13064,
+        "outside_operating_step_us": 6702
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "675110860e2ca1fa30c54630c1d7c6452ca5b02399ebde255460549c321c2889",
+      "i": 40,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 401,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 19229,
+        "operating_step_us": 12956,
+        "outside_operating_step_us": 6273
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "bc91f9021d80ef6212d39281ac213c56f0c05009587920f01bf029f879992e3f",
+      "i": 41,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 402,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16450,
+        "operating_step_us": 9320,
+        "outside_operating_step_us": 7130
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "ff1c6cb613823190c431e7c11ebab62787e194bf0552c5df9b7fa3013faf284e",
+      "i": 42,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 403,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13382,
+        "operating_step_us": 8550,
+        "outside_operating_step_us": 4832
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "67ec4453d84485a350128bb93ea32fe44a400b9bedf1b532596af62c31e8d895",
+      "i": 43,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 404,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 12918,
+        "operating_step_us": 7996,
+        "outside_operating_step_us": 4922
+      }
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "e972b4893f0a024097b1e94897fd59db2bea14299e9638570aa419b36946f196",
+      "i": 44,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": true,
+      "seq": 4,
+      "state": "ready",
+      "t_after": 405,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 171398,
+        "operating_step_us": 8331,
+        "outside_operating_step_us": 163067
+      }
+    }
+  ],
+  "timing": {
+    "model": {
+      "commit_us": {
+        "max": 235728,
+        "mean": 152805.8,
+        "min": 125811,
+        "n": 45,
+        "p50": 139290,
+        "p90": 205489
+      },
+      "envelope_bytes_us": {
+        "max": 30570,
+        "mean": 14780.3,
+        "min": 11608,
+        "n": 45,
+        "p50": 13121,
+        "p90": 19165
+      },
+      "new_caller_dup_us": {
+        "max": 5856,
+        "mean": 3332.2,
+        "min": 2687,
+        "n": 45,
+        "p50": 2967,
+        "p90": 4678
+      },
+      "new_dup_plus_step_us": {
+        "max": 45562,
+        "mean": 13223.9,
+        "min": 10206,
+        "n": 45,
+        "p50": 11747,
+        "p90": 16861
+      },
+      "new_step_us": {
+        "max": 40327,
+        "mean": 9891.7,
+        "min": 7279,
+        "n": 45,
+        "p50": 8442,
+        "p90": 11429
+      },
+      "payload_text_us": {
+        "max": 46408,
+        "mean": 13492.4,
+        "min": 10536,
+        "n": 45,
+        "p50": 11563,
+        "p90": 16715
+      },
+      "plain_caller_dup_us": {
+        "max": 8206,
+        "mean": 3301.2,
+        "min": 2671,
+        "n": 45,
+        "p50": 3031,
+        "p90": 3830
+      },
+      "plain_dup_plus_step_us": {
+        "max": 34386,
+        "mean": 11922.2,
+        "min": 9464,
+        "n": 45,
+        "p50": 11361,
+        "p90": 13323
+      },
+      "plain_step_us": {
+        "max": 26180,
+        "mean": 8621.0,
+        "min": 6696,
+        "n": 45,
+        "p50": 8119,
+        "p90": 9788
+      },
+      "ref_caller_dup_us": {
+        "max": 7865,
+        "mean": 3358.5,
+        "min": 2608,
+        "n": 45,
+        "p50": 2977,
+        "p90": 4379
+      },
+      "ref_dup_plus_step_us": {
+        "max": 33510,
+        "mean": 17527.6,
+        "min": 14874,
+        "n": 45,
+        "p50": 16313,
+        "p90": 20832
+      },
+      "ref_step_us": {
+        "max": 29946,
+        "mean": 14169.0,
+        "min": 11491,
+        "n": 45,
+        "p50": 13099,
+        "p90": 17401
+      },
+      "validate_us": {
+        "max": 64790,
+        "mean": 19902.9,
+        "min": 16492,
+        "n": 45,
+        "p50": 18318,
+        "p90": 23359
+      }
+    },
+    "session": {
+      "all": {
+        "call_us": {
+          "max": 201047,
+          "mean": 26432.5,
+          "min": 12657,
+          "n": 45,
+          "p50": 15177,
+          "p90": 20435
+        },
+        "operating_step_us": {
+          "max": 15689,
+          "mean": 9520.6,
+          "min": 7837,
+          "n": 45,
+          "p50": 8937,
+          "p90": 12188
+        },
+        "outside_operating_step_us": {
+          "max": 190315,
+          "mean": 16911.9,
+          "min": 4487,
+          "n": 45,
+          "p50": 5866,
+          "p90": 7667
+        }
+      },
+      "no_save": {
+        "call_us": {
+          "max": 22122,
+          "mean": 15406.9,
+          "min": 12657,
+          "n": 42,
+          "p50": 15175,
+          "p90": 19229
+        },
+        "operating_step_us": {
+          "max": 15689,
+          "mean": 9530.5,
+          "min": 7837,
+          "n": 42,
+          "p50": 8937,
+          "p90": 12188
+        },
+        "outside_operating_step_us": {
+          "max": 8975,
+          "mean": 5876.3,
+          "min": 4487,
+          "n": 42,
+          "p50": 5860,
+          "p90": 6933
+        }
+      },
+      "save_point": {
+        "call_us": {
+          "max": 201047,
+          "mean": 180790.7,
+          "min": 169927,
+          "n": 3,
+          "p50": 171398,
+          "p90": 201047
+        },
+        "operating_step_us": {
+          "max": 10732,
+          "mean": 9381.3,
+          "min": 8331,
+          "n": 3,
+          "p50": 9081,
+          "p90": 10732
+        },
+        "outside_operating_step_us": {
+          "max": 190315,
+          "mean": 171409.3,
+          "min": 160846,
+          "n": 3,
+          "p50": 163067,
+          "p90": 190315
+        }
+      }
+    },
+    "ui": {
+      "all": {
+        "call_us": {
+          "max": 186671,
+          "mean": 26699.0,
+          "min": 13782,
+          "n": 45,
+          "p50": 15775,
+          "p90": 22735
+        },
+        "engine_frame_after_call_us": {
+          "max": 7165,
+          "mean": 3710.0,
+          "min": 2888,
+          "n": 45,
+          "p50": 3310,
+          "p90": 4307
+        },
+        "operating_step_us": {
+          "max": 15545,
+          "mean": 9139.9,
+          "min": 7435,
+          "n": 45,
+          "p50": 8604,
+          "p90": 11124
+        },
+        "outside_operating_step_us": {
+          "max": 174552,
+          "mean": 17559.1,
+          "min": 5710,
+          "n": 45,
+          "p50": 6813,
+          "p90": 11330
+        }
+      },
+      "no_save": {
+        "call_us": {
+          "max": 26431,
+          "mean": 16253.6,
+          "min": 13782,
+          "n": 42,
+          "p50": 15618,
+          "p90": 18521
+        },
+        "engine_frame_after_call_us": {
+          "max": 7165,
+          "mean": 3689.2,
+          "min": 2888,
+          "n": 42,
+          "p50": 3238,
+          "p90": 4307
+        },
+        "operating_step_us": {
+          "max": 15545,
+          "mean": 9115.9,
+          "min": 7435,
+          "n": 42,
+          "p50": 8745,
+          "p90": 10953
+        },
+        "outside_operating_step_us": {
+          "max": 14581,
+          "mean": 7137.8,
+          "min": 5710,
+          "n": 42,
+          "p50": 6784,
+          "p90": 8972
+        }
+      },
+      "save_point": {
+        "call_us": {
+          "max": 186671,
+          "mean": 172933.7,
+          "min": 164319,
+          "n": 3,
+          "p50": 167811,
+          "p90": 186671
+        },
+        "engine_frame_after_call_us": {
+          "max": 4211,
+          "mean": 4001.3,
+          "min": 3695,
+          "n": 3,
+          "p50": 4098,
+          "p90": 4211
+        },
+        "operating_step_us": {
+          "max": 12119,
+          "mean": 9476.0,
+          "min": 7818,
+          "n": 3,
+          "p50": 8491,
+          "p90": 12119
+        },
+        "outside_operating_step_us": {
+          "max": 174552,
+          "mean": 163457.7,
+          "min": 156501,
+          "n": 3,
+          "p50": 159320,
+          "p90": 174552
+        }
+      }
+    },
+    "ui_apply_theme_us": [
+      20,
+      4,
+      2,
+      3,
+      2
+    ],
+    "ui_idle_engine_frame_us": [
+      53,
+      826,
+      8408,
+      5900,
+      7756,
+      6704,
+      5715,
+      7775,
+      5932,
+      7849
+    ]
+  },
+  "ui_rows": [
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "52381f6030f57e9ccdcc86d4974d8753278c9db676e2e11884fc636227006bf2",
+      "i": 0,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 361,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 18331,
+        "engine_frame_after_call_us": 7043,
+        "operating_step_us": 11124,
+        "outside_operating_step_us": 7207
+      },
+      "view_draws_after_call": 2,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "716c941d8b03ad7e850d5eea5544576bb097aae352bf43539e4fcdabf6b02f68",
+      "i": 1,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 362,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16655,
+        "engine_frame_after_call_us": 3165,
+        "operating_step_us": 8811,
+        "outside_operating_step_us": 7844
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "5e45e9c944ac39e07cf352c13c2cd881683593ab930b8fc3ab2aba7b45633226",
+      "i": 2,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 363,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 17429,
+        "engine_frame_after_call_us": 3997,
+        "operating_step_us": 8457,
+        "outside_operating_step_us": 8972
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "0486c1f246a9249320bc53198b5907049801cfca01ff0d34419e9097c02c15ac",
+      "i": 3,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 364,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 22735,
+        "engine_frame_after_call_us": 3831,
+        "operating_step_us": 15545,
+        "outside_operating_step_us": 7190
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "9dd80546ac133410acb4a8cddb1f432ac896dd9505df6790dfcb37248f2620a3",
+      "i": 4,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 365,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 17657,
+        "engine_frame_after_call_us": 4345,
+        "operating_step_us": 10558,
+        "outside_operating_step_us": 7099
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "02f6b625abbe9e71560b583b8eb04aeb85d32c499f35f74da115f210ffc2a104",
+      "i": 5,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 366,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 26431,
+        "engine_frame_after_call_us": 3983,
+        "operating_step_us": 11850,
+        "outside_operating_step_us": 14581
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "6283e03aa97d5aa33473220c199acebdf08e7ef884fe6aa16b37c92281f77891",
+      "i": 6,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 367,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 20235,
+        "engine_frame_after_call_us": 4097,
+        "operating_step_us": 10953,
+        "outside_operating_step_us": 9282
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "200b51ecc99d18da0c58bf77d9511c9694b64e6739e864c56f9d32a6948a3313",
+      "i": 7,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 368,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16612,
+        "engine_frame_after_call_us": 4034,
+        "operating_step_us": 9673,
+        "outside_operating_step_us": 6939
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "c95f52f0c9459035517ad67cdea209ba9814a68e04260a67f5bea67ec5f32bd8",
+      "i": 8,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 369,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14987,
+        "engine_frame_after_call_us": 3178,
+        "operating_step_us": 8505,
+        "outside_operating_step_us": 6482
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "234fb59e1ab23598f967bd7d6d5a0600e14eeb73a23f8ba7c8ab3801d70ef880",
+      "i": 9,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 370,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13810,
+        "engine_frame_after_call_us": 2983,
+        "operating_step_us": 7435,
+        "outside_operating_step_us": 6375
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "56517ed62cba7b2644fdcc4e26f8be4994ce026461112b53ea94e1d23f93cf03",
+      "i": 10,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 371,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 15074,
+        "engine_frame_after_call_us": 3310,
+        "operating_step_us": 8745,
+        "outside_operating_step_us": 6329
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "129031624fbce278c5715266149e064444cd3d5ce6f7309c73800700fa91f4fc",
+      "i": 11,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 372,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 17359,
+        "engine_frame_after_call_us": 3166,
+        "operating_step_us": 9060,
+        "outside_operating_step_us": 8299
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "b93b86a1f1a34982cf41fc9326c5613b0273081d21dcce7a5a18a2583eb74e22",
+      "i": 12,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 373,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13782,
+        "engine_frame_after_call_us": 3925,
+        "operating_step_us": 7939,
+        "outside_operating_step_us": 5843
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "5d2e644bc22467363e4649d55a497529befc8c1de60490d3f6dc2447ef378037",
+      "i": 13,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 1,
+      "state": "ready",
+      "t_after": 374,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 15459,
+        "engine_frame_after_call_us": 3035,
+        "operating_step_us": 8533,
+        "outside_operating_step_us": 6926
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "afe8f710225aa9456b1906f3d6b12744297db1e9bd5d0358cf0b767eaa6ec085",
+      "i": 14,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": true,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 375,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 167811,
+        "engine_frame_after_call_us": 3695,
+        "operating_step_us": 8491,
+        "outside_operating_step_us": 159320
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "180b114d69037582da56c79f72e11daa4c7b3e441837d9625ac39f57927ab369",
+      "i": 15,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 376,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 18521,
+        "engine_frame_after_call_us": 3083,
+        "operating_step_us": 9194,
+        "outside_operating_step_us": 9327
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "1dd85105da39571ae8a7937eb4c17d6937d34afaebfc1cd641e7509cbf7002ce",
+      "i": 16,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 377,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 15775,
+        "engine_frame_after_call_us": 3234,
+        "operating_step_us": 9184,
+        "outside_operating_step_us": 6591
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "260c36cd4dbd93b9e846802a1584b6a2181c795af5b60f9928cfacb1fcb6104d",
+      "i": 17,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 378,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16323,
+        "engine_frame_after_call_us": 2888,
+        "operating_step_us": 9510,
+        "outside_operating_step_us": 6813
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "c4b7e156496d15ef7c4bc8258a7c67e46fa8b119b6af1186e57661a27a35c14e",
+      "i": 18,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 379,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14057,
+        "engine_frame_after_call_us": 3622,
+        "operating_step_us": 7477,
+        "outside_operating_step_us": 6580
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "93944e7650648fd939e547c0a75b7c51b46959cebe2ab718e704cfc71fd5d9b1",
+      "i": 19,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 380,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 15618,
+        "engine_frame_after_call_us": 3183,
+        "operating_step_us": 9223,
+        "outside_operating_step_us": 6395
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "91988cdc4f55ed93f428e68a7be59d35f192ed84c8bf6155274c101d1a9c2e0a",
+      "i": 20,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 381,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13928,
+        "engine_frame_after_call_us": 3187,
+        "operating_step_us": 7989,
+        "outside_operating_step_us": 5939
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "dc8980a12b6201dbfc65fd7f01a493fb884553789bb59a3c15df1fcc24499603",
+      "i": 21,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 382,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14430,
+        "engine_frame_after_call_us": 2990,
+        "operating_step_us": 8143,
+        "outside_operating_step_us": 6287
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "e11493fef36084338deecb4302181b66af168fba74352a55d55f4deb36d81626",
+      "i": 22,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 383,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16469,
+        "engine_frame_after_call_us": 3576,
+        "operating_step_us": 9592,
+        "outside_operating_step_us": 6877
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "87fc9b15168141514e9aeced30cb99d025d5ce2f064a41df537459b124ea7732",
+      "i": 23,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 384,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16444,
+        "engine_frame_after_call_us": 4281,
+        "operating_step_us": 10128,
+        "outside_operating_step_us": 6316
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "7d5367f7eb1490034438b18b1e9ac354b37ac76a8ba86b8e567ca471a0a1f068",
+      "i": 24,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 385,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 19820,
+        "engine_frame_after_call_us": 4277,
+        "operating_step_us": 8490,
+        "outside_operating_step_us": 11330
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "93e7551d4e4259fe5360e7a4a6d6bd550146e9e7ba6cab6619c032c3d382449d",
+      "i": 25,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 386,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14029,
+        "engine_frame_after_call_us": 3065,
+        "operating_step_us": 8136,
+        "outside_operating_step_us": 5893
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "d8d2b8ff1f0ca8eee4f91742962247f3cee0931cb48ea690ec0c638f79bfa992",
+      "i": 26,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 387,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14329,
+        "engine_frame_after_call_us": 3002,
+        "operating_step_us": 7843,
+        "outside_operating_step_us": 6486
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "a85d58325501e010ef2b99e3b55a8cdafc6668bd98b626aaa702500eab3f2048",
+      "i": 27,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 388,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14869,
+        "engine_frame_after_call_us": 3098,
+        "operating_step_us": 8500,
+        "outside_operating_step_us": 6369
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "6a74b949c8e92a266800eec5cdc3152d67ad08e309b51905de4a876c20f593ce",
+      "i": 28,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 389,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14622,
+        "engine_frame_after_call_us": 4064,
+        "operating_step_us": 8000,
+        "outside_operating_step_us": 6622
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "867d9bc06cd62ff23a665b96135aeb0904946e395abcd8e622bf375bac51ecf8",
+      "i": 29,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": true,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 390,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 164319,
+        "engine_frame_after_call_us": 4098,
+        "operating_step_us": 7818,
+        "outside_operating_step_us": 156501
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "7db932b48d94a6604fa2865d0fb6a915f76ca3d728b7ec341b4a519d0fe6c098",
+      "i": 30,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 391,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 16556,
+        "engine_frame_after_call_us": 4307,
+        "operating_step_us": 9441,
+        "outside_operating_step_us": 7115
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "3f65733424979567437d9cd9e30c8d2eee4d1c6e68201c881ba4c6e1b0389eb1",
+      "i": 31,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 392,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 18202,
+        "engine_frame_after_call_us": 7165,
+        "operating_step_us": 10488,
+        "outside_operating_step_us": 7714
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "4be9ef03261f297e922e86c903f1cd3527b8eb485149d3132708c68849829eab",
+      "i": 32,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 393,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 17066,
+        "engine_frame_after_call_us": 2998,
+        "operating_step_us": 9549,
+        "outside_operating_step_us": 7517
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "a7b391398276ba3fa4e147ea12beb546b4164c961ec1fe00a8b97393a0c16ecf",
+      "i": 33,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 394,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13797,
+        "engine_frame_after_call_us": 2971,
+        "operating_step_us": 8087,
+        "outside_operating_step_us": 5710
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "71572c388f39e2147b040dc06ae822a8153693a01c72286f0f7f7f996affba96",
+      "i": 34,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 395,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14687,
+        "engine_frame_after_call_us": 3187,
+        "operating_step_us": 8604,
+        "outside_operating_step_us": 6083
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "783e25f0a2e71839b2b30c6338bde919fa15693be60df0e3e0b712e042a137ce",
+      "i": 35,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 396,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 15067,
+        "engine_frame_after_call_us": 3238,
+        "operating_step_us": 8590,
+        "outside_operating_step_us": 6477
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "b3b0e4a3813ce201266597e2ec8e42063dcde289366bd24cef07efe4625e9b18",
+      "i": 36,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 397,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13965,
+        "engine_frame_after_call_us": 3099,
+        "operating_step_us": 7817,
+        "outside_operating_step_us": 6148
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "d49fca75ae02c576537d57815b1aa2321c7f263325ad6526cdc14df0d7b99cb6",
+      "i": 37,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 398,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 17028,
+        "engine_frame_after_call_us": 4205,
+        "operating_step_us": 10138,
+        "outside_operating_step_us": 6890
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "9570a7e2e558eab2efdf8097ad7c1637c7107f5ece514c20b60d592ff303516b",
+      "i": 38,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 399,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14633,
+        "engine_frame_after_call_us": 2919,
+        "operating_step_us": 8434,
+        "outside_operating_step_us": 6199
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "80911ad47f42f6c9211f99abbccf82d8cdc622f781bb7061c55823887457a19d",
+      "i": 39,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 400,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14437,
+        "engine_frame_after_call_us": 3116,
+        "operating_step_us": 7568,
+        "outside_operating_step_us": 6869
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "675110860e2ca1fa30c54630c1d7c6452ca5b02399ebde255460549c321c2889",
+      "i": 40,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 401,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 15169,
+        "engine_frame_after_call_us": 3041,
+        "operating_step_us": 9061,
+        "outside_operating_step_us": 6108
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "bc91f9021d80ef6212d39281ac213c56f0c05009587920f01bf029f879992e3f",
+      "i": 41,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 402,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 14246,
+        "engine_frame_after_call_us": 3395,
+        "operating_step_us": 7462,
+        "outside_operating_step_us": 6784
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "ff1c6cb613823190c431e7c11ebab62787e194bf0552c5df9b7fa3013faf284e",
+      "i": 42,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 403,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 13920,
+        "engine_frame_after_call_us": 4183,
+        "operating_step_us": 7875,
+        "outside_operating_step_us": 6045
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "67ec4453d84485a350128bb93ea32fe44a400b9bedf1b532596af62c31e8d895",
+      "i": 43,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": false,
+      "seq": 3,
+      "state": "ready",
+      "t_after": 404,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 18090,
+        "engine_frame_after_call_us": 5482,
+        "operating_step_us": 11155,
+        "outside_operating_step_us": 6935
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    },
+    {
+      "aid_device": 0,
+      "cache_hits": 0,
+      "candidate_ticks": 0,
+      "first_aid": 0,
+      "forecast_ticks": 0,
+      "game_sha": "e972b4893f0a024097b1e94897fd59db2bea14299e9638570aa419b36946f196",
+      "i": 44,
+      "matches_model_chain": true,
+      "reason": "selling",
+      "saved": true,
+      "seq": 4,
+      "state": "ready",
+      "t_after": 405,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 186671,
+        "engine_frame_after_call_us": 4211,
+        "operating_step_us": 12119,
+        "outside_operating_step_us": 174552
+      },
+      "view_draws_after_call": 1,
+      "view_draws_in_call": 0
+    }
+  ],
+  "ui_view": {
+    "display_server": "headless",
+    "field": "F01",
+    "ui_scale": 100,
+    "video_adapter": "",
+    "view_devices": 111,
+    "window": [
+      1280,
+      720
+    ]
+  }
+}

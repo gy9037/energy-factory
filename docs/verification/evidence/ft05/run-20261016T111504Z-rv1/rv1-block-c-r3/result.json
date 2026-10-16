@@ -1,0 +1,248 @@
+{
+  "checks": 17,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "fixture": {
+    "coins_uC": "0",
+    "devices_N": 784,
+    "enabled_fields_F": 6,
+    "envelope_bytes": 68275,
+    "fields": [
+      {
+        "devices": 62,
+        "id": "F01",
+        "priority": "research"
+      },
+      {
+        "devices": 87,
+        "id": "F02",
+        "priority": "research"
+      },
+      {
+        "devices": 105,
+        "id": "F03",
+        "priority": "research"
+      },
+      {
+        "devices": 109,
+        "id": "F04",
+        "priority": "research"
+      },
+      {
+        "devices": 145,
+        "id": "F05",
+        "priority": "research"
+      },
+      {
+        "devices": 276,
+        "id": "F06",
+        "priority": "sale"
+      }
+    ],
+    "normal_expired": 522,
+    "t": 1080,
+    "validation_errors": [],
+    "world_hash": "eec3a2a4e7d3d46f3559df35fd64a29cdcc66b27192b43e2825a147dd884e449"
+  },
+  "processor_count": 10,
+  "results": [
+    {
+      "detail": "",
+      "name": "fixture valid (World.validate)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture hash == profile world_hash",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "session fixture committed to a fresh verification dir",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "session: ready after open",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "session: per-frame t / reason / first_aid / aid_device / candidate_ticks == blayer equiv ref trace",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "session: one tick per call",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "session: forecast ticks of the cached product lane",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "session: first-aid frame is a save point",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ui fixture committed to a fresh verification dir",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ui: session ready after mount",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ui: per-frame t / reason / first_aid / aid_device / candidate_ticks == blayer equiv ref trace",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ui: one tick per call",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ui: forecast ticks of the cached product lane",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ui: first-aid frame is a save point",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "session and ui layers reach the same gameplay world each frame",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "block result reopened from the session dir",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "components: valid and committed",
+      "ok": true
+    }
+  ],
+  "runner": "rv1_dense.gd",
+  "scenario": "block-c",
+  "session_rows": [
+    {
+      "aid_device": 522,
+      "cache_hits": 0,
+      "candidate_ticks": 1914,
+      "first_aid": 1,
+      "forecast_ticks": 1440,
+      "game_sha": "9bec81cbee86eb4238c84aecaee1c3f630c4faf455ca5dd857c22563a7431b2b",
+      "i": 0,
+      "reason": "normal_expiry_no_funds",
+      "saved": true,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 1081,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 36976638,
+        "operating_step_us": 36889925,
+        "outside_operating_step_us": 86713
+      }
+    }
+  ],
+  "timing": {
+    "components_on_block_result": {
+      "caller_dup_us": [
+        1350,
+        3162,
+        7529
+      ],
+      "commit_us": [
+        117045,
+        114968,
+        79284
+      ],
+      "envelope_bytes_us": [
+        9913,
+        12231,
+        8184
+      ],
+      "validate_us": [
+        15707,
+        21031,
+        23628
+      ]
+    },
+    "ui_apply_theme_us": [
+      19,
+      3,
+      2,
+      2,
+      3
+    ],
+    "ui_idle_engine_frame_us": [
+      46,
+      5210,
+      6411,
+      8560,
+      6470,
+      7046,
+      5798,
+      8208,
+      5436,
+      8383
+    ]
+  },
+  "ui_rows": [
+    {
+      "aid_device": 522,
+      "cache_hits": 0,
+      "candidate_ticks": 1914,
+      "first_aid": 1,
+      "forecast_ticks": 1440,
+      "game_sha": "9bec81cbee86eb4238c84aecaee1c3f630c4faf455ca5dd857c22563a7431b2b",
+      "i": 0,
+      "reason": "normal_expiry_no_funds",
+      "saved": true,
+      "seq": 2,
+      "state": "ready",
+      "t_after": 1081,
+      "ticks_in_call": 1,
+      "timing": {
+        "call_us": 43422047,
+        "engine_frame_after_call_us": 59143,
+        "operating_step_us": 43314412,
+        "outside_operating_step_us": 107635
+      },
+      "view_draws_after_call": 2,
+      "view_draws_in_call": 0
+    }
+  ],
+  "ui_view": {
+    "display_server": "headless",
+    "field": "F01",
+    "ui_scale": 100,
+    "video_adapter": "",
+    "view_devices": 62,
+    "window": [
+      1280,
+      720
+    ]
+  }
+}
