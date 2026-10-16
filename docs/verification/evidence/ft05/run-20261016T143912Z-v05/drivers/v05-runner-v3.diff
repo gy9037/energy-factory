@@ -1,0 +1,511 @@
+diff --git a/tests/formal/ft05_runner.gd b/tests/formal/ft05_runner.gd
+index 537e721..89d9258 100644
+--- a/tests/formal/ft05_runner.gd
++++ b/tests/formal/ft05_runner.gd
+@@ -14,6 +14,7 @@ const Codec = preload("res://src/formal/save/codec.gd")
+ const Store = preload("res://src/formal/save/world_store.gd")
+ const Session = preload("res://src/formal/session/session.gd")
+ const Main = preload("res://src/formal/formal_main.gd")
++const Ref = preload("res://tests/formal/ft05_ref_noprune_step.gd")
+ var cat
+ var eco
+ var scratch := ""
+@@ -32,6 +33,14 @@ class CountedStore extends Store:
+ 		writes += 1
+ 		return super.commit(w)
+ 
++## V05: start() creates a fresh OperatingStep and runs the first recovery batch synchronously in
++## _resume(), so a lane's step object is put in place there, before any tick.
++class LaneSession extends Session:
++	var lane_op = null
++	func _resume(msg: String) -> void:
++		operating = lane_op
++		super._resume(msg)
++
+ func _initialize() -> void:
+ 	for a in OS.get_cmdline_user_args():
+ 		if a.begins_with("--scratch="): scratch = a.substr(10)
+@@ -82,7 +91,7 @@ func expired(money := "10000000") -> Dictionary:
+ 	w["devices"][0]["expired_t"] = 0
+ 	return w
+ 
+-func new_session(w: Dictionary, name_: String, gap := 0):
++func new_session(w: Dictionary, name_: String, gap := 0, op = null):
+ 	var dir := scratch.path_join(name_)
+ 	DirAccess.make_dir_recursive_absolute(dir)
+ 	var store = CountedStore.new(cat,dir)
+@@ -92,7 +101,8 @@ func new_session(w: Dictionary, name_: String, gap := 0):
+ 	store.close()
+ 	wall = w["wall_consumed_ms"]+gap
+ 	mono = 1000000
+-	var ns = Session.new()
++	var ns = Session.new() if op == null else LaneSession.new()
++	if op != null: ns.lane_op = op
+ 	ns.wall_clock = func():return wall
+ 	ns.mono_clock = func():return mono
+ 	ns.start(PackedStringArray(["--verification-dir="+dir]))
+@@ -1016,6 +1026,456 @@ func cache_lifecycle() -> void:
+ 			ra.shutdown()
+ 			rb.shutdown()
+ 
++## ---- V05 (design v2 R2): cached Step, Step use_cache=false, no-cache/no-prune reference ----
++var v5c = null
++var v5u = null
++var v5r = null
++
++func v5_lanes() -> void:
++	v5c = Step.new()
++	v5u = Step.new()
++	v5u.use_cache = false
++	v5r = Ref.new()
++
++## The candidate exactly as step() hands it to assess: core Tick + automatic maintenance, no aid.
++func v5_post(w: Dictionary) -> Dictionary:
++	var x: Dictionary = w.duplicate(true)
++	Core.step(cat,eco,x)
++	Step.automatic(cat,x)
++	return x
++
++## One real step of the same pre-tick world in the three lanes. Cache on/off must agree on the whole
++## report and world; the reference on the whole report except recovery_reason, and the world. The one
++## allowed reason difference is the Step's can_afford early exit (every candidate fee affordable, no
++## probe run) where the reference, probing everything, finds none eligible: no aid either way.
++func tri(label: String, w: Dictionary) -> Dictionary:
++	ok(label+" legal",World.validate(cat,w).is_empty(),World.validate(cat,w))
++	var key := Step.forecast_key(v5_post(w))
++	var cached: bool = v5c.forecast_cache.has(key)
++	var n0 := [v5c.cache_hits,v5c.forecast_ticks,v5c.candidate_ticks,v5u.forecast_ticks,v5u.candidate_ticks,v5r.forecast_ticks,v5r.candidate_ticks]
++	var a: Dictionary = w.duplicate(true)
++	var b: Dictionary = w.duplicate(true)
++	var c: Dictionary = w.duplicate(true)
++	var ra: Dictionary = v5c.step(cat,eco,a)
++	var rb: Dictionary = v5u.step(cat,eco,b)
++	var rc: Dictionary = v5r.step(cat,eco,c)
++	var d := [v5c.cache_hits-n0[0],v5c.forecast_ticks-n0[1],v5c.candidate_ticks-n0[2],v5u.forecast_ticks-n0[3],
++		v5u.candidate_ticks-n0[4],v5r.forecast_ticks-n0[5],v5r.candidate_ticks-n0[6]]
++	ok(label+" steps ok",ra["ok"] and rb["ok"] and rc["ok"],[ra.get("errors"),rb.get("errors"),rc.get("errors")])
++	eq(label+" cache on == off report",ra,rb)
++	eq(label+" cache on == off world",hash_(a),hash_(b))
++	var xa: Dictionary = ra.duplicate(true)
++	var xc: Dictionary = rc.duplicate(true)
++	xa.erase("recovery_reason")
++	xc.erase("recovery_reason")
++	eq(label+" step == reference report",xa,xc)
++	eq(label+" step == reference world",hash_(a),hash_(c))
++	var early: bool = ra["recovery_reason"] == "can_afford" and d[2] == 0 and rc["recovery_reason"] == "repair_cannot_restore_safe_sale"
++	ok(label+" reason == reference (or documented early exit)",ra["recovery_reason"] == rc["recovery_reason"] or early,
++		[ra["recovery_reason"],rc["recovery_reason"]])
++	ok(label+" hit only on an exact cached entry",d[0] == 0 or cached,[d[0],cached])
++	var row := {"case":label,"t":ra["t"],"reason":[ra["recovery_reason"],rb["recovery_reason"],rc["recovery_reason"]],
++		"reason_early_exit":early,"aid_device":ra["aid_device"],"aid_grant_uC":ra["aid_grant_uC"],"bankrupt":ra["bankrupt"],
++		"auto_repairs":ra["auto_repairs"],"income_uC":ra["income_uC"],"entry_key":key,"entry_key_cached":cached,
++		"cache_hits":d[0],"forecast_ticks":[d[1],d[3],d[5]],"candidate_ticks":[d[2],d[4],d[6]],
++		"ref_first_sale":v5r.last_first_sale,"ref_probes":v5r.last_probes.duplicate(true),"world_sha":hash_(a)}
++	records["V05"].append(row)
++	return {"row":row,"w":a,"r":ra}
++
++## Night solar (pre-tick t=1079, assess at 00:00): expired G1 #1 is the only candidate, 10 C < 45 C;
++## the G2 first sells at t=1440 (06:00), projection tick 361. dies: its heat/life end it before dawn.
++func v5_solar(dies := false) -> Dictionary:
++	var w := expired()
++	w["researched"].append("T3-00")
++	w["t"] = 1079
++	var g := place(w,"G2")
++	ok("V05 solar fixture placed",g > 0)
++	if dies:
++		World.device(w,g)["heat_mH"] = 150000
++		World.device(w,g)["life_ms"] = 1000
++	return w
++
++## Matrix base: the night solar plus an empty S1 and a switched-off G6 with remainders, so every
++## causal column of the key exists in the fixture. Ids in v5ids.
++var v5ids := {}
++func v5_night() -> Dictionary:
++	var w := v5_solar()
++	w["researched"].append_array(["T2-00","T5-00"])
++	v5ids = {"g2":w["devices"].back()["id"],"s1":place(w,"S1"),"g6":place(w,"G6")}
++	ok("V05 matrix fixture placed",0 not in v5ids.values(),v5ids)
++	var g6 := World.device(w,v5ids["g6"])
++	g6["gen_on"] = false
++	g6["carry_heat"] = 12345
++	g6["carry_life"] = 67890
++	return w
++
++## Natural repair base: G1 #1 in a normal repair paid at t=200 (end 205, coins 0), G1 #9 expired is
++## the candidate; the running repair is existing capacity (projection tick 5).
++func v5_repairing() -> Dictionary:
++	var w := expired("45000000")
++	w["t"] = 200
++	var g := place(w,"G1")
++	broke(w,g,0)
++	var r := Commands.repair(cat,w,1,"normal_expired")
++	ok("V05 repairing fixture",r["ok"] and r["world"]["coins_uC"] == "0",r["reasons"])
++	return r["world"]
++
++## A fresh cached lane whose cache holds the positive suffix of base (asserted), then the mutated
++## world: causal columns must reach the entry with a new key and miss; ignored ones hit.
++func v5_mutation(base_w: Dictionary, name_: String, f: Callable, causal: bool) -> void:
++	var label := "V05 %s %s" % ["causal" if causal else "ignored",name_]
++	v5c = Step.new()
++	var r: Dictionary = v5c.step(cat,eco,base_w.duplicate(true))
++	eq(label+" primed base waits",r["recovery_reason"],"waiting_for_existing_capacity")
++	var k0 := Step.forecast_key(v5_post(base_w))
++	ok(label+" primed base cached",v5c.forecast_cache.has(k0))
++	var w: Dictionary = base_w.duplicate(true)
++	f.call(w)
++	var t := tri(label,w)
++	var row: Dictionary = t["row"]
++	row["mutation"] = name_
++	row["causal"] = causal
++	if causal:
++		ok(label+" key changed at entry",row["entry_key"] != k0)
++		eq(label+" old positive not used",[row["entry_key_cached"],row["cache_hits"]],[false,0])
++	else:
++		eq(label+" same key, hit, no projection",[row["entry_key"] == k0,row["cache_hits"],row["forecast_ticks"][0]],[true,1,0])
++		eq(label+" same decision as base",row["reason"][0],"waiting_for_existing_capacity")
++
++func v05_matrix() -> void:
++	var nb := v5_night()
++	v5_lanes()
++	var cold := tri("V05 night base cold",nb)
++	eq("V05 night base waits, full forecast to dawn",[cold["row"]["reason"],cold["row"]["forecast_ticks"],cold["row"]["ref_first_sale"]],
++		[["waiting_for_existing_capacity","waiting_for_existing_capacity","waiting_for_existing_capacity"],[361,361,361],361])
++	var hot := tri("V05 night base hot",nb)
++	eq("V05 night base hot entry hit",[hot["row"]["cache_hits"],hot["row"]["forecast_ticks"][0]],[1,0])
++	var g2: int = v5ids["g2"]
++	var s1: int = v5ids["s1"]
++	var g6: int = v5ids["g6"]
++	var causal := [
++		["t 1078 (one tick earlier, same night)",func(w): w["t"] = 1078],
++		["t 720 (evening, 720 ticks to dawn)",func(w): w["t"] = 720],
++		["t 1500 (daylight)",func(w): w["t"] = 1500],
++		["coins +1 uC",func(w): w["coins_uC"] = "10000001"],
++		["rp +1 uRP",func(w): w["rp_uRP"] = "1"],
++		["researched +T1-01",func(w): w["researched"].append("T1-01")],
++		["F01 priority research",func(w): w["fields"][0]["priority"] = "research"],
++		["F01 paused",func(w): w["fields"][0]["paused"] = true],
++		["G2 gen_on off",func(w): World.device(w,g2)["gen_on"] = false],
++		["G2 level 1",func(w): World.device(w,g2)["level"] = 1],
++		["S1 stock 1 mE",func(w): World.device(w,s1)["stock_mE"] = 1],
++		["G2 heat +5000 mH",func(w): World.device(w,g2)["heat_mH"] += 5000],
++		["G2 life -1000 ms",func(w): World.device(w,g2)["life_ms"] -= 1000],
++		["G2 status heat_broken",func(w): broke(w,g2,1000,"heat_broken")],
++		["G1#1 expired_t 1",func(w): World.device(w,1)["expired_t"] = 1],
++		["G1#1 heat +5000 mH",func(w): World.device(w,1)["heat_mH"] += 5000],
++		["G6 carry_heat +1",func(w): World.device(w,g6)["carry_heat"] += 1],
++		["G6 carry_life +1",func(w): World.device(w,g6)["carry_life"] += 1],
++		["first_aid_used 1",func(w): w["first_aid_used"] = 1],
++	]
++	for m in causal: v5_mutation(nb,m[0],m[1],true)
++	var ignored := [
++		["seq +1",func(w): w["seq"] += 1],
++		["wall_consumed_ms +5000",func(w): w["wall_consumed_ms"] += 5000],
++		["round_index +1",func(w): w["round_index"] += 1],
++		["next_device_id +7",func(w): w["next_device_id"] += 7],
++		["next_job +1",func(w): w["next_job"] += 1],
++	]
++	for m in ignored: v5_mutation(nb,m[0],m[1],false)
++	var rb := v5_repairing()
++	var rep := [
++		["repair end_t +1",func(w): World.device(w,1)["repair"]["end_t"] += 1],
++		["repair end_t -1",func(w): World.device(w,1)["repair"]["end_t"] -= 1],
++		["repair paid_C +1",func(w): World.device(w,1)["repair"]["paid_C"] += 1],
++	]
++	for m in rep: v5_mutation(rb,m[0],m[1],true)
++
++## Two enabled fields, each a full chain with an expired G1: F01's is L1 (dearer), F02's L0 is at
++## 150000 mH with no cooler (fails the 6th-tick heat). f01_hot: F01's fails the same way.
++func v5_fields(f01_hot: bool, coins: String) -> Dictionary:
++	var w := rich()
++	w["fields"][1]["enabled"] = true
++	var ids := {}
++	for fid in ["F01","F02"]:
++		for kind in ["G1","N1","N2","N3","N4","U1"]:
++			var id := place(w,kind,fid)
++			ok("V05 fields fixture "+fid+" "+kind,id > 0)
++			if kind == "G1":
++				broke(w,id,0)
++				ids[fid] = id
++	World.device(w,ids["F01"])["level"] = 1
++	World.device(w,ids["F02"])["heat_mH"] = 150000
++	if f01_hot: World.device(w,ids["F01"])["heat_mH"] = 150000
++	w["coins_uC"] = coins
++	v5ids = ids
++	return w
++
++func v5_pick(row: Dictionary, keys: Array) -> Array:
++	var got: Array = []
++	for k in keys: got.append(row[k] if k != "reason" else row["reason"][0])
++	return got
++
++func v05_scenarios() -> void:
++	v5_lanes()
++	var t := tri("V05 solar dies before dawn",v5_solar(true))
++	eq("V05 solar dies before dawn: aid",v5_pick(t["row"],["aid_device","reason"]),[1,"normal_expiry_no_funds"])
++	# Stock only: the S1 sells for three ticks; the first zero-income tick is judged with no source left.
++	v5_lanes()
++	var w := expired()
++	w["researched"].append("T2-00")
++	var sid := place(w,"S1")
++	var dis: int = eco.rates(w["researched"])["kind"]["S1"][0]["dis"]
++	World.device(w,sid)["stock_mE"] = 2*dis+dis/2
++	var seq: Array = []
++	for i in 5:
++		t = tri("V05 stock-only sale step "+str(i+1),w)
++		w = t["w"]
++		seq.append([t["row"]["income_uC"] > 0,t["row"]["reason"][0],t["row"]["aid_device"]])
++	eq("V05 stock-only: sells while stock lasts, aid at the first zero-income tick",seq,
++		[[true,"selling",0],[true,"selling",0],[true,"selling",0],[false,"normal_expiry_no_funds",1],[false,"no_normal_sale_candidate",0]])
++	# Full research, research priority: R1 load >= S1 discharge, so the stock is a source (no prune)
++	# but never sells; the repaired G1 would. The whole window runs and the aid is granted.
++	v5_lanes()
++	w = expired()
++	w["researched"] = cat.node_order.duplicate()
++	w["fields"][0]["priority"] = "research"
++	sid = place(w,"S1")
++	var kr: Dictionary = eco.rates(w["researched"])["kind"]
++	World.device(w,sid)["stock_mE"] = kr["S1"][0]["cap"]
++	var load: int = kr["R1"][0]["load"]
++	while load < kr["S1"][0]["dis"]:
++		if place(w,"R1") == 0: break
++		load += kr["R1"][0]["load"]
++	ok("V05 full research fixture: load >= discharge, below G1 output",load >= kr["S1"][0]["dis"] and load < kr["G1"][0]["power"][eco.phase_index(1)],
++		[load,kr["S1"][0]["dis"],kr["G1"][0]["power"][eco.phase_index(1)]])
++	t = tri("V05 full research: research takes the stock",w)
++	eq("V05 full research: full window, aid",v5_pick(t["row"],["reason","aid_device","forecast_ticks"]),["normal_expiry_no_funds",1,[1440,1440,1440]])
++	# Mixed: the heat_broken unit is never a candidate; the normally expired one is.
++	v5_lanes()
++	w = expired()
++	broke(w,1,0,"heat_broken")
++	var g := place(w,"G1")
++	broke(w,g,0)
++	t = tri("V05 mixed heat_broken + normal expiry",w)
++	eq("V05 mixed: only the normal expiry probed and aided",[t["row"]["aid_device"],t["row"]["ref_probes"].map(func(p): return p["id"])],[g,[g]])
++	# Several fields, different fees: price order, the cheaper one fails, the dearer one qualifies.
++	v5_lanes()
++	w = v5_fields(false,"0")
++	var ids := v5ids.duplicate()
++	var hi: int = Commands.repair_quote(cat,World.device(w,ids["F01"]))["fee_C"]
++	var lo: int = Commands.repair_quote(cat,World.device(w,ids["F02"]))["fee_C"]
++	ok("V05 fields: F02 L0 fee below F01 L1",lo < hi,[lo,hi])
++	t = tri("V05 fields: cheaper F02 overheats, F01 L1 qualifies",w)
++	var pr: Array = t["row"]["ref_probes"]
++	eq("V05 fields: probe order and aid",[t["row"]["aid_device"],t["row"]["reason"][0],t["row"]["candidate_ticks"],
++		pr.map(func(p): return p["id"]),pr.map(func(p): return p["eligible"])],
++		[ids["F01"],"normal_expiry_no_funds",[12,12,12],[ids["F02"],ids["F01"]],[false,true]])
++	t = tri("V05 fields: no candidate qualifies",v5_fields(true,"0"))
++	eq("V05 fields: none qualifies",v5_pick(t["row"],["aid_device","reason","candidate_ticks"]),[0,"repair_cannot_restore_safe_sale",[12,12,12]])
++	var all_fees := Dec.fmt(hi*Dec.UC_PER_C)
++	t = tri("V05 fields: every fee affordable, none qualifies",v5_fields(true,all_fees))
++	eq("V05 fields: documented early exit (no aid either way)",[t["row"]["reason"],t["row"]["reason_early_exit"],t["row"]["candidate_ticks"],t["row"]["aid_device"]],
++		[["can_afford","can_afford","repair_cannot_restore_safe_sale"],true,[0,0,12],0])
++	t = tri("V05 fields: every fee affordable, F01 qualifies",v5_fields(false,all_fees))
++	eq("V05 fields: affordable, same reason",[t["row"]["reason"],t["row"]["candidate_ticks"]],[["can_afford","can_afford","can_afford"],[0,0,12]])
++	# Same-tick automatic repair (T2-01): G1 #1 is paid this tick and is existing capacity for #g.
++	v5_lanes()
++	w = expired("45000000")
++	w["researched"].append_array(["T2-00","T2-01"])
++	w["fields"][0]["auto_maint"] = true
++	g = place(w,"G1")
++	broke(w,g,0)
++	t = tri("V05 same-tick auto repair is existing capacity",w)
++	eq("V05 same-tick auto: waits for the auto repair",v5_pick(t["row"],["auto_repairs","reason","aid_device","ref_first_sale"]),
++		[[1],"waiting_for_existing_capacity",0,6])
++	# G6 residual dispatch with remainders: three steps, the remainders evolve identically.
++	v5_lanes()
++	w = base()
++	w["researched"].append("T5-00")
++	w["coins_uC"] = "10000000"
++	g = place(w,"G6")
++	World.device(w,g)["carry_heat"] = 12345
++	World.device(w,g)["carry_life"] = 67890
++	broke(w,1,0)
++	var carries: Array = []
++	for i in 3:
++		t = tri("V05 G6 carry step "+str(i+1),w)
++		w = t["w"]
++		carries.append([t["row"]["reason"][0],World.device(w,g)["carry_heat"],World.device(w,g)["carry_life"]])
++	ok("V05 G6 sells and its remainders move",carries.all(func(x): return x[0] == "selling") and carries[0].slice(1) != [12345,67890],carries)
++	records["V05_g6_carries"] = carries
++
++## No side effects: assess (probes + projection) on the frozen candidate leaves it identical, all lanes.
++func v5_pure(label: String, w: Dictionary) -> void:
++	var p := v5_post(w)
++	var h := hash_(p)
++	var u = Step.new()
++	u.use_cache = false
++	for lane in [Step.new(),u,Ref.new()]:
++		var a: Dictionary = lane.assess(cat,eco,p,0)
++		ok(label+" assess ok",a["ok"],a)
++	eq(label+" assess leaves the candidate unchanged (3 lanes)",hash_(p),h)
++
++## Only G2 #g (normally expired) can sell; pre-tick t, assess at s = pre_t+1, probe ticks s..s+5.
++func v5_sunrise(pre_t: int) -> Dictionary:
++	var w := base()
++	w["researched"].append("T3-00")
++	w["coins_uC"] = "10000000"
++	w["devices"].remove_at(0)
++	var g := place(w,"G2")
++	broke(w,g,0)
++	w["t"] = pre_t
++	v5ids = {"g2":g}
++	return w
++
++func v05_boundaries() -> void:
++	var rec := {}
++	# 6th probe tick heat: the expired G1 next to C1 ends the probe at h + delta (constant cooling).
++	var cal = Ref.new()
++	var hw := expired()
++	World.device(hw,1)["heat_mH"] = 150000
++	cal.step(cat,eco,hw)
++	var delta: int = cal.last_probes[0]["heat_mH"]-150000
++	var h_eq := 100000-delta
++	rec["heat"] = {"delta_mH":delta,"pre_tick_heat_for_100000":h_eq,"rows":[]}
++	for h in [h_eq,h_eq+1]:
++		v5_lanes()
++		var w := expired()
++		World.device(w,1)["heat_mH"] = h
++		var t := tri("V05 6th probe tick heat from %d" % h,w)
++		var p: Dictionary = t["row"]["ref_probes"][0]
++		var at: bool = h == h_eq
++		eq("V05 6th tick heat %s" % ("100000 allowed" if at else "100001 refused"),[p["heat_mH"],p["eligible"],t["row"]["aid_device"],t["row"]["reason"][0]],
++			[100000 if at else 100001,at,1 if at else 0,"normal_expiry_no_funds" if at else "repair_cannot_restore_safe_sale"])
++		rec["heat"]["rows"].append({"pre_tick_heat":h,"probe":p,"reason":t["row"]["reason"],"aid_device":t["row"]["aid_device"]})
++		v5_pure("V05 heat %d" % h,w)
++	# 6th vs 7th probe tick: dawn (first sun tick t=1440) on the 7th tick is not counted.
++	var gp: Array = eco.rates(["T1-00","T3-00"])["kind"]["G2"][0]["power"]
++	eq("V05 sun: t=1439 dark, t=1440 first daylight",[gp[eco.phase_index(1439)],gp[eco.phase_index(1440)] > 0],[0,true])
++	rec["dawn"] = []
++	for pre in [1433,1434]:
++		v5_lanes()
++		var w := v5_sunrise(pre)
++		var g: int = v5ids["g2"]
++		var t := tri("V05 probe dawn on tick %d" % (1440-pre),w)
++		var s6: Array = t["row"]["ref_probes"][0]["sale_uC_per_tick"]
++		var r7 = Ref.new()
++		r7.probe_ticks = 7
++		var x7: Dictionary = r7.step(cat,eco,w.duplicate(true))
++		var s7: Array = r7.last_probes[0]["sale_uC_per_tick"]
++		if pre == 1433:
++			eq("V05 7th-tick sale not backfilled",[s6.size(),s6.back(),t["row"]["aid_device"],t["row"]["reason"][0]],[6,0,0,"repair_cannot_restore_safe_sale"])
++			eq("V05 a 7-tick probe would qualify (the boundary decides)",[s7[6] > 0,x7["aid_device"]],[true,g])
++		else:
++			eq("V05 6th-tick dawn sale qualifies",[s6.back() > 0,t["row"]["aid_device"],t["row"]["reason"][0]],[true,g,"normal_expiry_no_funds"])
++		rec["dawn"].append({"pre_tick_t":pre,"sales_6":s6,"sales_7":s7,"reason":t["row"]["reason"],"aid_device":t["row"]["aid_device"],"aid_device_7":x7["aid_device"]})
++	# 1440 vs 1441: counting fixture (validate-legal, not reachable by commands, normal repairs take
++	# 5 s): G1 #g's repair ends at end_t, assess at s=1, window ticks t=1..1440.
++	rec["window"] = []
++	for end_t in [1440,1441]:
++		v5_lanes()
++		var w := expired()
++		var g := place(w,"G1")
++		broke(w,g,0)
++		World.device(w,g)["repair"] = {"kind":"normal","end_t":end_t,"paid_C":45}
++		var t := tri("V05 window: existing repair ends at t=%d" % end_t,w)
++		var wide = Ref.new()
++		wide.window = 1441
++		var xw: Dictionary = wide.step(cat,eco,w.duplicate(true))
++		if end_t == 1440:
++			eq("V05 sale on window tick 1440 counts",v5_pick(t["row"],["reason","ref_first_sale","forecast_ticks","aid_device"]),
++				["waiting_for_existing_capacity",1440,[1440,1440,1440],0])
++		else:
++			eq("V05 sale on tick 1441 not counted",v5_pick(t["row"],["reason","ref_first_sale","forecast_ticks","aid_device"]),
++				["normal_expiry_no_funds",0,[1440,1440,1440],1])
++			eq("V05 a 1441 window would see it (the boundary decides)",[wide.last_first_sale,xw["aid_device"]],[1441,0])
++		rec["window"].append({"end_t":end_t,"reason":t["row"]["reason"],"forecast_ticks":t["row"]["forecast_ticks"],
++			"ref_first_sale":t["row"]["ref_first_sale"],"wide_first_sale":wide.last_first_sale,"aid_device":t["row"]["aid_device"]})
++		v5_pure("V05 window %d" % end_t,w)
++	# Mid-window entry: the state 100 ticks in is cached, the query from the start still runs to dawn.
++	v5_lanes()
++	var wn := v5_solar()
++	var x: Dictionary = wn.duplicate(true)
++	for i in 100:
++		Core.step(cat,eco,x)
++		Step.automatic(cat,x)
++	eq("V05 mid-window: later entry primed",v5c.step(cat,eco,x)["recovery_reason"],"waiting_for_existing_capacity")
++	var mid := v5_post(wn)
++	for i in 100:
++		Core.step(cat,eco,mid)
++		Step.automatic(cat,mid)
++	ok("V05 mid-window: the state 100 ticks in is cached",v5c.forecast_cache.has(Step.forecast_key(mid)))
++	var tm := tri("V05 mid-window cached entry not consulted",wn)
++	eq("V05 mid-window: full projection to dawn",v5_pick(tm["row"],["entry_key_cached","cache_hits","forecast_ticks","ref_first_sale","reason"]),
++		[false,0,[361,361,361],361,"waiting_for_existing_capacity"])
++	v5_pure("V05 night base",v5_night())
++	records["V05_boundaries"] = rec
++
++func same3(label: String, a, b, c) -> void:
++	same(label+" no-cache",a,b)
++	same(label+" no-prune",a,c)
++
++## Session level: one plain Session (its own cached OperatingStep), one with Step use_cache=false and
++## one with the reference, same fixture/gap/clocks; offline catch-up, online ticks and readback.
++func v05_sessions() -> void:
++	records["V05_session"] = []
++	var bk := v5_solar(true)
++	bk["first_aid_used"] = 1
++	var st := expired()
++	st["researched"].append("T2-00")
++	var sid := place(st,"S1")
++	World.device(st,sid)["stock_mE"] = 30000
++	var wd := expired()
++	var gw := place(wd,"G1")
++	broke(wd,gw,0)
++	World.device(wd,gw)["repair"] = {"kind":"normal","end_t":1440,"paid_C":45}
++	var au := expired("45000000")
++	au["researched"].append_array(["T2-00","T2-01"])
++	au["fields"][0]["auto_maint"] = true
++	broke(au,place(au,"G1"),0)
++	var cases := [["night-dawn",v5_night(),400000,3],["solar-dies",v5_solar(true),61000,3],["solar-dies-bankrupt",bk,61000,2],
++		["stock-only",st,61000,3],["window-1440",wd,61000,3],["fields",v5_fields(false,"0"),61000,3],["same-tick-auto",au,61000,3]]
++	for cs in cases:
++		var label: String = "V05 session "+cs[0]
++		var u = Step.new()
++		u.use_cache = false
++		var rf = Ref.new()
++		var a = new_session(cs[1],"v05-"+cs[0],cs[2])
++		var b = new_session(cs[1],"v05-"+cs[0]+"-nocache",cs[2],u)
++		var c = new_session(cs[1],"v05-"+cs[0]+"-ref",cs[2],rf)
++		ok(label+" lanes in place",b.operating == u and c.operating == rf and a.operating.use_cache)
++		same3(label+" recovered",a,b,c)
++		var rec := {"case":label,"gap_ms":cs[2],"state":a.state,"t":a.world["t"],"last_report":a.world["last_report"],
++			"first_aid_used":a.world["first_aid_used"],"bankrupt":a.world["bankrupt"],"seq":a.store.seq_hw,"cache_hits":a.operating.cache_hits,
++			"forecast_ticks":[a.operating.forecast_ticks,u.forecast_ticks,rf.forecast_ticks],"candidate_ticks":[a.operating.candidate_ticks,u.candidate_ticks,rf.candidate_ticks]}
++		for i in cs[3]:
++			tick_both([a,b,c])
++			same3(label+" online tick "+str(i+1),a,b,c)
++		rec["world_sha"] = hash_(a.world)
++		rec["reasons"] = [a.last_step.get("recovery_reason"),b.last_step.get("recovery_reason"),c.last_step.get("recovery_reason")]
++		var back: Array = []
++		for x in [a,b,c]:
++			var y = reopen(x)
++			back.append(hash_(y.world))
++			y.shutdown()
++		# shutdown/reopen publishes its own checkpoint, so the readback is compared across the lanes
++		eq(label+" readback identical (3 lanes)",back,[back[0],back[0],back[0]])
++		rec["readback_sha"] = back
++		records["V05_session"].append(rec)
++	var by := {}
++	for r in records["V05_session"]: by[r["case"]] = r
++	eq("V05 session bankrupt at the event tick",[by["V05 session solar-dies-bankrupt"]["state"],by["V05 session solar-dies-bankrupt"]["last_report"]["dropped_ticks"]],["bankrupt",60])
++	eq("V05 session solar dies: offline aid",by["V05 session solar-dies"]["first_aid_used"],1)
++
++func forecast_equivalence() -> void:
++	records["V05"] = []
++	eq("V05 window is one operating day",eco.cycle_s,1440)
++	for part in [["matrix",v05_matrix],["scenarios",v05_scenarios],["boundaries",v05_boundaries],["sessions",v05_sessions]]:
++		var t0 := Time.get_ticks_usec()
++		part[1].call()
++		measures["v05_"+part[0]+"_us"] = Time.get_ticks_usec()-t0
++
+ func capture(sv: SubViewport, name_: String) -> void:
+ 	if DisplayServer.get_name() == "headless": return
+ 	for i in 4: await process_frame
+@@ -1131,6 +1591,7 @@ func run() -> void:
+ 	recovery()
+ 	sessions()
+ 	cache_lifecycle()
++	forecast_equivalence()
+ 	await ui()
+ 	var fails := results.filter(func(r):return not r["ok"]).size()
+ 	var f := FileAccess.open(out,FileAccess.WRITE)

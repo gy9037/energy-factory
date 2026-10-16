@@ -1,0 +1,4535 @@
+{
+ "runner": "tests/formal/ft03_ui_runner.gd",
+ "checks": 754,
+ "failures": 0,
+ "elapsed_ms": 3211,
+ "engine": "4.7.2-stable (official)",
+ "input": "synthetic InputEvent via SubViewport.push_input; injected clock for the 350 ms hold (not real mouse, R-18)",
+ "metrics": {},
+ "results": [
+  {
+   "id": "M1-repair",
+   "name": "healthy generator repair refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "healthy refusal immutable",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,600000,\"ok\",null,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,600000,\"ok\",null,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000}"
+  },
+  {
+   "id": "M1-repair",
+   "name": "non-generator repair refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "missing generator refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "G1 normal fee L0",
+   "ok": true,
+   "detail": "got=45 want=45"
+  },
+  {
+   "id": "M1-repair",
+   "name": "G1 thermal fee L0",
+   "ok": true,
+   "detail": "got=120 want=120"
+  },
+  {
+   "id": "M1-repair",
+   "name": "G1 normal fee L1",
+   "ok": true,
+   "detail": "got=54 want=54"
+  },
+  {
+   "id": "M1-repair",
+   "name": "G1 thermal fee L1",
+   "ok": true,
+   "detail": "got=144 want=144"
+  },
+  {
+   "id": "M1-repair",
+   "name": "G1 normal fee L2",
+   "ok": true,
+   "detail": "got=68 want=68"
+  },
+  {
+   "id": "M1-repair",
+   "name": "G1 thermal fee L2",
+   "ok": true,
+   "detail": "got=180 want=180"
+  },
+  {
+   "id": "M1-repair",
+   "name": "insufficient repair refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "poor immutable",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"0\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"0\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000}"
+  },
+  {
+   "id": "M1-repair",
+   "name": "stale status refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "broken repair accepted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "command input immutable",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000}"
+  },
+  {
+   "id": "M1-repair",
+   "name": "charged once",
+   "ok": true,
+   "detail": "got=45000000 want=45000000"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair deadline",
+   "ok": true,
+   "detail": "got=5 want=5"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair does not reset heat",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair not layout revision",
+   "ok": true,
+   "detail": "got=8 want=8"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repeat repair refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair world valid",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M1-repair",
+   "name": "cancel no refund",
+   "ok": true,
+   "detail": "got=935000000 want=935000000"
+  },
+  {
+   "id": "M1-repair",
+   "name": "cancel same breakdown",
+   "ok": true,
+   "detail": "got=normal_expired want=normal_expired"
+  },
+  {
+   "id": "M1-repair",
+   "name": "cancel paused",
+   "ok": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "id": "M1-repair",
+   "name": "cancel cleared timer",
+   "ok": true,
+   "detail": "got=<null> want=<null>"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repeat cancel refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 0",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 1",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 2",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 3",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 4",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "at deadline still timer",
+   "ok": true,
+   "detail": "got=5 want=5"
+  },
+  {
+   "id": "M1-repair",
+   "name": "completion clears timer",
+   "ok": true,
+   "detail": "got=<null> want=<null>"
+  },
+  {
+   "id": "M1-repair",
+   "name": "completion class healthy",
+   "ok": true,
+   "detail": "got=ok want=ok"
+  },
+  {
+   "id": "M1-repair",
+   "name": "thermal stays paused; normal restores switch",
+   "ok": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "id": "M1-repair",
+   "name": "life restored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "completion world valid",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M1-repair",
+   "name": "insufficient repair refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "poor immutable",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"0\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"0\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000}"
+  },
+  {
+   "id": "M1-repair",
+   "name": "stale status refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "broken repair accepted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "command input immutable",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000}"
+  },
+  {
+   "id": "M1-repair",
+   "name": "charged once",
+   "ok": true,
+   "detail": "got=120000000 want=120000000"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair deadline",
+   "ok": true,
+   "detail": "got=10 want=10"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair does not reset heat",
+   "ok": true,
+   "detail": "got=200000 want=200000"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair not layout revision",
+   "ok": true,
+   "detail": "got=8 want=8"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repeat repair refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair world valid",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M1-repair",
+   "name": "cancel no refund",
+   "ok": true,
+   "detail": "got=860000000 want=860000000"
+  },
+  {
+   "id": "M1-repair",
+   "name": "cancel same breakdown",
+   "ok": true,
+   "detail": "got=heat_broken want=heat_broken"
+  },
+  {
+   "id": "M1-repair",
+   "name": "cancel paused",
+   "ok": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "id": "M1-repair",
+   "name": "cancel cleared timer",
+   "ok": true,
+   "detail": "got=<null> want=<null>"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repeat cancel refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 0",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 1",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 2",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 3",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 4",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 5",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 6",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 7",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 8",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "repair tick has no sale income 9",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "at deadline still timer",
+   "ok": true,
+   "detail": "got=10 want=10"
+  },
+  {
+   "id": "M1-repair",
+   "name": "completion clears timer",
+   "ok": true,
+   "detail": "got=<null> want=<null>"
+  },
+  {
+   "id": "M1-repair",
+   "name": "completion class healthy",
+   "ok": true,
+   "detail": "got=ok want=ok"
+  },
+  {
+   "id": "M1-repair",
+   "name": "thermal stays paused; normal restores switch",
+   "ok": true,
+   "detail": "got=false want=false"
+  },
+  {
+   "id": "M1-repair",
+   "name": "life restored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "completion world valid",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M1-repair",
+   "name": "normal lifetime reaches 600 seconds",
+   "ok": true,
+   "detail": "got=normal_expired want=normal_expired"
+  },
+  {
+   "id": "M1-repair",
+   "name": "adjacent C1 keeps G1 cold",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-repair",
+   "name": "natural chain earns money",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-repair",
+   "name": "natural repair world valid",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M1-repair",
+   "name": "paused residual heat unchanged",
+   "ok": true,
+   "detail": "got=101000 want=101000"
+  },
+  {
+   "id": "M1-repair",
+   "name": "paused residual overheat wears 10s",
+   "ok": true,
+   "detail": "got=590000 want=590000"
+  },
+  {
+   "id": "M1-repair",
+   "name": "stale pause refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "fixture committed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "repair save failure",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "repair halted",
+   "ok": true,
+   "detail": "got=halted want=halted"
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "repair candidate not published",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000}"
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "repair halted command refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "repair retry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "repair fixed candidate published once",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"935000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,{\"end_t\":5,\"kind\":\"normal\",\"paid_C\":45},null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"935000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,{\"end_t\":5,\"kind\":\"normal\",\"paid_C\":45},null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000}"
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "repair successful saved state valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "repair world valid",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "fixture committed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "cancel_repair save failure",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "cancel_repair halted",
+   "ok": true,
+   "detail": "got=halted want=halted"
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "cancel_repair candidate not published",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"935000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,{\"end_t\":5,\"kind\":\"normal\",\"paid_C\":45},null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"935000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,{\"end_t\":5,\"kind\":\"normal\",\"paid_C\":45},null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000}"
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "cancel_repair halted command refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "cancel_repair retry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "cancel_repair fixed candidate published once",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"935000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,false,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"935000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,false,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000}"
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "cancel_repair successful saved state valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "cancel_repair world valid",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "fixture committed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "gen_on save failure",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "gen_on halted",
+   "ok": true,
+   "detail": "got=halted want=halted"
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "gen_on candidate not published",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000}"
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "gen_on halted command refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "gen_on retry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "gen_on fixed candidate published once",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,false,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,false,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780000000000}"
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "gen_on successful saved state valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-saved-commands",
+   "name": "gen_on world valid",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M1-round",
+   "name": "fixture committed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "round commit fails",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "round failure old memory",
+   "ok": true,
+   "detail": "got={\"achievements\":{\"A01\":true},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":1,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"123456789\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":20,\"tutorial\":{\"intro\":true},\"wall_consumed_ms\":1780000000000} want={\"achievements\":{\"A01\":true},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":1,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"123456789\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":20,\"tutorial\":{\"intro\":true},\"wall_consumed_ms\":1780000000000}"
+  },
+  {
+   "id": "M1-round",
+   "name": "round failure halted",
+   "ok": true,
+   "detail": "got=halted want=halted"
+  },
+  {
+   "id": "M1-round",
+   "name": "round pending marked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "round repeated failure",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "round flag kept",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "round retry succeeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "round retry current anchor",
+   "ok": true,
+   "detail": "got=1780003601000 want=1780003601000"
+  },
+  {
+   "id": "M1-round",
+   "name": "round keeps simulation time",
+   "ok": true,
+   "detail": "got=20 want=20"
+  },
+  {
+   "id": "M1-round",
+   "name": "round increments once",
+   "ok": true,
+   "detail": "got=2 want=2"
+  },
+  {
+   "id": "M1-round",
+   "name": "round money",
+   "ok": true,
+   "detail": "got=2000000000 want=2000000000"
+  },
+  {
+   "id": "M1-round",
+   "name": "round devices empty",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M1-round",
+   "name": "round keeps RP",
+   "ok": true,
+   "detail": "got=123456789 want=123456789"
+  },
+  {
+   "id": "M1-round",
+   "name": "round keeps research",
+   "ok": true,
+   "detail": "got=[\"T1-00\"] want=[\"T1-00\"]"
+  },
+  {
+   "id": "M1-round",
+   "name": "round keeps achievements",
+   "ok": true,
+   "detail": "got={ \"A01\": true } want={ \"A01\": true }"
+  },
+  {
+   "id": "M1-round",
+   "name": "round keeps tutorial",
+   "ok": true,
+   "detail": "got={ \"intro\": true } want={ \"intro\": true }"
+  },
+  {
+   "id": "M1-round",
+   "name": "round id monotonic",
+   "ok": true,
+   "detail": "got=9 want=9"
+  },
+  {
+   "id": "M1-round",
+   "name": "round aid reset",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-round",
+   "name": "round bankruptcy reset",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-round",
+   "name": "round pending cleared",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "round world valid",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M1-round",
+   "name": "fixture committed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "round commit fails",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "round failure old memory",
+   "ok": true,
+   "detail": "got={\"achievements\":{\"A01\":true},\"bankrupt\":1,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":1,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"123456789\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":20,\"tutorial\":{\"intro\":true},\"wall_consumed_ms\":1780003601000} want={\"achievements\":{\"A01\":true},\"bankrupt\":1,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,0,0,\"normal_expired\",0,null,null,null,null],[2,\"C1\",\"F01\",3,3,0,0,50,null,null,null,null,null,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":1,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"123456789\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":20,\"tutorial\":{\"intro\":true},\"wall_consumed_ms\":1780003601000}"
+  },
+  {
+   "id": "M1-round",
+   "name": "round failure halted",
+   "ok": true,
+   "detail": "got=halted want=halted"
+  },
+  {
+   "id": "M1-round",
+   "name": "round pending marked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "round repeated failure",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "round flag kept",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "round retry succeeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "round retry current anchor",
+   "ok": true,
+   "detail": "got=1780007202000 want=1780007202000"
+  },
+  {
+   "id": "M1-round",
+   "name": "round keeps simulation time",
+   "ok": true,
+   "detail": "got=20 want=20"
+  },
+  {
+   "id": "M1-round",
+   "name": "round increments once",
+   "ok": true,
+   "detail": "got=2 want=2"
+  },
+  {
+   "id": "M1-round",
+   "name": "round money",
+   "ok": true,
+   "detail": "got=2000000000 want=2000000000"
+  },
+  {
+   "id": "M1-round",
+   "name": "round devices empty",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M1-round",
+   "name": "round keeps RP",
+   "ok": true,
+   "detail": "got=123456789 want=123456789"
+  },
+  {
+   "id": "M1-round",
+   "name": "round keeps research",
+   "ok": true,
+   "detail": "got=[\"T1-00\"] want=[\"T1-00\"]"
+  },
+  {
+   "id": "M1-round",
+   "name": "round keeps achievements",
+   "ok": true,
+   "detail": "got={ \"A01\": true } want={ \"A01\": true }"
+  },
+  {
+   "id": "M1-round",
+   "name": "round keeps tutorial",
+   "ok": true,
+   "detail": "got={ \"intro\": true } want={ \"intro\": true }"
+  },
+  {
+   "id": "M1-round",
+   "name": "round id monotonic",
+   "ok": true,
+   "detail": "got=9 want=9"
+  },
+  {
+   "id": "M1-round",
+   "name": "round aid reset",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-round",
+   "name": "round bankruptcy reset",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-round",
+   "name": "round pending cleared",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "round world valid",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M1-round",
+   "name": "round never moves anchor back",
+   "ok": true,
+   "detail": "got=1780007202000 want=1780007202000"
+  },
+  {
+   "id": "M1-round",
+   "name": "fixture committed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "online unsaved t",
+   "ok": true,
+   "detail": "got=20 want=20"
+  },
+  {
+   "id": "M1-round",
+   "name": "online saved checkpoint t",
+   "ok": true,
+   "detail": "got=15 want=15"
+  },
+  {
+   "id": "M1-round",
+   "name": "crash branch round fails",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "crash keeps old round",
+   "ok": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "id": "M1-round",
+   "name": "crash original round t replay",
+   "ok": true,
+   "detail": "got=3620 want=3620"
+  },
+  {
+   "id": "M1-round",
+   "name": "crash source state restored",
+   "ok": true,
+   "detail": "got=ready want=ready"
+  },
+  {
+   "id": "M1-round",
+   "name": "fixture committed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "crash branch round fails",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-round",
+   "name": "crash keeps old round",
+   "ok": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "id": "M1-round",
+   "name": "crash original round t replay",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M1-round",
+   "name": "crash source state restored",
+   "ok": true,
+   "detail": "got=bankrupt want=bankrupt"
+  },
+  {
+   "id": "M1-UI",
+   "name": "selected generator has no-C/overheat warning (1280, 720)/100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "repair button fits (1280, 720)/100",
+   "ok": true,
+   "detail": "[P: (1030.0, 594.0), S: (178.0, 32.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "pause button fits (1280, 720)/100",
+   "ok": true,
+   "detail": "[P: (1030.0, 630.0), S: (72.0, 31.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "heat repair needs confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "heat confirmation fits (1280, 720)/100",
+   "ok": true,
+   "detail": "[P: (240.0, 140.0), S: (800.0, 440.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "cancel confirm unchanged",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780014422000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780014422000}"
+  },
+  {
+   "id": "M1-UI",
+   "name": "round confirmation fits (1280, 720)/100",
+   "ok": true,
+   "detail": "[P: (240.0, 140.0), S: (800.0, 440.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1280, 720)/100/75",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1280, 720)/100/100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1280, 720)/100/125",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1280, 720)/100/150",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "selected generator has no-C/overheat warning (1280, 720)/125",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "repair button fits (1280, 720)/125",
+   "ok": true,
+   "detail": "[P: (967.0, 614.0), S: (221.0, 37.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "pause button fits (1280, 720)/125",
+   "ok": true,
+   "detail": "[P: (1192.0, 614.0), S: (88.0, 37.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "heat repair needs confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "heat confirmation fits (1280, 720)/125",
+   "ok": true,
+   "detail": "[P: (140.0, 85.0), S: (1000.0, 550.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "cancel confirm unchanged",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780014422000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780014422000}"
+  },
+  {
+   "id": "M1-UI",
+   "name": "round confirmation fits (1280, 720)/125",
+   "ok": true,
+   "detail": "[P: (140.0, 85.0), S: (1000.0, 550.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1280, 720)/125/75",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1280, 720)/125/100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1280, 720)/125/125",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1280, 720)/125/150",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "selected generator has no-C/overheat warning (1280, 720)/150",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "repair button fits (1280, 720)/150",
+   "ok": true,
+   "detail": "[P: (905.0, 596.0), S: (263.0, 43.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "pause button fits (1280, 720)/150",
+   "ok": true,
+   "detail": "[P: (1172.0, 596.0), S: (104.0, 43.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "heat repair needs confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "heat confirmation fits (1280, 720)/150",
+   "ok": true,
+   "detail": "[P: (40.0, 30.0), S: (1200.0, 660.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "cancel confirm unchanged",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780014422000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780014422000}"
+  },
+  {
+   "id": "M1-UI",
+   "name": "round confirmation fits (1280, 720)/150",
+   "ok": true,
+   "detail": "[P: (40.0, 30.0), S: (1200.0, 660.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1280, 720)/150/75",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1280, 720)/150/100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1280, 720)/150/125",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1280, 720)/150/150",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "selected generator has no-C/overheat warning (1920, 1080)/100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "repair button fits (1920, 1080)/100",
+   "ok": true,
+   "detail": "[P: (1670.0, 954.0), S: (178.0, 32.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "pause button fits (1920, 1080)/100",
+   "ok": true,
+   "detail": "[P: (1670.0, 990.0), S: (72.0, 31.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "heat repair needs confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "heat confirmation fits (1920, 1080)/100",
+   "ok": true,
+   "detail": "[P: (560.0, 320.0), S: (800.0, 440.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "cancel confirm unchanged",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780014422000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780014422000}"
+  },
+  {
+   "id": "M1-UI",
+   "name": "round confirmation fits (1920, 1080)/100",
+   "ok": true,
+   "detail": "[P: (560.0, 320.0), S: (800.0, 440.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1920, 1080)/100/75",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1920, 1080)/100/100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1920, 1080)/100/125",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1920, 1080)/100/150",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "selected generator has no-C/overheat warning (1920, 1080)/125",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "repair button fits (1920, 1080)/125",
+   "ok": true,
+   "detail": "[P: (1607.0, 974.0), S: (221.0, 37.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "pause button fits (1920, 1080)/125",
+   "ok": true,
+   "detail": "[P: (1832.0, 974.0), S: (88.0, 37.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "heat repair needs confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "heat confirmation fits (1920, 1080)/125",
+   "ok": true,
+   "detail": "[P: (460.0, 265.0), S: (1000.0, 550.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "cancel confirm unchanged",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780014422000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780014422000}"
+  },
+  {
+   "id": "M1-UI",
+   "name": "round confirmation fits (1920, 1080)/125",
+   "ok": true,
+   "detail": "[P: (460.0, 265.0), S: (1000.0, 550.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1920, 1080)/125/75",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1920, 1080)/125/100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1920, 1080)/125/125",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1920, 1080)/125/150",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "selected generator has no-C/overheat warning (1920, 1080)/150",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "repair button fits (1920, 1080)/150",
+   "ok": true,
+   "detail": "[P: (1545.0, 956.0), S: (263.0, 43.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "pause button fits (1920, 1080)/150",
+   "ok": true,
+   "detail": "[P: (1812.0, 956.0), S: (104.0, 43.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "heat repair needs confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "heat confirmation fits (1920, 1080)/150",
+   "ok": true,
+   "detail": "[P: (360.0, 210.0), S: (1200.0, 660.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "cancel confirm unchanged",
+   "ok": true,
+   "detail": "got={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780014422000} want={\"achievements\":{},\"bankrupt\":0,\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\",\"catchup\":null,\"coins_uC\":\"980000000\",\"content\":\"formal-f1-content-1.0.0\",\"devices\":{\"cols\":[\"id\",\"kind\",\"field\",\"x\",\"y\",\"rot\",\"level\",\"paid_C\",\"gen_on\",\"heat_mH\",\"life_ms\",\"status\",\"expired_t\",\"repair\",\"carry_heat\",\"carry_life\",\"stock_mE\"],\"rows\":[[1,\"G1\",\"F01\",2,2,0,0,360,true,200000,0,\"heat_broken\",0,null,null,null,null],[3,\"N1\",\"F01\",4,2,0,0,120,null,null,null,null,null,null,null,null,null],[4,\"N2\",\"F01\",6,2,0,0,80,null,null,null,null,null,null,null,null,null],[5,\"N3\",\"F01\",7,2,0,0,120,null,null,null,null,null,null,null,null,null],[6,\"N4\",\"F01\",4,5,0,0,80,null,null,null,null,null,null,null,null,null],[7,\"U1\",\"F01\",6,5,0,0,70,null,null,null,null,null,null,null,null,null],[8,\"R1\",\"F01\",7,5,0,0,140,null,null,null,null,null,null,null,null,null]]},\"fields\":[{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":true,\"expansions_bought\":[],\"field_rev\":8,\"id\":\"F01\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F02\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F03\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F04\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F05\",\"paused\":false,\"priority\":\"sale\"},{\"ach\":{\"a03_pending\":false,\"a04_streak\":0,\"a05_streak\":0},\"auto_maint\":false,\"enabled\":false,\"expansions_bought\":[],\"field_rev\":0,\"id\":\"F06\",\"paused\":false,\"priority\":\"sale\"}],\"first_aid_used\":0,\"format\":\"energy-factory-formal-f1\",\"last_report\":null,\"layout_txn_log\":[],\"next_device_id\":9,\"next_job\":1,\"researched\":[\"T1-00\"],\"round_index\":1,\"rp_uRP\":\"0\",\"rules\":\"formal-f1-rules-1\",\"schema\":1,\"seq\":1,\"t\":0,\"tutorial\":{},\"wall_consumed_ms\":1780014422000}"
+  },
+  {
+   "id": "M1-UI",
+   "name": "round confirmation fits (1920, 1080)/150",
+   "ok": true,
+   "detail": "[P: (360.0, 210.0), S: (1200.0, 660.0)]"
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1920, 1080)/150/75",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1920, 1080)/150/100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1920, 1080)/150/125",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "G1 anchor (1920, 1080)/150/150",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists C3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G4 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G5 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists G6 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists N4 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists R3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists S3 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U1 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U2 r3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M1-UI",
+   "name": "asset exists U3 r3",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
