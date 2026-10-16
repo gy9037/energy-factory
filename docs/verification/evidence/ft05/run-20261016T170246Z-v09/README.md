@@ -156,7 +156,7 @@
   - 没跑完的（c/d/a/replica）：每片恰好 1 tick；逐 tick 的 t / reason / candidate_ticks 和玩法世界都等于模型链；c、d 的前几个 tick 等于 R-V1 / blayer 的参考 trace。
   - 停在检查点或 RECOVERING 中退出（`Session.shutdown` 或 `FormalMain._exit_tree`）时不提交任何东西。
 - **dense（常态负载，N 1783）：**
-  - `Session.frame` 按 8000 µs 预算循环跑 tick，最少 1 tick。一个 tick 本身约 7.5 ms，所以一帧通常是预算加上超出的一个 tick，即 11–16 ms；有 32% 的帧超过 15 ms。
+  - `Session.frame` 按 8000 µs 预算循环跑 tick，最少 1 tick。一个 tick 本身约 7.5 ms，所以一帧通常是预算加上超出的一个 tick，即 11–16 ms。超过 15 ms 的帧占比：s14400 为 32%（3363 / 10351），s600 为 17%，ui3600 为 35%，ui120 为 44%。
   - 保存帧（每批一次提交）177–430 ms。最大的 430 ms 出现在 14400 tick 追赶的第 3 次提交（i = 7437）。
   - 非保存帧中有 30 帧超过 33 ms，最长 157.4 ms（s14400）。原因没有拆分，与主机负载的关系也没有核对。
   - UI 层主循环间隔 p50 14.2 ms，最长 191.2 ms，就是保存帧那一帧。
