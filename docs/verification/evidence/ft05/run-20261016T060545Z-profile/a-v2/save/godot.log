@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MICRO { "dup_us": [1147, 1768, 1684, 1764, 1787], "dup_us_median": 1764, "key_us": [5648, 6174, 5909, 5537, 5717], "key_us_median": 5717, "payload_us": [4733, 4898, 4620], "payload_us_median": 4733, "validate_us": [10329, 9874, 9934], "validate_us_median": 9934, "tick_us": [7005, 6682, 6705, 6835, 7514, 8224], "tick_us_median": 7005, "auto_us": [555, 520, 569, 543, 532, 547], "auto_us_median": 547 }
+SAMPLE start cold-profiled
+PROBE n=25 last_us=45707
+PROBE n=50 last_us=47531
+PROBE n=75 last_us=46435
+PROBE n=100 last_us=48285
+PROBE n=125 last_us=48366
+PROBE n=150 last_us=48211
+PROBE n=175 last_us=47512
+PROBE n=200 last_us=47237
+PROBE n=225 last_us=46390
+PROBE n=250 last_us=45714
+PROBE n=275 last_us=87035
+PROBE n=300 last_us=46504
+PROBE n=325 last_us=46207
+PROBE n=350 last_us=47572
+PROBE n=375 last_us=48828
+PROBE n=400 last_us=50231
+PROBE n=425 last_us=46618
+PROBE n=450 last_us=47199
+PROBE n=475 last_us=48127
+PROBE n=500 last_us=51806
+SAMPLE { "label": "cold-profiled", "kind": "assess", "elapsed_us": 25885711, "candidate_ticks": 3132, "actual_q": 522, "forecast_ticks": 0, "cache_hits": 0, "cache_entries": 0, "world_unchanged": true, "answer": { "ok": true, "id": 0, "reason": "repair_cannot_restore_safe_sale" } }
+SAMPLE start cold-plain-0
+SAMPLE { "label": "cold-plain-0", "kind": "assess", "elapsed_us": 29591571, "candidate_ticks": 3132, "actual_q": 522, "forecast_ticks": 0, "cache_hits": 0, "cache_entries": 0, "world_unchanged": true, "answer": { "ok": true, "id": 0, "reason": "repair_cannot_restore_safe_sale" } }
+SAMPLE start cold-plain-1
+SAMPLE { "label": "cold-plain-1", "kind": "assess", "elapsed_us": 29361715, "candidate_ticks": 3132, "actual_q": 522, "forecast_ticks": 0, "cache_hits": 0, "cache_entries": 0, "world_unchanged": true, "answer": { "ok": true, "id": 0, "reason": "repair_cannot_restore_safe_sale" } }
+STEP start stuck-tick-0
+STEP { "label": "stuck-tick-0", "kind": "step", "elapsed_us": 35070215, "t_after": 1081, "ok": true, "income_uC": 0, "reason": "repair_cannot_restore_safe_sale", "first_aid": 0, "bankrupt": 0, "candidate_ticks": 3132, "actual_q": 522, "forecast_ticks": 0, "cache_hits": 0 }
+STEP start stuck-tick-1
+STEP { "label": "stuck-tick-1", "kind": "step", "elapsed_us": 29259526, "t_after": 1082, "ok": true, "income_uC": 0, "reason": "repair_cannot_restore_safe_sale", "first_aid": 0, "bankrupt": 0, "candidate_ticks": 3132, "actual_q": 522, "forecast_ticks": 0, "cache_hits": 0 }
+DONE a ok=true

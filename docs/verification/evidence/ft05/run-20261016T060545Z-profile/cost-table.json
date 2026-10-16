@@ -1,0 +1,566 @@
+[
+  {
+    "run": "regular",
+    "wrapper_pass": true,
+    "wrapper_status": "PASS",
+    "driver_sha256": "060af33a63b69bcec46eb0bdb605c84b0dc293049334ea851df1a16f4f283845",
+    "devices": 1783,
+    "fields": 6,
+    "normal_expired": 0,
+    "t": 360,
+    "all_ok": true,
+    "micro_ms": {
+      "auto_us": 0.5,
+      "dup_us": 5.27,
+      "key_us": 15.5,
+      "payload_us": 13.04,
+      "tick_us": 8.44,
+      "validate_us": 20.16
+    },
+    "reason": [
+      "selling"
+    ],
+    "same_world_as_plain_tick": true,
+    "old_dup_tick_ms": {
+      "n": 20,
+      "min": 10.8,
+      "p50": 15.1,
+      "max": 28.7
+    },
+    "new_dup_operating_step_ms": {
+      "n": 20,
+      "min": 15.2,
+      "p50": 17.7,
+      "max": 22.1
+    },
+    "delta_ms": {
+      "n": 20,
+      "min": -13.2,
+      "p50": 3.1,
+      "max": 6.0
+    },
+    "validate_ms": {
+      "n": 20,
+      "min": 17.0,
+      "p50": 20.3,
+      "max": 29.9
+    },
+    "payload_text_ms": {
+      "n": 20,
+      "min": 11.1,
+      "p50": 13.1,
+      "max": 25.4
+    }
+  },
+  {
+    "run": "regular-solar",
+    "wrapper_pass": true,
+    "wrapper_status": "PASS",
+    "driver_sha256": "060af33a63b69bcec46eb0bdb605c84b0dc293049334ea851df1a16f4f283845",
+    "devices": 1813,
+    "fields": 6,
+    "normal_expired": 0,
+    "t": 1080,
+    "all_ok": true,
+    "micro_ms": {
+      "auto_us": 0.49,
+      "dup_us": 7.84,
+      "key_us": 21.42,
+      "payload_us": 13.52,
+      "tick_us": 5.38,
+      "validate_us": 21.16
+    },
+    "reason": [
+      "no_normal_sale_candidate"
+    ],
+    "same_world_as_plain_tick": true,
+    "old_dup_tick_ms": {
+      "n": 20,
+      "min": 7.9,
+      "p50": 11.5,
+      "max": 28.8
+    },
+    "new_dup_operating_step_ms": {
+      "n": 20,
+      "min": 12.4,
+      "p50": 16.2,
+      "max": 23.6
+    },
+    "delta_ms": {
+      "n": 20,
+      "min": -8.9,
+      "p50": 3.6,
+      "max": 9.5
+    },
+    "validate_ms": {
+      "n": 20,
+      "min": 17.0,
+      "p50": 21.5,
+      "max": 33.7
+    },
+    "payload_text_ms": {
+      "n": 20,
+      "min": 10.8,
+      "p50": 14.3,
+      "max": 24.5
+    }
+  },
+  {
+    "run": "a",
+    "wrapper_pass": false,
+    "wrapper_status": "FAIL; STOP",
+    "driver_sha256": "060af33a63b69bcec46eb0bdb605c84b0dc293049334ea851df1a16f4f283845",
+    "devices": 784,
+    "fields": 6,
+    "normal_expired": 522,
+    "t": 1080,
+    "all_ok": true,
+    "micro_ms": {
+      "auto_us": 0.71,
+      "dup_us": 2.31,
+      "key_us": 6.3,
+      "payload_us": 5.26,
+      "tick_us": 11.64,
+      "validate_us": 12.37
+    },
+    "decision": {
+      "id": 0,
+      "ok": true,
+      "reason": "repair_cannot_restore_safe_sale"
+    },
+    "decisions_identical": true,
+    "world_unchanged": true,
+    "q_probes": 522,
+    "first_eligible_k": -1,
+    "probe_ms": {
+      "n": 522,
+      "min": 48.6,
+      "p50": 67.8,
+      "max": 411.4
+    },
+    "probe_sum_ms": 38853.6,
+    "forecast": [],
+    "profiled_overhead_ms": 188.0,
+    "cold_assess_ms": {
+      "n": 3,
+      "min": 35284.3,
+      "p50": 39059.5,
+      "max": 42512.1
+    },
+    "hot_assess_ms": null,
+    "hot_cache_hits": [],
+    "steps": [
+      {
+        "label": "stuck-tick-0",
+        "ms": 28382.6,
+        "reason": "repair_cannot_restore_safe_sale",
+        "first_aid": 0,
+        "q": 522,
+        "forecast_ticks": 0,
+        "cache_hits": 0
+      },
+      {
+        "label": "stuck-tick-1",
+        "ms": 28696.6,
+        "reason": "repair_cannot_restore_safe_sale",
+        "first_aid": 0,
+        "q": 522,
+        "forecast_ticks": 0,
+        "cache_hits": 0
+      }
+    ]
+  },
+  {
+    "run": "a-v2",
+    "wrapper_pass": true,
+    "wrapper_status": "PASS",
+    "driver_sha256": "24097a98a2430233d3bb678a09a3f290b3bbd1b248f3d37ca67a446c6b592b8a",
+    "devices": 784,
+    "fields": 6,
+    "normal_expired": 522,
+    "t": 1080,
+    "all_ok": true,
+    "micro_ms": {
+      "auto_us": 0.55,
+      "dup_us": 1.76,
+      "key_us": 5.72,
+      "payload_us": 4.73,
+      "tick_us": 7.0,
+      "validate_us": 9.93
+    },
+    "decision": {
+      "id": 0,
+      "ok": true,
+      "reason": "repair_cannot_restore_safe_sale"
+    },
+    "decisions_identical": true,
+    "world_unchanged": true,
+    "q_probes": 522,
+    "first_eligible_k": -1,
+    "probe_ms": {
+      "n": 522,
+      "min": 44.8,
+      "p50": 47.7,
+      "max": 130.2
+    },
+    "probe_sum_ms": 25769.2,
+    "forecast": [],
+    "profiled_overhead_ms": 102.3,
+    "cold_assess_ms": {
+      "n": 3,
+      "min": 25885.7,
+      "p50": 29361.7,
+      "max": 29591.6
+    },
+    "hot_assess_ms": null,
+    "hot_cache_hits": [],
+    "steps": [
+      {
+        "label": "stuck-tick-0",
+        "ms": 35070.2,
+        "reason": "repair_cannot_restore_safe_sale",
+        "first_aid": 0,
+        "q": 522,
+        "forecast_ticks": 0,
+        "cache_hits": 0
+      },
+      {
+        "label": "stuck-tick-1",
+        "ms": 29259.5,
+        "reason": "repair_cannot_restore_safe_sale",
+        "first_aid": 0,
+        "q": 522,
+        "forecast_ticks": 0,
+        "cache_hits": 0
+      }
+    ]
+  },
+  {
+    "run": "bmid-v2",
+    "wrapper_pass": true,
+    "wrapper_status": "PASS",
+    "driver_sha256": "24097a98a2430233d3bb678a09a3f290b3bbd1b248f3d37ca67a446c6b592b8a",
+    "devices": 783,
+    "fields": 6,
+    "normal_expired": 524,
+    "t": 1080,
+    "all_ok": true,
+    "micro_ms": {
+      "auto_us": 0.55,
+      "dup_us": 1.74,
+      "key_us": 5.76,
+      "payload_us": 4.81,
+      "tick_us": 7.21,
+      "validate_us": 10.32
+    },
+    "decision": {
+      "id": 162,
+      "ok": true,
+      "reason": "normal_expiry_no_funds"
+    },
+    "decisions_identical": true,
+    "world_unchanged": true,
+    "q_probes": 87,
+    "first_eligible_k": 87,
+    "probe_ms": {
+      "n": 87,
+      "min": 45.2,
+      "p50": 49.8,
+      "max": 92.0
+    },
+    "probe_sum_ms": 4467.9,
+    "forecast": [
+      {
+        "ticks": 0,
+        "ms": 2.6,
+        "sale": false,
+        "hits": 0
+      }
+    ],
+    "profiled_overhead_ms": 6.6,
+    "cold_assess_ms": {
+      "n": 3,
+      "min": 4269.2,
+      "p50": 4324.0,
+      "max": 4491.8
+    },
+    "hot_assess_ms": null,
+    "hot_cache_hits": [],
+    "steps": []
+  },
+  {
+    "run": "blate-v2",
+    "wrapper_pass": true,
+    "wrapper_status": "PASS",
+    "driver_sha256": "24097a98a2430233d3bb678a09a3f290b3bbd1b248f3d37ca67a446c6b592b8a",
+    "devices": 783,
+    "fields": 6,
+    "normal_expired": 524,
+    "t": 1080,
+    "all_ok": true,
+    "micro_ms": {
+      "auto_us": 0.83,
+      "dup_us": 2.64,
+      "key_us": 9.05,
+      "payload_us": 6.76,
+      "tick_us": 9.98,
+      "validate_us": 14.85
+    },
+    "decision": {
+      "id": 521,
+      "ok": true,
+      "reason": "normal_expiry_no_funds"
+    },
+    "decisions_identical": true,
+    "world_unchanged": true,
+    "q_probes": 321,
+    "first_eligible_k": 321,
+    "probe_ms": {
+      "n": 321,
+      "min": 51.6,
+      "p50": 64.9,
+      "max": 258.7
+    },
+    "probe_sum_ms": 22288.3,
+    "forecast": [
+      {
+        "ticks": 0,
+        "ms": 2.4,
+        "sale": false,
+        "hits": 0
+      }
+    ],
+    "profiled_overhead_ms": 82.4,
+    "cold_assess_ms": {
+      "n": 3,
+      "min": 15973.2,
+      "p50": 18518.5,
+      "max": 22389.8
+    },
+    "hot_assess_ms": null,
+    "hot_cache_hits": [],
+    "steps": []
+  },
+  {
+    "run": "c-v2",
+    "wrapper_pass": true,
+    "wrapper_status": "PASS",
+    "driver_sha256": "24097a98a2430233d3bb678a09a3f290b3bbd1b248f3d37ca67a446c6b592b8a",
+    "devices": 784,
+    "fields": 6,
+    "normal_expired": 522,
+    "t": 1080,
+    "all_ok": true,
+    "micro_ms": {
+      "auto_us": 0.54,
+      "dup_us": 1.91,
+      "key_us": 6.07,
+      "payload_us": 5.0,
+      "tick_us": 7.01,
+      "validate_us": 10.37
+    },
+    "decision": {
+      "id": 522,
+      "ok": true,
+      "reason": "normal_expiry_no_funds"
+    },
+    "decisions_identical": true,
+    "world_unchanged": true,
+    "q_probes": 319,
+    "first_eligible_k": 319,
+    "probe_ms": {
+      "n": 319,
+      "min": 45.7,
+      "p50": 50.3,
+      "max": 127.5
+    },
+    "probe_sum_ms": 17045.4,
+    "forecast": [
+      {
+        "ticks": 1440,
+        "ms": 25624.4,
+        "sale": false,
+        "hits": 0
+      }
+    ],
+    "profiled_overhead_ms": 54.0,
+    "cold_assess_ms": {
+      "n": 3,
+      "min": 42742.0,
+      "p50": 43534.1,
+      "max": 46165.4
+    },
+    "hot_assess_ms": null,
+    "hot_cache_hits": [],
+    "steps": []
+  },
+  {
+    "run": "d-v2",
+    "wrapper_pass": true,
+    "wrapper_status": "PASS",
+    "driver_sha256": "24097a98a2430233d3bb678a09a3f290b3bbd1b248f3d37ca67a446c6b592b8a",
+    "devices": 784,
+    "fields": 6,
+    "normal_expired": 522,
+    "t": 1080,
+    "all_ok": true,
+    "micro_ms": {
+      "auto_us": 0.57,
+      "dup_us": 1.94,
+      "key_us": 6.17,
+      "payload_us": 5.02,
+      "tick_us": 7.35,
+      "validate_us": 10.34
+    },
+    "decision": {
+      "id": 0,
+      "ok": true,
+      "reason": "waiting_for_existing_capacity"
+    },
+    "decisions_identical": true,
+    "world_unchanged": true,
+    "q_probes": 321,
+    "first_eligible_k": 321,
+    "probe_ms": {
+      "n": 321,
+      "min": 45.0,
+      "p50": 52.9,
+      "max": 142.2
+    },
+    "probe_sum_ms": 18837.1,
+    "forecast": [
+      {
+        "ticks": 361,
+        "ms": 5295.5,
+        "sale": true,
+        "hits": 0
+      }
+    ],
+    "profiled_overhead_ms": 62.1,
+    "cold_assess_ms": {
+      "n": 3,
+      "min": 23477.0,
+      "p50": 24209.3,
+      "max": 27577.9
+    },
+    "hot_assess_ms": {
+      "n": 10,
+      "min": 17723.7,
+      "p50": 20454.8,
+      "max": 23188.3
+    },
+    "hot_cache_hits": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "steps": [
+      {
+        "label": "next-tick-0",
+        "ms": 19320.2,
+        "reason": "waiting_for_existing_capacity",
+        "first_aid": 0,
+        "q": 321,
+        "forecast_ticks": 0,
+        "cache_hits": 1
+      },
+      {
+        "label": "next-tick-1",
+        "ms": 19152.5,
+        "reason": "waiting_for_existing_capacity",
+        "first_aid": 0,
+        "q": 321,
+        "forecast_ticks": 0,
+        "cache_hits": 1
+      },
+      {
+        "label": "next-tick-2",
+        "ms": 20819.3,
+        "reason": "waiting_for_existing_capacity",
+        "first_aid": 0,
+        "q": 321,
+        "forecast_ticks": 0,
+        "cache_hits": 1
+      }
+    ]
+  },
+  {
+    "run": "replica-v2",
+    "wrapper_pass": true,
+    "wrapper_status": "PASS",
+    "driver_sha256": "24097a98a2430233d3bb678a09a3f290b3bbd1b248f3d37ca67a446c6b592b8a",
+    "devices": 783,
+    "fields": 6,
+    "normal_expired": 522,
+    "t": 1080,
+    "all_ok": true,
+    "micro_ms": {
+      "auto_us": 0.59,
+      "dup_us": 1.98,
+      "key_us": 6.06,
+      "payload_us": 4.94,
+      "tick_us": 7.55,
+      "validate_us": 10.84
+    },
+    "decision": {
+      "id": 14,
+      "ok": true,
+      "reason": "normal_expiry_no_funds"
+    },
+    "decisions_identical": true,
+    "world_unchanged": true,
+    "q_probes": 522,
+    "first_eligible_k": 522,
+    "probe_ms": {
+      "n": 522,
+      "min": 44.0,
+      "p50": 48.3,
+      "max": 134.4
+    },
+    "probe_sum_ms": 26790.8,
+    "forecast": [
+      {
+        "ticks": 1440,
+        "ms": 29839.7,
+        "sale": false,
+        "hits": 0
+      }
+    ],
+    "profiled_overhead_ms": 124.5,
+    "cold_assess_ms": {
+      "n": 3,
+      "min": 49673.5,
+      "p50": 55926.5,
+      "max": 56809.0
+    },
+    "hot_assess_ms": null,
+    "hot_cache_hits": [],
+    "steps": [
+      {
+        "label": "stuck-tick-0",
+        "ms": 56652.4,
+        "reason": "normal_expiry_no_funds",
+        "first_aid": 1,
+        "q": 522,
+        "forecast_ticks": 1440,
+        "cache_hits": 0
+      },
+      {
+        "label": "stuck-tick-1",
+        "ms": 28725.9,
+        "reason": "repair_cannot_restore_safe_sale",
+        "first_aid": 0,
+        "q": 521,
+        "forecast_ticks": 0,
+        "cache_hits": 0
+      }
+    ]
+  }
+]

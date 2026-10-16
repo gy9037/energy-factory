@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MICRO { "dup_us": [1368, 2671, 2053, 3454, 2636], "dup_us_median": 2636, "key_us": [6595, 6273, 9850, 9049, 9856], "key_us_median": 9049, "payload_us": [6762, 7281, 5528], "payload_us_median": 6762, "validate_us": [17337, 14854, 13506], "validate_us_median": 14854, "tick_us": [9240, 9000, 15996, 9976, 12242, 9919], "tick_us_median": 9976, "auto_us": [760, 1633, 976, 576, 602, 832], "auto_us_median": 832 }
+SAMPLE start cold-profiled
+PROBE n=25 last_us=97941
+PROBE n=50 last_us=64785
+PROBE n=75 last_us=54522
+PROBE n=100 last_us=65379
+PROBE n=125 last_us=60280
+PROBE n=150 last_us=85506
+PROBE n=175 last_us=92215
+PROBE n=200 last_us=61707
+PROBE n=225 last_us=64723
+PROBE n=250 last_us=57990
+PROBE n=275 last_us=65614
+PROBE n=300 last_us=56196
+FORECAST start
+FORECAST end { "us": 2400, "ticks": 0, "hits": 0, "sale": false, "ok": true }
+SAMPLE { "label": "cold-profiled", "kind": "assess", "elapsed_us": 22389756, "candidate_ticks": 1926, "actual_q": 321, "forecast_ticks": 0, "cache_hits": 0, "cache_entries": 0, "world_unchanged": true, "answer": { "ok": true, "id": 521, "reason": "normal_expiry_no_funds" } }
+SAMPLE start cold-plain-0
+SAMPLE { "label": "cold-plain-0", "kind": "assess", "elapsed_us": 18518479, "candidate_ticks": 1926, "actual_q": 321, "forecast_ticks": 0, "cache_hits": 0, "cache_entries": 0, "world_unchanged": true, "answer": { "ok": true, "id": 521, "reason": "normal_expiry_no_funds" } }
+SAMPLE start cold-plain-1
+SAMPLE { "label": "cold-plain-1", "kind": "assess", "elapsed_us": 15973199, "candidate_ticks": 1926, "actual_q": 321, "forecast_ticks": 0, "cache_hits": 0, "cache_entries": 0, "world_unchanged": true, "answer": { "ok": true, "id": 521, "reason": "normal_expiry_no_funds" } }
+DONE blate ok=true
