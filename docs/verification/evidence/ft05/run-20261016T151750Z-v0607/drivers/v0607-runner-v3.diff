@@ -1,0 +1,481 @@
+diff --git a/tests/formal/ft05_runner.gd b/tests/formal/ft05_runner.gd
+index 89d9258..eb06bf0 100644
+--- a/tests/formal/ft05_runner.gd
++++ b/tests/formal/ft05_runner.gd
+@@ -41,6 +41,18 @@ class LaneSession extends Session:
+ 		operating = lane_op
+ 		super._resume(msg)
+ 
++## V06/V07: arms store.fault for exactly the arm["at"]-th commit this session makes (C0, batch,
++## tick save, command, round), so a fault can land inside a synchronous recovery inside start().
++class FaultSession extends Session:
++	var arm := {}
++	var commits := 0
++	func _save(w: Dictionary) -> Dictionary:
++		commits += 1
++		store.fault = arm["fault"] if commits == arm.get("at",-1) else {}
++		var c := super._save(w)
++		store.fault = {}
++		return c
++
+ func _initialize() -> void:
+ 	for a in OS.get_cmdline_user_args():
+ 		if a.begins_with("--scratch="): scratch = a.substr(10)
+@@ -91,7 +103,7 @@ func expired(money := "10000000") -> Dictionary:
+ 	w["devices"][0]["expired_t"] = 0
+ 	return w
+ 
+-func new_session(w: Dictionary, name_: String, gap := 0, op = null):
++func new_session(w: Dictionary, name_: String, gap := 0, op = null, arm := {}):
+ 	var dir := scratch.path_join(name_)
+ 	DirAccess.make_dir_recursive_absolute(dir)
+ 	var store = CountedStore.new(cat,dir)
+@@ -103,6 +115,9 @@ func new_session(w: Dictionary, name_: String, gap := 0, op = null):
+ 	mono = 1000000
+ 	var ns = Session.new() if op == null else LaneSession.new()
+ 	if op != null: ns.lane_op = op
++	if not arm.is_empty():
++		ns = FaultSession.new()
++		ns.arm = arm
+ 	ns.wall_clock = func():return wall
+ 	ns.mono_clock = func():return mono
+ 	ns.start(PackedStringArray(["--verification-dir="+dir]))
+@@ -110,8 +125,15 @@ func new_session(w: Dictionary, name_: String, gap := 0, op = null):
+ 	return ns
+ 
+ func reopen(ns):
+-	var dir: String = ns.root
+ 	ns.shutdown()
++	return open_dir(ns.root)
++
++## Process end without the exit save (FT04 crash()): lock released, unsaved memory lost.
++func crash_reopen(ns):
++	ns.store.close()
++	return open_dir(ns.root)
++
++func open_dir(dir: String):
+ 	var loaded = Session.new()
+ 	loaded.wall_clock = func():return wall
+ 	loaded.mono_clock = func():return mono
+@@ -941,6 +963,411 @@ func sessions() -> void:
+ 		eq("online/offline aid equivalence "+key,s.world[key],off[key])
+ 	s.shutdown()
+ 
++## ---- V06 (design R3): event commits under write / readback / rename faults ----
++const META := ["seq","wall_consumed_ms","catchup","last_report","next_job"]
++const V06_FAULTS := [[{"write":true},"写入失败"],[{"readback":true},"读回字节不符"],
++	[{"rename":"absent"},"目标不存在"],[{"rename":"other"},"目标内容不同"]]
++
++## Economic state only (META removed), canonical text (FT04 econ()).
++func econ(w: Dictionary) -> String:
++	var c: Dictionary = w.duplicate(true)
++	for k in META: c.erase(k)
++	return Codec.payload_text(c)
++
++## n OperatingStep ticks on a copy: no session, store or anchor; stops at bankruptcy.
++func mref(w: Dictionary, n: int) -> Dictionary:
++	var c: Dictionary = w.duplicate(true)
++	var op = Step.new()
++	for i in n:
++		if c["bankrupt"] == 1: break
++		var r: Dictionary = op.step(cat,eco,c)
++		if not r["ok"]:
++			ok("model reference tick",false,r["errors"])
++			break
++	return c
++
++func idle(ns, secs: int) -> void:
++	for i in secs:
++		wall += 1000
++		mono += 1000000
++		ns.frame()
++
++func v06_fixture(ev: String) -> Dictionary:
++	var w := base()
++	match ev:
++		"upgrade":
++			w["researched"].append("T1-01")
++		"auto_repair":
++			w["researched"].append_array(["T2-00","T2-01"])
++			w["coins_uC"] = "1000000000"
++			w = Commands.field_switch(cat,w,"F01","auto_maint",true)["world"]
++			broke(w,1,0)
++		"aid":
++			w = expired()
++		"bankrupt":
++			w = expired()
++			w["first_aid_used"] = 1
++	return w
++
++## The event: the L0 upgrade command, or one online second whose tick is a save point.
++func v06_act(ns, ev: String) -> bool:
++	if ev == "upgrade": return ns.submit("upgrade",[1,0])["ok"]
++	idle(ns,1)
++	return ns.state != "halted"
++
++## What the event writes: level, auto repair record, aid + its repair, bankrupt flag.
++func v06_mark(w: Dictionary, ev: String):
++	var d := World.device(w,1)
++	match ev:
++		"upgrade": return d["level"]
++		"auto_repair": return d["repair"]
++		"aid": return [w["first_aid_used"],d["repair"]]
++	return w["bankrupt"]
++
++## Per event x fault: a refused commit publishes nothing (world, last_step, checkpoint seq), freezes
++## the event as pending, refuses commands and stops the clock; retry() commits the frozen event once
++## and recomputes the halted seconds from its anchor; a crash recomputes the uncommitted event from
++## the checkpoint (a refused command is lost, uncharged, and charges once when confirmed again).
++## Every outcome equals the uninterrupted online lane and the plain model. A "rename done" fault
++## (rename reports an error but the target holds the candidate) is a commit.
++func transactions_v06() -> void:
++	records["V06"] = []
++	for ev in ["upgrade","auto_repair","aid","bankrupt"]:
++		var w := v06_fixture(ev)
++		var a = new_session(w,"v06-%s-ref" % ev)
++		var seq0: int = a.store.seq_hw
++		ok("V06 %s ref event" % ev,v06_act(a,ev))
++		var mark = v06_mark(a.world,ev)
++		var e0 := econ(a.world)
++		var want: String = "bankrupt" if ev == "bankrupt" else "ready"
++		eq("V06 %s ref event saved once" % ev,[a.state,a.store.seq_hw-seq0],[want,1])
++		idle(a,2)
++		var e2 := econ(a.world)
++		var t2: int = a.world["t"]
++		var anchor2: int = a.world["wall_consumed_ms"]
++		var up: Dictionary = Commands.upgrade(cat,w,1,0)["world"] if ev == "upgrade" else w
++		eq("V06 %s online == model" % ev,e2,econ(mref(up,t2)))
++		records["V06"].append({"case":"V06 %s reference" % ev,"mark":mark,"t":t2,"anchor_ms":anchor2,"coins_uC":a.world["coins_uC"],"econ_sha":e2.sha256_text()})
++		a.shutdown()
++		for fi in V06_FAULTS.size():
++			var fault: Dictionary = V06_FAULTS[fi][0]
++			for lane in ["retry","crash"]:
++				var label := "V06 %s %s %s" % [ev,JSON.stringify(fault),lane]
++				var b = new_session(w,"v06-%s-f%d-%s" % [ev,fi,lane])
++				var held := hash_(b.world)
++				var step_held := hash_(b.last_step)
++				var seq_b: int = b.store.seq_hw
++				b.store.fault = fault
++				ok(label+" event refused",not v06_act(b,ev))
++				b.store.fault = {}
++				var msg: String = b.message
++				ok(label+" fault path "+V06_FAULTS[fi][1],msg.contains(V06_FAULTS[fi][1]),msg)
++				eq(label+" halted, unpublished, checkpoint kept",
++					[b.state,hash_(b.world),hash_(b.last_step),b.last_saved_seq,b.store.seq_hw-seq_b],["halted",held,step_held,seq_b,1])
++				eq(label+" pending holds the event",v06_mark(b.pending,ev),mark)
++				eq(label+" commands refused",[b.submit("gen_on",[1,false])["reasons"],b.new_round()["reasons"]],[[rr("HALTED")],[rr("HALTED")]])
++				idle(b,2)
++				eq(label+" halted clock stops",[b.state,hash_(b.world)],["halted",held])
++				var rec := {"case":label,"message":msg,"seq_before":seq_b}
++				if lane == "retry":
++					ok(label+" retry",b.retry()["ok"])
++					eq(label+" retry == uninterrupted",[b.state,econ(b.world),b.world["t"],b.world["wall_consumed_ms"]],[want,e2,t2,anchor2])
++					eq(label+" event once",v06_mark(b.world,ev),mark)
++					eq(label+" nothing left to retry",b.retry()["reasons"],[rr("NOTHING_TO_RETRY")])
++					rec["coins_after_uC"] = b.world["coins_uC"]
++					b = reopen(b)
++					eq(label+" readback",[b.state,econ(b.world)],[want,e2])
++				else:
++					b = crash_reopen(b)
++					rec["open_notes"] = b.notes.duplicate()
++					if ev == "upgrade":
++						eq(label+" crash: command lost, time recomputed",[b.state,econ(b.world),World.device(b.world,1)["level"]],["ready",econ(mref(w,2)),0])
++						var money := World.coins_uC(b.world)
++						ok(label+" crash: confirm again",b.submit("upgrade",[1,0])["ok"])
++						eq(label+" crash: single fee",money-World.coins_uC(b.world),cat.kinds["G1"]["upgrade_C"][0]*Dec.UC_PER_C)
++					else:
++						eq(label+" crash: event recomputed from checkpoint",[b.state,econ(b.world),b.world["t"],b.world["wall_consumed_ms"]],[want,e2,t2,anchor2])
++						eq(label+" crash: event once",v06_mark(b.world,ev),mark)
++						eq(label+" crash: offline report",[b.world["last_report"]["bankrupt"],b.world["last_report"]["dropped_ticks"]],
++							[1,2] if ev == "bankrupt" else [0,0])
++					rec["coins_after_uC"] = b.world["coins_uC"]
++				records["V06"].append(rec)
++				b.shutdown()
++		var c = new_session(w,"v06-%s-rename-done" % ev)
++		c.store.fault = {"rename":"done"}
++		ok("V06 %s rename done is a commit" % ev,v06_act(c,ev))
++		c.store.fault = {}
++		eq("V06 %s rename done published" % ev,[c.state,econ(c.world),c.pending.is_empty()],[want,e0,true])
++		c = reopen(c)
++		eq("V06 %s rename done readback" % ev,[c.state,econ(c.world)],[want,e0])
++		c.shutdown()
++
++## New round from ONLINE (3 unsaved ticks) and from BANKRUPT, with FT05 state (upgraded N1, auto
++## maintenance on, F02 enabled, aid used), after a refused commit (rename absent): memory keeps the
++## old round; retry() rebuilds from memory (unsaved ticks kept) with the retry-time anchor; a crash
++## reopens the old round recomputed from its checkpoint, and a later round starts from there.
++## Complements R-L1 (cache_lifecycle) and M1 t_round (write then rename-absent, crash replay).
++func rounds_v06() -> void:
++	var initial := Dec.fmt(cat.initial_coins_C*Dec.UC_PER_C)
++	for origin in ["ready","bankrupt"]:
++		var w := base()
++		w["researched"].append_array(["T1-01","T2-00","T2-01"])
++		w["coins_uC"] = "1000000000"
++		var up := Commands.upgrade(cat,w,3,0)
++		ok("V06 round %s N1 upgrade fixture" % origin,up["ok"],up["reasons"])
++		w = Commands.field_switch(cat,up["world"],"F01","auto_maint",true)["world"]
++		World.field_rec(w,"F02")["enabled"] = true
++		w["first_aid_used"] = 1
++		if origin == "bankrupt":
++			w["coins_uC"] = "10000000"
++			broke(w,1,0)
++		var fresh_fields: Array = w["fields"].map(func(f):return [f["id"] == "F01",false,false])
++		for lane in ["retry","crash"]:
++			var label := "V06 round %s %s" % [origin,lane]
++			s = new_session(w,"v06-round-%s-%s" % [origin,lane])
++			idle(s,3)
++			var t_mem: int = 3 if origin == "ready" else 1
++			eq(label+" origin",[s.state,s.world["t"],s.world["round_index"],s.ckpt_t],[origin,t_mem,1,0 if origin == "ready" else 1])
++			var held := hash_(s.world)
++			var seq0: int = s.store.seq_hw
++			s.store.fault = {"rename":"absent"}
++			ok(label+" round refused",not s.new_round()["ok"])
++			s.store.fault = {}
++			eq(label+" old round kept",[s.state,hash_(s.world),s.pending_new_round,s.world["round_index"],s.last_saved_seq,s.store.seq_hw],
++				["halted",held,true,1,seq0,seq0+1])
++			wall += 5000
++			mono += 5000000
++			var rec := {"case":label,"t_memory":t_mem,"seq_before":seq0,"wall_at_resolution":wall}
++			if lane == "retry":
++				ok(label+" retry",s.retry()["ok"])
++				eq(label+" published with retry-time anchor, unsaved ticks kept",
++					[s.state,s.world["round_index"],s.world["coins_uC"],s.world["devices"],s.world["first_aid_used"],s.world["bankrupt"],
++						s.world["wall_consumed_ms"],s.world["t"],s.world["researched"],s.world["fields"].map(func(f):return [f["enabled"],f["auto_maint"],f["paused"]])],
++					["ready",2,initial,[],0,0,wall,t_mem,w["researched"],fresh_fields])
++				s = reopen(s)
++				eq(label+" readback",[s.world["round_index"],s.world["wall_consumed_ms"],s.world["t"],s.world["devices"]],[2,wall,t_mem,[]])
++			else:
++				s = crash_reopen(s)
++				eq(label+" crash: old round recomputed from checkpoint",[s.state,s.world["round_index"],econ(s.world)],
++					[origin,1,econ(mref(w,8))])
++				ok(label+" crash: new round",s.new_round()["ok"])
++				eq(label+" crash: round from reopened memory",[s.state,s.world["round_index"],s.world["wall_consumed_ms"],s.world["devices"],s.world["first_aid_used"]],
++					["ready",2,wall,[],0])
++			rec["round_index"] = s.world["round_index"]
++			rec["anchor_after"] = s.world["wall_consumed_ms"]
++			records["V06"].append(rec)
++			s.shutdown()
++
++## ---- V07 (design R3): online / offline / report reconciliation ----
++## Explicit legal fixture (F02 enabled directly, not a natural activation): F01 base layout with G1
++## at L1 under a paid manual normal repair and a half-full S1; F02 bootstrap layout (content
++## reference-cases.json) with auto maintenance on and its G1 12 s before normal expiry; t starts
++## 20 s before the first phase boundary.
++func v07_world() -> Dictionary:
++	var w := base()
++	w["researched"].append_array(["T1-01","T2-00","T2-01"])
++	w["coins_uC"] = "1000000000000"
++	World.field_rec(w,"F02")["enabled"] = true
++	var boot: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Catalog.DEFAULT_DIR.path_join("reference-cases.json")))["bootstrap_other_fields"]
++	var g2 := 0
++	for b in boot["F02"]:
++		var id: int = w["next_device_id"]
++		var r := Commands.build(cat,w,"F02",b["kind"],int(b["anchor"][0]),int(b["anchor"][1]),int(b["rotation"]))
++		ok("V07 F02 build "+b["kind"],r["ok"],r["reasons"])
++		w = r["world"]
++		if b["kind"] == "G1": g2 = id
++	w = Commands.upgrade(cat,w,1,0)["world"]
++	var sid := place(w,"S1")
++	World.device(w,sid)["stock_mE"] = eco.rates(w["researched"])["kind"]["S1"][0]["cap"] / 2
++	w = Commands.field_switch(cat,w,"F02","auto_maint",true)["world"]
++	for t in range(1,eco.cycle_s):
++		if eco.phase_index(t) != eco.phase_index(t-1):
++			w["t"] = maxi(0,t-20)
++			break
++	World.device(w,g2)["life_ms"] = 12*Thermal.WEAR_MS
++	broke(w,1,w["t"])
++	var rp := Commands.repair(cat,w,1,"normal_expired")
++	ok("V07 manual normal repair fixture",rp["ok"],rp["reasons"])
++	w = rp["world"]
++	w["coins_uC"] = "1000000000"
++	return w
++
++## Plain model run with what it went through: phases, selling fields, repairs, auto starts, aid,
++## heat breaks, S1 stock and coins after every tick.
++func v07_trace(w: Dictionary, n: int) -> Dictionary:
++	var c: Dictionary = w.duplicate(true)
++	var op = Step.new()
++	var sid := 0
++	for d in c["devices"]:
++		if d["kind"] == "S1": sid = d["id"]
++	var tr := {"repairs":0,"auto":0,"aid":0,"heat_broken":0,"phases":[],"sale_fields":[],"stock":[],"coins":[]}
++	for i in n:
++		if c["bankrupt"] == 1: break
++		var ph: int = eco.phase_index(c["t"])
++		if ph not in tr["phases"]: tr["phases"].append(ph)
++		var r: Dictionary = op.step(cat,eco,c)
++		if not r["ok"]:
++			ok("V07 model tick",false,r["errors"])
++			break
++		tr["repairs"] += r["repaired"].size()
++		tr["auto"] += r["auto_repairs"].size()
++		tr["aid"] += r["first_aid"]
++		for e in r["expired"]:
++			if e["status"] == "heat_broken": tr["heat_broken"] += 1
++		for f in r["fields"]:
++			if f["out"]["income_uC"] > 0 and f["in"]["field"] not in tr["sale_fields"]: tr["sale_fields"].append(f["in"]["field"])
++		if sid != 0: tr["stock"].append(World.device(c,sid)["stock_mE"])
++		tr["coins"].append(World.coins_uC(c))
++	tr["sale_fields"].sort()
++	tr["world"] = c
++	return tr
++
++func v07_capture(ns) -> Dictionary:
++	return {"state":ns.state,"econ":econ(ns.world),"t":ns.world["t"],"anchor":ns.world["wall_consumed_ms"],
++		"report":ns.world["last_report"],"notices":ns.take_recoveries()}
++
++func v07_report(tr: Dictionary, w: Dictionary, from: int, ticks: int, dropped: int) -> Array:
++	var before: int = World.coins_uC(w) if from == 0 else tr["coins"][from-1]
++	return [ticks,dropped,tr["world"]["bankrupt"] if dropped > 0 else 0,Dec.fmt(tr["coins"][from+ticks-1]-before)]
++
++func v07_rep_cols(rep) -> Array:
++	return [rep["ticks"],rep["dropped_ticks"],rep["bankrupt"],rep["coins_uC"]] if rep is Dictionary else [rep]
++
++## Same fixture and inputs through four time paths (online 61 s; offline 61 s; online 20 s then a
++## 41 s in-session sleep; online 30 s, exit, reopen 31 s later), each == the plain model; reports
++## carry the offline part only. A refused C0 / last-batch commit leaves the report, t and notices
++## unadvanced, and retry or crash both end equal to the clean offline lane with one notice. A
++## two-batch job (3700 s) refused at its last batch keeps the first batch's sums without a report.
++## A bankruptcy inside catch-up stops at its event tick with dropped = target - t; reopen stays
++## stopped and writes nothing, starts no round.
++func reconcile_v07() -> void:
++	records["V07"] = []
++	var w := v07_world()
++	ok("V07 fixture legal",World.validate(cat,w).is_empty(),World.validate(cat,w))
++	var n := 61
++	var tr := v07_trace(w,n)
++	var t0: int = w["t"]
++	var a0: int = w["wall_consumed_ms"]
++	var stock: Array = tr["stock"]
++	ok("V07 fixture crosses a period",tr["phases"].size() >= 2,tr["phases"])
++	eq("V07 fixture sells in both fields",tr["sale_fields"],["F01","F02"])
++	ok("V07 fixture normal + auto maintenance",tr["auto"] >= 1 and tr["repairs"] >= 2,[tr["auto"],tr["repairs"]])
++	ok("V07 fixture storage moves",stock.min() != stock.max(),[stock.min(),stock.max()])
++	var want := econ(tr["world"])
++	records["V07"].append({"case":"V07 fixture","t0":t0,"phases":tr["phases"],"sale_fields":tr["sale_fields"],"repairs":tr["repairs"],
++		"auto_starts":tr["auto"],"stock_mE":stock,"coins_uC":tr["coins"],"model_econ_sha":want.sha256_text()})
++	var paths := {}
++	s = new_session(w,"v07-online")
++	idle(s,n)
++	paths["online"] = v07_capture(s)
++	s.shutdown()
++	s = new_session(w,"v07-offline",n*1000)
++	paths["offline"] = v07_capture(s)
++	s.shutdown()
++	s = new_session(w,"v07-sleep")
++	idle(s,20)
++	wall += 41000
++	mono += 41000000
++	s.frame()
++	while s.state == "recovering": s.frame()
++	paths["sleep"] = v07_capture(s)
++	s.shutdown()
++	s = new_session(w,"v07-reopen")
++	idle(s,30)
++	wall += 31000
++	s = reopen(s)
++	paths["reopen"] = v07_capture(s)
++	s.shutdown()
++	var segs := {"online":[0,0],"offline":[0,n],"sleep":[20,41],"reopen":[30,31]}
++	for p in paths:
++		var g: Dictionary = paths[p]
++		eq("V07 %s == model" % p,[g["state"],g["econ"],g["t"],g["anchor"]],["ready",want,t0+n,a0+n*1000])
++		if p != "online":
++			eq("V07 %s report covers the offline part" % p,v07_rep_cols(g["report"]),v07_report(tr,w,segs[p][0],segs[p][1],0))
++			eq("V07 %s one notice" % p,g["notices"],[[g["report"]]])
++		records["V07"].append({"case":"V07 path "+p,"t":g["t"],"anchor_ms":g["anchor"],"report":g["report"],"notices":g["notices"].size()})
++	var off: Dictionary = paths["offline"]
++	var rep: Dictionary = off["report"]
++	var rp0: int = Dec.parse(w["rp_uRP"])["v"]
++	eq("V07 offline report sums",[rep["credit_ms"],rep["trunc_ms"],rep["repairs"],rep["first_aid"],rep["heat_broken"],rep["rp_uRP"]],
++		[n*1000,0,tr["repairs"],tr["aid"],tr["heat_broken"],Dec.fmt(Dec.parse(tr["world"]["rp_uRP"])["v"]-rp0)])
++	for at in [1,2]:
++		for lane in ["retry","crash"]:
++			var label := "V07 report fault %s %s" % ["C0" if at == 1 else "last batch",lane]
++			s = new_session(w,"v07-rfault-%d-%s" % [at,lane],n*1000,null,{"at":at,"fault":{"write":true}})
++			eq(label+" halted, report/t/notices not advanced",[s.state,s.world["last_report"],s.world["t"],s.take_recoveries(),s.report_new],
++				["halted",w["last_report"],t0,[],false])
++			if at == 1:
++				eq(label+" C0 pending",[s.world["catchup"],s.pending["catchup"] != null],[null,true])
++			else:
++				eq(label+" job saved, last batch pending",[s.world["catchup"] != null,s.pending["catchup"],v07_rep_cols(s.pending["last_report"])],
++					[true,null,v07_rep_cols(rep)])
++			if lane == "retry":
++				ok(label+" retry",s.retry()["ok"])
++				# a retried C0 resumes the catch-up job; drive it like start() does
++				while s.state == "recovering": s.frame()
++			else: s = crash_reopen(s)
++			var g := v07_capture(s)
++			eq(label+" == clean offline",[g["state"],g["econ"],g["t"],g["anchor"],g["report"],g["notices"]],
++				[off["state"],off["econ"],off["t"],off["anchor"],off["report"],off["notices"]])
++			records["V07"].append({"case":label,"report":g["report"],"notices":g["notices"].size()})
++			s.shutdown()
++	var big := 3700
++	var tb_ := v07_trace(w,big)
++	s = new_session(w,"v07-two-batch",big*1000)
++	var two := v07_capture(s)
++	s.shutdown()
++	eq("V07 two batches == model",[two["state"],two["econ"],two["t"],v07_rep_cols(two["report"])],
++		["ready",econ(tb_["world"]),t0+big,v07_report(tb_,w,0,big,0)])
++	for lane in ["retry","crash"]:
++		var label: String = "V07 two-batch last batch refused "+lane
++		s = new_session(w,"v07-two-batch-"+lane,big*1000,null,{"at":3,"fault":{"write":true}})
++		eq(label+" first batch saved, no report",[s.state,s.world["t"],s.world["catchup"]["rep_ticks"],s.world["last_report"],s.take_recoveries()],
++			["halted",t0+Session.BATCH,Session.BATCH,w["last_report"],[]])
++		if lane == "retry": ok(label+" retry",s.retry()["ok"])
++		else: s = crash_reopen(s)
++		var g := v07_capture(s)
++		eq(label+" == clean two-batch",[g["state"],g["econ"],g["t"],g["report"],g["notices"]],[two["state"],two["econ"],two["t"],two["report"],two["notices"]])
++		records["V07"].append({"case":label,"report":g["report"]})
++		s.shutdown()
++	bankrupt_v07(n)
++
++## Aid already used, no money, G1 10 s before normal expiry, nothing else to sell: bankrupt at a
++## tick tb inside the window. Online and offline stop at tb (anchor a0 + tb s); the offline report
++## has ticks = tb - t0, dropped = target - tb. Reopen, later frames and an hour of wall time change
++## nothing: state, t, round, seq, report; no notice and no new round.
++func bankrupt_v07(n: int) -> void:
++	var w := base()
++	w["coins_uC"] = "0"
++	w["first_aid_used"] = 1
++	World.device(w,1)["life_ms"] = 10*Thermal.WEAR_MS
++	var tr := v07_trace(w,n)
++	var tb: int = tr["world"]["t"]
++	ok("V07 bankrupt fixture stops inside the window",tr["world"]["bankrupt"] == 1 and tb > 1 and tb < n,tb)
++	var a0: int = w["wall_consumed_ms"]
++	s = new_session(w,"v07-bankrupt-online")
++	idle(s,n)
++	var on := v07_capture(s)
++	s.shutdown()
++	s = new_session(w,"v07-bankrupt-offline",n*1000)
++	var off := v07_capture(s)
++	for p in [["online",on],["offline",off]]:
++		var g: Dictionary = p[1]
++		eq("V07 bankrupt %s stops at the event tick" % p[0],[g["state"],g["econ"],g["t"],g["anchor"]],
++			["bankrupt",econ(tr["world"]),tb,a0+tb*1000])
++	eq("V07 bankrupt offline report",v07_rep_cols(off["report"]),v07_report(tr,w,0,tb,n-tb))
++	eq("V07 bankrupt offline one notice",off["notices"],[[off["report"]]])
++	var seq0: int = s.store.seq_hw
++	wall += 3600000
++	s = reopen(s)
++	idle(s,5)
++	eq("V07 bankrupt reopen stays stopped, writes nothing",
++		[s.state,s.world["t"],s.world["round_index"],s.store.seq_hw,s.world["last_report"],s.take_recoveries(),s.world["wall_consumed_ms"]],
++		["bankrupt",tb,1,seq0,off["report"],[],a0+tb*1000])
++	records["V07"].append({"case":"V07 bankrupt inside catch-up","t_bankrupt":tb,"window":n,"online_t":on["t"],"report":off["report"],
++		"reopen_seq":s.store.seq_hw})
++	s.shutdown()
++
+ func tick_both(lanes: Array) -> void:
+ 	wall += 1000
+ 	mono += 1000000
+@@ -1590,6 +2017,9 @@ func run() -> void:
+ 	maintenance()
+ 	recovery()
+ 	sessions()
++	transactions_v06()
++	rounds_v06()
++	reconcile_v07()
+ 	cache_lifecycle()
+ 	forecast_equivalence()
+ 	await ui()
