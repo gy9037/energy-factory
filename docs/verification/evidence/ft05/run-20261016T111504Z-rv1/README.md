@@ -25,6 +25,10 @@
   - 没有产品 overlay。`operating_step.gd` 的 sha 为 `816f5430…`，wrapper 有断言。
   - 加上 3 个驱动 overlay 共 468 个文件，各自的 sha256 见 `fixed-input.json`。
   - 与 blayer 快照（`run-20261016T091913Z-blayer/fixed-input.json`）逐文件比对：只多出 `tests/formal/rv1_dense.gd`，无缺失、无差异（`same_as_blayer_snapshot.identical_except_rv1_driver=true`）。
+  - 快照不含 R-L1（94e6d44）。按 PM 清单第 2 项，本轮固定用 fa40e43。
+    - 94e6d44 相对 fa40e43 的产品改动只有一处：`session.gd` 的 `new_round()` 和 `retry()` 在新轮发布成功后各加一行 `operating.forecast_cache.clear()`。
+    - 本轮三个驱动都不调用 `new_round` 或 `retry`（grep 无匹配），所以计时路径不经过这两处改动。
+    - 本证据的提交 2699353 的说明写成了“fa40e43+94e6d44”，这是笔误，以本节为准。
 - **对照驱动（一字未改）：** 从 blayer `drivers/` 复制：
   - `ft05_equiv.gd`，sha `ff0baff2…`；
   - `ft05_ref_operating_step.gd`，sha `4ad09aeb…`。wrapper 断言它与 3dc7983 的原文件逐字节相同。
