@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-16",
+  "artifact": "FT05 design v2 documentation check only",
+  "status": "review; coordinator check pending; implementation frozen",
+  "implementation_sha": "3dc798364fef9456c7c55b8fafbb5ecc19fed844",
+  "model_session_registration": {
+    "model": "GPT-6.1-Sol xhigh",
+    "session": "term_0facade5-de10-4e10-928c-00c1d2e35a05",
+    "runtime_verified": false
+  },
+  "v1_design_sha256": "d4f0715a38f18f661a8c8cdf644200ff2dc4e86ded85dff81740ffe4780e7cfb",
+  "sources": [
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/FT05-recovery-design.md",
+      "sha256": "9f97bee57022e2592993f4fa561f4e4227daefb1b51b47bdca4cc420076cf111"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/FT-05.md",
+      "sha256": "33933fff921f8be375faa5ca8a6340cbc55449fd9b6c8da5acc9a2e071b45782"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-16-FT05-design-pm-check.md",
+      "sha256": "a94c10ecefa3ee8f895a4c1f310489376aceb621e1c21878f0ff147dd8a8a8c9"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-16-FT05-design-pm-check-inputs.json",
+      "sha256": "065f41d18cd9ddbc6dd556d5d56b94d97bf55f3139fcbf2bda4cdb44a871c5fc"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/tasks/F1-formal-playable.md",
+      "sha256": "e9425d3b07f8278034bf41658fbb818ecdf7e9315d18cfde8a5f6afbc925289e"
+    }
+  ],
+  "checks": {
+    "product_tests_content_assets_export_and_engine_helper_unchanged_from_implementation_sha": true,
+    "mapped_verification_ids": [
+      "F05-V01",
+      "F05-V02",
+      "F05-V03",
+      "F05-V04",
+      "F05-V05",
+      "F05-V06",
+      "F05-V07",
+      "F05-V08",
+      "F05-V09"
+    ],
+    "links": [
+      {
+        "document": "docs/FT05-recovery-design.md",
+        "target": "../../../research/2026-10-16-FT05-design-pm-check.md",
+        "exists_or_current_audit_target": true
+      },
+      {
+        "document": "docs/FT05-recovery-design.md",
+        "target": "../../../research/2026-10-16-FT05-design-pm-check-inputs.json",
+        "exists_or_current_audit_target": true
+      },
+      {
+        "document": "docs/FT05-recovery-design.md",
+        "target": "verification/FT-05.md",
+        "exists_or_current_audit_target": true
+      },
+      {
+        "document": "docs/verification/FT-05.md",
+        "target": "../FT05-recovery-design.md",
+        "exists_or_current_audit_target": true
+      },
+      {
+        "document": "docs/verification/FT-05.md",
+        "target": "../FT05-recovery-design.md",
+        "exists_or_current_audit_target": true
+      },
+      {
+        "document": "docs/verification/FT-05.md",
+        "target": "evidence/ft05/design-v2/design-v2-check.json",
+        "exists_or_current_audit_target": true
+      }
+    ]
+  },
+  "revision_summary": {
+    "R1": "hot cache still <=6q candidate ticks plus traversal/serialization; cold <=6q+1440; full frame costs measured separately",
+    "R2": "causal key/ignored fields/lifecycle, necessary pruning, entry-only positive cache and fixed-window bounds, reference/no-side-effect proof plan",
+    "R3": "V01..V09 delivery map and lawful dense cold/hot/raw worst latency plan; current runner not claimed complete",
+    "R4": "historical PID ownership corrected from current coordinator task; closed/quarantined recorded, no current live-state assertion"
+  },
+  "implementation_and_runner_changed": false,
+  "engine_or_game_started": false,
+  "runtime_tests_executed": false,
+  "live_process_check_executed": false,
+  "original_evidence_modified": false
+}
