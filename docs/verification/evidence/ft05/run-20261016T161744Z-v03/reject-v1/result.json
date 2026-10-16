@@ -1,0 +1,1325 @@
+{
+  "checks": 172,
+  "failures": 0,
+  "mode": "reject",
+  "pid": 33077,
+  "records": {
+    "reject": [
+      {
+        "case": "contrast: p4 payload in a formal envelope as world-6.json above M1",
+        "files_before": {
+          "world-3.json": "596cefbc200c995075aa74dcfe959df9be492b459085ee2650fa1c967cee7255",
+          "world-4.json": "4c12b8722f50b1691f9c5cb71f97ef2359aa9dc72acc2bab1c427bc5a5193668",
+          "world-5.json": "b9e0847931e1ca659e8d52ed186fc455301f8eb53002f9bb3b8f6526290e3476",
+          "world-6.json": "45aca146a0df9857c5188854df2cffcbc2416d0c33be9dc5d45e36b8c3523f32"
+        },
+        "open1": {
+          "files_after": {
+            "world-5.json": "b9e0847931e1ca659e8d52ed186fc455301f8eb53002f9bb3b8f6526290e3476",
+            "world-6.json": "45aca146a0df9857c5188854df2cffcbc2416d0c33be9dc5d45e36b8c3523f32",
+            "world-7.json": "5ba4bb43f72be6f73cb0d6800f6d39da4a8ca19c2a370d92edc8b390ec2073f8"
+          },
+          "message": "已加载存档",
+          "notes": [
+            "world-6.json 是旧 demo 存档，正式测试版不读取（未改动）"
+          ],
+          "notice": "world-6.json 是旧 demo 存档，正式测试版不读取（未改动）",
+          "state": "ready"
+        },
+        "open2": {
+          "files_after": {
+            "world-5.json": "b9e0847931e1ca659e8d52ed186fc455301f8eb53002f9bb3b8f6526290e3476",
+            "world-6.json": "45aca146a0df9857c5188854df2cffcbc2416d0c33be9dc5d45e36b8c3523f32",
+            "world-7.json": "5ba4bb43f72be6f73cb0d6800f6d39da4a8ca19c2a370d92edc8b390ec2073f8"
+          },
+          "message": "已加载存档",
+          "notes": [
+            "world-6.json 是旧 demo 存档，正式测试版不读取（未改动）"
+          ],
+          "notice": "world-6.json 是旧 demo 存档，正式测试版不读取（未改动）",
+          "state": "ready"
+        }
+      },
+      {
+        "case": "contrast: p4 envelope plus top-level format as world-1.json",
+        "files_before": {
+          "world-1.json": "539eaee509901caaeed8486b5a2c0c4d2151ea785b369b0fa27a284b0052eff4"
+        },
+        "open1": {
+          "files_after": {
+            "world-1.json": "539eaee509901caaeed8486b5a2c0c4d2151ea785b369b0fa27a284b0052eff4",
+            "world-2.json": "648e7df12e9909d0554b01761b8511a87d2320fc0fb4b1a9c239806a59b8c263"
+          },
+          "message": "新档已创建",
+          "notes": [
+            "world-1.json 是旧 demo 存档，正式测试版不读取（未改动）"
+          ],
+          "notice": "world-1.json 是旧 demo 存档，正式测试版不读取（未改动）",
+          "state": "ready"
+        },
+        "open2": {
+          "files_after": {
+            "world-1.json": "539eaee509901caaeed8486b5a2c0c4d2151ea785b369b0fa27a284b0052eff4",
+            "world-2.json": "648e7df12e9909d0554b01761b8511a87d2320fc0fb4b1a9c239806a59b8c263"
+          },
+          "message": "已加载存档",
+          "notes": [
+            "world-1.json 是旧 demo 存档，正式测试版不读取（未改动）"
+          ],
+          "notice": "world-1.json 是旧 demo 存档，正式测试版不读取（未改动）",
+          "state": "ready"
+        }
+      },
+      {
+        "case": "future schema 2 as world-6.json above M1",
+        "files_before": {
+          "world-3.json": "596cefbc200c995075aa74dcfe959df9be492b459085ee2650fa1c967cee7255",
+          "world-4.json": "4c12b8722f50b1691f9c5cb71f97ef2359aa9dc72acc2bab1c427bc5a5193668",
+          "world-5.json": "b9e0847931e1ca659e8d52ed186fc455301f8eb53002f9bb3b8f6526290e3476",
+          "world-6.json": "9dee8b4ab54a19cd46f79245538fe5f680bb6b4d9db1adffef9d9209a4c03343"
+        },
+        "open1": {
+          "message": "存档来自更新版本，原文件已保留",
+          "notes": [
+            "world-6.json：存档来自更新版本（schema 2），原文件已保留"
+          ],
+          "notice": "world-6.json：存档来自更新版本（schema 2），原文件已保留",
+          "refusals": [
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "NOTHING_TO_RETRY"
+              }
+            ]
+          ],
+          "state": "blocked"
+        },
+        "open2": {
+          "message": "存档来自更新版本，原文件已保留",
+          "notes": [
+            "world-6.json：存档来自更新版本（schema 2），原文件已保留"
+          ],
+          "notice": "world-6.json：存档来自更新版本（schema 2），原文件已保留",
+          "refusals": [
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "NOTHING_TO_RETRY"
+              }
+            ]
+          ],
+          "state": "blocked"
+        }
+      },
+      {
+        "case": "future schema 2 alone",
+        "files_before": {
+          "world-6.json": "9dee8b4ab54a19cd46f79245538fe5f680bb6b4d9db1adffef9d9209a4c03343"
+        },
+        "open1": {
+          "message": "存档来自更新版本，原文件已保留",
+          "notes": [
+            "world-6.json：存档来自更新版本（schema 2），原文件已保留"
+          ],
+          "notice": "world-6.json：存档来自更新版本（schema 2），原文件已保留",
+          "refusals": [
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "NOTHING_TO_RETRY"
+              }
+            ]
+          ],
+          "state": "blocked"
+        },
+        "open2": {
+          "message": "存档来自更新版本，原文件已保留",
+          "notes": [
+            "world-6.json：存档来自更新版本（schema 2），原文件已保留"
+          ],
+          "notice": "world-6.json：存档来自更新版本（schema 2），原文件已保留",
+          "refusals": [
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "NOTHING_TO_RETRY"
+              }
+            ]
+          ],
+          "state": "blocked"
+        }
+      },
+      {
+        "case": "rules formal-f1-rules-2 as world-6.json above M1",
+        "files_before": {
+          "world-3.json": "596cefbc200c995075aa74dcfe959df9be492b459085ee2650fa1c967cee7255",
+          "world-4.json": "4c12b8722f50b1691f9c5cb71f97ef2359aa9dc72acc2bab1c427bc5a5193668",
+          "world-5.json": "b9e0847931e1ca659e8d52ed186fc455301f8eb53002f9bb3b8f6526290e3476",
+          "world-6.json": "f30399f00ec1892c2bd07ba5f8ea5968891a66736db584d93985c3439db5be78"
+        },
+        "open1": {
+          "message": "存档的规则或内容版本不符，原文件已保留",
+          "notes": [
+            "world-6.json：规则或内容版本不符，原文件已保留"
+          ],
+          "notice": "world-6.json：规则或内容版本不符，原文件已保留",
+          "refusals": [
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "NOTHING_TO_RETRY"
+              }
+            ]
+          ],
+          "state": "blocked"
+        },
+        "open2": {
+          "message": "存档的规则或内容版本不符，原文件已保留",
+          "notes": [
+            "world-6.json：规则或内容版本不符，原文件已保留"
+          ],
+          "notice": "world-6.json：规则或内容版本不符，原文件已保留",
+          "refusals": [
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "NOTHING_TO_RETRY"
+              }
+            ]
+          ],
+          "state": "blocked"
+        }
+      },
+      {
+        "case": "content formal-f1-content-1.0.1 as world-6.json above M1",
+        "files_before": {
+          "world-3.json": "596cefbc200c995075aa74dcfe959df9be492b459085ee2650fa1c967cee7255",
+          "world-4.json": "4c12b8722f50b1691f9c5cb71f97ef2359aa9dc72acc2bab1c427bc5a5193668",
+          "world-5.json": "b9e0847931e1ca659e8d52ed186fc455301f8eb53002f9bb3b8f6526290e3476",
+          "world-6.json": "026dc24b248ba15579df09c6a21859d743dbf364336f1ac34452be6380602073"
+        },
+        "open1": {
+          "message": "存档的规则或内容版本不符，原文件已保留",
+          "notes": [
+            "world-6.json：规则或内容版本不符，原文件已保留"
+          ],
+          "notice": "world-6.json：规则或内容版本不符，原文件已保留",
+          "refusals": [
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "NOTHING_TO_RETRY"
+              }
+            ]
+          ],
+          "state": "blocked"
+        },
+        "open2": {
+          "message": "存档的规则或内容版本不符，原文件已保留",
+          "notes": [
+            "world-6.json：规则或内容版本不符，原文件已保留"
+          ],
+          "notice": "world-6.json：规则或内容版本不符，原文件已保留",
+          "refusals": [
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "NOTHING_TO_RETRY"
+              }
+            ]
+          ],
+          "state": "blocked"
+        }
+      },
+      {
+        "case": "catalog_sha256 zeros as world-6.json above M1",
+        "files_before": {
+          "world-3.json": "596cefbc200c995075aa74dcfe959df9be492b459085ee2650fa1c967cee7255",
+          "world-4.json": "4c12b8722f50b1691f9c5cb71f97ef2359aa9dc72acc2bab1c427bc5a5193668",
+          "world-5.json": "b9e0847931e1ca659e8d52ed186fc455301f8eb53002f9bb3b8f6526290e3476",
+          "world-6.json": "f5a6741ce51db77c9decd8ac918cbd7474f81e5145f94c6d4405adccceb5b05a"
+        },
+        "open1": {
+          "message": "存档的规则或内容版本不符，原文件已保留",
+          "notes": [
+            "world-6.json：规则或内容版本不符，原文件已保留"
+          ],
+          "notice": "world-6.json：规则或内容版本不符，原文件已保留",
+          "refusals": [
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "NOTHING_TO_RETRY"
+              }
+            ]
+          ],
+          "state": "blocked"
+        },
+        "open2": {
+          "message": "存档的规则或内容版本不符，原文件已保留",
+          "notes": [
+            "world-6.json：规则或内容版本不符，原文件已保留"
+          ],
+          "notice": "world-6.json：规则或内容版本不符，原文件已保留",
+          "refusals": [
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "NOTHING_TO_RETRY"
+              }
+            ]
+          ],
+          "state": "blocked"
+        }
+      },
+      {
+        "case": "rules formal-f1-rules-2 alone",
+        "files_before": {
+          "world-6.json": "f30399f00ec1892c2bd07ba5f8ea5968891a66736db584d93985c3439db5be78"
+        },
+        "open1": {
+          "message": "存档的规则或内容版本不符，原文件已保留",
+          "notes": [
+            "world-6.json：规则或内容版本不符，原文件已保留"
+          ],
+          "notice": "world-6.json：规则或内容版本不符，原文件已保留",
+          "refusals": [
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "NOTHING_TO_RETRY"
+              }
+            ]
+          ],
+          "state": "blocked"
+        },
+        "open2": {
+          "message": "存档的规则或内容版本不符，原文件已保留",
+          "notes": [
+            "world-6.json：规则或内容版本不符，原文件已保留"
+          ],
+          "notice": "world-6.json：规则或内容版本不符，原文件已保留",
+          "refusals": [
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "READ_ONLY"
+              }
+            ],
+            [
+              {
+                "arg": null,
+                "code": "NOTHING_TO_RETRY"
+              }
+            ]
+          ],
+          "state": "blocked"
+        }
+      }
+    ]
+  },
+  "results": [
+    {
+      "detail": "",
+      "name": "V03 demo input p4 hash equals the manifest",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 contrast rewrap classified demo",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 contrast top classified demo",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 variant future: '\"seq\":5,' occurs once",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 variant future: '\"schema\":1,' occurs once",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 variant rules: '\"seq\":5,' occurs once",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 variant rules: '\"rules\":\"formal-f1-rules-1\"' occurs once",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 variant content: '\"seq\":5,' occurs once",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 variant content: '\"content\":\"formal-f1-content-1.0.0\"' occurs once",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 variant catalog: '\"seq\":5,' occurs once",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 variant catalog: '\"catalog_sha256\":\"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\"' occurs once",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 variant future classified future",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 variant rules classified mismatch",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 variant content classified mismatch",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 variant catalog classified mismatch",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-01: copy of world-3.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-01: copy of world-4.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-01: copy of world-5.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 1): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 1): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 1): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 1): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 1): the M1 world-5 is loaded unchanged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 1): a command above the demo commits",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 1): generations after exit (seq window keeps 5 and 7)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 1): demo bytes and M1 world-5 unchanged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 2): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 2): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 2): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 2): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 2): the M1 world-5 is loaded unchanged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 2): generations after exit (seq window keeps 5 and 7)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 payload in a formal envelope as world-6.json above M1 (open 2): demo bytes and M1 world-5 unchanged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 1): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 1): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 1): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 1): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 1): new formal save beside the untouched demo",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 1): world-1.json unchanged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 1): files after exit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 1): no quarantine",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 2): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 2): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 2): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 2): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 2): new formal save beside the untouched demo",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 2): world-1.json unchanged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 2): files after exit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject contrast: p4 envelope plus top-level format as world-1.json (open 2): no quarantine",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-03: copy of world-3.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-03: copy of world-4.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-03: copy of world-5.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 1): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 1): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 1): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 1): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 1): blocked view shows the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 1): build / new round / retry refused",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 1): time does not run, memory empty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 1): nothing written while open (lock aside)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 1): after exit every file byte-identical, no quarantine, no new generation, no lock",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 2): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 2): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 2): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 2): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 2): blocked view shows the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 2): build / new round / retry refused",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 2): time does not run, memory empty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 2): nothing written while open (lock aside)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 as world-6.json above M1 (open 2): after exit every file byte-identical, no quarantine, no new generation, no lock",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 1): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 1): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 1): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 1): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 1): blocked view shows the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 1): build / new round / retry refused",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 1): time does not run, memory empty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 1): nothing written while open (lock aside)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 1): after exit every file byte-identical, no quarantine, no new generation, no lock",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 2): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 2): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 2): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 2): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 2): blocked view shows the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 2): build / new round / retry refused",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 2): time does not run, memory empty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 2): nothing written while open (lock aside)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject future schema 2 alone (open 2): after exit every file byte-identical, no quarantine, no new generation, no lock",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-05: copy of world-3.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-05: copy of world-4.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-05: copy of world-5.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 1): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 1): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 1): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 1): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 1): blocked view shows the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 1): build / new round / retry refused",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 1): time does not run, memory empty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 1): nothing written while open (lock aside)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 1): after exit every file byte-identical, no quarantine, no new generation, no lock",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 2): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 2): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 2): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 2): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 2): blocked view shows the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 2): build / new round / retry refused",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 2): time does not run, memory empty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 2): nothing written while open (lock aside)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 as world-6.json above M1 (open 2): after exit every file byte-identical, no quarantine, no new generation, no lock",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-06: copy of world-3.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-06: copy of world-4.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-06: copy of world-5.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 1): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 1): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 1): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 1): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 1): blocked view shows the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 1): build / new round / retry refused",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 1): time does not run, memory empty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 1): nothing written while open (lock aside)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 1): after exit every file byte-identical, no quarantine, no new generation, no lock",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 2): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 2): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 2): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 2): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 2): blocked view shows the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 2): build / new round / retry refused",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 2): time does not run, memory empty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 2): nothing written while open (lock aside)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject content formal-f1-content-1.0.1 as world-6.json above M1 (open 2): after exit every file byte-identical, no quarantine, no new generation, no lock",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-07: copy of world-3.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-07: copy of world-4.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject-07: copy of world-5.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 1): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 1): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 1): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 1): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 1): blocked view shows the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 1): build / new round / retry refused",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 1): time does not run, memory empty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 1): nothing written while open (lock aside)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 1): after exit every file byte-identical, no quarantine, no new generation, no lock",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 2): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 2): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 2): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 2): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 2): blocked view shows the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 2): build / new round / retry refused",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 2): time does not run, memory empty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 2): nothing written while open (lock aside)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject catalog_sha256 zeros as world-6.json above M1 (open 2): after exit every file byte-identical, no quarantine, no new generation, no lock",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 1): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 1): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 1): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 1): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 1): blocked view shows the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 1): build / new round / retry refused",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 1): time does not run, memory empty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 1): nothing written while open (lock aside)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 1): after exit every file byte-identical, no quarantine, no new generation, no lock",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 2): state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 2): message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 2): note names the file and the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 2): note shown in the main scene",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 2): blocked view shows the reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 2): build / new round / retry refused",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 2): time does not run, memory empty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 2): nothing written while open (lock aside)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject rules formal-f1-rules-2 alone (open 2): after exit every file byte-identical, no quarantine, no new generation, no lock",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject: input world-3.json still equals the M1 archive hash",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject: input world-4.json still equals the M1 archive hash",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 reject: input world-5.json still equals the M1 archive hash",
+      "ok": true
+    }
+  ],
+  "runner": "ft05_v03_runner.gd",
+  "timing": {
+    "elapsed_us": 492275
+  }
+}

@@ -1,0 +1,65 @@
+--- ft05_v03_runner-under-test-v1.gd	2026-10-17 00:19:39
++++ ft05_v03_runner-under-test-v2.gd	2026-10-17 00:20:25
+@@ -110,7 +110,7 @@
+ func m1_path(n: String) -> String: return inputs.path_join("m1").path_join(n)
+ 
+ ## Copies archived M1 generations into a fresh scratch directory, each copy hash-checked.
+-func seed(name_: String, files: Array) -> String:
++func seed_dir(name_: String, files: Array) -> String:
+ 	var d := scratch.path_join(name_)
+ 	DirAccess.make_dir_recursive_absolute(d)
+ 	for n in files:
+@@ -199,7 +199,7 @@
+ 	var a5: int = w5["wall_consumed_ms"]
+ 
+ 	# M1 crashed before world-5: the FT05 build finishes the persisted job 2 of world-4.
+-	var d := seed("resume-job2",["world-3.json","world-4.json"])
++	var d := seed_dir("resume-job2",["world-3.json","world-4.json"])
+ 	wall = a5
+ 	mono = 1000000
+ 	var s = session_at(d)
+@@ -212,7 +212,7 @@
+ 	records["resume_job2"] = {"files":tree(d),"report":s.world["last_report"]}
+ 
+ 	# Real wall clock: the archived anchor is far behind now, so C0 credits the 8 h cap and truncates.
+-	d = seed("real-clock",M1_ALL)
++	d = seed_dir("real-clock",M1_ALL)
+ 	var t0 := Store._now_ms()
+ 	var rs = Session.new()
+ 	rs.start(PackedStringArray(["--verification-dir="+d]))
+@@ -241,7 +241,7 @@
+ 	rs.shutdown()
+ 
+ 	# The M1 world in the main scene: research, upgrade, run to expiry, repair, pause, gate, exit.
+-	d = seed("m1-play",M1_ALL)
++	d = seed_dir("m1-play",M1_ALL)
+ 	wall = a5
+ 	mono = 1000000
+ 	mount(d)
+@@ -303,7 +303,7 @@
+ 	var t_rep: int = s.world["t"]
+ 	m.panel.repair_btn.pressed.emit()
+ 	g = World.device(s.world,1)
+-	var fee := cat.repair_fee_C("G1",1,false)
++	var fee: int = cat.repair_fee_C("G1",1,false)
+ 	eq("V03 play: L1 normal repair paid once",[g["repair"],coins-World.coins_uC(s.world)],
+ 		[{"kind":"normal","end_t":t_rep+cat.repair_duration_s("G1",false),"paid_C":fee},fee*Dec.UC_PER_C])
+ 	sh = Commands.repair(cat,sh,1,"normal_expired")["world"]
+@@ -447,7 +447,7 @@
+ 	for c in cases:
+ 		i += 1
+ 		var tag: String = c[0]
+-		var d := seed("reject-%02d" % i,M1_ALL if c[1] else [])
++		var d := seed_dir("reject-%02d" % i,M1_ALL if c[1] else [])
+ 		for nm in c[2]: put(d.path_join(nm),c[2][nm])
+ 		var before := tree(d)
+ 		var row := {"case":tag,"files_before":before}
+@@ -536,7 +536,7 @@
+ 		var tag: String = c[0]
+ 		var fname: String = c[2]
+ 		var listed := fname.begins_with("world-")
+-		var d := seed("demo-%02d" % i,M1_ALL if c[1] else [])
++		var d := seed_dir("demo-%02d" % i,M1_ALL if c[1] else [])
+ 		put(d.path_join(fname),demo[c[3]])
+ 		var before := tree(d)
+ 		wall = a5

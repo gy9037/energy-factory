@@ -1,0 +1,11 @@
+--- ft05_v03_runner-under-test-v2.gd	2026-10-17 00:20:25
++++ ft05_v03_runner-under-test-v3.gd	2026-10-17 00:23:12
+@@ -353,7 +353,7 @@
+ 	var p = JSON.parse_string(FileAccess.get_file_as_string(prev))
+ 	ok("V03 reopen: previous process result readable",typeof(p) == TYPE_DICTIONARY)
+ 	if typeof(p) != TYPE_DICTIONARY: return
+-	eq("V03 reopen: previous load process had no failures",[p["mode"],p["failures"]],["load",0])
++	eq("V03 reopen: previous load process had no failures",[p["mode"],int(p["failures"])],["load",0])
+ 	var f: Dictionary = p["records"]["final"]
+ 	var d: String = f["dir"]
+ 	ok("V03 reopen: different PID",OS.get_process_id() != int(f["pid"]),[OS.get_process_id(),f["pid"]])
