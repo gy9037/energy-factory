@@ -1,0 +1,1063 @@
+{
+  "checks": 176,
+  "elapsed_ms": 12677,
+  "failures": 0,
+  "results": [
+    {
+      "case": "S-01 online",
+      "detail": "",
+      "name": "opened online",
+      "ok": true
+    },
+    {
+      "case": "S-01 online",
+      "detail": "",
+      "name": "40 frames -> t 40",
+      "ok": true
+    },
+    {
+      "case": "S-01 online",
+      "detail": "",
+      "name": "online econ == 40 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-01 online",
+      "detail": "",
+      "name": "anchor += 1000 per tick",
+      "ok": true
+    },
+    {
+      "case": "S-01 online",
+      "detail": "",
+      "name": "disk t values (save every 15)",
+      "ok": true
+    },
+    {
+      "case": "S-01 online",
+      "detail": "",
+      "name": "memory leads disk by <= 14",
+      "ok": true
+    },
+    {
+      "case": "S-01 online",
+      "detail": "",
+      "name": "seq after 2 save points",
+      "ok": true
+    },
+    {
+      "case": "S-01 online",
+      "detail": "",
+      "name": "no catch-up job online",
+      "ok": true
+    },
+    {
+      "case": "S-01 online",
+      "detail": "",
+      "name": "exit save t",
+      "ok": true
+    },
+    {
+      "case": "S-01 online",
+      "detail": "",
+      "name": "exit save econ == memory",
+      "ok": true
+    },
+    {
+      "case": "S-01 online",
+      "detail": "",
+      "name": "exit save anchor",
+      "ok": true
+    },
+    {
+      "case": "S-02 catch-up",
+      "detail": "",
+      "name": "online after catch-up",
+      "ok": true
+    },
+    {
+      "case": "S-02 catch-up",
+      "detail": "",
+      "name": "t 7200",
+      "ok": true
+    },
+    {
+      "case": "S-02 catch-up",
+      "detail": "",
+      "name": "catch-up econ == 7200 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-02 catch-up",
+      "detail": "",
+      "name": "anchor = A0 + 7200 s (500 ms left)",
+      "ok": true
+    },
+    {
+      "case": "S-02 catch-up",
+      "detail": "",
+      "name": "job closed",
+      "ok": true
+    },
+    {
+      "case": "S-02 catch-up",
+      "detail": "",
+      "name": "next_job",
+      "ok": true
+    },
+    {
+      "case": "S-02 catch-up",
+      "detail": "",
+      "name": "gens: seed, C0, 2 batches",
+      "ok": true
+    },
+    {
+      "case": "S-02 catch-up",
+      "detail": "",
+      "name": "report job / ticks / credit / trunc",
+      "ok": true
+    },
+    {
+      "case": "S-02 catch-up",
+      "detail": "",
+      "name": "report coins = net change",
+      "ok": true
+    },
+    {
+      "case": "S-02 catch-up",
+      "detail": "",
+      "name": "report rp = net change",
+      "ok": true
+    },
+    {
+      "case": "S-02 catch-up",
+      "detail": "",
+      "name": "report flagged new",
+      "ok": true
+    },
+    {
+      "case": "S-02 catch-up",
+      "detail": "",
+      "name": "disk == memory",
+      "ok": true
+    },
+    {
+      "case": "S-02 catch-up",
+      "detail": "",
+      "name": "batch 1 commit at t 3600 with open job",
+      "ok": true
+    },
+    {
+      "case": "S-02 catch-up",
+      "detail": "",
+      "name": "batch 1 econ == 3600 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-02 rem_ms",
+      "detail": "",
+      "name": "1999 ms -> 1 tick",
+      "ok": true
+    },
+    {
+      "case": "S-02 rem_ms",
+      "detail": "",
+      "name": "anchor + 1000 only",
+      "ok": true
+    },
+    {
+      "case": "S-02 rem_ms",
+      "detail": "",
+      "name": "+1 ms -> 2 ticks total",
+      "ok": true
+    },
+    {
+      "case": "S-02 rem_ms",
+      "detail": "",
+      "name": "2 ticks econ",
+      "ok": true
+    },
+    {
+      "case": "S-02 rem_ms",
+      "detail": "",
+      "name": "two jobs",
+      "ok": true
+    },
+    {
+      "case": "S-02 cap",
+      "detail": "",
+      "name": "cap is 8 h",
+      "ok": true
+    },
+    {
+      "case": "S-02 cap",
+      "detail": "",
+      "name": "t = cap",
+      "ok": true
+    },
+    {
+      "case": "S-02 cap",
+      "detail": "",
+      "name": "report credit / trunc",
+      "ok": true
+    },
+    {
+      "case": "S-02 cap",
+      "detail": "",
+      "name": "anchor = now (trunc skipped)",
+      "ok": true
+    },
+    {
+      "case": "S-02 cap",
+      "detail": "",
+      "name": "gens: seed, C0, 8 batches",
+      "ok": true
+    },
+    {
+      "case": "S-02 cap",
+      "detail": "",
+      "name": "cap econ == plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-03 online kill",
+      "detail": "",
+      "name": "memory 20, disk 15",
+      "ok": true
+    },
+    {
+      "case": "S-03 online kill",
+      "detail": "",
+      "name": "reopen recomputes to t 20",
+      "ok": true
+    },
+    {
+      "case": "S-03 online kill",
+      "detail": "",
+      "name": "kill econ == 20 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-03 online kill",
+      "detail": "",
+      "name": "by a 5-tick job",
+      "ok": true
+    },
+    {
+      "case": "S-03 sliced job",
+      "detail": "",
+      "name": "recovering after C0",
+      "ok": true
+    },
+    {
+      "case": "S-03 sliced job",
+      "detail": "",
+      "name": "C0 on disk: job target 4000, t 0",
+      "ok": true
+    },
+    {
+      "case": "S-03 sliced job",
+      "detail": "",
+      "name": "progress after one frame",
+      "ok": true
+    },
+    {
+      "case": "S-03 sliced job",
+      "detail": "",
+      "name": "build refused while recovering",
+      "ok": true
+    },
+    {
+      "case": "S-03 sliced job",
+      "detail": "",
+      "name": "research refused while recovering",
+      "ok": true
+    },
+    {
+      "case": "S-03 sliced job",
+      "detail": "",
+      "name": "memory unchanged inside a batch",
+      "ok": true
+    },
+    {
+      "case": "S-03 sliced job",
+      "detail": "",
+      "name": "job 1 kept its target after the crash",
+      "ok": true
+    },
+    {
+      "case": "S-03 sliced job",
+      "detail": "",
+      "name": "job 2 for the later gap",
+      "ok": true
+    },
+    {
+      "case": "S-03 sliced job",
+      "detail": "",
+      "name": "crash mid-job econ == 7600 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-04 online save point",
+      "detail": "",
+      "name": "halted at the save point",
+      "ok": true
+    },
+    {
+      "case": "S-04 online save point",
+      "detail": "",
+      "name": "memory stays at t 14",
+      "ok": true
+    },
+    {
+      "case": "S-04 online save point",
+      "detail": "",
+      "name": "frozen candidate t 15",
+      "ok": true
+    },
+    {
+      "case": "S-04 online save point",
+      "detail": "",
+      "name": "command refused",
+      "ok": true
+    },
+    {
+      "case": "S-04 online save point",
+      "detail": "",
+      "name": "no ticks while halted",
+      "ok": true
+    },
+    {
+      "case": "S-04 online save point",
+      "detail": "",
+      "name": "retry ok",
+      "ok": true
+    },
+    {
+      "case": "S-04 online save point",
+      "detail": "",
+      "name": "retried payload unchanged",
+      "ok": true
+    },
+    {
+      "case": "S-04 online save point",
+      "detail": "",
+      "name": "then 10 s caught up: t 25",
+      "ok": true
+    },
+    {
+      "case": "S-04 online save point",
+      "detail": "",
+      "name": "no double income: econ == 25 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-04 online save point",
+      "detail": "",
+      "name": "retry again refused",
+      "ok": true
+    },
+    {
+      "case": "S-04 batch",
+      "detail": "",
+      "name": "halted at the batch commit",
+      "ok": true
+    },
+    {
+      "case": "S-04 batch",
+      "detail": "",
+      "name": "memory at C0 (t 0, job open)",
+      "ok": true
+    },
+    {
+      "case": "S-04 batch",
+      "detail": "",
+      "name": "frozen batch t 100 with report",
+      "ok": true
+    },
+    {
+      "case": "S-04 batch",
+      "detail": "",
+      "name": "retry ok",
+      "ok": true
+    },
+    {
+      "case": "S-04 batch",
+      "detail": "",
+      "name": "online at t 100",
+      "ok": true
+    },
+    {
+      "case": "S-04 batch",
+      "detail": "",
+      "name": "retried batch payload unchanged",
+      "ok": true
+    },
+    {
+      "case": "S-04 batch",
+      "detail": "",
+      "name": "no double income",
+      "ok": true
+    },
+    {
+      "case": "S-04 batch",
+      "detail": "",
+      "name": "report ticks once",
+      "ok": true
+    },
+    {
+      "case": "S-04 batch fault then crash",
+      "detail": "",
+      "name": "reopen finishes the job from C0",
+      "ok": true
+    },
+    {
+      "case": "S-04 batch fault then crash",
+      "detail": "",
+      "name": "crash econ == 100 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-04 command",
+      "detail": "",
+      "name": "command save failure",
+      "ok": true
+    },
+    {
+      "case": "S-04 command",
+      "detail": "",
+      "name": "memory without the device",
+      "ok": true
+    },
+    {
+      "case": "S-04 command",
+      "detail": "",
+      "name": "candidate has it",
+      "ok": true
+    },
+    {
+      "case": "S-04 command",
+      "detail": "",
+      "name": "retry publishes the build once",
+      "ok": true
+    },
+    {
+      "case": "S-04 command",
+      "detail": "",
+      "name": "paid once",
+      "ok": true
+    },
+    {
+      "case": "S-08 expiry event",
+      "detail": "",
+      "name": "expiry world valid",
+      "ok": true
+    },
+    {
+      "case": "S-08 expiry event",
+      "detail": "",
+      "name": "t 2: G1 ok, life 1 s, nothing saved",
+      "ok": true
+    },
+    {
+      "case": "S-08 expiry event",
+      "detail": "",
+      "name": "t 3: expired at k 2, saved at once",
+      "ok": true
+    },
+    {
+      "case": "S-08 expiry event",
+      "detail": "",
+      "name": "saved econ, memory econ == 3 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-08 expiry event",
+      "detail": "",
+      "name": "t 17: no save yet (15 counted from the event save)",
+      "ok": true
+    },
+    {
+      "case": "S-08 expiry event",
+      "detail": "",
+      "name": "t 18: periodic save",
+      "ok": true
+    },
+    {
+      "case": "S-08 repair event",
+      "detail": "",
+      "name": "repair world valid",
+      "ok": true
+    },
+    {
+      "case": "S-08 repair event",
+      "detail": "",
+      "name": "t 3: repair pending, nothing saved",
+      "ok": true
+    },
+    {
+      "case": "S-08 repair event",
+      "detail": "",
+      "name": "t 4: repair finished at k 3, saved at once",
+      "ok": true
+    },
+    {
+      "case": "S-08 repair event",
+      "detail": "",
+      "name": "saved econ, memory econ == 4 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-08 repair event save fault",
+      "detail": "",
+      "name": "halted at the event save point",
+      "ok": true
+    },
+    {
+      "case": "S-08 repair event save fault",
+      "detail": "",
+      "name": "memory keeps t 3: repair not shown as finished",
+      "ok": true
+    },
+    {
+      "case": "S-08 repair event save fault",
+      "detail": "",
+      "name": "frozen candidate t 4 with the repair finished",
+      "ok": true
+    },
+    {
+      "case": "S-08 repair event save fault",
+      "detail": "",
+      "name": "no ticks while halted",
+      "ok": true
+    },
+    {
+      "case": "S-08 repair event save fault",
+      "detail": "",
+      "name": "retry ok",
+      "ok": true
+    },
+    {
+      "case": "S-08 repair event save fault",
+      "detail": "",
+      "name": "retried payload unchanged",
+      "ok": true
+    },
+    {
+      "case": "S-08 repair event save fault",
+      "detail": "",
+      "name": "then 5 s caught up: t 9",
+      "ok": true
+    },
+    {
+      "case": "S-08 repair event save fault",
+      "detail": "",
+      "name": "repair finished once: econ == 9 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-08 repair event save fault then crash",
+      "detail": "",
+      "name": "reopen catches up from the seed: t 4, repaired",
+      "ok": true
+    },
+    {
+      "case": "S-08 repair event save fault then crash",
+      "detail": "",
+      "name": "crash econ == 4 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice normal",
+      "detail": "",
+      "name": "not raised at open (C0, job open)",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice normal",
+      "detail": "",
+      "name": "raised once, with the committed last batch",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice normal",
+      "detail": "",
+      "name": "report of job 1: 100 ticks",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice normal",
+      "detail": "",
+      "name": "20 s online (save point at t 115): not raised again",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice last batch fault, retry",
+      "detail": "",
+      "name": "halted at the last batch commit, not raised",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice last batch fault, retry",
+      "detail": "",
+      "name": "memory at C0, no uncommitted report shown",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice last batch fault, retry",
+      "detail": "",
+      "name": "frozen last batch: t 100, job closed, report 100 ticks",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice last batch fault, retry",
+      "detail": "",
+      "name": "not raised while halted",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice last batch fault, retry",
+      "detail": "",
+      "name": "retry ok",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice last batch fault, retry",
+      "detail": "",
+      "name": "retried payload unchanged",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice last batch fault, retry",
+      "detail": "",
+      "name": "ready at t 100 with the committed report",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice last batch fault, retry",
+      "detail": "",
+      "name": "raised by the retry commit",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice last batch fault, retry",
+      "detail": "",
+      "name": "20 s online (save point at t 115): not raised again",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice last batch fault, retry",
+      "detail": "",
+      "name": "retry again refused",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice last batch fault, retry",
+      "detail": "",
+      "name": "no double income: econ == 120 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice first of two batches fails",
+      "detail": "",
+      "name": "halted at batch 1 (job open), not raised",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice first of two batches fails",
+      "detail": "",
+      "name": "retry ok",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice first of two batches fails",
+      "detail": "",
+      "name": "batch 1 committed, job still open: not raised",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice first of two batches fails",
+      "detail": "",
+      "name": "raised once, with the committed last batch",
+      "ok": true
+    },
+    {
+      "case": "S-09 notice first of two batches fails",
+      "detail": "",
+      "name": "no double income: econ == 3700 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-10 anchor reaches 2^53-1 at a published tick",
+      "detail": "",
+      "name": "opened online at t 0",
+      "ok": true
+    },
+    {
+      "case": "S-10 anchor reaches 2^53-1 at a published tick",
+      "detail": "",
+      "name": "t 1, anchor 2^53-1 published, valid",
+      "ok": true
+    },
+    {
+      "case": "S-10 anchor reaches 2^53-1 at a published tick",
+      "detail": "",
+      "name": "next tick halts",
+      "ok": true
+    },
+    {
+      "case": "S-10 anchor reaches 2^53-1 at a published tick",
+      "detail": "",
+      "name": "memory unchanged: t 1, anchor 2^53-1",
+      "ok": true
+    },
+    {
+      "case": "S-10 anchor reaches 2^53-1 at a published tick",
+      "detail": "",
+      "name": "checkpoint unchanged: t 0, one generation",
+      "ok": true
+    },
+    {
+      "case": "S-10 anchor reaches 2^53-1 at a published tick",
+      "detail": "",
+      "name": "nothing frozen, nothing to retry",
+      "ok": true
+    },
+    {
+      "case": "S-10 anchor reaches 2^53-1 at a published tick",
+      "detail": "",
+      "name": "no ticks while halted",
+      "ok": true
+    },
+    {
+      "case": "S-10 anchor reaches 2^53-1 at a published tick",
+      "detail": "",
+      "name": "exit commits nothing",
+      "ok": true
+    },
+    {
+      "case": "S-10 anchor past 2^53-1 (review counterexample)",
+      "detail": "",
+      "name": "opened online at t 0",
+      "ok": true
+    },
+    {
+      "case": "S-10 anchor past 2^53-1 (review counterexample)",
+      "detail": "",
+      "name": "halted, nothing published",
+      "ok": true
+    },
+    {
+      "case": "S-10 anchor past 2^53-1 (review counterexample)",
+      "detail": "",
+      "name": "memory still valid, disk unchanged",
+      "ok": true
+    },
+    {
+      "case": "S-10 anchor reaches 2^53-1 at a save point",
+      "detail": "",
+      "name": "t 15 saved with anchor 2^53-1",
+      "ok": true
+    },
+    {
+      "case": "S-10 anchor reaches 2^53-1 at a save point",
+      "detail": "",
+      "name": "next tick halts; memory and checkpoint unchanged",
+      "ok": true
+    },
+    {
+      "case": "S-10 t reaches 2^53-1",
+      "detail": "",
+      "name": "seed valid",
+      "ok": true
+    },
+    {
+      "case": "S-10 t reaches 2^53-1",
+      "detail": "",
+      "name": "t 2^53-1 published, valid",
+      "ok": true
+    },
+    {
+      "case": "S-10 t reaches 2^53-1",
+      "detail": "",
+      "name": "next tick halts (Tick.step guard), memory unchanged",
+      "ok": true
+    },
+    {
+      "case": "S-05 triggers",
+      "detail": "",
+      "name": "long frame -> job of 5",
+      "ok": true
+    },
+    {
+      "case": "S-05 triggers",
+      "detail": "",
+      "name": "mono back -> job of 3",
+      "ok": true
+    },
+    {
+      "case": "S-05 triggers",
+      "detail": "",
+      "name": "skew -> job of 10",
+      "ok": true
+    },
+    {
+      "case": "S-05 triggers",
+      "detail": "",
+      "name": "rollback gives nothing",
+      "ok": true
+    },
+    {
+      "case": "S-05 triggers",
+      "detail": "",
+      "name": "online goes on by mono after rollback",
+      "ok": true
+    },
+    {
+      "case": "S-05 triggers",
+      "detail": "",
+      "name": "wall back at the anchor: no credit",
+      "ok": true
+    },
+    {
+      "case": "S-05 triggers",
+      "detail": "",
+      "name": "hint consumed, no job",
+      "ok": true
+    },
+    {
+      "case": "S-05 triggers",
+      "detail": "",
+      "name": "acc restarted at 0 (600 ms, no tick)",
+      "ok": true
+    },
+    {
+      "case": "S-05 triggers",
+      "detail": "",
+      "name": "then 1000 ms of mono -> 1 online tick",
+      "ok": true
+    },
+    {
+      "case": "S-05 triggers",
+      "detail": "",
+      "name": "hint -> job of 2",
+      "ok": true
+    },
+    {
+      "case": "S-05 triggers",
+      "detail": "",
+      "name": "trigger path econ == 26 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-06 bankrupt load",
+      "detail": "",
+      "name": "state bankrupt",
+      "ok": true
+    },
+    {
+      "case": "S-06 bankrupt load",
+      "detail": "",
+      "name": "no catch-up",
+      "ok": true
+    },
+    {
+      "case": "S-06 bankrupt load",
+      "detail": "",
+      "name": "command refused",
+      "ok": true
+    },
+    {
+      "case": "S-06 bankrupt load",
+      "detail": "",
+      "name": "frames run nothing",
+      "ok": true
+    },
+    {
+      "case": "S-06 bankrupt load",
+      "detail": "",
+      "name": "nothing written (lock released)",
+      "ok": true
+    },
+    {
+      "case": "S-06 read-only",
+      "detail": "",
+      "name": "second window read-only",
+      "ok": true
+    },
+    {
+      "case": "S-06 read-only",
+      "detail": "",
+      "name": "read-only runs nothing",
+      "ok": true
+    },
+    {
+      "case": "S-06 read-only",
+      "detail": "",
+      "name": "command refused",
+      "ok": true
+    },
+    {
+      "case": "S-06 read-only",
+      "detail": "",
+      "name": "read-only wrote nothing",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "new save online",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "build G1 at (2,2)",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "build C1 at (3,3)",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "build N1 at (4,2)",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "build N2 at (6,2)",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "build N3 at (7,2)",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "build N4 at (4,5)",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "build U1 at (6,5)",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "build R1 at (7,5)",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "8 facilities, 8 saves",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "coins 2000 - 1020 C",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "research without RP refused",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "F01 research priority",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "priority saved, field_rev kept",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "same priority refused",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "bootstrap at research priority: +0.90 C +0.60 RP",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "120 RP earned online (200 ticks)",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "research T1-01",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "command saved at once",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "buy F01-E1",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "flow econ == reference (steps + same commands)",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "quit saved memory",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "reopen: loaded, same world",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "reopen 1 h later: 3600 ticks",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "offline econ == 3600 plain steps",
+      "ok": true
+    },
+    {
+      "case": "S-07 new save flow",
+      "detail": "",
+      "name": "expansion and research kept",
+      "ok": true
+    }
+  ]
+}
