@@ -65,7 +65,7 @@ static func build(cat, w: Dictionary, fid: String, kind: String, x: int, y: int,
 		var cost: int = cat.kinds[kind]["purchase_C"] * Dec.UC_PER_C
 		var have := World.coins_uC(w)
 		if have < cost:
-			reasons.append(_r("COINS_SHORT", Dec.coins_floor_C(cost - have + Dec.UC_PER_C - 1)))
+			reasons.append(_r("COINS_SHORT", Dec.short_C(cost, have)))
 	if w["next_device_id"] >= Dec.MAX_JSON_INT:
 		reasons.append(_r("ID_EXHAUSTED"))
 	if not reasons.is_empty():
@@ -119,7 +119,7 @@ static func expansion_reasons(cat, w: Dictionary, fid: String, eid: String) -> A
 	var cost: int = e["cost_C"] * Dec.UC_PER_C
 	var have := World.coins_uC(w)
 	if have < cost:
-		out.append(_r("COINS_SHORT", Dec.coins_floor_C(cost - have + Dec.UC_PER_C - 1)))
+		out.append(_r("COINS_SHORT", Dec.short_C(cost, have)))
 	return out
 
 
@@ -177,7 +177,7 @@ static func upgrade_reasons(cat, w: Dictionary, id: int, from_level: int) -> Arr
 	if not (k["upgrade_tech"][from_level] in w["researched"]): out.append(_r("TECH_MISSING",k["upgrade_tech"][from_level]))
 	if k["role"] == "generator" and (d["status"] != "ok" or d["repair"] != null): out.append(_r("REPAIR_BEFORE_UPGRADE"))
 	var fee: int = k["upgrade_C"][from_level] * Dec.UC_PER_C
-	if World.coins_uC(w) < fee: out.append(_r("COINS_SHORT",(fee-World.coins_uC(w)+Dec.UC_PER_C-1)/Dec.UC_PER_C))
+	if World.coins_uC(w) < fee: out.append(_r("COINS_SHORT",Dec.short_C(fee,World.coins_uC(w))))
 	return out
 
 
@@ -229,7 +229,7 @@ static func repair_reasons(cat, w: Dictionary, id: int, expect_status: String) -
 	var cost: int = repair_quote(cat, d)["fee_C"] * Dec.UC_PER_C
 	var have := World.coins_uC(w)
 	if have < cost:
-		out.append(_r("COINS_SHORT", Dec.coins_floor_C(cost - have + Dec.UC_PER_C - 1)))
+		out.append(_r("COINS_SHORT", Dec.short_C(cost, have)))
 	return out
 
 

@@ -38,7 +38,14 @@ func step(cat, eco, w: Dictionary) -> Dictionary:
 		if c["first_aid_used"] == 0:
 			var d := World.device(c,a["id"])
 			var fee: int = Commands.repair_quote(cat,d)["fee_C"]
-			r["aid_grant_uC"] = fee*Dec.UC_PER_C-World.coins_uC(c)
+			var have := World.coins_uC(c)
+			# FT02 §6: grant = fee×10^6 − coins exactly. Past int64 (coins near -2^63) that is a failed
+			# assertion (§9.5): ok=false, so the candidate is discarded before any publish or save.
+			if have < 0 and fee*Dec.UC_PER_C > Dec.INT64_MAX + have:
+				r["ok"] = false
+				r["errors"].append("aid grant %d - (%d) above int64" % [fee*Dec.UC_PER_C,have])
+				return r
+			r["aid_grant_uC"] = fee*Dec.UC_PER_C-have
 			r["aid_device"] = d["id"]
 			# Exactly the missing µC, immediately paid: no rounded grant, no spare money.
 			c["coins_uC"] = "0"
@@ -133,7 +140,9 @@ func repair_probe(cat, eco, w: Dictionary, id: int) -> Dictionary:
 	var d := World.device(c,id)
 	var fee: int = Commands.repair_quote(cat,d)["fee_C"]
 	# Hypothetical grant is spent immediately. All other money/priority/states remain identical.
-	c["coins_uC"] = Dec.fmt(maxi(0,World.coins_uC(c)-fee*Dec.UC_PER_C))
+	# max(0, coins - fee) by comparison first: coins - fee wraps when coins is near -2^63.
+	var have := World.coins_uC(c)
+	c["coins_uC"] = Dec.fmt(have-fee*Dec.UC_PER_C) if have > fee*Dec.UC_PER_C else "0"
 	d["repair"] = {"kind":"normal","end_t":c["t"]+5,"paid_C":fee}
 	var r := {}
 	for i in 6:

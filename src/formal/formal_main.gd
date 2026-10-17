@@ -142,13 +142,6 @@ func _open_recovery_results() -> void:
 		recovery_results.show_report(Feedback.report_lines(recovery_records))
 
 
-## Signed whole units of a canonical µ-amount, rounded toward zero ("+12", "-3", "0").
-static func _signed(d: String) -> String:
-	var v: int = Dec.parse(d)["v"]
-	var u: int = absi(v) / Dec.UC_PER_C
-	return "0" if u == 0 else ("+%d" % u if v > 0 else "-%d" % u)
-
-
 # ------------------------------------------------------------------ boot
 
 

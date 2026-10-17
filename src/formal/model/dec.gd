@@ -40,8 +40,18 @@ static func json_int(v) -> Dictionary:
 	return {"ok": true, "v": int(f)}
 
 
-## Display only: whole coins, floor toward -inf, from µC.
+## Display only: whole coins, floor toward -inf, from µC. Exact for every int64 (no -uc: it wraps
+## at -2^63).
 static func coins_floor_C(uc: int) -> int:
-	if uc >= 0:
-		return uc / UC_PER_C
-	return -((-uc + UC_PER_C - 1) / UC_PER_C)
+	var q := uc / UC_PER_C
+	if uc % UC_PER_C < 0:
+		q -= 1
+	return q
+
+
+## COINS_SHORT: whole coins still missing to pay cost_uC from have_uC, ceil((cost - have) / 10^6).
+## Exact for every int64 pair: it works on floor quotients and posmod remainders and never forms
+## cost - have, which wraps when have is near -2^63 (FT05-IR-01).
+static func short_C(cost_uC: int, have_uC: int) -> int:
+	var d := coins_floor_C(cost_uC) - coins_floor_C(have_uC)
+	return d + 1 if posmod(cost_uC, UC_PER_C) > posmod(have_uC, UC_PER_C) else d

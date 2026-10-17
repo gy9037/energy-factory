@@ -14,6 +14,7 @@ const Codec = preload("res://src/formal/save/codec.gd")
 const Store = preload("res://src/formal/save/world_store.gd")
 const Session = preload("res://src/formal/session/session.gd")
 const Main = preload("res://src/formal/formal_main.gd")
+const Feedback = preload("res://src/formal/ui/operating_feedback.gd")
 const Ref = preload("res://tests/formal/ft05_ref_noprune_step.gd")
 var cat
 var eco
@@ -1071,6 +1072,9 @@ func transactions_v06() -> void:
 				var rec := {"case":label,"message":msg,"seq_before":seq_b}
 				if lane == "retry":
 					ok(label+" retry",b.retry()["ok"])
+					# Same fixed clock: finish the recomputed seconds over frames as open_dir does, so
+					# the result does not depend on whether C0's fsync fit in one 8 ms budget.
+					while b.state == "recovering": b.frame()
 					eq(label+" retry == uninterrupted",[b.state,econ(b.world),b.world["t"],b.world["wall_consumed_ms"]],[want,e2,t2,anchor2])
 					eq(label+" event once",v06_mark(b.world,ev),mark)
 					eq(label+" nothing left to retry",b.retry()["reasons"],[rr("NOTHING_TO_RETRY")])
@@ -2007,6 +2011,128 @@ func ui() -> void:
 			await capture(sv,"09-bankrupt-new-round")
 		sv.free()
 
+func short_arg(reasons: Array) -> Variant:
+	for x in reasons:
+		if x["code"] == "COINS_SHORT": return x["arg"]
+	return null
+
+## FT05-IR-01: every int64 balance World.validate accepts (no new load bound). Expected values are
+## hand-computed literals, not Dec output: grant = 45000000 - coins; ceil_c = ceil(-coins / 10^6).
+## grant "" = not representable in int64, so the aid step must fail (§9.5) and nothing is published.
+## -9223372036809775809 = -2^63 + fee - 1: the old projection's coins - fee wrapped to INT64_MAX.
+## Offline column: the catch-up report carries the batch's net coin change (here exactly -coins)
+## under the existing bound |v| <= World.MONEY_ABS = 2^62 (FT02 report money "绝对值有界"). A
+## representable grant whose net change is past 2^62 is likewise refused before the batch commit
+## ("report"); -2^62 / -2^62-1 pin that edge. "grant" = refused in the step itself.
+func money_bounds() -> void:
+	records["IR01"] = []
+	var lo: int = -Dec.INT64_MAX - 1
+	for row in [[0,0],[999999,0],[1000000,1],[-1,-1],[-1000000,-1],[-1000001,-2],[Dec.INT64_MAX,9223372036854],[lo,-9223372036855]]:
+		eq("IR01 coins_floor_C "+str(row[0]),Dec.coins_floor_C(row[0]),row[1])
+	for row in [[45000000,1,45],[45000000,44000001,1],[45000000,-1,46],[1,0,1],[0,lo,9223372036855],[Dec.INT64_MAX,lo,18446744073710],[45000000,45000000,0]]:
+		eq("IR01 short_C %d %d" % [row[0],row[1]],Dec.short_C(row[0],row[1]),row[2])
+	var fee_uC: int = Commands.repair_quote(cat,expired()["devices"][0])["fee_C"]*Dec.UC_PER_C
+	eq("IR01 fixture fee is the literal 45 C",fee_uC,45000000)
+	var cases := [
+		["0","45000000","45",0,"ready"],
+		["-1","45000001","45.000001",1,"ready"],
+		["-4611686018427387904","4611686018472387904","4611686018472.387904",4611686018428,"ready"],
+		["-4611686018427387905","4611686018472387905","4611686018472.387905",4611686018428,"report"],
+		["-9223372036000000000","9223372036045000000","9223372036045",9223372036000,"report"],
+		["-9223372036809775807","9223372036854775807","9223372036854.775807",9223372036810,"report"],
+		["-9223372036809775808","","",9223372036810,"grant"],
+		["-9223372036809775809","","",9223372036810,"grant"],
+		["-9223372036854775808","","",9223372036855,"grant"]]
+	var engine = Step.new()
+	var i := 0
+	for cs in cases:
+		var money: String = cs[0]
+		var w := expired(money)
+		var rec := {"coins_uC":money,"expect_grant":cs[1]}
+		ok("IR01 input legal "+money,World.validate(cat,w).is_empty(),World.validate(cat,w))
+		eq("IR01 codec valid "+money,Codec.decode(cat,Codec.envelope_bytes(w))["kind"],"valid")
+		# Projection: after the hypothetical grant the money is 0 for every input <= 0.
+		var h := hash_(w)
+		var probe: Dictionary = engine.repair_probe(cat,eco,w,1)
+		eq("IR01 projection same as zero money "+money,probe,{"ok":true,"eligible":true})
+		eq("IR01 projection pure "+money,hash_(w),h)
+		rec["projection"] = probe
+		# Shortfalls: every COINS_SHORT expression, exact and nonnegative.
+		var healthy := base()
+		healthy["coins_uC"] = money
+		healthy["researched"].append("T1-01")
+		var up_C: int = cat.kinds["G1"]["upgrade_C"][0]
+		var eid: String = cat.fields["F01"]["expansions"][0]
+		var shorts := {
+			"upgrade":[short_arg(Commands.upgrade_reasons(cat,healthy,1,0)),up_C+cs[3]],
+			"build":[short_arg(Commands.build(cat,healthy,"F01","G1",0,0,0)["reasons"]),cat.kinds["G1"]["purchase_C"]+cs[3]],
+			"expansion":[short_arg(Commands.expansion_reasons(cat,healthy,"F01",eid)),cat.expansions[eid]["cost_C"]+cs[3]],
+			"repair":[short_arg(Commands.repair_reasons(cat,w,1,"normal_expired")),45+cs[3]]}
+		for k in shorts:
+			eq("IR01 %s COINS_SHORT %s" % [k,money],shorts[k][0],shorts[k][1])
+		eq("IR01 dialog have/fee text agrees "+money,45-Dec.coins_floor_C(World.coins_uC(w)),shorts["repair"][1])
+		rec["shortfalls"] = shorts
+		# Pure aid step on a private candidate.
+		var c := w.duplicate(true)
+		var r: Dictionary = engine.step(cat,eco,c)
+		rec["step_ok"] = r["ok"]
+		rec["step_errors"] = r["errors"]
+		if cs[1] != "":
+			ok("IR01 aid step ok "+money,r["ok"],r["errors"])
+			eq("IR01 exact grant "+money,str(r["aid_grant_uC"]),cs[1])
+			ok("IR01 grant positive "+money,r["aid_grant_uC"] > 0)
+			eq("IR01 aid paid, balance 0 "+money,[c["coins_uC"],c["first_aid_used"],r["first_aid"]],["0",1,1])
+			eq("IR01 aid output legal "+money,World.validate(cat,c),[])
+			eq("IR01 grant display "+money,Feedback.amount(r["aid_grant_uC"],6),cs[2])
+			rec["grant_uC"] = str(r["aid_grant_uC"])
+		else:
+			ok("IR01 aid refused, no wrap "+money,not r["ok"] and r["errors"].size() == 1 and str(r["errors"][0]).begins_with("aid grant "),r["errors"])
+		# Real Store/Session, online tick: a refused grant halts with memory and disk unchanged.
+		var ns = new_session(w,"ir01-online-%d" % i)
+		var seq0: int = ns.last_saved_seq
+		var h0 := hash_(ns.world)
+		wall += 1000
+		mono += 1000000
+		ns.frame()
+		var srow := {"state":ns.state,"message":ns.message,"coins_uC":ns.world["coins_uC"],"first_aid_used":ns.world["first_aid_used"],"seq":ns.last_saved_seq}
+		if cs[1] != "":
+			eq("IR01 online aid committed "+money,[ns.state,ns.world["coins_uC"],ns.world["first_aid_used"],ns.last_saved_seq],["ready","0",1,seq0+1])
+			eq("IR01 online grant "+money,str(ns.last_step.get("aid_grant_uC")),cs[1])
+			ns.shutdown()
+		else:
+			eq("IR01 online halted, not published "+money,[ns.state,hash_(ns.world),ns.last_saved_seq],["halted",h0,seq0])
+			ok("IR01 online halt reason "+money,ns.message.contains("aid grant"),ns.message)
+			eq("IR01 nothing to retry "+money,ns.retry()["reasons"],[rr("NOTHING_TO_RETRY")])
+			ns.shutdown()
+			wall = w["wall_consumed_ms"]
+			mono = 1000000
+			var back = open_dir(ns.root)
+			eq("IR01 reopen keeps original generation "+money,[back.state,hash_(back.world),back.last_saved_seq],["ready",h0,seq0])
+			srow["reopen"] = {"state":back.state,"coins_uC":back.world["coins_uC"],"seq":back.last_saved_seq}
+			back.shutdown()
+		rec["online"] = srow
+		# Offline batch (3 s): C0 is committed first, then the same step runs in the batch.
+		var nb = new_session(w,"ir01-offline-%d" % i,3000)
+		var orow := {"expect":cs[4],"state":nb.state,"message":nb.message,"coins_uC":nb.world["coins_uC"],"first_aid_used":nb.world["first_aid_used"],"seq":nb.last_saved_seq}
+		if cs[4] == "ready":
+			eq("IR01 offline aid "+money,[nb.state,nb.world["coins_uC"],nb.world["first_aid_used"],nb.world["catchup"]],["ready","0",1,null])
+			# net change = 0 - coins: the literal input without its sign
+			eq("IR01 offline report net coins "+money,nb.world["last_report"]["coins_uC"],money.trim_prefix("-"))
+			orow["report_coins_uC"] = nb.world["last_report"]["coins_uC"]
+			nb.shutdown()
+		else:
+			var seq1: int = nb.last_saved_seq
+			eq("IR01 offline halted before batch commit "+money,[nb.state,nb.world["coins_uC"],nb.world["first_aid_used"],nb.world["catchup"] != null],["halted",money,0,true])
+			var why: String = "aid grant" if cs[4] == "grant" else "coins_uC"
+			ok("IR01 offline halt reason %s %s" % [cs[4],money],nb.message.contains(why) and (cs[4] == "grant" or nb.message.contains("range")),nb.message)
+			nb.shutdown()
+			var again = open_dir(nb.root)
+			eq("IR01 offline reopen same refusal, no new generation "+money,[again.state,again.last_saved_seq,again.world["coins_uC"]],["halted",seq1,money])
+			again.shutdown()
+		rec["offline"] = orow
+		records["IR01"].append(rec)
+		i += 1
+
 func run() -> void:
 	cat = Catalog.load_dir()["catalog"]
 	eco = Econ.load_dir()["eco"]
@@ -2016,6 +2142,7 @@ func run() -> void:
 	effects()
 	maintenance()
 	recovery()
+	money_bounds()
 	sessions()
 	transactions_v06()
 	rounds_v06()
