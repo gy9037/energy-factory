@@ -14,6 +14,7 @@ const GridBasis = preload("res://src/formal/ui/grid_basis.gd")
 const World = preload("res://src/formal/model/world.gd")
 const Thermal = preload("res://src/formal/model/thermal.gd")
 const Art = preload("res://src/formal/ui/art_v004.gd")
+const ArtV005 = preload("res://src/formal/ui/art_v005.gd")
 const FieldArt = preload("res://src/formal/ui/field_art.gd")
 
 const BASE_HDR_W := 30
@@ -86,16 +87,33 @@ func set_art_theme(t: String) -> void:
 		queue_redraw()
 
 
-## Texture under assets/formal/art-v004/, e.g. "terrain/meadow-floor" (theme and version appended).
-func art(name: String) -> Texture2D:
-	var p := "%s%s-%s-v004.svg" % [Art.DIR, name, art_theme]
+func _texture(p: String) -> Texture2D:
 	if not _tex.has(p):
 		_tex[p] = load(p)
 	return _tex[p]
 
 
+## Texture under assets/formal/art-v004/, e.g. "terrain/meadow-floor" (theme and version appended).
+func art(name: String) -> Texture2D:
+	return _texture("%s%s-%s-v004.svg" % [Art.DIR, name, art_theme])
+
+
+## v005 entry of this kind/rotation/theme, or null (art_v004 is drawn; see art_v005.gd).
+func _v005(kind: String, rot: int) -> Variant:
+	return ArtV005.MAP.get("%s-r%d-%s" % [kind, rot * 90, art_theme])
+
+
 func building_art(kind: String, rot: int) -> Texture2D:
+	var o: Variant = _v005(kind, rot)
+	if o != null:
+		return _texture(o[0])
 	return art("buildings/%s-r%d" % [kind.to_lower(), rot * 90])
+
+
+## [canvas w, h, placement anchor x, y, status anchor x, y] of the source building_art draws.
+func building_geom(kind: String, rot: int) -> Array:
+	var o: Variant = _v005(kind, rot)
+	return o.slice(1) if o != null else Art.GEOM[kind][rot]
 
 
 ## Display scale from art units to view px (one source: 0.96 x map zoom).
@@ -106,14 +124,14 @@ func art_scale() -> float:
 ## Sprite rect of a building whose footprint top-left cell is (x, y): the source placement anchor
 ## sits exactly on that cell's top-left corner.
 func sprite_rect(kind: String, x: int, y: int, rot: int) -> Rect2:
-	var g: Array = Art.GEOM[kind][rot]
+	var g: Array = building_geom(kind, rot)
 	var s := art_scale()
 	return Rect2(Vector2(basis.cell_pos(x, y)) - Vector2(g[2], g[3]) * s, Vector2(g[0], g[1]) * s)
 
 
 ## Status icon rect: the 30x30 source icon's top-left at the source status anchor.
 func status_rect(kind: String, x: int, y: int, rot: int) -> Rect2:
-	var g: Array = Art.GEOM[kind][rot]
+	var g: Array = building_geom(kind, rot)
 	var s := art_scale()
 	return Rect2(sprite_rect(kind, x, y, rot).position + Vector2(g[4], g[5]) * s, Vector2.ONE * Art.STATE_SIZE * s)
 

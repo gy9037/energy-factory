@@ -56,3 +56,24 @@ python3 -B docs/formal-art/field_import.py ../../research --check
 | 证据 | `docs/verification/evidence/ft09/run-20261017T100308Z-artB/` |
 
 验证命令与批A相同（`--check` 现在核 2 块场地）。
+
+# FT09 美术接入批C：v005 建筑增量（C1/S1/C3/G2/G3，只 r0/昼）
+
+依据 `research/2026-10-16-FT09-art-baseline-index.md` §4–§6 与运行选择 `runtime-selection.json`（“approved day/r0 only”）、批准记录 `FT09-art-baseline-20261016/approval-20261016T2025.json`。缺失组合按方案 A 显式回退 v004（默认，待统筹裁定）。本节为接入者自测，未经验收。
+
+| 项 | 登记 |
+| --- | --- |
+| 来源 | `research/RI-P5-formal-art-draft/deliveries/FT09-B03-redraw-v006-grassland.zip`（SHA256 `257144f3…612ecf`）内 `increments/v005-proposal/` 的 5 张 r0/昼地图 SVG；运行选择 `211edad7…0040d`。逐项哈希（ZIP、清单、包内 SHA256SUMS、resources.json、B04 v004 profile、各源文件）见 `v005-import-record.json` |
+| 产品文件 | `assets/formal/art-v005/buildings/<K>-r0-day-v005-proposal.svg` 5 张：**不是逐字节拷贝**，做了唯一一处命名空间前缀规范化（去掉 `ns0:` 前缀与其声明；源用 `ns0:` 前缀时 Godot/ThorVG 导入出全透明纹理），门禁要求副本与源按命名空间解析后逐元素相等；记录同时登记源与副本哈希（C1 `78ea82fe…`→`840b7395…`、S1 `ea03c2b9…`→`50924e79…`、C3 `a454555b…`→`5d480037…`、G2 `536c8c77…`→`9eec34a0…`、G3 `45059ccc…`→`38d032c6…`）。`.import` 为引擎导入后写出的版本（svg/scale 2.0、mipmap）。`src/formal/ui/art_v005.gd` 由导入脚本生成（`MAP` 5 项） |
+| 显示 | `field_view.gd` 的 `building_geom()`：组合 `<K>-r<rot>-<day/night>` 在 `ArtV005.MAP` 中则用 v005 纹理与几何，否则用 v004。v005 画布 C1/S1 124×135、G2 224×210、C3/G3 324×210，放置锚点 (12,30)、状态锚点 (20,37) 同 v004；比 v004 高 18 px，多出部分在下方，伸进足迹下方一格（100% 时约 29 px）。命中仍只按真实占格 |
+| 回退 | 同五类的其余 35 个组合（r90/r180/r270 昼景与全部夜景）没有 v005 来源，显式画 v004，逐个列于记录 `missing_combinations`；不自制、不推导。撤回：从导入脚本 `KINDS` 删除该类（或清空）后重跑，再删除 `--check` 报告的多余文件；该类回到全部 v004 |
+| 冻结资源 | `assets/formal/art-v004/` 与 `art_v004.gd` 未改 |
+| 未导入 | 包内预览 PNG（只作栅格比对参照）、`lod/` 32/48/64 PNG 与 size-check SVG（建造菜单无图标）、未交付的 r90/r180/r270 与夜景、10 个未交付的菜单衍生图 |
+| 待裁定 | ① SVG 前缀规范化是否接受（或请美术侧重交无前缀 SVG）；② 方案 A 显式回退；③ 下沿伸进下方一格而命中不跟画面 |
+| 证据 | `docs/verification/evidence/ft09/run-20261017T212338Z-artC/`（作废运行 `run-20261017T211020Z-artC` 本地保留，关键文件复制在该目录 `void-run-20261017T211020Z/`） |
+
+验证命令（从本工作树执行，只读研究区，核对 ZIP、清单、源文件、写入副本、`.import`、回退用 v004 文件、生成表与记录）：
+
+```sh
+python3 -B docs/formal-art/v005_import.py ../../research --check
+```
