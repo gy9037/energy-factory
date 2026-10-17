@@ -1,0 +1,11 @@
+{
+  "mutant": "w2-open-misses-field-dir",
+  "file": "src/formal/save/world_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/world_store.gd",
+  "base_sha256": "c1ac80432d58878428c1201f6ce38e432e02946cbe87b0bc0a556dc6f9b2e0eb",
+  "mutant_copy": "drivers/mutants/world_store-w2-open-misses-field-dir.gd",
+  "mutant_sha256": "970b5d2dd0469c0e987e844f0cb7976db931cdc5cab3244cc0fe28c0f0389a3e",
+  "old": "\tfor sub in [QUAR_DIR, LOCK_DIR, BP_DIR]:\n",
+  "new": "\tfor sub in [QUAR_DIR, LOCK_DIR]:\n"
+}

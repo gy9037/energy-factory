@@ -1,0 +1,24 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 720,
+  "failures": 6,
+  "failed": [
+    "B01-file payload gen differs: invalid",
+    "B02-faults that file is judged damaged (identity) and skipped to gen 3",
+    "B02-faults clean fault: 4 healthy gens + the damaged one left",
+    "B02-faults newest 3 healthy kept, the damaged gen 7 never removed",
+    "B02-faults gen 7 bytes unchanged",
+    "B03-binding gen 2 bytes under gen 3, another ID's under gen 4: damaged, back to gen 2"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 3.81
+}

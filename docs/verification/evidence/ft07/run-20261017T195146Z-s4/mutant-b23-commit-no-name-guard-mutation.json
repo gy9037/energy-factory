@@ -1,0 +1,11 @@
+{
+  "mutant": "b23-commit-no-name-guard",
+  "file": "src/formal/save/blueprint_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/blueprint_store.gd",
+  "base_sha256": "ffc0ecb987d220fc9d60d16401838081b00d9b34761011b40669adc4207cf4f8",
+  "mutant_copy": "drivers/mutants/blueprint_store-b23-commit-no-name-guard.gd",
+  "mutant_sha256": "239964d397be014cc32bf86cba7dd8f42418e5344185e854d352087aa409d7d7",
+  "old": "\tif not _guard(field, [target, pending]):\n\t\treturn ws.ro_reason\n\tif _exists(target) or _exists(pending):\n",
+  "new": "\tif _exists(target) or _exists(pending):\n"
+}

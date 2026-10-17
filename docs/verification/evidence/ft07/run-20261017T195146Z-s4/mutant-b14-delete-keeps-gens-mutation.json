@@ -1,0 +1,11 @@
+{
+  "mutant": "b14-delete-keeps-gens",
+  "file": "src/formal/save/blueprint_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/blueprint_store.gd",
+  "base_sha256": "ffc0ecb987d220fc9d60d16401838081b00d9b34761011b40669adc4207cf4f8",
+  "mutant_copy": "drivers/mutants/blueprint_store-b14-delete-keeps-gens.gd",
+  "mutant_sha256": "969fd904c8cb7017d9b7104a0fd937f7c168370f1315722faa71f46d01952356",
+  "old": "if not _clean(field, e, 0):",
+  "new": "if not _clean(field, e, KEEP - 1):"
+}

@@ -1,0 +1,11 @@
+{
+  "mutant": "w3-open-misses-field-entries",
+  "file": "src/formal/save/world_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/world_store.gd",
+  "base_sha256": "c1ac80432d58878428c1201f6ce38e432e02946cbe87b0bc0a556dc6f9b2e0eb",
+  "mutant_copy": "drivers/mutants/world_store-w3-open-misses-field-entries.gd",
+  "mutant_sha256": "f8efe87cae859588c60f241f1a6428a77b55df032dcb8678189c5a5a5b5495a3",
+  "old": "\tif not out.has(BP_DIR) and DirAccess.dir_exists_absolute(_p(BP_DIR)):\n",
+  "new": "\tif false:\n"
+}

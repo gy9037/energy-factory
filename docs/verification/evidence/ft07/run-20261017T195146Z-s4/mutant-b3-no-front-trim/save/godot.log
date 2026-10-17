@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL [B01-name] Unicode spaces trimmed, then 40 code points :: { "ok": false, "committed": false, "id": <null>, "gen": 0, "name": "", "cleanup_warning": "", "error": "名称须为 1–40 个字（去掉首尾空格后）" }
+FAIL [B01-name] stored and read back trimmed :: [{ "ok": true, "committed": true, "id": "00000000000000000000000000000004", "gen": 1, "name": "  名字", "cleanup_warning": "", "error": "" }, { "ok": true, "kind": "valid", "id": "00000000000000000000000000000004", "gen": 1, "name": "  名字", "items": [{ "kind": "C1", "x": 3, "y": 3, "rot": 0 }, { "kind": "G1", "x": 2, "y": 2, "rot": 0 }, { "kind": "N1", "x": 4, "y": 2, "rot": 0 }, { "kind": "N2", "x": 6, "y": 2, "rot": 0 }, { "kind": "N3", "x": 7, "y": 2, "rot": 0 }, { "kind": "N4", "x": 4, "y": 5, "rot": 0 }, { "kind": "R1", "x": 7, "y": 5, "rot": 0 }, { "kind": "U1", "x": 6, "y": 5, "rot": 0 }], "error": "", "notes": [] }]
+FAIL [B01-file] name " a" in a file: invalid :: 
+FT07_STORE checks=720 failures=3 elapsed_ms=3917

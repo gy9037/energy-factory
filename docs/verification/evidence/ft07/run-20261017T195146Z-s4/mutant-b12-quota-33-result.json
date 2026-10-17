@@ -1,0 +1,26 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 720,
+  "failures": 8,
+  "failed": [
+    "B02-quota 33rd ID refused",
+    "B02-quota refused: nothing written",
+    "B02-quota quota checked before an ID is drawn",
+    "B02-quota delete frees a share: used 31, the mark listed as deleted",
+    "B02-quota used 32 again",
+    "B02-quota a pending-only residue is not listed or counted",
+    "B02-quota a read-only ID is listed and counted",
+    "B02-quota an all-damaged ID is listed (invalid, writable) and counted"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 7.864
+}

@@ -1,0 +1,11 @@
+{
+  "mutant": "b21-no-lock-recheck",
+  "file": "src/formal/save/blueprint_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/blueprint_store.gd",
+  "base_sha256": "ffc0ecb987d220fc9d60d16401838081b00d9b34761011b40669adc4207cf4f8",
+  "mutant_copy": "drivers/mutants/blueprint_store-b21-no-lock-recheck.gd",
+  "mutant_sha256": "896d318ed9b7c408ace4ef39d62aad861c82b058f249f2e552d03ee78552c407",
+  "old": "\tif not ws._lock_is_mine():\n\t\treturn \"写锁已不属于本进程\"\n",
+  "new": ""
+}

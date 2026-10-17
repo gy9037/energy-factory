@@ -1,0 +1,11 @@
+{
+  "mutant": "b10-quota-counts-residue",
+  "file": "src/formal/save/blueprint_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/blueprint_store.gd",
+  "base_sha256": "ffc0ecb987d220fc9d60d16401838081b00d9b34761011b40669adc4207cf4f8",
+  "mutant_copy": "drivers/mutants/blueprint_store-b10-quota-counts-residue.gd",
+  "mutant_sha256": "ae949e6b76b0d893059885f23aaecfde6ee66df1133324901ef68d276d6a073a",
+  "old": "if not (ids[id][\"state\"] in [\"residue\", \"deleted\"]):",
+  "new": "if not (ids[id][\"state\"] in [\"deleted\"]):"
+}

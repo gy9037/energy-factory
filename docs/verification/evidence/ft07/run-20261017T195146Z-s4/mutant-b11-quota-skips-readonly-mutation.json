@@ -1,0 +1,11 @@
+{
+  "mutant": "b11-quota-skips-readonly",
+  "file": "src/formal/save/blueprint_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/blueprint_store.gd",
+  "base_sha256": "ffc0ecb987d220fc9d60d16401838081b00d9b34761011b40669adc4207cf4f8",
+  "mutant_copy": "drivers/mutants/blueprint_store-b11-quota-skips-readonly.gd",
+  "mutant_sha256": "0758b88c725b05b7b5794772ceda98377e98f20dd5c12d275eaa1ab4aaa76ab0",
+  "old": "if not (ids[id][\"state\"] in [\"residue\", \"deleted\"]):",
+  "new": "if not (ids[id][\"state\"] in [\"residue\", \"deleted\", \"future\", \"mismatch\", \"unknown\", \"blocked\"]):"
+}

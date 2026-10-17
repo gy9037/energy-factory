@@ -1,0 +1,11 @@
+{
+  "mutant": "b12-quota-33",
+  "file": "src/formal/save/blueprint_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/blueprint_store.gd",
+  "base_sha256": "ffc0ecb987d220fc9d60d16401838081b00d9b34761011b40669adc4207cf4f8",
+  "mutant_copy": "drivers/mutants/blueprint_store-b12-quota-33.gd",
+  "mutant_sha256": "ce511322a70e4a242270b4e9a407625fdcb2255e459dd92e8510ea12e05135bc",
+  "old": "if _used(s[\"ids\"]) >= MAX_IDS:",
+  "new": "if _used(s[\"ids\"]) > MAX_IDS:"
+}

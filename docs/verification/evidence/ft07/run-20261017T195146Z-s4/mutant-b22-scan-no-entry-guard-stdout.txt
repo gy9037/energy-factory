@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL [B04-links] pending / list: refused naming the link :: { "ok": true, "error": "", "entries": [{ "id": "0000000000000000000000000000006a", "kind": "valid", "gen": 2, "name": "链2", "readonly": false, "error": "", "notes": [] }], "used": 1, "max": 32 }
+FAIL [B04-links] pending / list: the writer lock released :: 
+FAIL [B04-links] pending / list: then read-only, a save as refused :: { "ok": true, "committed": true, "id": "0000000000000000000000000000006b", "gen": 1, "name": "再试", "cleanup_warning": "", "error": "" }
+FAIL [B04-links] pending / list: no ID drawn :: got 107 want 106
+FAIL [B04-links] pending / read: refused naming the link :: { "ok": true, "kind": "valid", "id": "0000000000000000000000000000006c", "gen": 2, "name": "链2", "items": [{ "kind": "C1", "x": 3, "y": 3, "rot": 0 }, { "kind": "G1", "x": 2, "y": 2, "rot": 0 }], "error": "", "notes": [] }
+FAIL [B04-links] pending / read: the writer lock released :: 
+FAIL [B04-links] pending / read: then read-only, a save as refused :: { "ok": true, "committed": true, "id": "0000000000000000000000000000006d", "gen": 1, "name": "再试", "cleanup_warning": "", "error": "" }
+FAIL [B04-links] pending / read: no ID drawn :: got 109 want 108
+FAIL [B04-links] pending / save: refused naming the link :: { "ok": true, "committed": true, "id": "0000000000000000000000000000006e", "gen": 4, "name": "链", "cleanup_warning": "", "error": "" }
+FAIL [B04-links] pending / save: the writer lock released :: 
+FAIL [B04-links] pending / save: then read-only, a save as refused :: { "ok": true, "committed": true, "id": "0000000000000000000000000000006f", "gen": 1, "name": "再试", "cleanup_warning": "", "error": "" }
+FAIL [B04-links] pending / save: no ID drawn :: got 111 want 110
+FAIL [B04-links] pending / save as: refused naming the link :: { "ok": true, "committed": true, "id": "00000000000000000000000000000071", "gen": 1, "name": "链", "cleanup_warning": "", "error": "" }
+FAIL [B04-links] pending / save as: the writer lock released :: 
+FAIL [B04-links] pending / save as: then read-only, a save as refused :: { "ok": true, "committed": true, "id": "00000000000000000000000000000072", "gen": 1, "name": "再试", "cleanup_warning": "", "error": "" }
+FAIL [B04-links] pending / save as: no ID drawn :: got 114 want 112
+FAIL [B04-links] pending / delete: refused naming the link :: { "ok": true, "committed": true, "id": "00000000000000000000000000000073", "gen": 4, "cleanup_warning": "", "error": "" }
+FAIL [B04-links] pending / delete: the writer lock released :: 
+FAIL [B04-links] pending / delete: then read-only, a save as refused :: { "ok": true, "committed": true, "id": "00000000000000000000000000000074", "gen": 1, "name": "再试", "cleanup_warning": "", "error": "" }
+FAIL [B04-links] pending / delete: no ID drawn :: got 116 want 115
+FT07_STORE checks=720 failures=20 elapsed_ms=11434

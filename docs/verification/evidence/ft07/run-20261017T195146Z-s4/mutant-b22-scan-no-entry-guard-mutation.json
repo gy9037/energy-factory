@@ -1,0 +1,11 @@
+{
+  "mutant": "b22-scan-no-entry-guard",
+  "file": "src/formal/save/blueprint_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/blueprint_store.gd",
+  "base_sha256": "ffc0ecb987d220fc9d60d16401838081b00d9b34761011b40669adc4207cf4f8",
+  "mutant_copy": "drivers/mutants/blueprint_store-b22-scan-no-entry-guard.gd",
+  "mutant_sha256": "e76371fba015595fa39f5d317acb056ba8978b87a997a19b1305a4495a00c2d0",
+  "old": "\t\tif not _guard(field, [_dir(field).path_join(n)]):\n\t\t\treturn {\"ok\": false, \"error\": ws.ro_reason, \"ids\": {}, \"taken\": {}}\n",
+  "new": ""
+}

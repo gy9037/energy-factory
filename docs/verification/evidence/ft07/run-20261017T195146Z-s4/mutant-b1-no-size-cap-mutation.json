@@ -1,0 +1,11 @@
+{
+  "mutant": "b1-no-size-cap",
+  "file": "src/formal/save/blueprint_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/blueprint_store.gd",
+  "base_sha256": "ffc0ecb987d220fc9d60d16401838081b00d9b34761011b40669adc4207cf4f8",
+  "mutant_copy": "drivers/mutants/blueprint_store-b1-no-size-cap.gd",
+  "mutant_sha256": "f7013d2be06fdae356860ca324d25458e66c4051c4a0ee3e69010476356ac839",
+  "old": "\tif bytes.size() > MAX_BYTES:\n\t\treturn _k(\"unknown\", \"超过 256 KiB 上限，未解析\")\n",
+  "new": ""
+}

@@ -1,0 +1,24 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 720,
+  "failures": 6,
+  "failed": [
+    "B04-faults that unconfirmed mark blocks the ID (no fall-back to gen 1)",
+    "B04-blocked damaged newest mark: blocked, the healthy gen 2 not loaded",
+    "B04-blocked listed blocked and read-only",
+    "B04-blocked blocked: save and delete refused",
+    "B04-blocked blocked: nothing written or removed",
+    "B04-blocked a future-schema mark blocks too"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 8.398
+}

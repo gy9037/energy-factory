@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL [B03-collide] the deleted ID is only its mark now :: got ["0000000000000000000000000000003e.0000000000000001.json", "0000000000000000000000000000003e.0000000000000002.deleted.json"] want ["0000000000000000000000000000003e.0000000000000002.deleted.json"]
+FAIL [B04-delete] healthy saves removed, the mark kept :: got ["0000000000000000000000000000003f.0000000000000002.json", "0000000000000000000000000000003f.0000000000000003.json", "0000000000000000000000000000003f.0000000000000004.deleted.json"] want ["0000000000000000000000000000003f.0000000000000004.deleted.json"]
+FAIL [B04-clean] mark committed, clean failed: deleted with the warning :: { "ok": true, "committed": true, "id": "00000000000000000000000000000043", "gen": 3, "cleanup_warning": "", "error": "" }
+FT07_STORE checks=720 failures=3 elapsed_ms=6086

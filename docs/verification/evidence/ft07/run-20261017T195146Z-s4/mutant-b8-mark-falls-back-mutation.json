@@ -1,0 +1,11 @@
+{
+  "mutant": "b8-mark-falls-back",
+  "file": "src/formal/save/blueprint_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/blueprint_store.gd",
+  "base_sha256": "ffc0ecb987d220fc9d60d16401838081b00d9b34761011b40669adc4207cf4f8",
+  "mutant_copy": "drivers/mutants/blueprint_store-b8-mark-falls-back.gd",
+  "mutant_sha256": "49c1f60ccf6069bc99c17797472a074ac10d55f4119ca445202bc66d5ca7c2ec",
+  "old": "\t\tif c[\"op\"] == \"delete\":\n\t\t\te[\"gen\"] = c[\"gen\"]\n",
+  "new": "\t\tif c[\"op\"] == \"delete\" and c[\"kind\"] == \"valid\":\n\t\t\te[\"gen\"] = c[\"gen\"]\n"
+}

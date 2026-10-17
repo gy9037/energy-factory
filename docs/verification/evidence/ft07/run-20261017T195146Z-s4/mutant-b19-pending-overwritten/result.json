@@ -1,0 +1,4327 @@
+{
+  "checks": 720,
+  "elapsed_ms": 8333,
+  "failures": 4,
+  "results": [
+    {
+      "case": "B-00",
+      "detail": "",
+      "name": "fixture layouts are legal",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "1 code point saved at gen 1",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "file name is <id>.<gen16>.json, never the player name",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "40 code points saved",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "40 astral code points saved",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #0 \"图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图图\"",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #1 \"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #2 \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #3 \"\"",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #4 \"   \"",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #5 \"　 \"",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #6 \"a\\tb\"",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #7 \"名字\\n\"",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #8 \"a\\r\"",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #9 \"\\u001fa\"",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #10 \"a\\u007f\"",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #11 \"a\\u0080\"",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #12 \"a\\u0085\"",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #13 \"a\\u009f\"",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #14 7",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #15 null",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "name refused #16 [\"a\"]",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "refused names wrote nothing",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "refused names drew no ID",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "Unicode spaces trimmed, then 40 code points",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "stored and read back trimmed",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "inner spaces kept",
+      "ok": true
+    },
+    {
+      "case": "B01-name",
+      "detail": "",
+      "name": "a path-like name is only a label",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused: extra economy key in an item",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused: item key missing",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused: x fractional",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused: x integral float",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused: x text",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused: kind not text",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused: item not an object",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused: items not a list",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused: rot 4",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused: rot -1",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused: unknown kind",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused: out of field",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused: terrain",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused: overlap",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "unknown field refused",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "unknown field: list / read / delete refused",
+      "ok": true
+    },
+    {
+      "case": "B01-items",
+      "detail": "",
+      "name": "refused layouts wrote nothing",
+      "ok": true
+    },
+    {
+      "case": "B01-plan",
+      "detail": "",
+      "name": "fixture plan is a legal layout",
+      "ok": true
+    },
+    {
+      "case": "B01-plan",
+      "detail": "",
+      "name": "unbought land / missing research saved",
+      "ok": true
+    },
+    {
+      "case": "B01-plan",
+      "detail": "",
+      "name": "read back the normalised items",
+      "ok": true
+    },
+    {
+      "case": "B01-plan",
+      "detail": "",
+      "name": "quote marks UNPURCHASED F01-E2",
+      "ok": true
+    },
+    {
+      "case": "B01-plan",
+      "detail": "",
+      "name": "quote marks TECH_MISSING T2-00",
+      "ok": true
+    },
+    {
+      "case": "B01-plan",
+      "detail": "",
+      "name": "apply refuses the plan with both reasons",
+      "ok": true
+    },
+    {
+      "case": "B01-plan",
+      "detail": "",
+      "name": "apply left the world as it was",
+      "ok": true
+    },
+    {
+      "case": "B01-plan",
+      "detail": "",
+      "name": "world files untouched by blueprint I/O",
+      "ok": true
+    },
+    {
+      "case": "B01-plan",
+      "detail": "",
+      "name": "the seeded [] world still opens unchanged",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "a hand-made canonical envelope is valid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "sha mismatch: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "truncated: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "not UTF-8: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "overlong UTF-8: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "payload not JSON: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "payload a list: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "envelope with a third key: unknown (read-only)",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "envelope a list: unknown",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "other format (a world payload): unknown, label kept",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "schema {\"schema\":\"<erase>\"}: unknown",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "schema {\"schema\":\"1\"}: unknown",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "schema {\"schema\":0}: unknown",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "schema {\"schema\":1.5}: unknown",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "extra economy key in the payload: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "name key missing: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "rules missing: invalid (B03)",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "rules a number: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "fixture text holds \"x\":3",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "x written 3.0: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "gen written 1.0: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "x above 2^53 - 1: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "rot 5 in a file: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "overlap in a file: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "terrain in a file: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "out of field in a file: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "economy key in a file item: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "name \" a\" in a file: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "name \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" in a file: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "name \"\" in a file: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "name \"a\\t\" in a file: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "payload id differs from the file name: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "payload gen differs: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "payload op delete under a .json name: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "payload field F02 under blueprints/F01: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "payload field unknown: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "payload id upper case: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-file",
+      "detail": "",
+      "name": "payload gen 0 under a gen-0 name: invalid",
+      "ok": true
+    },
+    {
+      "case": "B01-size",
+      "detail": "",
+      "name": "padded file is exactly 262144 bytes",
+      "ok": true
+    },
+    {
+      "case": "B01-size",
+      "detail": "",
+      "name": "valid envelope of exactly 256 KiB loads",
+      "ok": true
+    },
+    {
+      "case": "B01-size",
+      "detail": "",
+      "name": "padded file is 262145 bytes",
+      "ok": true
+    },
+    {
+      "case": "B01-size",
+      "detail": "",
+      "name": "one byte more: unknown (read-only), not parsed",
+      "ok": true
+    },
+    {
+      "case": "B01-size",
+      "detail": "",
+      "name": "oversized garbage: unknown, not judged as damaged",
+      "ok": true
+    },
+    {
+      "case": "B01-size",
+      "detail": "",
+      "name": "classify: size judged first",
+      "ok": true
+    },
+    {
+      "case": "B01-names",
+      "detail": "",
+      "name": "names that are no blueprint names are ignored",
+      "ok": true
+    },
+    {
+      "case": "B01-names",
+      "detail": "",
+      "name": "list entries: one per planted ID",
+      "ok": true
+    },
+    {
+      "case": "B01-names",
+      "detail": "",
+      "name": "stray name untouched: readme.txt",
+      "ok": true
+    },
+    {
+      "case": "B01-names",
+      "detail": "",
+      "name": "stray name untouched: 0000000000000000000000000000014A.0000000000000001.json",
+      "ok": true
+    },
+    {
+      "case": "B01-names",
+      "detail": "",
+      "name": "stray name untouched: 00000000000000000000000000000141.1.json",
+      "ok": true
+    },
+    {
+      "case": "B01-names",
+      "detail": "",
+      "name": "stray name untouched: 00000000000000000000000000000142.0000000000000001.json.bak",
+      "ok": true
+    },
+    {
+      "case": "B01-names",
+      "detail": "",
+      "name": "stray name untouched: 00000000000000000000000000000143.0000000000000001.JSON",
+      "ok": true
+    },
+    {
+      "case": "B01-names",
+      "detail": "",
+      "name": "stray name untouched: 000000000000000000000000000001440000000000000001.json",
+      "ok": true
+    },
+    {
+      "case": "B01-names",
+      "detail": "",
+      "name": "world files untouched by blueprint I/O",
+      "ok": true
+    },
+    {
+      "case": "B01-names",
+      "detail": "",
+      "name": "the seeded [] world still opens unchanged",
+      "ok": true
+    },
+    {
+      "case": "B02-ids",
+      "detail": "",
+      "name": "new ID: 32 hex from the random source, gen 1",
+      "ok": true
+    },
+    {
+      "case": "B02-ids",
+      "detail": "",
+      "name": "same ID: the next gen",
+      "ok": true
+    },
+    {
+      "case": "B02-ids",
+      "detail": "",
+      "name": "read gives the newest gen",
+      "ok": true
+    },
+    {
+      "case": "B02-ids",
+      "detail": "",
+      "name": "save as: a new ID at gen 1 (same name allowed)",
+      "ok": true
+    },
+    {
+      "case": "B02-ids",
+      "detail": "",
+      "name": "newest 3 healthy gens kept",
+      "ok": true
+    },
+    {
+      "case": "B02-ids",
+      "detail": "",
+      "name": "2 logical IDs however many gens",
+      "ok": true
+    },
+    {
+      "case": "B02-ids",
+      "detail": "",
+      "name": "list entry: valid, gen 5, name, writable",
+      "ok": true
+    },
+    {
+      "case": "B02-ids",
+      "detail": "",
+      "name": "read returns a fresh copy",
+      "ok": true
+    },
+    {
+      "case": "B02-ids",
+      "detail": "",
+      "name": "world files untouched by blueprint I/O",
+      "ok": true
+    },
+    {
+      "case": "B02-ids",
+      "detail": "",
+      "name": "the seeded [] world still opens unchanged",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "32 IDs saved",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "used 32",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "33rd ID refused",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "refused: nothing written",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "quota checked before an ID is drawn",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "a new gen of an existing ID at the cap",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "delete at the cap",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "delete frees a share: used 31, the mark listed as deleted",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "a new ID fits again",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "used 32 again",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "a pending-only residue is not listed or counted",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "a read-only ID is listed and counted",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "full again with the read-only ID",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "an all-damaged ID is listed (invalid, writable) and counted",
+      "ok": true
+    },
+    {
+      "case": "B02-quota",
+      "detail": "",
+      "name": "another field has its own 32",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "write: not committed, said so",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "write: every committed file as it was",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "write: the old newest gen still loads",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "readback: not committed, said so",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "readback: every committed file as it was",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "readback: the old newest gen still loads",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "rename absent: not committed, said so",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "rename absent: every committed file as it was",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "rename absent: the old newest gen still loads",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "write fault left a half pending, readback fault a whole one",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "rename absent: error names the missing target",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "rename error + a valid older file under the name: not success",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "that file is judged damaged (identity) and skipped to gen 3",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "rename reported an error but the bytes are under the name: committed",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "gen 8 loads",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "clean fault: committed with the cleanup warning",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "clean fault: 4 healthy gens + the damaged one left",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "next save cleans normally",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "newest 3 healthy kept, the damaged gen 7 never removed",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "gen 7 bytes unchanged",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "pending files never loaded or removed",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "rename error + a foreign file under the name: not success",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "the foreign file is an unknown barrier: read-only, no fall-back",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "barrier: save and delete refused",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "barrier: nothing written",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "world files untouched by blueprint I/O",
+      "ok": true
+    },
+    {
+      "case": "B02-faults",
+      "detail": "",
+      "name": "the seeded [] world still opens unchanged",
+      "ok": true
+    },
+    {
+      "case": "B02-fallback",
+      "detail": "",
+      "name": "corrupt newest gen: falls back to gen 2 with notes",
+      "ok": true
+    },
+    {
+      "case": "B02-fallback",
+      "detail": "",
+      "name": "list shows the fall-back gen and notes",
+      "ok": true
+    },
+    {
+      "case": "B02-fallback",
+      "detail": "",
+      "name": "next save goes above the corrupt gen (4), never over it",
+      "ok": true
+    },
+    {
+      "case": "B02-fallback",
+      "detail": "",
+      "name": "corrupt gen 3 kept byte for byte",
+      "ok": true
+    },
+    {
+      "case": "B02-fallback",
+      "detail": "",
+      "name": "cleanup keeps 3 healthy and the corrupt one",
+      "ok": true
+    },
+    {
+      "case": "B02-fallback",
+      "detail": "",
+      "name": "all gens corrupt: invalid, nothing to load",
+      "ok": true
+    },
+    {
+      "case": "B02-fallback",
+      "detail": "",
+      "name": "all corrupt: listed invalid and writable",
+      "ok": true
+    },
+    {
+      "case": "B02-fallback",
+      "detail": "",
+      "name": "all corrupt: a new gen above them",
+      "ok": true
+    },
+    {
+      "case": "B02-fallback",
+      "detail": "",
+      "name": "corrupt original kept: 0000000000000000000000000000002e.0000000000000002.json",
+      "ok": true
+    },
+    {
+      "case": "B02-fallback",
+      "detail": "",
+      "name": "corrupt original kept: 0000000000000000000000000000002e.0000000000000003.json",
+      "ok": true
+    },
+    {
+      "case": "B02-fallback",
+      "detail": "",
+      "name": "corrupt original kept: 0000000000000000000000000000002e.0000000000000004.json",
+      "ok": true
+    },
+    {
+      "case": "B02-fallback",
+      "detail": "",
+      "name": "corrupt original kept: 0000000000000000000000000000002e.0000000000000005.json",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "missing rules: damaged, falls back to gen 2",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "missing rules: still writable, above it",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "missing rules: planted file kept byte for byte",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "future schema 2 with an unknown items shape: future barrier, no fall-back, label shown",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "future schema 2 with an unknown items shape: listed read-only with the reason",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "future schema 2 with an unknown items shape: save and delete refused",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "future schema 2 with an unknown items shape: nothing written or removed",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "future schema 2 with an unknown items shape: planted file kept byte for byte",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other rules: mismatch barrier, no fall-back, label shown",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other rules: listed read-only with the reason",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other rules: save and delete refused",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other rules: nothing written or removed",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other rules: planted file kept byte for byte",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other content: mismatch barrier, no fall-back, label shown",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other content: listed read-only with the reason",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other content: save and delete refused",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other content: nothing written or removed",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other content: planted file kept byte for byte",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "no schema: unknown barrier, no fall-back, label shown",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "no schema: listed read-only with the reason",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "no schema: save and delete refused",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "no schema: nothing written or removed",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "no schema: planted file kept byte for byte",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other format: unknown barrier, no fall-back, label shown",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other format: listed read-only with the reason",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other format: save and delete refused",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other format: nothing written or removed",
+      "ok": true
+    },
+    {
+      "case": "B03-version",
+      "detail": "",
+      "name": "other format: planted file kept byte for byte",
+      "ok": true
+    },
+    {
+      "case": "B03-binding",
+      "detail": "",
+      "name": "gen 2 bytes under gen 3, another ID's under gen 4: damaged, back to gen 2",
+      "ok": true
+    },
+    {
+      "case": "B03-binding",
+      "detail": "",
+      "name": "next gen 5 above the mismatched names",
+      "ok": true
+    },
+    {
+      "case": "B03-binding",
+      "detail": "",
+      "name": "mismatched copies kept",
+      "ok": true
+    },
+    {
+      "case": "B03-target",
+      "detail": "目标已存在，不覆盖",
+      "name": "existing final name: refused, not overwritten",
+      "ok": false
+    },
+    {
+      "case": "B03-target",
+      "detail": "",
+      "name": "existing pending: refused, not overwritten",
+      "ok": false
+    },
+    {
+      "case": "B03-target",
+      "detail": "",
+      "name": "high-water over the stray final and pending names: gen 11",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "a pending gen 7 counts: next gen 8",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "a directory with a pending name counts: gen 13",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "the last gen 2^53 - 1 is written",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "gen 2^53 - 1 loads",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "gens exhausted: save refused with the reason",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "gens exhausted: delete refused with the reason",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "exhausted: nothing written",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "save as a new ID still works",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "an over-range pending name: high-water at the bound, refused",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "the over-range ID still loads its gen 1",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "an over-range committed name: unknown barrier, not read",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "over-range barrier: save refused",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "a directory under a final name: unknown barrier, save refused",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "world files untouched by blueprint I/O",
+      "ok": true
+    },
+    {
+      "case": "B03-highwater",
+      "detail": "",
+      "name": "the seeded [] world still opens unchanged",
+      "ok": true
+    },
+    {
+      "case": "B03-collide",
+      "detail": "",
+      "name": "the deleted ID is only its mark now",
+      "ok": true
+    },
+    {
+      "case": "B03-collide",
+      "detail": "",
+      "name": "collisions with a live ID, a deleted ID, a stray name and a residue are drawn again",
+      "ok": true
+    },
+    {
+      "case": "B03-collide",
+      "detail": "",
+      "name": "16 collisions: refused with the reason",
+      "ok": true
+    },
+    {
+      "case": "B03-collide",
+      "detail": "",
+      "name": "exhaustion wrote nothing",
+      "ok": true
+    },
+    {
+      "case": "B03-collide",
+      "detail": "",
+      "name": "random source failure refused: []",
+      "ok": true
+    },
+    {
+      "case": "B03-collide",
+      "detail": "",
+      "name": "random source failure refused: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+      "ok": true
+    },
+    {
+      "case": "B03-collide",
+      "detail": "",
+      "name": "random source failure refused: <null>",
+      "ok": true
+    },
+    {
+      "case": "B03-collide",
+      "detail": "",
+      "name": "random source failure refused: 0123456789abcdef",
+      "ok": true
+    },
+    {
+      "case": "B03-collide",
+      "detail": "",
+      "name": "source failures wrote nothing",
+      "ok": true
+    },
+    {
+      "case": "B03-collide",
+      "detail": "",
+      "name": "world files untouched by blueprint I/O",
+      "ok": true
+    },
+    {
+      "case": "B03-collide",
+      "detail": "",
+      "name": "the seeded [] world still opens unchanged",
+      "ok": true
+    },
+    {
+      "case": "B03-collide",
+      "detail": "",
+      "name": "world files untouched by blueprint I/O",
+      "ok": true
+    },
+    {
+      "case": "B03-collide",
+      "detail": "",
+      "name": "the seeded [] world still opens unchanged",
+      "ok": true
+    },
+    {
+      "case": "B04-delete",
+      "detail": "",
+      "name": "delete commits a mark one gen above",
+      "ok": true
+    },
+    {
+      "case": "B04-delete",
+      "detail": "",
+      "name": "healthy saves removed, the mark kept",
+      "ok": true
+    },
+    {
+      "case": "B04-delete",
+      "detail": "",
+      "name": "the mark: op delete, name \"\", items []",
+      "ok": true
+    },
+    {
+      "case": "B04-delete",
+      "detail": "",
+      "name": "read: deleted, nothing loaded",
+      "ok": true
+    },
+    {
+      "case": "B04-delete",
+      "detail": "",
+      "name": "listed deleted and read-only, its share freed",
+      "ok": true
+    },
+    {
+      "case": "B04-delete",
+      "detail": "",
+      "name": "no revival: save and delete refused",
+      "ok": true
+    },
+    {
+      "case": "B04-delete",
+      "detail": "",
+      "name": "refused: nothing written",
+      "ok": true
+    },
+    {
+      "case": "B04-delete",
+      "detail": "",
+      "name": "after a restart: still deleted, still refused",
+      "ok": true
+    },
+    {
+      "case": "B04-delete",
+      "detail": "",
+      "name": "the other ID untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-faults",
+      "detail": "",
+      "name": "write: not deleted, said so",
+      "ok": true
+    },
+    {
+      "case": "B04-faults",
+      "detail": "",
+      "name": "write: committed files as they were",
+      "ok": true
+    },
+    {
+      "case": "B04-faults",
+      "detail": "",
+      "name": "write: still loads",
+      "ok": true
+    },
+    {
+      "case": "B04-faults",
+      "detail": "",
+      "name": "readback: not deleted, said so",
+      "ok": true
+    },
+    {
+      "case": "B04-faults",
+      "detail": "",
+      "name": "readback: committed files as they were",
+      "ok": true
+    },
+    {
+      "case": "B04-faults",
+      "detail": "",
+      "name": "readback: still loads",
+      "ok": true
+    },
+    {
+      "case": "B04-faults",
+      "detail": "",
+      "name": "rename absent: not deleted, said so",
+      "ok": true
+    },
+    {
+      "case": "B04-faults",
+      "detail": "",
+      "name": "rename absent: committed files as they were",
+      "ok": true
+    },
+    {
+      "case": "B04-faults",
+      "detail": "",
+      "name": "rename absent: still loads",
+      "ok": true
+    },
+    {
+      "case": "B04-faults",
+      "detail": "",
+      "name": "rename reported an error but the mark is under its name: deleted",
+      "ok": true
+    },
+    {
+      "case": "B04-faults",
+      "detail": "",
+      "name": "then read as deleted",
+      "ok": true
+    },
+    {
+      "case": "B04-faults",
+      "detail": "",
+      "name": "rename error + a save file under the mark's name: not deleted",
+      "ok": true
+    },
+    {
+      "case": "B04-faults",
+      "detail": "",
+      "name": "that unconfirmed mark blocks the ID (no fall-back to gen 1)",
+      "ok": true
+    },
+    {
+      "case": "B04-clean",
+      "detail": "",
+      "name": "mark committed, clean failed: deleted with the warning",
+      "ok": true
+    },
+    {
+      "case": "B04-clean",
+      "detail": "",
+      "name": "old saves left beside the mark",
+      "ok": true
+    },
+    {
+      "case": "B04-clean",
+      "detail": "",
+      "name": "not revived by the leftover saves",
+      "ok": true
+    },
+    {
+      "case": "B04-clean",
+      "detail": "",
+      "name": "restart: still deleted, save refused",
+      "ok": true
+    },
+    {
+      "case": "B04-clean",
+      "detail": "",
+      "name": "no automatic cleanup on reopen",
+      "ok": true
+    },
+    {
+      "case": "B04-blocked",
+      "detail": "",
+      "name": "damaged newest mark: blocked, the healthy gen 2 not loaded",
+      "ok": true
+    },
+    {
+      "case": "B04-blocked",
+      "detail": "",
+      "name": "listed blocked and read-only",
+      "ok": true
+    },
+    {
+      "case": "B04-blocked",
+      "detail": "",
+      "name": "blocked: save and delete refused",
+      "ok": true
+    },
+    {
+      "case": "B04-blocked",
+      "detail": "",
+      "name": "blocked: nothing written or removed",
+      "ok": true
+    },
+    {
+      "case": "B04-blocked",
+      "detail": "",
+      "name": "a future-schema mark blocks too",
+      "ok": true
+    },
+    {
+      "case": "B04-blocked",
+      "detail": "",
+      "name": "world files untouched by blueprint I/O",
+      "ok": true
+    },
+    {
+      "case": "B04-blocked",
+      "detail": "",
+      "name": "the seeded [] world still opens unchanged",
+      "ok": true
+    },
+    {
+      "case": "B04-readonly",
+      "detail": "",
+      "name": "a second store opens read-only (lock held)",
+      "ok": true
+    },
+    {
+      "case": "B04-readonly",
+      "detail": "",
+      "name": "the read-only store still lists and reads",
+      "ok": true
+    },
+    {
+      "case": "B04-readonly",
+      "detail": "",
+      "name": "read-only: save / save as / delete refused",
+      "ok": true
+    },
+    {
+      "case": "B04-readonly",
+      "detail": "",
+      "name": "read-only: nothing written",
+      "ok": true
+    },
+    {
+      "case": "B04-readonly",
+      "detail": "",
+      "name": "takeover by the second store",
+      "ok": true
+    },
+    {
+      "case": "B04-readonly",
+      "detail": "",
+      "name": "the second store now holds the lock",
+      "ok": true
+    },
+    {
+      "case": "B04-readonly",
+      "detail": "",
+      "name": "lost lock: save and delete refused",
+      "ok": true
+    },
+    {
+      "case": "B04-readonly",
+      "detail": "",
+      "name": "lost lock: nothing written",
+      "ok": true
+    },
+    {
+      "case": "B04-readonly",
+      "detail": "",
+      "name": "the new holder writes",
+      "ok": true
+    },
+    {
+      "case": "B04-readonly",
+      "detail": "",
+      "name": "lock released by its holder (no owner.json): the old store still refused",
+      "ok": true
+    },
+    {
+      "case": "B04-readonly",
+      "detail": "",
+      "name": "no lock: nothing written",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / list: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / list: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / list: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / list: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / list: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / list: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / list: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / list: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / list: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / read: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / read: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / read: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / read: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / read: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / read: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / read: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / read: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / read: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save as: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save as: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save as: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save as: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save as: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save as: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save as: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save as: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / save as: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / delete: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / delete: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / delete: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / delete: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / delete: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / delete: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / delete: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / delete: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "field dir / delete: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / list: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / list: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / list: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / list: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / list: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / list: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / list: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / list: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / list: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / read: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / read: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / read: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / read: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / read: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / read: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / read: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / read: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / read: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save as: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save as: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save as: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save as: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save as: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save as: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save as: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save as: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / save as: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / delete: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / delete: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / delete: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / delete: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / delete: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / delete: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / delete: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / delete: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "blueprints dir / delete: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / list: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / list: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / list: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / list: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / list: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / list: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / list: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / list: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / list: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / read: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / read: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / read: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / read: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / read: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / read: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / read: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / read: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / read: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save as: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save as: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save as: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save as: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save as: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save as: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save as: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save as: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / save as: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / delete: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / delete: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / delete: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / delete: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / delete: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / delete: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / delete: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / delete: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "old final name / delete: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / list: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / list: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / list: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / list: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / list: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / list: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / list: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / list: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / list: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / read: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / read: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / read: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / read: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / read: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / read: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / read: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / read: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / read: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save as: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save as: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save as: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save as: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save as: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save as: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save as: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save as: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / save as: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / delete: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / delete: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / delete: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / delete: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / delete: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / delete: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / delete: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / delete: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "newest final name / delete: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / list: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / list: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / list: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / list: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / list: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / list: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / list: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / list: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / list: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / read: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / read: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / read: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / read: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / read: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / read: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / read: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / read: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / read: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save as: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save as: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save as: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save as: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save as: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save as: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save as: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save as: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / save as: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / delete: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / delete: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / delete: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / delete: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / delete: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / delete: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / delete: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / delete: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a file / delete: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / list: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / list: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / list: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / list: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / list: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / list: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / list: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / list: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / list: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / read: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / read: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / read: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / read: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / read: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / read: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / read: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / read: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / read: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save as: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save as: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save as: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save as: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save as: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save as: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save as: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save as: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / save as: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / delete: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / delete: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / delete: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / delete: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / delete: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / delete: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / delete: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / delete: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name to a dir / delete: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / list: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / list: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / list: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / list: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / list: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / list: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / list: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / list: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / list: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / read: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / read: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / read: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / read: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / read: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / read: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / read: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / read: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / read: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save as: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save as: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save as: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save as: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save as: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save as: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save as: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save as: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / save as: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / delete: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / delete: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / delete: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / delete: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / delete: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / delete: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / delete: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / delete: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "next final name dangling / delete: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / list: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / list: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / list: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / list: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / list: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / list: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / list: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / list: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / list: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / read: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / read: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / read: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / read: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / read: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / read: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / read: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / read: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / read: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save as: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save as: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save as: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save as: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save as: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save as: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save as: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save as: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / save as: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / delete: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / delete: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / delete: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / delete: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / delete: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / delete: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / delete: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / delete: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "pending / delete: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / list: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / list: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / list: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / list: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / list: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / list: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / list: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / list: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / list: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / read: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / read: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / read: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / read: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / read: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / read: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / read: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / read: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / read: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save as: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save as: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save as: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save as: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save as: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save as: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save as: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save as: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / save as: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / delete: symlink planted",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / delete: refused naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / delete: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / delete: then read-only, a save as refused",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / delete: no ID drawn",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / delete: the link kept, not followed / moved / removed",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / delete: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / delete: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links",
+      "detail": "",
+      "name": "delete mark name / delete: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked pending at commit: planted by the draw",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked pending at commit: not saved, naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked pending at commit: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked pending at commit: the other name never written",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked pending at commit: the link kept",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked pending at commit: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked pending at commit: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked pending at commit: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked target at commit: planted by the draw",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked target at commit: not saved, naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked target at commit: the writer lock released",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked target at commit: the other name never written",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked target at commit: the link kept",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked target at commit: link target untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked target at commit: world files untouched",
+      "ok": true
+    },
+    {
+      "case": "B04-links-race",
+      "detail": "",
+      "name": "symlinked target at commit: the world opens read-only naming the link",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "old gen 2 replaced by a hard link to a file outside",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "hard-linked pending gen 3 and final gen 5 planted",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "read as plain names: gen 5 damaged, back to gen 2",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "next gen above every hard-linked name (6), still writable",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "nothing written through the hard links",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "gens 7, 8 saved",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "cleanup unlinked gens 1, 2; the damaged gen 5 kept",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "the hard-linked pending kept",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "outside files keep their names and bytes",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "the old gen's other name still holds its bytes",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "hard-linked pending at commit: planted by the draw",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "{ \"ok\": true, \"committed\": true, \"id\": \"00000000000000000000000000000470\", \"gen\": 1, \"name\": \"竞\", \"cleanup_warning\": \"\", \"error\": \"\" }",
+      "name": "hard-linked pending at commit: refused as an existing name",
+      "ok": false
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "got { \"hp.bin\": [229, 164, 150, 233, 131, 168, 32, 112, 101, 110, 100, 105, 110, 103], \"ht.bin\": [229, 164, 150, 233, 131, 168, 231, 155, 174, 230, 160, 135], \"n-pending.bin\": [123, 34, 112, 97, 121, 108, 111, 97, 100, 34, 58, 34, 123, 92, 34, 98, 108, 117, 101, 112, 114, 105, 110, 116, 95, 105, 100, 92, 34, 58, 92, 34, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 52, 55, 48, 92, 34, 44, 92, 34, 99, 111, 110, 116, 101, 110, 116, 92, 34, 58, 92, 34, 102, 111, 114, 109, 97, 108, 45, 102, 49, 45, 99, 111, 110, 116, 101, 110, 116, 45, 49, 46, 48, 46, 48, 92, 34, 44, 92, 34, 102, 105, 101, 108, 100, 92, 34, 58, 92, 34, 70, 48, 49, 92, 34, 44, 92, 34, 102, 111, 114, 109, 97, 116, 92, 34, 58, 92, 34, 101, 110, 101, 114, 103, 121, 45, 102, 97, 99, 116, 111, 114, 121, 45, 102, 111, 114, 109, 97, 108, 45, 102, 49, 45, 98, 108, 117, 101, 112, 114, 105, 110, 116, 92, 34, 44, 92, 34, 103, 101, 110, 92, 34, 58, 49, 44, 92, 34, 105, 116, 101, 109, 115, 92, 34, 58, 91, 123, 92, 34, 107, 105, 110, 100, 92, 34, 58, 92, 34, 67, 49, 92, 34, 44, 92, 34, 114, 111, 116, 92, 34, 58, 48, 44, 92, 34, 120, 92, 34, 58, 51, 44, 92, 34, 121, 92, 34, 58, 51, 125, 93, 44, 92, 34, 110, 97, 109, 101, 92, 34, 58, 92, 34, 231, 171, 158, 92, 34, 44, 92, 34, 111, 112, 92, 34, 58, 92, 34, 115, 97, 118, 101, 92, 34, 44, 92, 34, 114, 117, 108, 101, 115, 92, 34, 58, 92, 34, 102, 111, 114, 109, 97, 108, 45, 102, 49, 45, 114, 117, 108, 101, 115, 45, 49, 92, 34, 44, 92, 34, 115, 99, 104, 101, 109, 97, 92, 34, 58, 49, 125, 34, 44, 34, 115, 104, 97, 50, 53, 54, 34, 58, 34, 99, 53, 51, 99, 51, 54, 97, 49, 100, 53, 50, 51, 51, 49, 97, 53, 48, 53, 55, 98, 53, 53, 55, 57, 55, 54, 55, 100, 97, 101, 102, 49, 52, 55, 52, 54, 49, 56, 48, 49, 101, 52, 97, 98, 48, 100, 55, 100, 50, 57, 48, 101, 57, 48, 48, 52, 57, 102, 50, 97, 54, 52, 55, 101, 34, 125], \"old2.json\": [123, 34, 112, 97, 121, 108, 111, 97, 100, 34, 58, 34, 123, 92, 34, 98, 108, 117, 101, 112, 114, 105, 110, 116, 95, 105, 100, 92, 34, 58, 92, 34, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 55, 54, 92, 34, 44, 92, 34, 99, 111, 110, 116, 101, 110, 116, 92, 34, 58, 92, 34, 102, 111, 114, 109, 97, 108, 45, 102, 49, 45, 99, 111, 110, 116, 101, 110, 116, 45, 49, 46, 48, 46, 48, 92, 34, 44, 92, 34, 102, 105, 101, 108, 100, 92, 34, 58, 92, 34, 70, 48, 49, 92, 34, 44, 92, 34, 102, 111, 114, 109, 97, 116, 92, 34, 58, 92, 34, 101, 110, 101, 114, 103, 121, 45, 102, 97, 99, 116, 111, 114, 121, 45, 102, 111, 114, 109, 97, 108, 45, 102, 49, 45, 98, 108, 117, 101, 112, 114, 105, 110, 116, 92, 34, 44, 92, 34, 103, 101, 110, 92, 34, 58, 50, 44, 92, 34, 105, 116, 101, 109, 115, 92, 34, 58, 91, 123, 92, 34, 107, 105, 110, 100, 92, 34, 58, 92, 34, 67, 49, 92, 34, 44, 92, 34, 114, 111, 116, 92, 34, 58, 48, 44, 92, 34, 120, 92, 34, 58, 51, 44, 92, 34, 121, 92, 34, 58, 51, 125, 44, 123, 92, 34, 107, 105, 110, 100, 92, 34, 58, 92, 34, 71, 49, 92, 34, 44, 92, 34, 114, 111, 116, 92, 34, 58, 48, 44, 92, 34, 120, 92, 34, 58, 50, 44, 92, 34, 121, 92, 34, 58, 50, 125, 93, 44, 92, 34, 110, 97, 109, 101, 92, 34, 58, 92, 34, 231, 161, 172, 50, 92, 34, 44, 92, 34, 111, 112, 92, 34, 58, 92, 34, 115, 97, 118, 101, 92, 34, 44, 92, 34, 114, 117, 108, 101, 115, 92, 34, 58, 92, 34, 102, 111, 114, 109, 97, 108, 45, 102, 49, 45, 114, 117, 108, 101, 115, 45, 49, 92, 34, 44, 92, 34, 115, 99, 104, 101, 109, 97, 92, 34, 58, 49, 125, 34, 44, 34, 115, 104, 97, 50, 53, 54, 34, 58, 34, 53, 97, 101, 49, 99, 50, 49, 55, 55, 52, 102, 53, 55, 50, 102, 100, 99, 53, 52, 53, 102, 97, 48, 54, 57, 49, 50, 57, 98, 54, 50, 53, 100, 51, 55, 49, 49, 49, 55, 102, 97, 50, 102, 102, 51, 55, 50, 55, 48, 99, 57, 100, 49, 51, 54, 48, 50, 57, 51, 48, 98, 99, 97, 100, 34, 125] } want { \"hp.bin\": [229, 164, 150, 233, 131, 168, 32, 112, 101, 110, 100, 105, 110, 103], \"ht.bin\": [229, 164, 150, 233, 131, 168, 231, 155, 174, 230, 160, 135], \"n-pending.bin\": [229, 164, 150, 233, 131, 168, 32, 112, 101, 110, 100, 105, 110, 103], \"old2.json\": [123, 34, 112, 97, 121, 108, 111, 97, 100, 34, 58, 34, 123, 92, 34, 98, 108, 117, 101, 112, 114, 105, 110, 116, 95, 105, 100, 92, 34, 58, 92, 34, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 55, 54, 92, 34, 44, 92, 34, 99, 111, 110, 116, 101, 110, 116, 92, 34, 58, 92, 34, 102, 111, 114, 109, 97, 108, 45, 102, 49, 45, 99, 111, 110, 116, 101, 110, 116, 45, 49, 46, 48, 46, 48, 92, 34, 44, 92, 34, 102, 105, 101, 108, 100, 92, 34, 58, 92, 34, 70, 48, 49, 92, 34, 44, 92, 34, 102, 111, 114, 109, 97, 116, 92, 34, 58, 92, 34, 101, 110, 101, 114, 103, 121, 45, 102, 97, 99, 116, 111, 114, 121, 45, 102, 111, 114, 109, 97, 108, 45, 102, 49, 45, 98, 108, 117, 101, 112, 114, 105, 110, 116, 92, 34, 44, 92, 34, 103, 101, 110, 92, 34, 58, 50, 44, 92, 34, 105, 116, 101, 109, 115, 92, 34, 58, 91, 123, 92, 34, 107, 105, 110, 100, 92, 34, 58, 92, 34, 67, 49, 92, 34, 44, 92, 34, 114, 111, 116, 92, 34, 58, 48, 44, 92, 34, 120, 92, 34, 58, 51, 44, 92, 34, 121, 92, 34, 58, 51, 125, 44, 123, 92, 34, 107, 105, 110, 100, 92, 34, 58, 92, 34, 71, 49, 92, 34, 44, 92, 34, 114, 111, 116, 92, 34, 58, 48, 44, 92, 34, 120, 92, 34, 58, 50, 44, 92, 34, 121, 92, 34, 58, 50, 125, 93, 44, 92, 34, 110, 97, 109, 101, 92, 34, 58, 92, 34, 231, 161, 172, 50, 92, 34, 44, 92, 34, 111, 112, 92, 34, 58, 92, 34, 115, 97, 118, 101, 92, 34, 44, 92, 34, 114, 117, 108, 101, 115, 92, 34, 58, 92, 34, 102, 111, 114, 109, 97, 108, 45, 102, 49, 45, 114, 117, 108, 101, 115, 45, 49, 92, 34, 44, 92, 34, 115, 99, 104, 101, 109, 97, 92, 34, 58, 49, 125, 34, 44, 34, 115, 104, 97, 50, 53, 54, 34, 58, 34, 53, 97, 101, 49, 99, 50, 49, 55, 55, 52, 102, 53, 55, 50, 102, 100, 99, 53, 52, 53, 102, 97, 48, 54, 57, 49, 50, 57, 98, 54, 50, 53, 100, 51, 55, 49, 49, 49, 55, 102, 97, 50, 102, 102, 51, 55, 50, 55, 48, 99, 57, 100, 49, 51, 54, 48, 50, 57, 51, 48, 98, 99, 97, 100, 34, 125] }",
+      "name": "hard-linked pending at commit: nothing written through it",
+      "ok": false
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "hard-linked pending at commit: the store stays writable",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "hard-linked target at commit: planted by the draw",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "hard-linked target at commit: refused as an existing name",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "hard-linked target at commit: nothing written through it",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "hard-linked target at commit: the store stays writable",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "world files untouched by blueprint I/O",
+      "ok": true
+    },
+    {
+      "case": "B04-hardlinks",
+      "detail": "",
+      "name": "the seeded [] world still opens unchanged",
+      "ok": true
+    }
+  ]
+}

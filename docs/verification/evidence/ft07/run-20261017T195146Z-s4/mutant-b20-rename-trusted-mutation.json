@@ -1,0 +1,11 @@
+{
+  "mutant": "b20-rename-trusted",
+  "file": "src/formal/save/blueprint_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/blueprint_store.gd",
+  "base_sha256": "ffc0ecb987d220fc9d60d16401838081b00d9b34761011b40669adc4207cf4f8",
+  "mutant_copy": "drivers/mutants/blueprint_store-b20-rename-trusted.gd",
+  "mutant_sha256": "dc70ee0a0046d44250e45d34f3a6148a389ca70631d1e07b3baf1a12a4cbb820",
+  "old": "if WorldStore._sha(_bytes(target)) != sha:",
+  "new": "if WorldStore._sha(_bytes(target)) == \"\":"
+}

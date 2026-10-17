@@ -1,0 +1,11 @@
+{
+  "mutant": "b15-hw-skips-pending",
+  "file": "src/formal/save/blueprint_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/blueprint_store.gd",
+  "base_sha256": "ffc0ecb987d220fc9d60d16401838081b00d9b34761011b40669adc4207cf4f8",
+  "mutant_copy": "drivers/mutants/blueprint_store-b15-hw-skips-pending.gd",
+  "mutant_sha256": "68bbb0e4108d74a5382c4d24c1ddbdc130dc739e1a69312351efa862f44d3ea8",
+  "old": "\t\te[\"hw\"] = Dec.MAX_JSON_INT if g < 0 else maxi(e[\"hw\"], g)\n\t\tif pn[\"op\"] != \"pending\":\n",
+  "new": "\t\tif pn[\"op\"] != \"pending\":\n\t\t\te[\"hw\"] = Dec.MAX_JSON_INT if g < 0 else maxi(e[\"hw\"], g)\n"
+}

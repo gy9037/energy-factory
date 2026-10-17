@@ -4,6 +4,7 @@ extends RefCounted
 ##   world-<seq>.json.pending  being written; never loaded
 ##   writer.lock/owner.json    single-writer lock (make_dir is the atomic claim)
 ##   quarantine/               invalid originals, never deleted automatically
+##   blueprints/<field>/       blueprint files (blueprint_store.gd: same lock, same link rules)
 ## Without the lock the store is read-only: it loads, but never writes, renames or quarantines.
 ## Game paths inside the root must be plain files/dirs (FT-02 §11, K-18): every open, write, rename
 ## and delete first checks the target and its in-root parent with is_link. A link is never followed,
@@ -15,6 +16,8 @@ const Dec = preload("res://src/formal/model/dec.gd")
 const KEEP := 3
 const LOCK_DIR := "writer.lock"
 const QUAR_DIR := "quarantine"
+## Blueprint files (FT-07 §7.2), written by blueprint_store.gd under this store's writer.lock.
+const BP_DIR := "blueprints"
 const OWNER := "owner.json"
 ## Decimal form of the seq upper bound (shared with the codec, Dec.MAX_JSON_INT = 2^53 - 1).
 const MAX_SEQ_DIGITS := "9007199254740991"
@@ -102,23 +105,36 @@ func _link_found(names: Array) -> void:
 	_release_lock()
 
 
-## Game paths in the root that are links: world-* entries, quarantine/ and writer.lock/ themselves
-## and their entries. Only names are listed; nothing is opened through a link.
+## Game paths in the root that are links: world-* entries, quarantine/, writer.lock/ and blueprints/
+## themselves and their entries, and every entry of each plain blueprints/<field>/ (FT-07 §8). Only
+## names are listed; nothing is opened through a link.
 func _scan_links() -> Array:
 	var out: Array = []
 	for n in Array(_da.get_files()) + Array(_da.get_directories()):
-		if (n.begins_with("world-") or n == QUAR_DIR or n == LOCK_DIR) and _link(_p(n)):
+		if (n.begins_with("world-") or n in [QUAR_DIR, LOCK_DIR, BP_DIR]) and _link(_p(n)):
 			out.append(n)
-	for sub in [QUAR_DIR, LOCK_DIR]:
-		if out.has(sub) or not DirAccess.dir_exists_absolute(_p(sub)):
-			continue
-		var sd := DirAccess.open(_p(sub))
-		if sd == null:
-			continue
-		for n in Array(sd.get_files()) + Array(sd.get_directories()):
-			if _link(_p(sub).path_join(n)):
-				out.append(sub + "/" + n)
+	for sub in [QUAR_DIR, LOCK_DIR, BP_DIR]:
+		out.append_array(_links_in(sub, out))
+	if not out.has(BP_DIR) and DirAccess.dir_exists_absolute(_p(BP_DIR)):
+		var bd := DirAccess.open(_p(BP_DIR))
+		if bd != null:
+			for f in bd.get_directories():
+				out.append_array(_links_in(BP_DIR + "/" + f, out))
 	return out
+
+
+## Entries of the in-root dir sub that are links ("sub/name"); none when sub itself is listed in out.
+func _links_in(sub: String, out: Array) -> Array:
+	var found: Array = []
+	if out.has(sub) or not DirAccess.dir_exists_absolute(_p(sub)):
+		return found
+	var sd := DirAccess.open(_p(sub))
+	if sd == null:
+		return found
+	for n in Array(sd.get_files()) + Array(sd.get_directories()):
+		if _link(_p(sub).path_join(n)):
+			found.append(sub + "/" + n)
+	return found
 
 
 func _claim_lock() -> bool:
@@ -143,10 +159,12 @@ func _lock_is_mine() -> bool:
 	if not locked:
 		return false
 	var owner := _p(LOCK_DIR).path_join(OWNER)
-	if _link(_p(LOCK_DIR)) or _link(owner):
+	if _link(_p(LOCK_DIR)) or _link(owner) or not FileAccess.file_exists(owner):
 		return false
-	var o = JSON.parse_string(FileAccess.get_file_as_string(owner))
-	return typeof(o) == TYPE_DICTIONARY and o.get("token") == token
+	var j := JSON.new()  # quiet: a missing / damaged owner.json (lock taken over) logs nothing
+	if j.parse(FileAccess.get_file_as_string(owner)) != OK:
+		return false
+	return typeof(j.data) == TYPE_DICTIONARY and j.data.get("token") == token
 
 
 ## Removes our own lock (only if writer.lock and owner.json are plain and carry our token).

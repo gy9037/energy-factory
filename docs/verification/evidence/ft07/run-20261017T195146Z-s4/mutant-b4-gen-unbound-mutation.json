@@ -1,0 +1,11 @@
+{
+  "mutant": "b4-gen-unbound",
+  "file": "src/formal/save/blueprint_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/blueprint_store.gd",
+  "base_sha256": "ffc0ecb987d220fc9d60d16401838081b00d9b34761011b40669adc4207cf4f8",
+  "mutant_copy": "drivers/mutants/blueprint_store-b4-gen-unbound.gd",
+  "mutant_sha256": "01070bbb286a9718a31476de2954c536db6737f387b76135764585d1e024c909",
+  "old": "if p[\"blueprint_id\"] != want[\"id\"] or p[\"gen\"] != want[\"gen\"] or p[\"op\"] != want[\"op\"] \\",
+  "new": "if p[\"blueprint_id\"] != want[\"id\"] or p[\"op\"] != want[\"op\"] \\"
+}

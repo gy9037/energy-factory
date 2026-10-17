@@ -1,0 +1,11 @@
+{
+  "mutant": "b19-pending-overwritten",
+  "file": "src/formal/save/blueprint_store.gd",
+  "runner": "ft07b",
+  "base_copy": "drivers/under-test-v1/blueprint_store.gd",
+  "base_sha256": "ffc0ecb987d220fc9d60d16401838081b00d9b34761011b40669adc4207cf4f8",
+  "mutant_copy": "drivers/mutants/blueprint_store-b19-pending-overwritten.gd",
+  "mutant_sha256": "72e21f457490d8b059371a9d36788655fcf88941d059139d9b512a5b86d782d0",
+  "old": "\tif _exists(target) or _exists(pending):\n\t\treturn \"目标或 pending 已存在，不覆盖\"\n",
+  "new": ""
+}
