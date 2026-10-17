@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "checks": 146,
+  "failures": 4,
+  "failed": [
+    "A05 sell R1 #8 only: RESEARCH_STOP alone, no CHAIN_BREAK",
+    "A05 sell U1 and R1: two separate risks, by code",
+    "A05 empty field: CHAIN_BREAK for all five classes and RESEARCH_STOP; nothing for the sold G1 / C1",
+    "A05 sell C1 #2 (L1), U1, R1: four risks sorted by code"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 0.926
+}

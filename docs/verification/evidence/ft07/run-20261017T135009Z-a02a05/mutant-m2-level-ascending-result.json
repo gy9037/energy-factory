@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "checks": 146,
+  "failures": 4,
+  "failed": [
+    "A02-match three targets, two rows: each row used once (L1 #1 first), the third bought at L0 for 360 C",
+    "A02-match #10 at L2 (Commands.upgrade twice) first by level, then #1 before #9 by id; #9 sold",
+    "A02-match mixed plan (3 G1 re-placed, U1 sold, R1 moved, 2 C1 bought): lines, totals, issues, funding",
+    "A02-match mixed plan risks: CHAIN_BREAK (U1), G1 #1 loses C1 #2, G1 #9 gains the bought C1 (6,8)"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 0.912
+}

@@ -1,0 +1,10 @@
+{
+  "mutant": "m7-no-overlap-check",
+  "file": "src/formal/model/layout.gd",
+  "base_copy": "drivers/under-test-v1/layout.gd",
+  "base_sha256": "00e6d29d6f894eef269194cf85a1b79deebd24075fdd6d54b4343de7ac3d6582",
+  "mutant_copy": "drivers/mutants/layout-m7-no-overlap-check.gd",
+  "mutant_sha256": "85ba8caf5f0023cfccce88146b0399e59c97ecaa7d72464add6fcaccfc4717c0",
+  "old": "\t\t\tpairs.append(_r(\"OCCUPIED\", {\"a\": good[i].duplicate(), \"b\": it.duplicate()}))\n",
+  "new": "\t\t\tpass\n"
+}

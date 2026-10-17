@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "checks": 146,
+  "failures": 7,
+  "failed": [
+    "A02-match mixed plan risks: CHAIN_BREAK (U1), G1 #1 loses C1 #2, G1 #9 gains the bought C1 (6,8)",
+    "A05 sell C1 #2 at L1: COOLING_CHANGE for G1 #1 and UPGRADE_LOSS #2, by code",
+    "A05 sell C1 #2 (L1), U1, R1: four risks sorted by code",
+    "A05 C1 #2 moved away to (9,9): G1 #1 loses cooler 2",
+    "A05 G1 #1 moved to (2,7), away from C1 #2: COOLING_CHANGE",
+    "A05 C1 #2 sold: G1 #1 loses it",
+    "A05 a C1 bought at (3,4) next to G1 #1: after_new lists it"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 0.871
+}

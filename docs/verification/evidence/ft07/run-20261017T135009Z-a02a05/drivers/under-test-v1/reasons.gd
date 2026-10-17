@@ -1,0 +1,108 @@
+extends RefCounted
+## Chinese text for command reason codes (FT-03 checklist §8). Every reason is shown, not only the first.
+## Layout targets (FT-07 §5.1): OUT_OF_FIELD / TERRAIN may carry the target {kind,x,y,rot}, OCCUPIED the
+## two overlapping targets {a, b}; neither out-of-field nor terrain is ever offered as "buy land".
+
+static func text(cat, r: Dictionary) -> String:
+	var a = r.get("arg")
+	match r["code"]:
+		"OUT_OF_FIELD":
+			if typeof(a) == TYPE_DICTIONARY:
+				return "%s 超出场地边界" % target(cat, a)
+			return "超出场地边界"
+		"TERRAIN":
+			if typeof(a) == TYPE_DICTIONARY:
+				return "%s 压到岩石等地形（永久不可建）" % target(cat, a)
+			return "压到岩石等地形（永久不可建）"
+		"UNPURCHASED":
+			return "压到未购土地 %s，需先购买该扩建段" % a
+		"OCCUPIED":
+			if typeof(a) == TYPE_DICTIONARY:
+				return "%s 与 %s 重叠" % [target(cat, a["a"]), target(cat, a["b"])]
+			return "与已有设备 #%d 重叠" % a
+		"UNKNOWN_FIELD":
+			return "未知场地 %s" % str(a)
+		"UNKNOWN_KIND":
+			return "未知设备类型 %s" % str(a)
+		"BAD_ROTATION":
+			return "朝向 %s 无效，只能是 0–3" % str(a)
+		"BAD_ITEM":
+			if a == null:
+				return "布局目标格式错误：应为设备列表"
+			return "第 %d 项格式错误：需且只需 kind、x、y、rot，坐标和朝向为整数" % (int(a) + 1)
+		"TECH_MISSING":
+			var nm: String = cat.nodes[a]["name"] if cat.nodes.has(a) else ""
+			return "科技未解锁：%s %s" % [a, nm]
+		"FIELD_DISABLED":
+			return "场地未启用"
+		"COINS_SHORT":
+			return "金币不足，还差 %d C" % a
+		"AMOUNT_RANGE":
+			return "交易后的金币余额超出可保存范围，未执行"
+		"STALE":
+			return "设备位置已变化，操作未执行，请重试"
+		"NOT_FOUND":
+			return "设备已不存在"
+		"NO_CHANGE":
+			return "位置和朝向都没有变化"
+		"PREREQ_MISSING":
+			return ("需先研究 %s" if cat.nodes.has(a) else "需先购买 %s") % a
+		"RP_SHORT":
+			return "科研点不足，还差 %d RP" % a
+		"ALREADY_RESEARCHED":
+			return "%s 已研究" % a
+		"PRIORITY_SAME":
+			return "已经是%s优先" % ("科研" if a == "research" else "售电")
+		"RECOVERING":
+			return "正在补算离线时间，完成后才能操作"
+		"BANKRUPT":
+			return "已破产，本轮不能再操作"
+		"NOTHING_TO_RETRY":
+			return "没有待重试的保存"
+		"ALREADY_BOUGHT":
+			return "%s 已购买" % a
+		"SAVE_FAILED":
+			return "保存失败：%s" % a
+		"HALTED":
+			return "保存故障中，所有操作已暂停，请先重试保存"
+		"READ_ONLY":
+			return "当前只读，不能修改"
+		"INVARIANT":
+			return "内部校验失败：%s" % a
+		"ID_EXHAUSTED":
+			return "设备编号已用尽，不能再新建设备"
+		"NOT_GENERATOR":
+			return "只有发电设备需要维修或暂停发电"
+		"NOT_BROKEN":
+			return "设备完好，寿命耗尽或热损坏后才能维修"
+		"ALREADY_REPAIRING":
+			return "已在维修中，不会重复收费"
+		"STATUS_CHANGED":
+			return "设备状态已变化，操作未执行，请重新查看"
+		"NOT_REPAIRING":
+			return "设备不在维修中"
+		"GEN_SAME":
+			return "发电已经是%s状态" % ("开启" if a else "暂停")
+		"LEVEL_CHANGED":
+			return "单座等级已变化，请重新选择升级；不会重复扣费"
+		"MAX_LEVEL":
+			return "已达本轮最高等级 L2"
+		"REPAIR_BEFORE_UPGRADE":
+			return "发电设备受损或正在维修，修好后才能升级"
+		"SWITCH_SAME":
+			return "开关状态已相同"
+		_:
+			return "%s %s" % [r["code"], "" if a == null else str(a)]
+
+
+## One layout target: kind, name, anchor and rotation.
+static func target(cat, it: Dictionary) -> String:
+	var nm: String = cat.kinds[it["kind"]]["name"] if cat.kinds.has(it["kind"]) else ""
+	return "%s %s（%d,%d）朝向 %d" % [it["kind"], nm, it["x"], it["y"], it["rot"]]
+
+
+static func join(cat, reasons: Array, sep: String = "；") -> String:
+	var parts: PackedStringArray = []
+	for r in reasons:
+		parts.append(text(cat, r))
+	return sep.join(parts)

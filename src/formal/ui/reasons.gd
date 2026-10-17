@@ -1,17 +1,35 @@
 extends RefCounted
 ## Chinese text for command reason codes (FT-03 checklist §8). Every reason is shown, not only the first.
+## Layout targets (FT-07 §5.1): OUT_OF_FIELD / TERRAIN may carry the target {kind,x,y,rot}, OCCUPIED the
+## two overlapping targets {a, b}; neither out-of-field nor terrain is ever offered as "buy land".
 
 static func text(cat, r: Dictionary) -> String:
 	var a = r.get("arg")
 	match r["code"]:
 		"OUT_OF_FIELD":
+			if typeof(a) == TYPE_DICTIONARY:
+				return "%s 超出场地边界" % target(cat, a)
 			return "超出场地边界"
 		"TERRAIN":
+			if typeof(a) == TYPE_DICTIONARY:
+				return "%s 压到岩石等地形（永久不可建）" % target(cat, a)
 			return "压到岩石等地形（永久不可建）"
 		"UNPURCHASED":
 			return "压到未购土地 %s，需先购买该扩建段" % a
 		"OCCUPIED":
+			if typeof(a) == TYPE_DICTIONARY:
+				return "%s 与 %s 重叠" % [target(cat, a["a"]), target(cat, a["b"])]
 			return "与已有设备 #%d 重叠" % a
+		"UNKNOWN_FIELD":
+			return "未知场地 %s" % str(a)
+		"UNKNOWN_KIND":
+			return "未知设备类型 %s" % str(a)
+		"BAD_ROTATION":
+			return "朝向 %s 无效，只能是 0–3" % str(a)
+		"BAD_ITEM":
+			if a == null:
+				return "布局目标格式错误：应为设备列表"
+			return "第 %d 项格式错误：需且只需 kind、x、y、rot，坐标和朝向为整数" % (int(a) + 1)
 		"TECH_MISSING":
 			var nm: String = cat.nodes[a]["name"] if cat.nodes.has(a) else ""
 			return "科技未解锁：%s %s" % [a, nm]
@@ -75,6 +93,12 @@ static func text(cat, r: Dictionary) -> String:
 			return "开关状态已相同"
 		_:
 			return "%s %s" % [r["code"], "" if a == null else str(a)]
+
+
+## One layout target: kind, name, anchor and rotation.
+static func target(cat, it: Dictionary) -> String:
+	var nm: String = cat.kinds[it["kind"]]["name"] if cat.kinds.has(it["kind"]) else ""
+	return "%s %s（%d,%d）朝向 %d" % [it["kind"], nm, it["x"], it["y"], it["rot"]]
 
 
 static func join(cat, reasons: Array, sep: String = "；") -> String:

@@ -1,0 +1,33 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "checks": 146,
+  "failures": 18,
+  "failed": [
+    "A02-norm canonical order kind → y → x → rot, whatever the input order",
+    "A02-norm 6 shuffles of the same items normalise identically",
+    "A02-norm UNKNOWN_KIND and BAD_ROTATION (4, -1), in canonical item order",
+    "A02-norm anchors outside F01 (16 x 12), incl. ±2^62, INT64_MIN / MAX: OUT_OF_FIELD with the item, no wrap",
+    "A02-norm G1 across the field edge (2,-2) and (3,10): OUT_OF_FIELD and TERRAIN for each",
+    "A02-norm terrain: F01 rock (5,0) and (0,5), F02 water (11, 1): TERRAIN with the item",
+    "A02-norm G1 (3,6) across C1 (3,7) and U1 (3,8): pairs C1-G1 and G1-U1, none for C1-U1",
+    "A02-norm same anchor, rotations 1 and 0: one pair, rotation 0 first",
+    "A02-match identity: every row kept, B = R = net = 0, no issue, no risk, balance unchanged",
+    "A02-match two G1 trading places is the same set: both kept by the exact rule, no issue, no risk",
+    "A02-match mixed plan (3 G1 re-placed, U1 sold, R1 moved, 2 C1 bought): lines, totals, issues, funding",
+    "A02-match 6 shuffles of the world rows and of the intent items give the identical quote (11 targets)",
+    "A02-match 6 shuffles of the world rows and of the intent items give the identical quote (6 targets)",
+    "A02-match U1 #7 and R1 #8 swap cells: two moves, no issue, no risk, nothing bought or sold",
+    "A02-match G1 #1 one cell down over its own cells, C1 #2 into G1's old top cell: legal; C1 still touches G1, no risk",
+    "A02-match U1 #7 sold and a C1 bought on its cell: legal (own cells are freed first)",
+    "A02-match N2 #4 moved away and a C1 bought on its old cell: legal",
+    "A02-match the same with a C1 on a footprint cell instead: exactly OCCUPIED {C1, piece}"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 0.91
+}

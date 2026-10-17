@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL A02-match F01 quotes never list the F02 row (identity keeps 1..8, empty F01 sells 1..8); the F02 quote keeps #9 only :: got=[[1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 2, 3, 4, 5, 6, 7, 8, 9], ["keep#9 C1 1,4,0>1,4,0", "sell#1 G1 2,2,0", "sell#2 C1 3,3,0", "sell#3 N1 4,2,0", "sell#4 N2 6,2,0", "sell#5 N3 7,2,0", "sell#6 N4 4,5,0", "sell#7 U1 6,5,0", "sell#8 R1 7,5,0"]] want=[[1, 2, 3, 4, 5, 6, 7, 8], [1, 2, 3, 4, 5, 6, 7, 8], ["keep#9 C1 1,4,0>1,4,0"]]
+FT07_MODEL checks=146 failures=1 elapsed_ms=380

@@ -1,0 +1,10 @@
+{
+  "mutant": "m3-own-cells-block",
+  "file": "src/formal/model/layout.gd",
+  "base_copy": "drivers/under-test-v1/layout.gd",
+  "base_sha256": "00e6d29d6f894eef269194cf85a1b79deebd24075fdd6d54b4343de7ac3d6582",
+  "mutant_copy": "drivers/mutants/layout-m3-own-cells-block.gd",
+  "mutant_sha256": "dd46a8bb5fa7ff8eade399f0fc29370334a1f5239129ce4eca18da873d73c8fe",
+  "old": "\tvar out: Array = []\n\tif not World.field_rec(w, fid)",
+  "new": "\tvar out: Array = []\n\tvar held := {}\n\tfor d in w[\"devices\"]:\n\t\tif d[\"field\"] == fid:\n\t\t\tfor c in World.placed_cells(cat, d[\"kind\"], d[\"x\"], d[\"y\"], d[\"rot\"]):\n\t\t\t\theld[c] = _place_key(d)\n\tfor it in items:\n\t\tfor c in World.placed_cells(cat, it[\"kind\"], it[\"x\"], it[\"y\"], it[\"rot\"]):\n\t\t\tif held.has(c) and held[c] != _place_key(it):\n\t\t\t\tout.append(_r(\"OCCUPIED\", c))\n\t\t\t\tbreak\n\tif not World.field_rec(w, fid)"
+}

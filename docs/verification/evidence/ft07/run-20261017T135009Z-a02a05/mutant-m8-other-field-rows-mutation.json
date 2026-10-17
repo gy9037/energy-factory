@@ -1,0 +1,10 @@
+{
+  "mutant": "m8-other-field-rows",
+  "file": "src/formal/model/layout.gd",
+  "base_copy": "drivers/under-test-v1/layout.gd",
+  "base_sha256": "00e6d29d6f894eef269194cf85a1b79deebd24075fdd6d54b4343de7ac3d6582",
+  "mutant_copy": "drivers/mutants/layout-m8-other-field-rows.gd",
+  "mutant_sha256": "d49c98c2ccf3fdfd283d953f92dca208bdab078a470fc37f22699b8f48d5d73a",
+  "old": "\t\tif d[\"field\"] == fid:\n\t\t\trows.append(d)\n",
+  "new": "\t\trows.append(d)\n"
+}

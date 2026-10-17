@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft07/run-20261017T135009Z-a02a05/home-and-default-protection.sb",
+    "/usr/bin/python3",
+    "-I",
+    "-c",
+    "import pathlib,sys; p=pathlib.Path(sys.argv[1]); denied=[]\nfor mode in [\"r\",\"w\"]:\n try:\n  with p.open(mode) as f: f.read() if mode==\"r\" else f.write(\"bad\")\n except PermissionError: denied.append(mode)\nprint(denied); assert denied==[\"r\",\"w\"]",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft07/run-20261017T135009Z-a02a05-home-canary/own-marker.txt"
+  ],
+  "exit": 0,
+  "stdout": "['r', 'w']\n",
+  "stderr": "",
+  "before": {
+    "sha256": "ef45f455b777addfd092cfcd28107c4a0b8cabb6fb758162eff2df9ee54f0f7e",
+    "mtime_ns": 1792245021243859753
+  },
+  "after": {
+    "sha256": "ef45f455b777addfd092cfcd28107c4a0b8cabb6fb758162eff2df9ee54f0f7e",
+    "mtime_ns": 1792245021243859753
+  },
+  "unchanged": true
+}

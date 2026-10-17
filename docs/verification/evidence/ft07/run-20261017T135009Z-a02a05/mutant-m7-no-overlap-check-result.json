@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "checks": 146,
+  "failures": 5,
+  "failed": [
+    "A02-norm one cell twice (exact duplicate): OCCUPIED {a, b}",
+    "A02-norm G1 (3,6) across C1 (3,7) and U1 (3,8): pairs C1-G1 and G1-U1, none for C1-U1",
+    "A02-norm same anchor, rotations 1 and 0: one pair, rotation 0 first",
+    "A02-norm every reason listed: BAD_ITEM, then per sorted item, overlaps last",
+    "A02-match the same with a C1 on a footprint cell instead: exactly OCCUPIED {C1, piece}"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 0.916
+}

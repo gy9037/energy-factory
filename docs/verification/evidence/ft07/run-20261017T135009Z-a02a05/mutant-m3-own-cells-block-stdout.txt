@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL A02-match U1 #7 and R1 #8 swap cells: two moves, no issue, no risk, nothing bought or sold :: got=[["move#8 R1 7,5,0>6,5,0", "move#7 U1 6,5,0>7,5,0"], 0, 0, [{ "code": "OCCUPIED", "arg": (6, 5) }, { "code": "OCCUPIED", "arg": (7, 5) }], []] want=[["move#8 R1 7,5,0>6,5,0", "move#7 U1 6,5,0>7,5,0"], 0, 0, [], []]
+FAIL A02-match G1 #1 one cell down over its own cells, C1 #2 into G1's old top cell: legal; C1 still touches G1, no risk :: got=[["move#2 C1 3,3,0>2,2,0", "move#1 G1 2,2,0>2,3,0"], [{ "code": "OCCUPIED", "arg": (2, 2) }, { "code": "OCCUPIED", "arg": (2, 3) }], []] want=[["move#2 C1 3,3,0>2,2,0", "move#1 G1 2,2,0>2,3,0"], [], []]
+FAIL A02-match U1 #7 sold and a C1 bought on its cell: legal (own cells are freed first) :: got=["buy#- C1>6,5,0", "sell#7 U1 6,5,0", 50, 7, 43, [{ "code": "OCCUPIED", "arg": (6, 5) }]] want=["buy#- C1>6,5,0", "sell#7 U1 6,5,0", 50, 7, 43, []]
+FAIL A02-match N2 #4 moved away and a C1 bought on its old cell: legal :: got=["buy#- C1>6,2,0", ["move#4 N2 6,2,0>9,2,0"], [{ "code": "OCCUPIED", "arg": (6, 2) }]] want=["buy#- C1>6,2,0", ["move#4 N2 6,2,0>9,2,0"], []]
+FAIL A02-match G4 #9 turned in place to rotations 0..3: keep, then moves over its own cells, no issue :: got=[[["keep#9 G4 5,6,0>5,6,0"], []], [["move#9 G4 5,6,0>5,6,1"], [{ "code": "OCCUPIED", "arg": (5, 6) }]], [["move#9 G4 5,6,0>5,6,2"], [{ "code": "OCCUPIED", "arg": (5, 6) }]], [["move#9 G4 5,6,0>5,6,3"], [{ "code": "OCCUPIED", "arg": (5, 7) }]]] want=[[["keep#9 G4 5,6,0>5,6,0"], []], [["move#9 G4 5,6,0>5,6,1"], []], [["move#9 G4 5,6,0>5,6,2"], []], [["move#9 G4 5,6,0>5,6,3"], []]]
+FT07_MODEL checks=146 failures=5 elapsed_ms=383

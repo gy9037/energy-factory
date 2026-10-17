@@ -1,0 +1,10 @@
+{
+  "mutant": "m2-level-ascending",
+  "file": "src/formal/model/layout.gd",
+  "base_copy": "drivers/under-test-v1/layout.gd",
+  "base_sha256": "00e6d29d6f894eef269194cf85a1b79deebd24075fdd6d54b4343de7ac3d6582",
+  "mutant_copy": "drivers/mutants/layout-m2-level-ascending.gd",
+  "mutant_sha256": "80650ad767dd4df942ddc2c8ba8d9e1f0b28c08b57198c3809104ea127764999",
+  "old": "return a[\"level\"] > b[\"level\"]",
+  "new": "return a[\"level\"] < b[\"level\"]"
+}
