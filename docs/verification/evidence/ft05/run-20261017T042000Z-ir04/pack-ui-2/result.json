@@ -1,0 +1,446 @@
+{
+  "checks": 40,
+  "failures": 0,
+  "mode": "ui",
+  "records": {
+    "V01_ui": {
+      "coins_after_first_uC": "692000000",
+      "confirm_visible_after": false,
+      "notice": "本座升级已保存",
+      "seq_unchanged": true,
+      "stale_reasons": [
+        {
+          "arg": 1,
+          "code": "LEVEL_CHANGED"
+        }
+      ]
+    },
+    "V08": {
+      "cells": {
+        "buildable": {
+          "cell": [
+            9,
+            9
+          ],
+          "centre_in_map_rect": true,
+          "centre_window_px": [
+            971.0,
+            657.0
+          ],
+          "coord": "J10"
+        },
+        "occupied": {
+          "cell": [
+            2,
+            2
+          ],
+          "centre_in_map_rect": true,
+          "centre_window_px": [
+            299.0,
+            153.0
+          ],
+          "coord": "C3"
+        },
+        "terrain": {
+          "cell": [
+            2,
+            10
+          ],
+          "centre_in_map_rect": false,
+          "centre_window_px": [
+            299.0,
+            729.0
+          ],
+          "coord": "C11"
+        },
+        "unpurchased": {
+          "cell": [
+            1,
+            5
+          ],
+          "centre_in_map_rect": false,
+          "centre_window_px": [
+            203.0,
+            369.0
+          ],
+          "coord": "B6"
+        }
+      },
+      "hover_build": {
+        "buildable": "J10 · 可建地",
+        "occupied": "C3 · 可建地 · #1 G1",
+        "terrain": "C11 · 地形（不可建）",
+        "unpurchased": "B6 · 未购 F01-E1"
+      },
+      "hover_idle": {
+        "buildable": "J10 · 草地",
+        "occupied": "C3 · 草地 · #1 G1",
+        "terrain": "C11 · 地形",
+        "unpurchased": "B6 · 未购 F01-E1"
+      },
+      "preview": {
+        "buildable": {
+          "body": "价格 50 C（L0）\n格锚 J10 · 朝向 r0 ↑\n占格 1 格：J10\n可以建造",
+          "problems": "",
+          "problems_visible": false,
+          "reasons": [],
+          "title": "建造 C1 散热风扇"
+        },
+        "occupied": {
+          "body": "价格 50 C（L0）\n格锚 C3 · 朝向 r0 ↑\n占格 1 格：C3\n不能建造：",
+          "problems": "· 与已有设备 #1 重叠",
+          "problems_visible": true,
+          "reasons": [
+            {
+              "arg": 1,
+              "code": "OCCUPIED"
+            }
+          ],
+          "title": "建造 C1 散热风扇"
+        },
+        "terrain": {
+          "body": "价格 50 C（L0）\n格锚 C11 · 朝向 r0 ↑\n占格 1 格：C11\n不能建造：",
+          "problems": "· 压到岩石等地形（永久不可建）",
+          "problems_visible": true,
+          "reasons": [
+            {
+              "arg": null,
+              "code": "TERRAIN"
+            }
+          ],
+          "title": "建造 C1 散热风扇"
+        },
+        "unpurchased": {
+          "body": "价格 50 C（L0）\n格锚 B6 · 朝向 r0 ↑\n占格 1 格：B6\n不能建造：",
+          "problems": "· 压到未购土地 F01-E1，需先购买该扩建段",
+          "problems_visible": true,
+          "reasons": [
+            {
+              "arg": "F01-E1",
+              "code": "UNPURCHASED"
+            }
+          ],
+          "title": "建造 C1 散热风扇"
+        }
+      }
+    },
+    "V08_geometry": {
+      "buttons": {
+        "": [
+          4.0,
+          124.0
+        ],
+        "C1 散热风扇  50 C · 1 格": [
+          105.0,
+          172.0
+        ],
+        "G1 风力发电机  360 C · 3 格": [
+          105.0,
+          136.0
+        ],
+        "N1 升压站  120 C · 4 格": [
+          105.0,
+          280.0
+        ],
+        "N2 输电塔  80 C · 2 格": [
+          105.0,
+          316.0
+        ],
+        "N3 降压变电站  120 C · 4 格": [
+          105.0,
+          352.0
+        ],
+        "N4 配电站  80 C · 3 格": [
+          105.0,
+          388.0
+        ],
+        "R1 研究室  140 C · 1 格": [
+          105.0,
+          244.0
+        ],
+        "U1 居民供电接入站  70 C · 1 格": [
+          105.0,
+          208.0
+        ],
+        "结束建造（Esc）": [
+          64.5,
+          108.0
+        ]
+      },
+      "cell_100": [
+        96,
+        72
+      ],
+      "cells": {
+        "buildable": {
+          "cell": [
+            9,
+            9
+          ],
+          "centre_in_map_rect": true,
+          "centre_window_px": [
+            971.0,
+            657.0
+          ],
+          "coord": "J10"
+        },
+        "occupied": {
+          "cell": [
+            2,
+            2
+          ],
+          "centre_in_map_rect": true,
+          "centre_window_px": [
+            299.0,
+            153.0
+          ],
+          "coord": "C3"
+        },
+        "terrain": {
+          "cell": [
+            2,
+            10
+          ],
+          "centre_in_map_rect": false,
+          "centre_window_px": [
+            299.0,
+            729.0
+          ],
+          "coord": "C11"
+        },
+        "unpurchased": {
+          "cell": [
+            1,
+            5
+          ],
+          "centre_in_map_rect": false,
+          "centre_window_px": [
+            203.0,
+            369.0
+          ],
+          "coord": "B6"
+        }
+      },
+      "map_rect": [
+        30,
+        22,
+        790,
+        583
+      ],
+      "origin_100": [
+        -151,
+        -119
+      ],
+      "view_global": [
+        210.0,
+        92.0,
+        820.0,
+        605.0
+      ],
+      "zoom_pct": 100
+    }
+  },
+  "results": [
+    {
+      "detail": "",
+      "name": "legal fixture ui",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture ui",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "upgrade button enabled",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "upgrade confirmation",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "upgrade cancel no transaction",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "upgrade UI saved",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "confirm closed after first confirm",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "upgrade UI notice",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "UI stale L0 resubmit rejected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "UI stale resubmit no charge no save",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "idle availability hidden",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "build availability shown",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "exit build availability hidden",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "move not building availability",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "150 percent upgrade button fits",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "offline aid card",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "UI bankrupt state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bankrupt report view enabled",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bankrupt dropped result visible",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bankrupt new round confirmation",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture v08",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture v08",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 land terrain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 land unpurchased",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 occupant at C3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 free buildable cell found",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 build hover terrain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 build hover unpurchased",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 build hover occupied",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 build hover buildable",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 idle hover terrain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 idle hover unpurchased",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 idle hover occupied",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 idle hover buildable",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 reason terrain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 reason unpurchased",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 reason overlap",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 buildable no reason",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 preview anchor coordinate",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V08 flag off after end_build",
+      "ok": true
+    }
+  ],
+  "runner": "ir04_pack.gd"
+}

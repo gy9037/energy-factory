@@ -1,0 +1,1853 @@
+{
+  "source_commit": "8a1fb7fb848cf293416d18b261a1e2422d6b8bd8",
+  "product_paths": [
+    "src/formal",
+    "assets/formal",
+    "content",
+    "project.godot",
+    "export_presets.cfg",
+    "formal_main.tscn"
+  ],
+  "product_state": {
+    "diff_vs_source": [],
+    "untracked": [
+      "?? src/formal/model/thermal.gd.uid",
+      "?? src/formal/ui/operating_feedback.gd.uid",
+      "?? src/formal/ui/recovery_results.gd.uid"
+    ],
+    "untracked_non_uid": []
+  },
+  "product_files": 454,
+  "files": [
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r0-day-v004.svg",
+      "blob": "227bd8c027fcbe2cdd4c23b95810c4ff36cbf531"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r0-day-v004.svg.import",
+      "blob": "f5883aaaf69e8b61d29d68ff8ca71b8d2e9339d3"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r0-night-v004.svg",
+      "blob": "bf748ef884bde0c389cc294a21ed4659bf0263f8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r0-night-v004.svg.import",
+      "blob": "a42f3da886ff11ec6544076a35f9654d10ff03c4"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r180-day-v004.svg",
+      "blob": "ae457142bb0bbee835793d93ca283cff2b569863"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r180-day-v004.svg.import",
+      "blob": "4f30c9b7b1ad01ddb7eb6e33021999348b95f195"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r180-night-v004.svg",
+      "blob": "105d40ba8e4899a6e473ff9ddcd7e82fc867c39d"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r180-night-v004.svg.import",
+      "blob": "36f36fed2f1eab1957221ceca35b4755439e5497"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r270-day-v004.svg",
+      "blob": "645dec772d3b09a3819d94a03868c43e094b4624"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r270-day-v004.svg.import",
+      "blob": "82ba379cfe9d41e7b6b3ae452805183fd3391c5f"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r270-night-v004.svg",
+      "blob": "f9488a5f6e237be7064b6772470a92de544b47e8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r270-night-v004.svg.import",
+      "blob": "eabedf715b56cdb0825e6928b348bf4c8c93ae06"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r90-day-v004.svg",
+      "blob": "b16f2a96bacb5d9b2df7a2d210550b6ac75383fc"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r90-day-v004.svg.import",
+      "blob": "86e324fa3c95500ee49feb99f0ebb0b1fab8a61e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r90-night-v004.svg",
+      "blob": "05d5a39404f9357c31b4924136cf704bcac98b7b"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c1-r90-night-v004.svg.import",
+      "blob": "e66ed763058e977471f66852390845f26850f1ba"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r0-day-v004.svg",
+      "blob": "cc3460af18fbc2369740f260086bbc79abdcc076"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r0-day-v004.svg.import",
+      "blob": "df58c278e001c9369bf528d799cda04fe3e49851"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r0-night-v004.svg",
+      "blob": "73dc3bff598a1a990e3255e4ddf8bd2e4b34a928"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r0-night-v004.svg.import",
+      "blob": "60d63d0479fe185adc4595e76f97c1b102ea2ca6"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r180-day-v004.svg",
+      "blob": "63587e6d271843c2b63ec6e72af0c2b41464df24"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r180-day-v004.svg.import",
+      "blob": "ac0b3449df56e726a28cf45a7236ad9de79e166c"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r180-night-v004.svg",
+      "blob": "fd7a3dd721bb859f7371f4904144dda0c19e0435"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r180-night-v004.svg.import",
+      "blob": "46c8586ac24e9672538c784794eb71cb37d84255"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r270-day-v004.svg",
+      "blob": "616b7abd9303afd700e56222c130af496cd4ca62"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r270-day-v004.svg.import",
+      "blob": "2e1287ed129916cf4d726fd0a15d3750a3afd59c"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r270-night-v004.svg",
+      "blob": "b4dce3efa8cef93dd5926c5e34bd2be1fe2907da"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r270-night-v004.svg.import",
+      "blob": "a87e51b10884d5c3cfc0c87ae7c690379192ed77"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r90-day-v004.svg",
+      "blob": "ab83776dec6955f9f213f346bcf9e6201096fd84"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r90-day-v004.svg.import",
+      "blob": "e33248ca48023221666fb1d2f6e87558d7cae297"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r90-night-v004.svg",
+      "blob": "1044f3b65da80251842e335a3ae8ff8e0ce84419"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c2-r90-night-v004.svg.import",
+      "blob": "07f760fcc50f08123e3d8b73b35bb94af50ff2c1"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r0-day-v004.svg",
+      "blob": "40ff0ad48e929dc1d79e60b20fb508607ae2a437"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r0-day-v004.svg.import",
+      "blob": "f0910aa6fb4af385565a562817efac7b19c86731"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r0-night-v004.svg",
+      "blob": "3f3f607c8b12140db8a5645149336b7bfe9d1af0"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r0-night-v004.svg.import",
+      "blob": "1e5d97ce8df3c1414ce4477a664dbb396a3f878d"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r180-day-v004.svg",
+      "blob": "1d7747ae057ea6d3079433dd39b13f9c142204c8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r180-day-v004.svg.import",
+      "blob": "a988833324bafea8bf6857af4b5c5c3389766f96"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r180-night-v004.svg",
+      "blob": "f4ec245f4b35429d13a8fd3821a62715d46ca4fa"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r180-night-v004.svg.import",
+      "blob": "fd409406dbe98eb2fbb23610b7451aa465634ddf"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r270-day-v004.svg",
+      "blob": "2b058f823c773b33d0c3d4a381dd80d2acb3c5a4"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r270-day-v004.svg.import",
+      "blob": "ab9133b046bfebe29383b0c5007f8bd01e15cd19"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r270-night-v004.svg",
+      "blob": "d5a63618bede6f0e51abc5fd6d92b1056e96b923"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r270-night-v004.svg.import",
+      "blob": "fefe452e2f679b409e6fc5e420ed2eb529794e32"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r90-day-v004.svg",
+      "blob": "68a530d18d31df3806452ba0ce6c2c5a10f768c1"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r90-day-v004.svg.import",
+      "blob": "2576602360487ad8f4c4c80b94bc3629d68b4e97"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r90-night-v004.svg",
+      "blob": "d5e9f4986fe1be595686d155ebef2844a88415d2"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/c3-r90-night-v004.svg.import",
+      "blob": "37c09926079c9624ab160bac516955b62acbb1c5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r0-day-v004.svg",
+      "blob": "e759c8c12f4657e880ab027ae14a2a9266c14a14"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r0-day-v004.svg.import",
+      "blob": "844777c84516cfcfef92bd223e665781a242f3d3"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r0-night-v004.svg",
+      "blob": "350e44be66200b19b0404ecd1c86e8d79d5fb2b5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r0-night-v004.svg.import",
+      "blob": "c12e425131fe0ea399b6458c52cd2cf079bf1b8c"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r180-day-v004.svg",
+      "blob": "9921330d63df1e4fcb314f58cea6b7b667c21781"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r180-day-v004.svg.import",
+      "blob": "12e70d2043e3736dd433640a40c49151c2a859f8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r180-night-v004.svg",
+      "blob": "308b52a7f7f627980366e3dca9ce206e6cd7d6d8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r180-night-v004.svg.import",
+      "blob": "1a414033029ff2b919c66eb69459be324e7b79ef"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r270-day-v004.svg",
+      "blob": "9071fd343a47837861311c39057c3c8f067c6214"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r270-day-v004.svg.import",
+      "blob": "dce2daf73d0e93701304e348f5e8b51a7b8cf566"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r270-night-v004.svg",
+      "blob": "55ef6a4322659d19e54089f5febf82d94a70501e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r270-night-v004.svg.import",
+      "blob": "a72ed09bb21108fce3c99ea53fbede0ad0914123"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r90-day-v004.svg",
+      "blob": "efa0c0d9e5321bb785e2b02754b82a192dbf313e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r90-day-v004.svg.import",
+      "blob": "528efb016de6e4ca85c1dac2c60df529d956b22d"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r90-night-v004.svg",
+      "blob": "92a1432415ed6ae2b013db13fcad86ea6daf9ac1"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g1-r90-night-v004.svg.import",
+      "blob": "9803e8a04f2b3fae8399d40bfffd86e80037fec9"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r0-day-v004.svg",
+      "blob": "2057e8d849ba741912f5ec69e0c0dfcb6c468bc6"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r0-day-v004.svg.import",
+      "blob": "32da8f37f56fb54846d5de4539699b1f2e8660b1"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r0-night-v004.svg",
+      "blob": "05cd49273a48ac369c9fa8be2e158d461f7aebd4"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r0-night-v004.svg.import",
+      "blob": "265524c563cb2c9ed51751d1ffb67556e286cff1"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r180-day-v004.svg",
+      "blob": "906c0225a2f507054158279f3a602fd812b58315"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r180-day-v004.svg.import",
+      "blob": "a8e30cc8f00cc9911e692725410af65d113b3ba1"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r180-night-v004.svg",
+      "blob": "74fceaf1408dfabcb2f28efbcdc7fcd5680f9117"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r180-night-v004.svg.import",
+      "blob": "bd2af4c162ec5a5570f25b0228496594260599a7"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r270-day-v004.svg",
+      "blob": "6d50125f7d088e47e759d9b6016301824a2d3cc7"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r270-day-v004.svg.import",
+      "blob": "ca91889f23085ed377a545f82d7331c795294fc1"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r270-night-v004.svg",
+      "blob": "42e446f32baebabc1b652f9329641ae621a0f4a8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r270-night-v004.svg.import",
+      "blob": "a0063115a9898684f084a7fd8ca861a9b425937f"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r90-day-v004.svg",
+      "blob": "5cace129f9a7fcdaf37b9f503bc971244cbf19e0"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r90-day-v004.svg.import",
+      "blob": "eefce692c0785c0a3b8a6fb1c90df1038c44fdfd"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r90-night-v004.svg",
+      "blob": "1a21ef6e2085b0f8ca2313bf73a15ddd4dc863cb"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g2-r90-night-v004.svg.import",
+      "blob": "362c1a5c01ffcfc559f2b8b6420fc6b0af412483"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r0-day-v004.svg",
+      "blob": "f0bef1410a1d758f725986a322baac71c0eab33a"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r0-day-v004.svg.import",
+      "blob": "1bff89bdc5e71dea83905ffd21a9c0a388e7ebeb"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r0-night-v004.svg",
+      "blob": "9dcc258f3738e16fe4473685be24922d2be3fe03"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r0-night-v004.svg.import",
+      "blob": "95a7c510666a60c4cb4af750a10d701662e78d71"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r180-day-v004.svg",
+      "blob": "312c34be76f116a411a5f3dfd31b006469522d1d"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r180-day-v004.svg.import",
+      "blob": "8b88468e2089ceb61575e8615346248fc9dccae5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r180-night-v004.svg",
+      "blob": "aa2ba7ab1abad4a2c652cf4f1ad80bad384cad4d"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r180-night-v004.svg.import",
+      "blob": "8cc85efd9cfc68007ffd108a6196f11e1f9660e8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r270-day-v004.svg",
+      "blob": "5bec3793a80de433ea9d45f9d5dea13e5064cdd8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r270-day-v004.svg.import",
+      "blob": "839353ed4706b5ff549002940730258f9a6467a7"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r270-night-v004.svg",
+      "blob": "a86acae969a2368d210233f5f418a1e4c14f97a5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r270-night-v004.svg.import",
+      "blob": "61f7a8bce31a779a1f7b44f86a2868d747b50873"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r90-day-v004.svg",
+      "blob": "f9fd53cabfeacee7a075e97e177ff934c5848ada"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r90-day-v004.svg.import",
+      "blob": "cc6548bc5c121bffa5f8481955a53601e41810bb"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r90-night-v004.svg",
+      "blob": "1cbaabcb66a3baddbb035511251cab5778bcd102"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g3-r90-night-v004.svg.import",
+      "blob": "61e9a7e09755dc5bd4214cec0b006b8a70c90497"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r0-day-v004.svg",
+      "blob": "21802860a0fe2ebc7c8eeb189dbb30b198020d72"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r0-day-v004.svg.import",
+      "blob": "02682eab63e08deae204e31d7eea184b92897d0b"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r0-night-v004.svg",
+      "blob": "e3e0805fbd2ea1061d4e2ac846647fedf0729f8e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r0-night-v004.svg.import",
+      "blob": "4b3a6623bf83675ee1302c7883d3156a7cb22bd5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r180-day-v004.svg",
+      "blob": "3d92f799a02731b3398dc197cde7041a631df917"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r180-day-v004.svg.import",
+      "blob": "8e7f1b26d83a36d5713f9d8cfdc81845bd1d1efe"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r180-night-v004.svg",
+      "blob": "e2750f881c22646e0a3bd984766973e7b6dd7c5a"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r180-night-v004.svg.import",
+      "blob": "99d4fdfcafcd8c8c34d3496c4989a42dc106707b"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r270-day-v004.svg",
+      "blob": "68bd055eaaeb50513dd2fac5223d2f18fa20b04b"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r270-day-v004.svg.import",
+      "blob": "4a617c0297f23ced24ac353a9695db4723aab07e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r270-night-v004.svg",
+      "blob": "d39748887f6300d1b4a7941bb5e727c2aa68beef"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r270-night-v004.svg.import",
+      "blob": "046b594598bd493881741fa89255f5f6b98a6a1b"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r90-day-v004.svg",
+      "blob": "97e87da3108902c5858971671c00b34f0f744c1c"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r90-day-v004.svg.import",
+      "blob": "68f749a61541207d2937cc3abf981ca5d09209b7"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r90-night-v004.svg",
+      "blob": "fa7f4b3ab2665d00adf0f422c57e6c7bd27a0774"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g4-r90-night-v004.svg.import",
+      "blob": "9f6ea49b5b21a23130ca2fed76cc8db03f1eb2a8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r0-day-v004.svg",
+      "blob": "8b47a0c3da9360e3de3ce04763e1c1c6a2b6b4e9"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r0-day-v004.svg.import",
+      "blob": "0aa42f9f19ae47cadd8e0c71af43782e1634d22c"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r0-night-v004.svg",
+      "blob": "5a3f7ccfb0d0481b5c8135cc6b82efcfbf185b2a"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r0-night-v004.svg.import",
+      "blob": "369f0ed2bd40af40968c31cefb3d06f6350a0eb3"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r180-day-v004.svg",
+      "blob": "ba223e45ee02a4110d1b1964b85ec4da8368f52c"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r180-day-v004.svg.import",
+      "blob": "ccdcf7ac007068889cd99407737cccb40dbecab0"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r180-night-v004.svg",
+      "blob": "e0d4c8ea3833ab46a71626b9dcc16b8f558ca3db"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r180-night-v004.svg.import",
+      "blob": "1530ee77448fdacdf2e34a7c399d61efbaee25fc"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r270-day-v004.svg",
+      "blob": "69a22ba76764523483e9962e23c18d2e7cc6e076"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r270-day-v004.svg.import",
+      "blob": "ccbb124d47182d4dd6cde71ac02d73390f3374e7"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r270-night-v004.svg",
+      "blob": "ea45603cf080f190a1220e6b4e80d96bec621566"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r270-night-v004.svg.import",
+      "blob": "49d8f1e5525d9110ce14b76a37b3fc0c484e9dcf"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r90-day-v004.svg",
+      "blob": "be0df4eff0bc102583ba897ade95f5ebc165d904"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r90-day-v004.svg.import",
+      "blob": "350254049ab1c17c07a98c0dd3d20805a646036a"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r90-night-v004.svg",
+      "blob": "b28e528b21a8ee2d9556f71047f45428452fb318"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g5-r90-night-v004.svg.import",
+      "blob": "196b607ab4b458e345493ad04e17512c8c3496e9"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r0-day-v004.svg",
+      "blob": "81b3b6b43b6721304e0aeacd597b771ccf1f4585"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r0-day-v004.svg.import",
+      "blob": "ec8942d3609b4a588a4072948048df5f052ea6b3"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r0-night-v004.svg",
+      "blob": "e84357e1ac81e50a40dcdca41cdbec67f1009107"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r0-night-v004.svg.import",
+      "blob": "ac69faca6b88c39f11a34cde9d5f1f6f1f5107e8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r180-day-v004.svg",
+      "blob": "84e2bac86b406528143e8faab8f52b4fc29b2667"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r180-day-v004.svg.import",
+      "blob": "2d2ab79e746c72fddd9629fa93fdf1e8320b2115"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r180-night-v004.svg",
+      "blob": "673b06d0f0472ad1d5e2d5bc1885039313862384"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r180-night-v004.svg.import",
+      "blob": "3359af7e09a0aa5cda20eded889721c577c25523"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r270-day-v004.svg",
+      "blob": "bef58c3cb5acb41dc509fa1643f1bd1d10125a18"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r270-day-v004.svg.import",
+      "blob": "b70345464fb0450d970bc737a49da57ab986daa2"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r270-night-v004.svg",
+      "blob": "6fc618b503605877e82e35535a4f0d7467da1e71"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r270-night-v004.svg.import",
+      "blob": "a8aff05e6b49cc50c6ef55919600f83a313fb299"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r90-day-v004.svg",
+      "blob": "40f77f93a414d6da61800325dcd5900a79f6f677"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r90-day-v004.svg.import",
+      "blob": "f0c4a07bd4ce09b528f282e8e8533157ef873147"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r90-night-v004.svg",
+      "blob": "2548dc44003ce26ed7775b64096cafa4c3060792"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/g6-r90-night-v004.svg.import",
+      "blob": "0b22f4d399d9136aa2590dee589021a63820a279"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r0-day-v004.svg",
+      "blob": "86720d8a6c21967f8785115d65349b6ff41e3333"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r0-day-v004.svg.import",
+      "blob": "f8d31a25cdd81c908fc59e37442dd8707df33d1e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r0-night-v004.svg",
+      "blob": "bb8da0964e391bd74e9ee914d3a3b6421eda7c77"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r0-night-v004.svg.import",
+      "blob": "2853ed8f07e91acee7407c6dcb891512dc3fb85e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r180-day-v004.svg",
+      "blob": "ae8242aa74d6e5e58a24b0eca07c0ee19fc9a4b9"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r180-day-v004.svg.import",
+      "blob": "3f879291097f25239463f9444591fc69aeaa2bb5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r180-night-v004.svg",
+      "blob": "3cda47286d410bccb96ba40e9da533baf40a0ab0"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r180-night-v004.svg.import",
+      "blob": "86be2f8aa52c647e98edd5972aa12c7769d23f76"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r270-day-v004.svg",
+      "blob": "969f884fe41ab7c53b8e42acac821bae2f2e2dc5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r270-day-v004.svg.import",
+      "blob": "480a24bd9caad5eb404335ac8e8421b172b8aab5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r270-night-v004.svg",
+      "blob": "bbfa3a2e06580c92b51ebf2ed0b63a44fd7ce798"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r270-night-v004.svg.import",
+      "blob": "544deb138ef1b2d0bb590d6cf458ef6cbae86d0d"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r90-day-v004.svg",
+      "blob": "f9b5cae64a0c24d5996ccd7be1de3f4ac4f516b6"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r90-day-v004.svg.import",
+      "blob": "9b3e60513ace2b8020e78dbff78dfd1ad0de61b6"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r90-night-v004.svg",
+      "blob": "fa0f0cce986683a890cc011d73834ad4b2fec19c"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n1-r90-night-v004.svg.import",
+      "blob": "5ffaf02b8b9cebc26568247e956bb2e76a153af8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r0-day-v004.svg",
+      "blob": "7771f9eb99ce93927c5c6b55f95f4a97d7df4d13"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r0-day-v004.svg.import",
+      "blob": "5087bd48416d8838cc712e9e18f71cb431099e4e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r0-night-v004.svg",
+      "blob": "d39837a8e1a5a831c9c2b95812cd212b76874dba"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r0-night-v004.svg.import",
+      "blob": "fb96f79b4604ab22743350416cb40a35dcacec27"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r180-day-v004.svg",
+      "blob": "cf84210359d1d09b2eae0311ec2d180d8482a31f"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r180-day-v004.svg.import",
+      "blob": "9ba0c74d7f9969a3cff91533f5ee6a50ceade414"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r180-night-v004.svg",
+      "blob": "cde37308d7b6957282c55986a816f5cd8958d082"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r180-night-v004.svg.import",
+      "blob": "0e57301ca80a0231b70d522b798a29ebc4e0617d"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r270-day-v004.svg",
+      "blob": "b707c9d9dfa5d710d49df5d0fc8418d5ff34cfb7"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r270-day-v004.svg.import",
+      "blob": "c9b51bf91cf15fcffc0b40ae04ae7ab537378a95"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r270-night-v004.svg",
+      "blob": "c18530d31fa3f3ee46115dc05b718ca507b6f36a"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r270-night-v004.svg.import",
+      "blob": "e86cbb0182374270b078f902302b3887f2c19005"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r90-day-v004.svg",
+      "blob": "9828c282b94b4823d1075b136d35b32c70a71c2e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r90-day-v004.svg.import",
+      "blob": "2b27e08d96164ea6bd4173ae01de25a89780e197"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r90-night-v004.svg",
+      "blob": "42af3eeb40e8317e26caf2541b995009b68d28b1"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n2-r90-night-v004.svg.import",
+      "blob": "888fbd9e1c4a35efc9e56c213700c42ec767edb1"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r0-day-v004.svg",
+      "blob": "ce36f518d725a48f6528631d20cf759f7761b4f9"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r0-day-v004.svg.import",
+      "blob": "f7faffc7d41a3aa5e891dfaa295f8e5b8c21fafc"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r0-night-v004.svg",
+      "blob": "2bca248f9ecda55cafc47ac8eb061cf7d8b021ea"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r0-night-v004.svg.import",
+      "blob": "d816c072dc39fd39be57865102d8a693ca1be7cb"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r180-day-v004.svg",
+      "blob": "e123811097e061cadfd4514c58134f2f028596b2"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r180-day-v004.svg.import",
+      "blob": "72746c437a77caf7dbce32336f1c351a8736cd3f"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r180-night-v004.svg",
+      "blob": "04aac7e5b3784c65575c3ea40eda29ef3e60c5ea"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r180-night-v004.svg.import",
+      "blob": "f2af3bb32a898531b4e7e7c3fd9bed60c10dd017"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r270-day-v004.svg",
+      "blob": "083643b492bc0f5a5dd1a198172ff8834bd414ab"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r270-day-v004.svg.import",
+      "blob": "0c22609cdaef0abd5b545c8008c2a9dc9d0b4ab2"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r270-night-v004.svg",
+      "blob": "03650e55b8aeeb74911c8ee1a768284cb482b946"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r270-night-v004.svg.import",
+      "blob": "42c21f5cfe4a38cc6583b73111112f542972b17b"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r90-day-v004.svg",
+      "blob": "0b94eb541625a7a0769fbc0330611e4e94faa5b2"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r90-day-v004.svg.import",
+      "blob": "714e929b46a56209f5c649ce8de205ced7f4c2c1"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r90-night-v004.svg",
+      "blob": "17cf21058b7201f251581446a8c4e39d320dca83"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n3-r90-night-v004.svg.import",
+      "blob": "4206c111603e9477b3eca283b3365946330f17e5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r0-day-v004.svg",
+      "blob": "d12f4dac69dc763cdaa16976fe49e7b91422c814"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r0-day-v004.svg.import",
+      "blob": "7b1a74d2b303f2226e198c5bda179fee6538da63"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r0-night-v004.svg",
+      "blob": "6615171e8cad02bde30a9a076a844116e6e65ddb"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r0-night-v004.svg.import",
+      "blob": "f171a1f92b491245f154a004f54324a240c78c60"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r180-day-v004.svg",
+      "blob": "cfcfaf67728b606c2180ff74523d04e4ef2f0d9e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r180-day-v004.svg.import",
+      "blob": "5ecf9836d446fa7fd3891d5eccddf23831beba0e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r180-night-v004.svg",
+      "blob": "2a80e1e890383181706235d4c5f7b662c7985cb1"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r180-night-v004.svg.import",
+      "blob": "0d6c665a93b513ff75ae038fefd0cb2dd4943fd8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r270-day-v004.svg",
+      "blob": "c634562154ad6445b407d87a61b3505da20fa5c1"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r270-day-v004.svg.import",
+      "blob": "75086eaa39e382ba6bdc9cbaddb4a7980bded1da"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r270-night-v004.svg",
+      "blob": "ea6e95387775e6a687f4d3d560b69549be09324b"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r270-night-v004.svg.import",
+      "blob": "37ee373c61105d8b4c3bd4794813ba7e2ec64dcd"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r90-day-v004.svg",
+      "blob": "cd6aec44c16595976040187456f21a25e3a24add"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r90-day-v004.svg.import",
+      "blob": "401f933721df8d40887d1770435abb427b92e861"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r90-night-v004.svg",
+      "blob": "1dc0f8a1bfc5103469d57bc4bb51be62ab59f384"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/n4-r90-night-v004.svg.import",
+      "blob": "f9f8956dc5e6515a2bef67ba2d01ee355e80f4a8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r0-day-v004.svg",
+      "blob": "5fc619aba67921bee4bc0796463a13c269ceadff"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r0-day-v004.svg.import",
+      "blob": "d18f32816971a49f44249ea260c3865c3cbc2e8e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r0-night-v004.svg",
+      "blob": "65888f0341356e2935ede3fbace4e78799fbd590"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r0-night-v004.svg.import",
+      "blob": "25a8a88b43d85b46169f27bfd983db2d5bd0c321"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r180-day-v004.svg",
+      "blob": "d316815bde3f3d55f764d7054ec0f8e1c0e0491c"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r180-day-v004.svg.import",
+      "blob": "928226b7ab1d1b5e46a9cb3e4f35e8fb9b0701d1"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r180-night-v004.svg",
+      "blob": "9d7729e9adaa42539055cfb108d891a06312c41f"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r180-night-v004.svg.import",
+      "blob": "ee60ca4ecedd0751e66184a8287ee9a6bb066e89"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r270-day-v004.svg",
+      "blob": "da9832f349fab0b799ed1ff81e0d6a1986a80c27"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r270-day-v004.svg.import",
+      "blob": "f956a3de93038071ad2fb558fbfb683483be3c75"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r270-night-v004.svg",
+      "blob": "dcba5c7b92f5bb7b9e0146fce6fae0fceb6ef228"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r270-night-v004.svg.import",
+      "blob": "fe95e0d1f0f3549942d960e45c3a82dca2bde5c5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r90-day-v004.svg",
+      "blob": "922fece1ef922335feaf66af8244f1f05bef7180"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r90-day-v004.svg.import",
+      "blob": "83e3d7d9bb2330ea0ae6cb1a456592bc53b94e48"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r90-night-v004.svg",
+      "blob": "e3e28efe6dba3d30d8299f9f2bbce25e29eb83b0"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r1-r90-night-v004.svg.import",
+      "blob": "fe90807f12511b5d10995df5f199a23a18d3fe60"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r0-day-v004.svg",
+      "blob": "f33e4201760d30ba496c36d6626c6f1288a2c0b2"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r0-day-v004.svg.import",
+      "blob": "dff011f95a201d7c9135a7d9f395604c30b3a8c6"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r0-night-v004.svg",
+      "blob": "82b492efa94acd51cfcf87e8f6926d21c23caa82"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r0-night-v004.svg.import",
+      "blob": "3acfad076bb24254736b3f2aaf879d069f86803a"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r180-day-v004.svg",
+      "blob": "4189f4ee692d68456cb5c5f4075dced346704782"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r180-day-v004.svg.import",
+      "blob": "f04881e7b7a26d68dcb6c4a8927a87932a22c6bf"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r180-night-v004.svg",
+      "blob": "62b5f644ba4f402ec0e30ec018771f7656904ee5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r180-night-v004.svg.import",
+      "blob": "b8abeff6a09eac4c085ba40d8ec29564c365e1fc"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r270-day-v004.svg",
+      "blob": "8b3902b4cf5ea318fd88b87c2e512d3cc467e284"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r270-day-v004.svg.import",
+      "blob": "c05c542317883cc2ae9eee2f7797f93cc05bc5f5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r270-night-v004.svg",
+      "blob": "f07277b90a7b1db725d3d30bdffea0143a85f666"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r270-night-v004.svg.import",
+      "blob": "7c59f776afd3b212bb244d713f77acd1e0211db3"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r90-day-v004.svg",
+      "blob": "531bafdcf37010c76829fa2da77950a746babffa"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r90-day-v004.svg.import",
+      "blob": "8decdc5e77897362ff31176139dc4934dc0e2e14"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r90-night-v004.svg",
+      "blob": "f749b4a0f92f63e8661ab612928893aaccdd72c0"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r2-r90-night-v004.svg.import",
+      "blob": "53ad27b9e8fbebbb9898cf5837a8edb2acabc844"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r0-day-v004.svg",
+      "blob": "543d811e92e421e10dd6439a80c025f035bb7bf0"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r0-day-v004.svg.import",
+      "blob": "ad1234045da3e16b22f9553c0a091ae864513904"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r0-night-v004.svg",
+      "blob": "a7afbdc6fea6c0cdd30794f481f42f8a3c5e0141"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r0-night-v004.svg.import",
+      "blob": "06ffbc4e37a312c627833c690e08f177bac37d43"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r180-day-v004.svg",
+      "blob": "cfd71876bf6ee4fec412f1dd7f23ff355b4e5e0d"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r180-day-v004.svg.import",
+      "blob": "7962e32c3f0349350826edd13bb6119fdd897033"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r180-night-v004.svg",
+      "blob": "d46366165bb8d875c705ca921ba099add6e8e9e5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r180-night-v004.svg.import",
+      "blob": "31f9e068b5487066bde8844baf43bfe434543bb6"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r270-day-v004.svg",
+      "blob": "f2fc585b5251707f86e23afafe899feb4b5ab179"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r270-day-v004.svg.import",
+      "blob": "05e5e756d349abdbcf1f129db4498329466d3cdc"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r270-night-v004.svg",
+      "blob": "1947477f56d5f5ae41705939f4a13da6d035e5ae"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r270-night-v004.svg.import",
+      "blob": "bad682a34129b9b9a9652dd14a92353d6b97b2c0"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r90-day-v004.svg",
+      "blob": "e21ba6c395cb4c3a8eebbefa76b7c6174c880d44"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r90-day-v004.svg.import",
+      "blob": "b800a4d6fd50c3fcc90e5396dd703b960023eb4a"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r90-night-v004.svg",
+      "blob": "7dd033478f0272f51d3e1c3e69c619cc914aa20f"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/r3-r90-night-v004.svg.import",
+      "blob": "c01018ab27688e772d4055d7b07902a6292d3234"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r0-day-v004.svg",
+      "blob": "3ca4c53c7217c00e3a91b7078a2c3fae24e747f6"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r0-day-v004.svg.import",
+      "blob": "bf22afffce7174407665ed615ff62dc470969528"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r0-night-v004.svg",
+      "blob": "9ce118d164e65d89487fe4a65b10f8e64b0803c3"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r0-night-v004.svg.import",
+      "blob": "55c9dc9b191f2119d272d863d1f866024aa0b720"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r180-day-v004.svg",
+      "blob": "4fa21e41643934f264e6e60a0fede7522de3d627"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r180-day-v004.svg.import",
+      "blob": "1fd5c2c11e1f571a6f771c706415ef30d27a0e19"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r180-night-v004.svg",
+      "blob": "ed7f831b9eaa0a881b41eabcc555e3f6dca9df27"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r180-night-v004.svg.import",
+      "blob": "f5c0acdd22b9750788b3e6c493390382721abffc"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r270-day-v004.svg",
+      "blob": "66a691b199dbb8f39ab0341b1644331bae097899"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r270-day-v004.svg.import",
+      "blob": "fb9ab42a023f703b868c9ed2e634896d4c3ec250"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r270-night-v004.svg",
+      "blob": "5da2891c1dc3b7e183bfc96f0b25191065bc279c"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r270-night-v004.svg.import",
+      "blob": "c98ff9b258ab00eb949683214d1bc20092087eba"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r90-day-v004.svg",
+      "blob": "7a6756421eb42e18c7e1c181ba93c01d49a2edc7"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r90-day-v004.svg.import",
+      "blob": "b9d2197cae991576a68534da3653e2b8c97e8ed3"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r90-night-v004.svg",
+      "blob": "636e730fda26acadc970268d2484a401ad0e3e28"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s1-r90-night-v004.svg.import",
+      "blob": "c714f202bf183efa36d755e1fe85157125995d17"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r0-day-v004.svg",
+      "blob": "8d3e9ee250bf711155250c92d51f69d11e4ad7d3"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r0-day-v004.svg.import",
+      "blob": "170e2c55631ca2eb7f61dd296bee527b557f055f"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r0-night-v004.svg",
+      "blob": "30ed31fa0d15edf39be6b705ccb9d3b52704646c"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r0-night-v004.svg.import",
+      "blob": "6944cec69b22ca8871dda18b89c376b0d0bda789"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r180-day-v004.svg",
+      "blob": "4afcc283d56602085ba160d7e338a0794e44707a"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r180-day-v004.svg.import",
+      "blob": "3c30db1eb2934340a5867cbf9311da79f6ce931e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r180-night-v004.svg",
+      "blob": "929f01cf989e629bdf4902c7473e262c2298c75d"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r180-night-v004.svg.import",
+      "blob": "2af7a788d10dbe667d17af720d2239b0e1bed5dd"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r270-day-v004.svg",
+      "blob": "cc3c7bf57ffb05c24bf84f31f2f4f4d83ebc8fac"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r270-day-v004.svg.import",
+      "blob": "511523e54b6658c02a0dbb387f42a51aa1171f0c"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r270-night-v004.svg",
+      "blob": "18f5e1ba5411abb32e6e78ffb1608684813b6411"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r270-night-v004.svg.import",
+      "blob": "166e02f905c4b22fc4ba26068f6f7bf3a9ed0868"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r90-day-v004.svg",
+      "blob": "df98691c420e1ee4c218171b9554085482a9d817"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r90-day-v004.svg.import",
+      "blob": "745fddae081987b710c502223f6f83d2f80bef52"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r90-night-v004.svg",
+      "blob": "a2237a753f09765e22f16a28460d6a060bfe6ff0"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s2-r90-night-v004.svg.import",
+      "blob": "a739022d8f44bfacd18f7acde98bc972d3606101"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r0-day-v004.svg",
+      "blob": "9acbb27084b63bda81b17f463db6223a5e1d89fd"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r0-day-v004.svg.import",
+      "blob": "f275de4dbc3fac5ca39af5ad05dd0ae8a311e365"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r0-night-v004.svg",
+      "blob": "cfc07cbb84b9df500da33edf457e66543e8dd86e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r0-night-v004.svg.import",
+      "blob": "84467506cbf48babbc1d6f383782ee0092af3791"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r180-day-v004.svg",
+      "blob": "9d3978ac55561645d68da323dce41f049ba12cf8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r180-day-v004.svg.import",
+      "blob": "96f3c11491a14912bc9e6e17e19626468b6efc89"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r180-night-v004.svg",
+      "blob": "f5e230891032f0b179b187affc94b5cb5e37ec94"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r180-night-v004.svg.import",
+      "blob": "70413e2a3455a84de61ce4ee64314ca1b6459476"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r270-day-v004.svg",
+      "blob": "f36a141fc247bde33f7dec7d7fd9fe571d5dc8df"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r270-day-v004.svg.import",
+      "blob": "5f1edc4d47ee104393b5167b1daed0874cfa877f"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r270-night-v004.svg",
+      "blob": "c3ef9b646e6d54bcd9cb13e5c7f54af346c93cac"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r270-night-v004.svg.import",
+      "blob": "4031dba0fe4fb32c718862da1e179b28b1392920"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r90-day-v004.svg",
+      "blob": "e27ad22aa547c3e4e0178069f6172ecc5a517866"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r90-day-v004.svg.import",
+      "blob": "c63ec04be487a16f7fbcd46b5b8eb360267e3fcd"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r90-night-v004.svg",
+      "blob": "29776d8a9950089d4b1ca8a7f7ac6a62e537cba3"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/s3-r90-night-v004.svg.import",
+      "blob": "c3481e3e753e3d01635454a0ff7bee893c9206cc"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r0-day-v004.svg",
+      "blob": "94974a325c3ad67cdacc5d19b7a59a27373fb529"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r0-day-v004.svg.import",
+      "blob": "0c35eb4e77d65613bb4f523ded6649a57576a107"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r0-night-v004.svg",
+      "blob": "6082e82b51fa1d7f4df2b258a207bbc9421521fa"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r0-night-v004.svg.import",
+      "blob": "f22d606fddd52b7ab76f20fc5a4b19e437bee729"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r180-day-v004.svg",
+      "blob": "efaad33dc940911708dea464d0faf8bc87582ae1"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r180-day-v004.svg.import",
+      "blob": "85dcfbe9b551538afc640db2bdab4a4d1d61f6f5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r180-night-v004.svg",
+      "blob": "3a99735ee3208979f72222b124c31ffa297f28c3"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r180-night-v004.svg.import",
+      "blob": "cb3fdc6b7198b4effd9217c4ace87d49f7d1f209"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r270-day-v004.svg",
+      "blob": "dfff4030f4f7854c009f3755a8b909b760a595dd"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r270-day-v004.svg.import",
+      "blob": "0bece264a0fb141d5bca4348e0ec9b7a5fc65711"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r270-night-v004.svg",
+      "blob": "0dab0b7ff56e52af1d62fbaf960d037814f0145c"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r270-night-v004.svg.import",
+      "blob": "fdda5264882692710d2527db69fbe00dd643ae92"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r90-day-v004.svg",
+      "blob": "b72496c04b8c3461824000ca23c3db5332304c0b"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r90-day-v004.svg.import",
+      "blob": "5f4eefc9abd40f998f462fd8941087968157c502"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r90-night-v004.svg",
+      "blob": "56dd9a13a3bdf92290be358b0d7513a7e67623e3"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u1-r90-night-v004.svg.import",
+      "blob": "e1a8543dcd3d1a3644881ed44a3cfc359e6afa2d"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r0-day-v004.svg",
+      "blob": "78f9edb5f64c37a097aca248746c60ff3b483499"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r0-day-v004.svg.import",
+      "blob": "46e4ced86a9ba0606a4b92a0f93f87d654e75add"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r0-night-v004.svg",
+      "blob": "dae823399618d0b405f5fef7041f4e703f807017"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r0-night-v004.svg.import",
+      "blob": "585a28bc4f73c16d256e062c770e4c147908bbda"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r180-day-v004.svg",
+      "blob": "98a3348ceba73923303320084935a2f7d92a0832"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r180-day-v004.svg.import",
+      "blob": "07d31e7323d9cd63b5e5f0912bd99e75a3046c3b"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r180-night-v004.svg",
+      "blob": "eb958d9b4780592e1f82e93c248723f15c8c0462"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r180-night-v004.svg.import",
+      "blob": "6dde78139acbf630e1621b2e65767a6f3811e42c"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r270-day-v004.svg",
+      "blob": "f593e993475f33e36e330f4bc7e5be793750ce84"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r270-day-v004.svg.import",
+      "blob": "f7ed7c803c25d0343c26c8ccdafc750fec4e8e6f"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r270-night-v004.svg",
+      "blob": "6c632ef73bdb2fc4739569daeb7f657981ccb9f6"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r270-night-v004.svg.import",
+      "blob": "01bcb23c7737ebfc86ba71cdbbd555e5c3355784"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r90-day-v004.svg",
+      "blob": "be863eaf95558c7b3d078ada1dbb256a594d0147"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r90-day-v004.svg.import",
+      "blob": "26a1c6836e5cf59a2c62741397cef0c7b4d72634"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r90-night-v004.svg",
+      "blob": "03bcc807065430e1329f160808c74129c545a006"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u2-r90-night-v004.svg.import",
+      "blob": "bf1c9f39a31b9049197ef6ef209fadf78df24a06"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r0-day-v004.svg",
+      "blob": "7f64bae675fe0d9de358b2b9e0e0ca2d09afa785"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r0-day-v004.svg.import",
+      "blob": "7ad1b2ed79b83ad564bcfdd7da2dbb46d6693f56"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r0-night-v004.svg",
+      "blob": "a7c9b596f31e40957ba5acfbe92baa2277f84f4f"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r0-night-v004.svg.import",
+      "blob": "a31b083ee2bc33d3ef621bdf47b18c2a277cc76b"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r180-day-v004.svg",
+      "blob": "d18e573941ebf365bdb91a26b087cfa57897250b"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r180-day-v004.svg.import",
+      "blob": "ff71de3480553dca93b86f53ee408d2216bc7ec8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r180-night-v004.svg",
+      "blob": "1142dd7b7a5260360ca908581942093823bfe1f8"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r180-night-v004.svg.import",
+      "blob": "3915033001200905472f2e652c2d158b2ce7a062"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r270-day-v004.svg",
+      "blob": "99fa814c5d84095618de95089c1b6fd050b1e2a5"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r270-day-v004.svg.import",
+      "blob": "5e136b2fdcc0d649d6da5c3d0416a144ae27d716"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r270-night-v004.svg",
+      "blob": "bb0830362c813060c29f291870c7ee7bf369cf7e"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r270-night-v004.svg.import",
+      "blob": "b47ccac590408d1160b9f2195e3a8786f24c472c"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r90-day-v004.svg",
+      "blob": "7b325c98e65381726ad0bce81b984ceb5751a3f9"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r90-day-v004.svg.import",
+      "blob": "9c24d7c93db48d4c0a37f2c4c3a4b2d1f2d292ab"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r90-night-v004.svg",
+      "blob": "875c125657ec5f71f23d85b482f3310682abcc29"
+    },
+    {
+      "path": "assets/formal/art-v004/buildings/u3-r90-night-v004.svg.import",
+      "blob": "99065e1443d282568ccf7b4ee5c5f6efa0aff54b"
+    },
+    {
+      "path": "assets/formal/art-v004/states/heat-broken-day-v004.svg",
+      "blob": "41927c5431959a051127674e604d0f8b3149ac8f"
+    },
+    {
+      "path": "assets/formal/art-v004/states/heat-broken-day-v004.svg.import",
+      "blob": "57b58c1c961c4e70725733f63a6d7e8c8ccf4a53"
+    },
+    {
+      "path": "assets/formal/art-v004/states/heat-broken-night-v004.svg",
+      "blob": "2032feab8bb98e44c3943e82ff4ae293b7caea0c"
+    },
+    {
+      "path": "assets/formal/art-v004/states/heat-broken-night-v004.svg.import",
+      "blob": "608cd053656d26674c4ccdee816e5f4292a8fa4b"
+    },
+    {
+      "path": "assets/formal/art-v004/states/normal-expired-day-v004.svg",
+      "blob": "02fc79ed5657892f2eb2d6cec3e925693107d098"
+    },
+    {
+      "path": "assets/formal/art-v004/states/normal-expired-day-v004.svg.import",
+      "blob": "1514b88f6947da16f6b0579b99be6ba46426a7f7"
+    },
+    {
+      "path": "assets/formal/art-v004/states/normal-expired-night-v004.svg",
+      "blob": "57d9413cb579ec3be45dc9684648781ad811d404"
+    },
+    {
+      "path": "assets/formal/art-v004/states/normal-expired-night-v004.svg.import",
+      "blob": "80c5b6e2b1630d61e00e7a3597f0dd03ff10c20b"
+    },
+    {
+      "path": "assets/formal/art-v004/states/overheat-day-v004.svg",
+      "blob": "d132bf6a601ab54e2f35b0525a6d1d43be4d9aa2"
+    },
+    {
+      "path": "assets/formal/art-v004/states/overheat-day-v004.svg.import",
+      "blob": "8f3b0dc47844ecc79618d04a29b5525bc2865001"
+    },
+    {
+      "path": "assets/formal/art-v004/states/overheat-night-v004.svg",
+      "blob": "be9bfcc5d1126aee92ff8810b69f409094fff5ae"
+    },
+    {
+      "path": "assets/formal/art-v004/states/overheat-night-v004.svg.import",
+      "blob": "000448c879b08f92431915f2e4966cca80bb005c"
+    },
+    {
+      "path": "assets/formal/art-v004/states/paused-day-v004.svg",
+      "blob": "31fb93f2717b6493f528dbf680bd1e41eca7fd60"
+    },
+    {
+      "path": "assets/formal/art-v004/states/paused-day-v004.svg.import",
+      "blob": "5c47eae23654c80ef62388ecab6fb729c301a200"
+    },
+    {
+      "path": "assets/formal/art-v004/states/paused-night-v004.svg",
+      "blob": "3d10c9880860ecfd0fe653f227f1075906f087a0"
+    },
+    {
+      "path": "assets/formal/art-v004/states/paused-night-v004.svg.import",
+      "blob": "28b18b3d5909be6910b4cd4b8b56ed295898775c"
+    },
+    {
+      "path": "assets/formal/art-v004/states/repairing-day-v004.svg",
+      "blob": "d004c26409ac8d7df6213b6c7710d8e72049c486"
+    },
+    {
+      "path": "assets/formal/art-v004/states/repairing-day-v004.svg.import",
+      "blob": "017d09ac8b333918d8700efe396c391047a4976f"
+    },
+    {
+      "path": "assets/formal/art-v004/states/repairing-night-v004.svg",
+      "blob": "b805a67bae033f780acdcf812a201cd5eab0b5bc"
+    },
+    {
+      "path": "assets/formal/art-v004/states/repairing-night-v004.svg.import",
+      "blob": "df7515dbbfc125df75f73405865f63f4e1380532"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/grass-cluster-day-v004.svg",
+      "blob": "c70928bda859a8db0cf34f65008c4bc96d7a8cd0"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/grass-cluster-day-v004.svg.import",
+      "blob": "54df31274264cc2cce3a0a197ca91bea9ba35ec7"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/grass-cluster-night-v004.svg",
+      "blob": "75bb17161b6561e89ae0d56ebd8066651346673f"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/grass-cluster-night-v004.svg.import",
+      "blob": "4b44b471288510f61da2c473d64cfe8abb8a1522"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/land-grid-corners-day-v004.svg",
+      "blob": "f580b8b2af686df1cc6a0af008cc5207d9d8040d"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/land-grid-corners-day-v004.svg.import",
+      "blob": "edc2d03449ab37ccacc5f1d958931a65cf28c516"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/land-grid-corners-night-v004.svg",
+      "blob": "4b37b12ad5b4e3095ece00fd74f5656d0e0d8f63"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/land-grid-corners-night-v004.svg.import",
+      "blob": "21d2eef1b4f2b98936bcebfbdc37e1a0227870e9"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/land-purchase-overlay-day-v004.svg",
+      "blob": "45e270f7f205d900f20b68ce7aa6c7fb69e23ef9"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/land-purchase-overlay-day-v004.svg.import",
+      "blob": "5340d5f6e925d1d887bdeb6e040190060af173e2"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/land-purchase-overlay-night-v004.svg",
+      "blob": "faff6fd2889f55a464ff0077fd91d3fff0454727"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/land-purchase-overlay-night-v004.svg.import",
+      "blob": "aa264983460802a287d07ca1528ed50053bdd9aa"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/meadow-floor-day-v004.svg",
+      "blob": "51665d614720f5d10d9c7e9e6aa11c58a5c33f1f"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/meadow-floor-day-v004.svg.import",
+      "blob": "4bb1ecd48c9ef280c83df34cf0564c7c173cd1ee"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/meadow-floor-night-v004.svg",
+      "blob": "14bd9faa439da1944f1556f6917db6206990e86d"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/meadow-floor-night-v004.svg.import",
+      "blob": "780779953672b1d5f3ad8e9162962f2403b42518"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/rock-fringe-day-v004.svg",
+      "blob": "8537abb9c10f2bbb34a217f205639fef5da5c4f8"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/rock-fringe-day-v004.svg.import",
+      "blob": "9ee946762a1e3c544fcaec08ad2224cf034ea742"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/rock-fringe-night-v004.svg",
+      "blob": "0b0d39f6e4c91ad771dc7fa33afd53077be0850b"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/rock-fringe-night-v004.svg.import",
+      "blob": "8f039080f10e53f4fc8d97648b438905456a47cf"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/rock-outcrop-day-v004.svg",
+      "blob": "7949c580422e13f80867c138bb67744806def5a2"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/rock-outcrop-day-v004.svg.import",
+      "blob": "5be3602f10c5aa0520de66e103740d6e310219c3"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/rock-outcrop-night-v004.svg",
+      "blob": "cf39b7264ce26d1d536ca5229c5b05c892d1b646"
+    },
+    {
+      "path": "assets/formal/art-v004/terrain/rock-outcrop-night-v004.svg.import",
+      "blob": "77370efb6b331a872faa246d2efac9031e6dec76"
+    },
+    {
+      "path": "content/formal-f1-content-1.0.0/buildings.json",
+      "blob": "463ba94b2fa7b41920a84e3353ab208d355588c6"
+    },
+    {
+      "path": "content/formal-f1-content-1.0.0/economy-time.json",
+      "blob": "1ed23ca15e79f99f8a7a4f0629565ec2635a3683"
+    },
+    {
+      "path": "content/formal-f1-content-1.0.0/fields.json",
+      "blob": "30bf30a13f6b9e305257cad1f1ae8da8126b2da5"
+    },
+    {
+      "path": "content/formal-f1-content-1.0.0/reference-cases.json",
+      "blob": "05fd5ad30ce990fcfb4304d38a7f315cae3c1b31"
+    },
+    {
+      "path": "content/formal-f1-content-1.0.0/technology.json",
+      "blob": "34c930301f222071279660c2bb78e91364c039b8"
+    },
+    {
+      "path": "export_presets.cfg",
+      "blob": "9440100db9abd442e2de55a8b653bd10ca622644"
+    },
+    {
+      "path": "formal_main.tscn",
+      "blob": "e1f71b0367339f0f55c92604edbbdcb709ff0a17"
+    },
+    {
+      "path": "project.godot",
+      "blob": "d49a6de8a5d67d5b4502453ae434b77ab6793d5b"
+    },
+    {
+      "path": "src/formal/content/catalog.gd",
+      "blob": "e5b87b947ffdbb2f0870d3af8e9061fff94e48a0"
+    },
+    {
+      "path": "src/formal/content/catalog.gd.uid",
+      "blob": "659c5ad18e71ca4d1da687b05b0b5d7a34dd1a72"
+    },
+    {
+      "path": "src/formal/formal_main.gd",
+      "blob": "18f7c3cdfab0ebc5179f04277dad9157f60ce6b7"
+    },
+    {
+      "path": "src/formal/formal_main.gd.uid",
+      "blob": "6c95ce273da3f523880db24992450502538742c6"
+    },
+    {
+      "path": "src/formal/model/commands.gd",
+      "blob": "7879400b54ba6ec16a2f1d3d4473082d7a860f3a"
+    },
+    {
+      "path": "src/formal/model/commands.gd.uid",
+      "blob": "d9405c6b774b60d7a9b5590abf71c103caab34d8"
+    },
+    {
+      "path": "src/formal/model/dec.gd",
+      "blob": "4b1b6bfdd36cc25e50581a12833c70708afb71ce"
+    },
+    {
+      "path": "src/formal/model/dec.gd.uid",
+      "blob": "3c110e220a4dd03bd1ddbe15db4bdff5b72be692"
+    },
+    {
+      "path": "src/formal/model/econ.gd",
+      "blob": "fd61d4708483ce24f538569b0c672edbe362cd43"
+    },
+    {
+      "path": "src/formal/model/econ.gd.uid",
+      "blob": "8c1bcac35ac282b7d4f4b1818f078f51bf49d4bf"
+    },
+    {
+      "path": "src/formal/model/flow.gd",
+      "blob": "f831b9740898351f7da7139c504c686a0db0b47c"
+    },
+    {
+      "path": "src/formal/model/flow.gd.uid",
+      "blob": "fec03a8f328d0f3a283976ef887a8532ecf56d1c"
+    },
+    {
+      "path": "src/formal/model/operating_step.gd",
+      "blob": "57061c1ff08075f3d708eab94be0165a05759b15"
+    },
+    {
+      "path": "src/formal/model/shapes.gd",
+      "blob": "85aec813229edde797dabe99f6f5c31d7f82f281"
+    },
+    {
+      "path": "src/formal/model/shapes.gd.uid",
+      "blob": "529338a28f15f84bc533e64113839ef14dbd206c"
+    },
+    {
+      "path": "src/formal/model/tech.gd",
+      "blob": "8f1cf37f00335752cc87d1a8b7b1896169e92f7d"
+    },
+    {
+      "path": "src/formal/model/tech.gd.uid",
+      "blob": "6838d8d3e24ec8a52bb4a409f13e6caeba00bc2a"
+    },
+    {
+      "path": "src/formal/model/thermal.gd",
+      "blob": "717ef4106716a1d0a4a87b97142b18e3a1a57234"
+    },
+    {
+      "path": "src/formal/model/tick.gd",
+      "blob": "5cf58d81976283e66af70b7b3ad1207285a2b288"
+    },
+    {
+      "path": "src/formal/model/tick.gd.uid",
+      "blob": "0bc9d23a6cca36e7683f61b2a0710f5a80d41d2e"
+    },
+    {
+      "path": "src/formal/model/world.gd",
+      "blob": "95ba05af301fae764d6783cb3ab386ffd1042f9b"
+    },
+    {
+      "path": "src/formal/model/world.gd.uid",
+      "blob": "aa440ef7254ff3b7c06797419cc5cc22c876bddd"
+    },
+    {
+      "path": "src/formal/save/codec.gd",
+      "blob": "69929ab0c937efa762c1fa894996a1ccade162d8"
+    },
+    {
+      "path": "src/formal/save/codec.gd.uid",
+      "blob": "3b9bb986850e112e33219a89d86b55eeae1030a6"
+    },
+    {
+      "path": "src/formal/save/save_root.gd",
+      "blob": "8d0f246fd41978ce9126556913386960ea8418b3"
+    },
+    {
+      "path": "src/formal/save/save_root.gd.uid",
+      "blob": "885a620a746d599e8459c25ccaa75ab76c14c7fc"
+    },
+    {
+      "path": "src/formal/save/world_store.gd",
+      "blob": "305f9414bdfcfbb3f12dd8ec29f1b25fabc50035"
+    },
+    {
+      "path": "src/formal/save/world_store.gd.uid",
+      "blob": "b9a178cc0408b1b4b1ccada4a7a0e1c032587f2c"
+    },
+    {
+      "path": "src/formal/session/session.gd",
+      "blob": "c93c43fe598cd93cf0398a0aeb531ec696f6b1f6"
+    },
+    {
+      "path": "src/formal/session/session.gd.uid",
+      "blob": "c3d26314eda3e588641c905cf8d49ef2107af5ae"
+    },
+    {
+      "path": "src/formal/ui/art_v004.gd",
+      "blob": "cd7a9130c5043eaf2aa61157aeda098848efce74"
+    },
+    {
+      "path": "src/formal/ui/art_v004.gd.uid",
+      "blob": "d0a3a6b77e03231222a648188f447afdd93ec7b4"
+    },
+    {
+      "path": "src/formal/ui/build_menu.gd",
+      "blob": "c0b1692d15d8f074b4cf94b838ae275d32dc75a6"
+    },
+    {
+      "path": "src/formal/ui/build_menu.gd.uid",
+      "blob": "08eb9e558262e2dfc49cb71b8089277f7fa12acc"
+    },
+    {
+      "path": "src/formal/ui/confirm_dialog.gd",
+      "blob": "7fb27d98daa1b0113a0a6366b4132996ef9ccb0f"
+    },
+    {
+      "path": "src/formal/ui/confirm_dialog.gd.uid",
+      "blob": "bf361adbaeef961025dbd8ab16218f99bfff2423"
+    },
+    {
+      "path": "src/formal/ui/expansion_dialog.gd",
+      "blob": "4874b5fc2b8dd8b5447e0b7490d73dd45dfe5a44"
+    },
+    {
+      "path": "src/formal/ui/expansion_dialog.gd.uid",
+      "blob": "ca2b68ce0afb5fd36b36b5943a7eb1ef43e3a2a4"
+    },
+    {
+      "path": "src/formal/ui/field_view.gd",
+      "blob": "85ccf46cf90e5b8ca9c97300bf08fed70d7b085b"
+    },
+    {
+      "path": "src/formal/ui/field_view.gd.uid",
+      "blob": "d64e9d7c9a9c55a355388d6318a3c1be77f2220e"
+    },
+    {
+      "path": "src/formal/ui/grid_basis.gd",
+      "blob": "a133cc0dbce08e12fdc9c0c34bdc2240d97bac10"
+    },
+    {
+      "path": "src/formal/ui/grid_basis.gd.uid",
+      "blob": "ec0b5c7c4954adbe0ba3aa5fba7dd8af46b0a731"
+    },
+    {
+      "path": "src/formal/ui/map_input.gd",
+      "blob": "05687be52f6c727a3ac2f20894ec24eed187c450"
+    },
+    {
+      "path": "src/formal/ui/map_input.gd.uid",
+      "blob": "d217b646159e3e3242f2d9cbc72370d0d65b1cdc"
+    },
+    {
+      "path": "src/formal/ui/operating_feedback.gd",
+      "blob": "46d09258fbc1da76764d44a110adaa1f941c67d5"
+    },
+    {
+      "path": "src/formal/ui/reasons.gd",
+      "blob": "8a0ad1aa7386cb330ca390df37d8f08131824958"
+    },
+    {
+      "path": "src/formal/ui/reasons.gd.uid",
+      "blob": "4025445b846a1d5a4e4623f25596f76d699c312d"
+    },
+    {
+      "path": "src/formal/ui/recovery_results.gd",
+      "blob": "40db1b3b0d9411d8afd1e502d3537175b03d303f"
+    },
+    {
+      "path": "src/formal/ui/selection_panel.gd",
+      "blob": "381ff58e1350e0f6cff3d646f0a7a9633addb086"
+    },
+    {
+      "path": "src/formal/ui/selection_panel.gd.uid",
+      "blob": "4407dc0873a37369fb00ae4cc1439922f70a87d2"
+    }
+  ],
+  "reference_source": "3dc798364fef9456c7c55b8fafbb5ecc19fed844",
+  "guard_sha256": "9c969b4d8b3f172983a495453d1e9e3cdc33f19b23e3844b706996b083d09330",
+  "engine_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory/.tools/godot-macos/Godot.app/Contents/MacOS/Godot",
+  "engine_sha256": "c7cccbf8fb143e34e02fd6521e09be2c2b974f0d5db080b19071c9c570718ccf",
+  "template_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory/.tools/export-templates/templates/macos.zip",
+  "template_sha256": "88df5e2e6fee99088699be66e6d42e4da4fb0c5619d054297d755a49558a4792",
+  "drivers": {
+    "ir04_native": "61f0c6d0a788c0a97c52c926eca6c7dac3eefd6cf1190284b29ea0900298da52",
+    "ir04_native.swift": "c4cffb0b193db5b56e291782d511947d6aed384ad225b5ae5e38daeca63e6190",
+    "ir04_pack.gd": "e4e9b3f152df609f8ed253de6b4c397858b99923165e5d8c681686af1e31416f",
+    "ir04_run.py": "788154cb40fae2fedab99992ab2da6e26797b8f54cd1604428f1d73202551f6b",
+    "launch_guard.py": "9c969b4d8b3f172983a495453d1e9e3cdc33f19b23e3844b706996b083d09330"
+  },
+  "native_helper_build": "swiftc -O -o ir04_native ir04_native.swift (Apple Swift 6.2.3, arm64-apple-macosx15.0)"
+}

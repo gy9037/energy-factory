@@ -1,0 +1,24 @@
+{
+ "subject": "why native input was stopped after native-aid step 12: the Mac console was in active use by a person while native steps were posting HID events",
+ "observations": [
+  {"source": "native-aid/steps.jsonl", "fact": "front_before of steps 7, 8 and 12 = 8760 (/Applications/Google Chrome.app, started 2026-10-10 17:06:59 local); steps 5-7 and 11 left the game frontmost; between steps something other than this tool made Chrome frontmost"},
+  {"source": "native-aid/steps.jsonl step 11-12", "fact": "step 11 opened the game's app menu (screens/11-app-menu.png shows 'Quit Energy Factory Formal Test  Cmd Q' at about screen (163,184)); before step 12 Chrome was frontmost, the step re-activated the game (which closes an open menu) and then clicked screen (157,185); that click most likely landed in the Chrome window behind, not on the menu item; the game stayed alive"},
+  {"utc_approx": "2026-10-17T04:44", "fact": "ioreg IOHIDSystem HIDIdleTime = 1.65 s; frontmost pid 8760 (Chrome); cursor at (693.2,1116.1) although the last native step left it at (157,185)"},
+  {"utc": "2026-10-17T04:44:32", "idle_s": 36.86, "front_pid": 81156, "cursor": [761.18, 845.37]},
+  {"utc": "2026-10-17T04:44:37", "idle_s": 42.09, "front_pid": 81156, "cursor": [761.18, 845.37]},
+  {"utc": "2026-10-17T04:44:43", "idle_s": 47.35, "front_pid": 81156, "cursor": [761.18, 845.37]},
+  {"utc": "2026-10-17T04:44:48", "idle_s": 52.62, "front_pid": 81156, "cursor": [761.18, 845.37]},
+  {"utc": "2026-10-17T04:44:53", "idle_s": 58.02, "front_pid": 81156, "cursor": [761.18, 845.37]},
+  {"utc": "2026-10-17T04:44:59", "idle_s": 63.29, "front_pid": 81156, "cursor": [761.18, 845.37]}
+ ],
+ "front_pid_81156": "/Applications/Orca.app/Contents/MacOS/Orca (started 2026-10-10 14:22:13 local)",
+ "reading": "between the 04:44 spot check and the 04:44:32 sample the frontmost app changed from Chrome to Orca and the cursor moved from (693,1116) to (761,845) with no native step running: a person was using the Mac",
+ "risk": "every native step moves the real cursor and activates the game; a Cmd+Q chord posted after a focus change between the frontmost check and the key post would quit the user's frontmost app (Orca would take the orchestration terminals with it). No such harm occurred: Chrome 8760 and Orca 81156 were still running afterwards",
+ "decision": "no further HID events were posted after step 12; native-upgrade and native-bankrupt were not started (their seeded saves are kept unchanged); the channel is handed to the coordinator per FT05 design v2 V08 ('通道受阻则交统筹补证')",
+ "aid_session_end": {
+  "utc": "2026-10-17T04:45:37Z",
+  "method": "SIGTERM to pid 46750 only, after checking its command is this run's exported app (builds/formal-f1/8a1fb7f.../macos/unzipped/Energy Factory Formal Test.app/Contents/MacOS/...); no HID input",
+  "result": "process gone about 0.4 s after TERM; native-aid-exit.json exit -15; writer.lock is left in native-aid/save (abnormal end); native-aid-result.json NOT PASS",
+  "script": "kill -TERM 46750 after a case match on ps -o command= -p 46750; polled kill -0 every 0.2 s"
+ }
+}

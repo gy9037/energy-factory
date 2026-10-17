@@ -1,0 +1,23 @@
+{
+  "HOME_identity_changed": false,
+  "game_runs": "sandbox-exec game-sandbox.sb: deny child HOME reads except this run dir, the pinned engine app and the exported app dir; deny HOME writes except this run dir; deny writes to both default save roots",
+  "export_run": "sandbox-exec export-deny-default-writes.sb: the M1 fixed-package procedure (m1_package.py export) — deny writes to both default save roots; the editor reads the worktree and writes the ZIP under builds/ and its import cache under .godot/",
+  "home_roots": [
+    "/Users/guoyong"
+  ],
+  "read_exceptions": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261017T042000Z-ir04",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory/.tools/godot-macos/Godot.app",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/builds/formal-f1/8a1fb7fb848cf293416d18b261a1e2422d6b8bd8/macos/unzipped"
+  ],
+  "write_exception": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261017T042000Z-ir04",
+  "default_roots": [
+    "/Users/guoyong/Library/Application Support/EnergyFactoryFormalF1",
+    "/Users/guoyong/Library/Application Support/EnergyFactoryP4"
+  ],
+  "watched_os_paths": [
+    "/Users/guoyong/Library/Saved Application State/org.energylab.energyfactory.formaltest.savedState",
+    "/Users/guoyong/Library/Preferences/org.energylab.energyfactory.formaltest.plist"
+  ],
+  "default_dir_check": "metadata only (mode/size/mtime/inode/nlink), contents never read"
+}
