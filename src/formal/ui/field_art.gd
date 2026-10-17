@@ -6,4 +6,5 @@ extends RefCounted
 const ART_CELL := Vector2i(100, 75)
 const WHOLE := {
 	"F01": "res://assets/formal/fields/F01-v006/F01-whole-day.png",
+	"F02": "res://assets/formal/fields/F02-v009/F02-whole-day.png",
 }

@@ -39,3 +39,20 @@ python3 -B docs/formal-art/v004_import.py ../../research/RI-P5-formal-art-draft 
 ```sh
 python3 -B docs/formal-art/field_import.py ../../research --check
 ```
+
+# FT09 美术接入批B：F02 v009 地表整图
+
+依据同批A：`research/2026-10-16-FT09-art-baseline-index.md`（F02 = v009，用户 2026-10-16 14:04 确认外观）。接入方法、导入器和显示规则与批A相同，只是 `field_import.py` 的 `FIELDS` 多了 F02 一项。本节为接入者自测，未经验收。
+
+| 项 | 登记 |
+| --- | --- |
+| 来源 | `research/RI-P5-formal-art-draft/deliveries/FT09-B03-F02-grassy-relief-v009.zip`（SHA256 `9760524a…5b85e7`，清单 `e51cbb81…2e150d`）内的 `previews/fields/F02-whole-day.png`。逐项哈希见 `fields-import-record.json` |
+| 产品文件 | `assets/formal/fields/F02-v009/F02-whole-day.png`（2000×1200 RGB，SHA256 `f41553e1…5ad333`，与源逐字节相同）；`.import` 是引擎导入后写出的版本（`89784616…30ba84`，mipmap 开、无损）；`src/formal/ui/field_art.gd` 由导入脚本重新生成，`WHOLE` 表现有 F01、F02 两项 |
+| 显示 | 同批A：整图锚在 (0,0) 格，铺满地图矩形（100% 时 1920×1152）；购买罩、网格角标、放置标记和建筑照旧叠在上面 |
+| 玩家可见性 | **现在玩家看不到。**产品主场景固定打开 F01，F02 的启用归 FT-06。本批的 F02 画面只在测试驱动里出现（驱动把 F02 设为启用并切换过去）；产品代码没有为此改动 |
+| 未导入 | 同批A：切片、整图 SVG 与 `tile-index.json`（只作来源，哈希登记）、占格叠层与候选 mask（只供评审）、夜景（未交付；夜间直接用昼景整图，不加滤镜） |
+| 合同 | FT-01 v1.0.0 `fields.json` 未改；候选 mask 未采纳；显示名仍是“河湾工厂”（美术包写“草原牧地”）。画面里没有合同的 28 格河道。差异见 `F02-v009-mask-diff.md` |
+| 回退 | 同批A：从 `FIELDS` 删掉 F02 后重跑生成器，再删除 `assets/formal/fields/F02-v009/`；F02 回到 B01 v004 逐格地表 |
+| 证据 | `docs/verification/evidence/ft09/run-20261017T100308Z-artB/` |
+
+验证命令与批A相同（`--check` 现在核 2 块场地）。

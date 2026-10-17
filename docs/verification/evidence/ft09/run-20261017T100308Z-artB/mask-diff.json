@@ -1,0 +1,3566 @@
+{
+ "purpose": "F02 v009 review-only mask proposal vs FT-01 v1.0.0 contract (not adopted; no game effect)",
+ "proposal": "research/RI-P5-formal-art-draft/2026-10-16-ft09-b03-f02-grassy-relief-v009/overlays/F02-mask-proposal.json",
+ "proposal_sha256": "89797591fe8d71688badd8cd29a5f478a6b8178c756d923cb17f84dca1fd34ad",
+ "proposal_flags": {
+  "name": "草原牧地",
+  "expansion_zones_costs": "NOT_ASSIGNED; explicit contract review before integration",
+  "no_game_effect": true,
+  "overlay_visibility": "building-placement only; hidden during ordinary play; implementation not part of this batch",
+  "derivation": "Rasterize whole-scene physical ground domains, then conservatively block any cell containing classified domain pixels; canopy overhang is not ground occupancy.",
+  "legend": {
+   ".": "art-derived candidate clear cell; not currently granted land",
+   "#": "review-only ground obstruction"
+  }
+ },
+ "contract": "content/formal-f1-content-1.0.0/fields.json",
+ "contract_sha256": "bd4fbfd46cd50c8c5809ace18a9b88cf8c61c7a20dbbecbbe8c461c932d7ec12",
+ "contract_name": "河湾工厂",
+ "contract_buildable": 210,
+ "proposal_candidate_clear": 184,
+ "proposal_reported": {
+  "current_contract_buildable": 210,
+  "candidate_clear": 184
+ },
+ "initial_rect": [
+  1,
+  4,
+  8,
+  8
+ ],
+ "initial_rect_all_candidate_clear": true,
+ "legend": {
+  "=": "contract buildable (initial or expansion) and art clear",
+  "X": "contract buildable, art draws a ground obstruction",
+  "+": "contract rock or river, art draws clear ground",
+  "#": "contract rock or river, and art obstruction"
+ },
+ "grid_rows_1_to_16_cols_A_to_T": [
+  "+++###++++++++#####+",
+  "+=XXXX=====++XXXX##+",
+  "+=XXXX=====##XXXX#++",
+  "+=========XX##XXX##+",
+  "+=========XX##XXX###",
+  "+=========XX##XXXXX#",
+  "+==========##XX===X#",
+  "+==========++===XXX#",
+  "+=========++====XXX#",
+  "+=========++===XXXX#",
+  "+=========++==XXXXX#",
+  "+==========+#XXXXXX#",
+  "+==========##XXXXXX#",
+  "+++#XX=====X##XXXXX#",
+  "+++#XX=====X##XXXXX#",
+  "+++###+++++#########"
+ ],
+ "contract_terrain_rows": [
+  "^^^^^^^^^^^^^^^^^^^^",
+  "^..........~~....^^^",
+  "^..........~~....^^^",
+  "^...........~~...^^^",
+  "^...........~~...^^^",
+  "^...........~~.....^",
+  "^..........~~......^",
+  "^..........~~......^",
+  "^.........~~.......^",
+  "^.........~~.......^",
+  "^.........~~.......^",
+  "^..........~~......^",
+  "^..........~~......^",
+  "^^^^........~~.....^",
+  "^^^^........~~.....^",
+  "^^^^^^^^^^^^^^^^^^^^"
+ ],
+ "summary": {
+  "both": {
+   "cells": 131,
+   "by_contract": {
+    "F02-E1": 53,
+    "F02-E2": 14,
+    "initial": 64
+   },
+   "art_reason_mentions": {}
+  },
+  "contract_only": {
+   "cells": 79,
+   "by_contract": {
+    "F02-E1": 18,
+    "F02-E2": 42,
+    "F02-E3": 19
+   },
+   "art_reason_mentions": {
+    "relief": 70,
+    "settlement": 9
+   }
+  },
+  "art_only": {
+   "cells": 53,
+   "by_contract": {
+    "rock": 42,
+    "river": 11
+   },
+   "art_reason_mentions": {}
+  },
+  "neither": {
+   "cells": 57,
+   "by_contract": {
+    "rock": 40,
+    "river": 17
+   },
+   "art_reason_mentions": {
+    "relief": 46,
+    "settlement": 11
+   }
+  }
+ },
+ "river_cells": [
+  {
+   "cell": "L2",
+   "xy": [
+    11,
+    1
+   ],
+   "art": "clear",
+   "art_reasons": []
+  },
+  {
+   "cell": "M2",
+   "xy": [
+    12,
+    1
+   ],
+   "art": "clear",
+   "art_reasons": []
+  },
+  {
+   "cell": "L3",
+   "xy": [
+    11,
+    2
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "M3",
+   "xy": [
+    12,
+    2
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "M4",
+   "xy": [
+    12,
+    3
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "N4",
+   "xy": [
+    13,
+    3
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "M5",
+   "xy": [
+    12,
+    4
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "N5",
+   "xy": [
+    13,
+    4
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "M6",
+   "xy": [
+    12,
+    5
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "N6",
+   "xy": [
+    13,
+    5
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "L7",
+   "xy": [
+    11,
+    6
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "M7",
+   "xy": [
+    12,
+    6
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "L8",
+   "xy": [
+    11,
+    7
+   ],
+   "art": "clear",
+   "art_reasons": []
+  },
+  {
+   "cell": "M8",
+   "xy": [
+    12,
+    7
+   ],
+   "art": "clear",
+   "art_reasons": []
+  },
+  {
+   "cell": "K9",
+   "xy": [
+    10,
+    8
+   ],
+   "art": "clear",
+   "art_reasons": []
+  },
+  {
+   "cell": "L9",
+   "xy": [
+    11,
+    8
+   ],
+   "art": "clear",
+   "art_reasons": []
+  },
+  {
+   "cell": "K10",
+   "xy": [
+    10,
+    9
+   ],
+   "art": "clear",
+   "art_reasons": []
+  },
+  {
+   "cell": "L10",
+   "xy": [
+    11,
+    9
+   ],
+   "art": "clear",
+   "art_reasons": []
+  },
+  {
+   "cell": "K11",
+   "xy": [
+    10,
+    10
+   ],
+   "art": "clear",
+   "art_reasons": []
+  },
+  {
+   "cell": "L11",
+   "xy": [
+    11,
+    10
+   ],
+   "art": "clear",
+   "art_reasons": []
+  },
+  {
+   "cell": "L12",
+   "xy": [
+    11,
+    11
+   ],
+   "art": "clear",
+   "art_reasons": []
+  },
+  {
+   "cell": "M12",
+   "xy": [
+    12,
+    11
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "L13",
+   "xy": [
+    11,
+    12
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "M13",
+   "xy": [
+    12,
+    12
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "M14",
+   "xy": [
+    12,
+    13
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "N14",
+   "xy": [
+    13,
+    13
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "M15",
+   "xy": [
+    12,
+    14
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  },
+  {
+   "cell": "N15",
+   "xy": [
+    13,
+    14
+   ],
+   "art": "obstruction",
+   "art_reasons": [
+    "relief"
+   ]
+  }
+ ],
+ "cells": {
+  "both": [
+   {
+    "cell": "B2",
+    "xy": [
+     1,
+     1
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "G2",
+    "xy": [
+     6,
+     1
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "H2",
+    "xy": [
+     7,
+     1
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "I2",
+    "xy": [
+     8,
+     1
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "J2",
+    "xy": [
+     9,
+     1
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "K2",
+    "xy": [
+     10,
+     1
+    ],
+    "contract": "F02-E2",
+    "art_reasons": []
+   },
+   {
+    "cell": "B3",
+    "xy": [
+     1,
+     2
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "G3",
+    "xy": [
+     6,
+     2
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "H3",
+    "xy": [
+     7,
+     2
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "I3",
+    "xy": [
+     8,
+     2
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "J3",
+    "xy": [
+     9,
+     2
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "K3",
+    "xy": [
+     10,
+     2
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "B4",
+    "xy": [
+     1,
+     3
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "C4",
+    "xy": [
+     2,
+     3
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "D4",
+    "xy": [
+     3,
+     3
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "E4",
+    "xy": [
+     4,
+     3
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "F4",
+    "xy": [
+     5,
+     3
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "G4",
+    "xy": [
+     6,
+     3
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "H4",
+    "xy": [
+     7,
+     3
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "I4",
+    "xy": [
+     8,
+     3
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "J4",
+    "xy": [
+     9,
+     3
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "B5",
+    "xy": [
+     1,
+     4
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "C5",
+    "xy": [
+     2,
+     4
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "D5",
+    "xy": [
+     3,
+     4
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "E5",
+    "xy": [
+     4,
+     4
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "F5",
+    "xy": [
+     5,
+     4
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "G5",
+    "xy": [
+     6,
+     4
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "H5",
+    "xy": [
+     7,
+     4
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "I5",
+    "xy": [
+     8,
+     4
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "J5",
+    "xy": [
+     9,
+     4
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "B6",
+    "xy": [
+     1,
+     5
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "C6",
+    "xy": [
+     2,
+     5
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "D6",
+    "xy": [
+     3,
+     5
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "E6",
+    "xy": [
+     4,
+     5
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "F6",
+    "xy": [
+     5,
+     5
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "G6",
+    "xy": [
+     6,
+     5
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "H6",
+    "xy": [
+     7,
+     5
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "I6",
+    "xy": [
+     8,
+     5
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "J6",
+    "xy": [
+     9,
+     5
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "B7",
+    "xy": [
+     1,
+     6
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "C7",
+    "xy": [
+     2,
+     6
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "D7",
+    "xy": [
+     3,
+     6
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "E7",
+    "xy": [
+     4,
+     6
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "F7",
+    "xy": [
+     5,
+     6
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "G7",
+    "xy": [
+     6,
+     6
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "H7",
+    "xy": [
+     7,
+     6
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "I7",
+    "xy": [
+     8,
+     6
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "J7",
+    "xy": [
+     9,
+     6
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "K7",
+    "xy": [
+     10,
+     6
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "P7",
+    "xy": [
+     15,
+     6
+    ],
+    "contract": "F02-E2",
+    "art_reasons": []
+   },
+   {
+    "cell": "Q7",
+    "xy": [
+     16,
+     6
+    ],
+    "contract": "F02-E2",
+    "art_reasons": []
+   },
+   {
+    "cell": "R7",
+    "xy": [
+     17,
+     6
+    ],
+    "contract": "F02-E2",
+    "art_reasons": []
+   },
+   {
+    "cell": "B8",
+    "xy": [
+     1,
+     7
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "C8",
+    "xy": [
+     2,
+     7
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "D8",
+    "xy": [
+     3,
+     7
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "E8",
+    "xy": [
+     4,
+     7
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "F8",
+    "xy": [
+     5,
+     7
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "G8",
+    "xy": [
+     6,
+     7
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "H8",
+    "xy": [
+     7,
+     7
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "I8",
+    "xy": [
+     8,
+     7
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "J8",
+    "xy": [
+     9,
+     7
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "K8",
+    "xy": [
+     10,
+     7
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "N8",
+    "xy": [
+     13,
+     7
+    ],
+    "contract": "F02-E2",
+    "art_reasons": []
+   },
+   {
+    "cell": "O8",
+    "xy": [
+     14,
+     7
+    ],
+    "contract": "F02-E2",
+    "art_reasons": []
+   },
+   {
+    "cell": "P8",
+    "xy": [
+     15,
+     7
+    ],
+    "contract": "F02-E2",
+    "art_reasons": []
+   },
+   {
+    "cell": "B9",
+    "xy": [
+     1,
+     8
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "C9",
+    "xy": [
+     2,
+     8
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "D9",
+    "xy": [
+     3,
+     8
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "E9",
+    "xy": [
+     4,
+     8
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "F9",
+    "xy": [
+     5,
+     8
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "G9",
+    "xy": [
+     6,
+     8
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "H9",
+    "xy": [
+     7,
+     8
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "I9",
+    "xy": [
+     8,
+     8
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "J9",
+    "xy": [
+     9,
+     8
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "M9",
+    "xy": [
+     12,
+     8
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "N9",
+    "xy": [
+     13,
+     8
+    ],
+    "contract": "F02-E2",
+    "art_reasons": []
+   },
+   {
+    "cell": "O9",
+    "xy": [
+     14,
+     8
+    ],
+    "contract": "F02-E2",
+    "art_reasons": []
+   },
+   {
+    "cell": "P9",
+    "xy": [
+     15,
+     8
+    ],
+    "contract": "F02-E2",
+    "art_reasons": []
+   },
+   {
+    "cell": "B10",
+    "xy": [
+     1,
+     9
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "C10",
+    "xy": [
+     2,
+     9
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "D10",
+    "xy": [
+     3,
+     9
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "E10",
+    "xy": [
+     4,
+     9
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "F10",
+    "xy": [
+     5,
+     9
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "G10",
+    "xy": [
+     6,
+     9
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "H10",
+    "xy": [
+     7,
+     9
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "I10",
+    "xy": [
+     8,
+     9
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "J10",
+    "xy": [
+     9,
+     9
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "M10",
+    "xy": [
+     12,
+     9
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "N10",
+    "xy": [
+     13,
+     9
+    ],
+    "contract": "F02-E2",
+    "art_reasons": []
+   },
+   {
+    "cell": "O10",
+    "xy": [
+     14,
+     9
+    ],
+    "contract": "F02-E2",
+    "art_reasons": []
+   },
+   {
+    "cell": "B11",
+    "xy": [
+     1,
+     10
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "C11",
+    "xy": [
+     2,
+     10
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "D11",
+    "xy": [
+     3,
+     10
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "E11",
+    "xy": [
+     4,
+     10
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "F11",
+    "xy": [
+     5,
+     10
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "G11",
+    "xy": [
+     6,
+     10
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "H11",
+    "xy": [
+     7,
+     10
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "I11",
+    "xy": [
+     8,
+     10
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "J11",
+    "xy": [
+     9,
+     10
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "M11",
+    "xy": [
+     12,
+     10
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "N11",
+    "xy": [
+     13,
+     10
+    ],
+    "contract": "F02-E2",
+    "art_reasons": []
+   },
+   {
+    "cell": "B12",
+    "xy": [
+     1,
+     11
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "C12",
+    "xy": [
+     2,
+     11
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "D12",
+    "xy": [
+     3,
+     11
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "E12",
+    "xy": [
+     4,
+     11
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "F12",
+    "xy": [
+     5,
+     11
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "G12",
+    "xy": [
+     6,
+     11
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "H12",
+    "xy": [
+     7,
+     11
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "I12",
+    "xy": [
+     8,
+     11
+    ],
+    "contract": "initial",
+    "art_reasons": []
+   },
+   {
+    "cell": "J12",
+    "xy": [
+     9,
+     11
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "K12",
+    "xy": [
+     10,
+     11
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "B13",
+    "xy": [
+     1,
+     12
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "C13",
+    "xy": [
+     2,
+     12
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "D13",
+    "xy": [
+     3,
+     12
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "E13",
+    "xy": [
+     4,
+     12
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "F13",
+    "xy": [
+     5,
+     12
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "G13",
+    "xy": [
+     6,
+     12
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "H13",
+    "xy": [
+     7,
+     12
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "I13",
+    "xy": [
+     8,
+     12
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "J13",
+    "xy": [
+     9,
+     12
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "K13",
+    "xy": [
+     10,
+     12
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "G14",
+    "xy": [
+     6,
+     13
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "H14",
+    "xy": [
+     7,
+     13
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "I14",
+    "xy": [
+     8,
+     13
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "J14",
+    "xy": [
+     9,
+     13
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "K14",
+    "xy": [
+     10,
+     13
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "G15",
+    "xy": [
+     6,
+     14
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "H15",
+    "xy": [
+     7,
+     14
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "I15",
+    "xy": [
+     8,
+     14
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "J15",
+    "xy": [
+     9,
+     14
+    ],
+    "contract": "F02-E1",
+    "art_reasons": []
+   },
+   {
+    "cell": "K15",
+    "xy": [
+     10,
+     14
+    ],
+    "contract": "F02-E2",
+    "art_reasons": []
+   }
+  ],
+  "contract_only": [
+   {
+    "cell": "C2",
+    "xy": [
+     2,
+     1
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "D2",
+    "xy": [
+     3,
+     1
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "E2",
+    "xy": [
+     4,
+     1
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "F2",
+    "xy": [
+     5,
+     1
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "N2",
+    "xy": [
+     13,
+     1
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "O2",
+    "xy": [
+     14,
+     1
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "P2",
+    "xy": [
+     15,
+     1
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q2",
+    "xy": [
+     16,
+     1
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "C3",
+    "xy": [
+     2,
+     2
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "D3",
+    "xy": [
+     3,
+     2
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "E3",
+    "xy": [
+     4,
+     2
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "F3",
+    "xy": [
+     5,
+     2
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "N3",
+    "xy": [
+     13,
+     2
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "O3",
+    "xy": [
+     14,
+     2
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "P3",
+    "xy": [
+     15,
+     2
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q3",
+    "xy": [
+     16,
+     2
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "K4",
+    "xy": [
+     10,
+     3
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "L4",
+    "xy": [
+     11,
+     3
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "O4",
+    "xy": [
+     14,
+     3
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "P4",
+    "xy": [
+     15,
+     3
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q4",
+    "xy": [
+     16,
+     3
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "K5",
+    "xy": [
+     10,
+     4
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "L5",
+    "xy": [
+     11,
+     4
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "O5",
+    "xy": [
+     14,
+     4
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "P5",
+    "xy": [
+     15,
+     4
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q5",
+    "xy": [
+     16,
+     4
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "K6",
+    "xy": [
+     10,
+     5
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "L6",
+    "xy": [
+     11,
+     5
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "O6",
+    "xy": [
+     14,
+     5
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "P6",
+    "xy": [
+     15,
+     5
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q6",
+    "xy": [
+     16,
+     5
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "R6",
+    "xy": [
+     17,
+     5
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "S6",
+    "xy": [
+     18,
+     5
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "N7",
+    "xy": [
+     13,
+     6
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "O7",
+    "xy": [
+     14,
+     6
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "S7",
+    "xy": [
+     18,
+     6
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q8",
+    "xy": [
+     16,
+     7
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "R8",
+    "xy": [
+     17,
+     7
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "S8",
+    "xy": [
+     18,
+     7
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q9",
+    "xy": [
+     16,
+     8
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "R9",
+    "xy": [
+     17,
+     8
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "S9",
+    "xy": [
+     18,
+     8
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "P10",
+    "xy": [
+     15,
+     9
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q10",
+    "xy": [
+     16,
+     9
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "R10",
+    "xy": [
+     17,
+     9
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "S10",
+    "xy": [
+     18,
+     9
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "O11",
+    "xy": [
+     14,
+     10
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "P11",
+    "xy": [
+     15,
+     10
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q11",
+    "xy": [
+     16,
+     10
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "R11",
+    "xy": [
+     17,
+     10
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "S11",
+    "xy": [
+     18,
+     10
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "N12",
+    "xy": [
+     13,
+     11
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "O12",
+    "xy": [
+     14,
+     11
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "P12",
+    "xy": [
+     15,
+     11
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q12",
+    "xy": [
+     16,
+     11
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "R12",
+    "xy": [
+     17,
+     11
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "S12",
+    "xy": [
+     18,
+     11
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "N13",
+    "xy": [
+     13,
+     12
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "O13",
+    "xy": [
+     14,
+     12
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "P13",
+    "xy": [
+     15,
+     12
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q13",
+    "xy": [
+     16,
+     12
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "R13",
+    "xy": [
+     17,
+     12
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "S13",
+    "xy": [
+     18,
+     12
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "E14",
+    "xy": [
+     4,
+     13
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "F14",
+    "xy": [
+     5,
+     13
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "L14",
+    "xy": [
+     11,
+     13
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "O14",
+    "xy": [
+     14,
+     13
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "P14",
+    "xy": [
+     15,
+     13
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q14",
+    "xy": [
+     16,
+     13
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "R14",
+    "xy": [
+     17,
+     13
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "S14",
+    "xy": [
+     18,
+     13
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "E15",
+    "xy": [
+     4,
+     14
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "F15",
+    "xy": [
+     5,
+     14
+    ],
+    "contract": "F02-E1",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "L15",
+    "xy": [
+     11,
+     14
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "O15",
+    "xy": [
+     14,
+     14
+    ],
+    "contract": "F02-E2",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "P15",
+    "xy": [
+     15,
+     14
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q15",
+    "xy": [
+     16,
+     14
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "R15",
+    "xy": [
+     17,
+     14
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "S15",
+    "xy": [
+     18,
+     14
+    ],
+    "contract": "F02-E3",
+    "art_reasons": [
+     "relief"
+    ]
+   }
+  ],
+  "art_only": [
+   {
+    "cell": "A1",
+    "xy": [
+     0,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "B1",
+    "xy": [
+     1,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "C1",
+    "xy": [
+     2,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "G1",
+    "xy": [
+     6,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "H1",
+    "xy": [
+     7,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "I1",
+    "xy": [
+     8,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "J1",
+    "xy": [
+     9,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "K1",
+    "xy": [
+     10,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "L1",
+    "xy": [
+     11,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "M1",
+    "xy": [
+     12,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "N1",
+    "xy": [
+     13,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "T1",
+    "xy": [
+     19,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "A2",
+    "xy": [
+     0,
+     1
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "L2",
+    "xy": [
+     11,
+     1
+    ],
+    "contract": "river",
+    "art_reasons": []
+   },
+   {
+    "cell": "M2",
+    "xy": [
+     12,
+     1
+    ],
+    "contract": "river",
+    "art_reasons": []
+   },
+   {
+    "cell": "T2",
+    "xy": [
+     19,
+     1
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "A3",
+    "xy": [
+     0,
+     2
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "S3",
+    "xy": [
+     18,
+     2
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "T3",
+    "xy": [
+     19,
+     2
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "A4",
+    "xy": [
+     0,
+     3
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "T4",
+    "xy": [
+     19,
+     3
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "A5",
+    "xy": [
+     0,
+     4
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "A6",
+    "xy": [
+     0,
+     5
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "A7",
+    "xy": [
+     0,
+     6
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "A8",
+    "xy": [
+     0,
+     7
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "L8",
+    "xy": [
+     11,
+     7
+    ],
+    "contract": "river",
+    "art_reasons": []
+   },
+   {
+    "cell": "M8",
+    "xy": [
+     12,
+     7
+    ],
+    "contract": "river",
+    "art_reasons": []
+   },
+   {
+    "cell": "A9",
+    "xy": [
+     0,
+     8
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "K9",
+    "xy": [
+     10,
+     8
+    ],
+    "contract": "river",
+    "art_reasons": []
+   },
+   {
+    "cell": "L9",
+    "xy": [
+     11,
+     8
+    ],
+    "contract": "river",
+    "art_reasons": []
+   },
+   {
+    "cell": "A10",
+    "xy": [
+     0,
+     9
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "K10",
+    "xy": [
+     10,
+     9
+    ],
+    "contract": "river",
+    "art_reasons": []
+   },
+   {
+    "cell": "L10",
+    "xy": [
+     11,
+     9
+    ],
+    "contract": "river",
+    "art_reasons": []
+   },
+   {
+    "cell": "A11",
+    "xy": [
+     0,
+     10
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "K11",
+    "xy": [
+     10,
+     10
+    ],
+    "contract": "river",
+    "art_reasons": []
+   },
+   {
+    "cell": "L11",
+    "xy": [
+     11,
+     10
+    ],
+    "contract": "river",
+    "art_reasons": []
+   },
+   {
+    "cell": "A12",
+    "xy": [
+     0,
+     11
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "L12",
+    "xy": [
+     11,
+     11
+    ],
+    "contract": "river",
+    "art_reasons": []
+   },
+   {
+    "cell": "A13",
+    "xy": [
+     0,
+     12
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "A14",
+    "xy": [
+     0,
+     13
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "B14",
+    "xy": [
+     1,
+     13
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "C14",
+    "xy": [
+     2,
+     13
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "A15",
+    "xy": [
+     0,
+     14
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "B15",
+    "xy": [
+     1,
+     14
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "C15",
+    "xy": [
+     2,
+     14
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "A16",
+    "xy": [
+     0,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "B16",
+    "xy": [
+     1,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "C16",
+    "xy": [
+     2,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "G16",
+    "xy": [
+     6,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "H16",
+    "xy": [
+     7,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "I16",
+    "xy": [
+     8,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "J16",
+    "xy": [
+     9,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   },
+   {
+    "cell": "K16",
+    "xy": [
+     10,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": []
+   }
+  ],
+  "neither": [
+   {
+    "cell": "D1",
+    "xy": [
+     3,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "E1",
+    "xy": [
+     4,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "F1",
+    "xy": [
+     5,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "O1",
+    "xy": [
+     14,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "P1",
+    "xy": [
+     15,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q1",
+    "xy": [
+     16,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "R1",
+    "xy": [
+     17,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "S1",
+    "xy": [
+     18,
+     0
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "R2",
+    "xy": [
+     17,
+     1
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "S2",
+    "xy": [
+     18,
+     1
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "L3",
+    "xy": [
+     11,
+     2
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "M3",
+    "xy": [
+     12,
+     2
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "R3",
+    "xy": [
+     17,
+     2
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "M4",
+    "xy": [
+     12,
+     3
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "N4",
+    "xy": [
+     13,
+     3
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "R4",
+    "xy": [
+     17,
+     3
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "S4",
+    "xy": [
+     18,
+     3
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "M5",
+    "xy": [
+     12,
+     4
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "N5",
+    "xy": [
+     13,
+     4
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "R5",
+    "xy": [
+     17,
+     4
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "S5",
+    "xy": [
+     18,
+     4
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "T5",
+    "xy": [
+     19,
+     4
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "M6",
+    "xy": [
+     12,
+     5
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "N6",
+    "xy": [
+     13,
+     5
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "T6",
+    "xy": [
+     19,
+     5
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "L7",
+    "xy": [
+     11,
+     6
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "M7",
+    "xy": [
+     12,
+     6
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "T7",
+    "xy": [
+     19,
+     6
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "T8",
+    "xy": [
+     19,
+     7
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "T9",
+    "xy": [
+     19,
+     8
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "T10",
+    "xy": [
+     19,
+     9
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "T11",
+    "xy": [
+     19,
+     10
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "M12",
+    "xy": [
+     12,
+     11
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "T12",
+    "xy": [
+     19,
+     11
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "L13",
+    "xy": [
+     11,
+     12
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "M13",
+    "xy": [
+     12,
+     12
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "T13",
+    "xy": [
+     19,
+     12
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "D14",
+    "xy": [
+     3,
+     13
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "M14",
+    "xy": [
+     12,
+     13
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "N14",
+    "xy": [
+     13,
+     13
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "T14",
+    "xy": [
+     19,
+     13
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "D15",
+    "xy": [
+     3,
+     14
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "M15",
+    "xy": [
+     12,
+     14
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "N15",
+    "xy": [
+     13,
+     14
+    ],
+    "contract": "river",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "T15",
+    "xy": [
+     19,
+     14
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "D16",
+    "xy": [
+     3,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "E16",
+    "xy": [
+     4,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "F16",
+    "xy": [
+     5,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "settlement"
+    ]
+   },
+   {
+    "cell": "L16",
+    "xy": [
+     11,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "M16",
+    "xy": [
+     12,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "N16",
+    "xy": [
+     13,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "O16",
+    "xy": [
+     14,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "P16",
+    "xy": [
+     15,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "Q16",
+    "xy": [
+     16,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "R16",
+    "xy": [
+     17,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "S16",
+    "xy": [
+     18,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   },
+   {
+    "cell": "T16",
+    "xy": [
+     19,
+     15
+    ],
+    "contract": "rock",
+    "art_reasons": [
+     "relief"
+    ]
+   }
+  ]
+ }
+}

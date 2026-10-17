@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FT09 field terrain import (art batch A: F01 from v006). Whitelist importer for the user-confirmed
+"""FT09 field terrain import (art batch A: F01 from v006; batch B: F02 from v009). Whitelist importer for the user-confirmed
 six-field art, per research/2026-10-16-FT09-art-baseline-index.md §2-§3 and
 research/FT09-art-baseline-20261016/runtime-selection.json.
 
@@ -40,6 +40,9 @@ FIELDS = [
     ("F01", "FT09-B03-redraw-v006-grassland.zip",
      "257144f30584523f9fdce40f8c87bb65a8c4e8a3d02d720f693e9cf098612ecf",
      "e038a8aed29fca5fee2a2693537739b9835c866e738a807087b09d0b4d25758b", "v006"),
+    ("F02", "FT09-B03-F02-grassy-relief-v009.zip",
+     "9760524acd31a8f0b553d93719a692d58e408fa30f89a207bd2c44ee255b85e7",
+     "e51cbb81ccb50cc99149ccc721401121e1be391ba934b4c790f3191e322e150d", "v009"),
 ]
 DST = "assets/formal/fields"
 GD = "src/formal/ui/field_art.gd"
@@ -189,7 +192,8 @@ def main():
         "baseline_sha256sums_sha256": sha(os.path.join(rroot, BASELINE_SUMS)),
         "staging": "whitelisted ZIP members extracted to a temporary directory, verified, then removed",
         "display": "whole image anchored at cell (0,0); size = grid x 100x75 art units x 0.96 x map zoom = the map rect",
-        "contract": "FT-01 v1.0.0 fields.json unchanged; the art mask proposal is not adopted (see docs/formal-art/F01-v006-mask-diff.md)",
+        "contract": "FT-01 v1.0.0 fields.json unchanged; the art mask proposals are not adopted (see "
+                    + ", ".join("docs/formal-art/%s-%s-mask-diff.md" % (f[0], f[4]) for f in FIELDS) + ")",
         "rollback": "remove the field from FIELDS in the generator and re-run, then delete its directory; the field falls back to the B01 v004 per-cell terrain",
         "not_imported": NOT_IMPORTED,
         "fields": fields,

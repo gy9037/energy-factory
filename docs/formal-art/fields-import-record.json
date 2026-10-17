@@ -7,7 +7,7 @@
  "baseline_sha256sums_sha256": "cdeb4ce8ee47fd876ab01f8a0ab4503a896f76a03f9274c8ed448dc43ca33750",
  "staging": "whitelisted ZIP members extracted to a temporary directory, verified, then removed",
  "display": "whole image anchored at cell (0,0); size = grid x 100x75 art units x 0.96 x map zoom = the map rect",
- "contract": "FT-01 v1.0.0 fields.json unchanged; the art mask proposal is not adopted (see docs/formal-art/F01-v006-mask-diff.md)",
+ "contract": "FT-01 v1.0.0 fields.json unchanged; the art mask proposals are not adopted (see docs/formal-art/F01-v006-mask-diff.md, docs/formal-art/F02-v009-mask-diff.md)",
  "rollback": "remove the field from FIELDS in the generator and re-run, then delete its directory; the field falls back to the B01 v004 per-cell terrain",
  "not_imported": [
   "tiles/<F>/*.png and *-gutter.png (whole-PNG mode; never both)",
@@ -55,6 +55,45 @@
    "provenance_not_copied": {
     "sources/fields/F01-whole-day.svg": "8c2f051d4c71388fe39bf872b87df0a4ae770eed3f2ee7a3a60ffa1fbfdf35af",
     "tiles/F01/tile-index.json": "84bc97c0510d8298f02897ebdcf6a5174c89acaaaa983c739df8b93b1020fc06"
+   }
+  },
+  {
+   "field": "F02",
+   "version": "v009",
+   "render_mode": "whole native composite PNG (tiles not imported)",
+   "package_zip": "RI-P5-formal-art-draft/deliveries/FT09-B03-F02-grassy-relief-v009.zip",
+   "package_zip_sha256": "9760524acd31a8f0b553d93719a692d58e408fa30f89a207bd2c44ee255b85e7",
+   "manifest_sha256": "e51cbb81ccb50cc99149ccc721401121e1be391ba934b4c790f3191e322e150d",
+   "zip_sha256sums_sha256": "39355640d5e7f428dd6c1bdcb17c9c8090c590868fa831223f82499c62447280",
+   "research_dir": "RI-P5-formal-art-draft/2026-10-16-ft09-b03-f02-grassy-relief-v009",
+   "source": "previews/fields/F02-whole-day.png",
+   "dest": "assets/formal/fields/F02-v009/F02-whole-day.png",
+   "sha256": "f41553e1c400199003275c95600898410df02d1c31aea0f211c1383c765ad333",
+   "bytes": 292347,
+   "png": {
+    "width": 2000,
+    "height": 1200,
+    "bit_depth": 8,
+    "color_type": 2
+   },
+   "grid": [
+    20,
+    16
+   ],
+   "art_cell": [
+    100,
+    75
+   ],
+   "anchor": [
+    0,
+    0
+   ],
+   "themes": [
+    "day"
+   ],
+   "provenance_not_copied": {
+    "sources/fields/F02-whole-day.svg": "c5220abb9665103d735d5887c52dd6dff610d532059d0d9224b3d0a22b16c59a",
+    "tiles/F02/tile-index.json": "3ceae807f24382d7812878e23b7fab139d662a9a8564837b279db5e7408b71d3"
    }
   }
  ]

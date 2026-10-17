@@ -1,0 +1,1570 @@
+{
+ "runner": "tests/formal/ft04_model_runner.gd",
+ "checks": 258,
+ "failures": 1,
+ "elapsed_ms": 36307,
+ "engine": "4.7.2-stable (official)",
+ "timing": {
+  "random": {
+   "ticks": 12000,
+   "field_ticks": 43000,
+   "unconnected": 7960,
+   "gas": 2424,
+   "discharge": 9462,
+   "charge": 2683
+  },
+  "step_us_bootstrap": 355.959,
+  "step_us_dense": 5257.85,
+  "dense_devices": 174
+ },
+ "results": [
+  {
+   "id": "M-00",
+   "name": "catalog loads",
+   "ok": true,
+   "detail": " "
+  },
+  {
+   "id": "M-00",
+   "name": "economy compiles from the same content dir",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M-01",
+   "name": "exactness checks done by the compile",
+   "ok": true,
+   "detail": "got=486 want=486"
+  },
+  {
+   "id": "M-01",
+   "name": "6 phases, cycle 1440 s, offset 360 s",
+   "ok": true,
+   "detail": "got=[6, 1440, 360] want=[6, 1440, 360]"
+  },
+  {
+   "id": "M-01",
+   "name": "phase price table mC/E (resident) per phase",
+   "ok": true,
+   "detail": "got=[35, 50, 40, 30, 55, 65] want=[35, 50, 40, 30, 55, 65]"
+  },
+  {
+   "id": "M-01",
+   "name": "早高峰 prices r/c/i",
+   "ok": true,
+   "detail": "got=[50, 60, 35] want=[50, 60, 35]"
+  },
+  {
+   "id": "M-01",
+   "name": "F01 resident demand mE per phase",
+   "ok": true,
+   "detail": "got=[45000, 66000, 54000, 51000, 66000, 78000] want=[45000, 66000, 54000, 51000, 66000, 78000]"
+  },
+  {
+   "id": "M-01",
+   "name": "F06 industrial demand at night (2400 × .90)",
+   "ok": true,
+   "detail": "got=2160000 want=2160000"
+  },
+  {
+   "id": "M-01",
+   "name": "G1 L0 power per phase (constant)",
+   "ok": true,
+   "detail": "got=[24000, 24000, 24000, 24000, 24000, 24000] want=[24000, 24000, 24000, 24000, 24000, 24000]"
+  },
+  {
+   "id": "M-01",
+   "name": "G2 L0 power per phase (84 × sun)",
+   "ok": true,
+   "detail": "got=[0, 33600, 75600, 84000, 42000, 0] want=[0, 33600, 75600, 84000, 42000, 0]"
+  },
+  {
+   "id": "M-01",
+   "name": "G2 L1 at 上午 (84 × 1.30 × .90)",
+   "ok": true,
+   "detail": "got=98280 want=98280"
+  },
+  {
+   "id": "M-01",
+   "name": "G6 L0/L1/L2 rated",
+   "ok": true,
+   "detail": "got=[140000, 182000, 238000] want=[140000, 182000, 238000]"
+  },
+  {
+   "id": "M-01",
+   "name": "S2 L0 cap/chg/dis",
+   "ok": true,
+   "detail": "got=[12000000, 40000, 30000] want=[12000000, 40000, 30000]"
+  },
+  {
+   "id": "M-01",
+   "name": "S1 L2 cap/chg (600 × 2, 12 × 1.5)",
+   "ok": true,
+   "detail": "got=[1200000, 18000] want=[1200000, 18000]"
+  },
+  {
+   "id": "M-01",
+   "name": "U1/U2/U3 L0 svc",
+   "ok": true,
+   "detail": "got=[60000, 240000, 800000] want=[60000, 240000, 800000]"
+  },
+  {
+   "id": "M-01",
+   "name": "R1/R2/R3 L0 load and eff (mRP/E)",
+   "ok": true,
+   "detail": "got=[6000, 100, 150, 200] want=[6000, 100, 150, 200]"
+  },
+  {
+   "id": "M-01",
+   "name": "R1 L2 load (6 × 2) eff unchanged",
+   "ok": true,
+   "detail": "got=[12000, 100] want=[12000, 100]"
+  },
+  {
+   "id": "M-01",
+   "name": "N1 L1 thr (80 × 1.40)",
+   "ok": true,
+   "detail": "got=112000 want=112000"
+  },
+  {
+   "id": "M-01",
+   "name": "C1 L0 cool mH / G1 L2 heat mH",
+   "ok": true,
+   "detail": "got=[3000, 1600] want=[3000, 1600]"
+  },
+  {
+   "id": "M-01",
+   "name": "fail closed: G1 power not a 1/1000 multiple",
+   "ok": true,
+   "detail": "buildings.json G1 L0 出力 ×1 夜间|不是 1/1000 量子的整数倍或格式不符"
+  },
+  {
+   "id": "M-01",
+   "name": "fail closed: price not a 1/1000 multiple",
+   "ok": true,
+   "detail": "economy-time.json 早高峰 resident 价格|不是 1/1000 量子的整数倍或格式不符"
+  },
+  {
+   "id": "M-01",
+   "name": "fail closed: malformed sun factor",
+   "ok": true,
+   "detail": "economy-time.json|夜间 日照系数不是十进制串"
+  },
+  {
+   "id": "M-01",
+   "name": "fail closed: malformed demand factor",
+   "ok": true,
+   "detail": "economy-time.json|正午 commercial 需求系数不是十进制串"
+  },
+  {
+   "id": "M-01",
+   "name": "fail closed: G6 rated does not divide the carry denominator",
+   "ok": true,
+   "detail": "buildings.json|G6 燃气额定 150000 mE 不整除 G6 余数分母"
+  },
+  {
+   "id": "M-01",
+   "name": "fail closed: unknown factor name",
+   "ok": true,
+   "detail": "technology.json|未知倍率 nonsense_factor"
+  },
+  {
+   "id": "M-01",
+   "name": "fail closed: phases not contiguous",
+   "ok": true,
+   "detail": "economy-time.json|时段不连续：上午"
+  },
+  {
+   "id": "M-01",
+   "name": "fail closed: demand inexact (base × factor)",
+   "ok": true,
+   "detail": "fields.json F01 resident 需求 夜间|不是 1/1000 量子的整数倍或格式不符"
+  },
+  {
+   "id": "M-01",
+   "name": "fail closed: missing content dir",
+   "ok": true,
+   "detail": "buildings.json|内容文件缺失或哈希不符"
+  },
+  {
+   "id": "M-01",
+   "name": "rat parses exact decimals",
+   "ok": true,
+   "detail": "got=[[75, 100], [130, 100], [0, 1], [12, 1]] want=[[75, 100], [130, 100], [0, 1], [12, 1]]"
+  },
+  {
+   "id": "M-01",
+   "name": "rat rejects malformed",
+   "ok": true,
+   "detail": "got=[[], [], [], [], [], []] want=[[], [], [], [], [], []]"
+  },
+  {
+   "id": "M-01",
+   "name": "scaled exact / inexact",
+   "ok": true,
+   "detail": "got=[98280, false] want=[98280, false]"
+  },
+  {
+   "id": "M-02",
+   "name": "phase at t (phase=(360+t)%1440, [start,end))",
+   "ok": true,
+   "detail": "got={ 0: 1, 179: 1, 180: 2, 359: 2, 360: 3, 539: 3, 540: 4, 719: 4, 720: 5, 1079: 5, 1080: 0, 1439: 0, 1440: 1, 2519: 5, 2520: 0, 2593080: 0 } want={ 0: 1, 179: 1, 180: 2, 359: 2, 360: 3, 539: 3, 540: 4, 719: 4, 720: 5, 1079: 5, 1080: 0, 1439: 0, 1440: 1, 2519: 5, 2520: 0, 2593080: 0 }"
+  },
+  {
+   "id": "M-02",
+   "name": "seconds per phase over one cycle",
+   "ok": true,
+   "detail": "got=[360, 180, 180, 180, 180, 360] want=[360, 180, 180, 180, 180, 360]"
+  },
+  {
+   "id": "M-03",
+   "name": "no factor node researched",
+   "ok": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "id": "M-03",
+   "name": "T1-02 only",
+   "ok": true,
+   "detail": "got=1.10 want=1.10"
+  },
+  {
+   "id": "M-03",
+   "name": "T1-02 + T5-03 takes the max, not the product",
+   "ok": true,
+   "detail": "got=1.25 want=1.25"
+  },
+  {
+   "id": "M-03",
+   "name": "T5-03 alone",
+   "ok": true,
+   "detail": "got=1.25 want=1.25"
+  },
+  {
+   "id": "M-03",
+   "name": "values swapped between nodes: still the max (independent of node order)",
+   "ok": true,
+   "detail": "got=[true, \"1.25\", \"1.10\"] want=[true, \"1.25\", \"1.10\"]"
+  },
+  {
+   "id": "M-03",
+   "name": "N1 L0 / L2 thr with 1.25",
+   "ok": true,
+   "detail": "got=[100000, 200000] want=[100000, 200000]"
+  },
+  {
+   "id": "M-03",
+   "name": "N4 L1 thr with 1.10 only (80 × 1.40 × 1.10)",
+   "ok": true,
+   "detail": "got=123200 want=123200"
+  },
+  {
+   "id": "M-03",
+   "name": "G1 L0 with T5-01 (24 × 1.10)",
+   "ok": true,
+   "detail": "got=26400 want=26400"
+  },
+  {
+   "id": "M-03",
+   "name": "G2 L1 上午 with T5-01 (84 × 1.30 × 1.10 × .90)",
+   "ok": true,
+   "detail": "got=108108 want=108108"
+  },
+  {
+   "id": "M-03",
+   "name": "G6 L0/L1/L2 with T5-01",
+   "ok": true,
+   "detail": "got=[154000, 200200, 261800] want=[154000, 200200, 261800]"
+  },
+  {
+   "id": "M-03",
+   "name": "R1 eff with T4-02 (0.10 × 1.10)",
+   "ok": true,
+   "detail": "got=110 want=110"
+  },
+  {
+   "id": "M-03",
+   "name": "S1 L0 cap with T3-01 (600 × 1.10), rates unchanged",
+   "ok": true,
+   "detail": "got=[660000, 12000] want=[660000, 12000]"
+  },
+  {
+   "id": "M-03",
+   "name": "C1 L0 cool with T2-02 (3 × 1.10)",
+   "ok": true,
+   "detail": "got=3300 want=3300"
+  },
+  {
+   "id": "M-03",
+   "name": "U1 svc and R1 load have no tech factor",
+   "ok": true,
+   "detail": "got=[60000, 6000] want=[60000, 6000]"
+  },
+  {
+   "id": "M-03",
+   "name": "rates cached per factor signature",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M-04",
+   "name": "10 over three equal weights: tie to lowest key",
+   "ok": true,
+   "detail": "got=[4, 3, 3] want=[4, 3, 3]"
+  },
+  {
+   "id": "M-04",
+   "name": "tie goes to the lowest key, not the first index",
+   "ok": true,
+   "detail": "got=[3, 4, 3] want=[3, 4, 3]"
+  },
+  {
+   "id": "M-04",
+   "name": "class tie resident < commercial < industrial",
+   "ok": true,
+   "detail": "got=[1, 0, 0] want=[1, 0, 0]"
+  },
+  {
+   "id": "M-04",
+   "name": "zero weight gets nothing",
+   "ok": true,
+   "detail": "got=[0, 1, 1] want=[0, 1, 1]"
+  },
+  {
+   "id": "M-04",
+   "name": "largest remainder first",
+   "ok": true,
+   "detail": "got=[35200, 44800, 0] want=[35200, 44800, 0]"
+  },
+  {
+   "id": "M-04",
+   "name": "remainders 90000/100000/70000 → R2, R1",
+   "ok": true,
+   "detail": "got=[1108, 4431, 18461] want=[1108, 4431, 18461]"
+  },
+  {
+   "id": "M-04",
+   "name": "amount 0 / all weights 0",
+   "ok": true,
+   "detail": "got=[[0], [0, 0]] want=[[0], [0, 0]]"
+  },
+  {
+   "id": "M-04",
+   "name": "3000 random cases: sum exact, floor ≤ part ≤ floor+1, part ≤ weight, zero weight 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M-05",
+   "name": "8 vectors in reference-cases.json",
+   "ok": true,
+   "detail": "got=8 want=8"
+  },
+  {
+   "id": "M-05",
+   "name": "EV01 complete grid research priority",
+   "ok": true,
+   "detail": "got={ \"sold\": 18000, \"researched\": 6000, \"charged\": 0, \"discharged\": 0, \"gas\": 0, \"wasted\": 0, \"stored\": 0 } want={ \"sold\": 18000, \"researched\": 6000, \"charged\": 0, \"discharged\": 0, \"gas\": 0, \"wasted\": 0, \"stored\": 0 }"
+  },
+  {
+   "id": "M-05",
+   "name": "EV01 every §5.2 assertion holds",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-05",
+   "name": "EV02 upstream bottleneck",
+   "ok": true,
+   "detail": "got={ \"sold\": 4000, \"researched\": 6000, \"charged\": 0, \"discharged\": 0, \"gas\": 0, \"wasted\": 14000, \"stored\": 0 } want={ \"sold\": 4000, \"researched\": 6000, \"charged\": 0, \"discharged\": 0, \"gas\": 0, \"wasted\": 14000, \"stored\": 0 }"
+  },
+  {
+   "id": "M-05",
+   "name": "EV02 every §5.2 assertion holds",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-05",
+   "name": "EV03 stored energy bridges low fixed supply",
+   "ok": true,
+   "detail": "got={ \"sold\": 24000, \"researched\": 6000, \"charged\": 0, \"discharged\": 12000, \"gas\": 0, \"wasted\": 0, \"stored\": 88000 } want={ \"sold\": 24000, \"researched\": 6000, \"charged\": 0, \"discharged\": 12000, \"gas\": 0, \"wasted\": 0, \"stored\": 88000 }"
+  },
+  {
+   "id": "M-05",
+   "name": "EV03 every §5.2 assertion holds",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-05",
+   "name": "EV04 near full store rejects excess",
+   "ok": true,
+   "detail": "got={ \"sold\": 8000, \"researched\": 0, \"charged\": 10000, \"discharged\": 0, \"gas\": 0, \"wasted\": 6000, \"stored\": 100000 } want={ \"sold\": 8000, \"researched\": 0, \"charged\": 10000, \"discharged\": 0, \"gas\": 0, \"wasted\": 6000, \"stored\": 100000 }"
+  },
+  {
+   "id": "M-05",
+   "name": "EV04 every §5.2 assertion holds",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-05",
+   "name": "EV05 gas after storage, never charges storage",
+   "ok": true,
+   "detail": "got={ \"sold\": 60000, \"researched\": 0, \"charged\": 0, \"discharged\": 8000, \"gas\": 22000, \"wasted\": 0, \"stored\": 2000 } want={ \"sold\": 60000, \"researched\": 0, \"charged\": 0, \"discharged\": 8000, \"gas\": 22000, \"wasted\": 0, \"stored\": 2000 }"
+  },
+  {
+   "id": "M-05",
+   "name": "EV05 every §5.2 assertion holds",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-05",
+   "name": "EV06 distribution bottleneck",
+   "ok": true,
+   "detail": "got={ \"sold\": 20000, \"researched\": 0, \"charged\": 12000, \"discharged\": 0, \"gas\": 0, \"wasted\": 68000, \"stored\": 12000 } want={ \"sold\": 20000, \"researched\": 0, \"charged\": 12000, \"discharged\": 0, \"gas\": 0, \"wasted\": 68000, \"stored\": 12000 }"
+  },
+  {
+   "id": "M-05",
+   "name": "EV06 every §5.2 assertion holds",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-05",
+   "name": "EV07 missing required network; storage cannot bypass",
+   "ok": true,
+   "detail": "got={ \"sold\": 0, \"researched\": 0, \"charged\": 0, \"discharged\": 0, \"gas\": 0, \"wasted\": 24000, \"stored\": 100000 } want={ \"sold\": 0, \"researched\": 0, \"charged\": 0, \"discharged\": 0, \"gas\": 0, \"wasted\": 24000, \"stored\": 100000 }"
+  },
+  {
+   "id": "M-05",
+   "name": "EV07 every §5.2 assertion holds",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-05",
+   "name": "EV08 full slow S2 + empty fast S3: only 30E feasible discharge; gas fills 70E",
+   "ok": true,
+   "detail": "got={ \"sold\": 100000, \"researched\": 0, \"charged\": 0, \"discharged\": 30000, \"gas\": 70000, \"wasted\": 0, \"stored\": 11970000 } want={ \"sold\": 100000, \"researched\": 0, \"charged\": 0, \"discharged\": 30000, \"gas\": 70000, \"wasted\": 0, \"stored\": 11970000 }"
+  },
+  {
+   "id": "M-05",
+   "name": "EV08 every §5.2 assertion holds",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-05",
+   "name": "EV07 no grid: connected=false, nothing delivered, P0 all waste",
+   "ok": true,
+   "detail": "got=[false, 0, 0, 24000] want=[false, 0, 0, 24000]"
+  },
+  {
+   "id": "M-06",
+   "name": "S2 full / S3 empty: d_i and c_i per battery",
+   "ok": true,
+   "detail": "got=[[30000, 0], [0, 120000]] want=[[30000, 0], [0, 120000]]"
+  },
+  {
+   "id": "M-06",
+   "name": "Σd_i / Σc_i equal the contract's feasible rates",
+   "ok": true,
+   "detail": "got=[30000, 120000] want=[30000, 120000]"
+  },
+  {
+   "id": "M-06",
+   "name": "contract capacities match compiled S2/S3 caps",
+   "ok": true,
+   "detail": "got=[12000000, 6000000] want=[12000000, 6000000]"
+  },
+  {
+   "id": "M-07",
+   "name": "bootstrap built, coins after purchase (µC)",
+   "ok": true,
+   "detail": "got=980000000 want=980000000"
+  },
+  {
+   "id": "M-07",
+   "name": "step ok",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "M-07",
+   "name": "t=0 phase 早高峰",
+   "ok": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "id": "M-07",
+   "name": "research priority: produced/sold/research/waste (mE)",
+   "ok": true,
+   "detail": "got=[24000, 18000, 6000, 0] want=[24000, 18000, 6000, 0]"
+  },
+  {
+   "id": "M-07",
+   "name": "income µC / RP µRP = contract .90 C / .60 RP",
+   "ok": true,
+   "detail": "got=[900000, 600000] want=[900000, 600000]"
+  },
+  {
+   "id": "M-07",
+   "name": "committed coins / RP / t",
+   "ok": true,
+   "detail": "got=[980900000, 600000, 1] want=[980900000, 600000, 1]"
+  },
+  {
+   "id": "M-07",
+   "name": "world still valid after the step",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-07",
+   "name": "sale priority (initial): sold 24, research 0, income 1.20 C",
+   "ok": true,
+   "detail": "got=[24000, 0, 1200000] want=[24000, 0, 1200000]"
+  },
+  {
+   "id": "M-07",
+   "name": "1440 ticks: sells 24 E × phase price while G1 lives (ticks 0..599), 0 after; life −1 s per running tick, heat 0 with C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M-07",
+   "name": "C1 takes the full 1 H/tick of G1 (cooler use per tick)",
+   "ok": true,
+   "detail": "got=1000 want=1000"
+  },
+  {
+   "id": "M-07",
+   "name": "G1 expires once, normal, at k=599 (600 running seconds)",
+   "ok": true,
+   "detail": "got=[[[599, 1, \"normal_expired\"]], \"normal_expired\", 599, 0] want=[[[599, 1, \"normal_expired\"]], \"normal_expired\", 599, 0]"
+  },
+  {
+   "id": "M-07",
+   "name": "income over the cycle = 24 E × (180·.050 + 180·.040 + 180·.030 + 60·.055) = 597.6 C",
+   "ok": true,
+   "detail": "got=597600000 want=597600000"
+  },
+  {
+   "id": "M-07",
+   "name": "coins after one cycle",
+   "ok": true,
+   "detail": "got=1577600000 want=1577600000"
+  },
+  {
+   "id": "M-07",
+   "name": "world still valid after the cycle",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-08",
+   "name": "no N4: step ok",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "M-08",
+   "name": "no N4: connected=false, a/dis/ch/gas 0, P0 all waste",
+   "ok": true,
+   "detail": "got=[false, 0, 0, 0, 0, 24000] want=[false, 0, 0, 0, 0, 24000]"
+  },
+  {
+   "id": "M-08",
+   "name": "no N4: no income, no RP, battery untouched",
+   "ok": true,
+   "detail": "got=[0, 0, 100000] want=[0, 0, 100000]"
+  },
+  {
+   "id": "M-08",
+   "name": "no N1: step ok",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "M-08",
+   "name": "no N1: connected=false, a/dis/ch/gas 0, P0 all waste",
+   "ok": true,
+   "detail": "got=[false, 0, 0, 0, 0, 24000] want=[false, 0, 0, 0, 0, 24000]"
+  },
+  {
+   "id": "M-08",
+   "name": "no N1: no income, no RP, battery untouched",
+   "ok": true,
+   "detail": "got=[0, 0, 100000] want=[0, 0, 100000]"
+  },
+  {
+   "id": "M-08",
+   "name": "no N2: step ok",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "M-08",
+   "name": "no N2: connected=false, a/dis/ch/gas 0, P0 all waste",
+   "ok": true,
+   "detail": "got=[false, 0, 0, 0, 0, 24000] want=[false, 0, 0, 0, 0, 24000]"
+  },
+  {
+   "id": "M-08",
+   "name": "no N2: no income, no RP, battery untouched",
+   "ok": true,
+   "detail": "got=[0, 0, 100000] want=[0, 0, 100000]"
+  },
+  {
+   "id": "M-08",
+   "name": "no N3: step ok",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "M-08",
+   "name": "no N3: connected=false, a/dis/ch/gas 0, P0 all waste",
+   "ok": true,
+   "detail": "got=[false, 0, 0, 0, 0, 24000] want=[false, 0, 0, 0, 0, 24000]"
+  },
+  {
+   "id": "M-08",
+   "name": "no N3: no income, no RP, battery untouched",
+   "ok": true,
+   "detail": "got=[0, 0, 100000] want=[0, 0, 100000]"
+  },
+  {
+   "id": "M-08",
+   "name": "stage sums: N1 L0+L1, N4 ×2",
+   "ok": true,
+   "detail": "got=[[192000, 80000, 80000, 160000], [2, 1, 1, 2]] want=[[192000, 80000, 80000, 160000], [2, 1, 1, 2]]"
+  },
+  {
+   "id": "M-08",
+   "name": "C_up = min(N1,N2,N3) / C_dist = N4",
+   "ok": true,
+   "detail": "got=[80000, 160000] want=[80000, 160000]"
+  },
+  {
+   "id": "M-08",
+   "name": "upstream bottleneck: p0/b0/load/a/sold/research/waste_up/waste",
+   "ok": true,
+   "detail": "got=[96000, 80000, 66000, 66000, 60000, 6000, 16000, 30000] want=[96000, 80000, 66000, 66000, 60000, 6000, 16000, 30000]"
+  },
+  {
+   "id": "M-08",
+   "name": "sale: class requests / sale_req / research_req / load",
+   "ok": true,
+   "detail": "got=[[66000, 84000, 0], 150000, 6000, 80000] want=[[66000, 84000, 0], 150000, 6000, 80000]"
+  },
+  {
+   "id": "M-08",
+   "name": "sale: class split / per-U split / income",
+   "ok": true,
+   "detail": "got=[[35200, 44800, 0], [17600, 17600], 4448000, 0] want=[[35200, 44800, 0], [17600, 17600], 4448000, 0]"
+  },
+  {
+   "id": "M-08",
+   "name": "sale: waste = P0 − delivered",
+   "ok": true,
+   "detail": "got=16000 want=16000"
+  },
+  {
+   "id": "M-08",
+   "name": "research: class requests / sale_req / research_req / load",
+   "ok": true,
+   "detail": "got=[[66000, 84000, 0], 150000, 6000, 80000] want=[[66000, 84000, 0], 150000, 6000, 80000]"
+  },
+  {
+   "id": "M-08",
+   "name": "research: research first, class split / income / RP",
+   "ok": true,
+   "detail": "got=[6000, [32560, 41440, 0], 4114400, 600000] want=[6000, [32560, 41440, 0], 4114400, 600000]"
+  },
+  {
+   "id": "M-08",
+   "name": "research: waste = P0 − delivered",
+   "ok": true,
+   "detail": "got=16000 want=16000"
+  },
+  {
+   "id": "M-08",
+   "name": "with T5-03: C_up/C_dist 100 E, all 96 E delivered",
+   "ok": true,
+   "detail": "got=[100000, 100000, 96000, 96000, 0] want=[100000, 100000, 96000, 96000, 0]"
+  },
+  {
+   "id": "M-09",
+   "name": "夜间: resident request capped by market (60 × factor), sold, income at phase price",
+   "ok": true,
+   "detail": "got=[0, 45000, 45000, 1575000] want=[0, 45000, 45000, 1575000]"
+  },
+  {
+   "id": "M-09",
+   "name": "早高峰: resident request capped by market (60 × factor), sold, income at phase price",
+   "ok": true,
+   "detail": "got=[1, 66000, 66000, 3300000] want=[1, 66000, 66000, 3300000]"
+  },
+  {
+   "id": "M-09",
+   "name": "上午: resident request capped by market (60 × factor), sold, income at phase price",
+   "ok": true,
+   "detail": "got=[2, 54000, 54000, 2160000] want=[2, 54000, 54000, 2160000]"
+  },
+  {
+   "id": "M-09",
+   "name": "正午: resident request capped by market (60 × factor), sold, income at phase price",
+   "ok": true,
+   "detail": "got=[3, 51000, 51000, 1530000] want=[3, 51000, 51000, 1530000]"
+  },
+  {
+   "id": "M-09",
+   "name": "下午: resident request capped by market (60 × factor), sold, income at phase price",
+   "ok": true,
+   "detail": "got=[4, 66000, 66000, 3630000] want=[4, 66000, 66000, 3630000]"
+  },
+  {
+   "id": "M-09",
+   "name": "晚高峰: resident request capped by market (60 × factor), sold, income at phase price",
+   "ok": true,
+   "detail": "got=[5, 78000, 78000, 5070000] want=[5, 78000, 78000, 5070000]"
+  },
+  {
+   "id": "M-09",
+   "name": "晚高峰 one U1: request capped by U throughput 60 < market 78",
+   "ok": true,
+   "detail": "got=[60000, 60000] want=[60000, 60000]"
+  },
+  {
+   "id": "M-09",
+   "name": "3 classes: requests / load",
+   "ok": true,
+   "detail": "got=[[54000, 132000, 300000], 160000, 160000] want=[[54000, 132000, 300000], 160000, 160000]"
+  },
+  {
+   "id": "M-09",
+   "name": "3 classes: largest-remainder split 17778/43457/98765",
+   "ok": true,
+   "detail": "got=[17778, 43457, 98765] want=[17778, 43457, 98765]"
+  },
+  {
+   "id": "M-09",
+   "name": "3 classes: income = Σ class × price (40/75/35 mC/E)",
+   "ok": true,
+   "detail": "got=7427170 want=7427170"
+  },
+  {
+   "id": "M-09",
+   "name": "3 classes: waste = 192 − 160 E",
+   "ok": true,
+   "detail": "got=[32000, 32000] want=[32000, 32000]"
+  },
+  {
+   "id": "M-09",
+   "name": "no U, no R: load 0, all waste",
+   "ok": true,
+   "detail": "got=[0, 0, 24000] want=[0, 0, 24000]"
+  },
+  {
+   "id": "M-10",
+   "name": "no tech: research energy split by load 6/24/100",
+   "ok": true,
+   "detail": "got=[1108, 4431, 18461] want=[1108, 4431, 18461]"
+  },
+  {
+   "id": "M-10",
+   "name": "no tech: per-device RP at own eff 100/150/200",
+   "ok": true,
+   "detail": "got=[[110800, 664650, 3692200], 4467650] want=[[110800, 664650, 3692200], 4467650]"
+  },
+  {
+   "id": "M-10",
+   "name": "no tech: committed RP",
+   "ok": true,
+   "detail": "got=4467650 want=4467650"
+  },
+  {
+   "id": "M-10",
+   "name": "with T4-02: research energy split by load 6/24/100",
+   "ok": true,
+   "detail": "got=[1108, 4431, 18461] want=[1108, 4431, 18461]"
+  },
+  {
+   "id": "M-10",
+   "name": "with T4-02: per-device RP at own eff 110/165/220",
+   "ok": true,
+   "detail": "got=[[121880, 731115, 4061420], 4914415] want=[[121880, 731115, 4061420], 4914415]"
+  },
+  {
+   "id": "M-10",
+   "name": "with T4-02: committed RP",
+   "ok": true,
+   "detail": "got=4914415 want=4914415"
+  },
+  {
+   "id": "M-10",
+   "name": "sale priority without U: R takes the rest, load capped by C_dist",
+   "ok": true,
+   "detail": "got=[0, 130000, 80000, 80000, [3692, 14769, 61539]] want=[0, 130000, 80000, 80000, [3692, 14769, 61539]]"
+  },
+  {
+   "id": "M-10",
+   "name": "R1 L2: load 12 E, eff unchanged",
+   "ok": true,
+   "detail": "got=[12000, 12000, 1200000] want=[12000, 12000, 1200000]"
+  },
+  {
+   "id": "M-11",
+   "name": "gas after storage: dis/gas/sold/ch/waste",
+   "ok": true,
+   "detail": "got=[30000, 50000, 80000, 0, 0] want=[30000, 50000, 80000, 0, 0]"
+  },
+  {
+   "id": "M-11",
+   "name": "per-battery discharge / G6 out / income (industrial .035)",
+   "ok": true,
+   "detail": "got=[[30000, 0], [50000], 2800000] want=[[30000, 0], [50000], 2800000]"
+  },
+  {
+   "id": "M-11",
+   "name": "stocks after",
+   "ok": true,
+   "detail": "got=[11970000, 0] want=[11970000, 0]"
+  },
+  {
+   "id": "M-11",
+   "name": "G6 proportional heat/wear and carries (out 50/140): add/wear/heat/life/carry_heat/carry_life",
+   "ok": true,
+   "detail": "got=[2142, 357, 2142, 599643, 291720000, 48620000] want=[2142, 357, 2142, 599643, 291720000, 48620000]"
+  },
+  {
+   "id": "M-11",
+   "name": "empty battery + G6, night demand 45 E: gas 45, charge 0",
+   "ok": true,
+   "detail": "got=[45000, 0, 45000, 0] want=[45000, 0, 45000, 0]"
+  },
+  {
+   "id": "M-11",
+   "name": "charge from B0 surplus at the rate: b0/a/ch/waste",
+   "ok": true,
+   "detail": "got=[80000, 45000, 12000, 39000] want=[80000, 45000, 12000, 39000]"
+  },
+  {
+   "id": "M-11",
+   "name": "full after 50 ticks",
+   "ok": true,
+   "detail": "got=600000 want=600000"
+  },
+  {
+   "id": "M-11",
+   "name": "full battery charges 0, surplus wasted",
+   "ok": true,
+   "detail": "got=[0, 51000] want=[0, 51000]"
+  },
+  {
+   "id": "M-11",
+   "name": "generators off: discharge 12 E at the rate, sold 12, income at night price",
+   "ok": true,
+   "detail": "got=[0, 12000, 12000, 420000, 588000] want=[0, 12000, 12000, 420000, 588000]"
+  },
+  {
+   "id": "M-11",
+   "name": "drained after 50 discharge ticks, then nothing to sell",
+   "ok": true,
+   "detail": "got=[0, 0, 0] want=[0, 0, 0]"
+  },
+  {
+   "id": "M-11",
+   "name": "two batteries discharge 12 + 5 E",
+   "ok": true,
+   "detail": "got=[17000, [12000, 5000], 588000, 0] want=[17000, [12000, 5000], 588000, 0]"
+  },
+  {
+   "id": "M-11",
+   "name": "two batteries charge: c_i 12/18 E, surplus 35 E → 12 + 18",
+   "ok": true,
+   "detail": "got=[30000, [12000, 18000], 12000, 18000] want=[30000, [12000, 18000], 12000, 18000]"
+  },
+  {
+   "id": "M-11",
+   "name": "with T3-01: stock 650 E within cap 660 E, step ok",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "M-12",
+   "name": "gen_on false: P0 0, nothing delivered",
+   "ok": true,
+   "detail": "got=[true, 0, 0, 0] want=[true, 0, 0, 0]"
+  },
+  {
+   "id": "M-12",
+   "name": "normal_expired: P0 0, nothing delivered",
+   "ok": true,
+   "detail": "got=[true, 0, 0, 0] want=[true, 0, 0, 0]"
+  },
+  {
+   "id": "M-12",
+   "name": "heat_broken: P0 0, nothing delivered",
+   "ok": true,
+   "detail": "got=[true, 0, 0, 0] want=[true, 0, 0, 0]"
+  },
+  {
+   "id": "M-12",
+   "name": "under repair: P0 0, nothing delivered",
+   "ok": true,
+   "detail": "got=[true, 0, 0, 0] want=[true, 0, 0, 0]"
+  },
+  {
+   "id": "M-12",
+   "name": "field paused: P0 0, nothing delivered",
+   "ok": true,
+   "detail": "got=[true, 0, 0, 0] want=[true, 0, 0, 0]"
+  },
+  {
+   "id": "M-12",
+   "name": "paused field: G6 not dispatched",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M-12",
+   "name": "paused + battery (sale): p0/ch/gas 0, dis 12 E at the rate",
+   "ok": true,
+   "detail": "got=[true, 0, 0, 0, 12000] want=[true, 0, 0, 0, 12000]"
+  },
+  {
+   "id": "M-12",
+   "name": "paused + battery (sale): sold/research/income/RP",
+   "ok": true,
+   "detail": "got=[12000, 0, 420000, 0] want=[12000, 0, 420000, 0]"
+  },
+  {
+   "id": "M-12",
+   "name": "paused + battery (sale): coins/RP/stock deltas match the report, dis = sold + research",
+   "ok": true,
+   "detail": "got=[420000, 0, 12000, 12000] want=[420000, 0, 12000, 12000]"
+  },
+  {
+   "id": "M-12",
+   "name": "paused + battery (research): p0/ch/gas 0, dis 12 E at the rate",
+   "ok": true,
+   "detail": "got=[true, 0, 0, 0, 12000] want=[true, 0, 0, 0, 12000]"
+  },
+  {
+   "id": "M-12",
+   "name": "paused + battery (research): sold/research/income/RP",
+   "ok": true,
+   "detail": "got=[6000, 6000, 210000, 600000] want=[6000, 6000, 210000, 600000]"
+  },
+  {
+   "id": "M-12",
+   "name": "paused + battery (research): coins/RP/stock deltas match the report, dis = sold + research",
+   "ok": true,
+   "detail": "got=[210000, 600000, 12000, 12000] want=[210000, 600000, 12000, 12000]"
+  },
+  {
+   "id": "M-12",
+   "name": "G2 at t=1080: output = 84 E × sun",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "id": "M-12",
+   "name": "G2 at t=360: output = 84 E × sun",
+   "ok": true,
+   "detail": "got=84000 want=84000"
+  },
+  {
+   "id": "M-12",
+   "name": "G2 at t=0: output = 84 E × sun",
+   "ok": true,
+   "detail": "got=33600 want=33600"
+  },
+  {
+   "id": "M-12",
+   "name": "disabled F02 with devices: one field report, F01 income only",
+   "ok": true,
+   "detail": "got=[1, 1200000] want=[1, 1200000]"
+  },
+  {
+   "id": "M-12",
+   "name": "F02 enabled: two reports F01→F02, incomes summed",
+   "ok": true,
+   "detail": "got=[2, \"F01\", \"F02\", 2400000] want=[2, \"F01\", \"F02\", 2400000]"
+  },
+  {
+   "id": "M-13",
+   "name": "no RP: T1-01 short by 120",
+   "ok": true,
+   "detail": "got=[\"RP_SHORT:120\"] want=[\"RP_SHORT:120\"]"
+  },
+  {
+   "id": "M-13",
+   "name": "unknown node",
+   "ok": true,
+   "detail": "got=[\"UNKNOWN_NODE:T9-99\"] want=[\"UNKNOWN_NODE:T9-99\"]"
+  },
+  {
+   "id": "M-13",
+   "name": "already researched",
+   "ok": true,
+   "detail": "got=[\"ALREADY_RESEARCHED:T1-00\"] want=[\"ALREADY_RESEARCHED:T1-00\"]"
+  },
+  {
+   "id": "M-13",
+   "name": "all failing reasons listed",
+   "ok": true,
+   "detail": "got=[\"PREREQ_MISSING:T1-02\", \"PREREQ_MISSING:T5-00\", \"RP_SHORT:9000\"] want=[\"PREREQ_MISSING:T1-02\", \"PREREQ_MISSING:T5-00\", \"RP_SHORT:9000\"]"
+  },
+  {
+   "id": "M-13",
+   "name": "119.4 RP: short by 1 (rounded up)",
+   "ok": true,
+   "detail": "got=[\"RP_SHORT:1\"] want=[\"RP_SHORT:1\"]"
+  },
+  {
+   "id": "M-13",
+   "name": "prereq missing with enough RP",
+   "ok": true,
+   "detail": "got=[\"PREREQ_MISSING:T1-01\"] want=[\"PREREQ_MISSING:T1-01\"]"
+  },
+  {
+   "id": "M-13",
+   "name": "research T1-01 ok",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "M-13",
+   "name": "RP deducted, node added, input world untouched",
+   "ok": true,
+   "detail": "got=[880000000, [\"T1-00\", \"T1-01\"], true] want=[880000000, [\"T1-00\", \"T1-01\"], true]"
+  },
+  {
+   "id": "M-13",
+   "name": "then T1-02 ok",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "M-13",
+   "name": "199 research ticks: 119.4 RP, T1-01 short by 1",
+   "ok": true,
+   "detail": "got=[119400000, [\"RP_SHORT:1\"]] want=[119400000, [\"RP_SHORT:1\"]]"
+  },
+  {
+   "id": "M-13",
+   "name": "200 ticks: 120 RP, T1-01 researched, RP 0",
+   "ok": true,
+   "detail": "got=[true, 0] want=[true, 0]"
+  },
+  {
+   "id": "M-13",
+   "name": "T1-02 takes effect on the next step: C_up 88 E",
+   "ok": true,
+   "detail": "got=[88000, 88000] want=[88000, 88000]"
+  },
+  {
+   "id": "M-18",
+   "name": "bootstrap valid",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-18",
+   "name": "bootstrap tick G1: add/cut/wear/cooled/over/heat/life/status",
+   "ok": true,
+   "detail": "got=[1000, 0, 1000, 1000, 0, 0, 599000, \"ok\"] want=[1000, 0, 1000, 1000, 0, 0, 599000, \"ok\"]"
+  },
+  {
+   "id": "M-18",
+   "name": "bootstrap tick C1: c_adj/c_cap/c_used/rounds",
+   "ok": true,
+   "detail": "got=[[[0]], [3000], [1000], 1] want=[[[0]], [3000], [1000], 1]"
+  },
+  {
+   "id": "M-18",
+   "name": "C1 at (3, 6): valid, c_adj, G1 heat after one tick",
+   "ok": true,
+   "detail": "got=[[], [[]], 1000] want=[[], [[]], 1000]"
+  },
+  {
+   "id": "M-18",
+   "name": "C1 at (3, 5): valid, c_adj, G1 heat after one tick",
+   "ok": true,
+   "detail": "got=[[], [[]], 1000] want=[[], [[]], 1000]"
+  },
+  {
+   "id": "M-18",
+   "name": "C1 at (3, 4): valid, c_adj, G1 heat after one tick",
+   "ok": true,
+   "detail": "got=[[], [[0]], 0] want=[[], [[0]], 0]"
+  },
+  {
+   "id": "M-18",
+   "name": "C1 at (3, 2): valid, c_adj, G1 heat after one tick",
+   "ok": true,
+   "detail": "got=[[], [[0]], 0] want=[[], [[0]], 0]"
+  },
+  {
+   "id": "M-18",
+   "name": "no contact: heat accumulates 1 H per tick (3 ticks), C1 unused, 0 rounds",
+   "ok": true,
+   "detail": "got=[3000, [[0], 0]] want=[3000, [[0], 0]]"
+  },
+  {
+   "id": "M-18",
+   "name": "C2 along three edges: valid, c_adj/c_cap/c_used/rounds",
+   "ok": true,
+   "detail": "got=[[], [[[], [0]], [3000, 12000], [0, 1000], 1]] want=[[], [[[], [0]], [3000, 12000], [0, 1000], 1]]"
+  },
+  {
+   "id": "M-18",
+   "name": "C1 shared by two G1: valid, c_adj/used/rounds, cooled, heats",
+   "ok": true,
+   "detail": "got=[[], [[0, 1]], [3000], 1, 2571, 429, 3429, 571] want=[[], [[0, 1]], [3000], 1, 2571, 429, 3429, 571]"
+  },
+  {
+   "id": "M-18",
+   "name": "two rounds: valid, c_adj/c_cap/c_used/rounds, heats",
+   "ok": true,
+   "detail": "got=[[], [[[0], [0, 1]], [3000, 3000], [1600, 3000], 2], 0, 7400] want=[[], [[[0], [0, 1]], [3000, 3000], [1600, 3000], 2], 0, 7400]"
+  },
+  {
+   "id": "M-18",
+   "name": "gen_on false: valid, add/wear/cooled/heat/life",
+   "ok": true,
+   "detail": "got=[[], 0, 0, 3000, 2000, 600000] want=[[], 0, 0, 3000, 2000, 600000]"
+  },
+  {
+   "id": "M-18",
+   "name": "normal_expired: valid, add/wear/cooled/heat/life",
+   "ok": true,
+   "detail": "got=[[], 0, 0, 3000, 2000, 0] want=[[], 0, 0, 3000, 2000, 0]"
+  },
+  {
+   "id": "M-18",
+   "name": "heat_broken: valid, add/wear/cooled/heat/life",
+   "ok": true,
+   "detail": "got=[[], 0, 0, 3000, 2000, 0] want=[[], 0, 0, 3000, 2000, 0]"
+  },
+  {
+   "id": "M-18",
+   "name": "under repair: valid, add/wear/cooled/heat/life",
+   "ok": true,
+   "detail": "got=[[], 0, 0, 3000, 2000, 600000] want=[[], 0, 0, 3000, 2000, 600000]"
+  },
+  {
+   "id": "M-18",
+   "name": "field paused: valid, add/wear/cooled/heat/life",
+   "ok": true,
+   "detail": "got=[[], 0, 0, 3000, 2000, 600000] want=[[], 0, 0, 3000, 2000, 600000]"
+  },
+  {
+   "id": "M-18",
+   "name": "40 random legal worlds: valid, ok, c_adj/c_cap/c_used/rounds/cut/cooled/heat/over/life = oracle",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-18",
+   "name": "random worlds cover generators shared by coolers, clamp and overheat",
+   "ok": true,
+   "detail": "{ \"worlds\": 40, \"shared\": 18, \"multi_round\": 0, \"clamped\": 8, \"over\": 21 }"
+  },
+  {
+   "id": "M-18",
+   "name": "three-round share by hand: cooled/used/rounds/errors; oracle agrees",
+   "ok": true,
+   "detail": "got=[[64, 89, 371], [139, 187, 198], 3, [], [[64, 89, 371], [139, 187, 198], 3]] want=[[64, 89, 371], [139, 187, 198], 3, [], [[64, 89, 371], [139, 187, 198], 3]]"
+  },
+  {
+   "id": "M-18",
+   "name": "1500 random contact graphs: share = restated rounds, rounds ≤ |C|+|G|, no cooler with capacity next to heat left, Σcooled = Σused",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-18",
+   "name": "random graphs reach ≥ 3 rounds",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "id": "M-19",
+   "name": "exactly 100 H after cooling (102 + 1 − 3): valid, ok, add/cut/wear/cooled/over/heat/life/status, row, expired_t, expired list",
+   "ok": true,
+   "detail": "got=[[], true, [1000, 0, 1000, 3000, 0, 100000, 599000, \"ok\"], [100000, 599000, \"ok\"], <null>, []] want=[[], true, [1000, 0, 1000, 3000, 0, 100000, 599000, \"ok\"], [100000, 599000, \"ok\"], <null>, []]"
+  },
+  {
+   "id": "M-19",
+   "name": "100.001 H after cooling: valid, ok, add/cut/wear/cooled/over/heat/life/status, row, expired_t, expired list",
+   "ok": true,
+   "detail": "got=[[], true, [1000, 0, 1000, 3000, 10000, 100001, 589000, \"ok\"], [100001, 589000, \"ok\"], <null>, []] want=[[], true, [1000, 0, 1000, 3000, 10000, 100001, 589000, \"ok\"], [100001, 589000, \"ok\"], <null>, []]"
+  },
+  {
+   "id": "M-19",
+   "name": "exactly 100 H, no cooler: valid, ok, add/cut/wear/cooled/over/heat/life/status, row, expired_t, expired list",
+   "ok": true,
+   "detail": "got=[[], true, [1000, 0, 1000, 0, 0, 100000, 599000, \"ok\"], [100000, 599000, \"ok\"], <null>, []] want=[[], true, [1000, 0, 1000, 0, 0, 100000, 599000, \"ok\"], [100000, 599000, \"ok\"], <null>, []]"
+  },
+  {
+   "id": "M-19",
+   "name": "100.001 H, no cooler: valid, ok, add/cut/wear/cooled/over/heat/life/status, row, expired_t, expired list",
+   "ok": true,
+   "detail": "got=[[], true, [1000, 0, 1000, 0, 10000, 100001, 589000, \"ok\"], [100001, 589000, \"ok\"], <null>, []] want=[[], true, [1000, 0, 1000, 0, 10000, 100001, 589000, \"ok\"], [100001, 589000, \"ok\"], <null>, []]"
+  },
+  {
+   "id": "M-19",
+   "name": "clamp 999.5 + 1 H to 1000 H, then cooled: valid, ok, add/cut/wear/cooled/over/heat/life/status, row, expired_t, expired list",
+   "ok": true,
+   "detail": "got=[[], true, [1000, 500, 1000, 3000, 10000, 997000, 589000, \"ok\"], [997000, 589000, \"ok\"], <null>, []] want=[[], true, [1000, 500, 1000, 3000, 10000, 997000, 589000, \"ok\"], [997000, 589000, \"ok\"], <null>, []]"
+  },
+  {
+   "id": "M-19",
+   "name": "clamp, no cooler: valid, ok, add/cut/wear/cooled/over/heat/life/status, row, expired_t, expired list",
+   "ok": true,
+   "detail": "got=[[], true, [1000, 999, 1000, 0, 10000, 1000000, 589000, \"ok\"], [1000000, 589000, \"ok\"], <null>, []] want=[[], true, [1000, 999, 1000, 0, 10000, 1000000, 589000, \"ok\"], [1000000, 589000, \"ok\"], <null>, []]"
+  },
+  {
+   "id": "M-19",
+   "name": "life 1 s, cooled → normal_expired: valid, ok, add/cut/wear/cooled/over/heat/life/status, row, expired_t, expired list",
+   "ok": true,
+   "detail": "got=[[], true, [1000, 0, 1000, 1000, 0, 0, 0, \"normal_expired\"], [0, 0, \"normal_expired\"], 37, [{ \"id\": 1, \"status\": \"normal_expired\" }]] want=[[], true, [1000, 0, 1000, 1000, 0, 0, 0, \"normal_expired\"], [0, 0, \"normal_expired\"], 37, [{ \"id\": 1, \"status\": \"normal_expired\" }]]"
+  },
+  {
+   "id": "M-19",
+   "name": "life 1 s, exactly 100 H → normal_expired: valid, ok, add/cut/wear/cooled/over/heat/life/status, row, expired_t, expired list",
+   "ok": true,
+   "detail": "got=[[], true, [1000, 0, 1000, 0, 0, 100000, 0, \"normal_expired\"], [100000, 0, \"normal_expired\"], 37, [{ \"id\": 1, \"status\": \"normal_expired\" }]] want=[[], true, [1000, 0, 1000, 0, 0, 100000, 0, \"normal_expired\"], [100000, 0, \"normal_expired\"], 37, [{ \"id\": 1, \"status\": \"normal_expired\" }]]"
+  },
+  {
+   "id": "M-19",
+   "name": "life 1 s, 100.001 H → heat_broken (normal wear empties it): valid, ok, add/cut/wear/cooled/over/heat/life/status, row, expired_t, expired list",
+   "ok": true,
+   "detail": "got=[[], true, [1000, 0, 1000, 0, 0, 100001, 0, \"heat_broken\"], [100001, 0, \"heat_broken\"], 37, [{ \"id\": 1, \"status\": \"heat_broken\" }]] want=[[], true, [1000, 0, 1000, 0, 0, 100001, 0, \"heat_broken\"], [100001, 0, \"heat_broken\"], 37, [{ \"id\": 1, \"status\": \"heat_broken\" }]]"
+  },
+  {
+   "id": "M-19",
+   "name": "life 5 s, 201 H → overheat wear capped at 4 s → heat_broken: valid, ok, add/cut/wear/cooled/over/heat/life/status, row, expired_t, expired list",
+   "ok": true,
+   "detail": "got=[[], true, [1000, 0, 1000, 0, 4000, 201000, 0, \"heat_broken\"], [201000, 0, \"heat_broken\"], 37, [{ \"id\": 1, \"status\": \"heat_broken\" }]] want=[[], true, [1000, 0, 1000, 0, 4000, 201000, 0, \"heat_broken\"], [201000, 0, \"heat_broken\"], 37, [{ \"id\": 1, \"status\": \"heat_broken\" }]]"
+  },
+  {
+   "id": "M-19",
+   "name": "life 11 s, 201 H → 1 + 10 s → heat_broken: valid, ok, add/cut/wear/cooled/over/heat/life/status, row, expired_t, expired list",
+   "ok": true,
+   "detail": "got=[[], true, [1000, 0, 1000, 0, 10000, 201000, 0, \"heat_broken\"], [201000, 0, \"heat_broken\"], 37, [{ \"id\": 1, \"status\": \"heat_broken\" }]] want=[[], true, [1000, 0, 1000, 0, 10000, 201000, 0, \"heat_broken\"], [201000, 0, \"heat_broken\"], 37, [{ \"id\": 1, \"status\": \"heat_broken\" }]]"
+  },
+  {
+   "id": "M-19",
+   "name": "life 12 s, 201 H → 1 s left, ok: valid, ok, add/cut/wear/cooled/over/heat/life/status, row, expired_t, expired list",
+   "ok": true,
+   "detail": "got=[[], true, [1000, 0, 1000, 0, 10000, 201000, 1000, \"ok\"], [201000, 1000, \"ok\"], <null>, []] want=[[], true, [1000, 0, 1000, 0, 10000, 201000, 1000, \"ok\"], [201000, 1000, \"ok\"], <null>, []]"
+  },
+  {
+   "id": "M-19",
+   "name": "already heat_broken at 0 mH: keeps class, expired_t 3, life 0, heat 0, nothing listed",
+   "ok": true,
+   "detail": "got=[[], true, \"heat_broken\", 3, 0, 0, 0, []] want=[[], true, \"heat_broken\", 3, 0, 0, 0, []]"
+  },
+  {
+   "id": "M-19",
+   "name": "already normal_expired at 200000 mH: keeps class, expired_t 3, life 0, heat 200000, nothing listed",
+   "ok": true,
+   "detail": "got=[[], true, \"normal_expired\", 3, 0, 200000, 0, []] want=[[], true, \"normal_expired\", 3, 0, 200000, 0, []]"
+  },
+  {
+   "id": "M-19",
+   "name": "G4 + C2 (T2-02 false): valid, G4 runs, add, c_adj/c_cap/c_used/rounds, G4 heat/life",
+   "ok": true,
+   "detail": "got=[[], true, 8000, [[[0], [1]], [3000, 12000], [1000, 12000], 1], 6000, 899000] want=[[], true, 8000, [[[0], [1]], [3000, 12000], [1000, 12000], 1], 6000, 899000]"
+  },
+  {
+   "id": "M-19",
+   "name": "G4 + C2 (T2-02 true): valid, G4 runs, add, c_adj/c_cap/c_used/rounds, G4 heat/life",
+   "ok": true,
+   "detail": "got=[[], true, 8000, [[[0], [1]], [3300, 13200], [1000, 13200], 1], 4800, 899000] want=[[], true, 8000, [[[0], [1]], [3300, 13200], [1000, 13200], 1], 4800, 899000]"
+  },
+  {
+   "id": "M-19",
+   "name": "G5 + C3: valid, c_adj/c_cap/c_used, G5 add/cooled/heat/over",
+   "ok": true,
+   "detail": "got=[[], [[[0], [1]], [3000, 40000], [1000, 40000]], 28000, 40000, 88000, 0] want=[[], [[[0], [1]], [3000, 40000], [1000, 40000]], 28000, 40000, 88000, 0]"
+  },
+  {
+   "id": "M-19",
+   "name": "G5 alone: 28 / 56 / 84 / 112 H, overheat wear only on the 4th tick",
+   "ok": true,
+   "detail": "got=[[], [[28000, 1199000], [56000, 1198000], [84000, 1197000], [112000, 1186000]]] want=[[], [[28000, 1199000], [56000, 1198000], [84000, 1197000], [112000, 1186000]]]"
+  },
+  {
+   "id": "M-20",
+   "name": "normal repair due (end_t = k): finished first, runs this tick: valid, ok, status/life/expired_t/repair/gen_on/heat, runs, repaired",
+   "ok": true,
+   "detail": "got=[[], true, [\"ok\", 599000, <null>, <null>, true, 1000], true, [{ \"id\": 1, \"kind\": \"normal\" }]] want=[[], true, [\"ok\", 599000, <null>, <null>, true, 1000], true, [{ \"id\": 1, \"kind\": \"normal\" }]]"
+  },
+  {
+   "id": "M-20",
+   "name": "normal repair end_t = k + 1: not yet, no output, still cooled: valid, ok, status/life/expired_t/repair/gen_on/heat, runs, repaired",
+   "ok": true,
+   "detail": "got=[[], true, [\"normal_expired\", 0, 5, { \"kind\": \"normal\", \"end_t\": 11, \"paid_C\": 45 }, true, 0], false, []] want=[[], true, [\"normal_expired\", 0, 5, { \"kind\": \"normal\", \"end_t\": 11, \"paid_C\": 45 }, true, 0], false, []]"
+  },
+  {
+   "id": "M-20",
+   "name": "thermal repair due: switched off, life max, heat kept, then overheat wear: valid, ok, status/life/expired_t/repair/gen_on/heat, runs, repaired",
+   "ok": true,
+   "detail": "got=[[], true, [\"ok\", 590000, <null>, <null>, false, 147000], false, [{ \"id\": 1, \"kind\": \"thermal\" }]] want=[[], true, [\"ok\", 590000, <null>, <null>, false, 147000], false, [{ \"id\": 1, \"kind\": \"thermal\" }]]"
+  },
+  {
+   "id": "M-20",
+   "name": "normal repair overdue (end_t < k), unit off: finished, gen_on kept false: valid, ok, status/life/expired_t/repair/gen_on/heat, runs, repaired",
+   "ok": true,
+   "detail": "got=[[], true, [\"ok\", 600000, <null>, <null>, false, 0], false, [{ \"id\": 1, \"kind\": \"normal\" }]] want=[[], true, [\"ok\", 600000, <null>, <null>, false, 0], false, [{ \"id\": 1, \"kind\": \"normal\" }]]"
+  },
+  {
+   "id": "M-20",
+   "name": "repair in progress on an overheated ok unit: no output, overheat wear: valid, ok, status/life/expired_t/repair/gen_on/heat, runs, repaired",
+   "ok": true,
+   "detail": "got=[[], true, [\"ok\", 290000, <null>, { \"kind\": \"normal\", \"end_t\": 100, \"paid_C\": 45 }, true, 147000], false, []] want=[[], true, [\"ok\", 290000, <null>, { \"kind\": \"normal\", \"end_t\": 100, \"paid_C\": 45 }, true, 147000], false, []]"
+  },
+  {
+   "id": "M-20",
+   "name": "repair in progress, life 5 s, overheated: life 0 → heat_broken at k: valid, ok, status/life/expired_t/repair/gen_on/heat, runs, repaired",
+   "ok": true,
+   "detail": "got=[[], true, [\"heat_broken\", 0, 10, { \"kind\": \"normal\", \"end_t\": 100, \"paid_C\": 45 }, true, 147000], false, []] want=[[], true, [\"heat_broken\", 0, 10, { \"kind\": \"normal\", \"end_t\": 100, \"paid_C\": 45 }, true, 147000], false, []]"
+  },
+  {
+   "id": "M-20",
+   "name": "G6 thermal repair due: valid, ok, status, gen_on, out > 0, add/wear/carry_heat/carry_life = G6 step from (12345, 0), heat, life",
+   "ok": true,
+   "detail": "got=[[], true, \"ok\", false, false, [0, 0, 12345, 0], 50000, 600000] want=[[], true, \"ok\", false, false, [0, 0, 12345, 0], 50000, 600000]"
+  },
+  {
+   "id": "M-20",
+   "name": "G6 normal repair due: valid, ok, status, gen_on, out > 0, add/wear/carry_heat/carry_life = G6 step from (12345, 0), heat, life",
+   "ok": true,
+   "detail": "got=[[], true, \"ok\", true, true, [2828, 471, 194492345, 145860000], 52828, 599529] want=[[], true, \"ok\", true, true, [2828, 471, 194492345, 145860000], 52828, 599529]"
+  },
+  {
+   "id": "M-21",
+   "name": "G6 step [50000, 140000, 6000, 0, 0]: Thermal = oracle = hand",
+   "ok": true,
+   "detail": "got=[[2142, 357, 291720000, 48620000], [2142, 357, 291720000, 48620000], []] want=[[2142, 357, 291720000, 48620000], [2142, 357, 291720000, 48620000], []]"
+  },
+  {
+   "id": "M-21",
+   "name": "G6 step [50000, 182000, 7500, 0, 0]: Thermal = oracle = hand",
+   "ok": true,
+   "detail": "got=[[2060, 274, 149600000, 246840000], [2060, 274, 149600000, 246840000], []] want=[[2060, 274, 149600000, 246840000], [2060, 274, 149600000, 246840000], []]"
+  },
+  {
+   "id": "M-21",
+   "name": "G6 step [50000, 154000, 6000, 0, 0]: Thermal = oracle = hand",
+   "ok": true,
+   "detail": "got=[[1948, 324, 17680000, 229840000], [1948, 324, 17680000, 229840000], []] want=[[1948, 324, 17680000, 229840000], [1948, 324, 17680000, 229840000], []]"
+  },
+  {
+   "id": "M-21",
+   "name": "G6 step [50000, 140000, 6000, 340339999, 0]: Thermal = oracle = hand",
+   "ok": true,
+   "detail": "got=[[2143, 357, 291719999, 48620000], [2143, 357, 291719999, 48620000], []] want=[[2143, 357, 291719999, 48620000], [2143, 357, 291719999, 48620000], []]"
+  },
+  {
+   "id": "M-21",
+   "name": "G6 step [140000, 140000, 6000, 777, 888]: Thermal = oracle = hand",
+   "ok": true,
+   "detail": "got=[[6000, 1000, 777, 888], [6000, 1000, 777, 888], []] want=[[6000, 1000, 777, 888], [6000, 1000, 777, 888], []]"
+  },
+  {
+   "id": "M-21",
+   "name": "G6 step [0, 182000, 7500, 777, 888]: Thermal = oracle = hand",
+   "ok": true,
+   "detail": "got=[[0, 0, 777, 888], [0, 0, 777, 888], []] want=[[0, 0, 777, 888], [0, 0, 777, 888], []]"
+  },
+  {
+   "id": "M-21",
+   "name": "G6 step input [140001, 140000, 6000, 0, 0] rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M-21",
+   "name": "G6 step input [1, 140000, 6000, 340340000, 0] rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M-21",
+   "name": "G6 step input [1, 150000, 6000, 0, 0] rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M-21",
+   "name": "G6 step input [-1, 140000, 6000, 0, 0] rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M-21",
+   "name": "35 ticks: per tick add/wear/carries = G6 step from the previous carry (fixed D), out ≤ rated, heat/life follow",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-21",
+   "name": "carry unchanged by the level change, T5-01 research, switching off and back",
+   "ok": true,
+   "detail": "got=[true, true, true, true, true] want=[true, true, true, true, true]"
+  },
+  {
+   "id": "M-21",
+   "name": "per segment: produced (or off), Σadd·D + Δcarry_heat = heat·(D/rated)·Σout, same for life, world valid",
+   "ok": true,
+   "detail": "got=[[\"L0\", true, true, true, []], [\"L1\", true, true, true, []], [\"L1 + T5-01\", true, true, true, []], [\"off\", true, true, true, []], [\"L0 + T5-01\", true, true, true, []]] want=[[\"L0\", true, true, true, []], [\"L1\", true, true, true, []], [\"L1 + T5-01\", true, true, true, []], [\"off\", true, true, true, []], [\"L0 + T5-01\", true, true, true, []]]"
+  },
+  {
+   "id": "M-14",
+   "name": "300 worlds × 40 ticks: flows = oracle, conservation, Σ stock = Ch−D, income/RP/t committed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M-14",
+   "name": "random runs cover unconnected / gas / discharge / charge field ticks",
+   "ok": true,
+   "detail": "{ \"ticks\": 12000, \"field_ticks\": 43000, \"unconnected\": 7960, \"gas\": 2424, \"discharge\": 9462, \"charge\": 2683 }"
+  },
+  {
+   "id": "M-15",
+   "name": "100 runs × 100 ticks from the same world: one hash",
+   "ok": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "id": "M-15",
+   "name": "a second compile gives the same rates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M-16",
+   "name": "battery stock above cap: ok=false, errors listed, world untouched",
+   "ok": true,
+   "detail": "[\"device 9 stock 600001 outside [0,600000]\", \"F01 storage bounds / same-tick charge and discharge\", \"F01 charge split part out of [0, cap]\"]"
+  },
+  {
+   "id": "M-16",
+   "name": "battery stock negative: ok=false, errors listed, world untouched",
+   "ok": true,
+   "detail": "[\"device 9 stock -1 outside [0,600000]\", \"F01 negative dis\", \"F01 negative waste\", \"F01 discharge split part out of [0, cap]\"]"
+  },
+  {
+   "id": "M-16",
+   "name": "no phase for t (negative): ok=false, errors listed, world untouched",
+   "ok": true,
+   "detail": "[\"no phase for t=-400\"]"
+  },
+  {
+   "id": "M-16",
+   "name": "check() reports a broken conservation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M-16",
+   "name": "check() reports a split part above its class request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M-16",
+   "name": "review probe: Commands bootstrap, research priority, both balances 2^63-1 (validate=[]): ok=false, 2 errors, world untouched",
+   "ok": true,
+   "detail": "[[], [\"coins_uC 9223372036854775807 + income 900000 above int64\", \"rp_uRP 9223372036854775807 + 600000 above int64\"]]"
+  },
+  {
+   "id": "M-16",
+   "name": "boundary world legal (Commands bootstrap + research command + Commands.build 3 G1 / S1): World.validate",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "M-16",
+   "name": "boundary world: one tick earns coins and RP and charges the battery",
+   "ok": true,
+   "detail": "[[], { \"coins_uC\": 3000000, \"rp_uRP\": 600000 }, 12000]"
+  },
+  {
+   "id": "M-16",
+   "name": "coins_uC = 2^63-1 - 3000000 (valid world): ok, lands exactly on 2^63-1, battery charged, t+1, still valid",
+   "ok": true,
+   "detail": "got=[[], true, \"9223372036854775807\", 12000, 1, []] want=[[], true, \"9223372036854775807\", 12000, 1, []]"
+  },
+  {
+   "id": "M-16",
+   "name": "coins_uC = 2^63-1 - 3000000 + 1 (valid world): ok=false, one error, battery/t/balances untouched",
+   "ok": true,
+   "detail": "[[], [\"coins_uC 9223372036851775808 + income 3000000 above int64\"]]"
+  },
+  {
+   "id": "M-16",
+   "name": "rp_uRP = 2^63-1 - 600000 (valid world): ok, lands exactly on 2^63-1, battery charged, t+1, still valid",
+   "ok": true,
+   "detail": "got=[[], true, \"9223372036854775807\", 12000, 1, []] want=[[], true, \"9223372036854775807\", 12000, 1, []]"
+  },
+  {
+   "id": "M-16",
+   "name": "rp_uRP = 2^63-1 - 600000 + 1 (valid world): ok=false, one error, battery/t/balances untouched",
+   "ok": true,
+   "detail": "[[], [\"rp_uRP 9223372036854175808 + 600000 above int64\"]]"
+  },
+  {
+   "id": "M-16",
+   "name": "coins_uC = \"12a\" at tick start: ok=false, world untouched",
+   "ok": true,
+   "detail": "[\"coins_uC / rp_uRP not canonical int64 (RP >= 0) at tick start\"]"
+  },
+  {
+   "id": "M-16",
+   "name": "coins_uC = \"-0\" at tick start: ok=false, world untouched",
+   "ok": true,
+   "detail": "[\"coins_uC / rp_uRP not canonical int64 (RP >= 0) at tick start\"]"
+  },
+  {
+   "id": "M-16",
+   "name": "rp_uRP = \"-1\" at tick start: ok=false, world untouched",
+   "ok": true,
+   "detail": "[\"coins_uC / rp_uRP not canonical int64 (RP >= 0) at tick start\"]"
+  },
+  {
+   "id": "M-16",
+   "name": "t = 2^53-2: ok, t becomes 2^53-1",
+   "ok": true,
+   "detail": "got=[true, 9007199254740991] want=[true, 9007199254740991]"
+  },
+  {
+   "id": "M-16",
+   "name": "t = 2^53-1: ok=false (t+1 would leave the saved range), world untouched",
+   "ok": true,
+   "detail": "[\"t + 1 above 2^53 - 1\"]"
+  },
+  {
+   "id": "M-17",
+   "name": "dense world (6 fields, 174 devices) 500 steps ok",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "M-17",
+   "name": "dense world mean step ≤ 4 ms (FT-02 §12.2 candidate; economy part only)",
+   "ok": false,
+   "detail": "5257.9 µs/step, bootstrap 356.0 µs/step"
+  }
+ ]
+}
