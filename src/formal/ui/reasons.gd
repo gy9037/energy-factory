@@ -19,6 +19,8 @@ static func text(cat, r: Dictionary) -> String:
 			return "场地未启用"
 		"COINS_SHORT":
 			return "金币不足，还差 %d C" % a
+		"AMOUNT_RANGE":
+			return "交易后的金币余额超出可保存范围，未执行"
 		"STALE":
 			return "设备位置已变化，操作未执行，请重试"
 		"NOT_FOUND":

@@ -1,0 +1,10 @@
+{
+  "mutant": "m3-no-rmax-at-qmax",
+  "file": "src/formal/model/layout.gd",
+  "base_copy": "drivers/under-test-v4/layout.gd",
+  "base_sha256": "280f0211c085e125c9e31fb7cec4dfbf7d44831978e73d0fd8d7c96acdfb4fcc",
+  "mutant_copy": "drivers/mutants/layout-m3-no-rmax-at-qmax.gd",
+  "mutant_sha256": "23a85281898b7bca7295aa8f3ed2a9e92d3598ce64f2d1a40656b1442d1e489d",
+  "old": "if qa > Q_MAX or (qa == Q_MAX and r > R_MAX):",
+  "new": "if qa > Q_MAX:"
+}

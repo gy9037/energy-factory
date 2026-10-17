@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "checks": 63,
+  "failures": 5,
+  "failed": [
+    "A01-fix c = INT64_MAX, refund 37, buy 36 (net -1): AMOUNT_RANGE, no balance",
+    "A01-fix c = INT64_MIN, net 1: short 9223372036856 C (no wrap)",
+    "A01-fix c = INT64_MAX - 5 µC, refund 900719925474099 C: final not representable → AMOUNT_RANGE",
+    "A01-fix c = (Q_MAX - 1) x 10^6 + 999999, net -1: q reaches Q_MAX with r > 775807 → AMOUNT_RANGE",
+    "A01-ref funding: 2186 / 3678 (coins, net) pairs equal the reference"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 1.224
+}

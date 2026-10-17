@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "checks": 63,
+  "failures": 4,
+  "failed": [
+    "A01-fix paid_C 2^53-1, G1 life 600000: 900719925474099 C, no wrap",
+    "A01-fix paid_C 2^53-1, G1 life 599999: floor((2^53-1) x 599999 / 6000000) = 900718424274223 C",
+    "A01-ref refund_C: 3287 / 3550 rows equal the reference, rows unchanged",
+    "A01-load save with G1 paid_C 2^53-1: valid world, encoded + decoded valid, paid_C int, refund 900719925474099"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 1.272
+}

@@ -1,0 +1,10 @@
+{
+  "mutant": "m1-refund-direct-product",
+  "file": "src/formal/model/layout.gd",
+  "base_copy": "drivers/under-test-v4/layout.gd",
+  "base_sha256": "280f0211c085e125c9e31fb7cec4dfbf7d44831978e73d0fd8d7c96acdfb4fcc",
+  "mutant_copy": "drivers/mutants/layout-m1-refund-direct-product.gd",
+  "mutant_sha256": "36883342fcbf278615577b4fdb72a24dce1438533c6ca857cdca17e2cf2e0fc2",
+  "old": "{\"ok\": true, \"C\": (p / dd) * life + ((p % dd) * life) / dd, \"err\": \"\"}",
+  "new": "{\"ok\": true, \"C\": p * life / dd, \"err\": \"\"}"
+}

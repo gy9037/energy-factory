@@ -1,0 +1,10 @@
+{
+  "mutant": "m2-funding-direct-final",
+  "file": "src/formal/model/layout.gd",
+  "base_copy": "drivers/under-test-v4/layout.gd",
+  "base_sha256": "280f0211c085e125c9e31fb7cec4dfbf7d44831978e73d0fd8d7c96acdfb4fcc",
+  "mutant_copy": "drivers/mutants/layout-m2-funding-direct-final.gd",
+  "mutant_sha256": "848e7881aeccf4291383ffc9d7d0f21c2ce7190322a91ea051aa71482637a4e0",
+  "old": "\tvar q := Dec.coins_floor_C(coins_uC)\n",
+  "new": "\tvar f: int = coins_uC - net_C * U\n\tif f < 0:\n\t\tvar s: int = (-f + U - 1) / U\n\t\treturn _funded(false, _r(\"COINS_SHORT\", s), s, null)\n\treturn _funded(true, null, 0, f)\n\tvar q := Dec.coins_floor_C(coins_uC)\n"
+}

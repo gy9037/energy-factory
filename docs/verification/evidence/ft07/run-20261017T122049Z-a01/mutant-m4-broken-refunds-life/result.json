@@ -1,0 +1,387 @@
+{
+ "runner": "tests/formal/ft07_model_runner.gd",
+ "checks": 63,
+ "failures": 6,
+ "elapsed_ms": 347,
+ "engine": "4.7.2-stable (official)",
+ "results": [
+  {
+   "id": "A01-00",
+   "name": "catalog loads",
+   "ok": true,
+   "detail": " "
+  },
+  {
+   "id": "A01-00",
+   "name": "economy compiles from the same content dir",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A01-fix",
+   "name": "G1 L0 full life (600000 ms): 36 C",
+   "ok": true,
+   "detail": "got=true|int:36| want=true|int:36|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "G1 half life (300000 ms): 18 C",
+   "ok": true,
+   "detail": "got=true|int:18| want=true|int:18|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "G1 normal_expired (life field still full): 0 C",
+   "ok": false,
+   "detail": "got=true|int:36| want=true|int:0|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "G1 normal_expired under repair: 0 C (repair fee never refunded)",
+   "ok": false,
+   "detail": "got=true|int:36| want=true|int:0|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "G1 heat_broken (life field still full): 0 C",
+   "ok": false,
+   "detail": "got=true|int:36| want=true|int:0|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "G1 heat_broken under repair: 0 C (repair fee never refunded)",
+   "ok": false,
+   "detail": "got=true|int:36| want=true|int:0|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "G1 L2 with paid_C 360 (upgrade fees not in paid_C): still 36 C",
+   "ok": true,
+   "detail": "got=true|int:36| want=true|int:36|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "healthy G1 switched off (gen_on false), half life: 18 C, same as on",
+   "ok": true,
+   "detail": "got=true|int:18| want=true|int:18|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "S1 (paid 300): 30 C",
+   "ok": true,
+   "detail": "got=true|int:30| want=true|int:30|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "paid_C 2^53-1, G1 life 600000: 900719925474099 C, no wrap",
+   "ok": true,
+   "detail": "got=true|int:900719925474099| want=true|int:900719925474099|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "paid_C 2^53-1, G1 life 599999: floor((2^53-1) x 599999 / 6000000) = 900718424274223 C",
+   "ok": true,
+   "detail": "got=true|int:900718424274223| want=true|int:900718424274223|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "paid_C 2^53 (above the loaded-save bound): refused, not clamped",
+   "ok": true,
+   "detail": "got=false|int:0|paid_C want=false|int:0|paid_C"
+  },
+  {
+   "id": "A01-fix",
+   "name": "refund_C leaves its row unchanged",
+   "ok": true,
+   "detail": "got={\n\"carry_heat\": null,\n\"carry_life\": null,\n\"expired_t\": null,\n\"field\": \"F01\",\n\"gen_on\": true,\n\"heat_mH\": 0,\n\"id\": 1,\n\"kind\": \"G4\",\n\"level\": 0,\n\"life_ms\": 450000,\n\"paid_C\": 1400,\n\"repair\": null,\n\"rot\": 0,\n\"status\": \"ok\",\n\"stock_mE\": null,\n\"x\": 0,\n\"y\": 0\n} want={\n\"carry_heat\": null,\n\"carry_life\": null,\n\"expired_t\": null,\n\"field\": \"F01\",\n\"gen_on\": true,\n\"heat_mH\": 0,\n\"id\": 1,\n\"kind\": \"G4\",\n\"level\": 0,\n\"life_ms\": 450000,\n\"paid_C\": 1400,\n\"repair\": null,\n\"rot\": 0,\n\"status\": \"ok\",\n\"stock_mE\": null,\n\"x\": 0,\n\"y\": 0\n}"
+  },
+  {
+   "id": "A01-fix",
+   "name": "content: largest lmax 2400000 ms; (10 x lmax - 1) x lmax < 57600000000000",
+   "ok": true,
+   "detail": "got=[2400000, true] want=[2400000, true]"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = INT64_MAX, refund 36, buy 50 (net 14): allowed, 9223372036840775807 µC",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:9223372036840775807 want=true|null|int:0|int:9223372036840775807"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = INT64_MAX, refund 36, buy 36 (net 0): INT64_MAX",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:9223372036854775807 want=true|null|int:0|int:9223372036854775807"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = INT64_MAX, refund 37, buy 36 (net -1): AMOUNT_RANGE, no balance",
+   "ok": true,
+   "detail": "got=false|AMOUNT_RANGE|int:0|null want=false|AMOUNT_RANGE|int:0|null"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = INT64_MIN, refund 9223372036855, buy 0: allowed, 224192 µC",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:224192 want=true|null|int:0|int:224192"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = INT64_MIN, refund 9223372036854, buy 0: short 1 C",
+   "ok": true,
+   "detail": "got=false|COINS_SHORT:1|int:1|null want=false|COINS_SHORT:1|int:1|null"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = INT64_MIN, net 1: short 9223372036856 C (no wrap)",
+   "ok": true,
+   "detail": "got=false|COINS_SHORT:9223372036856|int:9223372036856|null want=false|COINS_SHORT:9223372036856|int:9223372036856|null"
+  },
+  {
+   "id": "A01-fix",
+   "name": "coins 20 C, refund 36, buy 50: 6 C left",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:6000000 want=true|null|int:0|int:6000000"
+  },
+  {
+   "id": "A01-fix",
+   "name": "coins 10 C, refund 36, buy 50: COINS_SHORT 4",
+   "ok": true,
+   "detail": "got=false|COINS_SHORT:4|int:4|null want=false|COINS_SHORT:4|int:4|null"
+  },
+  {
+   "id": "A01-fix",
+   "name": "coins 13.5 C, net 14: under 1 C missing counts as 1",
+   "ok": true,
+   "detail": "got=false|COINS_SHORT:1|int:1|null want=false|COINS_SHORT:1|int:1|null"
+  },
+  {
+   "id": "A01-fix",
+   "name": "coins 14 C, net 14: exactly 0 left",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:0 want=true|null|int:0|int:0"
+  },
+  {
+   "id": "A01-fix",
+   "name": "coins 14.000001 C, net 14: 1 µC left",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:1 want=true|null|int:0|int:1"
+  },
+  {
+   "id": "A01-fix",
+   "name": "coins -0.5 C, net -1 (income): 0.5 C",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:500000 want=true|null|int:0|int:500000"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = INT64_MAX - 5 µC, refund 900719925474099 C: final not representable → AMOUNT_RANGE",
+   "ok": true,
+   "detail": "got=false|AMOUNT_RANGE|int:0|null want=false|AMOUNT_RANGE|int:0|null"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = (Q_MAX - 1) x 10^6 + 999999, net -1: q reaches Q_MAX with r > 775807 → AMOUNT_RANGE",
+   "ok": true,
+   "detail": "got=false|AMOUNT_RANGE|int:0|null want=false|AMOUNT_RANGE|int:0|null"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = (Q_MAX - 1) x 10^6 + 775807, net -1: exactly INT64_MAX",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:9223372036854775807 want=true|null|int:0|int:9223372036854775807"
+  },
+  {
+   "id": "A01-fix",
+   "name": "several sales: R = 36 + 18 + 30 + 0 = 84; zero coins, buy 0 → 84 C",
+   "ok": false,
+   "detail": "got=[\"true|int:120\", \"true|null|int:0|int:120000000\"] want=[\"true|int:84\", \"true|null|int:0|int:84000000\"]"
+  },
+  {
+   "id": "A01-fix",
+   "name": "zero refund (no row sold): R = 0; coins 50 C, buy 50 → 0 left",
+   "ok": true,
+   "detail": "got=[\"true|int:0\", \"true|null|int:0|int:0\"] want=[\"true|int:0\", \"true|null|int:0|int:0\"]"
+  },
+  {
+   "id": "A01-fix",
+   "name": "§4.2 bounds: 936 x 900719925474099 = 843073850243756664, 936 x 6800 = 6364800, both checked sums",
+   "ok": true,
+   "detail": "got=[\"true|int:843073850243756664\", \"true|int:6364800\"] want=[\"true|int:843073850243756664\", \"true|int:6364800\"]"
+  },
+  {
+   "id": "A01-fix",
+   "name": "checked sum refuses INT64_MAX + 1, a negative item and a float item (never wraps)",
+   "ok": true,
+   "detail": "got=[\"false|int:0\", \"false|int:0\", \"false|int:0\", \"true|int:9223372036854775807\"] want=[\"false|int:0\", \"false|int:0\", \"false|int:0\", \"true|int:9223372036854775807\"]"
+  },
+  {
+   "id": "A01-fix",
+   "name": "receipt net_C as canonical decimal strings (§4.2): 14, -36, -843073850243756664 round-trip",
+   "ok": true,
+   "detail": "got=[\"14\", \"-36\", \"-843073850243756664\", -843073850243756664] want=[\"14\", \"-36\", \"-843073850243756664\", -843073850243756664]"
+  },
+  {
+   "id": "A01-fix",
+   "name": "reasons: AMOUNT_RANGE has its own Chinese text (not the code fallback)",
+   "ok": true,
+   "detail": "交易后的金币余额超出可保存范围，未执行"
+  },
+  {
+   "id": "A01-fix",
+   "name": "reasons: COINS_SHORT shows a 13-digit shortfall exactly",
+   "ok": true,
+   "detail": "金币不足，还差 9223372036856 C"
+  },
+  {
+   "id": "A01-ref",
+   "name": "reference case file given (--cases)",
+   "ok": true,
+   "detail": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft07/run-20261017T122049Z-a01/a01-cases-v1.json"
+  },
+  {
+   "id": "A01-ref",
+   "name": "reference case file parses",
+   "ok": true,
+   "detail": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft07/run-20261017T122049Z-a01/a01-cases-v1.json"
+  },
+  {
+   "id": "A01-ref",
+   "name": "reference read the same roles / lives as the catalog (22 kinds)",
+   "ok": true,
+   "detail": "got=[[], true] want=[[], true]"
+  },
+  {
+   "id": "A01-ref",
+   "name": "refund_C: 2328 / 3550 rows equal the reference, rows unchanged",
+   "ok": false,
+   "detail": "got=[[[\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"10\" }, \"status\": { \"s\": \"normal_expired\" }, \"life_ms\": { \"i\": \"600000\" } }, \"true|int:1|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"10\" }, \"status\": { \"s\": \"heat_broken\" }, \"life_ms\": { \"i\": \"600000\" } }, \"true|int:1|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"11\" }, \"status\": { \"s\": \"normal_expired\" }, \"life_ms\": { \"i\": \"599999\" } }, \"true|int:1|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"11\" }, \"status\": { \"s\": \"heat_broken\" }, \"life_ms\": { \"i\": \"599999\" } }, \"true|int:1|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"11\" }, \"status\": { \"s\": \"normal_expired\" }, \"life_ms\": { \"i\": \"600000\" } }, \"true|int:1|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"11\" }, \"status\": { \"s\": \"heat_broken\" }, \"life_ms\": { \"i\": \"600000\" } }, \"true|int:1|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"360\" }, \"status\": { \"s\": \"normal_expired\" }, \"life_ms\": { \"i\": \"200000\" } }, \"true|int:12|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"360\" }, \"status\": { \"s\": \"heat_broken\" }, \"life_ms\": { \"i\": \"200000\" } }, \"true|int:12|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"360\" }, \"status\": { \"s\": \"normal_expired\" }, \"life_ms\": { \"i\": \"300000\" } }, \"true|int:18|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"360\" }, \"status\": { \"s\": \"heat_broken\" }, \"life_ms\": { \"i\": \"300000\" } }, \"true|int:18|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"360\" }, \"status\": { \"s\": \"normal_expired\" }, \"life_ms\": { \"i\": \"599999\" } }, \"true|int:35|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"360\" }, \"status\": { \"s\": \"heat_broken\" }, \"life_ms\": { \"i\": \"599999\" } }, \"true|int:35|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"360\" }, \"status\": { \"s\": \"normal_expired\" }, \"life_ms\": { \"i\": \"600000\" } }, \"true|int:36|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"360\" }, \"status\": { \"s\": \"heat_broken\" }, \"life_ms\": { \"i\": \"600000\" } }, \"true|int:36|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"2520\" }, \"status\": { \"s\": \"normal_expired\" }, \"life_ms\": { \"i\": \"200000\" } }, \"true|int:84|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"2520\" }, \"status\": { \"s\": \"heat_broken\" }, \"life_ms\": { \"i\": \"200000\" } }, \"true|int:84|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"2520\" }, \"status\": { \"s\": \"normal_expired\" }, \"life_ms\": { \"i\": \"300000\" } }, \"true|int:126|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"2520\" }, \"status\": { \"s\": \"heat_broken\" }, \"life_ms\": { \"i\": \"300000\" } }, \"true|int:126|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"2520\" }, \"status\": { \"s\": \"normal_expired\" }, \"life_ms\": { \"i\": \"599999\" } }, \"true|int:251|\", \"true|int:0|\"], [\"g-edge\", { \"kind\": { \"s\": \"G1\" }, \"paid_C\": { \"i\": \"2520\" }, \"status\": { \"s\": \"heat_broken\" }, \"life_ms\": { \"i\": \"599999\" } }, \"true|int:251|\", \"true|int:0|\"]], 3550] want=[[], 3550]"
+  },
+  {
+   "id": "A01-ref",
+   "name": "funding: 3678 / 3678 (coins, net) pairs equal the reference",
+   "ok": true,
+   "detail": "got=[[], 3678] want=[[], 3678]"
+  },
+  {
+   "id": "A01-ref",
+   "name": "sum_C: 212 / 212 lists equal the reference, lists unchanged",
+   "ok": true,
+   "detail": "got=[[], 212] want=[[], 212]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "bootstrap G1 #1 (Commands.build): kind, paid_C, life, status, refund 36",
+   "ok": true,
+   "detail": "got=[\"G1\", 360, 600000, \"ok\", \"true|int:36|\"] want=[\"G1\", 360, 600000, \"ok\", \"true|int:36|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "bootstrap non-generators refund floor(paid_C / 10)",
+   "ok": true,
+   "detail": "got=[[\"C1\", 50, 5], [\"N1\", 120, 12], [\"N2\", 80, 8], [\"N3\", 120, 12], [\"N4\", 80, 8], [\"U1\", 70, 7], [\"R1\", 140, 14]] want=[[\"C1\", 50, 5], [\"N1\", 120, 12], [\"N2\", 80, 8], [\"N3\", 120, 12], [\"N4\", 80, 8], [\"U1\", 70, 7], [\"R1\", 140, 14]]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G1 natural wear, 600 ticks to expiry: refund = floor(360 x life / 6000000) on every tick while ok",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G1 reached 300000 ms by ticks: 18 C",
+   "ok": true,
+   "detail": "got=true|int:18| want=true|int:18|"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G1 paused at 450000 ms (Commands.set_gen_on false): 27 C, and still 27 C with life kept after 20 ticks",
+   "ok": true,
+   "detail": "got=[true, \"true|int:27|\", \"true|int:27|\", 450000, false, \"ok\"] want=[true, \"true|int:27|\", \"true|int:27|\", 450000, false, \"ok\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G1 expired by ticks: normal_expired, life 0, paid_C 360, refund 0",
+   "ok": true,
+   "detail": "got=[\"normal_expired\", 0, 360, \"true|int:0|\"] want=[\"normal_expired\", 0, 360, \"true|int:0|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "normal repair started (Commands.repair): still normal_expired, under repair, refund 0",
+   "ok": true,
+   "detail": "got=[true, \"normal_expired\", true, \"true|int:0|\"] want=[true, \"normal_expired\", true, \"true|int:0|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "repair finished by ticks: ok, paid_C 360 (repair fee not added), refund = floor(360 x life / 6000000)",
+   "ok": true,
+   "detail": "got=[\"ok\", 360, \"true|int:35|\"] want=[\"ok\", 360, \"true|int:35|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G1 upgraded L0→L1 (T1-01 researched, Commands.upgrade): 288 C charged, paid_C 360, refund 36",
+   "ok": true,
+   "detail": "got=[true, 1, 288000000, 360, \"true|int:36|\"] want=[true, 1, 288000000, 360, \"true|int:36|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "upgraded G1 after 300 ticks: refund = floor(360 x life / 6000000), level not counted",
+   "ok": true,
+   "detail": "got=[\"ok\", 1, \"true|int:18|\"] want=[\"ok\", 1, \"true|int:18|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G4 #9 built uncooled (Commands.build on the T2 path): paid 1400, life 900000, no adjacent cooler, refund 140",
+   "ok": true,
+   "detail": "got=[\"G4\", 1400, 900000, [], \"true|int:140|\"] want=[\"G4\", 1400, 900000, [], \"true|int:140|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G4 overheating by ticks (93): refund = floor(1400 x life / 9000000) on every tick while ok",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G4 heat_broken by ticks: life 0, refund 0",
+   "ok": true,
+   "detail": "got=[\"heat_broken\", 0, \"true|int:0|\"] want=[\"heat_broken\", 0, \"true|int:0|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "thermal repair started: still heat_broken, repair kind thermal, refund 0",
+   "ok": true,
+   "detail": "got=[true, \"heat_broken\", \"thermal\", \"true|int:0|\"] want=[true, \"heat_broken\", \"thermal\", \"true|int:0|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "S1 built after 3 more G1 (Commands.build): paid 300, refund 30; charged by 30 ticks (stock 360000 mE > 0), still 30",
+   "ok": true,
+   "detail": "got=[[true, true, true, true], \"S1\", 300, \"true|int:30|\", true, \"true|int:30|\"] want=[[true, true, true, true], \"S1\", 300, \"true|int:30|\", true, \"true|int:30|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "constructed: S1 at L2 with a full 600000 mE stock still refunds floor(300 / 10) = 30 (stock and level not counted)",
+   "ok": true,
+   "detail": "got=true|int:30| want=true|int:30|"
+  },
+  {
+   "id": "A01-load",
+   "name": "save with G1 paid_C 2^53-1: valid world, encoded + decoded valid, paid_C int, refund 900719925474099",
+   "ok": true,
+   "detail": "got=[[], \"valid\", 2, \"true|int:900719925474099|\"] want=[[], \"valid\", 2, \"true|int:900719925474099|\"]"
+  },
+  {
+   "id": "A01-load",
+   "name": "paid_C 2^53: the save is refused at load (invalid), refund_C refuses the row (not clamped)",
+   "ok": true,
+   "detail": "got=[\"invalid\", \"false|int:0|paid_C\"] want=[\"invalid\", \"false|int:0|paid_C\"]"
+  },
+  {
+   "id": "A01-load",
+   "name": "save with G1 life 1 ms: decoded valid, refund floor(360 / 6000000) = 0, ok",
+   "ok": true,
+   "detail": "got=[\"valid\", \"true|int:0|\"] want=[\"valid\", \"true|int:0|\"]"
+  }
+ ]
+}
