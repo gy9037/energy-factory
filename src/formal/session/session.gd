@@ -7,6 +7,8 @@ extends RefCounted
 ## States (FT-02 §10.3): boot | error | blocked | readonly | recovering | ready (= ONLINE) | bankrupt
 ## | halted. Manual repair / cancel / generator switch and the manual new round (§10.6) are here;
 ## auto-maintenance, first aid and bankruptcy detection are FT-05 (not here).
+## Layout transactions (FT-07 checklist v0.2 §6, §7.2 I/L, §8): layout_quote / layout_issue_nonce /
+## layout_drop_nonce / layout_apply; the receipts are the trusted layout_txn_log (L) of the published world.
 
 signal changed
 
@@ -20,8 +22,11 @@ const Tick = preload("res://src/formal/model/tick.gd")
 const OperatingStep = preload("res://src/formal/model/operating_step.gd")
 const Tech = preload("res://src/formal/model/tech.gd")
 const Dec = preload("res://src/formal/model/dec.gd")
+const Layout = preload("res://src/formal/model/layout.gd")
 
 const BATCH := 3600
+## §8: random draws per issued nonce before NONCE_GENERATION_FAILED.
+const NONCE_TRIES := 16
 const SAVE_EVERY := 15
 const TICK_US := 1000000
 ## Recovery triggers (FT-02 §10.3; thresholds are U-15 candidates for FT-11).
@@ -73,12 +78,26 @@ var _batch: Dictionary = {}
 var _batch_stop := 0
 var _batch_rep := {}
 var operating = OperatingStep.new()
+## I (§7.2): at most one issued, not yet ended layout confirmation, nonce -> {field, quote_key,
+## intent_hash, intent}; intent is the session's own deep copy of the normalised intent.
+var layout_issued: Dictionary = {}
+## The layout transaction frozen with `pending` by a failed save (HALTED): {nonce, field, quote_key,
+## receipt}; {} otherwise. Cleared when that candidate is committed or a world is loaded again.
+var layout_pending: Dictionary = {}
+## true once this start() holds a world that was loaded and validated, or committed: only then is its
+## layout_txn_log a trusted L for receipts (§6.1 row 0).
+var _trusted := false
+## 16 random bytes per call (§8). Tests replace it; never a timestamp fallback.
+var nonce_bytes: Callable = func(): return Crypto.new().generate_random_bytes(16)
 
 
 func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -> void:
 	operating = OperatingStep.new()
 	pending = {}
 	pending_new_round = false
+	layout_issued = {}
+	layout_pending = {}
+	_trusted = false
 	_batch = {}
 	resume_hint = false
 	report_new = false
@@ -127,6 +146,7 @@ func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -
 			_resume("新档已创建")
 		"loaded", "recovered":
 			world = o["world"]
+			_trusted = true
 			last_saved_seq = world["seq"]
 			ckpt_t = world["t"]
 			if o["readonly"]:
@@ -142,9 +162,13 @@ func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -
 			_to("blocked", "存档全部无效，原文件全部保留")
 
 
+## READ_ONLY and BANKRUPT end every uncommitted confirmation (§7.2); neither state has a pending save.
 func _to(s: String, msg: String) -> void:
 	state = s
 	message = msg
+	if s == "readonly" or s == "bankrupt":
+		layout_issued = {}
+		layout_pending = {}
 	changed.emit()
 
 
@@ -211,20 +235,150 @@ func submit(cmd: String, a: Array) -> Dictionary:
 	return {"ok": true, "reasons": []}
 
 
+## §8 read-only preview of items on field against the published world, in any state with a trusted
+## world. Nothing is kept or written; the quote is Layout.quote's (new containers, never the caller's).
+func layout_quote(field, items) -> Dictionary:
+	if not _trusted:
+		return Layout._rejected(field, [_r("NO_TRUSTED_WORLD")])
+	return Layout.quote(cat, eco, world, {"field": field, "items": items})
+
+
+## §8: the player confirmed the summary whose key was shown_qk. Only ONLINE, with no other open
+## confirmation (a pending save is HALTED, so it is refused by state). items are normalised again on the
+## published world; another key now is NEEDS_RECONFIRM with the new preview and nothing issued. Else a
+## fresh nonce enters I with the session's own deep copy of the normalised intent; the caller's arrays
+## are never kept. Returns {ok, reasons, nonce, quote}.
+func layout_issue_nonce(field, items, shown_qk) -> Dictionary:
+	if not _trusted:
+		return _issue_res([_r("NO_TRUSTED_WORLD")], null, null)
+	if not World.is_hex(shown_qk, 64):
+		return _issue_res([_r("BAD_QUOTE_KEY")], null, null)
+	if state != "ready":
+		return _issue_res([_refusal()], null, null)
+	if not layout_issued.is_empty():
+		return _issue_res([_r("CONFIRM_OPEN")], null, null)
+	var q := Layout.quote(cat, eco, world, {"field": field, "items": items})
+	if not q["ok"]:
+		return _issue_res(q["reasons"].duplicate(true), null, q)
+	if q["quote_key"] != shown_qk:
+		return _issue_res([_r("NEEDS_RECONFIRM")], null, q)
+	var n := _new_nonce()
+	if n == "":
+		return _issue_res([_r("NONCE_GENERATION_FAILED")], null, q)
+	layout_issued[n] = {"field": q["field"], "quote_key": q["quote_key"], "intent_hash": q["intent_hash"],
+		"intent": {"field": q["field"], "items": q["items"].duplicate(true)}}
+	return _issue_res([], n, q)
+
+
+static func _issue_res(reasons: Array, n, q) -> Dictionary:
+	return {"ok": reasons.is_empty(), "reasons": reasons, "nonce": n, "quote": q}
+
+
+## 16 bytes from nonce_bytes as 32 lowercase hex, drawn again while the value is in L (at most
+## NONCE_TRIES draws). "" when the source fails (not exactly 16 bytes) or every draw collides.
+func _new_nonce() -> String:
+	var used := {}
+	for e in world["layout_txn_log"]:
+		used[e["nonce"]] = true
+	for i in NONCE_TRIES:
+		var b = nonce_bytes.call()
+		if typeof(b) != TYPE_PACKED_BYTE_ARRAY or b.size() != 16:
+			return ""
+		var n: String = b.hex_encode()
+		if not used.has(n):
+			return n
+	return ""
+
+
+## §6.2 cancel / edit / close of an open confirmation: n leaves I (memory only, any state). The
+## transaction frozen by a failed save is not cancelled (PENDING_TXN); n not in I is NONCE_UNKNOWN.
+func layout_drop_nonce(n) -> Dictionary:
+	if not layout_pending.is_empty() and layout_pending["nonce"] == n:
+		return {"ok": false, "reasons": [_r("PENDING_TXN")]}
+	if not layout_issued.has(n):
+		return {"ok": false, "reasons": [_r("NONCE_UNKNOWN")]}
+	layout_issued.erase(n)
+	return {"ok": true, "reasons": []}
+
+
+## §6.1, in this fixed order:
+## 0 no trusted world: NO_TRUSTED_WORLD. 1 UNKNOWN_FIELD / BAD_NONCE / BAD_QUOTE_KEY (all listed).
+## 2 n in L: same field and key -> the original receipt with replayed = true, in any loaded state, nothing
+##   quoted, run or written; else NONCE_CONFLICT. 3 n in I issued for another field / key:
+##   NONCE_CONFLICT, I kept. 4 not ONLINE: the state refusal. 5 n in neither: NONCE_UNKNOWN.
+## 6–9 Layout.apply of the intent copy in I on the published world (a full tick boundary):
+##   NEEDS_RECONFIRM ends I (quote = the new preview); the other refusals keep I and the world (COINS_SHORT
+##   may pass later on the actual refunds); INVARIANT is a model fault. A valid candidate is committed
+##   like a command; a failed save freezes it with n and its receipt (HALTED, layout_pending) for
+##   retry(), and I stays until that commit or a new load.
+## Returns {ok, reasons, receipt, replayed, quote}; receipt is a copy, set only on success or replay.
+func layout_apply(field, n, qk) -> Dictionary:
+	if not _trusted:
+		return _txn([_r("NO_TRUSTED_WORLD")])
+	var bad: Array = []
+	if typeof(field) != TYPE_STRING or not cat.fields.has(field):
+		bad.append(_r("UNKNOWN_FIELD", field))
+	if not World.is_hex(n, 32):
+		bad.append(_r("BAD_NONCE"))
+	if not World.is_hex(qk, 64):
+		bad.append(_r("BAD_QUOTE_KEY"))
+	if not bad.is_empty():
+		return _txn(bad)
+	for e in world["layout_txn_log"]:
+		if e["nonce"] == n:
+			if e["field"] == field and e["quote_key"] == qk:
+				return {"ok": true, "reasons": [], "receipt": e.duplicate(true), "replayed": true, "quote": null}
+			return _txn([_r("NONCE_CONFLICT", n)])
+	var it = layout_issued.get(n)
+	if it != null and (it["field"] != field or it["quote_key"] != qk):
+		return _txn([_r("NONCE_CONFLICT", n)])
+	if state != "ready":
+		return _txn([_refusal()])
+	if it == null:
+		return _txn([_r("NONCE_UNKNOWN")])
+	var r := Layout.apply(cat, eco, world, it["intent"], n, qk)
+	if not r["ok"]:
+		var codes: Array = r["reasons"].map(func(x): return x["code"])
+		if "NEEDS_RECONFIRM" in codes:
+			layout_issued.erase(n)
+		elif "INVARIANT" in codes:
+			_fault("内部校验失败：" + str(r["reasons"][codes.find("INVARIANT")]["arg"]))
+		return _txn(r["reasons"], r["quote"])
+	layout_pending = {"nonce": n, "field": field, "quote_key": qk, "receipt": r["receipt"].duplicate(true)}
+	var c := _save(r["world"])
+	if not c["ok"]:
+		return _txn([_r("SAVE_FAILED", c["error"])], r["quote"])
+	if state == "ready":
+		_to("ready", "布局已应用，已保存（第 %d 代）" % c["seq"])
+	return {"ok": true, "reasons": [], "receipt": r["receipt"].duplicate(true), "replayed": false, "quote": r["quote"]}
+
+
+static func _txn(reasons: Array, q = null) -> Dictionary:
+	return {"ok": false, "reasons": reasons, "receipt": null, "replayed": false, "quote": q}
+
+
 ## A model fault (invariant or tick assertion): nothing is published or saved, nothing to retry.
 func _fault(msg: String) -> void:
 	pending = {}
 	pending_new_round = false
+	layout_issued = {}
+	layout_pending = {}
 	_batch = {}
 	_saving_step = {}
 	_batch_step = {}
 	_to("halted", msg)
 
 
+## A committed world becomes memory. Every issued confirmation whose nonce is now in L has ended (§7.2),
+## and a frozen layout transaction is the candidate just committed.
 func _published(c: Dictionary) -> void:
 	pending = {}
 	pending_new_round = false
 	world = c["world"]
+	_trusted = true
+	layout_pending = {}
+	for e in world["layout_txn_log"]:
+		layout_issued.erase(e["nonce"])
 	last_saved_seq = c["seq"]
 	ckpt_t = world["t"]
 	last_step = _saving_step.duplicate(true) if _saving_step.get("t", -2) + 1 == world["t"] else {}
@@ -288,6 +442,7 @@ func retry() -> Dictionary:
 		return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}
 	if nr:
 		operating.forecast_cache.clear()
+		layout_issued = {}
 	if state != "readonly":
 		_resume(("新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [world["round_index"], c["seq"]]) if nr \
 			else ("重试成功，已保存（第 %d 代）" % c["seq"]))
@@ -315,6 +470,7 @@ func new_round() -> Dictionary:
 		pending_new_round = not pending.is_empty()
 		return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}
 	operating.forecast_cache.clear()
+	layout_issued = {}
 	if state != "readonly":
 		_resume("新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [world["round_index"], c["seq"]])
 	return {"ok": true, "reasons": []}

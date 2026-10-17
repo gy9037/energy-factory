@@ -1,0 +1,11 @@
+{
+  "mutant": "s8-replay-ignores-qk",
+  "file": "src/formal/session/session.gd",
+  "runner": "ft07s",
+  "base_copy": "drivers/under-test-v1/session.gd",
+  "base_sha256": "fc3978969589115ea0e0cceadecc8c9a6da7f0e2c6b200ec20a7f1174efd951b",
+  "mutant_copy": "drivers/mutants/session-s8-replay-ignores-qk.gd",
+  "mutant_sha256": "570213d4e8b8d74e9c1e32e8c5cba9d17602dbe93582971d3a7bf3a96df5ea12",
+  "old": "if e[\"field\"] == field and e[\"quote_key\"] == qk:",
+  "new": "if e[\"field\"] == field:"
+}

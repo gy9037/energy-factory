@@ -1,0 +1,11 @@
+{
+  "mutant": "s3-refusal-drops-I",
+  "file": "src/formal/session/session.gd",
+  "runner": "ft07s",
+  "base_copy": "drivers/under-test-v1/session.gd",
+  "base_sha256": "fc3978969589115ea0e0cceadecc8c9a6da7f0e2c6b200ec20a7f1174efd951b",
+  "mutant_copy": "drivers/mutants/session-s3-refusal-drops-I.gd",
+  "mutant_sha256": "f161b0f2ea7a605013999f026b566d86879030a41ea0a890cd77f34217daeb06",
+  "old": "\t\tif \"NEEDS_RECONFIRM\" in codes:\n\t\t\tlayout_issued.erase(n)\n",
+  "new": "\t\tlayout_issued.erase(n)\n\t\tif \"NEEDS_RECONFIRM\" in codes:\n\t\t\tpass\n"
+}

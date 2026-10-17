@@ -1,0 +1,11 @@
+{
+  "mutant": "s7-state-before-L",
+  "file": "src/formal/session/session.gd",
+  "runner": "ft07s",
+  "base_copy": "drivers/under-test-v1/session.gd",
+  "base_sha256": "fc3978969589115ea0e0cceadecc8c9a6da7f0e2c6b200ec20a7f1174efd951b",
+  "mutant_copy": "drivers/mutants/session-s7-state-before-L.gd",
+  "mutant_sha256": "7edd5fe4e4068037404d5c621322d5376840f37deb5fd07311394f2538761e52",
+  "old": "\tif not bad.is_empty():\n\t\treturn _txn(bad)\n\tfor e in world[\"layout_txn_log\"]:\n",
+  "new": "\tif not bad.is_empty():\n\t\treturn _txn(bad)\n\tif state != \"ready\":\n\t\treturn _txn([_refusal()])\n\tfor e in world[\"layout_txn_log\"]:\n"
+}

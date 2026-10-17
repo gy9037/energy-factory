@@ -1,0 +1,11 @@
+{
+  "mutant": "s9-issued-mismatch",
+  "file": "src/formal/session/session.gd",
+  "runner": "ft07s",
+  "base_copy": "drivers/under-test-v1/session.gd",
+  "base_sha256": "fc3978969589115ea0e0cceadecc8c9a6da7f0e2c6b200ec20a7f1174efd951b",
+  "mutant_copy": "drivers/mutants/session-s9-issued-mismatch.gd",
+  "mutant_sha256": "dac14b213f4e60a77da4117c9c01e4461d79b5888e6a7f479d2677c0fd4c97bf",
+  "old": "\tif it != null and (it[\"field\"] != field or it[\"quote_key\"] != qk):\n\t\treturn _txn([_r(\"NONCE_CONFLICT\", n)])\n",
+  "new": ""
+}

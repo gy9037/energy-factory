@@ -1,0 +1,11 @@
+{
+  "mutant": "w5-ids-per-list",
+  "file": "src/formal/model/world.gd",
+  "runner": "ft07s",
+  "base_copy": "drivers/under-test-v1/world.gd",
+  "base_sha256": "232e66e284a0340f931f6c54e52181a535d940f7d85054f42218d6487718b87b",
+  "mutant_copy": "drivers/mutants/world-w5-ids-per-list.gd",
+  "mutant_sha256": "73d13a15773d3bb4a9c3bdc62fd6978c6dbe24f6bf6d86a0c827031caa56dbee",
+  "old": "\t\tvar ids := {}\n\t\tfor k in [\"sold\", \"moved\", \"bought\"]:\n",
+  "new": "\t\tfor k in [\"sold\", \"moved\", \"bought\"]:\n\t\t\tvar ids := {}\n"
+}

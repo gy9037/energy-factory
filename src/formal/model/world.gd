@@ -25,6 +25,11 @@ const REPORT_KEYS := ["bankrupt", "coins_uC", "credit_ms", "dropped_ticks", "fir
 	"job", "repairs", "rp_uRP", "ticks", "trunc_ms"]
 const MONEY_KEYS := ["rep_coins_uC", "rep_rp_uRP", "coins_uC", "rp_uRP"]
 const MONEY_ABS := 4611686018427387904  # 2^62
+## FT-07 §7.2 (FT02-FT07-TXN-0.2) layout_txn_log entry: version, key sets and window (FIFO 32).
+const TXN_V := "layout-txn-1"
+const TXN_LOG_MAX := 32
+const TXN_KEYS := ["field", "nonce", "quote_key", "result", "t", "v"]
+const TXN_RESULT_KEYS := ["bought", "moved", "net_C", "ok", "sold"]
 
 
 static func new_world(cat, wall_ms: int) -> Dictionary:
@@ -178,6 +183,7 @@ static func validate(cat, w: Dictionary) -> Array:
 		bad.append("researched type")
 		return bad
 	bad.append_array(catchup_problems(cat, w))
+	bad.append_array(txn_log_problems(cat, w))
 	var seen_r := {}
 	for r in w["researched"]:
 		if not cat.nodes.has(r) or seen_r.has(r):
@@ -324,6 +330,76 @@ static func catchup_problems(cat, w: Dictionary) -> Array:
 		if lr["dropped_ticks"] > 0 and lr["bankrupt"] != 1:
 			p.append("last_report dropped_ticks without bankrupt")
 	return p
+
+
+## FT-07 §7.2 load / commit rules for layout_txn_log (IR-05): an Array of at most TXN_LOG_MAX entries
+## {v: "layout-txn-1", nonce, field, quote_key, t, result: {ok: true, net_C, sold, moved, bought}}, each
+## exactly these keys. nonce is 32 and quote_key 64 lowercase hex, the nonce unique in the log; field is
+## a known field id; t an int with 0 <= t <= w.t; net_C a canonical signed decimal string in int64 C;
+## sold / moved / bought Arrays of ints in [1, 2^53-1], no id twice in one entry (within or across
+## the three). Ids need not be current devices nor unique across entries; the old [] is valid. An
+## unknown v or any other shape is a problem: the log is never dropped, trimmed or reset here.
+## Expects w.t already checked. Returns every violated rule.
+static func txn_log_problems(cat, w: Dictionary) -> Array:
+	var txl = w.get("layout_txn_log")
+	if typeof(txl) != TYPE_ARRAY:
+		return ["txn_log type"]
+	var p: Array = []
+	if txl.size() > TXN_LOG_MAX:
+		p.append("txn_log size %d > %d" % [txl.size(), TXN_LOG_MAX])
+	var seen := {}
+	for i in txl.size():
+		var e = txl[i]
+		var at := "txn_log[%d]" % i
+		if typeof(e) != TYPE_DICTIONARY or _sorted_keys(e) != TXN_KEYS:
+			p.append(at + " keys")
+			continue
+		if typeof(e["v"]) != TYPE_STRING or e["v"] != TXN_V:
+			p.append(at + " v")
+			continue
+		if not is_hex(e["nonce"], 32):
+			p.append(at + " nonce")
+		elif seen.has(e["nonce"]):
+			p.append(at + " nonce repeated")
+		else:
+			seen[e["nonce"]] = true
+		if not is_hex(e["quote_key"], 64):
+			p.append(at + " quote_key")
+		if typeof(e["field"]) != TYPE_STRING or not cat.fields.has(e["field"]):
+			p.append(at + " field")
+		if not _int_in(e["t"], 0, w["t"]):
+			p.append(at + " t")
+		var r = e["result"]
+		if typeof(r) != TYPE_DICTIONARY or _sorted_keys(r) != TXN_RESULT_KEYS:
+			p.append(at + " result keys")
+			continue
+		if typeof(r["ok"]) != TYPE_BOOL or not r["ok"]:
+			p.append(at + " result ok")
+		if not Dec.parse(r["net_C"])["ok"]:
+			p.append(at + " net_C")
+		var ids := {}
+		for k in ["sold", "moved", "bought"]:
+			if typeof(r[k]) != TYPE_ARRAY:
+				p.append("%s %s type" % [at, k])
+				continue
+			for id in r[k]:
+				if not _int_in(id, 1, Dec.MAX_JSON_INT):
+					p.append("%s %s id" % [at, k])
+				elif ids.has(id):
+					p.append("%s %s id %d repeated" % [at, k, id])
+				else:
+					ids[id] = true
+	return p
+
+
+## v is a String of exactly n lowercase hex digits.
+static func is_hex(v, n: int) -> bool:
+	if typeof(v) != TYPE_STRING or v.length() != n:
+		return false
+	for ch in v:
+		if not (ch in "0123456789abcdef"):
+			return false
+	return true
 
 
 static func _validate_device(cat, w: Dictionary, d) -> String:

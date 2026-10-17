@@ -1,0 +1,11 @@
+{
+  "mutant": "s10-pending-cancellable",
+  "file": "src/formal/session/session.gd",
+  "runner": "ft07s",
+  "base_copy": "drivers/under-test-v1/session.gd",
+  "base_sha256": "fc3978969589115ea0e0cceadecc8c9a6da7f0e2c6b200ec20a7f1174efd951b",
+  "mutant_copy": "drivers/mutants/session-s10-pending-cancellable.gd",
+  "mutant_sha256": "eea92da9999c7f1ed0a959685a33dce5b0eeea9351ec17c3071aaad59582e8e9",
+  "old": "\tif not layout_pending.is_empty() and layout_pending[\"nonce\"] == n:\n\t\treturn {\"ok\": false, \"reasons\": [_r(\"PENDING_TXN\")]}\n",
+  "new": ""
+}

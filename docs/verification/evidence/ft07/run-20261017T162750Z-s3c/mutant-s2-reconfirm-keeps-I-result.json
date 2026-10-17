@@ -1,0 +1,29 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 266,
+  "failures": 11,
+  "failed": [
+    "C01 reconfirm apply after the field changed: NEEDS_RECONFIRM with a new preview, I ended, nothing written",
+    "C01 reconfirm the ended confirmation is unknown afterwards",
+    "C01 unknown and forged nothing written, I empty",
+    "C01 nonce source source gives 0 bytes: NONCE_GENERATION_FAILED after that one draw, I empty (no fallback)",
+    "C01 nonce source source gives 15 bytes: NONCE_GENERATION_FAILED after that one draw, I empty (no fallback)",
+    "C01 nonce source source gives 17 bytes: NONCE_GENERATION_FAILED after that one draw, I empty (no fallback)",
+    "C01 nonce source source gives a 32-hex String: NONCE_GENERATION_FAILED after that one draw, I empty (no fallback)",
+    "C01 nonce source source gives null: NONCE_GENERATION_FAILED after that one draw, I empty (no fallback)",
+    "C01 nonce source source gives an Array of 16 ints: NONCE_GENERATION_FAILED after that one draw, I empty (no fallback)",
+    "C01 nonce source 15 draws colliding with L, the 16th fresh: issued with the 16th",
+    "C01 nonce source 16 draws all colliding with L: NONCE_GENERATION_FAILED, no 17th draw, I empty"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 1.419
+}

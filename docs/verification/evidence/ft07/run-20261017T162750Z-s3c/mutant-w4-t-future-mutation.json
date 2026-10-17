@@ -1,0 +1,11 @@
+{
+  "mutant": "w4-t-future",
+  "file": "src/formal/model/world.gd",
+  "runner": "ft07s",
+  "base_copy": "drivers/under-test-v1/world.gd",
+  "base_sha256": "232e66e284a0340f931f6c54e52181a535d940f7d85054f42218d6487718b87b",
+  "mutant_copy": "drivers/mutants/world-w4-t-future.gd",
+  "mutant_sha256": "075b618c66a85d1af787ab116fffd662bbb8974ae143909a72ee70a9c4ad7fec",
+  "old": "if not _int_in(e[\"t\"], 0, w[\"t\"]):",
+  "new": "if not _int_in(e[\"t\"], 0, Dec.MAX_JSON_INT):"
+}

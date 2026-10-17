@@ -80,7 +80,17 @@ static func text(cat, r: Dictionary) -> String:
 		"BAD_QUOTE_KEY":
 			return "报价确认码格式错误，未执行"
 		"NONCE_CONFLICT":
-			return "该布局交易编号已使用过，未重复执行"
+			return "该布局交易编号属于另一次确认（场地或报价不同），未执行"
+		"NONCE_UNKNOWN":
+			return "这次确认已失效或不存在，未执行；请重新查看摘要并确认"
+		"NONCE_GENERATION_FAILED":
+			return "无法生成布局交易编号，未签发确认，请重试"
+		"CONFIRM_OPEN":
+			return "已有一份未完成的布局确认，请先取消或完成它"
+		"PENDING_TXN":
+			return "这笔布局交易保存失败、等待重试，不能取消；请重试保存"
+		"NO_TRUSTED_WORLD":
+			return "没有成功加载的可信存档，不能查询或执行布局交易"
 		"NOT_GENERATOR":
 			return "只有发电设备需要维修或暂停发电"
 		"NOT_BROKEN":
@@ -103,6 +113,11 @@ static func text(cat, r: Dictionary) -> String:
 			return "开关状态已相同"
 		_:
 			return "%s %s" % [r["code"], "" if a == null else str(a)]
+
+
+## FT-07 §6.1 row 2a: a receipt answered again is an earlier success, not a new one.
+static func replayed(receipt: Dictionary) -> String:
+	return "此前已应用（t=%d），本次没有重复执行" % receipt["t"]
 
 
 ## One layout target: kind, name, anchor and rotation.

@@ -1,0 +1,11 @@
+{
+  "mutant": "s4-no-confirm-open",
+  "file": "src/formal/session/session.gd",
+  "runner": "ft07s",
+  "base_copy": "drivers/under-test-v1/session.gd",
+  "base_sha256": "fc3978969589115ea0e0cceadecc8c9a6da7f0e2c6b200ec20a7f1174efd951b",
+  "mutant_copy": "drivers/mutants/session-s4-no-confirm-open.gd",
+  "mutant_sha256": "cf6c85142e91b0109308b06d9db0ac2846cd450d837bb9337b7f5bb48f2952c3",
+  "old": "\tif not layout_issued.is_empty():\n\t\treturn _issue_res([_r(\"CONFIRM_OPEN\")], null, null)\n",
+  "new": ""
+}

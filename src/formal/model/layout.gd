@@ -25,9 +25,9 @@ const R_MAX := 775807
 const ITEM_KEYS := ["kind", "x", "y", "rot"]
 const QK_V := "layout-quote-2"
 const INTENT_V := "layout-intent-1"
-const TXN_V := "layout-txn-1"
-## §7.2: the world keeps the last 32 layout transactions (FIFO).
-const LOG_MAX := 32
+const TXN_V := World.TXN_V
+## §7.2: the world keeps the last 32 layout transactions (FIFO); World.validate checks the log strictly.
+const LOG_MAX := World.TXN_LOG_MAX
 ## §5.2 CHAIN_BREAK classes in chain order: the four network stages (Econ.STAGES), then customers.
 const CHAIN := ["step_up", "transmission", "step_down", "distribution", "customer"]
 
@@ -492,14 +492,8 @@ static func _applied(ok: bool, w: Dictionary, reasons: Array, q, receipt) -> Dic
 	return {"ok": ok, "world": w, "reasons": reasons, "quote": q, "receipt": receipt}
 
 
-## v is a String of exactly n lowercase hex digits.
 static func _hex(v, n: int) -> bool:
-	if typeof(v) != TYPE_STRING or v.length() != n:
-		return false
-	for ch in v:
-		if not (ch in "0123456789abcdef"):
-			return false
-	return true
+	return World.is_hex(v, n)
 
 
 ## One quote line. d: the device row or null (buy); it: the target or null (sell).
