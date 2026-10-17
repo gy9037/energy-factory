@@ -6,11 +6,15 @@ extends Control
 ## (assets/formal/art-v004, geometry in art_v004.gd): one display scale 0.96 x map zoom maps the
 ## 100x75 art cell onto the 96x72 game cell, and the source placement anchor lands exactly on the
 ## footprint's top-left cell. Day/night is visual only (theme_for_hour, set by the host).
+## A field listed in field_art.gd (FT09 whole-field composite, e.g. F01 v006) draws that one image over
+## its map rect instead of the per-cell terrain; ground truth (buildable, zones, hits) stays the FT-01
+## mask, whatever the picture shows.
 
 const GridBasis = preload("res://src/formal/ui/grid_basis.gd")
 const World = preload("res://src/formal/model/world.gd")
 const Thermal = preload("res://src/formal/model/thermal.gd")
 const Art = preload("res://src/formal/ui/art_v004.gd")
+const FieldArt = preload("res://src/formal/ui/field_art.gd")
 
 const BASE_HDR_W := 30
 const BASE_HDR_H := 22
@@ -64,6 +68,9 @@ var hdr_fs := BASE_HDR_FS
 ## (Not Control.theme, which is the UI Theme resource.)
 var art_theme := "day"
 var _tex := {}
+## Whole-field composite of the current field (null = per-cell B01 v004 terrain). Day only: no night
+## terrain has been delivered, so it is drawn unchanged in both themes.
+var _whole: Texture2D = null
 
 signal hover_changed(cell: Vector2i)
 
@@ -158,6 +165,7 @@ func setup(catalog, field_id: String) -> void:
 		_placed = false
 		_user_view = false
 	comps = zone_components(cat, fid)
+	_whole = load(FieldArt.WHOLE[fid]) if FieldArt.WHOLE.has(fid) else null
 	clip_contents = true
 	# SVGs are imported at 2x with mipmaps; zoom 75 % draws them at 0.36 of the texture.
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -457,12 +465,25 @@ func _draw() -> void:
 	var vr := _visible_range()
 	var fw: int = basis.w
 	var s := art_scale()
-	# Terrain (B01 v004 F01 components): meadow + weak grid corners on land, the purchase overlay on
-	# unpurchased zones, outcrops on rock with a fringe above buildable ground.
+	# Terrain. With a whole-field composite: the image once over the map rect (anchor cell (0,0), same
+	# 0.96 x zoom as the sprites), then only the runtime layers per cell: weak grid corners on owned
+	# land, the purchase overlay on unpurchased zones. Otherwise the B01 v004 components: meadow +
+	# grid corners on land, the purchase overlay on unpurchased zones, outcrops on rock with a fringe
+	# above buildable ground.
+	if _whole != null:
+		draw_texture_rect(_whole, Rect2(Vector2(basis.cell_pos(0, 0)), Vector2(basis.map_size())), false)
 	for y in range(vr.position.y, vr.end.y):
 		for x in range(vr.position.x, vr.end.x):
 			var r := Rect2(basis.cell_rect(x, y))
 			var l := lands[y * fw + x]
+			if _whole != null:
+				if l == L_LAND:
+					draw_texture_rect(art("terrain/land-grid-corners"), r, false)
+				elif l >= L_ZONE:
+					draw_texture_rect(art("terrain/land-purchase-overlay"), r, false)
+				if build_mode:
+					_placement_mark(r, l == L_LAND and occ[y * fw + x] == 0)
+				continue
 			match l:
 				L_ROCK:
 					draw_rect(r, C_ROCK[art_theme])

@@ -19,3 +19,23 @@ python3 -B docs/formal-art/v004_import.py ../../research/RI-P5-formal-art-draft 
 ```
 
 接入者本轮自测与 PM 首验、独立复核、美术非作者验收分开；详见 `docs/verification/M1.md`。不修改研究原稿。
+
+# FT09 美术接入批A：F01 v006 地表整图
+
+依据 `research/2026-10-16-FT09-art-baseline-index.md`（取用组合 F01 = v006）与该批 INTEGRATION.md 门禁。接入者自测，未经验收。
+
+| 项 | 登记 |
+| --- | --- |
+| 来源 | `research/RI-P5-formal-art-draft/deliveries/FT09-B03-redraw-v006-grassland.zip`（SHA256 `257144f3…612ecf`）内 `previews/fields/F01-whole-day.png`；运行选择 `FT09-art-baseline-20261016/runtime-selection.json`（`211edad7…0040d`）。逐项哈希见 `fields-import-record.json` |
+| 产品文件 | `assets/formal/fields/F01-v006/F01-whole-day.png`（1600×900 RGB，SHA256 `e3e0abe2…af9f28`，与源逐字节相同）；`.import` 为引擎导入后写出的版本（`d74a1f07…`，mipmap 开、无损）；`src/formal/ui/field_art.gd` 由导入脚本生成 |
+| 显示 | 整图锚在 (0,0) 格，按 100×75 美术格 × 0.96 × 地图缩放铺满地图矩形（100% 时 1536×864）；其上照旧叠购买罩、网格角标、放置标记与建筑。整图存在时不再画 B01 v004 逐格地表组件 |
+| 未导入 | 切片 `tiles/`、整图 SVG 与 `tile-index.json`（只作来源，哈希登记在记录内）、占格叠层与候选 mask（只评审）、夜景（未交付；夜间主题照用昼景整图，不加滤镜） |
+| 合同 | FT-01 v1.0.0 `fields.json` 未改；候选 mask 未采纳；显示名仍为“平原试验站”（美术包写“田野小镇”）。差异见 `F01-v006-mask-diff.md` |
+| 回退 | 从生成器 `FIELDS` 删除该地图后重跑生成器，再删除其目录；该地图回到 B01 v004 逐格地表 |
+| 证据 | `docs/verification/evidence/ft09/run-20261017T085133Z-artA/` |
+
+验证命令（从本工作树执行，只读研究区，核对 ZIP、清单、PNG 与生成文件）：
+
+```sh
+python3 -B docs/formal-art/field_import.py ../../research --check
+```

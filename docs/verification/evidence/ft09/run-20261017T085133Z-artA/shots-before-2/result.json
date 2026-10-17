@@ -1,0 +1,2352 @@
+{
+  "checks": 67,
+  "failures": 0,
+  "records": {
+    "contract_base": {
+      "A5 contract rock / art grass": {
+        "hover_build": "A5 · 地形（不可建）",
+        "hover_idle": "A5 · 地形",
+        "land": {
+          "eid": "",
+          "state": "terrain"
+        },
+        "reasons_C1": [
+          {
+            "arg": null,
+            "code": "TERRAIN"
+          }
+        ]
+      },
+      "C11 contract rock / art grass": {
+        "hover_build": "C11 · 地形（不可建）",
+        "hover_idle": "C11 · 地形",
+        "land": {
+          "eid": "",
+          "state": "terrain"
+        },
+        "reasons_C1": [
+          {
+            "arg": null,
+            "code": "TERRAIN"
+          }
+        ]
+      },
+      "C3 initial, occupied #1": {
+        "hover_build": "C3 · 可建地 · #1 G1",
+        "hover_idle": "C3 · 草地 · #1 G1",
+        "land": {
+          "eid": "",
+          "state": "buildable"
+        },
+        "reasons_C1": [
+          {
+            "arg": 1,
+            "code": "OCCUPIED"
+          }
+        ]
+      },
+      "E11 E1 / art settlement": {
+        "hover_build": "E11 · 未购 F01-E1",
+        "hover_idle": "E11 · 未购 F01-E1",
+        "land": {
+          "eid": "F01-E1",
+          "state": "unpurchased"
+        },
+        "reasons_C1": [
+          {
+            "arg": "F01-E1",
+            "code": "UNPURCHASED"
+          }
+        ]
+      },
+      "J10 initial / art clear": {
+        "hover_build": "J10 · 可建地",
+        "hover_idle": "J10 · 草地",
+        "land": {
+          "eid": "",
+          "state": "buildable"
+        },
+        "reasons_C1": []
+      },
+      "K5 E1 / art river": {
+        "hover_build": "K5 · 未购 F01-E1",
+        "hover_idle": "K5 · 未购 F01-E1",
+        "land": {
+          "eid": "F01-E1",
+          "state": "unpurchased"
+        },
+        "reasons_C1": [
+          {
+            "arg": "F01-E1",
+            "code": "UNPURCHASED"
+          }
+        ]
+      }
+    },
+    "contract_e1": {
+      "A5 contract rock / art grass": {
+        "hover_build": "A5 · 地形（不可建）",
+        "hover_idle": "A5 · 地形",
+        "land": {
+          "eid": "",
+          "state": "terrain"
+        },
+        "reasons_C1": [
+          {
+            "arg": null,
+            "code": "TERRAIN"
+          }
+        ]
+      },
+      "C11 contract rock / art grass": {
+        "hover_build": "C11 · 地形（不可建）",
+        "hover_idle": "C11 · 地形",
+        "land": {
+          "eid": "",
+          "state": "terrain"
+        },
+        "reasons_C1": [
+          {
+            "arg": null,
+            "code": "TERRAIN"
+          }
+        ]
+      },
+      "C3 initial, occupied #1": {
+        "hover_build": "C3 · 可建地 · #1 G1",
+        "hover_idle": "C3 · 草地 · #1 G1",
+        "land": {
+          "eid": "",
+          "state": "buildable"
+        },
+        "reasons_C1": [
+          {
+            "arg": 1,
+            "code": "OCCUPIED"
+          }
+        ]
+      },
+      "E11 E1 / art settlement": {
+        "hover_build": "E11 · 可建地 · #10 C1",
+        "hover_idle": "E11 · 草地 · #10 C1",
+        "land": {
+          "eid": "F01-E1",
+          "state": "buildable"
+        },
+        "reasons_C1": [
+          {
+            "arg": 10,
+            "code": "OCCUPIED"
+          }
+        ]
+      },
+      "J10 initial / art clear": {
+        "hover_build": "J10 · 可建地",
+        "hover_idle": "J10 · 草地",
+        "land": {
+          "eid": "",
+          "state": "buildable"
+        },
+        "reasons_C1": []
+      },
+      "K5 E1 / art river": {
+        "hover_build": "K5 · 可建地 · #9 G1",
+        "hover_idle": "K5 · 草地 · #9 G1",
+        "land": {
+          "eid": "F01-E1",
+          "state": "buildable"
+        },
+        "reasons_C1": [
+          {
+            "arg": 9,
+            "code": "OCCUPIED"
+          }
+        ]
+      }
+    },
+    "mains": {
+      "base-1280": {
+        "boot_ms": 16.868,
+        "boot_to_first_drawn_frame_ms": 95.183,
+        "terrain_textures_loaded": [
+          "res://assets/formal/art-v004/terrain/meadow-floor-day-v004.svg",
+          "res://assets/formal/art-v004/terrain/land-purchase-overlay-day-v004.svg",
+          "res://assets/formal/art-v004/terrain/land-grid-corners-day-v004.svg",
+          "res://assets/formal/art-v004/terrain/grass-cluster-day-v004.svg",
+          "res://assets/formal/art-v004/terrain/rock-outcrop-day-v004.svg"
+        ],
+        "texture_mem_after_first_frame": 21239457.0,
+        "texture_mem_before_boot": 14781383.0,
+        "viewport": [
+          1280,
+          720
+        ],
+        "whole_loaded": false
+      },
+      "base-1920": {
+        "boot_ms": 16.394,
+        "boot_to_first_drawn_frame_ms": 49.957,
+        "terrain_textures_loaded": [
+          "res://assets/formal/art-v004/terrain/rock-outcrop-day-v004.svg",
+          "res://assets/formal/art-v004/terrain/meadow-floor-day-v004.svg",
+          "res://assets/formal/art-v004/terrain/land-purchase-overlay-day-v004.svg",
+          "res://assets/formal/art-v004/terrain/land-grid-corners-day-v004.svg",
+          "res://assets/formal/art-v004/terrain/grass-cluster-day-v004.svg",
+          "res://assets/formal/art-v004/terrain/rock-fringe-day-v004.svg"
+        ],
+        "texture_mem_after_first_frame": 30789975.0,
+        "texture_mem_before_boot": 25006359.0,
+        "viewport": [
+          1920,
+          1080
+        ],
+        "whole_loaded": false
+      },
+      "e1-1280": {
+        "boot_ms": 18.379,
+        "boot_to_first_drawn_frame_ms": 51.253,
+        "terrain_textures_loaded": [
+          "res://assets/formal/art-v004/terrain/meadow-floor-day-v004.svg",
+          "res://assets/formal/art-v004/terrain/grass-cluster-day-v004.svg",
+          "res://assets/formal/art-v004/terrain/land-grid-corners-day-v004.svg",
+          "res://assets/formal/art-v004/terrain/rock-outcrop-day-v004.svg"
+        ],
+        "texture_mem_after_first_frame": 21254463.0,
+        "texture_mem_before_boot": 15790359.0,
+        "viewport": [
+          1280,
+          720
+        ],
+        "whole_loaded": false
+      }
+    },
+    "renderer": {
+      "adapter": "Apple M1 Max",
+      "api": "4.1 Metal - 89.4",
+      "engine": "4.7.2-stable (official)",
+      "method": "gl_compatibility",
+      "vendor": "Apple",
+      "vsync": 0
+    },
+    "shots": {
+      "d075": {
+        "align_cells_view_px": {
+          "A5": [
+            -7,
+            205,
+            72,
+            54
+          ],
+          "A8": [
+            -7,
+            367,
+            72,
+            54
+          ],
+          "D1": [
+            209,
+            -11,
+            72,
+            54
+          ],
+          "F1": [
+            353,
+            -11,
+            72,
+            54
+          ],
+          "O3": [
+            1001,
+            97,
+            72,
+            54
+          ],
+          "P8": [
+            1073,
+            367,
+            72,
+            54
+          ]
+        },
+        "build_mode": false,
+        "canvas_draw_calls_viewport": 526,
+        "cell_size": [
+          72,
+          54
+        ],
+        "draw_calls_in_frame": 526.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          1152,
+          648
+        ],
+        "origin": [
+          -7,
+          -11
+        ],
+        "png_sha256": "4292bfa411042aac7799b2750219e5d8d70fba91ba9762ebf52b1f7608a7950b",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 21399213.0,
+        "theme": "day",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 0.0,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 75
+      },
+      "d075-build": {
+        "align_cells_view_px": {
+          "A5": [
+            -7,
+            205,
+            72,
+            54
+          ],
+          "A8": [
+            -7,
+            367,
+            72,
+            54
+          ],
+          "D1": [
+            209,
+            -11,
+            72,
+            54
+          ],
+          "F1": [
+            353,
+            -11,
+            72,
+            54
+          ],
+          "O3": [
+            1001,
+            97,
+            72,
+            54
+          ],
+          "P8": [
+            1073,
+            367,
+            72,
+            54
+          ]
+        },
+        "build_mode": true,
+        "canvas_draw_calls_viewport": 709,
+        "cell_size": [
+          72,
+          54
+        ],
+        "draw_calls_in_frame": 709.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          1152,
+          648
+        ],
+        "origin": [
+          -7,
+          -11
+        ],
+        "png_sha256": "ac5158aa17d22348ab7ec000e54d80c2b53b97b5270033764e21fe556f4aa783",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 21573975.0,
+        "theme": "day",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 1.44799995422363,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 75
+      },
+      "d100": {
+        "align_cells_view_px": {
+          "A5": [
+            -151,
+            169,
+            96,
+            72
+          ],
+          "A8": [
+            -151,
+            385,
+            96,
+            72
+          ],
+          "D1": [
+            137,
+            -119,
+            96,
+            72
+          ],
+          "F1": [
+            329,
+            -119,
+            96,
+            72
+          ],
+          "O3": [
+            1193,
+            25,
+            96,
+            72
+          ],
+          "P8": [
+            1289,
+            385,
+            96,
+            72
+          ]
+        },
+        "build_mode": false,
+        "canvas_draw_calls_viewport": 428,
+        "cell_size": [
+          96,
+          72
+        ],
+        "draw_calls_in_frame": 428.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          1536,
+          864
+        ],
+        "origin": [
+          -151,
+          -119
+        ],
+        "png_sha256": "c6be5f2b176e8bfb4f3ec0812b76bc3e351d17ef29323e12929d764721f524e2",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 21573975.0,
+        "theme": "day",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 2.06699991226196,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 100
+      },
+      "d100-build": {
+        "align_cells_view_px": {
+          "A5": [
+            -151,
+            169,
+            96,
+            72
+          ],
+          "A8": [
+            -151,
+            385,
+            96,
+            72
+          ],
+          "D1": [
+            137,
+            -119,
+            96,
+            72
+          ],
+          "F1": [
+            329,
+            -119,
+            96,
+            72
+          ],
+          "O3": [
+            1193,
+            25,
+            96,
+            72
+          ],
+          "P8": [
+            1289,
+            385,
+            96,
+            72
+          ]
+        },
+        "build_mode": true,
+        "canvas_draw_calls_viewport": 567,
+        "cell_size": [
+          96,
+          72
+        ],
+        "draw_calls_in_frame": 567.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          1536,
+          864
+        ],
+        "origin": [
+          -151,
+          -119
+        ],
+        "png_sha256": "f888b3b4cea1c4dc6cb937454de6ce4d3f2724d8260986e9557e218dcef17ebe",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 21573975.0,
+        "theme": "day",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 1.14100003242493,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 100
+      },
+      "d125": {
+        "align_cells_view_px": {
+          "A5": [
+            -295,
+            133,
+            120,
+            90
+          ],
+          "A8": [
+            -295,
+            403,
+            120,
+            90
+          ],
+          "D1": [
+            65,
+            -227,
+            120,
+            90
+          ],
+          "F1": [
+            305,
+            -227,
+            120,
+            90
+          ],
+          "O3": [
+            1385,
+            -47,
+            120,
+            90
+          ],
+          "P8": [
+            1505,
+            403,
+            120,
+            90
+          ]
+        },
+        "build_mode": false,
+        "canvas_draw_calls_viewport": 356,
+        "cell_size": [
+          120,
+          90
+        ],
+        "draw_calls_in_frame": 356.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          1920,
+          1080
+        ],
+        "origin": [
+          -295,
+          -227
+        ],
+        "png_sha256": "2ce677914d9e02a25772eb3a50b758fb4fce1893f32fb5181424f8e5b10a5738",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 21573975.0,
+        "theme": "day",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 1.55200004577637,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 125
+      },
+      "d125-build": {
+        "align_cells_view_px": {
+          "A5": [
+            -295,
+            133,
+            120,
+            90
+          ],
+          "A8": [
+            -295,
+            403,
+            120,
+            90
+          ],
+          "D1": [
+            65,
+            -227,
+            120,
+            90
+          ],
+          "F1": [
+            305,
+            -227,
+            120,
+            90
+          ],
+          "O3": [
+            1385,
+            -47,
+            120,
+            90
+          ],
+          "P8": [
+            1505,
+            403,
+            120,
+            90
+          ]
+        },
+        "build_mode": true,
+        "canvas_draw_calls_viewport": 459,
+        "cell_size": [
+          120,
+          90
+        ],
+        "draw_calls_in_frame": 459.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          1920,
+          1080
+        ],
+        "origin": [
+          -295,
+          -227
+        ],
+        "png_sha256": "19f9eb91ada1c1abc4f26790ef2dbebd633785852b852f0500f57fa736b3d210",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 21573975.0,
+        "theme": "day",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 0.934000015258789,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 125
+      },
+      "d150": {
+        "align_cells_view_px": {
+          "A5": [
+            -439,
+            97,
+            144,
+            108
+          ],
+          "A8": [
+            -439,
+            421,
+            144,
+            108
+          ],
+          "D1": [
+            -7,
+            -335,
+            144,
+            108
+          ],
+          "F1": [
+            281,
+            -335,
+            144,
+            108
+          ],
+          "O3": [
+            1577,
+            -119,
+            144,
+            108
+          ],
+          "P8": [
+            1721,
+            421,
+            144,
+            108
+          ]
+        },
+        "build_mode": false,
+        "canvas_draw_calls_viewport": 295,
+        "cell_size": [
+          144,
+          108
+        ],
+        "draw_calls_in_frame": 295.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          2304,
+          1296
+        ],
+        "origin": [
+          -439,
+          -335
+        ],
+        "png_sha256": "8c64bd777793e5aecd876a0ef093170d73d4411acb129d457e9e795746f90f46",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 21573975.0,
+        "theme": "day",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 1.43400001525879,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 150
+      },
+      "d150-build": {
+        "align_cells_view_px": {
+          "A5": [
+            -439,
+            97,
+            144,
+            108
+          ],
+          "A8": [
+            -439,
+            421,
+            144,
+            108
+          ],
+          "D1": [
+            -7,
+            -335,
+            144,
+            108
+          ],
+          "F1": [
+            281,
+            -335,
+            144,
+            108
+          ],
+          "O3": [
+            1577,
+            -119,
+            144,
+            108
+          ],
+          "P8": [
+            1721,
+            421,
+            144,
+            108
+          ]
+        },
+        "build_mode": true,
+        "canvas_draw_calls_viewport": 370,
+        "cell_size": [
+          144,
+          108
+        ],
+        "draw_calls_in_frame": 370.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          2304,
+          1296
+        ],
+        "origin": [
+          -439,
+          -335
+        ],
+        "png_sha256": "620e54ac05a5aa6b62b85bc67d1205bbec14c5447e6051169c25cb891e577eae",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 21573975.0,
+        "theme": "day",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 0.986999988555908,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 150
+      },
+      "e1-d100": {
+        "align_cells_view_px": {
+          "A5": [
+            -151,
+            169,
+            96,
+            72
+          ],
+          "A8": [
+            -151,
+            385,
+            96,
+            72
+          ],
+          "D1": [
+            137,
+            -119,
+            96,
+            72
+          ],
+          "F1": [
+            329,
+            -119,
+            96,
+            72
+          ],
+          "O3": [
+            1193,
+            25,
+            96,
+            72
+          ],
+          "P8": [
+            1289,
+            385,
+            96,
+            72
+          ]
+        },
+        "build_mode": false,
+        "canvas_draw_calls_viewport": 430,
+        "cell_size": [
+          96,
+          72
+        ],
+        "draw_calls_in_frame": 430.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          1536,
+          864
+        ],
+        "origin": [
+          -151,
+          -119
+        ],
+        "png_sha256": "8bfd6b92987234fdff48e5f754bc9db177097f80a3db02e790c91d97b4c48698",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 21254463.0,
+        "theme": "day",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 0.0,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 100
+      },
+      "e1-d100-build": {
+        "align_cells_view_px": {
+          "A5": [
+            -151,
+            169,
+            96,
+            72
+          ],
+          "A8": [
+            -151,
+            385,
+            96,
+            72
+          ],
+          "D1": [
+            137,
+            -119,
+            96,
+            72
+          ],
+          "F1": [
+            329,
+            -119,
+            96,
+            72
+          ],
+          "O3": [
+            1193,
+            25,
+            96,
+            72
+          ],
+          "P8": [
+            1289,
+            385,
+            96,
+            72
+          ]
+        },
+        "build_mode": true,
+        "canvas_draw_calls_viewport": 569,
+        "cell_size": [
+          96,
+          72
+        ],
+        "draw_calls_in_frame": 569.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          1536,
+          864
+        ],
+        "origin": [
+          -151,
+          -119
+        ],
+        "png_sha256": "095acbb8db4c547c8694d93f0ac566643ff1b77e3499d42441e6f71ff9c1342f",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 21254463.0,
+        "theme": "day",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 1.46200001239777,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 100
+      },
+      "e1-n100": {
+        "align_cells_view_px": {
+          "A5": [
+            -151,
+            169,
+            96,
+            72
+          ],
+          "A8": [
+            -151,
+            385,
+            96,
+            72
+          ],
+          "D1": [
+            137,
+            -119,
+            96,
+            72
+          ],
+          "F1": [
+            329,
+            -119,
+            96,
+            72
+          ],
+          "O3": [
+            1193,
+            25,
+            96,
+            72
+          ],
+          "P8": [
+            1289,
+            385,
+            96,
+            72
+          ]
+        },
+        "build_mode": false,
+        "canvas_draw_calls_viewport": 430,
+        "cell_size": [
+          96,
+          72
+        ],
+        "draw_calls_in_frame": 430.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          1536,
+          864
+        ],
+        "origin": [
+          -151,
+          -119
+        ],
+        "png_sha256": "162ff4608d925e09625205748394a669333ab1bd1a6453787bd64a57ef1e7c6e",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 26718567.0,
+        "theme": "night",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 1.91999995708466,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 100
+      },
+      "fhd-d075": {
+        "align_cells_view_px": {
+          "A5": [
+            169,
+            386,
+            72,
+            54
+          ],
+          "A8": [
+            169,
+            548,
+            72,
+            54
+          ],
+          "D1": [
+            385,
+            170,
+            72,
+            54
+          ],
+          "F1": [
+            529,
+            170,
+            72,
+            54
+          ],
+          "O3": [
+            1177,
+            278,
+            72,
+            54
+          ],
+          "P8": [
+            1249,
+            548,
+            72,
+            54
+          ]
+        },
+        "build_mode": false,
+        "canvas_draw_calls_viewport": 625,
+        "cell_size": [
+          72,
+          54
+        ],
+        "draw_calls_in_frame": 625.0,
+        "map_rect": [
+          30,
+          22,
+          1430,
+          944
+        ],
+        "map_size": [
+          1152,
+          648
+        ],
+        "origin": [
+          169,
+          170
+        ],
+        "png_sha256": "a0505998ec1c58dd923aa86d415f80ec3af25732509d577e3813a36f04cfc635",
+        "size": [
+          1920,
+          1080
+        ],
+        "texture_mem_used": 30789975.0,
+        "theme": "day",
+        "view_rect": [
+          210.0,
+          91.0,
+          1460.0,
+          966.0
+        ],
+        "viewport_render_cpu_ms": 0.0,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 75
+      },
+      "fhd-d075-build": {
+        "align_cells_view_px": {
+          "A5": [
+            169,
+            386,
+            72,
+            54
+          ],
+          "A8": [
+            169,
+            548,
+            72,
+            54
+          ],
+          "D1": [
+            385,
+            170,
+            72,
+            54
+          ],
+          "F1": [
+            529,
+            170,
+            72,
+            54
+          ],
+          "O3": [
+            1177,
+            278,
+            72,
+            54
+          ],
+          "P8": [
+            1249,
+            548,
+            72,
+            54
+          ]
+        },
+        "build_mode": true,
+        "canvas_draw_calls_viewport": 856,
+        "cell_size": [
+          72,
+          54
+        ],
+        "draw_calls_in_frame": 856.0,
+        "map_rect": [
+          30,
+          22,
+          1430,
+          944
+        ],
+        "map_size": [
+          1152,
+          648
+        ],
+        "origin": [
+          169,
+          170
+        ],
+        "png_sha256": "b37bbb1e219011c0942e0fd47eae2a1eea7744ea0c494839faac27a855386585",
+        "size": [
+          1920,
+          1080
+        ],
+        "texture_mem_used": 30746285.0,
+        "theme": "day",
+        "view_rect": [
+          210.0,
+          91.0,
+          1460.0,
+          966.0
+        ],
+        "viewport_render_cpu_ms": 1.95700001716614,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 75
+      },
+      "fhd-d100": {
+        "align_cells_view_px": {
+          "A5": [
+            126,
+            350,
+            96,
+            72
+          ],
+          "A8": [
+            126,
+            566,
+            96,
+            72
+          ],
+          "D1": [
+            414,
+            62,
+            96,
+            72
+          ],
+          "F1": [
+            606,
+            62,
+            96,
+            72
+          ],
+          "O3": [
+            1470,
+            206,
+            96,
+            72
+          ],
+          "P8": [
+            1566,
+            566,
+            96,
+            72
+          ]
+        },
+        "build_mode": false,
+        "canvas_draw_calls_viewport": 576,
+        "cell_size": [
+          96,
+          72
+        ],
+        "draw_calls_in_frame": 576.0,
+        "map_rect": [
+          30,
+          22,
+          1430,
+          944
+        ],
+        "map_size": [
+          1536,
+          864
+        ],
+        "origin": [
+          126,
+          62
+        ],
+        "png_sha256": "57a86faafea9880f9697e5e11bdc0a802de6318b5149a38d031085e56134d62c",
+        "size": [
+          1920,
+          1080
+        ],
+        "texture_mem_used": 30789975.0,
+        "theme": "day",
+        "view_rect": [
+          210.0,
+          91.0,
+          1460.0,
+          966.0
+        ],
+        "viewport_render_cpu_ms": 1.80400002002716,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 100
+      },
+      "fhd-n075": {
+        "align_cells_view_px": {
+          "A5": [
+            169,
+            386,
+            72,
+            54
+          ],
+          "A8": [
+            169,
+            548,
+            72,
+            54
+          ],
+          "D1": [
+            385,
+            170,
+            72,
+            54
+          ],
+          "F1": [
+            529,
+            170,
+            72,
+            54
+          ],
+          "O3": [
+            1177,
+            278,
+            72,
+            54
+          ],
+          "P8": [
+            1249,
+            548,
+            72,
+            54
+          ]
+        },
+        "build_mode": false,
+        "canvas_draw_calls_viewport": 625,
+        "cell_size": [
+          72,
+          54
+        ],
+        "draw_calls_in_frame": 625.0,
+        "map_rect": [
+          30,
+          22,
+          1430,
+          944
+        ],
+        "map_size": [
+          1152,
+          648
+        ],
+        "origin": [
+          169,
+          170
+        ],
+        "png_sha256": "f0243a83b69b1cf6f60468bb6820be5bf06aa9331293c1678293b898e8bb4ab8",
+        "size": [
+          1920,
+          1080
+        ],
+        "texture_mem_used": 36529901.0,
+        "theme": "night",
+        "view_rect": [
+          210.0,
+          91.0,
+          1460.0,
+          966.0
+        ],
+        "viewport_render_cpu_ms": 3.0550000667572,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 75
+      },
+      "n075": {
+        "align_cells_view_px": {
+          "A5": [
+            -7,
+            205,
+            72,
+            54
+          ],
+          "A8": [
+            -7,
+            367,
+            72,
+            54
+          ],
+          "D1": [
+            209,
+            -11,
+            72,
+            54
+          ],
+          "F1": [
+            353,
+            -11,
+            72,
+            54
+          ],
+          "O3": [
+            1001,
+            97,
+            72,
+            54
+          ],
+          "P8": [
+            1073,
+            367,
+            72,
+            54
+          ]
+        },
+        "build_mode": false,
+        "canvas_draw_calls_viewport": 526,
+        "cell_size": [
+          72,
+          54
+        ],
+        "draw_calls_in_frame": 526.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          1152,
+          648
+        ],
+        "origin": [
+          -7,
+          -11
+        ],
+        "png_sha256": "131c66d669bc4385fb2666bab5fd6dd8023fa519475d9dc6106a348a4099f021",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 27357591.0,
+        "theme": "night",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 1.24100005626678,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 75
+      },
+      "n100": {
+        "align_cells_view_px": {
+          "A5": [
+            -151,
+            169,
+            96,
+            72
+          ],
+          "A8": [
+            -151,
+            385,
+            96,
+            72
+          ],
+          "D1": [
+            137,
+            -119,
+            96,
+            72
+          ],
+          "F1": [
+            329,
+            -119,
+            96,
+            72
+          ],
+          "O3": [
+            1193,
+            25,
+            96,
+            72
+          ],
+          "P8": [
+            1289,
+            385,
+            96,
+            72
+          ]
+        },
+        "build_mode": false,
+        "canvas_draw_calls_viewport": 428,
+        "cell_size": [
+          96,
+          72
+        ],
+        "draw_calls_in_frame": 428.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          1536,
+          864
+        ],
+        "origin": [
+          -151,
+          -119
+        ],
+        "png_sha256": "46f7c34418fecbf797317c2d3c0ef744f06e7c2dcad26a96bf6ba1964a372be5",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 27357591.0,
+        "theme": "night",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 1.78699994087219,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 100
+      },
+      "n100-build": {
+        "align_cells_view_px": {
+          "A5": [
+            -151,
+            169,
+            96,
+            72
+          ],
+          "A8": [
+            -151,
+            385,
+            96,
+            72
+          ],
+          "D1": [
+            137,
+            -119,
+            96,
+            72
+          ],
+          "F1": [
+            329,
+            -119,
+            96,
+            72
+          ],
+          "O3": [
+            1193,
+            25,
+            96,
+            72
+          ],
+          "P8": [
+            1289,
+            385,
+            96,
+            72
+          ]
+        },
+        "build_mode": true,
+        "canvas_draw_calls_viewport": 567,
+        "cell_size": [
+          96,
+          72
+        ],
+        "draw_calls_in_frame": 567.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          1536,
+          864
+        ],
+        "origin": [
+          -151,
+          -119
+        ],
+        "png_sha256": "87b3ef023aaadea4c9f1789fe3239747bf5d5898cd7e90c03adebb5faca1f797",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 27357591.0,
+        "theme": "night",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 0.927999973297119,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 100
+      },
+      "n125": {
+        "align_cells_view_px": {
+          "A5": [
+            -295,
+            133,
+            120,
+            90
+          ],
+          "A8": [
+            -295,
+            403,
+            120,
+            90
+          ],
+          "D1": [
+            65,
+            -227,
+            120,
+            90
+          ],
+          "F1": [
+            305,
+            -227,
+            120,
+            90
+          ],
+          "O3": [
+            1385,
+            -47,
+            120,
+            90
+          ],
+          "P8": [
+            1505,
+            403,
+            120,
+            90
+          ]
+        },
+        "build_mode": false,
+        "canvas_draw_calls_viewport": 356,
+        "cell_size": [
+          120,
+          90
+        ],
+        "draw_calls_in_frame": 356.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          1920,
+          1080
+        ],
+        "origin": [
+          -295,
+          -227
+        ],
+        "png_sha256": "abc2ce787061cdf8256120ec9c2b7dfbc9016e974c705948cbcf940ff9d74fe8",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 27357591.0,
+        "theme": "night",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 1.54499995708466,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 125
+      },
+      "n150": {
+        "align_cells_view_px": {
+          "A5": [
+            -439,
+            97,
+            144,
+            108
+          ],
+          "A8": [
+            -439,
+            421,
+            144,
+            108
+          ],
+          "D1": [
+            -7,
+            -335,
+            144,
+            108
+          ],
+          "F1": [
+            281,
+            -335,
+            144,
+            108
+          ],
+          "O3": [
+            1577,
+            -119,
+            144,
+            108
+          ],
+          "P8": [
+            1721,
+            421,
+            144,
+            108
+          ]
+        },
+        "build_mode": false,
+        "canvas_draw_calls_viewport": 295,
+        "cell_size": [
+          144,
+          108
+        ],
+        "draw_calls_in_frame": 295.0,
+        "map_rect": [
+          30,
+          22,
+          790,
+          583
+        ],
+        "map_size": [
+          2304,
+          1296
+        ],
+        "origin": [
+          -439,
+          -335
+        ],
+        "png_sha256": "5b21b6fdd5bcd20db4aa53677f5ddfe49c2860b5ab677950f5fd635a1b6116f2",
+        "size": [
+          1280,
+          720
+        ],
+        "texture_mem_used": 27357591.0,
+        "theme": "night",
+        "view_rect": [
+          210.0,
+          92.0,
+          820.0,
+          605.0
+        ],
+        "viewport_render_cpu_ms": 1.192999958992,
+        "viewport_render_gpu_ms": 0.0,
+        "whole": false,
+        "zoom_pct": 150
+      }
+    },
+    "sweeps": {
+      "d075": {
+        "build_mode": false,
+        "draw_calls_in_frame": {
+          "max": 527.0,
+          "mean": 468.692857142857,
+          "min": 427.0,
+          "n": 140,
+          "p95": 527.0
+        },
+        "frame_interval_ms": {
+          "max": 39.168,
+          "mean": 4.39574285714286,
+          "min": 2.808,
+          "n": 140,
+          "p95": 7.644
+        },
+        "frames": 140,
+        "pan_px_per_frame": 24,
+        "viewport_render_cpu_plus_gpu_ms": {
+          "max": 27.7789993286133,
+          "mean": 1.80206428085055,
+          "min": 1.25300002098083,
+          "n": 140,
+          "p95": 2.10599994659424
+        },
+        "zoom_pct": 75
+      },
+      "d075-build": {
+        "build_mode": true,
+        "draw_calls_in_frame": {
+          "max": 710.0,
+          "mean": 625.478571428571,
+          "min": 566.0,
+          "n": 140,
+          "p95": 710.0
+        },
+        "frame_interval_ms": {
+          "max": 8.765,
+          "mean": 4.73459285714286,
+          "min": 3.735,
+          "n": 140,
+          "p95": 7.449
+        },
+        "frames": 140,
+        "pan_px_per_frame": 24,
+        "viewport_render_cpu_plus_gpu_ms": {
+          "max": 3.06200003623962,
+          "mean": 2.26959285650935,
+          "min": 1.88900005817413,
+          "n": 140,
+          "p95": 2.60500001907349
+        },
+        "zoom_pct": 75
+      },
+      "d100": {
+        "build_mode": false,
+        "draw_calls_in_frame": {
+          "max": 428.0,
+          "mean": 383.771428571429,
+          "min": 350.0,
+          "n": 140,
+          "p95": 427.0
+        },
+        "frame_interval_ms": {
+          "max": 7.814,
+          "mean": 3.01382857142857,
+          "min": 2.148,
+          "n": 140,
+          "p95": 5.186
+        },
+        "frames": 140,
+        "pan_px_per_frame": 24,
+        "viewport_render_cpu_plus_gpu_ms": {
+          "max": 1.67499995231628,
+          "mean": 1.25994285600526,
+          "min": 1.02799999713898,
+          "n": 140,
+          "p95": 1.45299994945526
+        },
+        "zoom_pct": 100
+      },
+      "d100-build": {
+        "build_mode": true,
+        "draw_calls_in_frame": {
+          "max": 567.0,
+          "mean": 502.157142857143,
+          "min": 453.0,
+          "n": 140,
+          "p95": 566.0
+        },
+        "frame_interval_ms": {
+          "max": 7.752,
+          "mean": 4.06072142857143,
+          "min": 3.01,
+          "n": 140,
+          "p95": 6.202
+        },
+        "frames": 140,
+        "pan_px_per_frame": 24,
+        "viewport_render_cpu_plus_gpu_ms": {
+          "max": 2.59699988365173,
+          "mean": 1.85450714315687,
+          "min": 1.50499999523163,
+          "n": 140,
+          "p95": 2.11700010299683
+        },
+        "zoom_pct": 100
+      },
+      "d125": {
+        "build_mode": false,
+        "draw_calls_in_frame": {
+          "max": 360.0,
+          "mean": 339.285714285714,
+          "min": 316.0,
+          "n": 140,
+          "p95": 356.0
+        },
+        "frame_interval_ms": {
+          "max": 6.026,
+          "mean": 2.68899285714286,
+          "min": 2.028,
+          "n": 140,
+          "p95": 4.81
+        },
+        "frames": 140,
+        "pan_px_per_frame": 24,
+        "viewport_render_cpu_plus_gpu_ms": {
+          "max": 1.43700003623962,
+          "mean": 1.12759285952364,
+          "min": 0.976000010967255,
+          "n": 140,
+          "p95": 1.2610000371933
+        },
+        "zoom_pct": 125
+      },
+      "d125-build": {
+        "build_mode": true,
+        "draw_calls_in_frame": {
+          "max": 463.0,
+          "mean": 435.714285714286,
+          "min": 403.0,
+          "n": 140,
+          "p95": 459.0
+        },
+        "frame_interval_ms": {
+          "max": 13.661,
+          "mean": 3.45887857142857,
+          "min": 2.824,
+          "n": 140,
+          "p95": 5.158
+        },
+        "frames": 140,
+        "pan_px_per_frame": 24,
+        "viewport_render_cpu_plus_gpu_ms": {
+          "max": 1.81299996376038,
+          "mean": 1.55885714547975,
+          "min": 1.31099998950958,
+          "n": 140,
+          "p95": 1.71700000762939
+        },
+        "zoom_pct": 125
+      },
+      "d150": {
+        "build_mode": false,
+        "draw_calls_in_frame": {
+          "max": 311.0,
+          "mean": 297.535714285714,
+          "min": 280.0,
+          "n": 140,
+          "p95": 308.0
+        },
+        "frame_interval_ms": {
+          "max": 6.401,
+          "mean": 2.40095714285714,
+          "min": 1.796,
+          "n": 140,
+          "p95": 4.53
+        },
+        "frames": 140,
+        "pan_px_per_frame": 24,
+        "viewport_render_cpu_plus_gpu_ms": {
+          "max": 1.18400001525879,
+          "mean": 0.99781428873539,
+          "min": 0.848999977111816,
+          "n": 140,
+          "p95": 1.12699997425079
+        },
+        "zoom_pct": 150
+      },
+      "d150-build": {
+        "build_mode": true,
+        "draw_calls_in_frame": {
+          "max": 392.0,
+          "mean": 374.335714285714,
+          "min": 349.0,
+          "n": 140,
+          "p95": 389.0
+        },
+        "frame_interval_ms": {
+          "max": 10.729,
+          "mean": 3.14138571428571,
+          "min": 2.233,
+          "n": 140,
+          "p95": 5.407
+        },
+        "frames": 140,
+        "pan_px_per_frame": 24,
+        "viewport_render_cpu_plus_gpu_ms": {
+          "max": 3.31100010871887,
+          "mean": 1.35847143019949,
+          "min": 1.14699995517731,
+          "n": 140,
+          "p95": 1.61500000953674
+        },
+        "zoom_pct": 150
+      }
+    },
+    "texture_mem_at_start": 7401763.0
+  },
+  "results": [
+    {
+      "detail": "",
+      "name": "windowed (SubViewport capture needs a renderer)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "side given",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture base-1280",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture base-1280",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "base-1280 session ready (operating)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "before: no whole-field table",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "before: no whole-field texture",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 75",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved d075",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 75",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "build mode on",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved d075-build",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "build mode off",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved d100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "build mode on",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved d100-build",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "build mode off",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 125",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved d125",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 125",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "build mode on",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved d125-build",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "build mode off",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 150",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved d150",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 150",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "build mode on",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved d150-build",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "build mode off",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "art theme night",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 75",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved n075",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved n100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 125",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved n125",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 150",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved n150",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved n100-build",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "buy F01-E1 (contract)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "contract allows G1 at K5 (art: obstruction)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "contract allows C1 at E11 (art: obstruction)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture e1-1280",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture e1-1280",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "e1-1280 session ready (operating)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved e1-d100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved e1-d100-build",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "art theme night",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved e1-n100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture base-1920",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture base-1920",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "base-1920 session ready (operating)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 75",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved fhd-d075",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved fhd-d100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 75",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved fhd-d075-build",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "art theme night",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zoom 75",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "saved fhd-n075",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fhd 75 %: whole map inside the map rect",
+      "ok": true
+    }
+  ],
+  "runner": "artA_shots.gd",
+  "side": "before"
+}

@@ -1,0 +1,61 @@
+{
+ "purpose": "FT09 field terrain import (whole-field day composites)",
+ "generator": "docs/formal-art/field_import.py",
+ "source_root_relative_to_repo": "research",
+ "runtime_selection": "FT09-art-baseline-20261016/runtime-selection.json",
+ "runtime_selection_sha256": "211edad74765aa2f950ee8856df809c24f817e08fcd221e6765f0ca0adb0040d",
+ "baseline_sha256sums_sha256": "cdeb4ce8ee47fd876ab01f8a0ab4503a896f76a03f9274c8ed448dc43ca33750",
+ "staging": "whitelisted ZIP members extracted to a temporary directory, verified, then removed",
+ "display": "whole image anchored at cell (0,0); size = grid x 100x75 art units x 0.96 x map zoom = the map rect",
+ "contract": "FT-01 v1.0.0 fields.json unchanged; the art mask proposal is not adopted (see docs/formal-art/F01-v006-mask-diff.md)",
+ "rollback": "remove the field from FIELDS in the generator and re-run, then delete its directory; the field falls back to the B01 v004 per-cell terrain",
+ "not_imported": [
+  "tiles/<F>/*.png and *-gutter.png (whole-PNG mode; never both)",
+  "sources/fields/<F>-whole-day.svg (provenance only, not a runtime resource)",
+  "tiles/<F>/tile-index.json (provenance only)",
+  "overlays/<F>-occupancy-day.*, overlays/<F>-mask-proposal.json (review-only, not runtime data)",
+  "sheets/, checks/, authoring/, layers/, sources/domains/",
+  "night terrain (none delivered; the day composite is drawn in both themes)"
+ ],
+ "fields": [
+  {
+   "field": "F01",
+   "version": "v006",
+   "render_mode": "whole native composite PNG (tiles not imported)",
+   "package_zip": "RI-P5-formal-art-draft/deliveries/FT09-B03-redraw-v006-grassland.zip",
+   "package_zip_sha256": "257144f30584523f9fdce40f8c87bb65a8c4e8a3d02d720f693e9cf098612ecf",
+   "manifest_sha256": "e038a8aed29fca5fee2a2693537739b9835c866e738a807087b09d0b4d25758b",
+   "zip_sha256sums_sha256": "4b797987afaced50956aec778d2a4f1db495c3b59c66735418b1e93c58372c5d",
+   "research_dir": "RI-P5-formal-art-draft/2026-10-15-ft09-b03-redraw-v006-grassland",
+   "source": "previews/fields/F01-whole-day.png",
+   "dest": "assets/formal/fields/F01-v006/F01-whole-day.png",
+   "sha256": "e3e0abe25e6c9e044f08bd47aafec06ba1e78b3201f980aee6ae08d054af9f28",
+   "bytes": 217509,
+   "png": {
+    "width": 1600,
+    "height": 900,
+    "bit_depth": 8,
+    "color_type": 2
+   },
+   "grid": [
+    16,
+    12
+   ],
+   "art_cell": [
+    100,
+    75
+   ],
+   "anchor": [
+    0,
+    0
+   ],
+   "themes": [
+    "day"
+   ],
+   "provenance_not_copied": {
+    "sources/fields/F01-whole-day.svg": "8c2f051d4c71388fe39bf872b87df0a4ae770eed3f2ee7a3a60ffa1fbfdf35af",
+    "tiles/F01/tile-index.json": "84bc97c0510d8298f02897ebdcf6a5174c89acaaaa983c739df8b93b1020fc06"
+   }
+  }
+ ]
+}

@@ -1,0 +1,452 @@
+extends SceneTree
+## FT09 art batch A evidence driver (not product code). Runs windowed on a source snapshot with the pinned
+## editor engine: --path <source-before|source-after> --script <this file>. SubViewport channel (pattern of
+## ft05 IR-04 ir04_pack.gd ui()/capture()): the real formal_main inside 1280x720 / 1920x1080 SubViewports,
+## clocks frozen, main loop not processed, no input events.
+##   --side=before|after   which snapshot this is (before = HEAD 9427c97, after = + batch-A overlay)
+##   --compare=<dir>       (after only) the before run's directory: geometry/contract equality, pixel
+##                         statistics per shot and labelled before|after composites.
+## Shots: base world (ft05 base()) at 75/100/125/150 % day, normal and build mode; night at the four zooms
+## plus build 100 %; world with F01-E1 bought and G1@K5 + C1@E11 (cells the art draws as river and
+## settlement); 1920x1080 at 75/100 %. Cost: boot time, first frame, texture memory, draw calls, frame and
+## viewport render time over a pan sweep (vsync off), the whole-field texture's size/format/mipmaps.
+## Alignment: in the 1920x1080 75 % day shot, cells without runtime overlays (contract rock) are compared
+## with the same cell of the source PNG, against the neighbouring cell as a control.
+const Catalog = preload("res://src/formal/content/catalog.gd")
+const World = preload("res://src/formal/model/world.gd")
+const Commands = preload("res://src/formal/model/commands.gd")
+const Store = preload("res://src/formal/save/world_store.gd")
+const Main = preload("res://src/formal/formal_main.gd")
+const Dec = preload("res://src/formal/model/dec.gd")
+const GridBasis = preload("res://src/formal/ui/grid_basis.gd")
+
+const FIELD_ART := "res://src/formal/ui/field_art.gd"
+const SRC_PNG := "res://assets/formal/fields/F01-v006/F01-whole-day.png"
+const ZOOM_DIR := {75: -1, 100: 0, 125: 1, 150: 2}
+const KEY := ["d100", "d100-build", "n100", "d150", "e1-d100", "e1-d100-build", "fhd-d075", "fhd-d075-build",
+	"fhd-n075", "e1-fhd-d075", "e1-fhd-d075-build", "e1-fhd-n075"]
+const PROBE := {"C11 contract rock / art grass": Vector2i(2, 10), "A5 contract rock / art grass": Vector2i(0, 4),
+	"K5 E1 / art river": Vector2i(10, 4), "E11 E1 / art settlement": Vector2i(4, 10),
+	"J10 initial / art clear": Vector2i(9, 9), "C3 initial, occupied #1": Vector2i(2, 2)}
+## Contract rock cells: the after view draws nothing over them outside build mode (art '+' and '#').
+const ALIGN := [Vector2i(0, 4), Vector2i(0, 7), Vector2i(15, 7), Vector2i(5, 0), Vector2i(3, 0), Vector2i(14, 2)]
+
+var cat
+var side := ""
+var scratch := ""
+var out := ""
+var screens := ""
+var compare := ""
+var results: Array = []
+var records := {"shots": {}, "sweeps": {}, "mains": {}}
+var wall := 1792100000000
+var mono := 1000000
+
+func _initialize() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--side="): side = a.substr(7)
+		if a.begins_with("--scratch="): scratch = a.substr(10)
+		if a.begins_with("--out="): out = a.substr(6)
+		if a.begins_with("--screens="): screens = a.substr(10)
+		if a.begins_with("--compare="): compare = a.substr(10)
+	call_deferred("run")
+
+func ok(label: String, pass_: bool, detail = "") -> void:
+	results.append({"name": label, "ok": pass_, "detail": str(detail) if not pass_ else ""})
+	if not pass_: print("FAIL ", label, " :: ", detail)
+
+func eq(label: String, a, b) -> void: ok(label, a == b, [a, b])
+
+func r2a(r) -> Array: return [r.position.x, r.position.y, r.size.x, r.size.y]
+
+func stats(a: Array) -> Dictionary:
+	if a.is_empty(): return {}
+	var s := a.duplicate()
+	s.sort()
+	var sum := 0.0
+	for v in s: sum += v
+	return {"n": s.size(), "min": s[0], "mean": sum / s.size(), "p95": s[int(floor(0.95 * (s.size() - 1)))], "max": s[-1]}
+
+# ---- fixtures (base() verbatim from ft05_runner.gd @ 8a1fb7f 93-99, as in ir04_pack.gd)
+func base() -> Dictionary:
+	var w := World.new_world(cat, wall)
+	for b in [["G1",2,2],["C1",3,3],["N1",4,2],["N2",6,2],["N3",7,2],["N4",4,5],["U1",6,5],["R1",7,5]]:
+		w = Commands.build(cat, w, "F01", b[0], b[1], b[2], 0)["world"]
+	return w
+
+func e1_world() -> Dictionary:
+	var w := base()
+	w["researched"].append("T1-01")
+	w["coins_uC"] = Dec.fmt(100000 * Dec.UC_PER_C)
+	var r: Dictionary = Commands.buy_expansion(cat, w, "F01", "F01-E1")
+	ok("buy F01-E1 (contract)", r["ok"], r["reasons"])
+	w = r["world"]
+	for b in [["G1", 10, 4], ["C1", 4, 10]]:
+		var rb: Dictionary = Commands.build(cat, w, "F01", b[0], b[1], b[2], 0)
+		ok("contract allows %s at %s (art: obstruction)" % [b[0], GridBasis.coord(b[1], b[2])], rb["ok"], rb["reasons"])
+		w = rb["world"]
+	return w
+
+func seed_dir(w: Dictionary, name_: String) -> String:
+	var dir := scratch.path_join(name_)
+	DirAccess.make_dir_recursive_absolute(dir)
+	ok("legal fixture " + name_, World.validate(cat, w).is_empty(), World.validate(cat, w))
+	var store = Store.new(cat, dir)
+	store.open()
+	ok("commit fixture " + name_, store.commit(w)["ok"])
+	store.close()
+	return dir
+
+func open_main(name_: String, w: Dictionary, size: Vector2i) -> Array:
+	var dir := seed_dir(w, name_)
+	wall = w["wall_consumed_ms"]
+	mono = 1000000
+	var sv := SubViewport.new()
+	sv.size = size
+	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(sv)
+	RenderingServer.viewport_set_measure_render_time(sv.get_viewport_rid(), true)
+	var m = Main.new()
+	m.autostart = false
+	sv.add_child(m)
+	m.set_process(false)
+	m.session_hook = func(ns):
+		ns.wall_clock = func(): return wall
+		ns.mono_clock = func(): return mono
+	var tex0: float = Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED)
+	var t0 := Time.get_ticks_usec()
+	m.boot(PackedStringArray(["--verification-dir=" + dir, "--theme=day"]))
+	var boot_ms := (Time.get_ticks_usec() - t0) / 1000.0
+	var n := 0
+	while m.session.state == "recovering" and n < 1000:
+		m._process(0)
+		n += 1
+	m._process(0)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var first_ms := (Time.get_ticks_usec() - t0) / 1000.0
+	eq(name_ + " session ready (operating)", m.session.state, "ready")
+	var wt = m.view.get("_whole")
+	records["mains"][name_] = {"viewport": [size.x, size.y], "boot_ms": boot_ms, "boot_to_first_drawn_frame_ms": first_ms,
+		"texture_mem_before_boot": tex0, "texture_mem_after_first_frame": Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED),
+		"whole_loaded": wt != null, "terrain_textures_loaded": m.view._tex.keys().filter(func(k): return k.contains("/terrain/"))}
+	return [sv, m]
+
+func set_zoom(m, pct: int) -> void:
+	m.view._user_view = false
+	m.view._fit()  # back to the initial 100 % view centred on the initial land
+	var c := Vector2(m.view.map_rect().get_center())
+	var d: int = ZOOM_DIR[pct]
+	for i in absi(d):
+		m.h_zoom(c, signi(d))
+	eq("zoom %d" % pct, m.view.basis.zoom_pct(), pct)
+
+func set_theme(m, t: String) -> void:
+	m.theme_fixed = t
+	m._apply_theme()
+	eq("art theme " + t, m.view.art_theme, t)
+
+func canvas_calls(sv: SubViewport):
+	if not ClassDB.class_has_integer_constant("RenderingServer", "VIEWPORT_RENDER_INFO_TYPE_CANVAS"):
+		return null
+	var t: int = ClassDB.class_get_integer_constant("RenderingServer", "VIEWPORT_RENDER_INFO_TYPE_CANVAS")
+	return RenderingServer.viewport_get_render_info(sv.get_viewport_rid(), t, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
+
+func shot(sv: SubViewport, m, name_: String) -> void:
+	m.view.queue_redraw()
+	for i in 4: await process_frame
+	await RenderingServer.frame_post_draw
+	var rid := sv.get_viewport_rid()
+	var img := sv.get_texture().get_image()
+	var path := screens.path_join(name_ + ".png")
+	ok("saved " + name_, img.save_png(path) == OK)
+	var b = m.view.basis
+	var cells := {}
+	for c in ALIGN:
+		cells[GridBasis.coord(c.x, c.y)] = r2a(b.cell_rect(c.x, c.y))
+	records["shots"][name_] = {"size": [img.get_width(), img.get_height()],
+		"view_rect": r2a(m.view.get_global_rect()), "map_rect": r2a(m.view.map_rect()),
+		"zoom_pct": b.zoom_pct(), "origin": [b.origin.x, b.origin.y], "map_size": [b.map_size().x, b.map_size().y],
+		"cell_size": [b.cell_size().x, b.cell_size().y], "align_cells_view_px": cells,
+		"theme": m.view.art_theme, "build_mode": m.view.build_mode, "whole": m.view.get("_whole") != null,
+		"draw_calls_in_frame": Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+		"canvas_draw_calls_viewport": canvas_calls(sv),
+		"texture_mem_used": Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED),
+		"viewport_render_cpu_ms": RenderingServer.viewport_get_measured_render_time_cpu(rid),
+		"viewport_render_gpu_ms": RenderingServer.viewport_get_measured_render_time_gpu(rid),
+		"png_sha256": FileAccess.get_sha256(path)}
+
+func sweep(sv: SubViewport, m, name_: String) -> void:
+	var rid := sv.get_viewport_rid()
+	var steps: Array = []
+	for i in 40: steps.append(Vector2(-24, 0))
+	for i in 40: steps.append(Vector2(24, 0))
+	for i in 30: steps.append(Vector2(0, -24))
+	for i in 30: steps.append(Vector2(0, 24))
+	var frame_ms: Array = []
+	var render_ms: Array = []
+	var calls: Array = []
+	await process_frame
+	var t := Time.get_ticks_usec()
+	for d in steps:
+		m.view.pan_by(d)
+		await process_frame
+		var n := Time.get_ticks_usec()
+		frame_ms.append((n - t) / 1000.0)
+		t = n
+		render_ms.append(RenderingServer.viewport_get_measured_render_time_cpu(rid) + RenderingServer.viewport_get_measured_render_time_gpu(rid))
+		calls.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+	records["sweeps"][name_] = {"frames": steps.size(), "pan_px_per_frame": 24, "zoom_pct": m.view.basis.zoom_pct(),
+		"build_mode": m.view.build_mode, "frame_interval_ms": stats(frame_ms), "viewport_render_cpu_plus_gpu_ms": stats(render_ms),
+		"draw_calls_in_frame": stats(calls)}
+
+func contract_probe(m, tag: String) -> void:
+	var cw: Dictionary = m.session.world
+	var rec := {}
+	for k in PROBE:
+		var c: Vector2i = PROBE[k]
+		rec[k] = {"land": World.land(cat, cw, "F01", c.x, c.y), "hover_idle": m._hover_text(c),
+			"reasons_C1": Commands.placement_reasons(cat, cw, "F01", "C1", c.x, c.y, 0)}
+	m.input.begin_build("C1")
+	for k in PROBE:
+		rec[k]["hover_build"] = m._hover_text(PROBE[k])
+	m.input.end_build()
+	records["contract_" + tag] = rec
+
+func whole_texture(m) -> void:
+	var wt = m.view.get("_whole")
+	var has_table := ResourceLoader.exists(FIELD_ART)
+	if side == "before":
+		ok("before: no whole-field table", not has_table)
+		ok("before: no whole-field texture", wt == null)
+		return
+	ok("after: whole-field table present", has_table)
+	var table = load(FIELD_ART)
+	eq("after: F01 entry", table.WHOLE.get("F01", ""), SRC_PNG)
+	ok("after: whole-field texture loaded", wt != null)
+	if wt == null:
+		return
+	var img: Image = wt.get_image()
+	var reload: Array = []
+	for i in 3:
+		var t0 := Time.get_ticks_usec()
+		var r = ResourceLoader.load(SRC_PNG, "", ResourceLoader.CACHE_MODE_IGNORE)
+		reload.append((Time.get_ticks_usec() - t0) / 1000.0)
+		ok("reload %d" % i, r != null)
+	records["whole_texture"] = {"resource_path": wt.resource_path, "class": wt.get_class(), "size": [wt.get_width(), wt.get_height()],
+		"image_format": img.get_format(), "mipmaps": img.has_mipmaps(), "mipmap_count": img.get_mipmap_count(),
+		"data_bytes_with_mipmaps": img.get_data_size(), "reload_ms_cache_ignore": reload}
+	eq("after: texture 1600x900", [wt.get_width(), wt.get_height()], [1600, 900])
+	ok("after: mipmaps", img.has_mipmaps())
+	eq("after: whole drawn rect = map rect at 100 %", m.view.basis.map_size(), Vector2i(1536, 864))
+
+func capture_side() -> void:
+	var t_start: float = Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED)
+	records["texture_mem_at_start"] = t_start
+	# A: base world, 1280x720
+	var a: Array = await open_main("base-1280", base(), Vector2i(1280, 720))
+	var sv: SubViewport = a[0]
+	var m = a[1]
+	whole_texture(m)
+	contract_probe(m, "base")
+	for pct in [75, 100, 125, 150]:
+		set_zoom(m, pct)
+		await shot(sv, m, "d%03d" % pct)
+		await sweep(sv, m, "d%03d" % pct)
+		set_zoom(m, pct)
+		m.input.begin_build("C1")
+		ok("build mode on", m.view.build_mode)
+		await shot(sv, m, "d%03d-build" % pct)
+		await sweep(sv, m, "d%03d-build" % pct)
+		m.input.end_build()
+		ok("build mode off", not m.view.build_mode)
+	set_theme(m, "night")
+	for pct in [75, 100, 125, 150]:
+		set_zoom(m, pct)
+		await shot(sv, m, "n%03d" % pct)
+	set_zoom(m, 100)
+	m.input.begin_build("C1")
+	await shot(sv, m, "n100-build")
+	m.input.end_build()
+	sv.free()
+	# B: E1 bought, G1 on K5-K7 (art: river) and C1 on E11 (art: settlement)
+	a = await open_main("e1-1280", e1_world(), Vector2i(1280, 720))
+	sv = a[0]
+	m = a[1]
+	contract_probe(m, "e1")
+	set_zoom(m, 100)
+	await shot(sv, m, "e1-d100")
+	m.input.begin_build("C1")
+	await shot(sv, m, "e1-d100-build")
+	m.input.end_build()
+	set_theme(m, "night")
+	set_zoom(m, 100)
+	await shot(sv, m, "e1-n100")
+	sv.free()
+	# C: base world, 1920x1080 (whole map in view at 75 %)
+	a = await open_main("base-1920", base(), Vector2i(1920, 1080))
+	sv = a[0]
+	m = a[1]
+	for pct in [75, 100]:
+		set_zoom(m, pct)
+		await shot(sv, m, "fhd-d%03d" % pct)
+	set_zoom(m, 75)
+	m.input.begin_build("C1")
+	await shot(sv, m, "fhd-d075-build")
+	m.input.end_build()
+	set_theme(m, "night")
+	set_zoom(m, 75)
+	await shot(sv, m, "fhd-n075")
+	var mr: Rect2i = m.view.map_rect()
+	var b = m.view.basis
+	ok("fhd 75 %: whole map inside the map rect", mr.encloses(Rect2i(b.cell_pos(0, 0), b.map_size())), [r2a(mr), b.cell_pos(0, 0), b.map_size()])
+	sv.free()
+	# D: E1 world, 1920x1080 75 % (whole map: G1 on K5-K7 and C1 on E11 are in view)
+	a = await open_main("e1-1920", e1_world(), Vector2i(1920, 1080))
+	sv = a[0]
+	m = a[1]
+	set_zoom(m, 75)
+	await shot(sv, m, "e1-fhd-d075")
+	m.input.begin_build("C1")
+	await shot(sv, m, "e1-fhd-d075-build")
+	m.input.end_build()
+	set_theme(m, "night")
+	set_zoom(m, 75)
+	await shot(sv, m, "e1-fhd-n075")
+	sv.free()
+
+# ---- after only: comparison against the before run
+func crop(img: Image, r: Rect2i) -> Image:
+	var c := img.get_region(r)
+	c.convert(Image.FORMAT_RGB8)
+	return c
+
+func align_check(img: Image, rec: Dictionary) -> void:
+	var src := Image.load_from_file(ProjectSettings.globalize_path(SRC_PNG))
+	src.convert(Image.FORMAT_RGB8)
+	var vr: Array = rec["view_rect"]
+	var rows := {}
+	for c in ALIGN:
+		var cr: Array = rec["align_cells_view_px"][GridBasis.coord(c.x, c.y)]
+		var r := Rect2i(int(vr[0] + cr[0]), int(vr[1] + cr[1]), int(cr[2]), int(cr[3]))
+		var got := crop(img, r)
+		var row := {}
+		for k in ["same", "right", "down"]:
+			var o: Vector2i = {"same": Vector2i.ZERO, "right": Vector2i(1, 0) if c.x < 15 else Vector2i(-1, 0), "down": Vector2i(0, 1) if c.y < 11 else Vector2i(0, -1)}[k]
+			var s := src.get_region(Rect2i((c.x + o.x) * 100, (c.y + o.y) * 75, 100, 75))
+			s.resize(r.size.x, r.size.y, Image.INTERPOLATE_CUBIC)
+			row[k] = got.compute_image_metrics(s, false)["root_mean_squared"]
+		ok("aligned %s: same-cell RMS below both neighbours" % GridBasis.coord(c.x, c.y), row["same"] < row["right"] and row["same"] < row["down"], row)
+		rows[GridBasis.coord(c.x, c.y)] = row
+	records["alignment_fhd_d075"] = {"method": "screenshot cell crop vs source PNG cell (100x75, cubic-resized to the drawn cell) RMS; neighbour cells as control", "cells": rows}
+
+func compose() -> void:
+	var bdir := compare
+	var brec = JSON.parse_string(FileAccess.get_file_as_string(bdir.path_join("result.json")))
+	ok("before result readable", brec != null)
+	if brec == null:
+		return
+	var bshots: Dictionary = brec["records"]["shots"]
+	var kb: Array = bshots.keys()
+	var ka: Array = records["shots"].keys()
+	kb.sort()
+	ka.sort()
+	eq("same shot list", kb, ka)  # result.json is written with sorted keys
+	for k in ["contract_base", "contract_e1"]:
+		eq("contract unchanged: " + k, JSON.stringify(brec["records"][k]), JSON.stringify(JSON.parse_string(JSON.stringify(records[k]))))
+	DirAccess.make_dir_recursive_absolute(out.get_base_dir().path_join("compare"))
+	var diff := {}
+	for name_ in records["shots"]:
+		var ar: Dictionary = JSON.parse_string(JSON.stringify(records["shots"][name_]))
+		var br: Dictionary = bshots.get(name_, {})
+		for g in ["size", "view_rect", "map_rect", "zoom_pct", "origin", "map_size", "theme", "build_mode"]:
+			eq("%s same %s" % [name_, g], br.get(g), ar[g])
+		var ia := Image.load_from_file(screens.path_join(name_ + ".png"))
+		var ib := Image.load_from_file(bdir.path_join("screens").path_join(name_ + ".png"))
+		ia.convert(Image.FORMAT_RGB8)
+		ib.convert(Image.FORMAT_RGB8)
+		var w := ia.get_width()
+		var h := ia.get_height()
+		var v := Rect2i(int(ar["view_rect"][0]), int(ar["view_rect"][1]), int(ar["view_rect"][2]), int(ar["view_rect"][3]))
+		var outside := [Rect2i(0, 0, w, v.position.y), Rect2i(0, v.end.y, w, h - v.end.y),
+			Rect2i(0, v.position.y, v.position.x, v.size.y), Rect2i(v.end.x, v.position.y, w - v.end.x, v.size.y)]
+		var same_out := true
+		for r in outside:
+			if r.size.x > 0 and r.size.y > 0 and ia.get_region(r).get_data() != ib.get_region(r).get_data():
+				same_out = false
+		ok("%s: pixels outside the map view identical" % name_, same_out)
+		var inside := crop(ia, v).compute_image_metrics(crop(ib, v), false)
+		var changed := 0
+		var total := 0
+		for y in range(v.position.y, v.end.y, 4):
+			for x in range(v.position.x, v.end.x, 4):
+				total += 1
+				if ia.get_pixel(x, y) != ib.get_pixel(x, y): changed += 1
+		ok("%s: map view changed" % name_, changed > 0)
+		diff[name_] = {"outside_view_identical": same_out, "view_rect": ar["view_rect"],
+			"view_rms": inside["root_mean_squared"], "view_mean_abs": inside["mean"],
+			"view_changed_fraction_stride4": float(changed) / total}
+		if name_ == "fhd-d075":
+			align_check(ia, ar)
+		if name_ in KEY:
+			await composite(name_, ib, ia)
+	records["before_after"] = diff
+
+func composite(name_: String, before: Image, after: Image) -> void:
+	var sc := minf(1.0, 1280.0 / before.get_width())
+	var w := int(round(before.get_width() * sc))
+	var h := int(round(before.get_height() * sc))
+	var sv := SubViewport.new()
+	sv.size = Vector2i(w * 2 + 24, h + 44)
+	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(sv)
+	var bg := ColorRect.new()
+	bg.color = Color("#14181c")
+	bg.size = Vector2(sv.size)
+	sv.add_child(bg)
+	var labels := ["改前 HEAD 9427c97 · B01 v004 逐格地形 · " + name_, "改后 批A · F01 v006 整图（占格仍按 FT-01 合同）· " + name_]
+	var imgs := [before, after]
+	for i in 2:
+		var tr := TextureRect.new()
+		tr.texture = ImageTexture.create_from_image(imgs[i])
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_SCALE
+		tr.position = Vector2(8 + i * (w + 8), 36)
+		tr.size = Vector2(w, h)
+		sv.add_child(tr)
+		var lb := Label.new()
+		lb.text = labels[i]
+		lb.position = Vector2(8 + i * (w + 8), 6)
+		lb.add_theme_font_size_override("font_size", 18)
+		lb.add_theme_color_override("font_color", Color(0.92, 0.92, 0.92))
+		sv.add_child(lb)
+	for i in 4: await process_frame
+	await RenderingServer.frame_post_draw
+	var p := out.get_base_dir().path_join("compare").path_join(name_ + "-before-left-after-right.png")
+	ok("composite " + name_, sv.get_texture().get_image().save_png(p) == OK)
+	records.get_or_add("composites", {})[name_] = {"file": "compare/" + name_ + "-before-left-after-right.png", "scale": sc,
+		"sha256": FileAccess.get_sha256(p)}
+	sv.free()
+
+func run() -> void:
+	cat = Catalog.load_dir()["catalog"]
+	ok("windowed (SubViewport capture needs a renderer)", DisplayServer.get_name() != "headless", DisplayServer.get_name())
+	ok("side given", side in ["before", "after"], side)
+	if DisplayServer.get_name() != "headless" and side in ["before", "after"]:
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+		Engine.max_fps = 0
+		records["renderer"] = {"method": RenderingServer.get_current_rendering_method(), "adapter": RenderingServer.get_video_adapter_name(),
+			"vendor": RenderingServer.get_video_adapter_vendor(), "api": RenderingServer.get_video_adapter_api_version(),
+			"engine": Engine.get_version_info()["string"], "vsync": DisplayServer.window_get_vsync_mode()}
+		DirAccess.make_dir_recursive_absolute(scratch)
+		DirAccess.make_dir_recursive_absolute(screens)
+		await capture_side()
+		if side == "after" and compare != "":
+			await compose()
+	var fails := results.filter(func(r): return not r["ok"]).size()
+	var f := FileAccess.open(out, FileAccess.WRITE)
+	f.store_string(JSON.stringify({"runner": "artA_shots.gd", "side": side, "checks": results.size(), "failures": fails,
+		"records": records, "results": results}, "  "))
+	f.close()
+	print("ARTA %s checks=%d failures=%d" % [side, results.size(), fails])
+	quit(0 if fails == 0 else 1)

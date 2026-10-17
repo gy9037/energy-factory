@@ -1,0 +1,22 @@
+{
+  "HOME_identity_changed": "runs: no; import steps: HOME=<run>/import-home-<side> (editor settings/cache land in the run dir)",
+  "method": "sandbox-exec: deny child HOME reads/writes except this run dir and the read-only pinned engine app; deny writes to both default save roots and to each snapshot except its .godot (import profiles: the snapshot being imported is writable, the other is not)",
+  "home_roots": [
+    "/Users/guoyong"
+  ],
+  "read_exceptions": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft09/run-20261017T085133Z-artA",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory/.tools/godot-macos/Godot.app"
+  ],
+  "write_exception": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft09/run-20261017T085133Z-artA",
+  "profiles": {
+    "run-protection.sb": "70619255809d507af4b35dcbd87ba2e1aadc1cf772fed9d50de4521a7a85a30c",
+    "import-before.sb": "22cf4e981f87d07a49cd01543d2ad076fd89fc039eddf340b8f5a1f398d7a899",
+    "import-after.sb": "26326ae4aa989605e03565343dd58bdf919e5522a7216e07442ff867eda80ef5"
+  },
+  "default_roots": [
+    "/Users/guoyong/Library/Application Support/EnergyFactoryFormalF1",
+    "/Users/guoyong/Library/Application Support/EnergyFactoryP4"
+  ],
+  "default_dir_check": "metadata only (mode/size/mtime/inode/nlink), contents never read"
+}
