@@ -640,6 +640,20 @@ func t09(scratch: String) -> void:
 	var bad_sha := good.duplicate()
 	bad_sha[bad_sha.size() - 5] = 48 if bad_sha[bad_sha.size() - 5] != 48 else 49
 	eq("codec rejects wrong envelope sha", Codec.decode(cat, bad_sha)["kind"], "invalid")
+	# FT05-IR-03: the demo save_store envelope {"payload", "checksum"} (format inside the payload) is a demo
+	# save for every demo format, whatever its checksum; the formal envelope stays {payload, sha256} only.
+	for n in 5:
+		var dtxt := JSON.stringify({"format": "energy-factory-p%d" % n, "schema": n + 1, "state": {}})
+		var denv := JSON.stringify({"payload": dtxt, "checksum": dtxt.sha256_text()}).to_utf8_buffer()
+		eq("codec: demo store envelope p%d is demo" % n, [Codec.decode(cat, denv)["kind"], Codec.decode(cat, denv)["error"]], ["demo", "旧 demo 存档"])
+	var p4txt := JSON.stringify({"format": "energy-factory-p4", "schema": 5})
+	eq("codec: demo store envelope with a wrong checksum is still demo, not damaged",
+		Codec.decode(cat, JSON.stringify({"payload": p4txt, "checksum": "0".repeat(64)}).to_utf8_buffer())["kind"], "demo")
+	var ftxt := Codec.payload_text(gw)
+	eq("codec: a formal payload in the demo {payload, checksum} envelope is invalid",
+		Codec.decode(cat, JSON.stringify({"payload": ftxt, "checksum": ftxt.sha256_text()}).to_utf8_buffer())["kind"], "invalid")
+	eq("codec: {payload, checksum} with a non-JSON payload is invalid",
+		Codec.decode(cat, JSON.stringify({"payload": "not json", "checksum": "not json".sha256_text()}).to_utf8_buffer())["kind"], "invalid")
 
 
 # ---------------------------------------------------------------- review regressions F03-01..06

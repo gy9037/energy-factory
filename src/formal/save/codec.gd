@@ -46,6 +46,14 @@ static func decode(cat, bytes: PackedByteArray) -> Dictionary:
 		return _res("invalid", "信封无法解析")
 	if env.has("format") and env["format"] in DEMO_FORMATS:
 		return _res("demo", "旧 demo 存档")
+	# The demo save_store envelope (p0–p4): {"checksum": <sha256>, "payload": "<text>"}, format inside the
+	# payload. Classified by that format alone: a demo save is never read, so its checksum is not judged
+	# and it is never treated as damaged (FT-02 §1.2). Quiet parse: a non-JSON payload falls through to invalid.
+	if env.size() == 2 and typeof(env.get("checksum")) == TYPE_STRING and typeof(env.get("payload")) == TYPE_STRING:
+		var dj := JSON.new()
+		if dj.parse(env["payload"]) == OK and typeof(dj.data) == TYPE_DICTIONARY \
+				and dj.data.get("format") in DEMO_FORMATS:
+			return _res("demo", "旧 demo 存档")
 	if env.size() != 2 or typeof(env.get("payload")) != TYPE_STRING or typeof(env.get("sha256")) != TYPE_STRING:
 		return _res("invalid", "信封结构不符")
 	var txt: String = env["payload"]

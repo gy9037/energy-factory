@@ -408,8 +408,9 @@ func demo_input(k: String) -> PackedByteArray:
 	return FileAccess.get_file_as_bytes(path)
 
 func reject_mode() -> void:
-	# Contrast only (the real demo bytes are demo_mode): the real p4 payload text re-wrapped in the two
-	# shapes Codec.decode recognises as demo - formal envelope {payload, sha256}, and a top-level format.
+	# Contrast only (the real demo bytes, envelope {checksum, payload}, are demo_mode): the real p4 payload
+	# text re-wrapped in the two other shapes Codec.decode recognises as demo - formal envelope
+	# {payload, sha256}, and a top-level format.
 	var p4 := demo_input("p4")
 	var p4env: Dictionary = JSON.parse_string(p4.get_string_from_utf8())
 	var p4txt: String = p4env["payload"]
