@@ -1,0 +1,153 @@
+{
+  "pass": true,
+  "guard_status": "SPAWNED",
+  "stop_on_error": true,
+  "parse_only": false,
+  "checks": {
+    "candidates": 6,
+    "complete": true,
+    "devices": 1801,
+    "enabled_fields": 6,
+    "fields": [
+      {
+        "id": "F01",
+        "kinds": {
+          "G1": 1,
+          "G2": 1,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "U1": 108
+        },
+        "occupied_cells": 128,
+        "owned_cells": 128
+      },
+      {
+        "id": "F02",
+        "kinds": {
+          "G1": 1,
+          "G2": 1,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "U1": 190
+        },
+        "occupied_cells": 210,
+        "owned_cells": 210
+      },
+      {
+        "id": "F03",
+        "kinds": {
+          "G1": 1,
+          "G2": 1,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "U1": 226
+        },
+        "occupied_cells": 246,
+        "owned_cells": 246
+      },
+      {
+        "id": "F04",
+        "kinds": {
+          "G1": 1,
+          "G2": 1,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "U1": 230
+        },
+        "occupied_cells": 250,
+        "owned_cells": 250
+      },
+      {
+        "id": "F05",
+        "kinds": {
+          "G1": 1,
+          "G2": 1,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "U1": 338
+        },
+        "occupied_cells": 358,
+        "owned_cells": 358
+      },
+      {
+        "id": "F06",
+        "kinds": {
+          "G1": 1,
+          "G2": 1,
+          "N1": 1,
+          "N2": 1,
+          "N3": 1,
+          "N4": 1,
+          "U1": 673
+        },
+        "occupied_cells": 693,
+        "owned_cells": 693
+      }
+    ],
+    "fixture": "explicit all-tech, paid-land data fixture; not natural progression",
+    "fixture_build_and_validation_us": 1075908,
+    "full_v2_plan_executed": false,
+    "in_progress": "",
+    "measurement_scope": "assess only; no outer real tick/store/UI pump timing",
+    "samples": [
+      {
+        "actual_q": 1,
+        "answer": {
+          "id": 0,
+          "ok": true,
+          "reason": "waiting_for_existing_capacity"
+        },
+        "cache_entries": 361,
+        "cache_hits": 0,
+        "candidate_ticks": 6,
+        "elapsed_us": 7949367,
+        "forecast_ticks": 361,
+        "label": "cold",
+        "world_unchanged": true
+      },
+      {
+        "actual_q": 1,
+        "answer": {
+          "id": 0,
+          "ok": true,
+          "reason": "waiting_for_existing_capacity"
+        },
+        "cache_entries": 361,
+        "cache_hits": 1,
+        "candidate_ticks": 6,
+        "elapsed_us": 91329,
+        "forecast_ticks": 0,
+        "label": "repeat",
+        "world_unchanged": true
+      },
+      {
+        "actual_q": 1,
+        "answer": {
+          "id": 0,
+          "ok": true,
+          "reason": "waiting_for_existing_capacity"
+        },
+        "cache_entries": 361,
+        "cache_hits": 0,
+        "candidate_ticks": 6,
+        "elapsed_us": 8251324,
+        "forecast_ticks": 361,
+        "label": "fresh-cold",
+        "world_unchanged": true
+      }
+    ],
+    "scenario": "dense",
+    "validation_errors": [],
+    "world_hash": "adbfdbfc5e51d5973aaf0fa540da6185c4a36cfe3cafe79bc33961720974fcdb"
+  }
+}

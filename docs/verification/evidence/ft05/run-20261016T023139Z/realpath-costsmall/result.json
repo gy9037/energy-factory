@@ -1,0 +1,77 @@
+{
+  "candidates": 1,
+  "complete": true,
+  "devices": 7,
+  "enabled_fields": 1,
+  "fields": [
+    {
+      "id": "F01",
+      "kinds": {
+        "G1": 1,
+        "G2": 1,
+        "N1": 1,
+        "N2": 1,
+        "N3": 1,
+        "N4": 1,
+        "U1": 1
+      },
+      "occupied_cells": 21,
+      "owned_cells": 128
+    }
+  ],
+  "fixture": "explicit all-tech, paid-land data fixture; not natural progression",
+  "fixture_build_and_validation_us": 1101,
+  "full_v2_plan_executed": false,
+  "in_progress": "",
+  "measurement_scope": "assess only; no outer real tick/store/UI pump timing",
+  "samples": [
+    {
+      "actual_q": 1,
+      "answer": {
+        "id": 0,
+        "ok": true,
+        "reason": "waiting_for_existing_capacity"
+      },
+      "cache_entries": 361,
+      "cache_hits": 0,
+      "candidate_ticks": 6,
+      "elapsed_us": 105836,
+      "forecast_ticks": 361,
+      "label": "cold",
+      "world_unchanged": true
+    },
+    {
+      "actual_q": 1,
+      "answer": {
+        "id": 0,
+        "ok": true,
+        "reason": "waiting_for_existing_capacity"
+      },
+      "cache_entries": 361,
+      "cache_hits": 1,
+      "candidate_ticks": 6,
+      "elapsed_us": 1427,
+      "forecast_ticks": 0,
+      "label": "repeat",
+      "world_unchanged": true
+    },
+    {
+      "actual_q": 1,
+      "answer": {
+        "id": 0,
+        "ok": true,
+        "reason": "waiting_for_existing_capacity"
+      },
+      "cache_entries": 361,
+      "cache_hits": 0,
+      "candidate_ticks": 6,
+      "elapsed_us": 104732,
+      "forecast_ticks": 361,
+      "label": "fresh-cold",
+      "world_unchanged": true
+    }
+  ],
+  "scenario": "small",
+  "validation_errors": [],
+  "world_hash": "396676ffdc8c47ead572bcf403733e082420f4b9952b54841dfb77e8fd8437ec"
+}

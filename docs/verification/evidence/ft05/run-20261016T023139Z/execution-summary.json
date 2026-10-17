@@ -1,0 +1,323 @@
+{
+  "source_sha": "3dc798364fef9456c7c55b8fafbb5ecc19fed844",
+  "context_head": "13ae7e2811860a0b717da2defdadd8f9aa583703",
+  "phase": "WIP validation complete to bounded scope; final implementation/design review still pending",
+  "model_registered": "GPT-6.1-Sol xhigh",
+  "model_runtime_verified": false,
+  "session": "term_0facade5-de10-4e10-928c-00c1d2e35a05",
+  "commit_created": null,
+  "home_identity_changed": false,
+  "home_access_isolation": "sandbox deny HOME read/write except scoped run and read-only pinned App; see isolation.json",
+  "engine_started": true,
+  "headless_function_checks": {
+    "checks": 490,
+    "failures": 0,
+    "measurements": {
+      "night_solar_first_us": 86522,
+      "night_solar_forecast_ticks": 361,
+      "projection_cache_entries": 367
+    }
+  },
+  "window_function_checks": {
+    "checks": 490,
+    "failures": 0,
+    "measurements": {
+      "night_solar_first_us": 91757,
+      "night_solar_forecast_ticks": 361,
+      "projection_cache_entries": 367
+    }
+  },
+  "window_capture_type": "SubViewport real renderer + scripted signals, no native mouse/keyboard",
+  "screenshots": 9,
+  "first_alias_failure": "Preserved execvp denial before engine; argv alias vs real App exception; validation infrastructure, not product",
+  "parse_pass": true,
+  "home_canary_pass": true,
+  "product_inputs_unchanged": true,
+  "default_metadata_identical": true,
+  "last_process_gate_clear": true,
+  "stages": [
+    {
+      "id": "realpath-parse",
+      "status": "PASS_BOUNDED_SAMPLES",
+      "raw_result": "realpath-parse-result.json"
+    },
+    {
+      "id": "realpath-run",
+      "status": "PASS_BOUNDED_SAMPLES",
+      "raw_result": "realpath-run-result.json"
+    },
+    {
+      "id": "realpath-window",
+      "status": "PASS_BOUNDED_SAMPLES",
+      "raw_result": "realpath-window-result.json"
+    },
+    {
+      "id": "realpath-costsmall",
+      "status": "PASS_BOUNDED_SAMPLES",
+      "raw_result": "realpath-costsmall-result.json"
+    },
+    {
+      "id": "realpath-costdense",
+      "status": "PASS_BOUNDED_SAMPLES",
+      "raw_result": "realpath-costdense-result.json"
+    },
+    {
+      "id": "realpath-costdensefull",
+      "status": "PARTIAL_WATCHDOG_STOP",
+      "raw_result": "realpath-costdensefull-result.json"
+    }
+  ],
+  "six_field_full_window": {
+    "status": "NOT_FULLY_TESTED",
+    "fixtures_validated": true,
+    "devices": 783,
+    "enabled_fields": 6,
+    "normal_candidates": 522,
+    "process_watchdog_s": 40,
+    "samples_returned": 0,
+    "actual_q": null,
+    "forecast_ticks": null,
+    "reason": "Cold assess did not return within the process watchdog; owned process terminated and no further engine launched"
+  },
+  "full_v2_plan_executed": false,
+  "not_executed": [
+    "20 cold/100 hot/3 new-process repetitions",
+    "22-kind mixed dense max and cooler contact load",
+    "all causal invalidations and 6/1440 reference boundaries",
+    "independent no-cache/no-prune reference equivalence",
+    "actual Session.frame/main._process longest stall",
+    "final package/export/native input",
+    "archived M1 generation compatibility and remaining V02-V07 expansion"
+  ],
+  "final_commit_waits": "PM design v2 approval and resulting implementation/verification",
+  "handoff": "docs/handoff/FT05-return-to-Claude.md, provisional until current FT05 cycle completes",
+  "final_protection_check": "final-protection-check.json",
+  "git_state": "git-state-final.json",
+  "handoff_sha256": "ed9de9fb55072fe1f42c11a8bbc2a6038c6420e20aef79248c04f4e023f46f54",
+  "benchmark_results": {
+    "small": {
+      "candidates": 1,
+      "complete": true,
+      "devices": 7,
+      "enabled_fields": 1,
+      "fields": [
+        {
+          "id": "F01",
+          "kinds": {
+            "G1": 1,
+            "G2": 1,
+            "N1": 1,
+            "N2": 1,
+            "N3": 1,
+            "N4": 1,
+            "U1": 1
+          },
+          "occupied_cells": 21,
+          "owned_cells": 128
+        }
+      ],
+      "fixture": "explicit all-tech, paid-land data fixture; not natural progression",
+      "fixture_build_and_validation_us": 1101,
+      "full_v2_plan_executed": false,
+      "in_progress": "",
+      "measurement_scope": "assess only; no outer real tick/store/UI pump timing",
+      "samples": [
+        {
+          "actual_q": 1,
+          "answer": {
+            "id": 0,
+            "ok": true,
+            "reason": "waiting_for_existing_capacity"
+          },
+          "cache_entries": 361,
+          "cache_hits": 0,
+          "candidate_ticks": 6,
+          "elapsed_us": 105836,
+          "forecast_ticks": 361,
+          "label": "cold",
+          "world_unchanged": true
+        },
+        {
+          "actual_q": 1,
+          "answer": {
+            "id": 0,
+            "ok": true,
+            "reason": "waiting_for_existing_capacity"
+          },
+          "cache_entries": 361,
+          "cache_hits": 1,
+          "candidate_ticks": 6,
+          "elapsed_us": 1427,
+          "forecast_ticks": 0,
+          "label": "repeat",
+          "world_unchanged": true
+        },
+        {
+          "actual_q": 1,
+          "answer": {
+            "id": 0,
+            "ok": true,
+            "reason": "waiting_for_existing_capacity"
+          },
+          "cache_entries": 361,
+          "cache_hits": 0,
+          "candidate_ticks": 6,
+          "elapsed_us": 104732,
+          "forecast_ticks": 361,
+          "label": "fresh-cold",
+          "world_unchanged": true
+        }
+      ],
+      "scenario": "small",
+      "validation_errors": [],
+      "world_hash": "396676ffdc8c47ead572bcf403733e082420f4b9952b54841dfb77e8fd8437ec"
+    },
+    "dense": {
+      "candidates": 6,
+      "complete": true,
+      "devices": 1801,
+      "enabled_fields": 6,
+      "fields": [
+        {
+          "id": "F01",
+          "kinds": {
+            "G1": 1,
+            "G2": 1,
+            "N1": 1,
+            "N2": 1,
+            "N3": 1,
+            "N4": 1,
+            "U1": 108
+          },
+          "occupied_cells": 128,
+          "owned_cells": 128
+        },
+        {
+          "id": "F02",
+          "kinds": {
+            "G1": 1,
+            "G2": 1,
+            "N1": 1,
+            "N2": 1,
+            "N3": 1,
+            "N4": 1,
+            "U1": 190
+          },
+          "occupied_cells": 210,
+          "owned_cells": 210
+        },
+        {
+          "id": "F03",
+          "kinds": {
+            "G1": 1,
+            "G2": 1,
+            "N1": 1,
+            "N2": 1,
+            "N3": 1,
+            "N4": 1,
+            "U1": 226
+          },
+          "occupied_cells": 246,
+          "owned_cells": 246
+        },
+        {
+          "id": "F04",
+          "kinds": {
+            "G1": 1,
+            "G2": 1,
+            "N1": 1,
+            "N2": 1,
+            "N3": 1,
+            "N4": 1,
+            "U1": 230
+          },
+          "occupied_cells": 250,
+          "owned_cells": 250
+        },
+        {
+          "id": "F05",
+          "kinds": {
+            "G1": 1,
+            "G2": 1,
+            "N1": 1,
+            "N2": 1,
+            "N3": 1,
+            "N4": 1,
+            "U1": 338
+          },
+          "occupied_cells": 358,
+          "owned_cells": 358
+        },
+        {
+          "id": "F06",
+          "kinds": {
+            "G1": 1,
+            "G2": 1,
+            "N1": 1,
+            "N2": 1,
+            "N3": 1,
+            "N4": 1,
+            "U1": 673
+          },
+          "occupied_cells": 693,
+          "owned_cells": 693
+        }
+      ],
+      "fixture": "explicit all-tech, paid-land data fixture; not natural progression",
+      "fixture_build_and_validation_us": 1075908,
+      "full_v2_plan_executed": false,
+      "in_progress": "",
+      "measurement_scope": "assess only; no outer real tick/store/UI pump timing",
+      "samples": [
+        {
+          "actual_q": 1,
+          "answer": {
+            "id": 0,
+            "ok": true,
+            "reason": "waiting_for_existing_capacity"
+          },
+          "cache_entries": 361,
+          "cache_hits": 0,
+          "candidate_ticks": 6,
+          "elapsed_us": 7949367,
+          "forecast_ticks": 361,
+          "label": "cold",
+          "world_unchanged": true
+        },
+        {
+          "actual_q": 1,
+          "answer": {
+            "id": 0,
+            "ok": true,
+            "reason": "waiting_for_existing_capacity"
+          },
+          "cache_entries": 361,
+          "cache_hits": 1,
+          "candidate_ticks": 6,
+          "elapsed_us": 91329,
+          "forecast_ticks": 0,
+          "label": "repeat",
+          "world_unchanged": true
+        },
+        {
+          "actual_q": 1,
+          "answer": {
+            "id": 0,
+            "ok": true,
+            "reason": "waiting_for_existing_capacity"
+          },
+          "cache_entries": 361,
+          "cache_hits": 0,
+          "candidate_ticks": 6,
+          "elapsed_us": 8251324,
+          "forecast_ticks": 361,
+          "label": "fresh-cold",
+          "world_unchanged": true
+        }
+      ],
+      "scenario": "dense",
+      "validation_errors": [],
+      "world_hash": "adbfdbfc5e51d5973aaf0fa540da6185c4a36cfe3cafe79bc33961720974fcdb"
+    }
+  }
+}

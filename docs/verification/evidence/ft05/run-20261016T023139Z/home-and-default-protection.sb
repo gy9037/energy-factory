@@ -1,0 +1,7 @@
+(version 1)
+(allow default)
+(deny file-read* (require-all (subpath "/Users/guoyong") (require-not (subpath "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T023139Z")) (require-not (subpath "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory/.tools/godot-macos/Godot.app")) ))
+(deny file-write* (require-all (subpath "/Users/guoyong") (require-not (subpath "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T023139Z"))))
+(deny file-write* (require-all (subpath "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T023139Z/source") (require-not (subpath "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261016T023139Z/source/.godot"))))
+(deny file-write* (subpath "/Users/guoyong/Library/Application Support/EnergyFactoryFormalF1"))
+(deny file-write* (subpath "/Users/guoyong/Library/Application Support/EnergyFactoryP4"))
