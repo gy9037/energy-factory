@@ -249,6 +249,12 @@ reg-ft03m 的 stderr 有一行预先声明的允许错误：`ERROR: Parse JSON f
   - `5abbec683e63f58a920214c0bb42f8a23fabdbde8badece180136eea05701d68`：前 9 个标签（parse-ft07s、ft07s-v1、ft07-v1、reg-ft04s、reg-ft04m、reg-ft03m、reg-ft05、reg-m1、reg-m1fb）。
   - `f3afda38bf3a102c66eb535d6afada324904fc58c9ccb42ec0ec0405ff45bf39`：后 21 个标签（3 个 `-v2` 和 18 个反例）。这就是提交的 `drivers/ft07_run.py`。
 - 两版的差别只有缓存绑定：`CACHED` 加入 `*.png.import`、增加第二个缓存来源和 `bindcache` 模式。签发、运行、门禁、比较和判定逻辑没有变化。
+- **中间有过一次失败的 bindcache（约 16:35 UTC），本 README 初版漏记，这里补上。**
+  - 那一版驱动已有 `bindcache` 和 `*.png.import`，但只有工作树 `.godot/imported` 一个来源，`bind` 无条件读取 `.md5`。
+  - 对 F01 整图读 `F01-whole-day.png-2ba24aae….md5` 时抛 `FileNotFoundError`，退出 1。同一脚本中后续的 `-v2` 和反例因 `|| exit 1` 都没有启动。
+  - 失败发生在复制任何缓存之前（SVG 都已绑定、被跳过；F01 是第一个待补项），也在写 `import-cache-binding.json` 之前。没有启动引擎，也没有产生标签目录或记录。
+  - 随后改为两个来源、只在 `.ctex` 和 `.md5` 都存在且 `source_md5` 一致时才采用，即 `f3afda38…`。之后的 bindcache（16:36:28 UTC）成功，是 `added_after_prepare` 中唯一的一条。
+  - 这个中间版本没有另存，sha 也没有记录。
 - `drivers/launch_guard.py` 取自 3dc7983，未改。
 
 ## 5. 隔离与完整性
