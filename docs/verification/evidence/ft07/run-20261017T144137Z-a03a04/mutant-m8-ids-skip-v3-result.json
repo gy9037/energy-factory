@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "checks": 205,
+  "failures": 5,
+  "failed": [
+    "A03 R1 #8 gone, ids 1..7 kept, the new C1 get ids 9, 10 in target order, next_device_id 11",
+    "A03 new rows are exactly World.new_device L0 rows (catalog paid_C, full life, nothing copied)",
+    "A03 receipt = the §7.2 entry (t = world t 40 as int, net_C a decimal string, ids ascending) = the only log item",
+    "A03 the receipt shares no container with the new world's log (receipt changed afterwards)",
+    "A03 constructed next id 2^53-3, two C1 bought: ids 2^53-3, 2^53-2 (consecutive), next id 2^53-1, valid"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 1.577
+}

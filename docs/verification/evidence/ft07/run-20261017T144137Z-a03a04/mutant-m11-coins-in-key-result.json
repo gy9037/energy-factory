@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "checks": 205,
+  "failures": 7,
+  "failed": [
+    "A03 sell healthy G1 #1 quoted at 36 C; after 100 ticks (life 500000 ms, coins / t moved) the same key applies, refund settled on the actual life",
+    "A04 constructed rows G1 #1 / C1 #2 / R1 #8; sell G1 + C1, move R1 to (9,9), buy U1 (9,8): key_doc is exactly the §7.1 document (healthy G basis: paid_C / lmax_ms / status, no life, no refund; non-G: fixed basis with refund_C)",
+    "A04 quote_key = SHA-256 of the canonical JSON of that literal document; catalog_sha256 is the loaded catalog's (64 hex, = world's)",
+    "A04 rich quote (UPGRADE_LOSS / STOCK_LOSS / RESEARCH_STOP / COOLING_CHANGE risks, moves, buys): no coins / heat / life / stock amount / seq / t / field_rev / funding key at any depth; STOCK_LOSS says nonzero only",
+    "A04 must not change the key: coins, heat, life, t / seq / field_rev / log, other fields, gen switch, pause, priority, research and land without an issue change, stock amount, item order",
+    "A04 natural wear, 600 ticks: the sell-G1 and identity keys equal the tick-0 keys on every tick while G1 #1 is ok",
+    "A04 Commands.repair: the key changes again (repair class); repair done by 6 ticks (status ok, life 599000 ms, coins / t moved): identity and sell keys are the tick-0 keys again"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 1.315
+}

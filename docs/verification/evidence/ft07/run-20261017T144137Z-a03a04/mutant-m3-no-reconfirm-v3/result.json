@@ -1,0 +1,1239 @@
+{
+ "runner": "tests/formal/ft07_model_runner.gd",
+ "checks": 205,
+ "failures": 2,
+ "elapsed_ms": 1034,
+ "engine": "4.7.2-stable (official)",
+ "results": [
+  {
+   "id": "A01-00",
+   "name": "catalog loads",
+   "ok": true,
+   "detail": " "
+  },
+  {
+   "id": "A01-00",
+   "name": "economy compiles from the same content dir",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A01-fix",
+   "name": "G1 L0 full life (600000 ms): 36 C",
+   "ok": true,
+   "detail": "got=true|int:36| want=true|int:36|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "G1 half life (300000 ms): 18 C",
+   "ok": true,
+   "detail": "got=true|int:18| want=true|int:18|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "G1 normal_expired (life field still full): 0 C",
+   "ok": true,
+   "detail": "got=true|int:0| want=true|int:0|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "G1 normal_expired under repair: 0 C (repair fee never refunded)",
+   "ok": true,
+   "detail": "got=true|int:0| want=true|int:0|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "G1 heat_broken (life field still full): 0 C",
+   "ok": true,
+   "detail": "got=true|int:0| want=true|int:0|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "G1 heat_broken under repair: 0 C (repair fee never refunded)",
+   "ok": true,
+   "detail": "got=true|int:0| want=true|int:0|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "G1 L2 with paid_C 360 (upgrade fees not in paid_C): still 36 C",
+   "ok": true,
+   "detail": "got=true|int:36| want=true|int:36|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "healthy G1 switched off (gen_on false), half life: 18 C, same as on",
+   "ok": true,
+   "detail": "got=true|int:18| want=true|int:18|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "S1 (paid 300): 30 C",
+   "ok": true,
+   "detail": "got=true|int:30| want=true|int:30|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "paid_C 2^53-1, G1 life 600000: 900719925474099 C, no wrap",
+   "ok": true,
+   "detail": "got=true|int:900719925474099| want=true|int:900719925474099|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "paid_C 2^53-1, G1 life 599999: floor((2^53-1) x 599999 / 6000000) = 900718424274223 C",
+   "ok": true,
+   "detail": "got=true|int:900718424274223| want=true|int:900718424274223|"
+  },
+  {
+   "id": "A01-fix",
+   "name": "paid_C 2^53 (above the loaded-save bound): refused, not clamped",
+   "ok": true,
+   "detail": "got=false|int:0|paid_C want=false|int:0|paid_C"
+  },
+  {
+   "id": "A01-fix",
+   "name": "refund_C leaves its row unchanged",
+   "ok": true,
+   "detail": "got={\n\"carry_heat\": null,\n\"carry_life\": null,\n\"expired_t\": null,\n\"field\": \"F01\",\n\"gen_on\": true,\n\"heat_mH\": 0,\n\"id\": 1,\n\"kind\": \"G4\",\n\"level\": 0,\n\"life_ms\": 450000,\n\"paid_C\": 1400,\n\"repair\": null,\n\"rot\": 0,\n\"status\": \"ok\",\n\"stock_mE\": null,\n\"x\": 0,\n\"y\": 0\n} want={\n\"carry_heat\": null,\n\"carry_life\": null,\n\"expired_t\": null,\n\"field\": \"F01\",\n\"gen_on\": true,\n\"heat_mH\": 0,\n\"id\": 1,\n\"kind\": \"G4\",\n\"level\": 0,\n\"life_ms\": 450000,\n\"paid_C\": 1400,\n\"repair\": null,\n\"rot\": 0,\n\"status\": \"ok\",\n\"stock_mE\": null,\n\"x\": 0,\n\"y\": 0\n}"
+  },
+  {
+   "id": "A01-fix",
+   "name": "content: largest lmax 2400000 ms; (10 x lmax - 1) x lmax < 57600000000000",
+   "ok": true,
+   "detail": "got=[2400000, true] want=[2400000, true]"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = INT64_MAX, refund 36, buy 50 (net 14): allowed, 9223372036840775807 µC",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:9223372036840775807 want=true|null|int:0|int:9223372036840775807"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = INT64_MAX, refund 36, buy 36 (net 0): INT64_MAX",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:9223372036854775807 want=true|null|int:0|int:9223372036854775807"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = INT64_MAX, refund 37, buy 36 (net -1): AMOUNT_RANGE, no balance",
+   "ok": true,
+   "detail": "got=false|AMOUNT_RANGE|int:0|null want=false|AMOUNT_RANGE|int:0|null"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = INT64_MIN, refund 9223372036855, buy 0: allowed, 224192 µC",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:224192 want=true|null|int:0|int:224192"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = INT64_MIN, refund 9223372036854, buy 0: short 1 C",
+   "ok": true,
+   "detail": "got=false|COINS_SHORT:1|int:1|null want=false|COINS_SHORT:1|int:1|null"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = INT64_MIN, net 1: short 9223372036856 C (no wrap)",
+   "ok": true,
+   "detail": "got=false|COINS_SHORT:9223372036856|int:9223372036856|null want=false|COINS_SHORT:9223372036856|int:9223372036856|null"
+  },
+  {
+   "id": "A01-fix",
+   "name": "coins 20 C, refund 36, buy 50: 6 C left",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:6000000 want=true|null|int:0|int:6000000"
+  },
+  {
+   "id": "A01-fix",
+   "name": "coins 10 C, refund 36, buy 50: COINS_SHORT 4",
+   "ok": true,
+   "detail": "got=false|COINS_SHORT:4|int:4|null want=false|COINS_SHORT:4|int:4|null"
+  },
+  {
+   "id": "A01-fix",
+   "name": "coins 13.5 C, net 14: under 1 C missing counts as 1",
+   "ok": true,
+   "detail": "got=false|COINS_SHORT:1|int:1|null want=false|COINS_SHORT:1|int:1|null"
+  },
+  {
+   "id": "A01-fix",
+   "name": "coins 14 C, net 14: exactly 0 left",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:0 want=true|null|int:0|int:0"
+  },
+  {
+   "id": "A01-fix",
+   "name": "coins 14.000001 C, net 14: 1 µC left",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:1 want=true|null|int:0|int:1"
+  },
+  {
+   "id": "A01-fix",
+   "name": "coins -0.5 C, net -1 (income): 0.5 C",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:500000 want=true|null|int:0|int:500000"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = INT64_MAX - 5 µC, refund 900719925474099 C: final not representable → AMOUNT_RANGE",
+   "ok": true,
+   "detail": "got=false|AMOUNT_RANGE|int:0|null want=false|AMOUNT_RANGE|int:0|null"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = (Q_MAX - 1) x 10^6 + 999999, net -1: q reaches Q_MAX with r > 775807 → AMOUNT_RANGE",
+   "ok": true,
+   "detail": "got=false|AMOUNT_RANGE|int:0|null want=false|AMOUNT_RANGE|int:0|null"
+  },
+  {
+   "id": "A01-fix",
+   "name": "c = (Q_MAX - 1) x 10^6 + 775807, net -1: exactly INT64_MAX",
+   "ok": true,
+   "detail": "got=true|null|int:0|int:9223372036854775807 want=true|null|int:0|int:9223372036854775807"
+  },
+  {
+   "id": "A01-fix",
+   "name": "several sales: R = 36 + 18 + 30 + 0 = 84; zero coins, buy 0 → 84 C",
+   "ok": true,
+   "detail": "got=[\"true|int:84\", \"true|null|int:0|int:84000000\"] want=[\"true|int:84\", \"true|null|int:0|int:84000000\"]"
+  },
+  {
+   "id": "A01-fix",
+   "name": "zero refund (no row sold): R = 0; coins 50 C, buy 50 → 0 left",
+   "ok": true,
+   "detail": "got=[\"true|int:0\", \"true|null|int:0|int:0\"] want=[\"true|int:0\", \"true|null|int:0|int:0\"]"
+  },
+  {
+   "id": "A01-fix",
+   "name": "§4.2 bounds: 936 x 900719925474099 = 843073850243756664, 936 x 6800 = 6364800, both checked sums",
+   "ok": true,
+   "detail": "got=[\"true|int:843073850243756664\", \"true|int:6364800\"] want=[\"true|int:843073850243756664\", \"true|int:6364800\"]"
+  },
+  {
+   "id": "A01-fix",
+   "name": "checked sum refuses INT64_MAX + 1, a negative item and a float item (never wraps)",
+   "ok": true,
+   "detail": "got=[\"false|int:0\", \"false|int:0\", \"false|int:0\", \"true|int:9223372036854775807\"] want=[\"false|int:0\", \"false|int:0\", \"false|int:0\", \"true|int:9223372036854775807\"]"
+  },
+  {
+   "id": "A01-fix",
+   "name": "receipt net_C as canonical decimal strings (§4.2): 14, -36, -843073850243756664 round-trip",
+   "ok": true,
+   "detail": "got=[\"14\", \"-36\", \"-843073850243756664\", -843073850243756664] want=[\"14\", \"-36\", \"-843073850243756664\", -843073850243756664]"
+  },
+  {
+   "id": "A01-fix",
+   "name": "reasons: AMOUNT_RANGE has its own Chinese text (not the code fallback)",
+   "ok": true,
+   "detail": "交易后的金币余额超出可保存范围，未执行"
+  },
+  {
+   "id": "A01-fix",
+   "name": "reasons: COINS_SHORT shows a 13-digit shortfall exactly",
+   "ok": true,
+   "detail": "金币不足，还差 9223372036856 C"
+  },
+  {
+   "id": "A01-ref",
+   "name": "reference case file given (--cases)",
+   "ok": true,
+   "detail": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft07/run-20261017T144137Z-a03a04/a01-cases-v1.json"
+  },
+  {
+   "id": "A01-ref",
+   "name": "reference case file parses",
+   "ok": true,
+   "detail": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft07/run-20261017T144137Z-a03a04/a01-cases-v1.json"
+  },
+  {
+   "id": "A01-ref",
+   "name": "reference read the same roles / lives as the catalog (22 kinds)",
+   "ok": true,
+   "detail": "got=[[], true] want=[[], true]"
+  },
+  {
+   "id": "A01-ref",
+   "name": "refund_C: 3550 / 3550 rows equal the reference, rows unchanged",
+   "ok": true,
+   "detail": "got=[[], 3550] want=[[], 3550]"
+  },
+  {
+   "id": "A01-ref",
+   "name": "funding: 3678 / 3678 (coins, net) pairs equal the reference",
+   "ok": true,
+   "detail": "got=[[], 3678] want=[[], 3678]"
+  },
+  {
+   "id": "A01-ref",
+   "name": "sum_C: 212 / 212 lists equal the reference, lists unchanged",
+   "ok": true,
+   "detail": "got=[[], 212] want=[[], 212]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "bootstrap G1 #1 (Commands.build): kind, paid_C, life, status, refund 36",
+   "ok": true,
+   "detail": "got=[\"G1\", 360, 600000, \"ok\", \"true|int:36|\"] want=[\"G1\", 360, 600000, \"ok\", \"true|int:36|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "bootstrap non-generators refund floor(paid_C / 10)",
+   "ok": true,
+   "detail": "got=[[\"C1\", 50, 5], [\"N1\", 120, 12], [\"N2\", 80, 8], [\"N3\", 120, 12], [\"N4\", 80, 8], [\"U1\", 70, 7], [\"R1\", 140, 14]] want=[[\"C1\", 50, 5], [\"N1\", 120, 12], [\"N2\", 80, 8], [\"N3\", 120, 12], [\"N4\", 80, 8], [\"U1\", 70, 7], [\"R1\", 140, 14]]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G1 natural wear, 600 ticks to expiry: refund = floor(360 x life / 6000000) on every tick while ok",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G1 reached 300000 ms by ticks: 18 C",
+   "ok": true,
+   "detail": "got=true|int:18| want=true|int:18|"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G1 paused at 450000 ms (Commands.set_gen_on false): 27 C, and still 27 C with life kept after 20 ticks",
+   "ok": true,
+   "detail": "got=[true, \"true|int:27|\", \"true|int:27|\", 450000, false, \"ok\"] want=[true, \"true|int:27|\", \"true|int:27|\", 450000, false, \"ok\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G1 expired by ticks: normal_expired, life 0, paid_C 360, refund 0",
+   "ok": true,
+   "detail": "got=[\"normal_expired\", 0, 360, \"true|int:0|\"] want=[\"normal_expired\", 0, 360, \"true|int:0|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "normal repair started (Commands.repair): still normal_expired, under repair, refund 0",
+   "ok": true,
+   "detail": "got=[true, \"normal_expired\", true, \"true|int:0|\"] want=[true, \"normal_expired\", true, \"true|int:0|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "repair finished by ticks: ok, paid_C 360 (repair fee not added), refund = floor(360 x life / 6000000)",
+   "ok": true,
+   "detail": "got=[\"ok\", 360, \"true|int:35|\"] want=[\"ok\", 360, \"true|int:35|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G1 upgraded L0→L1 (T1-01 researched, Commands.upgrade): 288 C charged, paid_C 360, refund 36",
+   "ok": true,
+   "detail": "got=[true, 1, 288000000, 360, \"true|int:36|\"] want=[true, 1, 288000000, 360, \"true|int:36|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "upgraded G1 after 300 ticks: refund = floor(360 x life / 6000000), level not counted",
+   "ok": true,
+   "detail": "got=[\"ok\", 1, \"true|int:18|\"] want=[\"ok\", 1, \"true|int:18|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G4 #9 built uncooled (Commands.build on the T2 path): paid 1400, life 900000, no adjacent cooler, refund 140",
+   "ok": true,
+   "detail": "got=[\"G4\", 1400, 900000, [], \"true|int:140|\"] want=[\"G4\", 1400, 900000, [], \"true|int:140|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G4 overheating by ticks (93): refund = floor(1400 x life / 9000000) on every tick while ok",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "G4 heat_broken by ticks: life 0, refund 0",
+   "ok": true,
+   "detail": "got=[\"heat_broken\", 0, \"true|int:0|\"] want=[\"heat_broken\", 0, \"true|int:0|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "thermal repair started: still heat_broken, repair kind thermal, refund 0",
+   "ok": true,
+   "detail": "got=[true, \"heat_broken\", \"thermal\", \"true|int:0|\"] want=[true, \"heat_broken\", \"thermal\", \"true|int:0|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "S1 built after 3 more G1 (Commands.build): paid 300, refund 30; charged by 30 ticks (stock 360000 mE > 0), still 30",
+   "ok": true,
+   "detail": "got=[[true, true, true, true], \"S1\", 300, \"true|int:30|\", true, \"true|int:30|\"] want=[[true, true, true, true], \"S1\", 300, \"true|int:30|\", true, \"true|int:30|\"]"
+  },
+  {
+   "id": "A01-nat",
+   "name": "constructed: S1 at L2 with a full 600000 mE stock still refunds floor(300 / 10) = 30 (stock and level not counted)",
+   "ok": true,
+   "detail": "got=true|int:30| want=true|int:30|"
+  },
+  {
+   "id": "A01-load",
+   "name": "save with G1 paid_C 2^53-1: valid world, encoded + decoded valid, paid_C int, refund 900719925474099",
+   "ok": true,
+   "detail": "got=[[], \"valid\", 2, \"true|int:900719925474099|\"] want=[[], \"valid\", 2, \"true|int:900719925474099|\"]"
+  },
+  {
+   "id": "A01-load",
+   "name": "paid_C 2^53: the save is refused at load (invalid), refund_C refuses the row (not clamped)",
+   "ok": true,
+   "detail": "got=[\"invalid\", \"false|int:0|paid_C\"] want=[\"invalid\", \"false|int:0|paid_C\"]"
+  },
+  {
+   "id": "A01-load",
+   "name": "save with G1 life 1 ms: decoded valid, refund floor(360 / 6000000) = 0, ok",
+   "ok": true,
+   "detail": "got=[\"valid\", \"true|int:0|\"] want=[\"valid\", \"true|int:0|\"]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "bootstrap F01 (Commands.build, ids 1..8) as the A02 / A05 expectations assume",
+   "ok": true,
+   "detail": "got=[[1, \"G1\", 2, 2, 0], [2, \"C1\", 3, 3, 0], [3, \"N1\", 4, 2, 0], [4, \"N2\", 6, 2, 0], [5, \"N3\", 7, 2, 0], [6, \"N4\", 4, 5, 0], [7, \"U1\", 6, 5, 0], [8, \"R1\", 7, 5, 0]] want=[[1, \"G1\", 2, 2, 0], [2, \"C1\", 3, 3, 0], [3, \"N1\", 4, 2, 0], [4, \"N2\", 6, 2, 0], [5, \"N3\", 7, 2, 0], [6, \"N4\", 4, 5, 0], [7, \"U1\", 6, 5, 0], [8, \"R1\", 7, 5, 0]]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "canonical order kind → y → x → rot, whatever the input order",
+   "ok": true,
+   "detail": "got=[true, [], [{ \"kind\": \"C1\", \"x\": 3, \"y\": 3, \"rot\": 0 }, { \"kind\": \"C1\", \"x\": 5, \"y\": 8, \"rot\": 0 }, { \"kind\": \"C1\", \"x\": 9, \"y\": 8, \"rot\": 0 }, { \"kind\": \"C1\", \"x\": 9, \"y\": 9, \"rot\": 0 }, { \"kind\": \"G1\", \"x\": 2, \"y\": 2, \"rot\": 0 }, { \"kind\": \"N1\", \"x\": 4, \"y\": 2, \"rot\": 0 }, { \"kind\": \"N2\", \"x\": 6, \"y\": 2, \"rot\": 0 }, { \"kind\": \"N3\", \"x\": 7, \"y\": 2, \"rot\": 0 }, { \"kind\": \"N4\", \"x\": 4, \"y\": 5, \"rot\": 0 }, { \"kind\": \"R1\", \"x\": 7, \"y\": 5, \"rot\": 0 }, { \"kind\": \"U1\", \"x\": 6, \"y\": 5, \"rot\": 0 }]] want=[true, [], [{ \"kind\": \"C1\", \"x\": 3, \"y\": 3, \"rot\": 0 }, { \"kind\": \"C1\", \"x\": 5, \"y\": 8, \"rot\": 0 }, { \"kind\": \"C1\", \"x\": 9, \"y\": 8, \"rot\": 0 }, { \"kind\": \"C1\", \"x\": 9, \"y\": 9, \"rot\": 0 }, { \"kind\": \"G1\", \"x\": 2, \"y\": 2, \"rot\": 0 }, { \"kind\": \"N1\", \"x\": 4, \"y\": 2, \"rot\": 0 }, { \"kind\": \"N2\", \"x\": 6, \"y\": 2, \"rot\": 0 }, { \"kind\": \"N3\", \"x\": 7, \"y\": 2, \"rot\": 0 }, { \"kind\": \"N4\", \"x\": 4, \"y\": 5, \"rot\": 0 }, { \"kind\": \"R1\", \"x\": 7, \"y\": 5, \"rot\": 0 }, { \"kind\": \"U1\", \"x\": 6, \"y\": 5, \"rot\": 0 }]]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "the normalised items are new dicts: changing them leaves the input unchanged",
+   "ok": true,
+   "detail": "got=[{\n\"kind\": \"R1\",\n\"rot\": 0,\n\"x\": 7,\n\"y\": 5\n}, {\n\"kind\": \"U1\",\n\"rot\": 0,\n\"x\": 6,\n\"y\": 5\n}, {\n\"kind\": \"N4\",\n\"rot\": 0,\n\"x\": 4,\n\"y\": 5\n}, {\n\"kind\": \"N3\",\n\"rot\": 0,\n\"x\": 7,\n\"y\": 2\n}, {\n\"kind\": \"N2\",\n\"rot\": 0,\n\"x\": 6,\n\"y\": 2\n}, {\n\"kind\": \"N1\",\n\"rot\": 0,\n\"x\": 4,\n\"y\": 2\n}, {\n\"kind\": \"C1\",\n\"rot\": 0,\n\"x\": 3,\n\"y\": 3\n}, {\n\"kind\": \"G1\",\n\"rot\": 0,\n\"x\": 2,\n\"y\": 2\n}, {\n\"kind\": \"C1\",\n\"rot\": 0,\n\"x\": 9,\n\"y\": 9\n}, {\n\"kind\": \"C1\",\n\"rot\": 0,\n\"x\": 5,\n\"y\": 8\n}, {\n\"kind\": \"C1\",\n\"rot\": 0,\n\"x\": 9,\n\"y\": 8\n}] want=[{\n\"kind\": \"R1\",\n\"rot\": 0,\n\"x\": 7,\n\"y\": 5\n}, {\n\"kind\": \"U1\",\n\"rot\": 0,\n\"x\": 6,\n\"y\": 5\n}, {\n\"kind\": \"N4\",\n\"rot\": 0,\n\"x\": 4,\n\"y\": 5\n}, {\n\"kind\": \"N3\",\n\"rot\": 0,\n\"x\": 7,\n\"y\": 2\n}, {\n\"kind\": \"N2\",\n\"rot\": 0,\n\"x\": 6,\n\"y\": 2\n}, {\n\"kind\": \"N1\",\n\"rot\": 0,\n\"x\": 4,\n\"y\": 2\n}, {\n\"kind\": \"C1\",\n\"rot\": 0,\n\"x\": 3,\n\"y\": 3\n}, {\n\"kind\": \"G1\",\n\"rot\": 0,\n\"x\": 2,\n\"y\": 2\n}, {\n\"kind\": \"C1\",\n\"rot\": 0,\n\"x\": 9,\n\"y\": 9\n}, {\n\"kind\": \"C1\",\n\"rot\": 0,\n\"x\": 5,\n\"y\": 8\n}, {\n\"kind\": \"C1\",\n\"rot\": 0,\n\"x\": 9,\n\"y\": 8\n}]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "6 shuffles of the same items normalise identically",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "unknown field: UNKNOWN_FIELD alone (F99, null, 7)",
+   "ok": true,
+   "detail": "got=[[{ \"code\": \"UNKNOWN_FIELD\", \"arg\": \"F99\" }], [{ \"code\": \"UNKNOWN_FIELD\", \"arg\": <null> }], [{ \"code\": \"UNKNOWN_FIELD\", \"arg\": 7 }]] want=[[{ \"code\": \"UNKNOWN_FIELD\", \"arg\": \"F99\" }], [{ \"code\": \"UNKNOWN_FIELD\", \"arg\": <null> }], [{ \"code\": \"UNKNOWN_FIELD\", \"arg\": 7 }]]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "items not a list (string, dict, null): BAD_ITEM null",
+   "ok": true,
+   "detail": "got=[[{ \"code\": \"BAD_ITEM\", \"arg\": <null> }], [{ \"code\": \"BAD_ITEM\", \"arg\": <null> }], [{ \"code\": \"BAD_ITEM\", \"arg\": <null> }]] want=[[{ \"code\": \"BAD_ITEM\", \"arg\": <null> }], [{ \"code\": \"BAD_ITEM\", \"arg\": <null> }], [{ \"code\": \"BAD_ITEM\", \"arg\": <null> }]]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "malformed items (missing / extra key, float x, int kind, a string, string rot, null): BAD_ITEM by input index; the good one kept",
+   "ok": true,
+   "detail": "got=[false, [{ \"code\": \"BAD_ITEM\", \"arg\": 1 }, { \"code\": \"BAD_ITEM\", \"arg\": 2 }, { \"code\": \"BAD_ITEM\", \"arg\": 3 }, { \"code\": \"BAD_ITEM\", \"arg\": 4 }, { \"code\": \"BAD_ITEM\", \"arg\": 5 }, { \"code\": \"BAD_ITEM\", \"arg\": 6 }, { \"code\": \"BAD_ITEM\", \"arg\": 7 }], [{ \"kind\": \"C1\", \"x\": 3, \"y\": 7, \"rot\": 0 }]] want=[false, [{ \"code\": \"BAD_ITEM\", \"arg\": 1 }, { \"code\": \"BAD_ITEM\", \"arg\": 2 }, { \"code\": \"BAD_ITEM\", \"arg\": 3 }, { \"code\": \"BAD_ITEM\", \"arg\": 4 }, { \"code\": \"BAD_ITEM\", \"arg\": 5 }, { \"code\": \"BAD_ITEM\", \"arg\": 6 }, { \"code\": \"BAD_ITEM\", \"arg\": 7 }], [{ \"kind\": \"C1\", \"x\": 3, \"y\": 7, \"rot\": 0 }]]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "UNKNOWN_KIND and BAD_ROTATION (4, -1), in canonical item order",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"BAD_ROTATION\", \"arg\": 4 }, { \"code\": \"BAD_ROTATION\", \"arg\": -1 }, { \"code\": \"UNKNOWN_KIND\", \"arg\": \"G9\" }] want=[{ \"code\": \"BAD_ROTATION\", \"arg\": 4 }, { \"code\": \"BAD_ROTATION\", \"arg\": -1 }, { \"code\": \"UNKNOWN_KIND\", \"arg\": \"G9\" }]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "anchors outside F01 (16 x 12), incl. ±2^62, INT64_MIN / MAX: OUT_OF_FIELD with the item, no wrap",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"C1\", \"x\": 5, \"y\": -4611686018427387904, \"rot\": 0 } }, { \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"C1\", \"x\": -9223372036854775808, \"y\": 5, \"rot\": 0 } }, { \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"C1\", \"x\": -1, \"y\": 5, \"rot\": 0 } }, { \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"C1\", \"x\": 16, \"y\": 5, \"rot\": 0 } }, { \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"C1\", \"x\": 4611686018427387904, \"y\": 5, \"rot\": 0 } }, { \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"C1\", \"x\": 5, \"y\": 12, \"rot\": 0 } }, { \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"C1\", \"x\": 5, \"y\": 9223372036854775807, \"rot\": 0 } }] want=[{ \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"C1\", \"x\": 5, \"y\": -4611686018427387904, \"rot\": 0 } }, { \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"C1\", \"x\": -9223372036854775808, \"y\": 5, \"rot\": 0 } }, { \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"C1\", \"x\": -1, \"y\": 5, \"rot\": 0 } }, { \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"C1\", \"x\": 16, \"y\": 5, \"rot\": 0 } }, { \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"C1\", \"x\": 4611686018427387904, \"y\": 5, \"rot\": 0 } }, { \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"C1\", \"x\": 5, \"y\": 12, \"rot\": 0 } }, { \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"C1\", \"x\": 5, \"y\": 9223372036854775807, \"rot\": 0 } }]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "G1 across the field edge (2,-2) and (3,10): OUT_OF_FIELD and TERRAIN for each",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"G1\", \"x\": 2, \"y\": -2, \"rot\": 0 } }, { \"code\": \"TERRAIN\", \"arg\": { \"kind\": \"G1\", \"x\": 2, \"y\": -2, \"rot\": 0 } }, { \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"G1\", \"x\": 3, \"y\": 10, \"rot\": 0 } }, { \"code\": \"TERRAIN\", \"arg\": { \"kind\": \"G1\", \"x\": 3, \"y\": 10, \"rot\": 0 } }] want=[{ \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"G1\", \"x\": 2, \"y\": -2, \"rot\": 0 } }, { \"code\": \"TERRAIN\", \"arg\": { \"kind\": \"G1\", \"x\": 2, \"y\": -2, \"rot\": 0 } }, { \"code\": \"OUT_OF_FIELD\", \"arg\": { \"kind\": \"G1\", \"x\": 3, \"y\": 10, \"rot\": 0 } }, { \"code\": \"TERRAIN\", \"arg\": { \"kind\": \"G1\", \"x\": 3, \"y\": 10, \"rot\": 0 } }]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "terrain: F01 rock (5,0) and (0,5), F02 water (11, 1): TERRAIN with the item",
+   "ok": true,
+   "detail": "got=[[{ \"code\": \"TERRAIN\", \"arg\": { \"kind\": \"C1\", \"x\": 5, \"y\": 0, \"rot\": 0 } }, { \"code\": \"TERRAIN\", \"arg\": { \"kind\": \"C1\", \"x\": 0, \"y\": 5, \"rot\": 0 } }], [{ \"code\": \"TERRAIN\", \"arg\": { \"kind\": \"C1\", \"x\": 11, \"y\": 1, \"rot\": 0 } }]] want=[[{ \"code\": \"TERRAIN\", \"arg\": { \"kind\": \"C1\", \"x\": 5, \"y\": 0, \"rot\": 0 } }, { \"code\": \"TERRAIN\", \"arg\": { \"kind\": \"C1\", \"x\": 0, \"y\": 5, \"rot\": 0 } }], [{ \"code\": \"TERRAIN\", \"arg\": { \"kind\": \"C1\", \"x\": 11, \"y\": 1, \"rot\": 0 } }]]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "one cell twice (exact duplicate): OCCUPIED {a, b}",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"OCCUPIED\", \"arg\": { \"a\": { \"kind\": \"C1\", \"x\": 3, \"y\": 7, \"rot\": 0 }, \"b\": { \"kind\": \"C1\", \"x\": 3, \"y\": 7, \"rot\": 0 } } }] want=[{ \"code\": \"OCCUPIED\", \"arg\": { \"a\": { \"kind\": \"C1\", \"x\": 3, \"y\": 7, \"rot\": 0 }, \"b\": { \"kind\": \"C1\", \"x\": 3, \"y\": 7, \"rot\": 0 } } }]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "G1 (3,6) across C1 (3,7) and U1 (3,8): pairs C1-G1 and G1-U1, none for C1-U1",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"OCCUPIED\", \"arg\": { \"a\": { \"kind\": \"C1\", \"x\": 3, \"y\": 7, \"rot\": 0 }, \"b\": { \"kind\": \"G1\", \"x\": 3, \"y\": 6, \"rot\": 0 } } }, { \"code\": \"OCCUPIED\", \"arg\": { \"a\": { \"kind\": \"G1\", \"x\": 3, \"y\": 6, \"rot\": 0 }, \"b\": { \"kind\": \"U1\", \"x\": 3, \"y\": 8, \"rot\": 0 } } }] want=[{ \"code\": \"OCCUPIED\", \"arg\": { \"a\": { \"kind\": \"C1\", \"x\": 3, \"y\": 7, \"rot\": 0 }, \"b\": { \"kind\": \"G1\", \"x\": 3, \"y\": 6, \"rot\": 0 } } }, { \"code\": \"OCCUPIED\", \"arg\": { \"a\": { \"kind\": \"G1\", \"x\": 3, \"y\": 6, \"rot\": 0 }, \"b\": { \"kind\": \"U1\", \"x\": 3, \"y\": 8, \"rot\": 0 } } }]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "same anchor, rotations 1 and 0: one pair, rotation 0 first",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"OCCUPIED\", \"arg\": { \"a\": { \"kind\": \"G1\", \"x\": 5, \"y\": 6, \"rot\": 0 }, \"b\": { \"kind\": \"G1\", \"x\": 5, \"y\": 6, \"rot\": 1 } } }] want=[{ \"code\": \"OCCUPIED\", \"arg\": { \"a\": { \"kind\": \"G1\", \"x\": 5, \"y\": 6, \"rot\": 0 }, \"b\": { \"kind\": \"G1\", \"x\": 5, \"y\": 6, \"rot\": 1 } } }]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "every reason listed: BAD_ITEM, then per sorted item, overlaps last",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"BAD_ITEM\", \"arg\": 2 }, { \"code\": \"TERRAIN\", \"arg\": { \"kind\": \"C1\", \"x\": 5, \"y\": 0, \"rot\": 0 } }, { \"code\": \"UNKNOWN_KIND\", \"arg\": \"G9\" }, { \"code\": \"OCCUPIED\", \"arg\": { \"a\": { \"kind\": \"C1\", \"x\": 3, \"y\": 7, \"rot\": 0 }, \"b\": { \"kind\": \"C1\", \"x\": 3, \"y\": 7, \"rot\": 0 } } }] want=[{ \"code\": \"BAD_ITEM\", \"arg\": 2 }, { \"code\": \"TERRAIN\", \"arg\": { \"kind\": \"C1\", \"x\": 5, \"y\": 0, \"rot\": 0 } }, { \"code\": \"UNKNOWN_KIND\", \"arg\": \"G9\" }, { \"code\": \"OCCUPIED\", \"arg\": { \"a\": { \"kind\": \"C1\", \"x\": 3, \"y\": 7, \"rot\": 0 }, \"b\": { \"kind\": \"C1\", \"x\": 3, \"y\": 7, \"rot\": 0 } } }]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "quote of a refused intent: ok false, its reasons, no lines / issues / risks, funding null",
+   "ok": true,
+   "detail": "got=[false, [{ \"code\": \"TERRAIN\", \"arg\": { \"kind\": \"C1\", \"x\": 5, \"y\": 0, \"rot\": 0 } }], [], [], [], <null>] want=[false, [{ \"code\": \"TERRAIN\", \"arg\": { \"kind\": \"C1\", \"x\": 5, \"y\": 0, \"rot\": 0 } }], [], [], [], <null>]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "quote of an intent that is not a dict: UNKNOWN_FIELD null",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"UNKNOWN_FIELD\", \"arg\": <null> }] want=[{ \"code\": \"UNKNOWN_FIELD\", \"arg\": <null> }]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "reasons: every §5.1 refusal / issue code has its own Chinese text (not the code fallback)",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A02-norm",
+   "name": "reasons: out of field / terrain name the target and never offer buying land",
+   "ok": true,
+   "detail": "C1 散热风扇（16,5）朝向 0 超出场地边界 / C1 散热风扇（5,0）朝向 0 压到岩石等地形（永久不可建）"
+  },
+  {
+   "id": "A02-norm",
+   "name": "reasons: an overlap names both targets",
+   "ok": true,
+   "detail": "C1 散热风扇（3,7）朝向 0 与 G1 风力发电机（3,6）朝向 0 重叠"
+  },
+  {
+   "id": "A02-norm",
+   "name": "reasons: BAD_ITEM shows the 1-based item number",
+   "ok": true,
+   "detail": "第 3 项格式错误：需且只需 kind、x、y、rot，坐标和朝向为整数"
+  },
+  {
+   "id": "A02-match",
+   "name": "identity: every row kept, B = R = net = 0, no issue, no risk, balance unchanged",
+   "ok": true,
+   "detail": "got=[true, [\"keep#2 C1 3,3,0>3,3,0\", \"keep#1 G1 2,2,0>2,2,0\", \"keep#3 N1 4,2,0>4,2,0\", \"keep#4 N2 6,2,0>6,2,0\", \"keep#5 N3 7,2,0>7,2,0\", \"keep#6 N4 4,5,0>4,5,0\", \"keep#8 R1 7,5,0>7,5,0\", \"keep#7 U1 6,5,0>6,5,0\"], 0, 0, 0, [], [], 980000000] want=[true, [\"keep#2 C1 3,3,0>3,3,0\", \"keep#1 G1 2,2,0>2,2,0\", \"keep#3 N1 4,2,0>4,2,0\", \"keep#4 N2 6,2,0>6,2,0\", \"keep#5 N3 7,2,0>7,2,0\", \"keep#6 N4 4,5,0>4,5,0\", \"keep#8 R1 7,5,0>7,5,0\", \"keep#7 U1 6,5,0>6,5,0\"], 0, 0, 0, [], [], 980000000]"
+  },
+  {
+   "id": "A02-match",
+   "name": "setup: G1 #1 at L1 (Commands.upgrade) on (2,2), G1 #9 at L0 on (9,2)",
+   "ok": true,
+   "detail": "got=[1, 0, 9] want=[1, 0, 9]"
+  },
+  {
+   "id": "A02-match",
+   "name": "exact first: #9 keeps (9,2) although #1 has the higher level; #1 takes the other target",
+   "ok": true,
+   "detail": "got=[[\"keep#9 G1 9,2,0>9,2,0\", \"move#1 G1 2,2,0>2,7,0\"], 0, 0] want=[[\"keep#9 G1 9,2,0>9,2,0\", \"move#1 G1 2,2,0>2,7,0\"], 0, 0]"
+  },
+  {
+   "id": "A02-match",
+   "name": "two G1 trading places is the same set: both kept by the exact rule, no issue, no risk",
+   "ok": true,
+   "detail": "got=[[\"keep#1 G1 2,2,0>2,2,0\", \"keep#9 G1 9,2,0>9,2,0\"], [], []] want=[[\"keep#1 G1 2,2,0>2,2,0\", \"keep#9 G1 9,2,0>9,2,0\"], [], []]"
+  },
+  {
+   "id": "A02-match",
+   "name": "three targets, two rows: each row used once (L1 #1 first), the third bought at L0 for 360 C",
+   "ok": true,
+   "detail": "got=[[\"move#1 G1 2,2,0>2,7,0\", \"move#9 G1 9,2,0>3,7,0\", \"buy#- G1>5,7,0\"], 0, 360] want=[[\"move#1 G1 2,2,0>2,7,0\", \"move#9 G1 9,2,0>3,7,0\", \"buy#- G1>5,7,0\"], 0, 360]"
+  },
+  {
+   "id": "A02-match",
+   "name": "no exact match, all L0: ids ascending take the targets in y / x order, the last row is sold",
+   "ok": true,
+   "detail": "got=[\"move#1 G1 2,2,0>2,7,0\", \"move#9 G1 9,2,0>3,7,0\", \"sell#10 G1 9,6,0\"] want=[\"move#1 G1 2,2,0>2,7,0\", \"move#9 G1 9,2,0>3,7,0\", \"sell#10 G1 9,6,0\"]"
+  },
+  {
+   "id": "A02-match",
+   "name": "#10 at L2 (Commands.upgrade twice) first by level, then #1 before #9 by id; #9 sold",
+   "ok": true,
+   "detail": "got=[\"move#10 G1 9,6,0>2,7,0\", \"move#1 G1 2,2,0>3,7,0\", \"sell#9 G1 9,2,0\"] want=[\"move#10 G1 9,6,0>2,7,0\", \"move#1 G1 2,2,0>3,7,0\", \"sell#9 G1 9,2,0\"]"
+  },
+  {
+   "id": "A02-match",
+   "name": "mixed plan (3 G1 re-placed, U1 sold, R1 moved, 2 C1 bought): lines, totals, issues, funding",
+   "ok": true,
+   "detail": "got=[[\"buy#- C1>3,2,0\", \"keep#2 C1 3,3,0>3,3,0\", \"buy#- C1>6,8,0\", \"move#10 G1 9,6,0>2,7,0\", \"move#1 G1 2,2,0>3,7,0\", \"move#9 G1 9,2,0>5,7,0\", \"keep#3 N1 4,2,0>4,2,0\", \"keep#4 N2 6,2,0>6,2,0\", \"keep#5 N3 7,2,0>7,2,0\", \"keep#6 N4 4,5,0>4,5,0\", \"move#8 R1 7,5,0>9,9,0\", \"sell#7 U1 6,5,0\"], 100, 7, 93, [], \"true|null|int:0|int:887000000\"] want=[[\"buy#- C1>3,2,0\", \"keep#2 C1 3,3,0>3,3,0\", \"buy#- C1>6,8,0\", \"move#10 G1 9,6,0>2,7,0\", \"move#1 G1 2,2,0>3,7,0\", \"move#9 G1 9,2,0>5,7,0\", \"keep#3 N1 4,2,0>4,2,0\", \"keep#4 N2 6,2,0>6,2,0\", \"keep#5 N3 7,2,0>7,2,0\", \"keep#6 N4 4,5,0>4,5,0\", \"move#8 R1 7,5,0>9,9,0\", \"sell#7 U1 6,5,0\"], 100, 7, 93, [], \"true|null|int:0|int:887000000\"]"
+  },
+  {
+   "id": "A02-match",
+   "name": "mixed plan: every row id appears in exactly one line",
+   "ok": true,
+   "detail": "got=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10] want=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+  },
+  {
+   "id": "A02-match",
+   "name": "mixed plan risks: CHAIN_BREAK (U1), G1 #1 loses C1 #2, G1 #9 gains the bought C1 (6,8)",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [7], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\"] }, { \"code\": \"COOLING_CHANGE\", \"ids\": [1], \"before\": [2], \"after\": [], \"after_new\": [] }, { \"code\": \"COOLING_CHANGE\", \"ids\": [9], \"before\": [], \"after\": [], \"after_new\": [{ \"kind\": \"C1\", \"x\": 6, \"y\": 8, \"rot\": 0 }] }] want=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [7], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\"] }, { \"code\": \"COOLING_CHANGE\", \"ids\": [1], \"before\": [2], \"after\": [], \"after_new\": [] }, { \"code\": \"COOLING_CHANGE\", \"ids\": [9], \"before\": [], \"after\": [], \"after_new\": [{ \"kind\": \"C1\", \"x\": 6, \"y\": 8, \"rot\": 0 }] }]"
+  },
+  {
+   "id": "A02-match",
+   "name": "6 shuffles of the world rows and of the intent items give the identical quote (11 targets)",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A02-match",
+   "name": "6 shuffles of the world rows and of the intent items give the identical quote (6 targets)",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A02-match",
+   "name": "U1 #7 and R1 #8 swap cells: two moves, no issue, no risk, nothing bought or sold",
+   "ok": true,
+   "detail": "got=[[\"move#8 R1 7,5,0>6,5,0\", \"move#7 U1 6,5,0>7,5,0\"], 0, 0, [], []] want=[[\"move#8 R1 7,5,0>6,5,0\", \"move#7 U1 6,5,0>7,5,0\"], 0, 0, [], []]"
+  },
+  {
+   "id": "A02-match",
+   "name": "G1 #1 one cell down over its own cells, C1 #2 into G1's old top cell: legal; C1 still touches G1, no risk",
+   "ok": true,
+   "detail": "got=[[\"move#2 C1 3,3,0>2,2,0\", \"move#1 G1 2,2,0>2,3,0\"], [], []] want=[[\"move#2 C1 3,3,0>2,2,0\", \"move#1 G1 2,2,0>2,3,0\"], [], []]"
+  },
+  {
+   "id": "A02-match",
+   "name": "U1 #7 sold and a C1 bought on its cell: legal (own cells are freed first)",
+   "ok": true,
+   "detail": "got=[\"buy#- C1>6,5,0\", \"sell#7 U1 6,5,0\", 50, 7, 43, []] want=[\"buy#- C1>6,5,0\", \"sell#7 U1 6,5,0\", 50, 7, 43, []]"
+  },
+  {
+   "id": "A02-match",
+   "name": "N2 #4 moved away and a C1 bought on its old cell: legal",
+   "ok": true,
+   "detail": "got=[\"buy#- C1>6,2,0\", [\"move#4 N2 6,2,0>9,2,0\"], []] want=[\"buy#- C1>6,2,0\", [\"move#4 N2 6,2,0>9,2,0\"], []]"
+  },
+  {
+   "id": "A02-match",
+   "name": "holes (bounding box minus footprint): one per L3 (G4, R2), two per T4 (C3), none for the others, each rotation",
+   "ok": true,
+   "detail": "got={ \"U2/0\": 0, \"U2/1\": 0, \"U2/2\": 0, \"U2/3\": 0, \"G2/0\": 0, \"G2/1\": 0, \"G2/2\": 0, \"G2/3\": 0, \"G3/0\": 0, \"G3/1\": 0, \"G3/2\": 0, \"G3/3\": 0, \"G4/0\": 1, \"G4/1\": 1, \"G4/2\": 1, \"G4/3\": 1, \"C3/0\": 2, \"C3/1\": 2, \"C3/2\": 2, \"C3/3\": 2, \"S3/0\": 0, \"S3/1\": 0, \"S3/2\": 0, \"S3/3\": 0, \"R2/0\": 1, \"R2/1\": 1, \"R2/2\": 1, \"R2/3\": 1 } want={ \"U2/0\": 0, \"U2/1\": 0, \"U2/2\": 0, \"U2/3\": 0, \"G2/0\": 0, \"G2/1\": 0, \"G2/2\": 0, \"G2/3\": 0, \"G3/0\": 0, \"G3/1\": 0, \"G3/2\": 0, \"G3/3\": 0, \"G4/0\": 1, \"G4/1\": 1, \"G4/2\": 1, \"G4/3\": 1, \"C3/0\": 2, \"C3/1\": 2, \"C3/2\": 2, \"C3/3\": 2, \"S3/0\": 0, \"S3/1\": 0, \"S3/2\": 0, \"S3/3\": 0, \"R2/0\": 1, \"R2/1\": 1, \"R2/2\": 1, \"R2/3\": 1 }"
+  },
+  {
+   "id": "A02-match",
+   "name": "7 kinds x 4 rotations bought at (5,6) with a C1 in every hole: ok, no issue, one buy line each",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A02-match",
+   "name": "the same with a C1 on a footprint cell instead: exactly OCCUPIED {C1, piece}",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A02-match",
+   "name": "content: a G4 / R2 rotation pair that fills a 2 x 3 block exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A02-match",
+   "name": "G4 and R2 interlocked, each in the other's hole [{ \"kind\": \"G4\", \"x\": 5, \"y\": 7, \"rot\": 0 }, { \"kind\": \"R2\", \"x\": 5, \"y\": 6, \"rot\": 2 }]: ok, no issue, both bought",
+   "ok": true,
+   "detail": "got=[true, [], 1, 1] want=[true, [], 1, 1]"
+  },
+  {
+   "id": "A02-match",
+   "name": "G4 #9 turned in place to rotations 0..3: keep, then moves over its own cells, no issue",
+   "ok": true,
+   "detail": "got=[[[\"keep#9 G4 5,6,0>5,6,0\"], []], [[\"move#9 G4 5,6,0>5,6,1\"], []], [[\"move#9 G4 5,6,0>5,6,2\"], []], [[\"move#9 G4 5,6,0>5,6,3\"], []]] want=[[[\"keep#9 G4 5,6,0>5,6,0\"], []], [[\"move#9 G4 5,6,0>5,6,1\"], []], [[\"move#9 G4 5,6,0>5,6,2\"], []], [[\"move#9 G4 5,6,0>5,6,3\"], []]]"
+  },
+  {
+   "id": "A02-match",
+   "name": "setup: F02 switched on in a copy (constructed: no activation command yet), C1 #9 built there (Commands.build)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "A02-match",
+   "name": "F01 quotes never list the F02 row (identity keeps 1..8, empty F01 sells 1..8); the F02 quote keeps #9 only",
+   "ok": true,
+   "detail": "got=[[1, 2, 3, 4, 5, 6, 7, 8], [1, 2, 3, 4, 5, 6, 7, 8], [\"keep#9 C1 1,4,0>1,4,0\"]] want=[[1, 2, 3, 4, 5, 6, 7, 8], [1, 2, 3, 4, 5, 6, 7, 8], [\"keep#9 C1 1,4,0>1,4,0\"]]"
+  },
+  {
+   "id": "A02-issue",
+   "name": "F02 not switched on (new world): quoted, FIELD_DISABLED, for an empty plan and for a C1",
+   "ok": true,
+   "detail": "got=[true, [{ \"code\": \"FIELD_DISABLED\", \"arg\": \"F02\" }], true, [{ \"code\": \"FIELD_DISABLED\", \"arg\": \"F02\" }]] want=[true, [{ \"code\": \"FIELD_DISABLED\", \"arg\": \"F02\" }], true, [{ \"code\": \"FIELD_DISABLED\", \"arg\": \"F02\" }]]"
+  },
+  {
+   "id": "A02-issue",
+   "name": "C1 on zone 2 and on zone 1: UNPURCHASED F01-E1, F01-E2 (by eid); still quoted",
+   "ok": true,
+   "detail": "got=[true, [{ \"code\": \"UNPURCHASED\", \"arg\": \"F01-E1\" }, { \"code\": \"UNPURCHASED\", \"arg\": \"F01-E2\" }], 100] want=[true, [{ \"code\": \"UNPURCHASED\", \"arg\": \"F01-E1\" }, { \"code\": \"UNPURCHASED\", \"arg\": \"F01-E2\" }], 100]"
+  },
+  {
+   "id": "A02-issue",
+   "name": "N1 across zone 0 and zone 1 at (9,6): one UNPURCHASED F01-E1",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"UNPURCHASED\", \"arg\": \"F01-E1\" }] want=[{ \"code\": \"UNPURCHASED\", \"arg\": \"F01-E1\" }]"
+  },
+  {
+   "id": "A02-issue",
+   "name": "an own row moved onto unbought land (C1 #2 to (1,2)) counts too",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"UNPURCHASED\", \"arg\": \"F01-E1\" }] want=[{ \"code\": \"UNPURCHASED\", \"arg\": \"F01-E1\" }]"
+  },
+  {
+   "id": "A02-issue",
+   "name": "setup: F01-E1 bought (Commands.buy_expansion)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "A02-issue",
+   "name": "after buying F01-E1 only F01-E2 is reported",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"UNPURCHASED\", \"arg\": \"F01-E2\" }] want=[{ \"code\": \"UNPURCHASED\", \"arg\": \"F01-E2\" }]"
+  },
+  {
+   "id": "A02-issue",
+   "name": "bootstrap research only: buying two G4 and a C3: TECH_MISSING T2-00, T4-00 (once each, by node)",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"TECH_MISSING\", \"arg\": \"T2-00\" }, { \"code\": \"TECH_MISSING\", \"arg\": \"T4-00\" }] want=[{ \"code\": \"TECH_MISSING\", \"arg\": \"T2-00\" }, { \"code\": \"TECH_MISSING\", \"arg\": \"T4-00\" }]"
+  },
+  {
+   "id": "A02-issue",
+   "name": "constructed: research cut back to T1-00; moving G4 #9 needs no research, buying another G4 does",
+   "ok": true,
+   "detail": "got=[[], [{ \"code\": \"TECH_MISSING\", \"arg\": \"T2-00\" }]] want=[[], [{ \"code\": \"TECH_MISSING\", \"arg\": \"T2-00\" }]]"
+  },
+  {
+   "id": "A02-issue",
+   "name": "constructed next id 2^53-2: one new device fits (as Commands.build), two do not; next id 2^53-1: one does not (Commands.build agrees), moves / sells only are fine",
+   "ok": true,
+   "detail": "got=[[], true, [{ \"code\": \"ID_EXHAUSTED\", \"arg\": <null> }], [{ \"code\": \"ID_EXHAUSTED\", \"arg\": <null> }], [{ \"code\": \"ID_EXHAUSTED\", \"arg\": <null> }], []] want=[[], true, [{ \"code\": \"ID_EXHAUSTED\", \"arg\": <null> }], [{ \"code\": \"ID_EXHAUSTED\", \"arg\": <null> }], [{ \"code\": \"ID_EXHAUSTED\", \"arg\": <null> }], []]"
+  },
+  {
+   "id": "A02-issue",
+   "name": "constructed (F01 switched off, ids used up): FIELD_DISABLED, UNPURCHASED, TECH_MISSING, ID_EXHAUSTED in this order",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"FIELD_DISABLED\", \"arg\": \"F01\" }, { \"code\": \"UNPURCHASED\", \"arg\": \"F01-E1\" }, { \"code\": \"UNPURCHASED\", \"arg\": \"F01-E2\" }, { \"code\": \"TECH_MISSING\", \"arg\": \"T2-00\" }, { \"code\": \"ID_EXHAUSTED\", \"arg\": <null> }] want=[{ \"code\": \"FIELD_DISABLED\", \"arg\": \"F01\" }, { \"code\": \"UNPURCHASED\", \"arg\": \"F01-E1\" }, { \"code\": \"UNPURCHASED\", \"arg\": \"F01-E2\" }, { \"code\": \"TECH_MISSING\", \"arg\": \"T2-00\" }, { \"code\": \"ID_EXHAUSTED\", \"arg\": <null> }]"
+  },
+  {
+   "id": "A02-issue",
+   "name": "constructed coins 0: sell R1 (14 C), buy C1 (50 C): net 36, funding COINS_SHORT 36, not an issue",
+   "ok": true,
+   "detail": "got=[50, 14, 36, \"false|COINS_SHORT:36|int:36|null\", []] want=[50, 14, 36, \"false|COINS_SHORT:36|int:36|null\", []]"
+  },
+  {
+   "id": "A02-issue",
+   "name": "bootstrap (980 C): sell G1 36 + C1 5, buy N1 120: B 120, R 41, net 79, 901 C left",
+   "ok": true,
+   "detail": "got=[120, 41, 79, \"true|null|int:0|int:901000000\"] want=[120, 41, 79, \"true|null|int:0|int:901000000\"]"
+  },
+  {
+   "id": "A02-issue",
+   "name": "line objects: a sell (from, condition, refund) and a buy (id null, level 0, catalog price)",
+   "ok": true,
+   "detail": "got=[{ \"op\": \"sell\", \"id\": 1, \"kind\": \"G1\", \"level\": 0, \"condition_class\": \"ok\", \"repair_class\": \"none\", \"from\": { \"x\": 2, \"y\": 2, \"rot\": 0 }, \"target\": <null>, \"refund_C\": 36, \"purchase_C\": 0 }, { \"op\": \"buy\", \"id\": <null>, \"kind\": \"N1\", \"level\": 0, \"condition_class\": \"non_g\", \"repair_class\": \"none\", \"from\": <null>, \"target\": { \"x\": 5, \"y\": 7, \"rot\": 0 }, \"refund_C\": 0, \"purchase_C\": 120 }] want=[{ \"op\": \"sell\", \"id\": 1, \"kind\": \"G1\", \"level\": 0, \"condition_class\": \"ok\", \"repair_class\": \"none\", \"from\": { \"x\": 2, \"y\": 2, \"rot\": 0 }, \"target\": <null>, \"refund_C\": 36, \"purchase_C\": 0 }, { \"op\": \"buy\", \"id\": <null>, \"kind\": \"N1\", \"level\": 0, \"condition_class\": \"non_g\", \"repair_class\": \"none\", \"from\": <null>, \"target\": { \"x\": 5, \"y\": 7, \"rot\": 0 }, \"refund_C\": 0, \"purchase_C\": 120 }]"
+  },
+  {
+   "id": "A05",
+   "name": "identity: no risk",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A05",
+   "name": "sell R1 #8 only: RESEARCH_STOP alone, no CHAIN_BREAK",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"RESEARCH_STOP\", \"ids\": [8], \"before\": [8], \"after\": [] }] want=[{ \"code\": \"RESEARCH_STOP\", \"ids\": [8], \"before\": [8], \"after\": [] }]"
+  },
+  {
+   "id": "A05",
+   "name": "sell U1 #7 only: CHAIN_BREAK (customer), no RESEARCH_STOP",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [7], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\"] }] want=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [7], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\"] }]"
+  },
+  {
+   "id": "A05",
+   "name": "sell N2 #4: CHAIN_BREAK (transmission)",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [4], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [\"step_up\", \"step_down\", \"distribution\", \"customer\"] }] want=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [4], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [\"step_up\", \"step_down\", \"distribution\", \"customer\"] }]"
+  },
+  {
+   "id": "A05",
+   "name": "sell N1..N4: one CHAIN_BREAK with the four stage rows",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [3, 4, 5, 6], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [\"customer\"] }] want=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [3, 4, 5, 6], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [\"customer\"] }]"
+  },
+  {
+   "id": "A05",
+   "name": "sell U1 and R1: two separate risks, by code",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [7], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\"] }, { \"code\": \"RESEARCH_STOP\", \"ids\": [8], \"before\": [8], \"after\": [] }] want=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [7], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\"] }, { \"code\": \"RESEARCH_STOP\", \"ids\": [8], \"before\": [8], \"after\": [] }]"
+  },
+  {
+   "id": "A05",
+   "name": "empty field: CHAIN_BREAK for all five classes and RESEARCH_STOP; nothing for the sold G1 / C1",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [3, 4, 5, 6, 7], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [] }, { \"code\": \"RESEARCH_STOP\", \"ids\": [8], \"before\": [8], \"after\": [] }] want=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [3, 4, 5, 6, 7], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [] }, { \"code\": \"RESEARCH_STOP\", \"ids\": [8], \"before\": [8], \"after\": [] }]"
+  },
+  {
+   "id": "A05",
+   "name": "R1 #8 moved: no risk",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A05",
+   "name": "R1 sold with R2 bought / U1 sold with U2 bought: the class stays, no RESEARCH_STOP / CHAIN_BREAK",
+   "ok": true,
+   "detail": "got=[[], []] want=[[], []]"
+  },
+  {
+   "id": "A05",
+   "name": "sell S1 #9 (empty) and #10 (constructed 1500 mE): STOCK_LOSS zero / nonzero, by id",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"STOCK_LOSS\", \"ids\": [9], \"stock\": \"zero\" }, { \"code\": \"STOCK_LOSS\", \"ids\": [10], \"stock\": \"nonzero\" }] want=[{ \"code\": \"STOCK_LOSS\", \"ids\": [9], \"stock\": \"zero\" }, { \"code\": \"STOCK_LOSS\", \"ids\": [10], \"stock\": \"nonzero\" }]"
+  },
+  {
+   "id": "A05",
+   "name": "S1 #10 moved with its stock: no risk",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A05",
+   "name": "sell G1 #1 at L1 (Commands.upgrade): UPGRADE_LOSS level 1; a sold generator has no cooling risk",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"UPGRADE_LOSS\", \"ids\": [1], \"level\": 1 }] want=[{ \"code\": \"UPGRADE_LOSS\", \"ids\": [1], \"level\": 1 }]"
+  },
+  {
+   "id": "A05",
+   "name": "sell C1 #2 at L1: COOLING_CHANGE for G1 #1 and UPGRADE_LOSS #2, by code",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"COOLING_CHANGE\", \"ids\": [1], \"before\": [2], \"after\": [], \"after_new\": [] }, { \"code\": \"UPGRADE_LOSS\", \"ids\": [2], \"level\": 1 }] want=[{ \"code\": \"COOLING_CHANGE\", \"ids\": [1], \"before\": [2], \"after\": [], \"after_new\": [] }, { \"code\": \"UPGRADE_LOSS\", \"ids\": [2], \"level\": 1 }]"
+  },
+  {
+   "id": "A05",
+   "name": "sell C1 #2 (L1), U1, R1: four risks sorted by code",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [7], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\"] }, { \"code\": \"COOLING_CHANGE\", \"ids\": [1], \"before\": [2], \"after\": [], \"after_new\": [] }, { \"code\": \"RESEARCH_STOP\", \"ids\": [8], \"before\": [8], \"after\": [] }, { \"code\": \"UPGRADE_LOSS\", \"ids\": [2], \"level\": 1 }] want=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [7], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\"] }, { \"code\": \"COOLING_CHANGE\", \"ids\": [1], \"before\": [2], \"after\": [], \"after_new\": [] }, { \"code\": \"RESEARCH_STOP\", \"ids\": [8], \"before\": [8], \"after\": [] }, { \"code\": \"UPGRADE_LOSS\", \"ids\": [2], \"level\": 1 }]"
+  },
+  {
+   "id": "A05",
+   "name": "sell U1 #7 at L2: CHAIN_BREAK and UPGRADE_LOSS level 2",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [7], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\"] }, { \"code\": \"UPGRADE_LOSS\", \"ids\": [7], \"level\": 2 }] want=[{ \"code\": \"CHAIN_BREAK\", \"ids\": [7], \"before\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\", \"customer\"], \"after\": [\"step_up\", \"transmission\", \"step_down\", \"distribution\"] }, { \"code\": \"UPGRADE_LOSS\", \"ids\": [7], \"level\": 2 }]"
+  },
+  {
+   "id": "A05",
+   "name": "constructed broken G1 #1, then Commands.repair: sold under repair → REPAIR_LOSS (refund 0); moved under repair → no risk, line keeps the classes; sold broken without repair → no risk",
+   "ok": true,
+   "detail": "got={ \"normal_expired\": [true, [{ \"code\": \"REPAIR_LOSS\", \"ids\": [1], \"repair_class\": \"normal\" }], 0, [], \"normal_expired\", \"normal\", [], \"normal_expired\"], \"heat_broken\": [true, [{ \"code\": \"REPAIR_LOSS\", \"ids\": [1], \"repair_class\": \"thermal\" }], 0, [], \"heat_broken\", \"thermal\", [], \"heat_broken\"] } want={ \"normal_expired\": [true, [{ \"code\": \"REPAIR_LOSS\", \"ids\": [1], \"repair_class\": \"normal\" }], 0, [], \"normal_expired\", \"normal\", [], \"normal_expired\"], \"heat_broken\": [true, [{ \"code\": \"REPAIR_LOSS\", \"ids\": [1], \"repair_class\": \"thermal\" }], 0, [], \"heat_broken\", \"thermal\", [], \"heat_broken\"] }"
+  },
+  {
+   "id": "A05",
+   "name": "C1 #2 moved away to (9,9): G1 #1 loses cooler 2",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"COOLING_CHANGE\", \"ids\": [1], \"before\": [2], \"after\": [], \"after_new\": [] }] want=[{ \"code\": \"COOLING_CHANGE\", \"ids\": [1], \"before\": [2], \"after\": [], \"after_new\": [] }]"
+  },
+  {
+   "id": "A05",
+   "name": "C1 #2 moved to (3,2), still next to G1 #1: no risk",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A05",
+   "name": "G1 #1 moved to (2,7), away from C1 #2: COOLING_CHANGE",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"COOLING_CHANGE\", \"ids\": [1], \"before\": [2], \"after\": [], \"after_new\": [] }] want=[{ \"code\": \"COOLING_CHANGE\", \"ids\": [1], \"before\": [2], \"after\": [], \"after_new\": [] }]"
+  },
+  {
+   "id": "A05",
+   "name": "C1 #2 sold: G1 #1 loses it",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"COOLING_CHANGE\", \"ids\": [1], \"before\": [2], \"after\": [], \"after_new\": [] }] want=[{ \"code\": \"COOLING_CHANGE\", \"ids\": [1], \"before\": [2], \"after\": [], \"after_new\": [] }]"
+  },
+  {
+   "id": "A05",
+   "name": "a C1 bought at (3,4) next to G1 #1: after_new lists it",
+   "ok": true,
+   "detail": "got=[{ \"code\": \"COOLING_CHANGE\", \"ids\": [1], \"before\": [2], \"after\": [2], \"after_new\": [{ \"kind\": \"C1\", \"x\": 3, \"y\": 4, \"rot\": 0 }] }] want=[{ \"code\": \"COOLING_CHANGE\", \"ids\": [1], \"before\": [2], \"after\": [2], \"after_new\": [{ \"kind\": \"C1\", \"x\": 3, \"y\": 4, \"rot\": 0 }] }]"
+  },
+  {
+   "id": "A05",
+   "name": "a G1 bought at (3,4) next to C1 #2: a new generator carries no cooling risk",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A05",
+   "name": "G1 #1 sold: no COOLING_CHANGE",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A05",
+   "name": "quote leaves the world and the intent unchanged (var_to_str before / after) and repeats exactly",
+   "ok": true,
+   "detail": "got=[true, true, true, true, true] want=[true, true, true, true, true]"
+  },
+  {
+   "id": "A05",
+   "name": "the quote shares no container with the world or the intent (its items / lines / risks changed afterwards)",
+   "ok": true,
+   "detail": "got=[true, true] want=[true, true]"
+  },
+  {
+   "id": "A03",
+   "name": "setup: mixed plan quoted with no issue, net 86 C (two C1 100 C, R1 refund 14 C)",
+   "ok": true,
+   "detail": "[[], [], 86]"
+  },
+  {
+   "id": "A03",
+   "name": "sell R1 #8, move G1 #1 / C1 #2, rotate U1 #7, buy two C1: ok, no reason, a new world, World.validate clean",
+   "ok": true,
+   "detail": "got=[true, [], false, []] want=[true, [], false, []]"
+  },
+  {
+   "id": "A03",
+   "name": "the input world and intent are unchanged (var_to_str before / after)",
+   "ok": true,
+   "detail": "got=[true, true] want=[true, true]"
+  },
+  {
+   "id": "A03",
+   "name": "R1 #8 gone, ids 1..7 kept, the new C1 get ids 9, 10 in target order, next_device_id 11",
+   "ok": true,
+   "detail": "got=[[1, 2, 3, 4, 5, 6, 7, 9, 10], 11] want=[[1, 2, 3, 4, 5, 6, 7, 9, 10], 11]"
+  },
+  {
+   "id": "A03",
+   "name": "moved rows take their target: G1 #1 (2,6), C1 #2 (3,2), U1 #7 rot 1",
+   "ok": true,
+   "detail": "got=[[2, 6, 0], [3, 2, 0], [6, 5, 1]] want=[[2, 6, 0], [3, 2, 0], [6, 5, 1]]"
+  },
+  {
+   "id": "A03",
+   "name": "every kept / moved row keeps every other column (life, heat, paid_C, level, status, ... as after the ticks)",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A03",
+   "name": "new rows are exactly World.new_device L0 rows (catalog paid_C, full life, nothing copied)",
+   "ok": true,
+   "detail": "got=[{ \"id\": 9, \"kind\": \"C1\", \"field\": \"F01\", \"x\": 9, \"y\": 8, \"rot\": 0, \"level\": 0, \"paid_C\": 50, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 10, \"kind\": \"C1\", \"field\": \"F01\", \"x\": 9, \"y\": 9, \"rot\": 0, \"level\": 0, \"paid_C\": 50, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }] want=[{ \"id\": 9, \"kind\": \"C1\", \"field\": \"F01\", \"x\": 9, \"y\": 8, \"rot\": 0, \"level\": 0, \"paid_C\": 50, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 10, \"kind\": \"C1\", \"field\": \"F01\", \"x\": 9, \"y\": 9, \"rot\": 0, \"level\": 0, \"paid_C\": 50, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }]"
+  },
+  {
+   "id": "A03",
+   "name": "coins = funding estimate = before - 86 C (one net settlement)",
+   "ok": true,
+   "detail": "got=[942000000, 942000000] want=[942000000, 942000000]"
+  },
+  {
+   "id": "A03",
+   "name": "F01 field_rev 8 -> 9 once (one per transaction, not per row), ach.a03_pending set (matched rows really moved), F02 record untouched",
+   "ok": true,
+   "detail": "got=[9, true, true] want=[9, true, true]"
+  },
+  {
+   "id": "A03",
+   "name": "receipt = the §7.2 entry (t = world t 40 as int, net_C a decimal string, ids ascending) = the only log item",
+   "ok": true,
+   "detail": "got=[{ \"v\": \"layout-txn-1\", \"nonce\": \"00000000000000000000000000000001\", \"field\": \"F01\", \"quote_key\": \"7a9b1318c4e14f07d473ff6d83ba48964fc80ed33010c6dca62832dbb07a44d9\", \"t\": 40, \"result\": { \"ok\": true, \"net_C\": \"86\", \"sold\": [8], \"moved\": [1, 2, 7], \"bought\": [9, 10] } }, 2, 4, [{ \"v\": \"layout-txn-1\", \"nonce\": \"00000000000000000000000000000001\", \"field\": \"F01\", \"quote_key\": \"7a9b1318c4e14f07d473ff6d83ba48964fc80ed33010c6dca62832dbb07a44d9\", \"t\": 40, \"result\": { \"ok\": true, \"net_C\": \"86\", \"sold\": [8], \"moved\": [1, 2, 7], \"bought\": [9, 10] } }]] want=[{ \"v\": \"layout-txn-1\", \"nonce\": \"00000000000000000000000000000001\", \"field\": \"F01\", \"quote_key\": \"7a9b1318c4e14f07d473ff6d83ba48964fc80ed33010c6dca62832dbb07a44d9\", \"t\": 40, \"result\": { \"ok\": true, \"net_C\": \"86\", \"sold\": [8], \"moved\": [1, 2, 7], \"bought\": [9, 10] } }, 2, 4, [{ \"v\": \"layout-txn-1\", \"nonce\": \"00000000000000000000000000000001\", \"field\": \"F01\", \"quote_key\": \"7a9b1318c4e14f07d473ff6d83ba48964fc80ed33010c6dca62832dbb07a44d9\", \"t\": 40, \"result\": { \"ok\": true, \"net_C\": \"86\", \"sold\": [8], \"moved\": [1, 2, 7], \"bought\": [9, 10] } }]]"
+  },
+  {
+   "id": "A03",
+   "name": "the receipt shares no container with the new world's log (receipt changed afterwards)",
+   "ok": true,
+   "detail": "got=[{ \"v\": \"layout-txn-1\", \"nonce\": \"00000000000000000000000000000001\", \"field\": \"F01\", \"quote_key\": \"7a9b1318c4e14f07d473ff6d83ba48964fc80ed33010c6dca62832dbb07a44d9\", \"t\": 40, \"result\": { \"ok\": true, \"net_C\": \"86\", \"sold\": [8], \"moved\": [1, 2, 7], \"bought\": [9, 10] } }] want=[{ \"v\": \"layout-txn-1\", \"nonce\": \"00000000000000000000000000000001\", \"field\": \"F01\", \"quote_key\": \"7a9b1318c4e14f07d473ff6d83ba48964fc80ed33010c6dca62832dbb07a44d9\", \"t\": 40, \"result\": { \"ok\": true, \"net_C\": \"86\", \"sold\": [8], \"moved\": [1, 2, 7], \"bought\": [9, 10] } }]"
+  },
+  {
+   "id": "A03",
+   "name": "the new world encodes and decodes valid, with its log entry, field_rev 9 and the A03 flag",
+   "ok": true,
+   "detail": "got=[\"valid\", 1, 9, true] want=[\"valid\", 1, 9, true]"
+  },
+  {
+   "id": "A03",
+   "name": "setup: G4 #9 ok with heat > 0 and life < 900000 after 10 ticks; G1 #1 under thermal repair; C1 #2 at L1",
+   "ok": true,
+   "detail": "got=[\"ok\", true, true, true, \"thermal\", 1] want=[\"ok\", true, true, true, \"thermal\", 1]"
+  },
+  {
+   "id": "A03",
+   "name": "move G1 #1 (under repair), C1 #2 (L1), G4 #9 (hot), S1 #10 (stock) and buy one S1: ok, moved [1, 2, 9, 10], bought [11], net 300",
+   "ok": true,
+   "detail": "got=[true, [], { \"ok\": true, \"net_C\": \"300\", \"sold\": [], \"moved\": [1, 2, 9, 10], \"bought\": [11] }] want=[true, [], { \"ok\": true, \"net_C\": \"300\", \"sold\": [], \"moved\": [1, 2, 9, 10], \"bought\": [11] }]"
+  },
+  {
+   "id": "A03",
+   "name": "no column refreshed on a moved row: heat / life of G4, stock of S1, status / repair of G1, level / paid_C of C1",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A03",
+   "name": "spot values after the move: G4 heat / life, S1 #10 stock 1500, G1 heat_broken + thermal repair, C1 L1 paid 50",
+   "ok": true,
+   "detail": "got=[80000, 890000, 1500, \"heat_broken\", { \"kind\": \"thermal\", \"end_t\": 20, \"paid_C\": 120 }, 1, 50] want=[80000, 890000, 1500, \"heat_broken\", { \"kind\": \"thermal\", \"end_t\": 20, \"paid_C\": 120 }, 1, 50]"
+  },
+  {
+   "id": "A03",
+   "name": "the new S1 #11 is a fresh L0 row (stock 0, paid 300), not a copy of #10",
+   "ok": true,
+   "detail": "got={ \"id\": 11, \"kind\": \"S1\", \"field\": \"F01\", \"x\": 8, \"y\": 9, \"rot\": 0, \"level\": 0, \"paid_C\": 300, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": 0 } want={ \"id\": 11, \"kind\": \"S1\", \"field\": \"F01\", \"x\": 8, \"y\": 9, \"rot\": 0, \"level\": 0, \"paid_C\": 300, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": 0 }"
+  },
+  {
+   "id": "A03",
+   "name": "A03 set only by a real anchor / rot change of a matched row; field_rev +1 (after - before) for every applied transaction",
+   "ok": true,
+   "detail": "got={ \"identity\": [true, false, [], 1], \"identity, items shuffled\": [true, false, [], 1], \"sell R1 + buy C1 only\": [true, false, [], 1], \"two C1 rows, targets listed the other way round (both exact keeps)\": [true, false, [], 1], \"U1 #7 rotated in place\": [true, true, [7], 1], \"R1 #8 moved, same rot\": [true, true, [8], 1] } want={ \"identity\": [true, false, [], 1], \"identity, items shuffled\": [true, false, [], 1], \"sell R1 + buy C1 only\": [true, false, [], 1], \"two C1 rows, targets listed the other way round (both exact keeps)\": [true, false, [], 1], \"U1 #7 rotated in place\": [true, true, [7], 1], \"R1 #8 moved, same rot\": [true, true, [8], 1] }"
+  },
+  {
+   "id": "A03",
+   "name": "identity transaction: receipt net 0, nothing sold / moved / bought, coins and devices unchanged",
+   "ok": true,
+   "detail": "got=[{ \"ok\": true, \"net_C\": \"0\", \"sold\": [], \"moved\": [], \"bought\": [] }, \"980000000\", true] want=[{ \"ok\": true, \"net_C\": \"0\", \"sold\": [], \"moved\": [], \"bought\": [] }, \"980000000\", true]"
+  },
+  {
+   "id": "A03",
+   "name": "constructed a03_pending already true: an identity transaction leaves it set (apply never clears it)",
+   "ok": true,
+   "detail": "got=[true, true] want=[true, true]"
+  },
+  {
+   "id": "A03",
+   "name": "33 identity transactions: all ok, field_rev 8 + 33, the log keeps the last 32 (oldest dropped first), every t the int 0",
+   "ok": true,
+   "detail": "got=[true, 41, 32, \"00000000000000000000000000000065\", \"00000000000000000000000000000084\", { 0: 2 }] want=[true, 41, 32, \"00000000000000000000000000000065\", \"00000000000000000000000000000084\", { 0: 2 }]"
+  },
+  {
+   "id": "A03",
+   "name": "nonce already in the log: NONCE_CONFLICT, world unchanged, no quote, no receipt",
+   "ok": true,
+   "detail": "got=[false, [{ \"code\": \"NONCE_CONFLICT\", \"arg\": \"00000000000000000000000000000084\" }], <null>, true, <null>] want=[false, [{ \"code\": \"NONCE_CONFLICT\", \"arg\": \"00000000000000000000000000000084\" }], <null>, true, <null>]"
+  },
+  {
+   "id": "A03",
+   "name": "constructed world t 2^53-1: the entry t is that int exactly (0 <= t <= world t)",
+   "ok": true,
+   "detail": "got=[true, [], 9007199254740991, 2] want=[true, [], 9007199254740991, 2]"
+  },
+  {
+   "id": "A03",
+   "name": "nonce not 32 lowercase hex / key not 64 lowercase hex (empty, short, long, upper case, non-hex, int, null): BAD_NONCE / BAD_QUOTE_KEY, both when both, unchanged, no quote",
+   "ok": true,
+   "detail": "got=[[false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }, { \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>]] want=[[false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>], [false, [{ \"code\": \"BAD_NONCE\", \"arg\": <null> }, { \"code\": \"BAD_QUOTE_KEY\", \"arg\": <null> }], <null>, true, <null>]]"
+  },
+  {
+   "id": "A03",
+   "name": "sell C1 #2 confirmed at L0, then Commands.upgrade to L1: NEEDS_RECONFIRM, unchanged; the reply is the new quote (new key, UPGRADE_LOSS)",
+   "ok": false,
+   "detail": "got=[true, [], { \"v\": \"layout-txn-1\", \"nonce\": \"0000000000000000000000000000001e\", \"field\": \"F01\", \"quote_key\": \"b9133fb72c10cccee11b9203bf1d061afe4a83f6f282e95d99f75944623729ae\", \"t\": 0, \"result\": { \"ok\": true, \"net_C\": \"-5\", \"sold\": [2], \"moved\": [], \"bought\": [] } }, false, true, true, [\"COOLING_CHANGE\", \"UPGRADE_LOSS\"]] want=[false, [{ \"code\": \"NEEDS_RECONFIRM\", \"arg\": <null> }], <null>, true, true, true, [\"COOLING_CHANGE\", \"UPGRADE_LOSS\"]]"
+  },
+  {
+   "id": "A03",
+   "name": "confirmed again with the new key: applies (C1 L1 refund floor(50 / 10) = 5 C, net -5)",
+   "ok": true,
+   "detail": "got=[true, \"-5\"] want=[true, \"-5\"]"
+  },
+  {
+   "id": "A03",
+   "name": "R1 #8 moved by Commands.move after the quote (its source anchor changed): NEEDS_RECONFIRM, unchanged",
+   "ok": false,
+   "detail": "got=[true, true, [], { \"v\": \"layout-txn-1\", \"nonce\": \"0000000000000000000000000000001f\", \"field\": \"F01\", \"quote_key\": \"3e54dbddc37d644338431472855131fd5328c5f523e6d4665a30b9f46699720d\", \"t\": 0, \"result\": { \"ok\": true, \"net_C\": \"0\", \"sold\": [], \"moved\": [8], \"bought\": [] } }, false] want=[true, false, [{ \"code\": \"NEEDS_RECONFIRM\", \"arg\": <null> }], <null>, true]"
+  },
+  {
+   "id": "A03",
+   "name": "sell healthy G1 #1 quoted at 36 C; after 100 ticks (life 500000 ms, coins / t moved) the same key applies, refund settled on the actual life",
+   "ok": true,
+   "detail": "got=[36, \"ok\", true, true, [], 30000000, \"-30\"] want=[36, \"ok\", true, true, [], 30000000, \"-30\"]"
+  },
+  {
+   "id": "A03",
+   "name": "coins 0, sell R1 (14 C), buy C1 (50 C): COINS_SHORT 36, no id / rev / coins / log change; the quote is returned",
+   "ok": true,
+   "detail": "got=[false, [{ \"code\": \"COINS_SHORT\", \"arg\": 36 }], <null>, true, true] want=[false, [{ \"code\": \"COINS_SHORT\", \"arg\": 36 }], <null>, true, true]"
+  },
+  {
+   "id": "A03",
+   "name": "constructed coins INT64_MAX, sell R1 (income 14 C): AMOUNT_RANGE, unchanged",
+   "ok": true,
+   "detail": "got=[false, [{ \"code\": \"AMOUNT_RANGE\", \"arg\": <null> }], <null>, true] want=[false, [{ \"code\": \"AMOUNT_RANGE\", \"arg\": <null> }], <null>, true]"
+  },
+  {
+   "id": "A03",
+   "name": "§4.3 through apply: coins INT64_MAX, sell G1 36 C, buy C1 50 C (net 14): applies, 9223372036840775807 µC, valid",
+   "ok": true,
+   "detail": "got=[true, [], \"9223372036840775807\", []] want=[true, [], \"9223372036840775807\", []]"
+  },
+  {
+   "id": "A03",
+   "name": "constructed next id 2^53-3, two C1 bought: ids 2^53-3, 2^53-2 (consecutive), next id 2^53-1, valid",
+   "ok": true,
+   "detail": "got=[true, [9007199254740989, 9007199254740990], 9007199254740991, []] want=[true, [9007199254740989, 9007199254740990], 9007199254740991, []]"
+  },
+  {
+   "id": "A03",
+   "name": "three C1 would pass 2^53-1: ID_EXHAUSTED, unchanged (next id still 2^53-3, no log entry)",
+   "ok": true,
+   "detail": "got=[false, [{ \"code\": \"ID_EXHAUSTED\", \"arg\": <null> }], <null>, true] want=[false, [{ \"code\": \"ID_EXHAUSTED\", \"arg\": <null> }], <null>, true]"
+  },
+  {
+   "id": "A03",
+   "name": "constructed field_rev 2^53-2: one transaction reaches 2^53-1, the next is REV_EXHAUSTED F01, unchanged",
+   "ok": true,
+   "detail": "got=[true, 9007199254740991, false, [{ \"code\": \"REV_EXHAUSTED\", \"arg\": \"F01\" }], <null>, true] want=[true, 9007199254740991, false, [{ \"code\": \"REV_EXHAUSTED\", \"arg\": \"F01\" }], <null>, true]"
+  },
+  {
+   "id": "A03",
+   "name": "constructed F01 off, coins 0, field_rev 2^53-1: FIELD_DISABLED, COINS_SHORT 50, REV_EXHAUSTED in this order, unchanged",
+   "ok": true,
+   "detail": "got=[false, [{ \"code\": \"FIELD_DISABLED\", \"arg\": \"F01\" }, { \"code\": \"COINS_SHORT\", \"arg\": 50 }, { \"code\": \"REV_EXHAUSTED\", \"arg\": \"F01\" }], <null>, true] want=[false, [{ \"code\": \"FIELD_DISABLED\", \"arg\": \"F01\" }, { \"code\": \"COINS_SHORT\", \"arg\": 50 }, { \"code\": \"REV_EXHAUSTED\", \"arg\": \"F01\" }], <null>, true]"
+  },
+  {
+   "id": "A03",
+   "name": "an intent with two C1 on (3,3): its own OCCUPIED refusal, the quote not ok, unchanged",
+   "ok": true,
+   "detail": "got=[false, [{ \"code\": \"OCCUPIED\", \"arg\": { \"a\": { \"kind\": \"C1\", \"x\": 3, \"y\": 3, \"rot\": 0 }, \"b\": { \"kind\": \"C1\", \"x\": 3, \"y\": 3, \"rot\": 0 } } }], <null>, true, false] want=[false, [{ \"code\": \"OCCUPIED\", \"arg\": { \"a\": { \"kind\": \"C1\", \"x\": 3, \"y\": 3, \"rot\": 0 }, \"b\": { \"kind\": \"C1\", \"x\": 3, \"y\": 3, \"rot\": 0 } } }], <null>, true, false]"
+  },
+  {
+   "id": "A03",
+   "name": "an intent that is not a Dictionary: UNKNOWN_FIELD null, unchanged",
+   "ok": true,
+   "detail": "got=[false, [{ \"code\": \"UNKNOWN_FIELD\", \"arg\": <null> }], <null>, true] want=[false, [{ \"code\": \"UNKNOWN_FIELD\", \"arg\": <null> }], <null>, true]"
+  },
+  {
+   "id": "A03",
+   "name": "constructed input world with seq 0 (outside World.validate): the candidate is refused as INVARIANT, unchanged",
+   "ok": true,
+   "detail": "got=[false, 1, \"INVARIANT\", <null>, true] want=[false, 1, \"INVARIANT\", <null>, true]"
+  },
+  {
+   "id": "A03",
+   "name": "reasons: each new apply code has its own Chinese text (not the code fallback)",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A03",
+   "name": "no apply above changed the bootstrap it was given",
+   "ok": true,
+   "detail": "got=true want=true"
+  },
+  {
+   "id": "A04",
+   "name": "setup: identity quote on the bootstrap ok, quote_key and intent_hash 64 lowercase hex",
+   "ok": true,
+   "detail": "[\"951290df20cf4583b128fda85f9393904b1b4721bf225540f4996f137bfd6dd8\", \"7c255505bde97f86aaf222c61297499caae26ccb4232ca482e6d8444b1884282\"]"
+  },
+  {
+   "id": "A04",
+   "name": "canonical JSON: keys sorted at every level, no whitespace, ints exact (2^53-1), no float form",
+   "ok": true,
+   "detail": "got={\"a\":{\"y\":-2,\"z\":1},\"b\":[true,null,\"x\"],\"n\":9007199254740991} want={\"a\":{\"y\":-2,\"z\":1},\"b\":[true,null,\"x\"],\"n\":9007199254740991}"
+  },
+  {
+   "id": "A04",
+   "name": "constructed rows G1 #1 / C1 #2 / R1 #8; sell G1 + C1, move R1 to (9,9), buy U1 (9,8): key_doc is exactly the §7.1 document (healthy G basis: paid_C / lmax_ms / status, no life, no refund; non-G: fixed basis with refund_C)",
+   "ok": true,
+   "detail": "got=[true, { \"qk_v\": \"layout-quote-2\", \"rules\": \"formal-f1-rules-1\", \"content\": \"formal-f1-content-1.0.0\", \"catalog_sha256\": \"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\", \"field\": \"F01\", \"intent\": { \"items\": [{ \"kind\": \"R1\", \"x\": 9, \"y\": 9, \"rot\": 0 }, { \"kind\": \"U1\", \"x\": 9, \"y\": 8, \"rot\": 0 }] }, \"matched\": [{ \"id\": 8, \"kind\": \"R1\", \"level\": 0, \"condition_class\": \"non_g\", \"repair_class\": \"none\", \"from\": { \"x\": 7, \"y\": 5, \"rot\": 0 }, \"target\": { \"x\": 9, \"y\": 9, \"rot\": 0 } }], \"sold\": [{ \"id\": 1, \"kind\": \"G1\", \"level\": 0, \"condition_class\": \"ok\", \"repair_class\": \"none\", \"refund_basis\": { \"policy\": \"healthy_g_actual_life\", \"paid_C\": \"360\", \"lmax_ms\": 600000, \"status\": \"ok\" } }, { \"id\": 2, \"kind\": \"C1\", \"level\": 0, \"condition_class\": \"non_g\", \"repair_class\": \"none\", \"refund_basis\": { \"policy\": \"fixed\", \"paid_C\": \"50\", \"condition_class\": \"non_g\", \"refund_C\": \"5\" } }], \"bought\": [{ \"kind\": \"U1\", \"x\": 9, \"y\": 8, \"rot\": 0, \"purchase_C\": \"70\" }], \"issues\": [], \"risks\": [] }] want=[true, { \"qk_v\": \"layout-quote-2\", \"rules\": \"formal-f1-rules-1\", \"content\": \"formal-f1-content-1.0.0\", \"catalog_sha256\": \"87fb9f4bbdb6e048ea380c4cca75dcab8a01ce812b8af5753d28eb71de8c1409\", \"field\": \"F01\", \"intent\": { \"items\": [{ \"kind\": \"R1\", \"x\": 9, \"y\": 9, \"rot\": 0 }, { \"kind\": \"U1\", \"x\": 9, \"y\": 8, \"rot\": 0 }] }, \"matched\": [{ \"id\": 8, \"kind\": \"R1\", \"level\": 0, \"condition_class\": \"non_g\", \"repair_class\": \"none\", \"from\": { \"x\": 7, \"y\": 5, \"rot\": 0 }, \"target\": { \"x\": 9, \"y\": 9, \"rot\": 0 } }], \"sold\": [{ \"id\": 1, \"kind\": \"G1\", \"level\": 0, \"condition_class\": \"ok\", \"repair_class\": \"none\", \"refund_basis\": { \"policy\": \"healthy_g_actual_life\", \"paid_C\": \"360\", \"lmax_ms\": 600000, \"status\": \"ok\" } }, { \"id\": 2, \"kind\": \"C1\", \"level\": 0, \"condition_class\": \"non_g\", \"repair_class\": \"none\", \"refund_basis\": { \"policy\": \"fixed\", \"paid_C\": \"50\", \"condition_class\": \"non_g\", \"refund_C\": \"5\" } }], \"bought\": [{ \"kind\": \"U1\", \"x\": 9, \"y\": 8, \"rot\": 0, \"purchase_C\": \"70\" }], \"issues\": [], \"risks\": [] }]"
+  },
+  {
+   "id": "A04",
+   "name": "quote_key = SHA-256 of the canonical JSON of that literal document; catalog_sha256 is the loaded catalog's (64 hex, = world's)",
+   "ok": true,
+   "detail": "got=[\"9cebafd386a943a32b8dfcf9e9caf5d0cc01ea975e21ae2df76a757f2f1d8727\", true, true] want=[\"9cebafd386a943a32b8dfcf9e9caf5d0cc01ea975e21ae2df76a757f2f1d8727\", true, true]"
+  },
+  {
+   "id": "A04",
+   "name": "same, G1 #1 heat_broken (constructed): its sold entry carries the fixed basis, condition heat_broken, refund 0",
+   "ok": true,
+   "detail": "got=[{ \"id\": 1, \"kind\": \"G1\", \"level\": 0, \"condition_class\": \"heat_broken\", \"repair_class\": \"none\", \"refund_basis\": { \"policy\": \"fixed\", \"paid_C\": \"360\", \"condition_class\": \"heat_broken\", \"refund_C\": \"0\" } }, { \"id\": 2, \"kind\": \"C1\", \"level\": 0, \"condition_class\": \"non_g\", \"repair_class\": \"none\", \"refund_basis\": { \"policy\": \"fixed\", \"paid_C\": \"50\", \"condition_class\": \"non_g\", \"refund_C\": \"5\" } }] want=[{ \"id\": 1, \"kind\": \"G1\", \"level\": 0, \"condition_class\": \"heat_broken\", \"repair_class\": \"none\", \"refund_basis\": { \"policy\": \"fixed\", \"paid_C\": \"360\", \"condition_class\": \"heat_broken\", \"refund_C\": \"0\" } }, { \"id\": 2, \"kind\": \"C1\", \"level\": 0, \"condition_class\": \"non_g\", \"repair_class\": \"none\", \"refund_basis\": { \"policy\": \"fixed\", \"paid_C\": \"50\", \"condition_class\": \"non_g\", \"refund_C\": \"5\" } }]"
+  },
+  {
+   "id": "A04",
+   "name": "rich quote (UPGRADE_LOSS / STOCK_LOSS / RESEARCH_STOP / COOLING_CHANGE risks, moves, buys): no coins / heat / life / stock amount / seq / t / field_rev / funding key at any depth; STOCK_LOSS says nonzero only",
+   "ok": true,
+   "detail": "got=[true, [\"COOLING_CHANGE\", \"RESEARCH_STOP\", \"STOCK_LOSS\", \"UPGRADE_LOSS\"], [], false] want=[true, [\"COOLING_CHANGE\", \"RESEARCH_STOP\", \"STOCK_LOSS\", \"UPGRADE_LOSS\"], [], false]"
+  },
+  {
+   "id": "A04",
+   "name": "setup: Commands.buy_expansion F01-E1, Commands.repair thermal, three Commands.move exchanging C1 #2 / #9: ok; ids now swapped",
+   "ok": true,
+   "detail": "got=[true, true, [true, true, true], [[9, 9, 0], [3, 3, 0]]] want=[true, true, [true, true, true], [[9, 9, 0], [3, 3, 0]]]"
+  },
+  {
+   "id": "A04",
+   "name": "must change the key: kind at the same price / cells, target, rot, matched id, level, condition, repair class, sold basis, paid_C, rules, content, stock class, issues",
+   "ok": true,
+   "detail": "got={ \"bought N1 vs N3 at (8,8) (both 120 C, same square cells)\": [true, true, true], \"bought N2 vs N4 at (9,6) (both 80 C)\": [true, true, true], \"N1 #3 / N3 #5 exchange places (net 0, the same cells covered)\": [true, true, true], \"R1 #8 target (9,9) vs (9,8)\": [true, true, true], \"U1 #7 target rot 1 vs rot 2\": [true, true, true], \"bought C1 at (9,9) rot 0 vs rot 1\": [true, true, true], \"two C1 rows whose ids were exchanged by Commands.move (same targets, the other matched id)\": [true, true, true], \"C1 #2 kept at L0 vs L1 (Commands.upgrade)\": [true, true, true], \"G1 #1 kept, ok vs heat_broken (constructed)\": [true, true, true], \"G1 #1 kept, heat_broken vs normal_expired (constructed)\": [true, true, true], \"G1 #1 kept, heat_broken without vs under thermal repair (Commands.repair)\": [true, true, true], \"G1 #1 sold, healthy vs heat_broken (healthy basis vs fixed basis)\": [true, true, true], \"G1 #1 sold, paid_C 360 vs 359 (constructed)\": [true, true, true], \"C1 #2 sold, paid_C 50 vs 59 (constructed; refund 5 C both)\": [true, true, true], \"rules formal-f1-rules-1 vs -2 (constructed)\": [true, true, true], \"content id changed (constructed)\": [true, true, true], \"S1 #9 sold with stock 0 vs 1500 mE (constructed): STOCK_LOSS zero vs nonzero\": [true, true, true], \"F01 enabled vs off (constructed): FIELD_DISABLED issue\": [true, true, true], \"G4 bought at (8,8) without / with the T2 path (Tech.research): TECH_MISSING issue\": [true, true, true], \"C1 bought at (1,2) before / after F01-E1 (Commands.buy_expansion): UNPURCHASED issue\": [true, true, true] } want={ \"bought N1 vs N3 at (8,8) (both 120 C, same square cells)\": [true, true, true], \"bought N2 vs N4 at (9,6) (both 80 C)\": [true, true, true], \"N1 #3 / N3 #5 exchange places (net 0, the same cells covered)\": [true, true, true], \"R1 #8 target (9,9) vs (9,8)\": [true, true, true], \"U1 #7 target rot 1 vs rot 2\": [true, true, true], \"bought C1 at (9,9) rot 0 vs rot 1\": [true, true, true], \"two C1 rows whose ids were exchanged by Commands.move (same targets, the other matched id)\": [true, true, true], \"C1 #2 kept at L0 vs L1 (Commands.upgrade)\": [true, true, true], \"G1 #1 kept, ok vs heat_broken (constructed)\": [true, true, true], \"G1 #1 kept, heat_broken vs normal_expired (constructed)\": [true, true, true], \"G1 #1 kept, heat_broken without vs under thermal repair (Commands.repair)\": [true, true, true], \"G1 #1 sold, healthy vs heat_broken (healthy basis vs fixed basis)\": [true, true, true], \"G1 #1 sold, paid_C 360 vs 359 (constructed)\": [true, true, true], \"C1 #2 sold, paid_C 50 vs 59 (constructed; refund 5 C both)\": [true, true, true], \"rules formal-f1-rules-1 vs -2 (constructed)\": [true, true, true], \"content id changed (constructed)\": [true, true, true], \"S1 #9 sold with stock 0 vs 1500 mE (constructed): STOCK_LOSS zero vs nonzero\": [true, true, true], \"F01 enabled vs off (constructed): FIELD_DISABLED issue\": [true, true, true], \"G4 bought at (8,8) without / with the T2 path (Tech.research): TECH_MISSING issue\": [true, true, true], \"C1 bought at (1,2) before / after F01-E1 (Commands.buy_expansion): UNPURCHASED issue\": [true, true, true] }"
+  },
+  {
+   "id": "A04",
+   "name": "constructed catalog (restored after): another catalog_sha256 / C1 price 51 C change the key; once restored the keys are back",
+   "ok": true,
+   "detail": "got=[true, 51, true, true, true] want=[true, 51, true, true, true]"
+  },
+  {
+   "id": "A04",
+   "name": "setup: 40 ticks moved coins / life / t with G1 #1 still ok; uncooled G4 #9 heated by 10 ticks, still ok; set_gen_on / field_switch paused / set_priority ok; the mixed plan on coins 0 is COINS_SHORT 36",
+   "ok": true,
+   "detail": "got=[true, true, true, \"ok\", true, \"ok\", true, true, true, { \"code\": \"COINS_SHORT\", \"arg\": 36 }] want=[true, true, true, \"ok\", true, \"ok\", true, true, true, { \"code\": \"COINS_SHORT\", \"arg\": 36 }]"
+  },
+  {
+   "id": "A04",
+   "name": "must not change the key: coins, heat, life, t / seq / field_rev / log, other fields, gen switch, pause, priority, research and land without an issue change, stock amount, item order",
+   "ok": true,
+   "detail": "got={ \"G4 #9 heated by 10 ticks: kept\": [true, true, false], \"G4 #9 heated by 10 ticks: sold\": [true, true, false], \"40 ticks: identity\": [true, true, false], \"40 ticks: mixed plan\": [true, true, false], \"40 ticks: healthy G1 #1 sold (its refund now lower)\": [true, true, false], \"coins 0 (constructed; funding now refused)\": [true, true, false], \"coins 10^6 C (constructed)\": [true, true, false], \"seq / t / wall_consumed_ms / field_rev and the F02 record changed (constructed)\": [true, true, false], \"after an applied identity transaction (field_rev +1, one log entry)\": [true, true, false], \"G1 #1 switched off (Commands.set_gen_on), kept\": [true, true, false], \"G1 #1 switched off, sold (still the healthy basis)\": [true, true, false], \"F01 generation paused (Commands.field_switch)\": [true, true, false], \"F01 priority changed (Commands.set_priority)\": [true, true, false], \"T1-01 researched (Tech.research; no issue changes)\": [true, true, false], \"F01-E1 bought (Commands.buy_expansion), identity\": [true, true, false], \"S1 #9 sold with stock 1500 vs 2500 mE (constructed)\": [true, true, false], \"S1 #9 moved to (8,8) with stock 0 vs 1500 mE (constructed)\": [true, true, false], \"items of the mixed plan shuffled\": [true, true, false] } want={ \"G4 #9 heated by 10 ticks: kept\": [true, true, false], \"G4 #9 heated by 10 ticks: sold\": [true, true, false], \"40 ticks: identity\": [true, true, false], \"40 ticks: mixed plan\": [true, true, false], \"40 ticks: healthy G1 #1 sold (its refund now lower)\": [true, true, false], \"coins 0 (constructed; funding now refused)\": [true, true, false], \"coins 10^6 C (constructed)\": [true, true, false], \"seq / t / wall_consumed_ms / field_rev and the F02 record changed (constructed)\": [true, true, false], \"after an applied identity transaction (field_rev +1, one log entry)\": [true, true, false], \"G1 #1 switched off (Commands.set_gen_on), kept\": [true, true, false], \"G1 #1 switched off, sold (still the healthy basis)\": [true, true, false], \"F01 generation paused (Commands.field_switch)\": [true, true, false], \"F01 priority changed (Commands.set_priority)\": [true, true, false], \"T1-01 researched (Tech.research; no issue changes)\": [true, true, false], \"F01-E1 bought (Commands.buy_expansion), identity\": [true, true, false], \"S1 #9 sold with stock 1500 vs 2500 mE (constructed)\": [true, true, false], \"S1 #9 moved to (8,8) with stock 0 vs 1500 mE (constructed)\": [true, true, false], \"items of the mixed plan shuffled\": [true, true, false] }"
+  },
+  {
+   "id": "A04",
+   "name": "natural wear, 600 ticks: the sell-G1 and identity keys equal the tick-0 keys on every tick while G1 #1 is ok",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "A04",
+   "name": "G1 #1 leaves ok by ticks (normal_expired): both keys change; the sale is now the fixed basis, refund 0",
+   "ok": true,
+   "detail": "got=[\"normal_expired\", true, true, 0, \"fixed\"] want=[\"normal_expired\", true, true, 0, \"fixed\"]"
+  },
+  {
+   "id": "A04",
+   "name": "Commands.repair: the key changes again (repair class); repair done by 6 ticks (status ok, life 599000 ms, coins / t moved): identity and sell keys are the tick-0 keys again",
+   "ok": true,
+   "detail": "got=[true, true, true, \"ok\", true, true] want=[true, true, true, \"ok\", true, true]"
+  },
+  {
+   "id": "A04",
+   "name": "intent_hash = SHA-256 of the literal text {\"field\":\"F01\",\"items\":[{\"kind\":\"C1\",\"rot\":0,\"x\":9,\"y\":8}],\"v\":\"layout-intent-1\"}",
+   "ok": true,
+   "detail": "got=81c52f7ad388cb77db050112f9cf43fbe1d25496fba41c86cd43d126f0294c10 want=81c52f7ad388cb77db050112f9cf43fbe1d25496fba41c86cd43d126f0294c10"
+  },
+  {
+   "id": "A04",
+   "name": "intent_hash: same for the shuffled items, after 40 ticks, on the L1 world (whose quote_key differs), with coins 0, with a blueprint name; another target gives another hash",
+   "ok": true,
+   "detail": "got=[true, true, true, true, true, true, true, true, true] want=[true, true, true, true, true, true, true, true, true]"
+  },
+  {
+   "id": "A04",
+   "name": "key_doc field by field: every §7.1 field of the rich quote changes the key; funding, totals and the quote's own hash / key fields do not",
+   "ok": true,
+   "detail": "got={ \"an intent item x\": true, \"the moved U1 line: id\": true, \"the moved U1 line: level\": true, \"the moved U1 line: from x\": true, \"the moved U1 line: target rot\": true, \"the kept G1 line: condition class\": true, \"the kept G1 line: repair class\": true, \"the sold C1 line: level\": true, \"the sold C1 line: fixed refund_C\": true, \"the bought G4 line: purchase_C\": true, \"the bought G4 line: target y\": true, \"an issue added\": true, \"the STOCK_LOSS class\": true, \"a risk removed\": true, \"funding\": false, \"net_C total\": false, \"buy_C total\": false, \"refund_C total\": false, \"intent_hash field\": false, \"quote_key field\": false, \"reasons field\": false } want={ \"an intent item x\": true, \"the moved U1 line: id\": true, \"the moved U1 line: level\": true, \"the moved U1 line: from x\": true, \"the moved U1 line: target rot\": true, \"the kept G1 line: condition class\": true, \"the kept G1 line: repair class\": true, \"the sold C1 line: level\": true, \"the sold C1 line: fixed refund_C\": true, \"the bought G4 line: purchase_C\": true, \"the bought G4 line: target y\": true, \"an issue added\": true, \"the STOCK_LOSS class\": true, \"a risk removed\": true, \"funding\": false, \"net_C total\": false, \"buy_C total\": false, \"refund_C total\": false, \"intent_hash field\": false, \"quote_key field\": false, \"reasons field\": false }"
+  },
+  {
+   "id": "A04",
+   "name": "the healthy G1 sale's line refund_C is not in the key (actual life at apply); the non-G C1 sale's fixed refund_C is",
+   "ok": true,
+   "detail": "got=[true, true] want=[true, true]"
+  },
+  {
+   "id": "A04",
+   "name": "the world enters key_doc only through the sold rows' paid_C / kind: G1 #1 life 1 ms / heat 5 (constructed) gives the same key",
+   "ok": true,
+   "detail": "got=true want=true"
+  }
+ ]
+}

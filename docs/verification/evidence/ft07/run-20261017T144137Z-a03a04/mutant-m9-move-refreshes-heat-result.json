@@ -1,0 +1,21 @@
+{
+  "pass": false,
+  "status": "NOT DETECTED; STOP",
+  "guard_status": "SPAWNED",
+  "engine_ok": false,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "checks": 174,
+  "failures": 6,
+  "failed": [
+    "A03 sell R1 #8, move G1 #1 / C1 #2, rotate U1 #7, buy two C1: ok, no reason, a new world, World.validate clean",
+    "A03 R1 #8 gone, ids 1..7 kept, the new C1 get ids 9, 10 in target order, next_device_id 11",
+    "A03 moved rows take their target: G1 #1 (2,6), C1 #2 (3,2), U1 #7 rot 1",
+    "A03 new rows are exactly World.new_device L0 rows (catalog paid_C, full life, nothing copied)",
+    "A03 coins = funding estimate = before - 86 C (one net settlement)",
+    "A03 F01 field_rev 8 -> 9 once (one per transaction, not per row), ach.a03_pending set (matched rows really moved), F02 record untouched"
+  ],
+  "detected": false,
+  "watchdog_fired": false,
+  "wall_s": 1.511
+}

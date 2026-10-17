@@ -7,8 +7,11 @@ extends RefCounted
 ## on the floor quotient and remainder of the coins so that no avoidable intermediate overflows.
 ## §5.1 normalize_intent / match_rows / quote: the canonical target layout of one field, its
 ## deterministic match to the field's rows, the final set placed once on the freed field, every
-## blocking issue, and the §5.2 risks. quote() has no quote_key / intent_hash yet: they come with
-## apply (S2).
+## blocking issue, and the §5.2 risks.
+## §7.1 / §8 intent_hash / key_doc / quote_key: the fixed identity of an intent and of a quote
+## (FT01-FT07-BEH-0.2, "layout-quote-2"), canonical JSON hashed with SHA-256.
+## §6.1 rows 6–9 / §7.2 apply: one pure transaction for a fixed intent, checked against the confirmed
+## quote_key and the world it is given; nonce lookup, receipts and state gates belong to the Session (S3).
 
 const World = preload("res://src/formal/model/world.gd")
 const Dec = preload("res://src/formal/model/dec.gd")
@@ -20,6 +23,11 @@ const U := Dec.UC_PER_C
 const Q_MAX := 9223372036854
 const R_MAX := 775807
 const ITEM_KEYS := ["kind", "x", "y", "rot"]
+const QK_V := "layout-quote-2"
+const INTENT_V := "layout-intent-1"
+const TXN_V := "layout-txn-1"
+## §7.2: the world keeps the last 32 layout transactions (FIFO).
+const LOG_MAX := 32
 ## §5.2 CHAIN_BREAK classes in chain order: the four network stages (Econ.STAGES), then customers.
 const CHAIN := ["step_up", "transmission", "step_down", "distribution", "customer"]
 
@@ -256,9 +264,10 @@ static func _yxr_less(a: Dictionary, b: Dictionary) -> bool:
 ## §5.1 / §5.2 quote of one field. intent: {field, items}; it is normalised again here, so the result
 ## never depends on the caller's order. eco gives the network stage / customer class (the catalog has
 ## no stage). Inputs are never changed. Returns
-## {ok, reasons, field, items, lines, buy_C, refund_C, net_C, funding, issues, risks}:
+## {ok, reasons, field, items, lines, buy_C, refund_C, net_C, funding, issues, risks, intent_hash, quote_key}:
 ## - ok=false: the intent is refused (normalize_intent reasons; INVARIANT / AMOUNT_RANGE if a row or a
-##   sum is outside the loaded-save ranges). lines / issues / risks are empty, funding is null.
+##   sum is outside the loaded-save ranges). lines / issues / risks are empty, funding / intent_hash /
+##   quote_key are null.
 ## - lines: per sorted target a keep / move (matched row) or buy line, then the sell lines by id.
 ##   Each is {op, id, kind, level, condition_class, repair_class, from, target, refund_C, purchase_C};
 ##   from / target are {x,y,rot} or null; a buy has id null, level 0 and the catalog price.
@@ -268,6 +277,7 @@ static func _yxr_less(a: Dictionary, b: Dictionary) -> bool:
 ##   ID_EXHAUSTED (the new ids would pass the JSON bound). COINS_SHORT / AMOUNT_RANGE are only in
 ##   funding. Other fields are not read.
 ## - risks: see _risks().
+## - intent_hash / quote_key: see intent_hash() / key_doc(); set for every ok quote, issues or not.
 static func quote(cat, eco, w: Dictionary, intent) -> Dictionary:
 	var fid = null
 	var its = null
@@ -313,14 +323,183 @@ static func quote(cat, eco, w: Dictionary, intent) -> Dictionary:
 	if not b["ok"] or not r["ok"]:
 		return _rejected(fid, [_r("AMOUNT_RANGE")])
 	var net: int = b["v"] - r["v"]
-	return {"ok": true, "reasons": [], "field": fid, "items": items, "lines": lines,
+	var q := {"ok": true, "reasons": [], "field": fid, "items": items, "lines": lines,
 		"buy_C": b["v"], "refund_C": r["v"], "net_C": net, "funding": funding(World.coins_uC(w), net),
 		"issues": _issues(cat, w, fid, items, bought), "risks": _risks(cat, eco, rows, items, m)}
+	q["intent_hash"] = intent_hash(fid, items)
+	q["quote_key"] = canonical(key_doc(cat, w, q)).sha256_text()
+	return q
 
 
 static func _rejected(fid, reasons: Array) -> Dictionary:
 	return {"ok": false, "reasons": reasons, "field": fid, "items": [], "lines": [], "buy_C": 0,
-		"refund_C": 0, "net_C": 0, "funding": null, "issues": [], "risks": []}
+		"refund_C": 0, "net_C": 0, "funding": null, "issues": [], "risks": [], "intent_hash": null, "quote_key": null}
+
+
+## Canonical JSON text: dictionary keys sorted at every level, no whitespace. Only used on values made
+## of Strings, ints, bools, null, Arrays and String-keyed Dictionaries (C amounts already canonical decimal
+## strings), so no float formatting is involved and ints are written exactly.
+static func canonical(v) -> String:
+	return JSON.stringify(v, "", true)
+
+
+## §8 identity of an economic intent: SHA-256 (64 lowercase hex) of the canonical JSON
+## {v: "layout-intent-1", field, items} of the normalised items. Item order and blueprint names do not
+## count; the world is not read.
+static func intent_hash(field: String, items: Array) -> String:
+	return canonical({"v": INTENT_V, "field": field, "items": items}).sha256_text()
+
+
+## §7.1 quote_key document ("layout-quote-2") of the ok quote q of world w; quote_key is the SHA-256 of
+## its canonical JSON. C amounts are canonical decimal strings, ids / coordinates / levels / lmax_ms ints.
+## Arrays keep the quote's fixed orders: intent items, matched and bought by canonical target, sold by id,
+## issues in their fixed order, risks by code then ids. It holds the rules / content of w, the catalog
+## hash, the intent, every matched row (id, kind, level, condition and repair class, from, target), every
+## sold row with its refund_basis, every bought target with its catalog price, the issues and the risks.
+## Not in it: coins, heat, life, the actual stock amount, seq / t / field_rev, the funding result.
+static func key_doc(cat, w: Dictionary, q: Dictionary) -> Dictionary:
+	var by_id := {}
+	for d in w["devices"]:
+		if d["field"] == q["field"]:
+			by_id[d["id"]] = d
+	var matched: Array = []
+	var sold: Array = []
+	var bought: Array = []
+	for l in q["lines"]:
+		match l["op"]:
+			"keep", "move":
+				matched.append({"id": l["id"], "kind": l["kind"], "level": l["level"],
+					"condition_class": l["condition_class"], "repair_class": l["repair_class"],
+					"from": l["from"].duplicate(), "target": l["target"].duplicate()})
+			"sell":
+				sold.append({"id": l["id"], "kind": l["kind"], "level": l["level"],
+					"condition_class": l["condition_class"], "repair_class": l["repair_class"],
+					"refund_basis": _refund_basis(cat, by_id[l["id"]], l)})
+			"buy":
+				bought.append({"kind": l["kind"], "x": l["target"]["x"], "y": l["target"]["y"],
+					"rot": l["target"]["rot"], "purchase_C": Dec.fmt(l["purchase_C"])})
+	return {"qk_v": QK_V, "rules": w["rules"], "content": w["content"], "catalog_sha256": cat.catalog_sha256,
+		"field": q["field"], "intent": {"items": q["items"].duplicate(true)}, "matched": matched,
+		"sold": sold, "bought": bought, "issues": q["issues"].duplicate(true), "risks": q["risks"].duplicate(true)}
+
+
+## §7.1 refund_basis of a sold row. A healthy generator (status ok, on or paused) keeps its paid price
+## and lifetime bound only: its refund is settled on the actual life at apply, so normal wear never
+## changes the key. Any other row (non-generator, broken generator) keeps its paid price, condition
+## class and its fixed refund.
+static func _refund_basis(cat, d: Dictionary, l: Dictionary) -> Dictionary:
+	if l["condition_class"] == "ok":
+		return {"policy": "healthy_g_actual_life", "paid_C": Dec.fmt(d["paid_C"]),
+			"lmax_ms": cat.kinds[d["kind"]]["life_running_s"] * 1000, "status": "ok"}
+	return {"policy": "fixed", "paid_C": Dec.fmt(d["paid_C"]), "condition_class": l["condition_class"],
+		"refund_C": Dec.fmt(l["refund_C"])}
+
+
+## §6.1 rows 6–9 / §7.2: one layout transaction of the fixed intent on world w, as a pure function. The
+## Session passes the intent copy it issued with nonce (rows 0–5, receipts and state gates are its job);
+## the quote is computed again here on w. Returns {ok, world, reasons, quote, receipt}:
+## - BAD_NONCE / BAD_QUOTE_KEY: nonce is not 32 lowercase hex / confirmed_qk not 64 (quote null);
+##   NONCE_CONFLICT nonce: already in w's log (the Session answers its replays before calling apply);
+## - the intent's own refusal: the reasons of the not-ok quote;
+## - NEEDS_RECONFIRM: the new quote_key differs from confirmed_qk; quote is the new preview;
+## - else every blocking reason, in this order: the issues, the funding reason (COINS_SHORT short_C /
+##   AMOUNT_RANGE, on the actual refunds now), REV_EXHAUSTED (field_rev already 2^53-1);
+## - INVARIANT: the candidate fails World.validate.
+## On any refusal world is w itself, unchanged (no id / rev / coins / log change) and receipt is null.
+## On success world is a new candidate: sold rows removed; matched rows keep every column except the new
+## x / y / rot; bought rows are World.new_device L0 rows with ids next_device_id, +1, ... in target order;
+## next_device_id past them; coins = funding.est_coins_uC; field_rev + 1 once; ach.a03_pending set when a
+## matched row's anchor or rot changed (never cleared here); the receipt (§7.2 entry, t = w.t, net_C a
+## canonical decimal string, ids ascending) appended to layout_txn_log, which keeps the last LOG_MAX.
+## w and intent are never changed; the receipt shares no container with the world.
+static func apply(cat, eco, w: Dictionary, intent, nonce, confirmed_qk) -> Dictionary:
+	var bad: Array = []
+	if not _hex(nonce, 32):
+		bad.append(_r("BAD_NONCE"))
+	if not _hex(confirmed_qk, 64):
+		bad.append(_r("BAD_QUOTE_KEY"))
+	if not bad.is_empty():
+		return _applied(false, w, bad, null, null)
+	for e in w["layout_txn_log"]:
+		if e["nonce"] == nonce:
+			return _applied(false, w, [_r("NONCE_CONFLICT", nonce)], null, null)
+	var q := quote(cat, eco, w, intent)
+	if not q["ok"]:
+		return _applied(false, w, q["reasons"].duplicate(true), q, null)
+	if q["quote_key"] != confirmed_qk:
+		return _applied(false, w, [_r("NEEDS_RECONFIRM")], q, null)
+	var fid: String = q["field"]
+	var reasons: Array = q["issues"].duplicate(true)
+	if not q["funding"]["ok"]:
+		reasons.append(q["funding"]["reason"].duplicate())
+	if World.field_rec(w, fid)["field_rev"] >= Dec.MAX_JSON_INT:
+		reasons.append(_r("REV_EXHAUSTED", fid))
+	if not reasons.is_empty():
+		return _applied(false, w, reasons, q, null)
+	var c: Dictionary = w.duplicate(true)
+	var sold: Array = []
+	var moved: Array = []
+	var place := {}
+	var new_rows: Array = []
+	var bought: Array = []
+	var next_id: int = c["next_device_id"]
+	for l in q["lines"]:
+		match l["op"]:
+			"sell":
+				sold.append(l["id"])
+			"move":
+				moved.append(l["id"])
+				place[l["id"]] = l["target"]
+			"buy":
+				var t: Dictionary = l["target"]
+				new_rows.append(World.new_device(cat, next_id, l["kind"], fid, t["x"], t["y"], t["rot"]))
+				bought.append(next_id)
+				next_id += 1
+	var devs: Array = []
+	for d in c["devices"]:
+		if d["field"] == fid and d["id"] in sold:
+			continue
+		if d["field"] == fid and place.has(d["id"]):
+			var t: Dictionary = place[d["id"]]
+			d["x"] = t["x"]
+			d["y"] = t["y"]
+			d["rot"] = t["rot"]
+		devs.append(d)
+	# New ids are above every existing id (World.validate: id < next_device_id), so devs stays sorted.
+	devs.append_array(new_rows)
+	c["devices"] = devs
+	c["next_device_id"] = next_id
+	c["coins_uC"] = Dec.fmt(q["funding"]["est_coins_uC"])
+	var fr := World.field_rec(c, fid)
+	fr["field_rev"] += 1
+	if not moved.is_empty():
+		fr["ach"]["a03_pending"] = true
+	sold.sort()
+	moved.sort()
+	var entry := {"v": TXN_V, "nonce": nonce, "field": fid, "quote_key": q["quote_key"], "t": w["t"],
+		"result": {"ok": true, "net_C": Dec.fmt(q["net_C"]), "sold": sold, "moved": moved, "bought": bought}}
+	var txl: Array = c["layout_txn_log"]
+	txl.append(entry.duplicate(true))
+	while txl.size() > LOG_MAX:
+		txl.pop_front()
+	var v := World.validate(cat, c)
+	if not v.is_empty():
+		return _applied(false, w, [_r("INVARIANT", "; ".join(PackedStringArray(v)))], q, null)
+	return _applied(true, c, [], q, entry)
+
+
+static func _applied(ok: bool, w: Dictionary, reasons: Array, q, receipt) -> Dictionary:
+	return {"ok": ok, "world": w, "reasons": reasons, "quote": q, "receipt": receipt}
+
+
+## v is a String of exactly n lowercase hex digits.
+static func _hex(v, n: int) -> bool:
+	if typeof(v) != TYPE_STRING or v.length() != n:
+		return false
+	for ch in v:
+		if not (ch in "0123456789abcdef"):
+			return false
+	return true
 
 
 ## One quote line. d: the device row or null (buy); it: the target or null (sell).

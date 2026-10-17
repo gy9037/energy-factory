@@ -1,0 +1,22 @@
+{
+  "pass": false,
+  "status": "FAIL; STOP",
+  "guard_status": "SPAWNED",
+  "engine_ok": false,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "checks": 205,
+  "failures": 8,
+  "failed": [
+    "A03 F01 field_rev 0 -> 1 once, ach.a03_pending set (matched rows really moved), F02 record untouched",
+    "A03 the new world encodes and decodes valid, with its log entry, field_rev 1 and the A03 flag",
+    "A03 A03 set only by a real anchor / rot change of a matched row; field_rev +1 for every applied transaction",
+    "A03 33 identity transactions: all ok, field_rev 33, the log keeps the last 32 (oldest dropped first), every t the int 0",
+    "A04 constructed rows G1 #1 / C1 #2 / R1 #8; sell G1 + C1, move R1 to (9,9), buy C1 (9,8): key_doc is exactly the §7.1 document (healthy G basis: paid_C / lmax_ms / status, no life, no refund; non-G: fixed basis with refund_C)",
+    "A04 quote_key = SHA-256 of the canonical JSON of that literal document; catalog_sha256 is the loaded catalog's (64 hex, = world's)",
+    "A04 same, G1 #1 heat_broken (constructed): its sold entry carries the fixed basis, condition heat_broken, refund 0",
+    "A04 the healthy G1 sale's line refund_C is not in the key (actual life at apply); the non-G C1 sale's fixed refund_C is"
+  ],
+  "watchdog_fired": false,
+  "wall_s": 2.45
+}

@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL A03 no column refreshed on a moved row: heat / life of G4, stock of S1, status / repair of G1, level / paid_C of C1 :: got=[9] want=[]
+FAIL A03 spot values after the move: G4 heat / life, S1 #10 stock 1500, G1 heat_broken + thermal repair, C1 L1 paid 50 :: got=[0, 890000, 1500, "heat_broken", { "kind": "thermal", "end_t": 20, "paid_C": 120 }, 1, 50] want=[80000, 890000, 1500, "heat_broken", { "kind": "thermal", "end_t": 20, "paid_C": 120 }, 1, 50]
+FT07_MODEL checks=205 failures=2 elapsed_ms=1031

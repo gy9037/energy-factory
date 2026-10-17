@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "checks": 205,
+  "failures": 2,
+  "failed": [
+    "A03 sell C1 #2 confirmed at L0, then Commands.upgrade to L1: NEEDS_RECONFIRM, unchanged; the reply is the new quote (new key, UPGRADE_LOSS)",
+    "A03 R1 #8 moved by Commands.move after the quote (its source anchor changed): NEEDS_RECONFIRM, unchanged"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 1.516
+}

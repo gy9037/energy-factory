@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "checks": 205,
+  "failures": 5,
+  "failed": [
+    "A03 F01 field_rev 8 -> 9 once (one per transaction, not per row), ach.a03_pending set (matched rows really moved), F02 record untouched",
+    "A03 the new world encodes and decodes valid, with its log entry, field_rev 9 and the A03 flag",
+    "A03 A03 set only by a real anchor / rot change of a matched row; field_rev +1 (after - before) for every applied transaction",
+    "A03 33 identity transactions: all ok, field_rev 8 + 33, the log keeps the last 32 (oldest dropped first), every t the int 0",
+    "A03 constructed field_rev 2^53-2: one transaction reaches 2^53-1, the next is REV_EXHAUSTED F01, unchanged"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 1.474
+}

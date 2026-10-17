@@ -15,8 +15,14 @@ extends SceneTree
 ## A02-issue FIELD_DISABLED / UNPURCHASED / TECH_MISSING / ID_EXHAUSTED and their order; funding apart.
 ## A05       each §5.2 risk with its ids; research stop kept apart from the sales chain; cooling sets;
 ##           world and intent unchanged by quote, repeated quotes identical.
-## Worlds come from the bootstrap via Commands / Tech; rows set by hand are labelled "constructed".
-## Not in this batch: quote key / intent hash, apply, ID / rev / log bounds (S2).
+## S2: A03 / A04, the §6.1 rows 6–9 / §7.2 pure apply and the §7.1 quote_key / §8 intent_hash.
+## A03       one transaction: kept columns, new L0 rows with consecutive ids, one net settlement, field_rev once,
+##           A03 only on a real anchor / rot change, the §7.2 log entry and its FIFO 32; every refusal (nonce / key
+##           format, nonce in the log, reconfirm, coins, amount, ID / rev / log t bounds, invariant) leaves the
+##           world as it was; reconfirm on a changed world, none on natural wear / coins.
+## A04       the key document field by field: what must change the key and what must not (U-05 / §7.1).
+## Worlds come from the bootstrap via Commands / Tech / Tick; rows set by hand are labelled "constructed".
+## Not in this batch: nonce issue / receipt replay / state gates / strict log load (Session, S3).
 ## Run: Godot --headless --path <snapshot> --script tests/formal/ft07_model_runner.gd \
 ##        ++ --out=<abs json path> --cases=<abs case file from ft07_a01_ref.py>
 ## Writes only to --out. Exit code 0 only if every check passed.
@@ -72,6 +78,8 @@ func _initialize() -> void:
 	a02_match()
 	a02_issues()
 	a05_risks()
+	a03_apply()
+	a04_key()
 	_finish(out, t0)
 
 
@@ -993,3 +1001,618 @@ func a05_risks() -> void:
 		rk["ids"].append(77)
 	eq("the quote shares no container with the world or the intent (its items / lines / risks changed afterwards)",
 		[var_to_str(wu) == w0, var_to_str(intent) == i0], [true, true])
+
+
+# ---------------------------------------------------------------- A03 / A04 helpers
+## Nonce n as 32 lowercase hex digits.
+static func nonce(n: int) -> String:
+	return String.num_int64(n, 16).lpad(32, "0")
+
+
+static func hex64(v) -> bool:
+	return typeof(v) == TYPE_STRING and RegEx.create_from_string("^[0-9a-f]{64}$").search(v) != null
+
+
+func f01(w: Dictionary) -> Dictionary:
+	return World.field_rec(w, "F01")
+
+
+## Layout.apply of items on F01 of w with nonce n, confirmed with the key of a quote taken on w itself.
+func la(w: Dictionary, items, n: int) -> Dictionary:
+	return Layout.apply(cat, eco, w, {"field": "F01", "items": items}, nonce(n), lq(w, items)["quote_key"])
+
+
+## A refusal as [ok, reasons, receipt, "the returned world is w itself and w is as `before`"].
+static func refused(r: Dictionary, w: Dictionary, before: String) -> Array:
+	return [r["ok"], r["reasons"], r["receipt"], is_same(r["world"], w) and var_to_str(w) == before]
+
+
+## Ids of the rows of w0 (not in sold) that are gone from w1 or differ in any column other than x / y / rot.
+static func changed_cols(w0: Dictionary, w1: Dictionary, sold: Array) -> Array:
+	var bad: Array = []
+	for d in w0["devices"]:
+		if d["id"] in sold:
+			continue
+		var a := World.device(w1, d["id"])
+		var want: Dictionary = d.duplicate(true)
+		if not a.is_empty():
+			for k in ["x", "y", "rot"]:
+				want[k] = a[k]
+		if a.is_empty() or var_to_str(a) != var_to_str(want):
+			bad.append(d["id"])
+	return bad
+
+
+static func xyr(w: Dictionary, idl: Array) -> Array:
+	var out: Array = []
+	for id in idl:
+		var d := World.device(w, id)
+		out.append([d.get("x"), d.get("y"), d.get("rot")])
+	return out
+
+
+static func dev_ids(w: Dictionary) -> Array:
+	var out: Array = []
+	for d in w["devices"]:
+		out.append(d["id"])
+	return out
+
+
+static func codes(a: Array) -> Array:
+	var out: Array = []
+	for x in a:
+		out.append(x["code"])
+	return out
+
+
+# ---------------------------------------------------------------- A03: §6.1 rows 6–9 / §7.2 apply
+func a03_apply() -> void:
+	cur = "A03"
+	# Mixed transaction on a bootstrap that ran 40 ticks (coins, life, t, seq moved by the game).
+	var w := bootstrap()
+	for i in 40:
+		Tick.step(cat, eco, w)
+	var items := plan(w, [8], [tg("C1", 9, 8), tg("C1", 9, 9)], {1: [2, 6, 0], 2: [3, 2, 0], 7: [6, 5, 1]})
+	var intent := {"field": "F01", "items": shuffled(items, 7)}
+	var q := Layout.quote(cat, eco, w, intent)
+	ok("setup: mixed plan quoted with no issue, net 86 C (two C1 100 C, R1 refund 14 C)",
+		q["ok"] and q["issues"].is_empty() and q["net_C"] == 86, [q["reasons"], q["issues"], q["net_C"]])
+	var w0 := var_to_str(w)
+	var i0 := var_to_str(intent)
+	var r := Layout.apply(cat, eco, w, intent, nonce(1), q["quote_key"])
+	var c: Dictionary = r["world"]
+	eq("sell R1 #8, move G1 #1 / C1 #2, rotate U1 #7, buy two C1: ok, no reason, a new world, World.validate clean",
+		[r["ok"], r["reasons"], is_same(c, w), World.validate(cat, c)], [true, [], false, []])
+	eq("the input world and intent are unchanged (var_to_str before / after)", [var_to_str(w) == w0, var_to_str(intent) == i0], [true, true])
+	eq("R1 #8 gone, ids 1..7 kept, the new C1 get ids 9, 10 in target order, next_device_id 11",
+		[dev_ids(c), c["next_device_id"]], [[1, 2, 3, 4, 5, 6, 7, 9, 10], 11])
+	eq("moved rows take their target: G1 #1 (2,6), C1 #2 (3,2), U1 #7 rot 1", xyr(c, [1, 2, 7]), [[2, 6, 0], [3, 2, 0], [6, 5, 1]])
+	eq("every kept / moved row keeps every other column (life, heat, paid_C, level, status, ... as after the ticks)", changed_cols(w, c, [8]), [])
+	eq("new rows are exactly World.new_device L0 rows (catalog paid_C, full life, nothing copied)",
+		[World.device(c, 9), World.device(c, 10)], [World.new_device(cat, 9, "C1", "F01", 9, 8, 0), World.new_device(cat, 10, "C1", "F01", 9, 9, 0)])
+	eq("coins = funding estimate = before - 86 C (one net settlement)", [uc(c), q["funding"]["est_coins_uC"]], [uc(w) - 86 * U, uc(w) - 86 * U])
+	var rev0: int = f01(w)["field_rev"]
+	eq("F01 field_rev %d -> %d once (one per transaction, not per row), ach.a03_pending set (matched rows really moved), F02 record untouched" % [rev0, rev0 + 1],
+		[f01(c)["field_rev"], f01(c)["ach"]["a03_pending"], World.field_rec(c, "F02") == World.field_rec(w, "F02")], [rev0 + 1, true, true])
+	var want := {"v": "layout-txn-1", "nonce": nonce(1), "field": "F01", "quote_key": q["quote_key"], "t": w["t"],
+		"result": {"ok": true, "net_C": "86", "sold": [8], "moved": [1, 2, 7], "bought": [9, 10]}}
+	var rc0 = r["receipt"]
+	eq("receipt = the §7.2 entry (t = world t %d as int, net_C a decimal string, ids ascending) = the only log item" % w["t"],
+		[rc0, typeof(rc0["t"]) if rc0 != null else null, typeof(rc0["result"]["net_C"]) if rc0 != null else null, c["layout_txn_log"]],
+		[want, TYPE_INT, TYPE_STRING, [want]])
+	if rc0 != null:
+		rc0["result"]["sold"].append(77)
+		rc0["nonce"] = "x"
+	eq("the receipt shares no container with the new world's log (receipt changed afterwards)", c["layout_txn_log"], [want])
+	var dc: Dictionary = Codec.decode(cat, Codec.envelope_bytes(c))
+	eq("the new world encodes and decodes valid, with its log entry, field_rev %d and the A03 flag" % (rev0 + 1),
+		[dc["kind"], dc["world"]["layout_txn_log"].size() if dc["kind"] == "valid" else -1,
+		f01(dc["world"])["field_rev"] if dc["kind"] == "valid" else -1, f01(dc["world"])["ach"]["a03_pending"] if dc["kind"] == "valid" else null],
+		["valid", 1, rev0 + 1, true])
+
+	# Rows whose state the game set: G4 #9 heated and worn by ticks, C1 #2 at L1 (Commands.upgrade), S1 #10
+	# holding 1500 mE (constructed), G1 #1 under thermal repair (constructed heat_broken, then Commands.repair).
+	var ws := built_world(T2_PATH, [["G4", 5, 6, 0], ["S1", 9, 9, 0]])
+	for i in 10:
+		Tick.step(cat, eco, ws)
+	ws = upgraded(ws, 2, 1)
+	World.device(ws, 10)["stock_mE"] = 1500
+	World.device(ws, 1)["status"] = "heat_broken"
+	World.device(ws, 1)["life_ms"] = 0
+	ws["coins_uC"] = Dec.fmt(10000 * U)
+	var rq := Commands.repair(cat, ws, 1, "heat_broken")
+	ws = rq["world"]
+	var g4 := World.device(ws, 9)
+	eq("setup: G4 #9 ok with heat > 0 and life < 900000 after 10 ticks; G1 #1 under thermal repair; C1 #2 at L1",
+		[g4["status"], g4["heat_mH"] > 0, g4["life_ms"] < 900000, rq["ok"], World.device(ws, 1)["repair"]["kind"] if rq["ok"] else null, World.device(ws, 2)["level"]],
+		["ok", true, true, true, "thermal", 1])
+	var r2 := la(ws, plan(ws, [10], [tg("S1", 8, 8), tg("S1", 8, 9)], {1: [2, 6, 0], 2: [3, 2, 0], 9: [5, 8, 0]}), 2)
+	var c2: Dictionary = r2["world"]
+	eq("move G1 #1 (under repair), C1 #2 (L1), G4 #9 (hot), S1 #10 (stock) and buy one S1: ok, moved [1, 2, 9, 10], bought [11], net 300",
+		[r2["ok"], r2["reasons"], r2["receipt"]["result"] if r2["ok"] else null],
+		[true, [], {"ok": true, "net_C": "300", "sold": [], "moved": [1, 2, 9, 10], "bought": [11]}])
+	eq("no column refreshed on a moved row: heat / life of G4, stock of S1, status / repair of G1, level / paid_C of C1", changed_cols(ws, c2, []), [])
+	eq("spot values after the move: G4 heat / life, S1 #10 stock 1500, G1 heat_broken + thermal repair, C1 L1 paid 50",
+		[World.device(c2, 9)["heat_mH"], World.device(c2, 9)["life_ms"], World.device(c2, 10)["stock_mE"], World.device(c2, 1)["status"],
+		World.device(c2, 1)["repair"], World.device(c2, 2)["level"], World.device(c2, 2)["paid_C"]],
+		[g4["heat_mH"], g4["life_ms"], 1500, "heat_broken", World.device(ws, 1)["repair"], 1, 50])
+	eq("the new S1 #11 is a fresh L0 row (stock 0, paid 300), not a copy of #10", World.device(c2, 11), World.new_device(cat, 11, "S1", "F01", 8, 9, 0))
+
+	# A03 only when a matched row's anchor or rot really changes.
+	var wb := bootstrap()
+	var bb := var_to_str(wb)
+	var w2c := built_world([], [["C1", 9, 9, 0]])
+	var rev2c := plan(w2c)
+	rev2c.reverse()
+	var cases := {
+		"identity": [wb, plan(wb)],
+		"identity, items shuffled": [wb, shuffled(plan(wb), 5)],
+		"sell R1 + buy C1 only": [wb, plan(wb, [8], [tg("C1", 9, 8)])],
+		"two C1 rows, targets listed the other way round (both exact keeps)": [w2c, rev2c],
+		"U1 #7 rotated in place": [wb, plan(wb, [], [], {7: [6, 5, 1]})],
+		"R1 #8 moved, same rot": [wb, plan(wb, [], [], {8: [9, 9, 0]})]}
+	var flags := {}
+	var n := 10
+	for label in cases:
+		var rf := la(cases[label][0], cases[label][1], n)
+		n += 1
+		flags[label] = [rf["ok"], f01(rf["world"])["ach"]["a03_pending"], rf["receipt"]["result"]["moved"] if rf["ok"] else null,
+			f01(rf["world"])["field_rev"] - f01(cases[label][0])["field_rev"]]
+	eq("A03 set only by a real anchor / rot change of a matched row; field_rev +1 (after - before) for every applied transaction", flags,
+		{"identity": [true, false, [], 1], "identity, items shuffled": [true, false, [], 1], "sell R1 + buy C1 only": [true, false, [], 1],
+		"two C1 rows, targets listed the other way round (both exact keeps)": [true, false, [], 1],
+		"U1 #7 rotated in place": [true, true, [7], 1], "R1 #8 moved, same rot": [true, true, [8], 1]})
+	var ri := la(wb, plan(wb), 20)
+	eq("identity transaction: receipt net 0, nothing sold / moved / bought, coins and devices unchanged",
+		[ri["receipt"]["result"], ri["world"]["coins_uC"], var_to_str(ri["world"]["devices"]) == var_to_str(wb["devices"])],
+		[{"ok": true, "net_C": "0", "sold": [], "moved": [], "bought": []}, wb["coins_uC"], true])
+	var wp := bootstrap()
+	f01(wp)["ach"]["a03_pending"] = true
+	var rp := la(wp, plan(wp), 21)
+	eq("constructed a03_pending already true: an identity transaction leaves it set (apply never clears it)",
+		[rp["ok"], f01(rp["world"])["ach"]["a03_pending"]], [true, true])
+
+	# §7.2 log: FIFO 32, nonce in the log, t bounds.
+	var wf := bootstrap()
+	var revf: int = f01(wf)["field_rev"]
+	var all_ok := true
+	var ts := {}
+	for k in 33:
+		var rf := la(wf, plan(wf), 100 + k)
+		all_ok = all_ok and rf["ok"]
+		if not rf["ok"]:
+			break
+		ts[rf["receipt"]["t"]] = typeof(rf["receipt"]["t"])
+		wf = rf["world"]
+	var txl: Array = wf["layout_txn_log"]
+	eq("33 identity transactions: all ok, field_rev %d + 33, the log keeps the last 32 (oldest dropped first), every t the int 0" % revf,
+		[all_ok, f01(wf)["field_rev"], txl.size(), txl[0]["nonce"], txl[31]["nonce"], ts], [true, revf + 33, 32, nonce(101), nonce(132), {0: TYPE_INT}])
+	var bf := var_to_str(wf)
+	var rn := la(wf, plan(wf), 132)
+	eq("nonce already in the log: NONCE_CONFLICT, world unchanged, no quote, no receipt",
+		refused(rn, wf, bf) + [rn["quote"]], [false, [why("NONCE_CONFLICT", nonce(132))], null, true, null])
+	var wt := bootstrap()
+	wt["t"] = Dec.MAX_JSON_INT
+	var rt := la(wt, plan(wt), 22)
+	eq("constructed world t 2^53-1: the entry t is that int exactly (0 <= t <= world t)",
+		[rt["ok"], rt["reasons"], rt["receipt"]["t"] if rt["ok"] else null, typeof(rt["receipt"]["t"]) if rt["ok"] else null],
+		[true, [], Dec.MAX_JSON_INT, TYPE_INT])
+
+	# Nonce / key format.
+	var good: String = lq(wb, plan(wb))["quote_key"]
+	var bad_n := ["", nonce(1).substr(1), nonce(1) + "0", nonce(0xabc).to_upper(), "g" + nonce(1).substr(1), 5, null]
+	var bad_q := ["", good.substr(1), good + "0", "A".repeat(64), "g" + good.substr(1), 7, null]
+	var got: Array = []
+	var exp: Array = []
+	for v in bad_n:
+		var rr := Layout.apply(cat, eco, wb, {"field": "F01", "items": plan(wb)}, v, good)
+		got.append(refused(rr, wb, bb) + [rr["quote"]])
+		exp.append([false, [why("BAD_NONCE")], null, true, null])
+	for v in bad_q:
+		var rr := Layout.apply(cat, eco, wb, {"field": "F01", "items": plan(wb)}, nonce(1), v)
+		got.append(refused(rr, wb, bb) + [rr["quote"]])
+		exp.append([false, [why("BAD_QUOTE_KEY")], null, true, null])
+	var rr2 := Layout.apply(cat, eco, wb, {"field": "F01", "items": plan(wb)}, 5, null)
+	got.append(refused(rr2, wb, bb) + [rr2["quote"]])
+	exp.append([false, [why("BAD_NONCE"), why("BAD_QUOTE_KEY")], null, true, null])
+	eq("nonce not 32 lowercase hex / key not 64 lowercase hex (empty, short, long, upper case, non-hex, int, null): BAD_NONCE / BAD_QUOTE_KEY, both when both, unchanged, no quote",
+		got, exp)
+
+	# Reconfirm: the world changed between the confirmed quote and apply.
+	var wu := built_world(["T1-01"], [])
+	var it6 := plan(wu, [2])
+	var qk0: String = lq(wu, it6)["quote_key"]
+	var wu2 := upgraded(wu, 2, 1)
+	var b6 := var_to_str(wu2)
+	var r6 := Layout.apply(cat, eco, wu2, {"field": "F01", "items": it6}, nonce(30), qk0)
+	var fresh := lq(wu2, it6)
+	eq("sell C1 #2 confirmed at L0, then Commands.upgrade to L1: NEEDS_RECONFIRM, unchanged; the reply is the new quote (new key, UPGRADE_LOSS)",
+		refused(r6, wu2, b6) + [var_to_str(r6["quote"]) == var_to_str(fresh), fresh["quote_key"] != qk0, codes(fresh["risks"])],
+		[false, [why("NEEDS_RECONFIRM")], null, true, true, true, ["COOLING_CHANGE", "UPGRADE_LOSS"]])
+	var r6b := Layout.apply(cat, eco, wu2, {"field": "F01", "items": it6}, nonce(30), fresh["quote_key"])
+	eq("confirmed again with the new key: applies (C1 L1 refund floor(50 / 10) = 5 C, net -5)",
+		[r6b["ok"], r6b["receipt"]["result"]["net_C"] if r6b["ok"] else null], [true, "-5"])
+	var it7 := plan(wb, [], [], {8: [9, 9, 0]})
+	var qk7: String = lq(wb, it7)["quote_key"]
+	var mv := Commands.move(cat, wb, 8, 7, 5, 0, 8, 8, 0)
+	var wm: Dictionary = mv["world"]
+	var b7 := var_to_str(wm)
+	var r7 := Layout.apply(cat, eco, wm, {"field": "F01", "items": it7}, nonce(31), qk7)
+	eq("R1 #8 moved by Commands.move after the quote (its source anchor changed): NEEDS_RECONFIRM, unchanged",
+		[mv["ok"]] + refused(r7, wm, b7), [true, false, [why("NEEDS_RECONFIRM")], null, true])
+	var wn := bootstrap()
+	var it8 := plan(wn, [1])
+	var q8 := lq(wn, it8)
+	for i in 100:
+		Tick.step(cat, eco, wn)
+	var g1 := World.device(wn, 1)
+	var now_c: int = 360 * g1["life_ms"] / 6000000
+	var c8 := uc(wn)
+	var r8 := Layout.apply(cat, eco, wn, {"field": "F01", "items": it8}, nonce(32), q8["quote_key"])
+	eq("sell healthy G1 #1 quoted at 36 C; after 100 ticks (life %d ms, coins / t moved) the same key applies, refund settled on the actual life" % g1["life_ms"],
+		[line_of(q8, "sell", "G1")["refund_C"], g1["status"], now_c < 36, r8["ok"], r8["reasons"], uc(r8["world"]) - c8,
+		r8["receipt"]["result"]["net_C"] if r8["ok"] else null], [36, "ok", true, true, [], now_c * U, Dec.fmt(-now_c)])
+
+	# Funding, ID and rev bounds, reason order, the intent's own refusal, invariant.
+	var wc := bootstrap()
+	wc["coins_uC"] = "0"
+	var bc := var_to_str(wc)
+	var rc := la(wc, plan(wc, [8], [tg("C1", 9, 9)]), 40)
+	eq("coins 0, sell R1 (14 C), buy C1 (50 C): COINS_SHORT 36, no id / rev / coins / log change; the quote is returned",
+		refused(rc, wc, bc) + [rc["quote"] != null and rc["quote"]["ok"]], [false, [why("COINS_SHORT", 36)], null, true, true])
+	var wx := bootstrap()
+	wx["coins_uC"] = Dec.fmt(Dec.INT64_MAX)
+	var bx := var_to_str(wx)
+	var rx := la(wx, plan(wx, [8]), 41)
+	eq("constructed coins INT64_MAX, sell R1 (income 14 C): AMOUNT_RANGE, unchanged", refused(rx, wx, bx), [false, [why("AMOUNT_RANGE")], null, true])
+	var ry := la(wx, plan(wx, [1], [tg("C1", 9, 9)]), 42)
+	eq("§4.3 through apply: coins INT64_MAX, sell G1 36 C, buy C1 50 C (net 14): applies, 9223372036840775807 µC, valid",
+		[ry["ok"], ry["reasons"], ry["world"]["coins_uC"], World.validate(cat, ry["world"])], [true, [], "9223372036840775807", []])
+	var wi := bootstrap()
+	wi["next_device_id"] = Dec.MAX_JSON_INT - 2
+	var bi := var_to_str(wi)
+	var rid := la(wi, plan(wi, [], [tg("C1", 9, 8), tg("C1", 9, 9)]), 43)
+	eq("constructed next id 2^53-3, two C1 bought: ids 2^53-3, 2^53-2 (consecutive), next id 2^53-1, valid",
+		[rid["ok"], rid["receipt"]["result"]["bought"] if rid["ok"] else null, rid["world"]["next_device_id"], World.validate(cat, rid["world"])],
+		[true, [Dec.MAX_JSON_INT - 2, Dec.MAX_JSON_INT - 1], Dec.MAX_JSON_INT, []])
+	var rid3 := la(wi, plan(wi, [], [tg("C1", 9, 7), tg("C1", 9, 8), tg("C1", 9, 9)]), 44)
+	eq("three C1 would pass 2^53-1: ID_EXHAUSTED, unchanged (next id still 2^53-3, no log entry)", refused(rid3, wi, bi), [false, [why("ID_EXHAUSTED")], null, true])
+	var wr := bootstrap()
+	f01(wr)["field_rev"] = Dec.MAX_JSON_INT - 1
+	var rr1 := la(wr, plan(wr), 45)
+	var wr1: Dictionary = rr1["world"]
+	var br := var_to_str(wr1)
+	var rr3 := la(wr1, plan(wr1), 46)
+	eq("constructed field_rev 2^53-2: one transaction reaches 2^53-1, the next is REV_EXHAUSTED F01, unchanged",
+		[rr1["ok"], f01(wr1)["field_rev"]] + refused(rr3, wr1, br), [true, Dec.MAX_JSON_INT, false, [why("REV_EXHAUSTED", "F01")], null, true])
+	var wo := bootstrap()
+	f01(wo)["enabled"] = false
+	f01(wo)["field_rev"] = Dec.MAX_JSON_INT
+	wo["coins_uC"] = "0"
+	var bo := var_to_str(wo)
+	var ro := la(wo, plan(wo, [], [tg("C1", 9, 9)]), 47)
+	eq("constructed F01 off, coins 0, field_rev 2^53-1: FIELD_DISABLED, COINS_SHORT 50, REV_EXHAUSTED in this order, unchanged",
+		refused(ro, wo, bo), [false, [why("FIELD_DISABLED", "F01"), why("COINS_SHORT", 50), why("REV_EXHAUSTED", "F01")], null, true])
+	var rb := Layout.apply(cat, eco, wb, {"field": "F01", "items": plan(wb, [], [tg("C1", 3, 3)])}, nonce(48), "0".repeat(64))
+	eq("an intent with two C1 on (3,3): its own OCCUPIED refusal, the quote not ok, unchanged",
+		refused(rb, wb, bb) + [rb["quote"]["ok"]], [false, [overlap(tg("C1", 3, 3), tg("C1", 3, 3))], null, true, false])
+	var rbu := Layout.apply(cat, eco, wb, "F01", nonce(49), "0".repeat(64))
+	eq("an intent that is not a Dictionary: UNKNOWN_FIELD null, unchanged", refused(rbu, wb, bb), [false, [why("UNKNOWN_FIELD")], null, true])
+	var wv := bootstrap()
+	wv["seq"] = 0
+	var bv := var_to_str(wv)
+	var rv := la(wv, plan(wv), 50)
+	eq("constructed input world with seq 0 (outside World.validate): the candidate is refused as INVARIANT, unchanged",
+		[rv["ok"], rv["reasons"].size(), rv["reasons"][0]["code"] if rv["reasons"].size() > 0 else "", rv["receipt"], is_same(rv["world"], wv) and var_to_str(wv) == bv],
+		[false, 1, "INVARIANT", null, true])
+	var tx: Array = []
+	for code in ["NEEDS_RECONFIRM", "REV_EXHAUSTED", "BAD_NONCE", "BAD_QUOTE_KEY", "NONCE_CONFLICT"]:
+		var t := Reasons.text(cat, why(code, "F01" if code == "REV_EXHAUSTED" else nonce(1)))
+		if t == "" or t.contains(code):
+			tx.append([code, t])
+	eq("reasons: each new apply code has its own Chinese text (not the code fallback)", tx, [])
+	eq("no apply above changed the bootstrap it was given", var_to_str(wb) == bb, true)
+
+
+# ---------------------------------------------------------------- A04: §7.1 quote_key / §8 intent_hash
+## [quote of ia on wa ok, quote of ib on wb2 ok, their quote_keys differ].
+func kpair(wa: Dictionary, ia, wb2: Dictionary, ib) -> Array:
+	var a := lq(wa, ia)
+	var b := lq(wb2, ib)
+	return [a["ok"], b["ok"], a["quote_key"] != b["quote_key"]]
+
+
+## Every dictionary key at any depth of v.
+static func all_keys(v, out: Dictionary) -> Dictionary:
+	if typeof(v) == TYPE_DICTIONARY:
+		for k in v:
+			out[k] = true
+			all_keys(v[k], out)
+	elif typeof(v) == TYPE_ARRAY:
+		for x in v:
+			all_keys(x, out)
+	return out
+
+
+static func key_of(cat_, w: Dictionary, q: Dictionary) -> String:
+	return Layout.canonical(Layout.key_doc(cat_, w, q)).sha256_text()
+
+
+func a04_key() -> void:
+	cur = "A04"
+	var wb := bootstrap()
+	var base := lq(wb, plan(wb))
+	ok("setup: identity quote on the bootstrap ok, quote_key and intent_hash 64 lowercase hex",
+		base["ok"] and hex64(base["quote_key"]) and hex64(base["intent_hash"]), [base["quote_key"], base["intent_hash"]])
+	eq("canonical JSON: keys sorted at every level, no whitespace, ints exact (2^53-1), no float form",
+		Layout.canonical({"n": Dec.MAX_JSON_INT, "b": [true, null, "x"], "a": {"z": 1, "y": -2}}), '{"a":{"y":-2,"z":1},"b":[true,null,"x"],"n":9007199254740991}')
+
+	# The document itself, on constructed rows (G1 #1, C1 #2, R1 #8 of the bootstrap, nothing else).
+	var w3 := with_devices(wb, [World.device(wb, 1).duplicate(true), World.device(wb, 2).duplicate(true), World.device(wb, 8).duplicate(true)])
+	# U1, not C1, is bought: a C1 target would match C1 #2 (a move), and only a sold row carries a basis.
+	var i3 := [tg("U1", 9, 8), tg("R1", 9, 9)]
+	var q3 := lq(w3, i3)
+	var c_fix := {"id": 2, "kind": "C1", "level": 0, "condition_class": "non_g", "repair_class": "none",
+		"refund_basis": {"policy": "fixed", "paid_C": "50", "condition_class": "non_g", "refund_C": "5"}}
+	var doc3 := {"qk_v": "layout-quote-2", "rules": "formal-f1-rules-1", "content": wb["content"], "catalog_sha256": cat.catalog_sha256,
+		"field": "F01", "intent": {"items": [tg("R1", 9, 9), tg("U1", 9, 8)]},
+		"matched": [{"id": 8, "kind": "R1", "level": 0, "condition_class": "non_g", "repair_class": "none",
+			"from": {"x": 7, "y": 5, "rot": 0}, "target": {"x": 9, "y": 9, "rot": 0}}],
+		"sold": [{"id": 1, "kind": "G1", "level": 0, "condition_class": "ok", "repair_class": "none",
+			"refund_basis": {"policy": "healthy_g_actual_life", "paid_C": "360", "lmax_ms": 600000, "status": "ok"}}, c_fix],
+		"bought": [{"kind": "U1", "x": 9, "y": 8, "rot": 0, "purchase_C": "70"}], "issues": [], "risks": []}
+	eq("constructed rows G1 #1 / C1 #2 / R1 #8; sell G1 + C1, move R1 to (9,9), buy U1 (9,8): key_doc is exactly the §7.1 document (healthy G basis: paid_C / lmax_ms / status, no life, no refund; non-G: fixed basis with refund_C)",
+		[q3["ok"], Layout.key_doc(cat, w3, q3)], [true, doc3])
+	eq("quote_key = SHA-256 of the canonical JSON of that literal document; catalog_sha256 is the loaded catalog's (64 hex, = world's)",
+		[q3["quote_key"], hex64(cat.catalog_sha256), cat.catalog_sha256 == wb["catalog_sha256"]], [JSON.stringify(doc3, "", true).sha256_text(), true, true])
+	var w3b := w3.duplicate(true)
+	World.device(w3b, 1)["status"] = "heat_broken"
+	World.device(w3b, 1)["life_ms"] = 0
+	var q3b := lq(w3b, i3)
+	eq("same, G1 #1 heat_broken (constructed): its sold entry carries the fixed basis, condition heat_broken, refund 0",
+		Layout.key_doc(cat, w3b, q3b)["sold"], [{"id": 1, "kind": "G1", "level": 0, "condition_class": "heat_broken", "repair_class": "none",
+			"refund_basis": {"policy": "fixed", "paid_C": "360", "condition_class": "heat_broken", "refund_C": "0"}}, c_fix])
+	var forbid := ["coins_uC", "coins", "heat_mH", "life_ms", "stock_mE", "seq", "t", "field_rev", "wall_consumed_ms", "funding",
+		"est_coins_uC", "short_C", "net_C", "buy_C", "gen_on", "paused", "quote_key", "intent_hash", "nonce"]
+
+	# A rich quote: C1 #2 at L1 sold, S1 #9 with 1500 mE sold, R1 sold, U1 rotated, G1 kept, G4 bought.
+	var wk := upgraded(built_world(T2_PATH, [["S1", 9, 9, 0]]), 2, 1)
+	World.device(wk, 9)["stock_mE"] = 1500
+	var ik := plan(wk, [2, 8, 9], [tg("G4", 8, 8)], {7: [6, 5, 1]})
+	var qk := lq(wk, ik)
+	var kk := Layout.key_doc(cat, wk, qk)
+	var seen: Array = []
+	for k in all_keys(kk, {}):
+		if k in forbid:
+			seen.append(k)
+	eq("rich quote (UPGRADE_LOSS / STOCK_LOSS / RESEARCH_STOP / COOLING_CHANGE risks, moves, buys): no coins / heat / life / stock amount / seq / t / field_rev / funding key at any depth; STOCK_LOSS says nonzero only",
+		[qk["ok"], codes(qk["risks"]), seen, var_to_str(kk).contains("1500")], [true, ["COOLING_CHANGE", "RESEARCH_STOP", "STOCK_LOSS", "UPGRADE_LOSS"], [], false])
+
+	# Must change the key (U-05 / §7.1).
+	var t1 := built_world(["T1-01"], [])
+	var t1u := upgraded(t1, 2, 1)
+	var bx := Commands.buy_expansion(cat, t1, "F01", "F01-E1")
+	var t1e: Dictionary = bx["world"]
+	var wr := bootstrap()
+	World.device(wr, 1)["status"] = "heat_broken"
+	World.device(wr, 1)["life_ms"] = 0
+	wr["coins_uC"] = Dec.fmt(10000 * U)
+	var rq := Commands.repair(cat, wr, 1, "heat_broken")
+	var wrr: Dictionary = rq["world"]
+	var we := bootstrap()
+	World.device(we, 1)["status"] = "normal_expired"
+	World.device(we, 1)["life_ms"] = 0
+	var wpaid := bootstrap()
+	World.device(wpaid, 1)["paid_C"] = 359
+	World.device(wpaid, 2)["paid_C"] = 59
+	var wrules := bootstrap()
+	wrules["rules"] = "formal-f1-rules-2"
+	var wcont := bootstrap()
+	wcont["content"] = "formal-f1-content-9.9.9"
+	var woff := bootstrap()
+	f01(woff)["enabled"] = false
+	var wt2 := built_world(T2_PATH, [])
+	var w2c := built_world([], [["C1", 9, 9, 0]])
+	var sw := w2c
+	var mv_ok: Array = []
+	for m in [[9, 9, 9, 9, 8], [2, 3, 3, 9, 9], [9, 9, 8, 3, 3]]:
+		var r := Commands.move(cat, sw, m[0], m[1], m[2], 0, m[3], m[4], 0)
+		mv_ok.append(r["ok"])
+		sw = r["world"]
+	var ss := built_world(T2_PATH, [["S1", 9, 9, 0]])
+	var ss1 := ss.duplicate(true)
+	World.device(ss1, 9)["stock_mE"] = 1500
+	var ss2 := ss.duplicate(true)
+	World.device(ss2, 9)["stock_mE"] = 2500
+	eq("setup: Commands.buy_expansion F01-E1, Commands.repair thermal, three Commands.move exchanging C1 #2 / #9: ok; ids now swapped",
+		[bx["ok"], rq["ok"], mv_ok, xyr(sw, [2, 9])], [true, true, [true, true, true], [[9, 9, 0], [3, 3, 0]]])
+	var yes := [true, true, true]
+	var ch := {
+		"bought N1 vs N3 at (8,8) (both 120 C, same square cells)": kpair(wb, plan(wb, [], [tg("N1", 8, 8)]), wb, plan(wb, [], [tg("N3", 8, 8)])),
+		"bought N2 vs N4 at (9,6) (both 80 C)": kpair(wb, plan(wb, [], [tg("N2", 9, 6)]), wb, plan(wb, [], [tg("N4", 9, 6)])),
+		"N1 #3 / N3 #5 exchange places (net 0, the same cells covered)": kpair(wb, plan(wb), wb, plan(wb, [], [], {3: [7, 2, 0], 5: [4, 2, 0]})),
+		"R1 #8 target (9,9) vs (9,8)": kpair(wb, plan(wb, [], [], {8: [9, 9, 0]}), wb, plan(wb, [], [], {8: [9, 8, 0]})),
+		"U1 #7 target rot 1 vs rot 2": kpair(wb, plan(wb, [], [], {7: [6, 5, 1]}), wb, plan(wb, [], [], {7: [6, 5, 2]})),
+		"bought C1 at (9,9) rot 0 vs rot 1": kpair(wb, plan(wb, [], [tg("C1", 9, 9)]), wb, plan(wb, [], [tg("C1", 9, 9, 1)])),
+		"two C1 rows whose ids were exchanged by Commands.move (same targets, the other matched id)": kpair(w2c, plan(w2c), sw, plan(sw)),
+		"C1 #2 kept at L0 vs L1 (Commands.upgrade)": kpair(t1, plan(t1), t1u, plan(t1u)),
+		"G1 #1 kept, ok vs heat_broken (constructed)": kpair(wb, plan(wb), wr, plan(wr)),
+		"G1 #1 kept, heat_broken vs normal_expired (constructed)": kpair(wr, plan(wr), we, plan(we)),
+		"G1 #1 kept, heat_broken without vs under thermal repair (Commands.repair)": kpair(wr, plan(wr), wrr, plan(wrr)),
+		"G1 #1 sold, healthy vs heat_broken (healthy basis vs fixed basis)": kpair(wb, plan(wb, [1]), wr, plan(wr, [1])),
+		"G1 #1 sold, paid_C 360 vs 359 (constructed)": kpair(wb, plan(wb, [1]), wpaid, plan(wpaid, [1])),
+		"C1 #2 sold, paid_C 50 vs 59 (constructed; refund 5 C both)": kpair(wb, plan(wb, [2]), wpaid, plan(wpaid, [2])),
+		"rules formal-f1-rules-1 vs -2 (constructed)": kpair(wb, plan(wb), wrules, plan(wrules)),
+		"content id changed (constructed)": kpair(wb, plan(wb), wcont, plan(wcont)),
+		"S1 #9 sold with stock 0 vs 1500 mE (constructed): STOCK_LOSS zero vs nonzero": kpair(ss, plan(ss, [9]), ss1, plan(ss1, [9])),
+		"F01 enabled vs off (constructed): FIELD_DISABLED issue": kpair(wb, plan(wb), woff, plan(woff)),
+		"G4 bought at (8,8) without / with the T2 path (Tech.research): TECH_MISSING issue": kpair(wb, plan(wb, [], [tg("G4", 8, 8)]), wt2, plan(wt2, [], [tg("G4", 8, 8)])),
+		"C1 bought at (1,2) before / after F01-E1 (Commands.buy_expansion): UNPURCHASED issue": kpair(t1, plan(t1, [], [tg("C1", 1, 2)]), t1e, plan(t1e, [], [tg("C1", 1, 2)]))}
+	var ch_want := {}
+	for k in ch:
+		ch_want[k] = yes
+	eq("must change the key: kind at the same price / cells, target, rot, matched id, level, condition, repair class, sold basis, paid_C, rules, content, stock class, issues",
+		ch, ch_want)
+	var sha0: String = cat.catalog_sha256
+	var kb: String = base["quote_key"]
+	cat.catalog_sha256 = "0".repeat(64)
+	var k_sha: String = lq(wb, plan(wb))["quote_key"]
+	cat.catalog_sha256 = sha0
+	var buy_c1 := plan(wb, [], [tg("C1", 9, 9)])
+	var k_c1: String = lq(wb, buy_c1)["quote_key"]
+	cat.kinds["C1"]["purchase_C"] = 51
+	var q51 := lq(wb, buy_c1)
+	cat.kinds["C1"]["purchase_C"] = 50
+	eq("constructed catalog (restored after): another catalog_sha256 / C1 price 51 C change the key; once restored the keys are back",
+		[k_sha != kb, q51["net_C"], q51["quote_key"] != k_c1, lq(wb, plan(wb))["quote_key"] == kb, lq(wb, buy_c1)["quote_key"] == k_c1],
+		[true, 51, true, true, true])
+
+	# Must not change the key.
+	var mixed := plan(wb, [8], [tg("C1", 9, 8)], {1: [2, 6, 0], 7: [6, 5, 1]})
+	var w40 := bootstrap()
+	for i in 40:
+		Tick.step(cat, eco, w40)
+	var w0c := bootstrap()
+	w0c["coins_uC"] = "0"
+	var wbig := bootstrap()
+	wbig["coins_uC"] = Dec.fmt(1000000 * U)
+	var wmeta := bootstrap()
+	wmeta["seq"] = 77
+	wmeta["t"] = 12345
+	wmeta["wall_consumed_ms"] = 999
+	f01(wmeta)["field_rev"] = 9
+	World.field_rec(wmeta, "F02")["enabled"] = true
+	var wap: Dictionary = la(wb, plan(wb), 900)["world"]
+	var gq := Commands.set_gen_on(cat, wb, 1, false)
+	var wgen: Dictionary = gq["world"]
+	var pq := Commands.field_switch(cat, wb, "F01", "paused", true)
+	var wpause: Dictionary = pq["world"]
+	var prq := Commands.set_priority(wb, "F01", "sale" if f01(wb)["priority"] == "research" else "research")
+	var wprio: Dictionary = prq["world"]
+	var g40 := World.device(w40, 1)
+	var wh := built_world(T2_PATH, [["G4", 5, 6, 0]])
+	var wh10 := wh.duplicate(true)
+	for i in 10:
+		Tick.step(cat, eco, wh10)
+	var h10 := World.device(wh10, 9)
+	eq("setup: 40 ticks moved coins / life / t with G1 #1 still ok; uncooled G4 #9 heated by 10 ticks, still ok; set_gen_on / field_switch paused / set_priority ok; the mixed plan on coins 0 is COINS_SHORT 36",
+		[uc(w40) != uc(wb), g40["life_ms"] < 600000, w40["t"] > 0, g40["status"], h10["heat_mH"] > 0, h10["status"],
+		gq["ok"], pq["ok"], prq["ok"], lq(w0c, mixed)["funding"]["reason"]], [true, true, true, "ok", true, "ok", true, true, true, why("COINS_SHORT", 36)])
+	var no := [true, true, false]
+	var same := {
+		"G4 #9 heated by 10 ticks: kept": kpair(wh, plan(wh), wh10, plan(wh10)),
+		"G4 #9 heated by 10 ticks: sold": kpair(wh, plan(wh, [9]), wh10, plan(wh10, [9])),
+		"40 ticks: identity": kpair(wb, plan(wb), w40, plan(w40)),
+		"40 ticks: mixed plan": kpair(wb, mixed, w40, mixed),
+		"40 ticks: healthy G1 #1 sold (its refund now lower)": kpair(wb, plan(wb, [1]), w40, plan(w40, [1])),
+		"coins 0 (constructed; funding now refused)": kpair(wb, mixed, w0c, mixed),
+		"coins 10^6 C (constructed)": kpair(wb, mixed, wbig, mixed),
+		"seq / t / wall_consumed_ms / field_rev and the F02 record changed (constructed)": kpair(wb, mixed, wmeta, mixed),
+		"after an applied identity transaction (field_rev +1, one log entry)": kpair(wb, mixed, wap, mixed),
+		"G1 #1 switched off (Commands.set_gen_on), kept": kpair(wb, plan(wb), wgen, plan(wgen)),
+		"G1 #1 switched off, sold (still the healthy basis)": kpair(wb, plan(wb, [1]), wgen, plan(wgen, [1])),
+		"F01 generation paused (Commands.field_switch)": kpair(wb, mixed, wpause, mixed),
+		"F01 priority changed (Commands.set_priority)": kpair(wb, mixed, wprio, mixed),
+		"T1-01 researched (Tech.research; no issue changes)": kpair(wb, mixed, t1, mixed),
+		"F01-E1 bought (Commands.buy_expansion), identity": kpair(t1, plan(t1), t1e, plan(t1e)),
+		"S1 #9 sold with stock 1500 vs 2500 mE (constructed)": kpair(ss1, plan(ss1, [9]), ss2, plan(ss2, [9])),
+		"S1 #9 moved to (8,8) with stock 0 vs 1500 mE (constructed)": kpair(ss, plan(ss, [], [], {9: [8, 8, 0]}), ss1, plan(ss1, [], [], {9: [8, 8, 0]})),
+		"items of the mixed plan shuffled": kpair(wb, mixed, wb, shuffled(mixed, 11))}
+	var same_want := {}
+	for k in same:
+		same_want[k] = no
+	eq("must not change the key: coins, heat, life, t / seq / field_rev / log, other fields, gen switch, pause, priority, research and land without an issue change, stock amount, item order",
+		same, same_want)
+
+	# Natural wear: the key holds on every tick while G1 #1 is ok, changes with its status, and returns after repair.
+	var wn := bootstrap()
+	var sell1 := plan(wn, [1])
+	var k_sell: String = lq(wn, sell1)["quote_key"]
+	var k_id: String = lq(wn, plan(wn))["quote_key"]
+	var drift: Array = []
+	var ticks := 0
+	while ticks < 2000:
+		Tick.step(cat, eco, wn)
+		ticks += 1
+		if World.device(wn, 1)["status"] != "ok":
+			break
+		if lq(wn, sell1)["quote_key"] != k_sell or lq(wn, plan(wn))["quote_key"] != k_id:
+			drift.append([wn["t"], World.device(wn, 1)["life_ms"]])
+	var st: String = World.device(wn, 1)["status"]
+	eq("natural wear, %d ticks: the sell-G1 and identity keys equal the tick-0 keys on every tick while G1 #1 is ok" % ticks, drift, [])
+	var qx := lq(wn, sell1)
+	eq("G1 #1 leaves ok by ticks (%s): both keys change; the sale is now the fixed basis, refund 0" % st,
+		[st, qx["quote_key"] != k_sell, lq(wn, plan(wn))["quote_key"] != k_id, line_of(qx, "sell", "G1").get("refund_C"),
+		Layout.key_doc(cat, wn, qx)["sold"][0]["refund_basis"]["policy"]], ["normal_expired", true, true, 0, "fixed"])
+	var k_x: String = lq(wn, plan(wn))["quote_key"]
+	wn["coins_uC"] = Dec.fmt(uc(wn) + 10000 * U)
+	var rpn := Commands.repair(cat, wn, 1, st)
+	var wq: Dictionary = rpn["world"]
+	var k_rep: String = lq(wq, plan(wq))["quote_key"]
+	var n := 0
+	while World.device(wq, 1)["repair"] != null and n < 200:
+		Tick.step(cat, eco, wq)
+		n += 1
+	eq("Commands.repair: the key changes again (repair class); repair done by %d ticks (status ok, life %d ms, coins / t moved): identity and sell keys are the tick-0 keys again"
+		% [n, World.device(wq, 1)["life_ms"]],
+		[rpn["ok"], k_rep != k_x, k_rep != k_id, World.device(wq, 1)["status"], lq(wq, plan(wq))["quote_key"] == k_id, lq(wq, sell1)["quote_key"] == k_sell],
+		[true, true, true, "ok", true, true])
+
+	# intent_hash (§8).
+	var e0 := with_devices(wb, [])
+	var qh := lq(e0, [tg("C1", 9, 8)])
+	eq("intent_hash = SHA-256 of the literal text {\"field\":\"F01\",\"items\":[{\"kind\":\"C1\",\"rot\":0,\"x\":9,\"y\":8}],\"v\":\"layout-intent-1\"}",
+		qh["intent_hash"], '{"field":"F01","items":[{"kind":"C1","rot":0,"x":9,"y":8}],"v":"layout-intent-1"}'.sha256_text())
+	var h0: String = lq(wb, mixed)["intent_hash"]
+	var named := Layout.quote(cat, eco, wb, {"field": "F01", "items": mixed, "name": "blueprint A"})
+	var other := plan(wb, [8], [tg("C1", 9, 7)], {1: [2, 6, 0], 7: [6, 5, 1]})
+	eq("intent_hash: same for the shuffled items, after 40 ticks, on the L1 world (whose quote_key differs), with coins 0, with a blueprint name; another target gives another hash",
+		[hex64(h0), lq(wb, shuffled(mixed, 11))["intent_hash"] == h0, lq(w40, mixed)["intent_hash"] == h0, lq(t1u, mixed)["intent_hash"] == h0,
+		lq(t1u, mixed)["quote_key"] != lq(wb, mixed)["quote_key"], lq(w0c, mixed)["intent_hash"] == h0,
+		named["intent_hash"] == h0, named["quote_key"] == lq(wb, mixed)["quote_key"], lq(wb, other)["intent_hash"] != h0],
+		[true, true, true, true, true, true, true, true, true])
+
+	# key_doc field by field on the rich quote (constructed edits of a quote copy).
+	var k0 := key_of(cat, wk, qk)
+	var edits := {
+		"an intent item x": [true, func(m): m["items"][0]["x"] += 1],
+		"the moved U1 line: id": [true, func(m): line_of(m, "move", "U1")["id"] = 99],
+		"the moved U1 line: level": [true, func(m): line_of(m, "move", "U1")["level"] = 2],
+		"the moved U1 line: from x": [true, func(m): line_of(m, "move", "U1")["from"]["x"] += 1],
+		"the moved U1 line: target rot": [true, func(m): line_of(m, "move", "U1")["target"]["rot"] = 3],
+		"the kept G1 line: condition class": [true, func(m): line_of(m, "keep", "G1")["condition_class"] = "heat_broken"],
+		"the kept G1 line: repair class": [true, func(m): line_of(m, "keep", "G1")["repair_class"] = "normal"],
+		"the sold C1 line: level": [true, func(m): line_of(m, "sell", "C1")["level"] = 2],
+		"the sold C1 line: fixed refund_C": [true, func(m): line_of(m, "sell", "C1")["refund_C"] = 4],
+		"the bought G4 line: purchase_C": [true, func(m): line_of(m, "buy", "G4")["purchase_C"] = 1401],
+		"the bought G4 line: target y": [true, func(m): line_of(m, "buy", "G4")["target"]["y"] = 7],
+		"an issue added": [true, func(m): m["issues"].append(why("FIELD_DISABLED", "F01"))],
+		"the STOCK_LOSS class": [true, func(m): m["risks"][2]["stock"] = "zero"],
+		"a risk removed": [true, func(m): m["risks"].pop_back()],
+		"funding": [false, func(m): m["funding"] = null],
+		"net_C total": [false, func(m): m["net_C"] += 1],
+		"buy_C total": [false, func(m): m["buy_C"] += 1],
+		"refund_C total": [false, func(m): m["refund_C"] += 1],
+		"intent_hash field": [false, func(m): m["intent_hash"] = "x"],
+		"quote_key field": [false, func(m): m["quote_key"] = "y"],
+		"reasons field": [false, func(m): m["reasons"] = [why("X")]]}
+	var got_e := {}
+	var want_e := {}
+	for label in edits:
+		var m: Dictionary = qk.duplicate(true)
+		edits[label][1].call(m)
+		got_e[label] = key_of(cat, wk, m) != k0
+		want_e[label] = edits[label][0]
+	eq("key_doc field by field: every §7.1 field of the rich quote changes the key; funding, totals and the quote's own hash / key fields do not",
+		got_e, want_e)
+	var m3: Dictionary = q3.duplicate(true)
+	line_of(m3, "sell", "G1")["refund_C"] = 1
+	var m3c: Dictionary = q3.duplicate(true)
+	line_of(m3c, "sell", "C1")["refund_C"] = 4
+	eq("the healthy G1 sale's line refund_C is not in the key (actual life at apply); the non-G C1 sale's fixed refund_C is",
+		[key_of(cat, w3, m3) == q3["quote_key"], key_of(cat, w3, m3c) != q3["quote_key"]], [true, true])
+	var w3p := w3.duplicate(true)
+	World.device(w3p, 1)["life_ms"] = 1
+	World.device(w3p, 1)["heat_mH"] = 5
+	eq("the world enters key_doc only through the sold rows' paid_C / kind: G1 #1 life 1 ms / heat 5 (constructed) gives the same key",
+		key_of(cat, w3p, q3) == q3["quote_key"], true)

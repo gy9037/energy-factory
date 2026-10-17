@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL A03 sell R1 #8, move G1 #1 / C1 #2, rotate U1 #7, buy two C1: ok, no reason, a new world, World.validate clean :: got=[false, [{ "code": "INVARIANT", "arg": "device 2: heat_mH on non-generator; device 7: heat_mH on non-generator" }], true, []] want=[true, [], false, []]
+FAIL A03 R1 #8 gone, ids 1..7 kept, the new C1 get ids 9, 10 in target order, next_device_id 11 :: got=[[1, 2, 3, 4, 5, 6, 7, 8], 9] want=[[1, 2, 3, 4, 5, 6, 7, 9, 10], 11]
+FAIL A03 moved rows take their target: G1 #1 (2,6), C1 #2 (3,2), U1 #7 rot 1 :: got=[[2, 2, 0], [3, 3, 0], [6, 5, 0]] want=[[2, 6, 0], [3, 2, 0], [6, 5, 1]]
+FAIL A03 new rows are exactly World.new_device L0 rows (catalog paid_C, full life, nothing copied) :: got=[{  }, {  }] want=[{ "id": 9, "kind": "C1", "field": "F01", "x": 9, "y": 8, "rot": 0, "level": 0, "paid_C": 50, "gen_on": <null>, "heat_mH": <null>, "life_ms": <null>, "status": <null>, "expired_t": <null>, "repair": <null>, "carry_heat": <null>, "carry_life": <null>, "stock_mE": <null> }, { "id": 10, "kind": "C1", "field": "F01", "x": 9, "y": 9, "rot": 0, "level": 0, "paid_C": 50, "gen_on": <null>, "heat_mH": <null>, "life_ms": <null>, "status": <null>, "expired_t": <null>, "repair": <null>, "carry_heat": <null>, "carry_life": <null>, "stock_mE": <null> }]
+FAIL A03 coins = funding estimate = before - 86 C (one net settlement) :: got=[1028000000, 942000000] want=[942000000, 942000000]
+FAIL A03 F01 field_rev 8 -> 9 once (one per transaction, not per row), ach.a03_pending set (matched rows really moved), F02 record untouched :: got=[8, false, true] want=[9, true, true]
+FT07_MODEL checks=174 failures=6 elapsed_ms=1032

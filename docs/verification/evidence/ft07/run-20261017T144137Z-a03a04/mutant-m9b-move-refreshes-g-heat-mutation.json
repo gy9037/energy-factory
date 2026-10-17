@@ -1,0 +1,10 @@
+{
+  "mutant": "m9b-move-refreshes-g-heat",
+  "file": "src/formal/model/layout.gd",
+  "base_copy": "drivers/under-test-v3/layout.gd",
+  "base_sha256": "f87a7e89bdeda4d647aa513cdbafb0492f99f72eb0caacb1f254db74c2063240",
+  "mutant_copy": "drivers/mutants/layout-m9b-move-refreshes-g-heat.gd",
+  "mutant_sha256": "0cc6180da9e45fbe67b8d18525a38f07923582a1f6c361a99d57b971d8d8a9b6",
+  "old": "\t\t\td[\"rot\"] = t[\"rot\"]\n",
+  "new": "\t\t\td[\"rot\"] = t[\"rot\"]\n\t\t\tif d[\"heat_mH\"] != null:\n\t\t\t\td[\"heat_mH\"] = 0\n"
+}

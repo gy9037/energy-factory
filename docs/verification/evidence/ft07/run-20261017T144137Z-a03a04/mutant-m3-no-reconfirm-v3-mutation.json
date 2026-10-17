@@ -1,0 +1,10 @@
+{
+  "mutant": "m3-no-reconfirm",
+  "file": "src/formal/model/layout.gd",
+  "base_copy": "drivers/under-test-v3/layout.gd",
+  "base_sha256": "f87a7e89bdeda4d647aa513cdbafb0492f99f72eb0caacb1f254db74c2063240",
+  "mutant_copy": "drivers/mutants/layout-m3-no-reconfirm-v3.gd",
+  "mutant_sha256": "5b16ad095b3512a1d838cee9c869095e7109d74bc72fa9bc7e8bbeab103e2e49",
+  "old": "\tif q[\"quote_key\"] != confirmed_qk:\n\t\treturn _applied(false, w, [_r(\"NEEDS_RECONFIRM\")], q, null)\n",
+  "new": ""
+}

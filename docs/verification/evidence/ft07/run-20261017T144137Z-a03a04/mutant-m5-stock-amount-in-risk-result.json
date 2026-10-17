@@ -1,0 +1,18 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "checks": 205,
+  "failures": 3,
+  "failed": [
+    "A05 sell S1 #9 (empty) and #10 (constructed 1500 mE): STOCK_LOSS zero / nonzero, by id",
+    "A04 rich quote (UPGRADE_LOSS / STOCK_LOSS / RESEARCH_STOP / COOLING_CHANGE risks, moves, buys): no coins / heat / life / stock amount / seq / t / field_rev / funding key at any depth; STOCK_LOSS says nonzero only",
+    "A04 must not change the key: coins, heat, life, t / seq / field_rev / log, other fields, gen switch, pause, priority, research and land without an issue change, stock amount, item order"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 1.686
+}

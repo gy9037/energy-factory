@@ -71,6 +71,16 @@ static func text(cat, r: Dictionary) -> String:
 			return "内部校验失败：%s" % a
 		"ID_EXHAUSTED":
 			return "设备编号已用尽，不能再新建设备"
+		"NEEDS_RECONFIRM":
+			return "布局、价格或风险已变化，未执行；请查看新报价后重新确认"
+		"REV_EXHAUSTED":
+			return "场地 %s 的布局版本号已用尽，不能再改布局" % str(a)
+		"BAD_NONCE":
+			return "布局交易编号格式错误，未执行"
+		"BAD_QUOTE_KEY":
+			return "报价确认码格式错误，未执行"
+		"NONCE_CONFLICT":
+			return "该布局交易编号已使用过，未重复执行"
 		"NOT_GENERATOR":
 			return "只有发电设备需要维修或暂停发电"
 		"NOT_BROKEN":

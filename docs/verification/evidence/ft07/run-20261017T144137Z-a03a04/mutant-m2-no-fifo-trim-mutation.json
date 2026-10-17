@@ -1,0 +1,10 @@
+{
+  "mutant": "m2-no-fifo-trim",
+  "file": "src/formal/model/layout.gd",
+  "base_copy": "drivers/under-test-v2/layout.gd",
+  "base_sha256": "f87a7e89bdeda4d647aa513cdbafb0492f99f72eb0caacb1f254db74c2063240",
+  "mutant_copy": "drivers/mutants/layout-m2-no-fifo-trim.gd",
+  "mutant_sha256": "003706fdbeb31567a5213f2de506b953dab4415e403a28808dc4038e3fd93a3f",
+  "old": "\twhile txl.size() > LOG_MAX:\n\t\ttxl.pop_front()\n",
+  "new": ""
+}

@@ -1,0 +1,10 @@
+{
+  "mutant": "m1-a03-unconditional",
+  "file": "src/formal/model/layout.gd",
+  "base_copy": "drivers/under-test-v2/layout.gd",
+  "base_sha256": "f87a7e89bdeda4d647aa513cdbafb0492f99f72eb0caacb1f254db74c2063240",
+  "mutant_copy": "drivers/mutants/layout-m1-a03-unconditional.gd",
+  "mutant_sha256": "30b55c475a8dec0be2e96e63e04f10df075b28c498dc46aea4c006c577166544",
+  "old": "\tif not moved.is_empty():\n\t\tfr[\"ach\"][\"a03_pending\"] = true\n",
+  "new": "\tfr[\"ach\"][\"a03_pending\"] = true\n"
+}
