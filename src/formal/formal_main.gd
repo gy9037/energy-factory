@@ -48,6 +48,10 @@ var selected := 0
 var preview: Dictionary = {}
 var preview_reasons: Array = []
 var notice := ""
+## P-2 (b): commands held for the running tick job, id -> Callable(result) that writes their notice.
+var _held := {}
+## A tick job or held commands were shown in the top bar last frame (P-3).
+var _busy := false
 var _status_kbd := false  # the status line describes the keyboard cursor (last moved by keys)
 var _view_ready := false
 ## B04 state rows of the selected device, collected by _fill_panel (SelectionPanel.show_states).
@@ -121,9 +125,14 @@ func _process(dt: float) -> void:
 		_theme_acc = 0.0
 		_apply_theme()
 	session.frame()
-	if session.state == "recovering":
+	# Catch-up, a tick job running across frames or held commands (P-3): their progress every frame,
+	# and once more on the frame they end.
+	var busy: bool = session.state == "recovering" or not session.tick_job().is_empty() or session.queued() > 0
+	if busy or _busy:
 		_refresh_save()
 		layout_dlg.refresh_status()
+	_busy = busy
+	_command_results()
 	# Consume complete recovery episodes, not only world.last_report (the final short tail job).
 	session.report_new = false
 	for records in session.take_recoveries():
@@ -136,6 +145,38 @@ func _process(dt: float) -> void:
 		if total["ticks"] >= 60 or recovery_results.visible:
 			_open_recovery_results()
 		_refresh()
+
+
+## P-2 (b): held commands that have now run, or were refused when ONLINE ended, oldest first. Each one's
+## notice is what its handler shows for that result, marked with its queue number.
+func _command_results() -> void:
+	var texts: PackedStringArray = []
+	for e in session.take_command_results():
+		var r: Dictionary = e["result"]
+		if e["kind"] == "layout_apply":
+			notice = layout_dlg.queued_result(e["id"], r)
+			if notice == "":
+				notice = "布局已应用到游戏并保存" if r["ok"] else "布局未应用：" + Reasons.join(cat, r["reasons"])
+		elif _held.has(e["id"]):
+			_held[e["id"]].call(r)
+		else:
+			notice = "已执行" if r["ok"] else "未执行：" + Reasons.join(cat, r["reasons"])
+		_held.erase(e["id"])
+		texts.append("（排队第 %d 号）%s" % [e["id"], notice])
+	if not texts.is_empty():
+		notice = "；".join(texts)
+		_refresh()
+
+
+## P-2 (b): a command held for the running tick job (QUEUED) is announced now and finished by done with
+## its result once it has run (_command_results); any other result, QUEUE_FULL included, at once.
+func _after(r: Dictionary, what: String, done: Callable) -> void:
+	if r.has("queued"):
+		_held[r["queued"]] = done
+		notice = "已排队（第 %d 号）：%s。正在评估恢复，结束后按顺序重新检查并执行，结果会显示在这里" % [r["queued"], what]
+	else:
+		done.call(r)
+	_refresh()
 
 
 ## Platform resume / focus-in is recovery trigger 1 (FT-02 §10.3); credit then comes from the anchor.
@@ -554,11 +595,18 @@ func _refresh() -> void:
 	layout_dlg.refresh_status()
 
 
-## Save / time state in the top bar; while RECOVERING the catch-up progress (committed + running).
+## Save / time state in the top bar; while RECOVERING the catch-up progress (committed + running). A tick
+## job running across frames shows its position instead (P-3), and held commands their count (P-2 b).
 func _refresh_save() -> void:
+	var j: Dictionary = session.tick_job()
 	match session.state:
 		"ready":
-			top_save.text = "已保存 · 第 %d 代%s" % [session.last_saved_seq, _root_tag()]
+			var q: int = session.queued()
+			if not j.is_empty():
+				top_save.text = "%s%s · 操作将排队" % [_job_text(j), _root_tag()] + ("（已排队 %d 个）" % q if q > 0 else "")
+			else:
+				top_save.text = "已保存 · 第 %d 代%s" % [session.last_saved_seq, _root_tag()] \
+					+ (" · 正在执行排队的操作（剩 %d 个）" % q if q > 0 else "")
 		"halted":
 			top_save.text = "保存故障%s" % _root_tag()
 		"readonly":
@@ -567,10 +615,23 @@ func _refresh_save() -> void:
 			var p: Dictionary = session.progress()
 			top_save.text = "正在补算离线时间 %d / %d 秒（暂不能操作）" % [p["done"] + p["running"], p["total"]] \
 				if p["total"] > 0 else "正在补算离线时间"
+			if not j.is_empty():
+				top_save.text += " · " + _job_text(j)
 		"bankrupt":
 			top_save.text = "已破产 · 存档不再推进%s" % _root_tag()
 		_:
 			top_save.text = session.state
+
+
+## P-3: where the tick job is. It yields only while trying a repair candidate (6 projected seconds each)
+## or forecasting future sales (up to one operating day); nothing of it is published until it ends.
+func _job_text(j: Dictionary) -> String:
+	match j["phase"]:
+		"probe":
+			return "正在评估恢复：试修候选 %d / %d，已推演 %d / 6 秒" % [j["probe"] + 1, j["probes"], j["probe_tick"]]
+		"forecast":
+			return "正在评估恢复：预测售电，已推演 %d / %d 秒" % [j["forecast_tick"], j["window"]]
+	return "正在评估恢复"
 
 
 func _root_tag() -> String:
@@ -860,15 +921,28 @@ func _open_layout() -> void:
 
 
 func _on_buy(eid: String) -> void:
-	var before: int = World.land_cells(cat, session.world, fid)
 	var r: Dictionary = session.submit("buy_expansion", [fid, eid])
-	if r["ok"]:
+	if r.has("queued"):
 		dialog.close()
-		notice = "已购买 %s：+%d 格，-%d C" % [eid, World.land_cells(cat, session.world, fid) - before, cat.expansions[eid]["cost_C"]]
-	else:
-		dialog.set_world(session.world, r["reasons"])
-		notice = "未购买 %s：%s" % [eid, Reasons.join(cat, r["reasons"])]
-	_refresh()
+	_after(r, "购买 %s" % eid, func(x: Dictionary) -> void:
+		if x["ok"]:
+			dialog.close()
+			notice = "已购买 %s：+%d 格，-%d C" % [eid, _exp_cells(eid), cat.expansions[eid]["cost_C"]]
+		else:
+			if dialog.visible and dialog.eid == eid:
+				dialog.set_world(session.world, x["reasons"])
+			notice = "未购买 %s：%s" % [eid, Reasons.join(cat, x["reasons"])])
+
+
+## Cells of expansion eid on this field (all buildable once it is bought).
+func _exp_cells(eid: String) -> int:
+	var f: Dictionary = cat.fields[fid]
+	var n := 0
+	for y in f["h"]:
+		for x in f["w"]:
+			if World.land(cat, session.world, fid, x, y)["eid"] == eid:
+				n += 1
+	return n
 
 
 func _on_retry() -> void:
@@ -889,8 +963,9 @@ func _on_retry() -> void:
 func _field_switch(key: String) -> void:
 	var f := World.field_rec(session.world,fid)
 	var r: Dictionary = session.submit(key,[fid,not f[key]])
-	notice = "本场设置已保存" if r["ok"] else Reasons.join(cat,r["reasons"])
-	_refresh()
+	var what: String = (("关闭" if f[key] else "开启") + "自动维护") if key == "auto_maint" else (("恢复" if f[key] else "暂停") + "本场发电")
+	_after(r, what, func(x: Dictionary) -> void:
+		notice = "本场设置已保存" if x["ok"] else Reasons.join(cat,x["reasons"]))
 
 
 func _upgrade_effect(d: Dictionary) -> String:
@@ -931,18 +1006,17 @@ func _on_repair() -> void:
 	_submit_repair(d["id"], d["status"])
 
 
-## CAS repair with the status the player saw / confirmed. Returns ok.
-func _submit_repair(id: int, expect: String) -> bool:
+## CAS repair with the status the player saw / confirmed.
+func _submit_repair(id: int, expect: String) -> void:
 	var r: Dictionary = session.submit("repair", [id, expect])
-	if r["ok"]:
-		var rep: Dictionary = World.device(session.world, id)["repair"]
-		notice = "已开始%s #%d：-%d C，%d 秒后完成" % [REPAIR_TEXT[rep["kind"]], id, rep["paid_C"], rep["end_t"] - session.world["t"]]
-		if rep["kind"] == "thermal":
-			notice += "；修完后暂停发电，需手动恢复；维修不降温"
-	else:
-		notice = "未维修 #%d：%s" % [id, Reasons.join(cat, r["reasons"])]
-	_refresh()
-	return r["ok"]
+	_after(r, "维修 #%d" % id, func(x: Dictionary) -> void:
+		if x["ok"]:
+			var rep: Dictionary = World.device(session.world, id)["repair"]
+			notice = "已开始%s #%d：-%d C，%d 秒后完成" % [REPAIR_TEXT[rep["kind"]], id, rep["paid_C"], rep["end_t"] - session.world["t"]]
+			if rep["kind"] == "thermal":
+				notice += "；修完后暂停发电，需手动恢复；维修不降温"
+		else:
+			notice = "未维修 #%d：%s" % [id, Reasons.join(cat, x["reasons"])])
 
 
 func _open_cancel_repair() -> void:
@@ -959,8 +1033,8 @@ func _on_gen_toggle() -> void:
 	var on: bool = not d["gen_on"]
 	var r: Dictionary = session.submit("gen_on", [d["id"], on])
 	var what: String = "恢复发电" if on else "暂停发电"
-	notice = ("#%d 已%s" % [d["id"], what]) if r["ok"] else ("#%d 未%s：%s" % [d["id"], what, Reasons.join(cat, r["reasons"])])
-	_refresh()
+	_after(r, "#%d %s" % [d["id"], what], func(x: Dictionary) -> void:
+		notice = ("#%d 已%s" % [d["id"], what]) if x["ok"] else ("#%d 未%s：%s" % [d["id"], what, Reasons.join(cat, x["reasons"])]))
 
 
 # ---- end of round (FT-01 §1/§4, FT-02 §10.6)
@@ -1046,35 +1120,36 @@ func _on_confirm(tag: String) -> void:
 	match tag:
 		"upgrade":
 			var r: Dictionary = session.submit("upgrade",[a["id"],a["level"]])
-			notice = "本座升级已保存" if r["ok"] else "未升级："+Reasons.join(cat,r["reasons"])
-			_refresh()
+			_after(r, "升级 #%d" % a["id"], func(x: Dictionary) -> void:
+				notice = "本座升级已保存" if x["ok"] else "未升级："+Reasons.join(cat,x["reasons"]))
 		"heat_repair":
 			_submit_repair(a["id"], a["status"])
 		"cancel_repair":
-			var d := World.device(session.world, a["id"])
+			var rep = World.device(session.world, a["id"]).get("repair")
 			var r: Dictionary = session.submit("cancel_repair", [a["id"]])
-			if r["ok"]:
-				var nd := World.device(session.world, a["id"])
-				notice = "已取消 #%d 维修：已付 %d C 不退，回到“%s”，已暂停发电" % [a["id"], d["repair"]["paid_C"], STATUS_TEXT[nd["status"]]]
-			else:
-				notice = "未取消 #%d 维修：%s" % [a["id"], Reasons.join(cat, r["reasons"])]
-			_refresh()
+			_after(r, "取消 #%d 维修" % a["id"], func(x: Dictionary) -> void:
+				if x["ok"]:
+					var nd := World.device(session.world, a["id"])
+					var fee: String = ("已付 %d C 不退" % rep["paid_C"]) if rep != null else "已付维修费不退"
+					notice = "已取消 #%d 维修：%s，回到“%s”，已暂停发电" % [a["id"], fee, STATUS_TEXT[nd["status"]]]
+				else:
+					notice = "未取消 #%d 维修：%s" % [a["id"], Reasons.join(cat, x["reasons"])])
 		"new_round":
 			var r: Dictionary = session.new_round()
-			if r["ok"]:
-				h_select(0)
-				notice = "新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [session.world["round_index"], session.last_saved_seq] + NEW_ROUND_KEPT
-			else:
-				notice = "未开始新一轮，仍在本轮：%s" % Reasons.join(cat, r["reasons"])
-			_refresh()
+			_after(r, "结束本轮并开始新一轮", func(x: Dictionary) -> void:
+				if x["ok"]:
+					h_select(0)
+					notice = "新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [session.world["round_index"], session.last_saved_seq] + NEW_ROUND_KEPT
+				else:
+					notice = "未开始新一轮，仍在本轮：%s" % Reasons.join(cat, x["reasons"]))
 
 
 func _on_priority() -> void:
 	var to: String = "sale" if World.field_rec(session.world, fid)["priority"] == "research" else "research"
 	var r: Dictionary = session.submit("priority", [fid, to])
 	var nm: String = "科研" if to == "research" else "售电"
-	notice = ("已改为%s优先" % nm) if r["ok"] else ("未改为%s优先：%s" % [nm, Reasons.join(cat, r["reasons"])])
-	_refresh()
+	_after(r, "改为%s优先" % nm, func(x: Dictionary) -> void:
+		notice = ("已改为%s优先" % nm) if x["ok"] else ("未改为%s优先：%s" % [nm, Reasons.join(cat, x["reasons"])]))
 
 
 func _fill_research() -> void:
@@ -1102,11 +1177,11 @@ func _on_research(id: int) -> void:
 		return
 	var nid: String = research_ids[id]
 	var r: Dictionary = session.submit("research", [nid])
-	if r["ok"]:
-		notice = "已研究 %s %s（-%d RP）" % [nid, cat.nodes[nid]["name"], cat.nodes[nid]["cost_RP"]]
-	else:
-		notice = "未研究 %s：%s" % [nid, Reasons.join(cat, r["reasons"])]
-	_refresh()
+	_after(r, "研究 %s" % nid, func(x: Dictionary) -> void:
+		if x["ok"]:
+			notice = "已研究 %s %s（-%d RP）" % [nid, cat.nodes[nid]["name"], cat.nodes[nid]["cost_RP"]]
+		else:
+			notice = "未研究 %s：%s" % [nid, Reasons.join(cat, x["reasons"])])
 
 
 func _on_takeover() -> void:
@@ -1187,24 +1262,33 @@ func h_preview(p: Dictionary) -> void:
 
 func h_build(kind: String, a: Vector2i, rot: int) -> void:
 	var r: Dictionary = session.submit("build", [fid, kind, a.x, a.y, rot])
-	if r["ok"]:
-		notice = "已建造 %s 于 %s r%d（-%d C）" % [kind, GridBasis.coord(a.x, a.y), rot, cat.kinds[kind]["purchase_C"]]
-	else:
-		notice = "未建造 %s：%s" % [kind, Reasons.join(cat, r["reasons"])]
-	_refresh()
+	_after(r, "建造 %s 于 %s r%d" % [kind, GridBasis.coord(a.x, a.y), rot], func(x: Dictionary) -> void:
+		if x["ok"]:
+			notice = "已建造 %s 于 %s r%d（-%d C）" % [kind, GridBasis.coord(a.x, a.y), rot, cat.kinds[kind]["purchase_C"]]
+		else:
+			notice = "未建造 %s：%s" % [kind, Reasons.join(cat, x["reasons"])])
 
 
+## A held move (QUEUED) leaves the device in place until it runs; MapInput then calls h_rejected,
+## which keeps the queued notice.
 func h_move(dev: Dictionary, a: Vector2i, rot: int) -> Dictionary:
 	var r: Dictionary = session.submit("move", [dev["id"], dev["x"], dev["y"], dev["rot"], a.x, a.y, rot])
-	if r["ok"]:
-		notice = "已移动 #%d %s 到 %s r%d" % [dev["id"], dev["kind"], GridBasis.coord(a.x, a.y), rot]
-		if World.device(session.world, dev["id"]).get("repair") != null:
-			notice += "（维修中：%s）" % REPAIR_HINT
-		_refresh()
+	var id: int = dev["id"]
+	var to := "#%d %s 到 %s r%d" % [id, dev["kind"], GridBasis.coord(a.x, a.y), rot]
+	if r["ok"] or r.has("queued"):
+		_after(r, "移动 " + to, func(x: Dictionary) -> void:
+			if x["ok"]:
+				notice = "已移动 " + to
+				if World.device(session.world, id).get("repair") != null:
+					notice += "（维修中：%s）" % REPAIR_HINT
+			else:
+				notice = "未移动，设备留在原位：" + Reasons.join(cat, x["reasons"]))
 	return r
 
 
 func h_rejected(reasons: Array) -> void:
+	if not reasons.is_empty() and reasons[0]["code"] == "QUEUED":
+		return
 	notice = "未移动，设备留在原位：" + Reasons.join(cat, reasons)
 	_refresh()
 

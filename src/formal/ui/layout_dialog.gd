@@ -72,6 +72,8 @@ var _shown: Dictionary = {}
 var held: Dictionary = {}
 ## Nonce of the transaction a failed game save left pending, until its commit (or loss) is seen.
 var pending_nonce := ""
+## P-2 (b): the apply confirmed while a tick job ran, held by the Session: {id, nonce, qk, shown}.
+var queued_apply: Dictionary = {}
 ## Detail of the last apply outcome (receipt, or what changed before NEEDS_RECONFIRM), above the table.
 var result_lines := PackedStringArray()
 var applying := false
@@ -293,6 +295,8 @@ func open(main) -> void:
 	apply_msg.text = ""
 	if pending_nonce != "" and not m.session.layout_pending.is_empty():
 		apply_msg.text = "游戏未保存：上次的布局交易等待重试保存；关闭视图不会撤销它"
+	if not queued_apply.is_empty():
+		apply_msg.text = _queued_text()
 	_rebuild()
 	_reload_list()
 	visible = true
@@ -320,8 +324,9 @@ func _stop_input() -> void:
 	dinput.focus_lost()
 
 
+## Not while a confirmed apply is held: the draft it was confirmed from stays until it has run.
 func can_edit() -> bool:
-	return m != null and m.session.state == "ready"
+	return m != null and m.session.state == "ready" and queued_apply.is_empty()
 
 
 func building_kind() -> String:
@@ -375,7 +380,10 @@ func refresh_status() -> void:
 	var t := ""
 	match s.state:
 		"ready":
-			t = "游戏照常经营（%s）；草稿只是预览，未应用，保存图纸不改变游戏" % m.top_save.text
+			if not queued_apply.is_empty():
+				t = "游戏照常经营（%s）；已确认的布局交易排队第 %d 号，评估结束后执行；草稿暂不能修改" % [m.top_save.text, queued_apply["id"]]
+			else:
+				t = "游戏照常经营（%s）；草稿只是预览，未应用，保存图纸不改变游戏" % m.top_save.text
 		"halted":
 			if not s.layout_pending.is_empty():
 				t = "未应用：保存失败；重试将保存本次交易。%s；时间暂停，草稿暂不能修改。请重试保存，或关闭视图（待保存交易仍保留，不会撤销）" % s.message
@@ -422,6 +430,8 @@ func _refresh_side() -> void:
 	name_edit.editable = editable
 	if not m.session.layout_pending.is_empty():
 		close_btn.text = "关闭视图（待保存交易仍保留）"
+	elif not queued_apply.is_empty():
+		close_btn.text = "关闭视图（已排队的交易仍会执行）"
 	else:
 		close_btn.text = "取消并关闭（丢弃未保存的草稿）" if dirty else "关闭"
 	_quote_now()
@@ -569,6 +579,8 @@ func _apply_block() -> String:
 	var s = m.session
 	if not s.layout_pending.is_empty():
 		return "交易待重试保存"
+	if not queued_apply.is_empty():
+		return "已确认的交易正在排队，评估结束后执行"
 	if s.state != "ready":
 		return NEXT_STEP.get(s.state, s.message)
 	if quote.is_empty() or not quote["ok"]:
@@ -714,7 +726,11 @@ func _confirm_apply(shown: Dictionary) -> void:
 		n = iss["nonce"]
 	var r: Dictionary = s.layout_apply(fid, n, qk)
 	applying = false
-	if r["ok"]:
+	if r.has("queued"):
+		queued_apply = {"id": r["queued"], "nonce": n, "qk": qk, "shown": shown}
+		result_lines = PackedStringArray()
+		apply_msg.text = _queued_text()
+	elif r["ok"]:
 		_applied(r["receipt"], r["replayed"])
 	else:
 		var codes: Array = r["reasons"].map(func(x): return x["code"])
@@ -747,6 +763,49 @@ func _not_applied(reasons: Array, shown: Dictionary, newq) -> void:
 		apply_msg.text = "游戏未保存，布局未应用：" + Reasons.join(cat, reasons)
 	else:
 		apply_msg.text = "未执行：" + Reasons.join(cat, reasons)
+
+
+func _queued_text() -> String:
+	return "已确认并排队（第 %d 号）：正在评估恢复，结束后在最新的游戏状态上重新检查并执行；这次确认不能取消，结果会显示在这里" \
+		% queued_apply["id"]
+
+
+## P-2 (b): the apply held at Confirm has run on the latest world (from row 0), or the state that ended
+## the wait refused it. Shown as an immediate apply would be; a COINS_SHORT confirmation is kept only
+## while the view is open, else it ends here. Returns the main scene's notice, "" if id is not ours.
+func queued_result(id: int, r: Dictionary) -> String:
+	if queued_apply.get("id", -1) != id:
+		return ""
+	var q := queued_apply
+	queued_apply = {}
+	var s = m.session
+	var n: String = q["nonce"]
+	var out := ""
+	if r["ok"]:
+		out = ("布局" + Reasons.replayed(r["receipt"])) if r["replayed"] else "布局已应用到游戏并保存：" + _receipt_text(r["receipt"])
+		if visible:
+			_applied(r["receipt"], r["replayed"])
+	else:
+		var codes: Array = r["reasons"].map(func(x): return x["code"])
+		if "SAVE_FAILED" in codes and s.layout_pending.get("nonce", "") == n:
+			pending_nonce = n
+			result_lines = PackedStringArray()
+			apply_msg.text = "游戏未保存：布局交易未应用；重试保存会保存本次交易，关闭视图不会撤销它"
+			out = "游戏未保存：排队的布局交易未应用；请重试保存"
+		elif codes == ["COINS_SHORT"] and visible and s.layout_issued.has(n):
+			held = {"nonce": n, "qk": q["qk"]}
+			result_lines = PackedStringArray()
+			apply_msg.text = "未执行：金币不足，还差 %d C。已保留这次确认：收入到账后点“再次确认应用…”执行；不会自动执行" \
+				% r["reasons"][0]["arg"]
+			out = "布局未执行：金币不足，还差 %d C；已保留这次确认" % r["reasons"][0]["arg"]
+		else:
+			if s.layout_issued.has(n):
+				s.layout_drop_nonce(n)
+			_not_applied(r["reasons"], q["shown"], r["quote"])
+			out = "布局未应用：" + Reasons.join(cat, r["reasons"])
+	if visible:
+		refresh_status()
+	return out
 
 
 ## What differs between the confirmed quote a and the new quote b.

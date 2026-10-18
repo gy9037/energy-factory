@@ -111,6 +111,10 @@ static func text(cat, r: Dictionary) -> String:
 			return "发电设备受损或正在维修，修好后才能升级"
 		"SWITCH_SAME":
 			return "开关状态已相同"
+		"QUEUED":
+			return "正在评估恢复，已排队（第 %d 号）；评估结束后按顺序重新检查并执行" % a
+		"QUEUE_FULL":
+			return "排队的操作已满，请等评估结束后再试"
 		_:
 			return "%s %s" % [r["code"], "" if a == null else str(a)]
 
