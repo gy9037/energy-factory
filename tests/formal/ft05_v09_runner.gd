@@ -457,15 +457,23 @@ func snap(s) -> Dictionary:
 	var pr: Dictionary = s.progress()
 	var bt: int = int(s._batch["t"]) if not s._batch.is_empty() else int(s.world["t"])
 	var bs: Dictionary = s._batch_step
+	var tj: Dictionary = s.tick_job()
 	return {"state": s.state, "t": s.world["t"], "batch_t": bt, "seq": s.last_saved_seq, "done": pr["done"],
 		"running": pr["running"], "total": pr["total"], "ct": s.operating.candidate_ticks, "ft": s.operating.forecast_ticks,
 		"h": s.operating.cache_hits, "reason": bs.get("recovery_reason", ""), "first_aid": bs.get("first_aid", 0),
-		"aid_device": bs.get("aid_device", 0)}
+		"aid_device": bs.get("aid_device", 0), "job": not tj.is_empty(),
+		"jp": [] if tj.is_empty() else [tj["phase"], tj["probe"], tj["probe_tick"], tj["forecast_tick"]]}
 
-## [i, call_us, ticks, committed, state, candidate_ticks, forecast_ticks, cache_hits, reason, batch_t]
+## [i, call_us, ticks, committed, state, candidate_ticks, forecast_ticks, cache_hits, reason, batch_t, job, job_pos]
+## (job: a tick job still in flight after the frame, batch_t then already counts that tick (S1);
+## job_pos: its [phase, probe, probe_tick, forecast_tick])
 func frame_row(i: int, a: Dictionary, b: Dictionary, us: int) -> Array:
 	return [i, us, b["batch_t"] - a["batch_t"], b["seq"] != a["seq"], b["state"], b["ct"] - a["ct"], b["ft"] - a["ft"],
-		b["h"] - a["h"], b["reason"], b["batch_t"]]
+		b["h"] - a["h"], b["reason"], b["batch_t"], b["job"], b["jp"]]
+
+## Gameplay world at a slice boundary; "" while a tick job is in flight (that boundary is not compared).
+func boundary_game(s, p: Dictionary) -> String:
+	return "" if p["job"] else game(s._batch if not s._batch.is_empty() else s.world)
 
 ## Per tick of the same product OperatingStep from w0 (one engine, like Session):
 ## [t, reason, first_aid, aid_device, candidate_ticks, forecast_ticks, cache_hits, game]
@@ -490,9 +498,8 @@ func pump_session(w0: Dictionary, dir: String) -> Dictionary:
 	s.start(PackedStringArray(["--verification-dir=" + dir]))
 	var start_us := Time.get_ticks_usec() - b
 	var p0 := snap(s)
-	var start_game: String = game(s._batch if not s._batch.is_empty() else s.world)
 	var rows: Array = []
-	var games: Array = [start_game]
+	var games: Array = [boundary_game(s, p0)]
 	var deadline := Time.get_ticks_usec() + cap_s * 1000000
 	var prev := p0
 	var i := 0
@@ -502,7 +509,7 @@ func pump_session(w0: Dictionary, dir: String) -> Dictionary:
 		var us := Time.get_ticks_usec() - b
 		var p := snap(s)
 		rows.append(frame_row(i, prev, p, us))
-		if gap_s <= 120: games.append(game(s._batch if not s._batch.is_empty() else s.world))
+		if gap_s <= 120: games.append(boundary_game(s, p))
 		prev = p
 		i += 1
 		if i % 500 == 0 or us > 1000000:
@@ -526,11 +533,11 @@ func pump_ui(w0: Dictionary, dir: String) -> Dictionary:
 	var p0 := snap(s)
 	# Rows are taken right after each FormalMain._process (engine main loop), not at process_frame,
 	# which is emitted before the node pass of the same iteration.
-	var st := {"prev": p0, "rows": [], "games": [game(s._batch if not s._batch.is_empty() else s.world)]}
+	var st := {"prev": p0, "rows": [], "games": [boundary_game(s, p0)]}
 	m.after = func(us: int) -> void:
 		var p := snap(s)
 		st["rows"].append(frame_row(st["rows"].size(), st["prev"], p, us))
-		if gap_s <= 120: st["games"].append(game(s._batch if not s._batch.is_empty() else s.world))
+		if gap_s <= 120: st["games"].append(boundary_game(s, p))
 		st["prev"] = p
 	var intervals: Array = []
 	var deadline := Time.get_ticks_usec() + cap_s * 1000000
@@ -569,7 +576,8 @@ func pump(w0: Dictionary) -> void:
 	record["start"] = res["start"]
 	record["frames"] = rows
 	record["frame_columns"] = ["i", "0 (wall clock moved to timing.call_us / timing.process_us)", "ticks", "committed", "state",
-		"candidate_ticks", "forecast_ticks", "cache_hits", "last reason", "batch_t"]
+		"candidate_ticks", "forecast_ticks", "cache_hits", "last reason", "batch_t", "tick job in flight",
+		"tick job [phase, probe, probe_tick, forecast_tick]"]
 	var tm := {"start_or_boot_us": res["start_us"]}
 	if ui:
 		tm["intervals_us"] = res["intervals_us"]
@@ -592,8 +600,17 @@ func pump(w0: Dictionary) -> void:
 		"start_ticks": int(res["start"]["batch_t"]) - t0, "seq": s.last_saved_seq, "credit_ticks": gap_s}
 	ok("start: C0 committed (seq 2) and a slice ran at least one tick", int(res["start"]["seq"]) == 2 and int(res["start"]["batch_t"]) > t0,
 		[res["start"]["seq"], res["start"]["batch_t"]])
-	var recovering_rows := rows.filter(func(r): return true)
-	ok("every pumped frame advanced at least one tick", recovering_rows.all(func(r): return r[2] >= 1), recovering_rows.filter(func(r): return r[2] < 1).slice(0, 3))
+	# S1: a frame begins a tick (batch_t moves), finishes the in-flight tick job, or moves it on.
+	var stuck: Array = []
+	var pos: Array = res["start"]["jp"]
+	for r in rows:
+		var finished: bool = not pos.is_empty() and not r[10]
+		var moved: bool = r[10] and r[11] != pos
+		if r[2] < 1 and not finished and not moved:
+			stuck.append(r)
+		pos = r[11]
+	ok("every pumped frame advanced: a tick begun, the in-flight tick job finished, or moved on", stuck.is_empty(), stuck.slice(0, 3))
+	record["outcome"]["frames_without_new_tick"] = rows.filter(func(r): return r[2] < 1).size()
 	save_out()
 	if complete:
 		var lr = s.world["last_report"]
@@ -609,24 +626,52 @@ func pump(w0: Dictionary) -> void:
 		var games: Array = res["games"]
 		var mc := model_chain(w0, ticks_done, true)
 		record["model_chain"] = {"trace": mc["trace"], "timing": {"us": mc["us"]}}
-		# pump ticks: start slice + one per frame row (each row ran >= 1 tick; with one tick per
-		# frame the per-frame "last reason" is that tick's reason).
-		var pump_trace: Array = [[res["start"]["batch_t"], res["start"]["reason"], res["start"]["first_aid"], res["start"]["aid_device"],
-			res["start"]["ct"]]]
-		for r in rows: pump_trace.append([r[9], r[8], 0, 0, r[5]])
-		record["pump_trace"] = pump_trace
-		var one_per := rows.all(func(r): return r[2] == 1) and int(res["start"]["batch_t"]) - t0 == 1
-		ok("incomplete pump: exactly one tick per slice (start and every frame)", one_per, [int(res["start"]["batch_t"]) - t0, rows.map(func(r): return r[2])])
-		if one_per:
-			var want: Array = mc["trace"].map(func(x): return [x[0], x[1], x[4]])
-			var got: Array = pump_trace.map(func(x): return [x[0], x[1], x[4]])
-			ok("incomplete pump: per tick t / reason / candidate_ticks == model chain", got == want, [got, want])
-			var mg: Array = mc["trace"].map(func(x): return x[7])
-			ok("incomplete pump: per tick gameplay world == model chain", games == mg, [games.size(), mg.size()])
-			if TRACE.has(fixture):
-				var tr: Array = TRACE[fixture]
-				var first: Array = mc["trace"].slice(0, tr.size()).map(func(x): return [x[0], x[1], x[2], x[3], x[4]])
-				ok("first ticks == R-V1 / blayer reference trace", first == tr, [first, tr])
+		# Slice boundaries (start slice, then each frame). A slice runs whole ticks until the deadline
+		# (at least one), so one boundary may follow several ticks; with S1 a tick job may also still be
+		# in flight there (batch_t already counts it). Each boundary with no job in flight is compared
+		# with the model chain after tick batch_t: t, last tick's reason, cumulative candidate_ticks and
+		# the gameplay world.
+		var bounds: Array = [[res["start"]["batch_t"], res["start"]["reason"], res["start"]["ct"], res["start"]["job"]]]
+		var cum: int = res["start"]["ct"]
+		for r in rows:
+			cum += int(r[5])
+			bounds.append([r[9], r[8], cum, r[10]])
+		record["pump_trace"] = bounds
+		record["pump_trace_columns"] = ["batch_t", "last reason", "cumulative candidate_ticks", "tick job in flight"]
+		var cums: Array = []
+		var acc := 0
+		for x in mc["trace"]:
+			acc += int(x[4])
+			cums.append(acc)
+		var with_games: bool = games.size() == bounds.size()
+		var got: Array = []
+		var want: Array = []
+		var g_got: Array = []
+		var g_want: Array = []
+		for k in bounds.size():
+			var bd: Array = bounds[k]
+			if bd[3]:
+				continue
+			var i: int = int(bd[0]) - t0 - 1
+			var inside: bool = i >= 0 and i < mc["trace"].size()
+			got.append([bd[0], bd[1], bd[2]])
+			want.append([mc["trace"][i][0], mc["trace"][i][1], cums[i]] if inside else [])
+			if with_games:
+				g_got.append(games[k])
+				g_want.append(mc["trace"][i][7] if inside else "")
+		record["outcome"]["slice_ticks"] = [int(res["start"]["batch_t"]) - t0] + rows.map(func(r): return r[2])
+		record["outcome"]["boundaries_compared"] = got.size()
+		record["outcome"]["boundaries_in_flight"] = bounds.size() - got.size()
+		ok("incomplete pump: at least one slice boundary with no tick job in flight", got.size() > 0, [bounds.size(), got.size()])
+		ok("incomplete pump: per slice boundary (no job in flight) t / last reason / cumulative candidate_ticks == model chain",
+			got == want, [got, want])
+		if with_games:
+			ok("incomplete pump: per slice boundary (no job in flight) gameplay world == model chain", g_got == g_want,
+				[g_got.size(), g_want.size(), range(g_got.size()).filter(func(n): return g_got[n] != g_want[n]).slice(0, 3)])
+		if TRACE.has(fixture):
+			var tr: Array = TRACE[fixture]
+			var first: Array = mc["trace"].slice(0, tr.size()).map(func(x): return [x[0], x[1], x[2], x[3], x[4]])
+			ok("first ticks == R-V1 / blayer reference trace", first == tr, [first, tr])
 		var before := listing(s.root)
 		var seq_before: int = s.last_saved_seq
 		if ui:
