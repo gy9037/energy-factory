@@ -1,0 +1,1687 @@
+{
+  "checks": 280,
+  "elapsed_ms": 1687,
+  "failures": 4,
+  "results": [
+    {
+      "case": "L accept",
+      "detail": "",
+      "name": "accepted: the old empty [] -> validate [], codec valid, the log decoded as written",
+      "ok": true
+    },
+    {
+      "case": "L accept",
+      "detail": "",
+      "name": "accepted: one entry -> validate [], codec valid, the log decoded as written",
+      "ok": true
+    },
+    {
+      "case": "L accept",
+      "detail": "",
+      "name": "accepted: 32 entries (the full window) -> validate [], codec valid, the log decoded as written",
+      "ok": true
+    },
+    {
+      "case": "L accept",
+      "detail": "",
+      "name": "accepted: negative net_C, no ids (identity layout), t = 0 -> validate [], codec valid, the log decoded as written",
+      "ok": true
+    },
+    {
+      "case": "L accept",
+      "detail": "",
+      "name": "accepted: net_C int64 max, id 2^53-1, ids not current devices, t = world t -> validate [], codec valid, the log decoded as written",
+      "ok": true
+    },
+    {
+      "case": "L accept",
+      "detail": "",
+      "name": "accepted: net_C 0 on F02; the same ids in two entries (only per entry unique) -> validate [], codec valid, the log decoded as written",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: log is an object -> validate [txn_log type], codec invalid (layout_txn_log 不是数组)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: log is null -> validate [txn_log type], codec invalid (layout_txn_log 不是数组)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: 33 entries -> validate [txn_log size 33 > 32], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: entry is a string -> validate [txn_log[0] keys], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: entry is an array -> validate [txn_log[0] keys], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: entry without t -> validate [txn_log[0] keys], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: entry with an extra key -> validate [txn_log[0] keys], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: unknown version layout-txn-2 -> validate [txn_log[0] v], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: version not a string -> validate [txn_log[0] v], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: nonce upper case -> validate [txn_log[0] nonce], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: nonce 31 hex -> validate [txn_log[0] nonce], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: nonce 33 hex -> validate [txn_log[0] nonce], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: nonce not hex -> validate [txn_log[0] nonce], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: nonce a number -> validate [txn_log[0] nonce], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: nonce twice in the window -> validate [txn_log[1] nonce repeated], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: quote_key 63 hex -> validate [txn_log[0] quote_key], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: quote_key upper case -> validate [txn_log[0] quote_key], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: quote_key null -> validate [txn_log[0] quote_key], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: unknown field F99 -> validate [txn_log[0] field], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: field empty -> validate [txn_log[0] field], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: field a number -> validate [txn_log[0] field], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: t -1 -> validate [txn_log[0] t], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: t = world t + 1 -> validate [txn_log[0] t], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: t a string -> validate [txn_log[0] t], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: t 1.5 -> validate [txn_log[0] t], codec invalid (数值)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: result an array -> validate [txn_log[0] result keys], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: result without bought -> validate [txn_log[0] result keys], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: result with an extra key -> validate [txn_log[0] result keys], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: ok false (only successes are logged) -> validate [txn_log[0] result ok], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: ok 1 -> validate [txn_log[0] result ok], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: ok \"true\" -> validate [txn_log[0] result ok], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: ok null -> validate [txn_log[0] result ok], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: net_C +86 -> validate [txn_log[0] net_C], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: net_C 086 -> validate [txn_log[0] net_C], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: net_C -0 -> validate [txn_log[0] net_C], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: net_C 86.0 -> validate [txn_log[0] net_C], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: net_C empty -> validate [txn_log[0] net_C], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: net_C a number -> validate [txn_log[0] net_C], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: sold not an array -> validate [txn_log[0] sold type], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: sold id 0 -> validate [txn_log[0] sold id], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: moved id -1 -> validate [txn_log[0] moved id], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: bought id a string -> validate [txn_log[0] bought id], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: bought id 2^53 -> validate [txn_log[0] bought id], codec invalid (数值)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: sold id 1.5 -> validate [txn_log[0] sold id], codec invalid (数值)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: sold [8, 8] -> validate [txn_log[0] sold id 8 repeated], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "rejected: id 8 sold and moved in one entry -> validate [txn_log[0] moved id 8 repeated], codec invalid (不变量)",
+      "ok": true
+    },
+    {
+      "case": "L reject",
+      "detail": "",
+      "name": "a payload without layout_txn_log is invalid (field set), never read as []",
+      "ok": true
+    },
+    {
+      "case": "L store",
+      "detail": "",
+      "name": "newest generation with an unknown log version: recovered from world-1 (ready, its log)",
+      "ok": true
+    },
+    {
+      "case": "L store",
+      "detail": "",
+      "name": "the bad generation is quarantined byte for byte, not repaired or deleted",
+      "ok": true
+    },
+    {
+      "case": "L store",
+      "detail": "",
+      "name": "the loaded log is L: its entry answers as a receipt (replayed)",
+      "ok": true
+    },
+    {
+      "case": "L store",
+      "detail": "",
+      "name": "the only generation invalid: blocked",
+      "ok": true
+    },
+    {
+      "case": "L store",
+      "detail": "",
+      "name": "no trusted world: quote / issue / apply all NO_TRUSTED_WORLD (the file's entry is no receipt)",
+      "ok": true
+    },
+    {
+      "case": "L store",
+      "detail": "",
+      "name": "the invalid original is kept, nothing written or quarantined",
+      "ok": true
+    },
+    {
+      "case": "L store",
+      "detail": "",
+      "name": "the store refuses to commit a bad log (read-back check), no generation file",
+      "ok": true
+    },
+    {
+      "case": "L store",
+      "detail": "",
+      "name": "a bad L in memory is never committed: the next command is INVARIANT, model fault (HALTED, nothing to retry)",
+      "ok": true
+    },
+    {
+      "case": "L store",
+      "detail": "",
+      "name": "nothing written",
+      "ok": true
+    },
+    {
+      "case": "L texts",
+      "detail": "",
+      "name": "BAD_NONCE has its own Chinese text: 布局交易编号格式错误，未执行",
+      "ok": true
+    },
+    {
+      "case": "L texts",
+      "detail": "",
+      "name": "BAD_QUOTE_KEY has its own Chinese text: 报价确认码格式错误，未执行",
+      "ok": true
+    },
+    {
+      "case": "L texts",
+      "detail": "",
+      "name": "NONCE_CONFLICT has its own Chinese text: 该布局交易编号属于另一次确认（场地或报价不同），未执行",
+      "ok": true
+    },
+    {
+      "case": "L texts",
+      "detail": "",
+      "name": "NONCE_UNKNOWN has its own Chinese text: 这次确认已失效或不存在，未执行；请重新查看摘要并确认",
+      "ok": true
+    },
+    {
+      "case": "L texts",
+      "detail": "",
+      "name": "NONCE_GENERATION_FAILED has its own Chinese text: 无法生成布局交易编号，未签发确认，请重试",
+      "ok": true
+    },
+    {
+      "case": "L texts",
+      "detail": "",
+      "name": "CONFIRM_OPEN has its own Chinese text: 已有一份未完成的布局确认，请先取消或完成它",
+      "ok": true
+    },
+    {
+      "case": "L texts",
+      "detail": "",
+      "name": "PENDING_TXN has its own Chinese text: 这笔布局交易保存失败、等待重试，不能取消；请重试保存",
+      "ok": true
+    },
+    {
+      "case": "L texts",
+      "detail": "",
+      "name": "NO_TRUSTED_WORLD has its own Chinese text: 没有成功加载的可信存档，不能查询或执行布局交易",
+      "ok": true
+    },
+    {
+      "case": "L texts",
+      "detail": "",
+      "name": "NEEDS_RECONFIRM has its own Chinese text: 布局、价格或风险已变化，未执行；请查看新报价后重新确认",
+      "ok": true
+    },
+    {
+      "case": "L texts",
+      "detail": "",
+      "name": "replayed receipt text",
+      "ok": true
+    },
+    {
+      "case": "C01 issue and apply",
+      "detail": "",
+      "name": "opened online",
+      "ok": true
+    },
+    {
+      "case": "C01 issue and apply",
+      "detail": "",
+      "name": "setup: the mixed plan quotes with no issue and enough coins",
+      "ok": true
+    },
+    {
+      "case": "C01 issue and apply",
+      "detail": "",
+      "name": "issued: the next counter nonce, one item in I holding the normalised intent",
+      "ok": true
+    },
+    {
+      "case": "C01 issue and apply",
+      "detail": "",
+      "name": "issuing writes nothing and leaves memory as it was",
+      "ok": true
+    },
+    {
+      "case": "C01 issue and apply",
+      "detail": "",
+      "name": "the UI's arrays changed after issue (items, shown quote, issue quote): I's intent copy unchanged",
+      "ok": true
+    },
+    {
+      "case": "C01 issue and apply",
+      "detail": "",
+      "name": "applied from the issued copy, not the mutated arrays: the §7.2 receipt, not replayed",
+      "ok": true
+    },
+    {
+      "case": "C01 issue and apply",
+      "detail": "",
+      "name": "published = committed generation 2; its log is the receipt; I and pending empty",
+      "ok": true
+    },
+    {
+      "case": "C01 issue and apply",
+      "detail": "",
+      "name": "one settlement (coins - net) and the planned rows (R1 #8 gone, C1 #9 / #10 new)",
+      "ok": true
+    },
+    {
+      "case": "C01 issue and apply",
+      "detail": "",
+      "name": "the returned receipt shares no container with L",
+      "ok": true
+    },
+    {
+      "case": "C01 replay",
+      "detail": "",
+      "name": "same field and key again: the original receipt, replayed, nothing quoted",
+      "ok": true
+    },
+    {
+      "case": "C01 replay",
+      "detail": "",
+      "name": "another valid key: NONCE_CONFLICT",
+      "ok": true
+    },
+    {
+      "case": "C01 replay",
+      "detail": "",
+      "name": "another field F02: NONCE_CONFLICT",
+      "ok": true
+    },
+    {
+      "case": "C01 replay",
+      "detail": "",
+      "name": "an unknown field: UNKNOWN_FIELD (row 1, before L)",
+      "ok": true
+    },
+    {
+      "case": "C01 replay",
+      "detail": "",
+      "name": "replays and conflicts wrote nothing: files, seq high-water, memory",
+      "ok": true
+    },
+    {
+      "case": "C01 cancel and edit",
+      "detail": "",
+      "name": "setup: two more plans quote ok with different keys",
+      "ok": true
+    },
+    {
+      "case": "C01 cancel and edit",
+      "detail": "",
+      "name": "cancel: n leaves I",
+      "ok": true
+    },
+    {
+      "case": "C01 cancel and edit",
+      "detail": "",
+      "name": "apply after cancel: NONCE_UNKNOWN, nothing written",
+      "ok": true
+    },
+    {
+      "case": "C01 cancel and edit",
+      "detail": "",
+      "name": "cancel again: NONCE_UNKNOWN",
+      "ok": true
+    },
+    {
+      "case": "C01 cancel and edit",
+      "detail": "",
+      "name": "a second confirmation while one is open: CONFIRM_OPEN, I keeps one item",
+      "ok": true
+    },
+    {
+      "case": "C01 cancel and edit",
+      "detail": "",
+      "name": "n3 with another plan's key: NONCE_CONFLICT, I kept",
+      "ok": true
+    },
+    {
+      "case": "C01 cancel and edit",
+      "detail": "",
+      "name": "n3 on another field: NONCE_CONFLICT, I kept",
+      "ok": true
+    },
+    {
+      "case": "C01 cancel and edit",
+      "detail": "",
+      "name": "edited (old cancelled, new confirmed): the old one is unknown, only the new one in I",
+      "ok": true
+    },
+    {
+      "case": "C01 cancel and edit",
+      "detail": "",
+      "name": "nothing written by cancel / edit / conflicts",
+      "ok": true
+    },
+    {
+      "case": "C01 cancel and edit",
+      "detail": "",
+      "name": "the edited plan applies: C1 #9 sold, I empty",
+      "ok": true
+    },
+    {
+      "case": "C01 reconfirm",
+      "detail": "",
+      "name": "issue with a key that is not this plan's now: NEEDS_RECONFIRM with the new preview, nothing issued",
+      "ok": true
+    },
+    {
+      "case": "C01 reconfirm",
+      "detail": "",
+      "name": "issue with a malformed key: BAD_QUOTE_KEY",
+      "ok": true
+    },
+    {
+      "case": "C01 reconfirm",
+      "detail": "",
+      "name": "issue of an unplaceable plan: its own refusal, nothing issued",
+      "ok": true
+    },
+    {
+      "case": "C01 reconfirm",
+      "detail": "",
+      "name": "setup: a build changes F01 while n6 is open (I kept by the command's commit)",
+      "ok": true
+    },
+    {
+      "case": "C01 reconfirm",
+      "detail": "",
+      "name": "apply after the field changed: NEEDS_RECONFIRM with a new preview, I ended, nothing written",
+      "ok": true
+    },
+    {
+      "case": "C01 reconfirm",
+      "detail": "",
+      "name": "the ended confirmation is unknown afterwards",
+      "ok": true
+    },
+    {
+      "case": "C01 unknown and forged",
+      "detail": "",
+      "name": "a well-formed nonce never issued: NONCE_UNKNOWN",
+      "ok": true
+    },
+    {
+      "case": "C01 unknown and forged",
+      "detail": "",
+      "name": "forged nonce \"XYZ\": BAD_NONCE",
+      "ok": true
+    },
+    {
+      "case": "C01 unknown and forged",
+      "detail": "",
+      "name": "forged nonce \"00000000000000000000000000000ABC\": BAD_NONCE",
+      "ok": true
+    },
+    {
+      "case": "C01 unknown and forged",
+      "detail": "",
+      "name": "forged nonce \"0000000000000000000000000000001\": BAD_NONCE",
+      "ok": true
+    },
+    {
+      "case": "C01 unknown and forged",
+      "detail": "",
+      "name": "forged nonce \"000000000000000000000000000000010\": BAD_NONCE",
+      "ok": true
+    },
+    {
+      "case": "C01 unknown and forged",
+      "detail": "",
+      "name": "forged nonce 5: BAD_NONCE",
+      "ok": true
+    },
+    {
+      "case": "C01 unknown and forged",
+      "detail": "",
+      "name": "forged nonce null: BAD_NONCE",
+      "ok": true
+    },
+    {
+      "case": "C01 unknown and forged",
+      "detail": "",
+      "name": "forged nonce \"\": BAD_NONCE",
+      "ok": true
+    },
+    {
+      "case": "C01 unknown and forged",
+      "detail": "",
+      "name": "every row-1 error listed together",
+      "ok": true
+    },
+    {
+      "case": "C01 unknown and forged",
+      "detail": "",
+      "name": "cancel of a forged / unknown nonce: NONCE_UNKNOWN",
+      "ok": true
+    },
+    {
+      "case": "C01 unknown and forged",
+      "detail": "",
+      "name": "nothing written, I empty",
+      "ok": true
+    },
+    {
+      "case": "C01 nonce source",
+      "detail": "",
+      "name": "source gives 0 bytes: NONCE_GENERATION_FAILED after that one draw, I empty (no fallback)",
+      "ok": true
+    },
+    {
+      "case": "C01 nonce source",
+      "detail": "",
+      "name": "source gives 15 bytes: NONCE_GENERATION_FAILED after that one draw, I empty (no fallback)",
+      "ok": true
+    },
+    {
+      "case": "C01 nonce source",
+      "detail": "",
+      "name": "source gives 17 bytes: NONCE_GENERATION_FAILED after that one draw, I empty (no fallback)",
+      "ok": true
+    },
+    {
+      "case": "C01 nonce source",
+      "detail": "",
+      "name": "source gives a 32-hex String: NONCE_GENERATION_FAILED after that one draw, I empty (no fallback)",
+      "ok": true
+    },
+    {
+      "case": "C01 nonce source",
+      "detail": "",
+      "name": "source gives null: NONCE_GENERATION_FAILED after that one draw, I empty (no fallback)",
+      "ok": true
+    },
+    {
+      "case": "C01 nonce source",
+      "detail": "",
+      "name": "source gives an Array of 16 ints: NONCE_GENERATION_FAILED after that one draw, I empty (no fallback)",
+      "ok": true
+    },
+    {
+      "case": "C01 nonce source",
+      "detail": "",
+      "name": "15 draws colliding with L, the 16th fresh: issued with the 16th",
+      "ok": true
+    },
+    {
+      "case": "C01 nonce source",
+      "detail": "",
+      "name": "16 draws all colliding with L: NONCE_GENERATION_FAILED, no 17th draw, I empty",
+      "ok": true
+    },
+    {
+      "case": "C01 nonce source",
+      "detail": "",
+      "name": "nothing written by any source failure",
+      "ok": true
+    },
+    {
+      "case": "C01 nonce source",
+      "detail": "",
+      "name": "the real source (Crypto, 16 bytes): 32 lowercase hex, two draws differ",
+      "ok": true
+    },
+    {
+      "case": "C01 FIFO 33",
+      "detail": "",
+      "name": "33 identity transactions: 33 generations, field_rev +33, coins unchanged (net 0), I empty",
+      "ok": true
+    },
+    {
+      "case": "C01 FIFO 33",
+      "detail": "",
+      "name": "the log keeps the newest 32 in order; the first is out",
+      "ok": true
+    },
+    {
+      "case": "C01 FIFO 33",
+      "detail": "",
+      "name": "the evicted first nonce is outside the window: NONCE_UNKNOWN (no receipt, no new transaction)",
+      "ok": true
+    },
+    {
+      "case": "C01 FIFO 33",
+      "detail": "",
+      "name": "the oldest kept (#2) and the newest (#33) answer their receipts",
+      "ok": true
+    },
+    {
+      "case": "C01 FIFO 33",
+      "detail": "",
+      "name": "nothing written by these answers",
+      "ok": true
+    },
+    {
+      "case": "C01 FIFO 33",
+      "detail": "",
+      "name": "restart: the same L from disk, I empty",
+      "ok": true
+    },
+    {
+      "case": "C01 FIFO 33",
+      "detail": "",
+      "name": "after restart: evicted -> NONCE_UNKNOWN, #2 / #33 -> their receipts, the open confirmation -> NONCE_UNKNOWN",
+      "ok": true
+    },
+    {
+      "case": "C02 READY",
+      "detail": "",
+      "name": "setup: the mixed transaction applied",
+      "ok": true
+    },
+    {
+      "case": "C02 READY",
+      "detail": "",
+      "name": "ready: same field and key -> the original receipt, replayed, nothing quoted",
+      "ok": true
+    },
+    {
+      "case": "C02 READY",
+      "detail": "",
+      "name": "ready: another key / another field -> NONCE_CONFLICT",
+      "ok": true
+    },
+    {
+      "case": "C02 READY",
+      "detail": "",
+      "name": "ready: the read-only preview is answered",
+      "ok": true
+    },
+    {
+      "case": "C02 READY",
+      "detail": "",
+      "name": "ready: a new confirmation is issued and can be cancelled",
+      "ok": true
+    },
+    {
+      "case": "C02 READY",
+      "detail": "",
+      "name": "ready: a well-formed nonce never issued -> NONCE_UNKNOWN, no transaction",
+      "ok": true
+    },
+    {
+      "case": "C02 READY",
+      "detail": "",
+      "name": "ready: files, seq high-water and memory unchanged",
+      "ok": true
+    },
+    {
+      "case": "C02 HALTED",
+      "detail": "",
+      "name": "setup: a command's save fails -> HALTED",
+      "ok": true
+    },
+    {
+      "case": "C02 HALTED",
+      "detail": "",
+      "name": "halted: same field and key -> the original receipt, replayed, nothing quoted",
+      "ok": true
+    },
+    {
+      "case": "C02 HALTED",
+      "detail": "",
+      "name": "halted: another key / another field -> NONCE_CONFLICT",
+      "ok": true
+    },
+    {
+      "case": "C02 HALTED",
+      "detail": "",
+      "name": "halted: the read-only preview is answered",
+      "ok": true
+    },
+    {
+      "case": "C02 HALTED",
+      "detail": "",
+      "name": "halted: no new confirmation (HALTED), I empty",
+      "ok": true
+    },
+    {
+      "case": "C02 HALTED",
+      "detail": "",
+      "name": "halted: a well-formed nonce never issued -> HALTED, no transaction",
+      "ok": true
+    },
+    {
+      "case": "C02 HALTED",
+      "detail": "",
+      "name": "halted: files, seq high-water and memory unchanged",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING after retry",
+      "detail": "",
+      "name": "setup: retry commits, then RECOVERING (100 s to catch up, no budget)",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING after retry",
+      "detail": "",
+      "name": "recovering: same field and key -> the original receipt, replayed, nothing quoted",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING after retry",
+      "detail": "",
+      "name": "recovering: another key / another field -> NONCE_CONFLICT",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING after retry",
+      "detail": "",
+      "name": "recovering: the read-only preview is answered",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING after retry",
+      "detail": "",
+      "name": "recovering: no new confirmation (RECOVERING), I empty",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING after retry",
+      "detail": "",
+      "name": "recovering: a well-formed nonce never issued -> RECOVERING, no transaction",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING after retry",
+      "detail": "",
+      "name": "recovering: files, seq high-water and memory unchanged",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING after retry",
+      "detail": "",
+      "name": "caught up: READY",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING on open",
+      "detail": "",
+      "name": "setup: another process opens 100 s later with no budget: RECOVERING",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING on open",
+      "detail": "",
+      "name": "recovering: same field and key -> the original receipt, replayed, nothing quoted",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING on open",
+      "detail": "",
+      "name": "recovering: another key / another field -> NONCE_CONFLICT",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING on open",
+      "detail": "",
+      "name": "recovering: the read-only preview is answered",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING on open",
+      "detail": "",
+      "name": "recovering: no new confirmation (RECOVERING), I empty",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING on open",
+      "detail": "",
+      "name": "recovering: a well-formed nonce never issued -> RECOVERING, no transaction",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING on open",
+      "detail": "",
+      "name": "recovering: files, seq high-water and memory unchanged",
+      "ok": true
+    },
+    {
+      "case": "C02 RECOVERING on open",
+      "detail": "",
+      "name": "caught up: READY, the receipt still answers",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY window",
+      "detail": "",
+      "name": "setup: a second window on the same dir is READ_ONLY",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY window",
+      "detail": "",
+      "name": "readonly: same field and key -> the original receipt, replayed, nothing quoted",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY window",
+      "detail": "",
+      "name": "readonly: another key / another field -> NONCE_CONFLICT",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY window",
+      "detail": "",
+      "name": "readonly: the read-only preview is answered",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY window",
+      "detail": "",
+      "name": "readonly: no new confirmation (READ_ONLY), I empty",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY window",
+      "detail": "",
+      "name": "readonly: a well-formed nonce never issued -> READ_ONLY, no transaction",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY window",
+      "detail": "",
+      "name": "readonly: files, seq high-water and memory unchanged",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY clears I",
+      "detail": "",
+      "name": "setup: one open confirmation",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY clears I",
+      "detail": "",
+      "name": "its commit finds the sequence exhausted: SAVE_FAILED, READ_ONLY; I, candidate and frozen transaction cleared; nothing published",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY clears I",
+      "detail": "",
+      "name": "the cleared confirmation now answers READ_ONLY",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY clears I",
+      "detail": "",
+      "name": "readonly: same field and key -> the original receipt, replayed, nothing quoted",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY clears I",
+      "detail": "",
+      "name": "readonly: another key / another field -> NONCE_CONFLICT",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY clears I",
+      "detail": "",
+      "name": "readonly: the read-only preview is answered",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY clears I",
+      "detail": "",
+      "name": "readonly: no new confirmation (READ_ONLY), I empty",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY clears I",
+      "detail": "",
+      "name": "readonly: a well-formed nonce never issued -> READ_ONLY, no transaction",
+      "ok": true
+    },
+    {
+      "case": "C02 READ_ONLY clears I",
+      "detail": "",
+      "name": "readonly: files, seq high-water and memory unchanged",
+      "ok": true
+    },
+    {
+      "case": "C02 BANKRUPT",
+      "detail": "",
+      "name": "setup: a saved bankrupt world with the receipt in L opens BANKRUPT",
+      "ok": true
+    },
+    {
+      "case": "C02 BANKRUPT",
+      "detail": "",
+      "name": "bankrupt: same field and key -> the original receipt, replayed, nothing quoted",
+      "ok": true
+    },
+    {
+      "case": "C02 BANKRUPT",
+      "detail": "",
+      "name": "bankrupt: another key / another field -> NONCE_CONFLICT",
+      "ok": true
+    },
+    {
+      "case": "C02 BANKRUPT",
+      "detail": "",
+      "name": "bankrupt: the read-only preview is answered",
+      "ok": true
+    },
+    {
+      "case": "C02 BANKRUPT",
+      "detail": "",
+      "name": "bankrupt: no new confirmation (BANKRUPT), I empty",
+      "ok": true
+    },
+    {
+      "case": "C02 BANKRUPT",
+      "detail": "",
+      "name": "bankrupt: a well-formed nonce never issued -> BANKRUPT, no transaction",
+      "ok": true
+    },
+    {
+      "case": "C02 BANKRUPT",
+      "detail": "",
+      "name": "bankrupt: files, seq high-water and memory unchanged",
+      "ok": true
+    },
+    {
+      "case": "C02 BANKRUPT",
+      "detail": "got [true, \"ready\", <null>] want [true, \"ready\", { \"v\": \"layout-txn-1\", \"nonce\": \"00000000000000000000000000000029\", \"field\": \"F01\", \"quote_key\": \"7a9b1318c4e14f07d473ff6d83ba48964fc80ed33010c6dca62832dbb07a44d9\", \"t\": 0, \"result\": { \"ok\": true, \"net_C\": \"86\", \"sold\": [8], \"moved\": [1, 2, 7], \"bought\": [9, 10] } }]",
+      "name": "new round from BANKRUPT: READY, the log kept, the receipt still answers",
+      "ok": false
+    },
+    {
+      "case": "C03 {\"write\":true} retry",
+      "detail": "",
+      "name": "setup: the mixed plan issued",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"write\":true} retry",
+      "detail": "",
+      "name": "the commit fails: SAVE_FAILED, HALTED, nothing published (memory, L), no receipt",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"write\":true} retry",
+      "detail": "",
+      "name": "frozen together: the candidate (log = the receipt, one settlement, the planned rows), n and its receipt; n stays in I",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"write\":true} retry",
+      "detail": "",
+      "name": "cancel of the frozen transaction: PENDING_TXN, still frozen",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"write\":true} retry",
+      "detail": "",
+      "name": "the same apply again and a new confirmation: HALTED; no second candidate, no commit attempt",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"write\":true} retry",
+      "detail": "",
+      "name": "retry with the fault still there: SAVE_FAILED; the same payload still frozen with n and its receipt",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"write\":true} retry",
+      "detail": "",
+      "name": "retry without the fault: committed and published; I, candidate and frozen transaction cleared; READY",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"write\":true} retry",
+      "detail": "",
+      "name": "exactly one transaction on disk and in memory: log [receipt], coins - net once, the planned rows (no half layout)",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"write\":true} retry",
+      "detail": "",
+      "name": "afterwards the same apply answers the receipt (replayed); retry has nothing left",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"write\":true} retry",
+      "detail": "",
+      "name": "reopen: the same single transaction; the receipt answers",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"write\":true} crash",
+      "detail": "",
+      "name": "setup: the mixed plan issued",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"write\":true} crash",
+      "detail": "",
+      "name": "setup: the commit fails (HALTED)",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"write\":true} crash",
+      "detail": "",
+      "name": "reopen after the crash: no transaction (old log, coins and rows), the nonce unknown, I empty",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"write\":true} crash",
+      "detail": "",
+      "name": "the plan confirmed again: one transaction with a new nonce, one settlement",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"readback\":true} retry",
+      "detail": "",
+      "name": "setup: the mixed plan issued",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"readback\":true} retry",
+      "detail": "",
+      "name": "the commit fails: SAVE_FAILED, HALTED, nothing published (memory, L), no receipt",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"readback\":true} retry",
+      "detail": "",
+      "name": "frozen together: the candidate (log = the receipt, one settlement, the planned rows), n and its receipt; n stays in I",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"readback\":true} retry",
+      "detail": "",
+      "name": "cancel of the frozen transaction: PENDING_TXN, still frozen",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"readback\":true} retry",
+      "detail": "",
+      "name": "the same apply again and a new confirmation: HALTED; no second candidate, no commit attempt",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"readback\":true} retry",
+      "detail": "",
+      "name": "retry with the fault still there: SAVE_FAILED; the same payload still frozen with n and its receipt",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"readback\":true} retry",
+      "detail": "",
+      "name": "retry without the fault: committed and published; I, candidate and frozen transaction cleared; READY",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"readback\":true} retry",
+      "detail": "",
+      "name": "exactly one transaction on disk and in memory: log [receipt], coins - net once, the planned rows (no half layout)",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"readback\":true} retry",
+      "detail": "",
+      "name": "afterwards the same apply answers the receipt (replayed); retry has nothing left",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"readback\":true} retry",
+      "detail": "",
+      "name": "reopen: the same single transaction; the receipt answers",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"readback\":true} crash",
+      "detail": "",
+      "name": "setup: the mixed plan issued",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"readback\":true} crash",
+      "detail": "",
+      "name": "setup: the commit fails (HALTED)",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"readback\":true} crash",
+      "detail": "",
+      "name": "reopen after the crash: no transaction (old log, coins and rows), the nonce unknown, I empty",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"readback\":true} crash",
+      "detail": "",
+      "name": "the plan confirmed again: one transaction with a new nonce, one settlement",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"absent\"} retry",
+      "detail": "",
+      "name": "setup: the mixed plan issued",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"absent\"} retry",
+      "detail": "",
+      "name": "the commit fails: SAVE_FAILED, HALTED, nothing published (memory, L), no receipt",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"absent\"} retry",
+      "detail": "",
+      "name": "frozen together: the candidate (log = the receipt, one settlement, the planned rows), n and its receipt; n stays in I",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"absent\"} retry",
+      "detail": "",
+      "name": "cancel of the frozen transaction: PENDING_TXN, still frozen",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"absent\"} retry",
+      "detail": "",
+      "name": "the same apply again and a new confirmation: HALTED; no second candidate, no commit attempt",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"absent\"} retry",
+      "detail": "",
+      "name": "retry with the fault still there: SAVE_FAILED; the same payload still frozen with n and its receipt",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"absent\"} retry",
+      "detail": "",
+      "name": "retry without the fault: committed and published; I, candidate and frozen transaction cleared; READY",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"absent\"} retry",
+      "detail": "",
+      "name": "exactly one transaction on disk and in memory: log [receipt], coins - net once, the planned rows (no half layout)",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"absent\"} retry",
+      "detail": "",
+      "name": "afterwards the same apply answers the receipt (replayed); retry has nothing left",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"absent\"} retry",
+      "detail": "",
+      "name": "reopen: the same single transaction; the receipt answers",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"absent\"} crash",
+      "detail": "",
+      "name": "setup: the mixed plan issued",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"absent\"} crash",
+      "detail": "",
+      "name": "setup: the commit fails (HALTED)",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"absent\"} crash",
+      "detail": "",
+      "name": "reopen after the crash: no transaction (old log, coins and rows), the nonce unknown, I empty",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"absent\"} crash",
+      "detail": "",
+      "name": "the plan confirmed again: one transaction with a new nonce, one settlement",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"other\"} retry",
+      "detail": "",
+      "name": "setup: the mixed plan issued",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"other\"} retry",
+      "detail": "",
+      "name": "the commit fails: SAVE_FAILED, HALTED, nothing published (memory, L), no receipt",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"other\"} retry",
+      "detail": "",
+      "name": "frozen together: the candidate (log = the receipt, one settlement, the planned rows), n and its receipt; n stays in I",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"other\"} retry",
+      "detail": "",
+      "name": "cancel of the frozen transaction: PENDING_TXN, still frozen",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"other\"} retry",
+      "detail": "",
+      "name": "the same apply again and a new confirmation: HALTED; no second candidate, no commit attempt",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"other\"} retry",
+      "detail": "",
+      "name": "retry with the fault still there: SAVE_FAILED; the same payload still frozen with n and its receipt",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"other\"} retry",
+      "detail": "",
+      "name": "retry without the fault: committed and published; I, candidate and frozen transaction cleared; READY",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"other\"} retry",
+      "detail": "",
+      "name": "exactly one transaction on disk and in memory: log [receipt], coins - net once, the planned rows (no half layout)",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"other\"} retry",
+      "detail": "",
+      "name": "afterwards the same apply answers the receipt (replayed); retry has nothing left",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"other\"} retry",
+      "detail": "",
+      "name": "reopen: the same single transaction; the receipt answers",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"other\"} crash",
+      "detail": "",
+      "name": "setup: the mixed plan issued",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"other\"} crash",
+      "detail": "",
+      "name": "setup: the commit fails (HALTED)",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"other\"} crash",
+      "detail": "",
+      "name": "reopen after the crash: no transaction (old log, coins and rows), the nonce unknown, I empty",
+      "ok": true
+    },
+    {
+      "case": "C03 {\"rename\":\"other\"} crash",
+      "detail": "",
+      "name": "the plan confirmed again: one transaction with a new nonce, one settlement",
+      "ok": true
+    },
+    {
+      "case": "C03 rename done",
+      "detail": "",
+      "name": "setup: the mixed plan issued",
+      "ok": true
+    },
+    {
+      "case": "C03 rename done",
+      "detail": "",
+      "name": "rename reports an error but this candidate is under the final name: committed, the receipt, nothing frozen",
+      "ok": true
+    },
+    {
+      "case": "C03 COINS_SHORT keeps I",
+      "detail": "",
+      "name": "setup: buying one C1 costs something",
+      "ok": true
+    },
+    {
+      "case": "C03 COINS_SHORT keeps I",
+      "detail": "",
+      "name": "setup: the preview shows the funding short (not an issue, not in the key)",
+      "ok": true
+    },
+    {
+      "case": "C03 COINS_SHORT keeps I",
+      "detail": "",
+      "name": "the player may still confirm it",
+      "ok": true
+    },
+    {
+      "case": "C03 COINS_SHORT keeps I",
+      "detail": "",
+      "name": "apply: COINS_SHORT; I kept, READY, nothing written",
+      "ok": true
+    },
+    {
+      "case": "C03 COINS_SHORT keeps I",
+      "detail": "",
+      "name": "after 2 online ticks of income the same confirmation applies: one transaction, I empty",
+      "ok": true
+    },
+    {
+      "case": "C03 new round",
+      "detail": "",
+      "name": "a new round in READY: committed, I cleared; the old confirmation is unknown",
+      "ok": true
+    },
+    {
+      "case": "C03 new round",
+      "detail": "",
+      "name": "a new round whose save fails: HALTED, memory the round before, I kept until a commit",
+      "ok": true
+    },
+    {
+      "case": "C03 new round",
+      "detail": "",
+      "name": "retry commits the new round: I cleared; the old confirmation is unknown, not applied on the new round",
+      "ok": true
+    },
+    {
+      "case": "C03 takeover",
+      "detail": "",
+      "name": "setup: the second window READ_ONLY with a lock conflict, I empty",
+      "ok": true
+    },
+    {
+      "case": "C03 takeover",
+      "detail": "",
+      "name": "after the takeover the second window writes; the first window's confirmation is not in its I (unknown)",
+      "ok": true
+    },
+    {
+      "case": "C03 takeover",
+      "detail": "",
+      "name": "the first window's apply: its lock is gone, SAVE_FAILED, HALTED, nothing on disk",
+      "ok": true
+    },
+    {
+      "case": "C03 takeover",
+      "detail": "",
+      "name": "the new writer confirms the plan itself: one transaction with its own nonce",
+      "ok": true
+    },
+    {
+      "case": "C03 takeover",
+      "detail": "",
+      "name": "the first window's retry still fails (no lock); the disk keeps one transaction",
+      "ok": true
+    },
+    {
+      "case": "C03 takeover",
+      "detail": "",
+      "name": "reopen: one transaction; the first window's nonce unknown",
+      "ok": true
+    },
+    {
+      "case": "C04 two channels",
+      "detail": "",
+      "name": "setup: research T1-01",
+      "ok": true
+    },
+    {
+      "case": "C04 two channels",
+      "detail": "",
+      "name": "setup: research T1-02",
+      "ok": true
+    },
+    {
+      "case": "C04 two channels",
+      "detail": "",
+      "name": "setup: research T2-00",
+      "ok": true
+    },
+    {
+      "case": "C04 two channels",
+      "detail": "",
+      "name": "setup: research T2-01",
+      "ok": true
+    },
+    {
+      "case": "C04 two channels",
+      "detail": "",
+      "name": "setup: F01 auto maintenance on",
+      "ok": true
+    },
+    {
+      "case": "C04 two channels",
+      "detail": "",
+      "name": "setup: both online on the same world",
+      "ok": true
+    },
+    {
+      "case": "C04 two channels",
+      "detail": "",
+      "name": "channel A: 50 rounds of quote / issue / conflict / unknown / reconfirm / cancel, all answered as expected, none applied",
+      "ok": true
+    },
+    {
+      "case": "C04 two channels",
+      "detail": "",
+      "name": "both channels after 50 ticks: same world (hash), empty logs, same seq and high-water, same generation files byte for byte",
+      "ok": true
+    },
+    {
+      "case": "C04 two channels",
+      "detail": "",
+      "name": "the run crossed periodic saves and automatic maintenance on both sides alike",
+      "ok": true
+    },
+    {
+      "case": "C04 two channels",
+      "detail": "",
+      "name": "after both exits: the generation files still equal",
+      "ok": true
+    },
+    {
+      "case": "S8 new round keeps blueprints",
+      "detail": "",
+      "name": "setup: three blueprints saved, one deleted; no world generation written, A03 not pending",
+      "ok": true
+    },
+    {
+      "case": "S8 new round keeps blueprints",
+      "detail": "",
+      "name": "a transaction that really moves / rotates rows: committed, A03 pending, no achievement awarded (FT-06, L-10)",
+      "ok": true
+    },
+    {
+      "case": "S8 new round keeps blueprints",
+      "detail": "",
+      "name": "before the new round: 3 blueprint files (2 saves, 1 delete mark), list 3 IDs / 2 used, both loads ok, L one entry",
+      "ok": true
+    },
+    {
+      "case": "S8 new round keeps blueprints",
+      "detail": "",
+      "name": "a confirmation issued before the new round is held in I",
+      "ok": true
+    },
+    {
+      "case": "S8 new round keeps blueprints",
+      "detail": "",
+      "name": "new round committed: round + 1, no device, I empty, the confirmation issued before it unknown",
+      "ok": true
+    },
+    {
+      "case": "S8 new round keeps blueprints",
+      "detail": "",
+      "name": "blueprint files byte for byte as before (saves and the delete mark); list and loads unchanged; the deleted one stays deleted",
+      "ok": true
+    },
+    {
+      "case": "S8 new round keeps blueprints",
+      "detail": "got [] want [{ \"v\": \"layout-txn-1\", \"nonce\": \"00000000000000000000000000000048\", \"field\": \"F01\", \"quote_key\": \"7a9b1318c4e14f07d473ff6d83ba48964fc80ed33010c6dca62832dbb07a44d9\", \"t\": 0, \"result\": { \"ok\": true, \"net_C\": \"86\", \"sold\": [8], \"moved\": [1, 2, 7], \"bought\": [9, 10] } }]",
+      "name": "the layout log (receipt window) is kept",
+      "ok": false
+    },
+    {
+      "case": "S8 new round keeps blueprints",
+      "detail": "",
+      "name": "per-field achievement counters as they were, no award (FT-02 §10.6 does not reset them; their use is FT-06's, L-10)",
+      "ok": true
+    },
+    {
+      "case": "S8 new round keeps blueprints",
+      "detail": "got [false, false, false, true, true, []] want [true, true, true, true, true, []]",
+      "name": "the old nonce on the new round: its original receipt as a replay; nothing applied or written, still no device",
+      "ok": false
+    },
+    {
+      "case": "S8 new round by retry keeps blueprints",
+      "detail": "",
+      "name": "a new round whose save fails: HALTED, the round before, blueprint files untouched",
+      "ok": true
+    },
+    {
+      "case": "S8 new round by retry keeps blueprints",
+      "detail": "got [true, 3, {  }, [\"NONCE_UNKNOWN\"], true, true, true, []] want [true, 3, {  }, [\"NONCE_UNKNOWN\"], true, true, true, [{ \"v\": \"layout-txn-1\", \"nonce\": \"00000000000000000000000000000048\", \"field\": \"F01\", \"quote_key\": \"7a9b1318c4e14f07d473ff6d83ba48964fc80ed33010c6dca62832dbb07a44d9\", \"t\": 0, \"result\": { \"ok\": true, \"net_C\": \"86\", \"sold\": [8], \"moved\": [1, 2, 7], \"bought\": [9, 10] } }]]",
+      "name": "retry commits it: round + 2, I empty, the old confirmation unknown; blueprint files, list and loads unchanged; L kept",
+      "ok": false
+    },
+    {
+      "case": "S8 A03 pending only",
+      "detail": "",
+      "name": "saving a moving layout as a blueprint only: no world change or generation, A03 not pending",
+      "ok": true
+    },
+    {
+      "case": "S8 A03 pending only",
+      "detail": "",
+      "name": "on the new round a buy-only layout: committed, nothing moved, A03 not pending",
+      "ok": true
+    },
+    {
+      "case": "S8 A03 pending only",
+      "detail": "",
+      "name": "rotating that device in place: A03 pending, the receipt lists it as moved; still no award",
+      "ok": true
+    }
+  ]
+}

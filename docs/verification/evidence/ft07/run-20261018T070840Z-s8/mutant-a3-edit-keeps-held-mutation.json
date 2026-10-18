@@ -1,0 +1,11 @@
+{
+  "mutant": "a3-edit-keeps-held",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "454d7a02dc08fb4fcca465c52eaa1badb3825ffe629830d1d66636b7baface77",
+  "mutant_copy": "drivers/mutants/layout_dialog-a3-edit-keeps-held.gd",
+  "mutant_sha256": "7390dc8d59434278f5d2c7aec90fff5f892d8cb36c135f205039d950c82cc826",
+  "old": "func _edited() -> void:\n\tif not held.is_empty():\n",
+  "new": "func _edited() -> void:\n\tif false:\n"
+}

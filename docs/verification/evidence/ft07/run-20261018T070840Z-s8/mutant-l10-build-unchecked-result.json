@@ -1,0 +1,24 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "mode": "mutant",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 469,
+  "failures": 5,
+  "failed": [
+    "D02 placing on an occupied cell is refused in the draft",
+    "D02 click selects the new draft C1 (slot 9)",
+    "D02 Delete removes it from the draft",
+    "D02 load over unsaved edits asks first",
+    "D02 Esc closes the confirmation only, draft kept"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 8.459
+}

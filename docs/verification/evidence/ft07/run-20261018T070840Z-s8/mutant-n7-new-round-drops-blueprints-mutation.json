@@ -1,0 +1,11 @@
+{
+  "mutant": "n7-new-round-drops-blueprints",
+  "file": "src/formal/session/session.gd",
+  "runner": "ft07s",
+  "base_copy": "drivers/under-test-v1/session.gd",
+  "base_sha256": "fc3978969589115ea0e0cceadecc8c9a6da7f0e2c6b200ec20a7f1174efd951b",
+  "mutant_copy": "drivers/mutants/session-n7-new-round-drops-blueprints.gd",
+  "mutant_sha256": "3ffde893c34ab200ef68bb341992d9f63184a9c4d6f3e6045765851a8eba9b36",
+  "old": "\tlayout_issued = {}\n\tif state != \"readonly\":\n\t\t_resume(\"新一轮",
+  "new": "\tlayout_issued = {}\n\tvar bpd: String = store.root.path_join(\"blueprints/F01\")\n\tif DirAccess.dir_exists_absolute(bpd):\n\t\tfor f in DirAccess.get_files_at(bpd):\n\t\t\tDirAccess.remove_absolute(bpd.path_join(f))\n\tif state != \"readonly\":\n\t\t_resume(\"新一轮"
+}

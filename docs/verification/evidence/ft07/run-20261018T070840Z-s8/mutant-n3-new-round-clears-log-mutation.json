@@ -1,0 +1,11 @@
+{
+  "mutant": "n3-new-round-clears-log",
+  "file": "src/formal/model/commands.gd",
+  "runner": "ft07s",
+  "base_copy": "drivers/under-test-v1/commands.gd",
+  "base_sha256": "bdc47f86fc476c999985fedaec6800f6e68c9be730ed6e18fc27693e5cd50238",
+  "mutant_copy": "drivers/mutants/commands-n3-new-round-clears-log.gd",
+  "mutant_sha256": "b26379eace6a7e24d97aeaf04e724e8da85d50a6a5ed8288e263112cfa640ad5",
+  "old": "\tc[\"catchup\"] = null\n\tc[\"wall_consumed_ms\"] = maxi(now_ms",
+  "new": "\tc[\"catchup\"] = null\n\tc[\"layout_txn_log\"] = []\n\tc[\"wall_consumed_ms\"] = maxi(now_ms"
+}

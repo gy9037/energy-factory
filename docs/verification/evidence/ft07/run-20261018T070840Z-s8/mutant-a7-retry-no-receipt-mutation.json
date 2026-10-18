@@ -1,0 +1,11 @@
+{
+  "mutant": "a7-retry-no-receipt",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "454d7a02dc08fb4fcca465c52eaa1badb3825ffe629830d1d66636b7baface77",
+  "mutant_copy": "drivers/mutants/layout_dialog-a7-retry-no-receipt.gd",
+  "mutant_sha256": "4d5a5c8c9f0b00e985c9f4e0f5fd3c0a7f4849e8eac09442ec8b798cceba93af",
+  "old": "\tapply_msg.text = \"重试成功：布局交易已应用并保存；回执见差额表上方\"\n\tresult_lines = PackedStringArray([_receipt_text(e)])\n",
+  "new": "\tapply_msg.text = \"重试成功：布局交易已应用并保存；回执见差额表上方\"\n\tresult_lines = PackedStringArray()\n"
+}

@@ -29,6 +29,8 @@ const ROT_MARK := ["↑", "→", "↓", "←"]
 const REPAIR_HINT := "散热连接会变化；维修时间不缩短"
 const STATUS_TEXT := {"ok": "正常", "normal_expired": "寿命耗尽", "heat_broken": "热损坏"}
 const REPAIR_TEXT := {"normal": "普通维修", "thermal": "热修"}
+## FT-07 S8 (§6.2 成功新轮): what a committed new round kept, and that a blueprint is not applied by it.
+const NEW_ROUND_KEPT := "；已保留科技、科研点、成就和图纸（图纸可在布局视图载入，应用时按本轮报价）"
 const OVERHEAT_WARN := "⚠ 超温（高于 100 H）：继续发电，但每秒另扣 10 寿命秒；暂停发电后残热仍超温也照扣；只有相邻散热设施能降温"
 const NO_COOLER_WARN := "⚠ 没有相邻散热设施：运行时热量只升不降，超过 100 H 后每秒另扣 10 寿命秒，寿命耗尽时变为热损坏（热修更贵，修后暂停）"
 
@@ -874,7 +876,7 @@ func _on_retry() -> void:
 	var r: Dictionary = session.retry()
 	if r["ok"]:
 		if nr:
-			notice = "新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [session.world["round_index"], session.last_saved_seq]
+			notice = "新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [session.world["round_index"], session.last_saved_seq] + NEW_ROUND_KEPT
 		else:
 			notice = "重试成功，已保存（第 %d 代）" % session.last_saved_seq
 	else:
@@ -1061,7 +1063,7 @@ func _on_confirm(tag: String) -> void:
 			var r: Dictionary = session.new_round()
 			if r["ok"]:
 				h_select(0)
-				notice = "新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [session.world["round_index"], session.last_saved_seq]
+				notice = "新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [session.world["round_index"], session.last_saved_seq] + NEW_ROUND_KEPT
 			else:
 				notice = "未开始新一轮，仍在本轮：%s" % Reasons.join(cat, r["reasons"])
 			_refresh()

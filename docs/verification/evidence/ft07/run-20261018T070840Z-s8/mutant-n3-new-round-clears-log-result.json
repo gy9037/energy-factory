@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "mode": "mutant",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 280,
+  "failures": 4,
+  "failed": [
+    "C02 BANKRUPT new round from BANKRUPT: READY, the log kept, the receipt still answers",
+    "S8 new round keeps blueprints the layout log (receipt window) is kept",
+    "S8 new round keeps blueprints the old nonce on the new round: its original receipt as a replay; nothing applied or written, still no device",
+    "S8 new round by retry keeps blueprints retry commits it: round + 2, I empty, the old confirmation unknown; blueprint files, list and loads unchanged; L kept"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 2.592
+}

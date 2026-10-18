@@ -1,0 +1,11 @@
+{
+  "mutant": "n6-a03-awarded",
+  "file": "src/formal/model/layout.gd",
+  "runner": "ft07s",
+  "base_copy": "drivers/under-test-v1/layout.gd",
+  "base_sha256": "f1873d941c7b375a17be99c9936bfc0a354e6bed031d031718ab3737d0c18218",
+  "mutant_copy": "drivers/mutants/layout-n6-a03-awarded.gd",
+  "mutant_sha256": "666bb2964ace39bbe2091a1ac86bf56977f15abc3d792658a2833d8ff341c060",
+  "old": "\t\tfr[\"ach\"][\"a03_pending\"] = true\n",
+  "new": "\t\tfr[\"ach\"][\"a03_pending\"] = true\n\t\tc[\"achievements\"][\"A03\"] = true\n"
+}

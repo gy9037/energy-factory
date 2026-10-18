@@ -1,0 +1,11 @@
+{
+  "mutant": "a6-no-next-step",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "454d7a02dc08fb4fcca465c52eaa1badb3825ffe629830d1d66636b7baface77",
+  "mutant_copy": "drivers/mutants/layout_dialog-a6-no-next-step.gd",
+  "mutant_sha256": "73a6f4f2cb0b3a5df0528163885e5ea7964c308719344e8d7dfe82bc069188b2",
+  "old": "\t\treturn NEXT_STEP.get(s.state, s.message)\n",
+  "new": "\t\treturn \"当前不能应用\"\n"
+}

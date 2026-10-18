@@ -1,0 +1,11 @@
+{
+  "mutant": "n4-new-round-resets-ach",
+  "file": "src/formal/model/commands.gd",
+  "runner": "ft07s",
+  "base_copy": "drivers/under-test-v1/commands.gd",
+  "base_sha256": "bdc47f86fc476c999985fedaec6800f6e68c9be730ed6e18fc27693e5cd50238",
+  "mutant_copy": "drivers/mutants/commands-n4-new-round-resets-ach.gd",
+  "mutant_sha256": "cdeaeb9ee77aa6e1b6cb3f8fe27ab8b29b96822f3e751d99c28ff11a2a0a3a6e",
+  "old": "\t\tf[\"auto_maint\"] = false\n\t\tf[\"field_rev\"] += 1\n",
+  "new": "\t\tf[\"auto_maint\"] = false\n\t\tf[\"field_rev\"] += 1\n\t\tf[\"ach\"] = {\"a03_pending\": false, \"a04_streak\": 0, \"a05_streak\": 0}\n"
+}

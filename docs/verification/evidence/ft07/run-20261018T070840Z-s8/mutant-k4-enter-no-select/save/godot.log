@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL E02 Enter on C3 (any cell of G1) selects #1 :: 0
+FAIL E02 Enter on C4 (any cell of G1) selects #1 :: 0
+FAIL E02 Enter on C5 (any cell of G1) selects #1 :: 0
+FAIL E02 M on the selection: KEY_MOVE :: got=IDLE want=KEY_MOVE
+FAIL E02 arrow moves the anchor and the cursor rides along :: (0, 0) (2, 4)
+FAIL E02 Enter commits the key move :: (2, 2) (2, 4) | 
+FAIL E02 key move preview: anchor E4 r1, cursor rides to E5 :: (0, 0) r0 (4, 4)
+FAIL E02 Esc: no move, cursor back where it was :: IDLE (4, 4) | 
+FAIL E02 key move anchor stays on the field; its footprint is kept on screen :: (0, 0) org=(-716, -122)
+FAIL E02 draft view: Enter selects the draft machine under the cursor :: 0
+FT07_UI checks=469 failures=10 elapsed_ms=7744

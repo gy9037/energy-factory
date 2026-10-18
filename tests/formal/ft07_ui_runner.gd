@@ -1,5 +1,5 @@
 extends SceneTree
-## FT-07 S5–S7 headless UI runner (kickoff checklist §6.2 D01–D05, E01/E02, §3.1, §7.1, §8): the layout modal
+## FT-07 S5–S8 headless UI runner (kickoff checklist §6.2 D01–D05, E01/E02, §3.1, §7.1, §8): the layout modal
 ## over the real formal main scene. D01: full-window modal, independent draft, the world keeps running,
 ## and a save fault (t unchanged), RECOVERING, READ_ONLY (second window) and BANKRUPT reach the modal
 ## at once, stop editing and close apply with the next step. D02: draft drag / R / build / remove,
@@ -21,7 +21,10 @@ extends SceneTree
 ## restored); a mouse press hides it; Tab / Shift-Tab only move focus and stay inside the layout modal
 ## and a confirm (whose arrows never reach the map). D05 (fit): 1280x720 /
 ## 1920x1080 x UI 100/125/150 % x map zoom 75/100/125/150 (all 24 combinations, none sampled) with the
-## longest texts (risks, apply confirmation, HALTED with a pending transaction).
+## longest texts (risks, apply confirmation, HALTED with a pending transaction). S8 (§6.2 成功新轮): after
+## an applied move and a saved blueprint, the end-of-round confirm lists what is kept (blueprints too);
+## the new round keeps the blueprint files and L and says so; the reopened modal starts from the new
+## round's layout with no old receipt or confirmation, lists the blueprint, and loading it applies nothing.
 ## Run: HOME=/tmp/godot-home Godot --headless --path <worktree> --script tests/formal/ft07_ui_runner.gd \
 ##        ++ --scratch=<abs dir outside default user dirs> --out=<abs json path>
 ## Writes only below --scratch (verification dirs) and to --out. Exit code 0 only if every check
@@ -98,11 +101,12 @@ func _main(out: String) -> void:
 	await d04()
 	await e01()
 	await e02()
+	await s8_new_round()
 	await fit()
 	await unmount()
 	# A script error aborts its phase without a failed check; every phase must reach its end.
 	cur = "runner"
-	eq("every phase ran to its end", done, ["D01", "D01 READ_ONLY", "D01 BANKRUPT", "D02", "D03", "D03 COINS_SHORT", "D04", "E01", "E02", "D05 fit"])
+	eq("every phase ran to its end", done, ["D01", "D01 READ_ONLY", "D01 BANKRUPT", "D02", "D03", "D03 COINS_SHORT", "D04", "E01", "E02", "S8 NEW ROUND", "D05 fit"])
 	_finish(out, t0)
 
 
@@ -560,6 +564,7 @@ func d01_bankrupt() -> void:
 	await frames(2)
 	var d = dlg()
 	ok("BANKRUPT: modal opens, status says bankrupt and frozen", d.visible and d.status_label.text.begins_with("已破产") and not d.retry_btn.visible, d.status_label.text)
+	ok("BANKRUPT: status says the saved blueprints are kept by the new round (S8)", d.status_label.text.contains("关闭视图后可确认开始新一轮（已存图纸保留）"), d.status_label.text)
 	eq("BANKRUPT: draft initial value = current layout", rows(d.items), BOOT_ROWS)
 	await locked_checks("BANKRUPT", dir)
 	eq("BANKRUPT: nothing written", [world_files(dir), bp_files(dir)], [gens, []])
@@ -1326,6 +1331,70 @@ func e02_tab(s1: String) -> void:
 	tap(KEY_ESCAPE)
 	await process_frame
 	ok("Esc closes the confirm and the map gets focus back", not m.confirm.visible and v.has_focus() and snap() == s1, str(sv.gui_get_focus_owner()))
+
+
+# ---------------------------------------------------------------- S8 new round
+
+
+func s8_new_round() -> void:
+	cur = "S8 NEW ROUND"
+	var dir := layout_save("s8-new-round")
+	await mount(dir, WINDOWS[0], 100)
+	if not ok("layout save ready", m.session.state == "ready", m.session.message):
+		return
+	var d = dlg()
+	m.layout_btn.pressed.emit()
+	await frames(2)
+	await draft_drag(Vector2i(2, 2), Vector2i(2, 6))
+	ok("setup: G1 moved to C7 in the draft", rows(d.items).has("G1@2,6,0"), str(rows(d.items)))
+	d.name_edit.text = "S8 图纸"
+	d.save_btn.pressed.emit()
+	var bid: String = d.bp_id if d.bp_id != null else ""
+	var saved: Array = rows(d.bp.read("F01", bid)["items"]) if bid != "" else []
+	ok("setup: blueprint saved", d.bp_msg.text.begins_with("图纸已保存：“S8 图纸”") and bid != "", d.bp_msg.text)
+	d.apply_btn.pressed.emit()
+	d.ask.ok_btn.pressed.emit()
+	await process_frame
+	ok("setup: the move applied (one transaction), A03 pending, no achievement awarded",
+		log_size() == 1 and World.field_rec(m.session.world, "F01")["ach"]["a03_pending"] and m.session.world["achievements"].is_empty()
+		and d.apply_msg.text.begins_with("已应用到游戏并保存"), d.apply_msg.text)
+	d.close_btn.pressed.emit()
+	await process_frame
+	var files := bp_files(dir)
+	var log0: Array = m.session.world["layout_txn_log"].duplicate(true)
+	var r0: int = m.session.world["round_index"]
+	m._open_confirm({"tag": "new_round"})
+	await process_frame
+	ok("end-of-round confirm: what is cleared, what is kept (blueprints included), not undoable",
+		m.confirm.visible and m.confirm.info.text.contains("保留：科技（已研究") and m.confirm.info.text.contains("成就、图纸")
+		and m.confirm.info.text.contains("此操作不可撤销"), m.confirm.info.text)
+	m.confirm.ok_btn.pressed.emit()
+	await frames(2)
+	ok("new round committed; the notice says what was kept and that a blueprint is loaded and applied separately",
+		m.session.world["round_index"] == r0 + 1 and m.notice.begins_with("新一轮已开始（第 %d 轮）" % (r0 + 1))
+		and m.notice.ends_with(FormalMain.NEW_ROUND_KEPT), m.notice)
+	eq("blueprint files, the layout log (receipt window) and I after the new round",
+		[bp_files(dir), m.session.world["layout_txn_log"], m.session.layout_issued], [files, log0, {}])
+	var base := snap()
+	var gens := world_files(dir)
+	m.layout_btn.pressed.emit()
+	await frames(2)
+	ok("reopened modal: draft = the new round's layout; no old receipt, result or confirmation shown",
+		d.visible and rows(d.items) == world_rows() and not d.dirty and d.notice == "草稿已按当前场地布局初始化（预览，未应用）"
+		and d.result_lines.is_empty() and d.apply_msg.text == "" and d.held.is_empty() and not d.diff.text.contains("回执"),
+		"%s | %s" % [str(rows(d.items)), d.diff.text.get_slice("\n", 0)])
+	ok("the blueprint is still listed", d.bp_list.item_count == 1, str(d.bp_list.item_count))
+	if d.bp_list.item_count > 0:  # an empty list fails the check above without an engine index error
+		d.bp_list.select(0)
+		d.bp_list.item_selected.emit(0)
+	d.load_btn.pressed.emit()
+	await process_frame
+	ok("loading it fills the draft only (not applied)", rows(d.items) == saved and d.bp_msg.text.begins_with("已载入图纸“S8 图纸”")
+		and d.bp_msg.text.contains("未应用"), d.bp_msg.text)
+	eq("the modal and the load wrote nothing to the world", [snap(), world_files(dir), log_size()], [base, gens, 1])
+	d.close_btn.pressed.emit()
+	await process_frame
+	done.append(cur)
 
 
 # ---------------------------------------------------------------- D05 fit

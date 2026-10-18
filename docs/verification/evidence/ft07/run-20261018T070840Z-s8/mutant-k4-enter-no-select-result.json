@@ -1,0 +1,29 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "mode": "mutant",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 469,
+  "failures": 10,
+  "failed": [
+    "E02 Enter on C3 (any cell of G1) selects #1",
+    "E02 Enter on C4 (any cell of G1) selects #1",
+    "E02 Enter on C5 (any cell of G1) selects #1",
+    "E02 M on the selection: KEY_MOVE",
+    "E02 arrow moves the anchor and the cursor rides along",
+    "E02 Enter commits the key move",
+    "E02 key move preview: anchor E4 r1, cursor rides to E5",
+    "E02 Esc: no move, cursor back where it was",
+    "E02 key move anchor stays on the field; its footprint is kept on screen",
+    "E02 draft view: Enter selects the draft machine under the cursor"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 8.843
+}

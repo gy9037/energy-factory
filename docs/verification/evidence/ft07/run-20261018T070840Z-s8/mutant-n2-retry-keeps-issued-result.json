@@ -1,0 +1,21 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "mode": "mutant",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 280,
+  "failures": 2,
+  "failed": [
+    "C03 new round retry commits the new round: I cleared; the old confirmation is unknown, not applied on the new round",
+    "S8 new round by retry keeps blueprints retry commits it: round + 2, I empty, the old confirmation unknown; blueprint files, list and loads unchanged; L kept"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 2.677
+}

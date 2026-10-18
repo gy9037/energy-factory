@@ -1,0 +1,695 @@
+extends RefCounted
+## Session: the only path from player intent and elapsed time to the world (FT-02 §7, §9.5, §10;
+## K-11, K-15..K-17, U-06, U-13). Commands, online ticks and catch-up batches all run on a candidate
+## copy; online and offline use the same OperatingStep (core Tick + FT05 recovery). A candidate that must be saved is committed as a
+## new generation and only then published to memory. A failed commit enters HALTED: memory keeps the
+## state before the candidate, every command is refused and the candidate is kept fixed for retry().
+## States (FT-02 §10.3): boot | error | blocked | readonly | recovering | ready (= ONLINE) | bankrupt
+## | halted. Manual repair / cancel / generator switch and the manual new round (§10.6) are here;
+## auto-maintenance, first aid and bankruptcy detection are FT-05 (not here).
+## Layout transactions (FT-07 checklist v0.2 §6, §7.2 I/L, §8): layout_quote / layout_issue_nonce /
+## layout_drop_nonce / layout_apply; the receipts are the trusted layout_txn_log (L) of the published world.
+
+signal changed
+
+const Catalog = preload("res://src/formal/content/catalog.gd")
+const SaveRoot = preload("res://src/formal/save/save_root.gd")
+const WorldStore = preload("res://src/formal/save/world_store.gd")
+const World = preload("res://src/formal/model/world.gd")
+const Commands = preload("res://src/formal/model/commands.gd")
+const Econ = preload("res://src/formal/model/econ.gd")
+const Tick = preload("res://src/formal/model/tick.gd")
+const OperatingStep = preload("res://src/formal/model/operating_step.gd")
+const Tech = preload("res://src/formal/model/tech.gd")
+const Dec = preload("res://src/formal/model/dec.gd")
+const Layout = preload("res://src/formal/model/layout.gd")
+
+const BATCH := 3600
+## §8: random draws per issued nonce before NONCE_GENERATION_FAILED.
+const NONCE_TRIES := 16
+const SAVE_EVERY := 15
+const TICK_US := 1000000
+## Recovery triggers (FT-02 §10.3; thresholds are U-15 candidates for FT-11).
+const LONG_FRAME_US := 5000000
+const SKEW_MS := 2000
+
+var state := "boot"
+var message := ""
+var notes: Array = []
+var cat = null
+var eco = null
+var store = null
+var root := ""
+var root_mode := ""
+## Memory: the published world, the only source for the UI (FT-02 §10.4).
+var world: Dictionary = {}
+## Candidate frozen by a failed commit (HALTED); retry() commits exactly this payload again.
+var pending: Dictionary = {}
+## true when the frozen candidate is a new round: retry() rebuilds it with the retry-time now.
+var pending_new_round := false
+var last_saved_seq := 0
+## t of the checkpoint (highest committed generation). Online, memory leads it by at most 14 ticks.
+var ckpt_t := 0
+## true when another writer holds the lock (readonly, or new-save blocked); takeover() applies.
+var lock_conflict := false
+## Clocks (FT-02 §10.1): wall in ms since the Unix epoch, monotonic in µs. Tests replace both.
+var wall_clock: Callable = func(): return WorldStore._now_ms()
+var mono_clock: Callable = func(): return Time.get_ticks_usec()
+## Real-time budget of catch-up work per frame(); a batch may span frames (memory changes only at
+## its commit). At least one tick runs per frame.
+var budget_us := 8000
+## Set by the main scene on platform resume / focus-in (FT-02 §10.3 trigger 1).
+var resume_hint := false
+## true after a catch-up job finished with a report the UI has not shown yet.
+var report_new := false
+## Presentation only; never saved or used by Tick. A step is exposed only with its published world.
+var last_step: Dictionary = {}
+var _saving_step: Dictionary = {}
+var _batch_step: Dictionary = {}
+## Completed, committed jobs from one recovery episode. Keep all jobs until ONLINE, so a short
+## tail job cannot replace the long recovery result. This does not change persisted last_report.
+var _recovery_reports: Array = []
+var _completed_recoveries: Array = []
+var _mono_last := 0
+var _wall_last := 0
+var _acc_us := 0
+## Running catch-up batch: a private copy of memory being stepped ({} when none) and its sums.
+var _batch: Dictionary = {}
+var _batch_stop := 0
+var _batch_rep := {}
+var operating = OperatingStep.new()
+## I (§7.2): at most one issued, not yet ended layout confirmation, nonce -> {field, quote_key,
+## intent_hash, intent}; intent is the session's own deep copy of the normalised intent.
+var layout_issued: Dictionary = {}
+## The layout transaction frozen with `pending` by a failed save (HALTED): {nonce, field, quote_key,
+## receipt}; {} otherwise. Cleared when that candidate is committed or a world is loaded again.
+var layout_pending: Dictionary = {}
+## true once this start() holds a world that was loaded and validated, or committed: only then is its
+## layout_txn_log a trusted L for receipts (§6.1 row 0).
+var _trusted := false
+## 16 random bytes per call (§8). Tests replace it; never a timestamp fallback.
+var nonce_bytes: Callable = func(): return Crypto.new().generate_random_bytes(16)
+
+
+func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -> void:
+	operating = OperatingStep.new()
+	pending = {}
+	pending_new_round = false
+	layout_issued = {}
+	layout_pending = {}
+	_trusted = false
+	_batch = {}
+	resume_hint = false
+	report_new = false
+	last_step = {}
+	_saving_step = {}
+	_batch_step = {}
+	_recovery_reports = []
+	_completed_recoveries = []
+	var lr: Dictionary = Catalog.load_dir(content_dir)
+	if not lr["ok"]:
+		# Fail closed before the save root is even resolved.
+		_to("error", "内容校验失败：%s：%s" % [lr["error_file"], lr["error"]])
+		return
+	var er: Dictionary = Econ.load_dir(content_dir)
+	if not er["ok"]:
+		_to("error", "内容校验失败：" + er["error"].replace("|", "："))
+		return
+	cat = lr["catalog"]
+	eco = er["eco"]
+	var rr := SaveRoot.resolve(args)
+	if not rr["ok"]:
+		_to("error", "存档目录无效：" + rr["error"])
+		return
+	root = rr["root"]
+	root_mode = rr["mode"]
+	store = WorldStore.new(cat, root)
+	var o: Dictionary = store.open()
+	notes = o["notes"]
+	lock_conflict = not store.locked and store.ro_reason == ""
+	match o["status"]:
+		"new":
+			if o["readonly"]:
+				_to("blocked", "无法创建新档：" + store.ro_reason if store.ro_reason != "" \
+					else "存档目录被另一个窗口占用，无法创建新档")
+				return
+			var w := World.new_world(cat, wall_clock.call())
+			var c: Dictionary = store.commit(w)
+			if not c["ok"]:
+				if store.ro_reason != "":
+					_to("blocked", "无法创建新档：" + store.ro_reason)
+					return
+				pending = w
+				_to("halted", "保存故障：" + c["error"])
+				return
+			_published(c)
+			_resume("新档已创建")
+		"loaded", "recovered":
+			world = o["world"]
+			_trusted = true
+			last_saved_seq = world["seq"]
+			ckpt_t = world["t"]
+			if o["readonly"]:
+				_to("readonly", "只读：" + store.ro_reason if store.ro_reason != "" \
+					else "只读：另一个窗口可能正在使用此存档")
+			else:
+				_resume("已从上一份存档恢复" if o["status"] == "recovered" else "已加载存档")
+		"blocked_future":
+			_to("blocked", "存档来自更新版本，原文件已保留")
+		"blocked_mismatch":
+			_to("blocked", "存档的规则或内容版本不符，原文件已保留")
+		_:
+			_to("blocked", "存档全部无效，原文件全部保留")
+
+
+## READ_ONLY and BANKRUPT end every uncommitted confirmation (§7.2); neither state has a pending save.
+func _to(s: String, msg: String) -> void:
+	state = s
+	message = msg
+	if s == "readonly" or s == "bankrupt":
+		layout_issued = {}
+		layout_pending = {}
+	changed.emit()
+
+
+static func _r(code: String, arg = null) -> Dictionary:
+	return {"code": code, "arg": arg}
+
+
+## Why a command is refused in the current (non-ONLINE) state.
+func _refusal() -> Dictionary:
+	match state:
+		"halted":
+			return _r("HALTED")
+		"recovering":
+			return _r("RECOVERING")
+		"bankrupt":
+			return _r("BANKRUPT")
+	return _r("READ_ONLY")
+
+
+## cmd: "build" [fid, kind, x, y, rot] | "move" [id, fx, fy, frot, tx, ty, trot]
+##    | "buy_expansion" [fid, eid] | "research" [node id] | "priority" [fid, "sale"|"research"]
+##    | "repair" [id, expect_status] | "cancel_repair" [id] | "gen_on" [id, bool].
+## Returns {ok, reasons}. The new round is new_round(), not a submit command.
+## Only ONLINE accepts commands (U-06: none while RECOVERING). A command runs on a copy of memory
+## (which may lead the checkpoint by unsaved online ticks) and is saved at once (U-13).
+func submit(cmd: String, a: Array) -> Dictionary:
+	if state != "ready":
+		return {"ok": false, "reasons": [_refusal()]}
+	var res: Dictionary
+	match cmd:
+		"build":
+			res = Commands.build(cat, world, a[0], a[1], a[2], a[3], a[4])
+		"move":
+			res = Commands.move(cat, world, a[0], a[1], a[2], a[3], a[4], a[5], a[6])
+		"buy_expansion":
+			res = Commands.buy_expansion(cat, world, a[0], a[1])
+		"research":
+			res = Tech.research(cat, world, a[0])
+		"priority":
+			res = Commands.set_priority(world, a[0], a[1])
+		"repair":
+			res = Commands.repair(cat, world, a[0], a[1])
+		"cancel_repair":
+			res = Commands.cancel_repair(cat, world, a[0])
+		"gen_on":
+			res = Commands.set_gen_on(cat, world, a[0], a[1])
+		"upgrade":
+			res = Commands.upgrade(cat, world, a[0], a[1])
+		"auto_maint", "paused":
+			res = Commands.field_switch(cat, world, a[0], cmd, a[1])
+		_:
+			return {"ok": false, "reasons": [_r("UNKNOWN_COMMAND", cmd)]}
+	if not res["ok"]:
+		return {"ok": false, "reasons": res["reasons"]}
+	var bad := World.validate(cat, res["world"])
+	if not bad.is_empty():
+		_fault("内部校验失败：" + str(bad[0]))
+		return {"ok": false, "reasons": [_r("INVARIANT", str(bad[0]))]}
+	var c := _save(res["world"])
+	if not c["ok"]:
+		return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}
+	if state == "ready":
+		_to("ready", "已保存（第 %d 代）" % c["seq"])
+	return {"ok": true, "reasons": []}
+
+
+## §8 read-only preview of items on field against the published world, in any state with a trusted
+## world. Nothing is kept or written; the quote is Layout.quote's (new containers, never the caller's).
+func layout_quote(field, items) -> Dictionary:
+	if not _trusted:
+		return Layout._rejected(field, [_r("NO_TRUSTED_WORLD")])
+	return Layout.quote(cat, eco, world, {"field": field, "items": items})
+
+
+## §8: the player confirmed the summary whose key was shown_qk. Only ONLINE, with no other open
+## confirmation (a pending save is HALTED, so it is refused by state). items are normalised again on the
+## published world; another key now is NEEDS_RECONFIRM with the new preview and nothing issued. Else a
+## fresh nonce enters I with the session's own deep copy of the normalised intent; the caller's arrays
+## are never kept. Returns {ok, reasons, nonce, quote}.
+func layout_issue_nonce(field, items, shown_qk) -> Dictionary:
+	if not _trusted:
+		return _issue_res([_r("NO_TRUSTED_WORLD")], null, null)
+	if not World.is_hex(shown_qk, 64):
+		return _issue_res([_r("BAD_QUOTE_KEY")], null, null)
+	if state != "ready":
+		return _issue_res([_refusal()], null, null)
+	if not layout_issued.is_empty():
+		return _issue_res([_r("CONFIRM_OPEN")], null, null)
+	var q := Layout.quote(cat, eco, world, {"field": field, "items": items})
+	if not q["ok"]:
+		return _issue_res(q["reasons"].duplicate(true), null, q)
+	if q["quote_key"] != shown_qk:
+		return _issue_res([_r("NEEDS_RECONFIRM")], null, q)
+	var n := _new_nonce()
+	if n == "":
+		return _issue_res([_r("NONCE_GENERATION_FAILED")], null, q)
+	layout_issued[n] = {"field": q["field"], "quote_key": q["quote_key"], "intent_hash": q["intent_hash"],
+		"intent": {"field": q["field"], "items": q["items"].duplicate(true)}}
+	return _issue_res([], n, q)
+
+
+static func _issue_res(reasons: Array, n, q) -> Dictionary:
+	return {"ok": reasons.is_empty(), "reasons": reasons, "nonce": n, "quote": q}
+
+
+## 16 bytes from nonce_bytes as 32 lowercase hex, drawn again while the value is in L (at most
+## NONCE_TRIES draws). "" when the source fails (not exactly 16 bytes) or every draw collides.
+func _new_nonce() -> String:
+	var used := {}
+	for e in world["layout_txn_log"]:
+		used[e["nonce"]] = true
+	for i in NONCE_TRIES:
+		var b = nonce_bytes.call()
+		if typeof(b) != TYPE_PACKED_BYTE_ARRAY or b.size() != 16:
+			return ""
+		var n: String = b.hex_encode()
+		if not used.has(n):
+			return n
+	return ""
+
+
+## §6.2 cancel / edit / close of an open confirmation: n leaves I (memory only, any state). The
+## transaction frozen by a failed save is not cancelled (PENDING_TXN); n not in I is NONCE_UNKNOWN.
+func layout_drop_nonce(n) -> Dictionary:
+	if not layout_pending.is_empty() and layout_pending["nonce"] == n:
+		return {"ok": false, "reasons": [_r("PENDING_TXN")]}
+	if not layout_issued.has(n):
+		return {"ok": false, "reasons": [_r("NONCE_UNKNOWN")]}
+	layout_issued.erase(n)
+	return {"ok": true, "reasons": []}
+
+
+## §6.1, in this fixed order:
+## 0 no trusted world: NO_TRUSTED_WORLD. 1 UNKNOWN_FIELD / BAD_NONCE / BAD_QUOTE_KEY (all listed).
+## 2 n in L: same field and key -> the original receipt with replayed = true, in any loaded state, nothing
+##   quoted, run or written; else NONCE_CONFLICT. 3 n in I issued for another field / key:
+##   NONCE_CONFLICT, I kept. 4 not ONLINE: the state refusal. 5 n in neither: NONCE_UNKNOWN.
+## 6–9 Layout.apply of the intent copy in I on the published world (a full tick boundary):
+##   NEEDS_RECONFIRM ends I (quote = the new preview); the other refusals keep I and the world (COINS_SHORT
+##   may pass later on the actual refunds); INVARIANT is a model fault. A valid candidate is committed
+##   like a command; a failed save freezes it with n and its receipt (HALTED, layout_pending) for
+##   retry(), and I stays until that commit or a new load.
+## Returns {ok, reasons, receipt, replayed, quote}; receipt is a copy, set only on success or replay.
+func layout_apply(field, n, qk) -> Dictionary:
+	if not _trusted:
+		return _txn([_r("NO_TRUSTED_WORLD")])
+	var bad: Array = []
+	if typeof(field) != TYPE_STRING or not cat.fields.has(field):
+		bad.append(_r("UNKNOWN_FIELD", field))
+	if not World.is_hex(n, 32):
+		bad.append(_r("BAD_NONCE"))
+	if not World.is_hex(qk, 64):
+		bad.append(_r("BAD_QUOTE_KEY"))
+	if not bad.is_empty():
+		return _txn(bad)
+	for e in world["layout_txn_log"]:
+		if e["nonce"] == n:
+			if e["field"] == field and e["quote_key"] == qk:
+				return {"ok": true, "reasons": [], "receipt": e.duplicate(true), "replayed": true, "quote": null}
+			return _txn([_r("NONCE_CONFLICT", n)])
+	var it = layout_issued.get(n)
+	if it != null and (it["field"] != field or it["quote_key"] != qk):
+		return _txn([_r("NONCE_CONFLICT", n)])
+	if state != "ready":
+		return _txn([_refusal()])
+	if it == null:
+		return _txn([_r("NONCE_UNKNOWN")])
+	var r := Layout.apply(cat, eco, world, it["intent"], n, qk)
+	if not r["ok"]:
+		var codes: Array = r["reasons"].map(func(x): return x["code"])
+		if "NEEDS_RECONFIRM" in codes:
+			layout_issued.erase(n)
+		elif "INVARIANT" in codes:
+			_fault("内部校验失败：" + str(r["reasons"][codes.find("INVARIANT")]["arg"]))
+		return _txn(r["reasons"], r["quote"])
+	layout_pending = {"nonce": n, "field": field, "quote_key": qk, "receipt": r["receipt"].duplicate(true)}
+	var c := _save(r["world"])
+	if not c["ok"]:
+		return _txn([_r("SAVE_FAILED", c["error"])], r["quote"])
+	if state == "ready":
+		_to("ready", "布局已应用，已保存（第 %d 代）" % c["seq"])
+	return {"ok": true, "reasons": [], "receipt": r["receipt"].duplicate(true), "replayed": false, "quote": r["quote"]}
+
+
+static func _txn(reasons: Array, q = null) -> Dictionary:
+	return {"ok": false, "reasons": reasons, "receipt": null, "replayed": false, "quote": q}
+
+
+## A model fault (invariant or tick assertion): nothing is published or saved, nothing to retry.
+func _fault(msg: String) -> void:
+	pending = {}
+	pending_new_round = false
+	layout_issued = {}
+	layout_pending = {}
+	_batch = {}
+	_saving_step = {}
+	_batch_step = {}
+	_to("halted", msg)
+
+
+## A committed world becomes memory. Every issued confirmation whose nonce is now in L has ended (§7.2),
+## and a frozen layout transaction is the candidate just committed.
+func _published(c: Dictionary) -> void:
+	pending = {}
+	pending_new_round = false
+	world = c["world"]
+	_trusted = true
+	layout_pending = {}
+	for e in world["layout_txn_log"]:
+		layout_issued.erase(e["nonce"])
+	last_saved_seq = c["seq"]
+	ckpt_t = world["t"]
+	last_step = _saving_step.duplicate(true) if _saving_step.get("t", -2) + 1 == world["t"] else {}
+	_saving_step = {}
+
+
+## Commits candidate w (FT-02 §9.5) and returns the store result. Success: w becomes memory and the
+## checkpoint; a store that turned read-only meanwhile (link found, seq bound) puts the session in
+## readonly. Failure: memory unchanged; a read-only store -> readonly with nothing to retry,
+## otherwise HALTED with w frozen as the pending candidate.
+## A committed w that closes the job memory was running is the last batch with its new last_report
+## (FT-02 §10.7): the notice is raised here, after the commit, so the first attempt and a retry() of
+## the same frozen payload raise it alike and once.
+func _save(w: Dictionary) -> Dictionary:
+	var c: Dictionary = store.commit(w)
+	if not c["ok"]:
+		if store.ro_reason != "":
+			pending = {}
+			_to("readonly", "只读：" + store.ro_reason)
+		else:
+			pending = w
+			pending_new_round = false
+			_to("halted", "保存故障：" + c["error"])
+		return c
+	if world.get("catchup") != null and w["catchup"] == null:
+		report_new = true
+		_recovery_reports.append(c["world"]["last_report"].duplicate(true))
+	_published(c)
+	if store.ro_reason != "":
+		_to("readonly", "已保存（第 %d 代）；只读：%s" % [c["seq"], store.ro_reason])
+	return c
+
+
+## Validated save of a tick/batch candidate. Returns true when committed and still writable.
+func _save_checked(w: Dictionary) -> bool:
+	var bad := World.validate(cat, w)
+	if not bad.is_empty():
+		_fault("内部校验失败：" + str(bad[0]))
+		return false
+	return _save(w)["ok"] and state != "readonly"
+
+
+## Retry the frozen candidate after a save fault: the same payload, only seq (and the envelope hash)
+## change (FT-02 §9.2, §10.4); no tick is run again. Then RECOVERING for the time since its anchor.
+## A pending new round is the one exception: it is built again from memory with the retry-time now
+## (FT-02 §10.6, IR-04).
+func retry() -> Dictionary:
+	if state != "halted" or pending.is_empty():
+		return {"ok": false, "reasons": [_r("NOTHING_TO_RETRY")]}
+	var cand: Dictionary = pending
+	var nr := pending_new_round
+	if nr:
+		cand = Commands.new_round(cat, world, wall_clock.call())["world"]
+		var bad := World.validate(cat, cand)
+		if not bad.is_empty():
+			_fault("内部校验失败：" + str(bad[0]))
+			return {"ok": false, "reasons": [_r("INVARIANT", str(bad[0]))]}
+	var c := _save(cand)
+	if not c["ok"]:
+		pending_new_round = nr and not pending.is_empty()
+		return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}
+	if nr:
+		operating.forecast_cache.clear()
+		layout_issued = {}
+	if state != "readonly":
+		_resume(("新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [world["round_index"], c["seq"]]) if nr \
+			else ("重试成功，已保存（第 %d 代）" % c["seq"]))
+	return {"ok": true, "reasons": []}
+
+
+## Manual end of round in ONLINE, or confirming the new round from BANKRUPT (FT-02 §10.6): one
+## candidate built from memory (unsaved online ticks included) with anchor = max(now, old anchor),
+## committed as one generation; only then memory, the monotonic base and ONLINE. A failed commit
+## pays nothing and starts nothing: memory stays the round before, HALTED, and retry() rebuilds the
+## candidate with the retry-time now.
+## The forecast cache (FT05 design v2 R2) is cleared only once the new round is published, here or
+## in retry(); a failed commit keeps memory, and so the cache, at the round before.
+func new_round() -> Dictionary:
+	if state != "ready" and state != "bankrupt":
+		return {"ok": false, "reasons": [_refusal()]}
+	_saving_step = {}
+	var cand: Dictionary = Commands.new_round(cat, world, wall_clock.call())["world"]
+	var bad := World.validate(cat, cand)
+	if not bad.is_empty():
+		_fault("内部校验失败：" + str(bad[0]))
+		return {"ok": false, "reasons": [_r("INVARIANT", str(bad[0]))]}
+	var c := _save(cand)
+	if not c["ok"]:
+		pending_new_round = not pending.is_empty()
+		return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}
+	operating.forecast_cache.clear()
+	layout_issued = {}
+	var bpd: String = store.root.path_join("blueprints/F01")
+	if DirAccess.dir_exists_absolute(bpd):
+		for f in DirAccess.get_files_at(bpd):
+			DirAccess.remove_absolute(bpd.path_join(f))
+	if state != "readonly":
+		_resume("新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [world["round_index"], c["seq"]])
+	return {"ok": true, "reasons": []}
+
+
+## Open / after a retry (FT-02 §10.3): a persisted bankrupt=1 runs nothing and writes nothing;
+## otherwise RECOVERING, which goes straight to ONLINE (keeping msg) when there is no job and n = 0.
+func _resume(msg: String) -> void:
+	if world["bankrupt"] == 1:
+		if not _recovery_reports.is_empty():
+			_completed_recoveries.append(_recovery_reports)
+			_recovery_reports = []
+		_to("bankrupt", "已破产：本轮已结束，存档不再推进")
+		return
+	_to("recovering", msg)
+	_recover(Time.get_ticks_usec() + budget_us)
+
+
+## Per frame from the main scene: catch-up work in RECOVERING, the online clock in ONLINE.
+func frame() -> void:
+	match state:
+		"recovering":
+			_recover(Time.get_ticks_usec() + budget_us)
+		"ready":
+			_online()
+
+
+## RECOVERING: finish the persisted job batch by batch (its target is fixed, not recomputed from
+## now), then C0 for the gap since the anchor (FT-02 §10.2), then ONLINE. Stops at the deadline.
+func _recover(deadline_us: int) -> void:
+	while state == "recovering":
+		if world["bankrupt"] == 1:
+			if not _recovery_reports.is_empty():
+				_completed_recoveries.append(_recovery_reports)
+				_recovery_reports = []
+			_to("bankrupt", "正常耗尽后再次无力恢复售电，本轮已破产；可确认开始新一轮")
+			return
+		if world["catchup"] != null:
+			if not _batch_run(deadline_us):
+				return
+			continue
+		var now: int = wall_clock.call()
+		var gap := maxi(0, now - int(world["wall_consumed_ms"]))
+		var credit := mini(gap, World.cap_s(cat, world["researched"]) * 1000)
+		if credit < 1000:
+			_mono_last = mono_clock.call()
+			_wall_last = now
+			_acc_us = 0
+			if not _recovery_reports.is_empty():
+				_completed_recoveries.append(_recovery_reports)
+				_recovery_reports = []
+			_to("ready", message)
+			return
+		_c0(now, gap, credit)
+
+
+## C0: anchor += trunc and the job, in one commit, no tick. rem_ms (< 1000) stays in now - anchor.
+func _c0(now: int, gap: int, credit: int) -> void:
+	var c: Dictionary = world.duplicate(true)
+	var a0: int = c["wall_consumed_ms"]
+	var job: int = c["next_job"]
+	c["wall_consumed_ms"] = a0 + gap - credit
+	c["catchup"] = {"job": job, "start_t": c["t"], "target_t": c["t"] + credit / 1000,
+		"start_anchor_ms": a0, "trunc_ms": gap - credit, "credit_ms": credit, "wall0_ms": now,
+		"rep_ticks": 0, "rep_coins_uC": "0", "rep_rp_uRP": "0", "rep_repairs": 0,
+		"rep_first_aid": 0, "rep_heat_broken": 0}
+	c["next_job"] = job + 1
+	_save_checked(c)
+
+
+## Steps the running batch copy until min(t + 3600, target) or the deadline (at least one tick).
+## A finished batch adds its sums to rep_*, writes last_report on the last batch and is committed.
+## Returns true when a batch was committed and RECOVERING may go on.
+func _batch_run(deadline_us: int) -> bool:
+	if _batch.is_empty():
+		_batch = world.duplicate(true)
+		_batch_stop = mini(int(_batch["t"]) + BATCH, int(_batch["catchup"]["target_t"]))
+		_batch_rep = {"ticks": 0, "repairs": 0, "heat_broken": 0, "first_aid": 0}
+	while int(_batch["t"]) < _batch_stop:
+		var r: Dictionary = operating.step(cat, eco, _batch)
+		if not r["ok"]:
+			_fault("内部校验失败：" + str(r["errors"][0]))
+			return false
+		_batch_step = r
+		_batch["wall_consumed_ms"] = int(_batch["wall_consumed_ms"]) + 1000
+		_count(_batch_rep, r)
+		if _batch["bankrupt"] == 1: break
+		if int(_batch["t"]) < _batch_stop and Time.get_ticks_usec() >= deadline_us:
+			return false
+	var b: Dictionary = _batch
+	_batch = {}
+	var j: Dictionary = b["catchup"]
+	j["rep_ticks"] += _batch_rep["ticks"]
+	j["rep_repairs"] += _batch_rep["repairs"]
+	j["rep_heat_broken"] += _batch_rep["heat_broken"]
+	j["rep_first_aid"] += _batch_rep["first_aid"]
+	j["rep_coins_uC"] = _dsum(j["rep_coins_uC"], b["coins_uC"], world["coins_uC"])
+	j["rep_rp_uRP"] = _dsum(j["rep_rp_uRP"], b["rp_uRP"], world["rp_uRP"])
+	var last: bool = b["t"] == j["target_t"] or b["bankrupt"] == 1
+	if last:
+		b["last_report"] = {"job": j["job"], "credit_ms": j["credit_ms"], "trunc_ms": j["trunc_ms"],
+			"ticks": j["rep_ticks"], "dropped_ticks": j["target_t"]-b["t"], "bankrupt": b["bankrupt"], "coins_uC": j["rep_coins_uC"],
+			"rp_uRP": j["rep_rp_uRP"], "repairs": j["rep_repairs"], "first_aid": j["rep_first_aid"],
+			"heat_broken": j["rep_heat_broken"]}
+		b["catchup"] = null
+	_saving_step = _batch_step
+	if not _save_checked(b):
+		return false
+	changed.emit()
+	return true
+
+
+static func _count(sums: Dictionary, r: Dictionary) -> void:
+	sums["ticks"] += 1
+	sums["repairs"] += r["repaired"].size()
+	sums["first_aid"] += r.get("first_aid",0)
+	for e in r["expired"]:
+		if e["status"] == "heat_broken":
+			sums["heat_broken"] += 1
+
+
+## acc + (after - before) on canonical decimal strings (net change of coins / RP over a batch).
+## "" (rejected by World.validate, so the batch faults) when a step would leave int64.
+static func _dsum(acc: String, after: String, before: String) -> String:
+	var lo := -Dec.INT64_MAX - 1
+	var a: int = Dec.parse(after)["v"]
+	var b: int = Dec.parse(before)["v"]
+	var s: int = Dec.parse(acc)["v"]
+	if (b > 0 and a < lo + b) or (b < 0 and a > Dec.INT64_MAX + b):
+		return ""
+	var d := a - b
+	if (d > 0 and s > Dec.INT64_MAX - d) or (d < 0 and s < lo - d):
+		return ""
+	return Dec.fmt(s + d)
+
+
+## ONLINE frame (FT-02 §10.3). A recovery trigger (resume hint, monotonic step back, a frame of
+## >= 5 s, wall/mono skew > 2 s) drops acc and goes RECOVERING: credit then comes only from
+## now - anchor. Otherwise each whole second of monotonic time runs one tick on a candidate.
+func _online() -> void:
+	var now: int = wall_clock.call()
+	var mono: int = mono_clock.call()
+	var dm := mono - _mono_last
+	var dw := now - _wall_last
+	_mono_last = mono
+	_wall_last = now
+	if resume_hint or dm < 0 or dm >= LONG_FRAME_US or absi(dw - dm / 1000) > SKEW_MS:
+		resume_hint = false
+		_acc_us = 0
+		_to("recovering", "正在补算离线时间")
+		_recover(Time.get_ticks_usec() + budget_us)
+		return
+	_acc_us += dm
+	while _acc_us >= TICK_US and state == "ready":
+		_acc_us -= TICK_US
+		_online_tick()
+
+
+## One online tick with anchor += 1000 (FT-02 §10.4, IR-02). Not a save point: published at once.
+## Save point (15th tick since the last commit, or a repair finished / a unit expired this tick):
+## committed first and published only on success; on failure memory stays at the tick before.
+## The anchor must stay <= 2^53 - 1 like t (FT-02 §10.1, World.validate; Tick.step guards t): past
+## it the candidate is a failed assertion (§9.5) before any publish or save, and is never clamped.
+func _online_tick() -> void:
+	var c: Dictionary = world.duplicate(true)
+	var r: Dictionary = operating.step(cat, eco, c)
+	if not r["ok"]:
+		_fault("内部校验失败：" + str(r["errors"][0]))
+		return
+	c["wall_consumed_ms"] = int(c["wall_consumed_ms"]) + 1000
+	if c["wall_consumed_ms"] > Dec.MAX_JSON_INT:
+		_fault("内部校验失败：int wall_consumed_ms")
+		return
+	if c["t"] - ckpt_t < SAVE_EVERY and r["repaired"].is_empty() and r["expired"].is_empty() and r["auto_repairs"].is_empty() and r["first_aid"] == 0 and c["bankrupt"] == 0:
+		world = c
+		last_step = r
+		changed.emit()
+		return
+	_saving_step = r
+	if _save_checked(c):
+		_to("bankrupt" if world["bankrupt"] == 1 else "ready", "本轮已破产，可开始新一轮" if world["bankrupt"] == 1 else "已保存（第 %d 代）" % last_saved_seq)
+
+
+## Drain presentation notifications; acknowledgement never changes world, money or time.
+func take_recoveries() -> Array:
+	var ready := _completed_recoveries
+	_completed_recoveries = []
+	return ready
+
+
+## Catch-up progress for display: committed ticks of the running job, its total, and the ticks
+## already run in the uncommitted batch (not part of any report).
+func progress() -> Dictionary:
+	var j = world.get("catchup")
+	if j == null:
+		return {"done": 0, "total": 0, "running": 0}
+	var run: int = _batch["t"] - world["t"] if not _batch.is_empty() else 0
+	return {"done": world["t"] - j["start_t"], "total": j["target_t"] - j["start_t"], "running": run}
+
+
+## Explicit takeover of a stale writer lock, then reopen.
+func takeover(args: PackedStringArray) -> void:
+	if store == null or not lock_conflict or state != "readonly" and state != "blocked":
+		return
+	store.takeover()
+	start(args)
+
+
+## Exit (U-13): ONLINE memory ahead of the checkpoint is committed; a failure leaves the checkpoint,
+## and the next open recomputes the rest from now - anchor. HALTED / RECOVERING commit nothing.
+func shutdown() -> void:
+	if store == null:
+		return
+	if state == "ready" and world["t"] != ckpt_t and World.validate(cat, world).is_empty():
+		var c: Dictionary = store.commit(world)
+		if c["ok"]:
+			_published(c)
+	store.close()

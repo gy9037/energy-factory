@@ -386,7 +386,7 @@ func refresh_status() -> void:
 		"recovering":
 			t = "%s；草稿暂不能修改，补算完成后可继续编辑" % m.top_save.text
 		"bankrupt":
-			t = "已破产 · 存档不再推进：草稿不能修改，图纸不能保存；关闭视图后可确认开始新一轮"
+			t = "已破产 · 存档不再推进：草稿不能修改，图纸不能保存；关闭视图后可确认开始新一轮（已存图纸保留）"
 		_:
 			t = "当前不能修改草稿：%s" % s.message
 	if m.notice != "":

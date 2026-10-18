@@ -1,0 +1,11 @@
+{
+  "mutant": "l8-close-autosaves",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "454d7a02dc08fb4fcca465c52eaa1badb3825ffe629830d1d66636b7baface77",
+  "mutant_copy": "drivers/mutants/layout_dialog-l8-close-autosaves.gd",
+  "mutant_sha256": "637f60285b6f5142c6d8732fd4549d831d527447f6b106043c9c177f1d68623c",
+  "old": "\t_stop_input()\n\titems = []\n",
+  "new": "\t_stop_input()\n\tif dirty:\n\t\tbp.save(fid, null, \"自动保存\", items)\n\titems = []\n"
+}

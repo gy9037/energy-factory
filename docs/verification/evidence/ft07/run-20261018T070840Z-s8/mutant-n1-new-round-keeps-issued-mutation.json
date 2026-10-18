@@ -1,0 +1,11 @@
+{
+  "mutant": "n1-new-round-keeps-issued",
+  "file": "src/formal/session/session.gd",
+  "runner": "ft07s",
+  "base_copy": "drivers/under-test-v1/session.gd",
+  "base_sha256": "fc3978969589115ea0e0cceadecc8c9a6da7f0e2c6b200ec20a7f1174efd951b",
+  "mutant_copy": "drivers/mutants/session-n1-new-round-keeps-issued.gd",
+  "mutant_sha256": "67478c3446a9b2ae8a35744bbe4008ca8b067c13b16a13b52092619bc3da30da",
+  "old": "\toperating.forecast_cache.clear()\n\tlayout_issued = {}\n\tif state != \"readonly\":\n\t\t_resume(\"新一轮",
+  "new": "\toperating.forecast_cache.clear()\n\tif state != \"readonly\":\n\t\t_resume(\"新一轮"
+}

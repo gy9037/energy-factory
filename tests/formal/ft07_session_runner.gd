@@ -15,6 +15,10 @@ extends SceneTree
 ##      no half layout; COINS_SHORT keeps I; a new round (also via retry) and a takeover do not reuse I.
 ## C04  two channels, same seed / clocks / auto maintenance: one quotes / issues / cancels / is refused, the
 ##      other does nothing; worlds, logs, seqs and generation files equal after >= 45 ticks.
+## S8   (§6.2 成功新轮, §12 S8, L-10) a new round, direct and by a retry after a failed save: every blueprint
+##      file byte for byte (saves and delete marks), list and loads unchanged; L kept; the old nonce gives
+##      its receipt as a replay, nothing applied; I empty. A03 only a pending mark: a blueprint save does not
+##      set it, a buy-only layout does not, a rotation does; no award; the new round leaves the mark as is.
 ## Run: HOME=/tmp/godot-home Godot --headless --path <worktree> --script tests/formal/ft07_session_runner.gd \
 ##        ++ --scratch=<abs dir> --out=<abs json path>
 ## Writes only under --scratch and to --out. Exit code 0 only if every check passed.
@@ -31,6 +35,7 @@ const WorldStore = preload("res://src/formal/save/world_store.gd")
 const Session = preload("res://src/formal/session/session.gd")
 const Reasons = preload("res://src/formal/ui/reasons.gd")
 const Layout = preload("res://src/formal/model/layout.gd")
+const BlueprintStore = preload("res://src/formal/save/blueprint_store.gd")
 
 const A0 := 1760000000000
 const U := Dec.UC_PER_C
@@ -71,6 +76,7 @@ func _initialize() -> void:
 	case_c02()
 	case_c03()
 	case_c04()
+	case_s8()
 	_finish(out, t0)
 
 
@@ -1078,3 +1084,101 @@ func case_c04() -> void:
 	sa.shutdown()
 	sb.shutdown()
 	eq("after both exits: the generation files still equal", gens_bytes(da) == gens_bytes(db), true)
+
+
+# ---------------------------------------------------------------- S8 new round / A03 pending
+
+
+## Every file under blueprints/<field>/ with its bytes (save generations, delete marks, any residue).
+func bp_snap(dir: String) -> Dictionary:
+	var out := {}
+	var root := dir.path_join("blueprints")
+	if not DirAccess.dir_exists_absolute(root):
+		return out
+	for f in DirAccess.get_directories_at(root):
+		for n in DirAccess.get_files_at(root.path_join(f)):
+			out[f + "/" + n] = FileAccess.get_file_as_bytes(root.path_join(f).path_join(n))
+	return out
+
+
+static func a03(w: Dictionary) -> bool:
+	return World.field_rec(w, "F01")["ach"]["a03_pending"]
+
+
+func case_s8() -> void:
+	begin("S8 new round keeps blueprints")
+	var d := seed_dir("s8nr", boot_world(A0))
+	var s = open(d)
+	var bs = BlueprintStore.new(cat, s.store)
+	var g0 := gens_bytes(d)
+	var ba: Dictionary = bs.save("F01", null, "S8 甲", plan(s.world))
+	var bb: Dictionary = bs.save("F01", null, "S8 乙", mixed(s.world))
+	var bc: Dictionary = bs.save("F01", null, "S8 丙", [tg("C1", 3, 3)])
+	var dc: Dictionary = bs.delete("F01", bc["id"])
+	eq("setup: three blueprints saved, one deleted; no world generation written, A03 not pending",
+		[ba["ok"], bb["ok"], bc["ok"], dc["ok"], gens_bytes(d) == g0, a03(s.world)], [true, true, true, true, true, false])
+	var r1: Dictionary = txn(s, mixed(s.world))
+	eq("a transaction that really moves / rotates rows: committed, A03 pending, no achievement awarded (FT-06, L-10)",
+		[r1["ok"], a03(s.world), s.world["achievements"]], [true, true, {}])
+	var bp0 := bp_snap(d)
+	var list0: Dictionary = bs.list("F01")
+	var ra: Dictionary = bs.read("F01", ba["id"])
+	var rb: Dictionary = bs.read("F01", bb["id"])
+	var l0: Array = s.world["layout_txn_log"].duplicate(true)
+	eq("before the new round: 3 blueprint files (2 saves, 1 delete mark), list 3 IDs / 2 used, both loads ok, L one entry",
+		[bp0.size(), list0["entries"].size(), list0["used"], ra["ok"], rb["ok"], l0.size()], [3, 3, 2, true, true, 1])
+	var ach0: Dictionary = World.field_rec(s.world, "F01")["ach"].duplicate(true)
+	var r0: int = s.world["round_index"]
+	var one := [tg("C1", 3, 3)]
+	var q1: Dictionary = s.layout_quote("F01", one)
+	var n1: String = s.layout_issue_nonce("F01", one, q1["quote_key"])["nonce"]
+	eq("a confirmation issued before the new round is held in I", [n1 != "", s.layout_issued.has(n1)], [true, true])
+	var rn: Dictionary = s.new_round()
+	eq("new round committed: round + 1, no device, I empty, the confirmation issued before it unknown",
+		[rn["ok"], s.world["round_index"], dev_ids(s.world), s.layout_issued, codes(s.layout_apply("F01", n1, q1["quote_key"])["reasons"])],
+		[true, r0 + 1, [], {}, ["NONCE_UNKNOWN"]])
+	eq("blueprint files byte for byte as before (saves and the delete mark); list and loads unchanged; the deleted one stays deleted",
+		[bp_snap(d) == bp0, bs.list("F01") == list0, bs.read("F01", ba["id"]) == ra, bs.read("F01", bb["id"]) == rb, bs.read("F01", bc["id"])["kind"]],
+		[true, true, true, true, "deleted"])
+	eq("the layout log (receipt window) is kept", s.world["layout_txn_log"], l0)
+	eq("per-field achievement counters as they were, no award (FT-02 §10.6 does not reset them; their use is FT-06's, L-10)",
+		[World.field_rec(s.world, "F01")["ach"], s.world["achievements"]], [ach0, {}])
+	var w1 := h(s.world)
+	var g1 := gens_bytes(d)
+	var rp: Dictionary = s.layout_apply("F01", r1["nonce"], r1["quote_key"])
+	eq("the old nonce on the new round: its original receipt as a replay; nothing applied or written, still no device",
+		[rp["ok"], rp["replayed"], rp["receipt"] == r1["receipt"], h(s.world) == w1, gens_bytes(d) == g1, dev_ids(s.world)],
+		[true, true, true, true, true, []])
+	part("S8 new round by retry keeps blueprints")
+	var q: Dictionary = s.layout_quote("F01", one)
+	var n: String = s.layout_issue_nonce("F01", one, q["quote_key"])["nonce"]
+	s.store.fault = {"write": true}
+	rn = s.new_round()
+	eq("a new round whose save fails: HALTED, the round before, blueprint files untouched",
+		[codes(rn["reasons"]), s.state, s.world["round_index"], bp_snap(d) == bp0], [["SAVE_FAILED"], "halted", r0 + 1, true])
+	s.store.fault = {}
+	rn = s.retry()
+	eq("retry commits it: round + 2, I empty, the old confirmation unknown; blueprint files, list and loads unchanged; L kept",
+		[rn["ok"], s.world["round_index"], s.layout_issued, codes(s.layout_apply("F01", n, q["quote_key"])["reasons"]),
+			bp_snap(d) == bp0, bs.list("F01") == list0, bs.read("F01", ba["id"]) == ra, s.world["layout_txn_log"]],
+		[true, r0 + 2, {}, ["NONCE_UNKNOWN"], true, true, true, l0])
+	s.shutdown()
+
+	begin("S8 A03 pending only")
+	d = seed_dir("s8a3", boot_world(A0))
+	s = open(d)
+	bs = BlueprintStore.new(cat, s.store)
+	g0 = gens_bytes(d)
+	var w0 := h(s.world)
+	var bm: Dictionary = bs.save("F01", null, "S8 移动", mixed(s.world))
+	eq("saving a moving layout as a blueprint only: no world change or generation, A03 not pending",
+		[bm["ok"], h(s.world) == w0, gens_bytes(d) == g0, a03(s.world)], [true, true, true, false])
+	rn = s.new_round()
+	var r2: Dictionary = txn(s, one)
+	var bought: Array = r2["receipt"]["result"]["bought"] if r2["ok"] else []
+	eq("on the new round a buy-only layout: committed, nothing moved, A03 not pending",
+		[r2["ok"], rn["ok"], bought.size(), r2["receipt"]["result"]["moved"] if r2["ok"] else null, a03(s.world)], [true, true, 1, [], false])
+	var r3: Dictionary = txn(s, [tg("C1", 3, 3, 1)])
+	eq("rotating that device in place: A03 pending, the receipt lists it as moved; still no award",
+		[r3["ok"], a03(s.world), r3["receipt"]["result"]["moved"] if r3["ok"] else null, s.world["achievements"]], [true, true, bought, {}])
+	s.shutdown()

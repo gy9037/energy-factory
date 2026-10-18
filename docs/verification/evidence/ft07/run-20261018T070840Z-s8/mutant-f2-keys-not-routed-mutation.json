@@ -1,0 +1,11 @@
+{
+  "mutant": "f2-keys-not-routed",
+  "file": "src/formal/formal_main.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/formal_main.gd",
+  "base_sha256": "bf7536972f8abefb936d29852066034a2a499619ef807329667a720533f47654",
+  "mutant_copy": "drivers/mutants/formal_main-f2-keys-not-routed.gd",
+  "mutant_sha256": "f622673877ec4c265f9ee0218a40eda96ff6b415974f4f331ddd15fb4cf76cbf",
+  "old": "\tif layout_dlg.visible and not recovery_results.visible:\n\t\tif layout_dlg.key_input(ev):\n\t\t\tget_viewport().set_input_as_handled()\n\t\treturn\n",
+  "new": ""
+}

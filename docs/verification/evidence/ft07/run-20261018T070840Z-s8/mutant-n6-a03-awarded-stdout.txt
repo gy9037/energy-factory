@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL [S8 new round keeps blueprints] a transaction that really moves / rotates rows: committed, A03 pending, no achievement awarded (FT-06, L-10) :: got [true, true, { "A03": true }] want [true, true, {  }]
+FAIL [S8 new round keeps blueprints] per-field achievement counters as they were, no award (FT-02 §10.6 does not reset them; their use is FT-06's, L-10) :: got [{ "a03_pending": true, "a04_streak": 0, "a05_streak": 0 }, { "A03": true }] want [{ "a03_pending": true, "a04_streak": 0, "a05_streak": 0 }, {  }]
+FAIL [S8 A03 pending only] rotating that device in place: A03 pending, the receipt lists it as moved; still no award :: got [true, true, [9], { "A03": true }] want [true, true, [9], {  }]
+FT07_SESSION checks=280 failures=3 elapsed_ms=1766

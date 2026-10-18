@@ -1,0 +1,11 @@
+{
+  "mutant": "a13-reconfirm-no-changes",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "454d7a02dc08fb4fcca465c52eaa1badb3825ffe629830d1d66636b7baface77",
+  "mutant_copy": "drivers/mutants/layout_dialog-a13-reconfirm-no-changes.gd",
+  "mutant_sha256": "017a34a8838dfaf67a395c8a72e367727cd6d717bb4609cea5aed888ca29536b",
+  "old": "\t\tfor c in _changes(shown, newq):\n",
+  "new": "\t\tfor c in []:\n"
+}

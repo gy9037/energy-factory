@@ -1,0 +1,11 @@
+{
+  "mutant": "a11-empty-msg-shown",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "454d7a02dc08fb4fcca465c52eaa1badb3825ffe629830d1d66636b7baface77",
+  "mutant_copy": "drivers/mutants/layout_dialog-a11-empty-msg-shown.gd",
+  "mutant_sha256": "83301acc2c2eee35097905464e94c5be8f67c7eb25c68027f692286cfdc94126",
+  "old": "\tapply_msg.visible = apply_msg.text != \"\"\n",
+  "new": "\tapply_msg.visible = true\n"
+}

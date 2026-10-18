@@ -1,0 +1,11 @@
+{
+  "mutant": "a4-confirm-live-quote",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "454d7a02dc08fb4fcca465c52eaa1badb3825ffe629830d1d66636b7baface77",
+  "mutant_copy": "drivers/mutants/layout_dialog-a4-confirm-live-quote.gd",
+  "mutant_sha256": "99d67de6f36603cb75b7c84b06461d15492eeedb79b752ecc4bb50dc0cde2c67",
+  "old": "\tvar shown := _shown\n",
+  "new": "\tvar shown := quote\n"
+}

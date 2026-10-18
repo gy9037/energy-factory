@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "mode": "mutant",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 280,
+  "failures": 3,
+  "failed": [
+    "S8 new round keeps blueprints blueprint files byte for byte as before (saves and the delete mark); list and loads unchanged; the deleted one stays deleted",
+    "S8 new round by retry keeps blueprints a new round whose save fails: HALTED, the round before, blueprint files untouched",
+    "S8 new round by retry keeps blueprints retry commits it: round + 2, I empty, the old confirmation unknown; blueprint files, list and loads unchanged; L kept"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 2.796
+}

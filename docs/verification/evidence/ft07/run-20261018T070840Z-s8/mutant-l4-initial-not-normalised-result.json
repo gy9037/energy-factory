@@ -1,0 +1,32 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "mode": "mutant",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 469,
+  "failures": 13,
+  "failed": [
+    "D01 draft initial value = current layout (normalised)",
+    "D01 world keeps running under the modal (t=3), draft unchanged",
+    "D01 draft survived the fault and retry",
+    "D01 draft survived the catch-up",
+    "D01 READ_ONLY READ_ONLY: draft initial value = current layout",
+    "D01 BANKRUPT BANKRUPT: draft initial value = current layout",
+    "D02 draft starts as the current layout",
+    "D02 draft view shows G1 at C7, real map still at C3",
+    "D02 reopen: draft = current layout (not the blueprint), list keeps it",
+    "D02 reopen after cancel: the unsaved draft is gone",
+    "D03 click selects draft R1 (slot 7); selecting makes no quote",
+    "D03 draft re-initialised to the new layout, nothing left to apply",
+    "D04 draft re-initialised to the new layout"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 9.393
+}

@@ -1,0 +1,11 @@
+{
+  "mutant": "l6-load-keeps-dirty",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "454d7a02dc08fb4fcca465c52eaa1badb3825ffe629830d1d66636b7baface77",
+  "mutant_copy": "drivers/mutants/layout_dialog-l6-load-keeps-dirty.gd",
+  "mutant_sha256": "5eb4dc4887f41d89d4001341e530176b1acdd91a97c07cc899889cd06dc8ddb4",
+  "old": "\titems = r[\"items\"]\n\tdirty = false\n",
+  "new": "\titems = r[\"items\"]\n"
+}

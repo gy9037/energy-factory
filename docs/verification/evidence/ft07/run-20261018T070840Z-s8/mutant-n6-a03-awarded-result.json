@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "mode": "mutant",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 280,
+  "failures": 3,
+  "failed": [
+    "S8 new round keeps blueprints a transaction that really moves / rotates rows: committed, A03 pending, no achievement awarded (FT-06, L-10)",
+    "S8 new round keeps blueprints per-field achievement counters as they were, no award (FT-02 §10.6 does not reset them; their use is FT-06's, L-10)",
+    "S8 A03 pending only rotating that device in place: A03 pending, the receipt lists it as moved; still no award"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 2.643
+}

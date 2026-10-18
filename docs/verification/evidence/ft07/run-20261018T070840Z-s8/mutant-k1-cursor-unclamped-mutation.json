@@ -1,0 +1,11 @@
+{
+  "mutant": "k1-cursor-unclamped",
+  "file": "src/formal/ui/map_input.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/map_input.gd",
+  "base_sha256": "e6785057b43a8c66489cebc3a470141b38136a785c99b1cd9245fd1d09d1592b",
+  "mutant_copy": "drivers/mutants/map_input-k1-cursor-unclamped.gd",
+  "mutant_sha256": "dd11f50b84137d3e4fb7e3ff2b220286e0a0f351ecdd0da5f39a93cccf34a26a",
+  "old": "cursor = host.h_cursor_clamp(cursor if cursor == NONE else cursor + dir)",
+  "new": "cursor = host.h_cursor_clamp(cursor) if cursor == NONE else cursor + dir"
+}

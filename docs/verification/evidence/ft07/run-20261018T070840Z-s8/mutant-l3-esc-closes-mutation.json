@@ -1,0 +1,11 @@
+{
+  "mutant": "l3-esc-closes",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "454d7a02dc08fb4fcca465c52eaa1badb3825ffe629830d1d66636b7baface77",
+  "mutant_copy": "drivers/mutants/layout_dialog-l3-esc-closes.gd",
+  "mutant_sha256": "46850f54ce4653161f114a639a5dab22ce3ecad464ca102c7f0f44eefa78d20f",
+  "old": "func key_input(ev: InputEventKey) -> bool:\n\tif ask.visible:\n",
+  "new": "func key_input(ev: InputEventKey) -> bool:\n\tif ev.pressed and ev.keycode == KEY_ESCAPE and not ask.visible:\n\t\tclose_view()\n\t\treturn true\n\tif ask.visible:\n"
+}

@@ -1,0 +1,11 @@
+{
+  "mutant": "e2-hold-offmap-raw",
+  "file": "src/formal/ui/map_input.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/map_input.gd",
+  "base_sha256": "e6785057b43a8c66489cebc3a470141b38136a785c99b1cd9245fd1d09d1592b",
+  "mutant_copy": "drivers/mutants/map_input-e2-hold-offmap-raw.gd",
+  "mutant_sha256": "b6571c0a69766857c3c55dbe7c574ab289c5506ab1b69c42722e3a86a1ba8c60",
+  "old": "anchor = Vector2i(dev[\"x\"], dev[\"y\"]) if c == NONE else c - press_off",
+  "new": "anchor = host.h_cell_raw(p) - press_off"
+}
