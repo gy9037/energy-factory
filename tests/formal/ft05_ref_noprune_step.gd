@@ -20,6 +20,25 @@ var forecast_ticks := 0
 var candidate_ticks := 0
 var last_probes: Array = []
 var last_first_sale := 0
+## Session job duck typing (FT05-IR-02 S1): advance() runs the whole tick at once, never split.
+var _job := {}
+
+func running() -> bool:
+	return not _job.is_empty()
+
+func discard() -> void:
+	_job = {}
+
+func begin(cat, eco, w: Dictionary) -> void:
+	_job = {"cat":cat,"eco":eco,"w":w}
+
+func job_progress() -> Dictionary:
+	return {}
+
+func advance(_deadline_us: int) -> Dictionary:
+	var j := _job
+	_job = {}
+	return step(j["cat"],j["eco"],j["w"])
 
 func step(cat, eco, w: Dictionary) -> Dictionary:
 	if w["bankrupt"] == 1:

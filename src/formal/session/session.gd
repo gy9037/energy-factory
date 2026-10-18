@@ -32,6 +32,9 @@ const TICK_US := 1000000
 ## Recovery triggers (FT-02 §10.3; thresholds are U-15 candidates for FT-11).
 const LONG_FRAME_US := 5000000
 const SKEW_MS := 2000
+## FT05-IR-02 S1, P-2 (b): ONLINE world-changing commands held while a tick job runs.
+const QUEUE_MAX := 16
+const FAR_US := 1 << 62
 
 var state := "boot"
 var message := ""
@@ -78,6 +81,19 @@ var _batch: Dictionary = {}
 var _batch_stop := 0
 var _batch_rep := {}
 var operating = OperatingStep.new()
+## FT05-IR-02 S1: the tick being worked on is a job of `operating` (at most one): "online" steps
+## _job_w, a copy of memory; "batch" steps _batch. Until it ends, memory, last_step, the reports and
+## the save stay as they were; a fault, a recovery trigger, start() or shutdown() drops it uncommitted.
+var _job_kind := ""
+var _job_w: Dictionary = {}
+## P-2 (b): ONLINE commands that change the world (submit, layout_apply, new_round) made while a job
+## runs or earlier ones still wait, oldest first: {id, kind, ...arguments}. Once the job has ended one
+## runs per frame, checked again on the world the job left; a state other than ONLINE refuses the rest.
+## Their results wait for take_command_results().
+var _queue: Array = []
+var _queue_results: Array = []
+var _queue_id := 0
+var _draining := false
 ## I (§7.2): at most one issued, not yet ended layout confirmation, nonce -> {field, quote_key,
 ## intent_hash, intent}; intent is the session's own deep copy of the normalised intent.
 var layout_issued: Dictionary = {}
@@ -93,6 +109,11 @@ var nonce_bytes: Callable = func(): return Crypto.new().generate_random_bytes(16
 
 func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -> void:
 	operating = OperatingStep.new()
+	_job_kind = ""
+	_job_w = {}
+	_queue = []
+	_queue_results = []
+	_draining = false
 	pending = {}
 	pending_new_round = false
 	layout_issued = {}
@@ -163,12 +184,19 @@ func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -
 
 
 ## READ_ONLY and BANKRUPT end every uncommitted confirmation (§7.2); neither state has a pending save.
+## Leaving ONLINE refuses every held command with the new state's refusal (P-2 b).
 func _to(s: String, msg: String) -> void:
 	state = s
 	message = msg
 	if s == "readonly" or s == "bankrupt":
 		layout_issued = {}
 		layout_pending = {}
+	if s != "ready" and not _queue.is_empty():
+		var q := _queue
+		_queue = []
+		for e in q:
+			_queue_results.append(_qres(e, _txn([_refusal()]) if e["kind"] == "layout_apply" \
+				else {"ok": false, "reasons": [_refusal()]}))
 	changed.emit()
 
 
@@ -194,9 +222,12 @@ func _refusal() -> Dictionary:
 ## Returns {ok, reasons}. The new round is new_round(), not a submit command.
 ## Only ONLINE accepts commands (U-06: none while RECOVERING). A command runs on a copy of memory
 ## (which may lead the checkpoint by unsaved online ticks) and is saved at once (U-13).
+## While a tick job runs it is held instead (P-2 b): QUEUED with its id, or QUEUE_FULL.
 func submit(cmd: String, a: Array) -> Dictionary:
 	if state != "ready":
 		return {"ok": false, "reasons": [_refusal()]}
+	if _queuing():
+		return _enqueue({"kind": "submit", "cmd": cmd, "a": a.duplicate(true)}, {"ok": false, "reasons": []})
 	var res: Dictionary
 	match cmd:
 		"build":
@@ -270,6 +301,53 @@ func layout_issue_nonce(field, items, shown_qk) -> Dictionary:
 	return _issue_res([], n, q)
 
 
+## P-2 (b): true while an ONLINE command must wait for the running job or earlier held commands.
+func _queuing() -> bool:
+	return state == "ready" and not _draining and (_job_kind == "online" or not _queue.is_empty())
+
+
+## Holds e; res is the caller's refusal shape, returned with QUEUED and the id, or with QUEUE_FULL.
+func _enqueue(e: Dictionary, res: Dictionary) -> Dictionary:
+	if _queue.size() >= QUEUE_MAX:
+		res["reasons"] = [_r("QUEUE_FULL")]
+		return res
+	_queue_id += 1
+	e["id"] = _queue_id
+	_queue.append(e)
+	res["reasons"] = [_r("QUEUED", _queue_id)]
+	res["queued"] = _queue_id
+	return res
+
+
+static func _qres(e: Dictionary, res: Dictionary) -> Dictionary:
+	return {"id": e["id"], "kind": e["kind"], "cmd": e.get("cmd", ""), "result": res}
+
+
+## The oldest held command, run now on memory exactly as if it had just been made.
+func _run_queued() -> void:
+	var e: Dictionary = _queue.pop_front()
+	var at := _queue_results.size()
+	_draining = true
+	var res: Dictionary
+	match e["kind"]:
+		"submit":
+			res = submit(e["cmd"], e["a"])
+		"layout_apply":
+			res = layout_apply(e["field"], e["n"], e["qk"])
+		_:
+			res = new_round()
+	_draining = false
+	_queue_results.insert(at, _qres(e, res))
+
+
+## Results of held commands, oldest first: {id, kind, cmd, result}; result is what submit /
+## layout_apply / new_round returned when it ran, or the refusal of the state that ended the wait.
+func take_command_results() -> Array:
+	var r := _queue_results
+	_queue_results = []
+	return r
+
+
 static func _issue_res(reasons: Array, n, q) -> Dictionary:
 	return {"ok": reasons.is_empty(), "reasons": reasons, "nonce": n, "quote": q}
 
@@ -292,9 +370,13 @@ func _new_nonce() -> String:
 
 ## §6.2 cancel / edit / close of an open confirmation: n leaves I (memory only, any state). The
 ## transaction frozen by a failed save is not cancelled (PENDING_TXN); n not in I is NONCE_UNKNOWN.
+## A held apply (P-2 b) is a confirmed transaction too: not cancelled (QUEUED with its id).
 func layout_drop_nonce(n) -> Dictionary:
 	if not layout_pending.is_empty() and layout_pending["nonce"] == n:
 		return {"ok": false, "reasons": [_r("PENDING_TXN")]}
+	for e in _queue:
+		if e["kind"] == "layout_apply" and e["n"] == n:
+			return {"ok": false, "reasons": [_r("QUEUED", e["id"])]}
 	if not layout_issued.has(n):
 		return {"ok": false, "reasons": [_r("NONCE_UNKNOWN")]}
 	layout_issued.erase(n)
@@ -312,6 +394,8 @@ func layout_drop_nonce(n) -> Dictionary:
 ##   like a command; a failed save freezes it with n and its receipt (HALTED, layout_pending) for
 ##   retry(), and I stays until that commit or a new load.
 ## Returns {ok, reasons, receipt, replayed, quote}; receipt is a copy, set only on success or replay.
+## While a tick job runs, rows 6–9 wait (P-2 b): QUEUED with its id (or QUEUE_FULL), and the call is
+## made again from row 0 once the job has ended.
 func layout_apply(field, n, qk) -> Dictionary:
 	if not _trusted:
 		return _txn([_r("NO_TRUSTED_WORLD")])
@@ -336,6 +420,8 @@ func layout_apply(field, n, qk) -> Dictionary:
 		return _txn([_refusal()])
 	if it == null:
 		return _txn([_r("NONCE_UNKNOWN")])
+	if _queuing():
+		return _enqueue({"kind": "layout_apply", "field": field, "n": n, "qk": qk}, _txn([]))
 	var r := Layout.apply(cat, eco, world, it["intent"], n, qk)
 	if not r["ok"]:
 		var codes: Array = r["reasons"].map(func(x): return x["code"])
@@ -359,6 +445,7 @@ static func _txn(reasons: Array, q = null) -> Dictionary:
 
 ## A model fault (invariant or tick assertion): nothing is published or saved, nothing to retry.
 func _fault(msg: String) -> void:
+	_drop_job()
 	pending = {}
 	pending_new_round = false
 	layout_issued = {}
@@ -456,9 +543,12 @@ func retry() -> Dictionary:
 ## candidate with the retry-time now.
 ## The forecast cache (FT05 design v2 R2) is cleared only once the new round is published, here or
 ## in retry(); a failed commit keeps memory, and so the cache, at the round before.
+## In ONLINE while a tick job runs it is held (P-2 b) like submit().
 func new_round() -> Dictionary:
 	if state != "ready" and state != "bankrupt":
 		return {"ok": false, "reasons": [_refusal()]}
+	if _queuing():
+		return _enqueue({"kind": "new_round"}, {"ok": false, "reasons": []})
 	_saving_step = {}
 	var cand: Dictionary = Commands.new_round(cat, world, wall_clock.call())["world"]
 	var bad := World.validate(cat, cand)
@@ -542,6 +632,7 @@ func _c0(now: int, gap: int, credit: int) -> void:
 
 
 ## Steps the running batch copy until min(t + 3600, target) or the deadline (at least one tick).
+## Each tick is a job (S1) that may itself stop at the deadline and go on in a later frame.
 ## A finished batch adds its sums to rep_*, writes last_report on the last batch and is committed.
 ## Returns true when a batch was committed and RECOVERING may go on.
 func _batch_run(deadline_us: int) -> bool:
@@ -549,8 +640,15 @@ func _batch_run(deadline_us: int) -> bool:
 		_batch = world.duplicate(true)
 		_batch_stop = mini(int(_batch["t"]) + BATCH, int(_batch["catchup"]["target_t"]))
 		_batch_rep = {"ticks": 0, "repairs": 0, "heat_broken": 0, "first_aid": 0}
-	while int(_batch["t"]) < _batch_stop:
-		var r: Dictionary = operating.step(cat, eco, _batch)
+	# begin() moves _batch["t"] at once, so a tick job still running is never past the stop.
+	while _job_kind == "batch" or int(_batch["t"]) < _batch_stop:
+		if _job_kind != "batch":
+			operating.begin(cat, eco, _batch)
+			_job_kind = "batch"
+		var r: Dictionary = operating.advance(deadline_us)
+		if r.is_empty():
+			return false
+		_job_kind = ""
 		if not r["ok"]:
 			_fault("内部校验失败：" + str(r["errors"][0]))
 			return false
@@ -608,8 +706,11 @@ static func _dsum(acc: String, after: String, before: String) -> String:
 
 
 ## ONLINE frame (FT-02 §10.3). A recovery trigger (resume hint, monotonic step back, a frame of
-## >= 5 s, wall/mono skew > 2 s) drops acc and goes RECOVERING: credit then comes only from
-## now - anchor. Otherwise each whole second of monotonic time runs one tick on a candidate.
+## >= 5 s, wall/mono skew > 2 s) drops acc and any running tick job and goes RECOVERING: credit then
+## comes only from now - anchor. Otherwise each whole second of monotonic time starts one tick job on a
+## candidate, advanced within budget_us (S1); a job that is not done, and whole seconds left once the
+## budget is spent, go on next frame while acc keeps counting. Once a job has ended, held commands
+## (P-2 b) run, one per frame, before the next tick.
 func _online() -> void:
 	var now: int = wall_clock.call()
 	var mono: int = mono_clock.call()
@@ -620,23 +721,59 @@ func _online() -> void:
 	if resume_hint or dm < 0 or dm >= LONG_FRAME_US or absi(dw - dm / 1000) > SKEW_MS:
 		resume_hint = false
 		_acc_us = 0
+		_drop_job()
 		_to("recovering", "正在补算离线时间")
 		_recover(Time.get_ticks_usec() + budget_us)
 		return
 	_acc_us += dm
-	while _acc_us >= TICK_US and state == "ready":
-		_acc_us -= TICK_US
-		_online_tick()
+	if _job_kind == "" and not _queue.is_empty():
+		_run_queued()
+		return
+	var deadline := Time.get_ticks_usec() + budget_us
+	while state == "ready":
+		if _job_kind == "":
+			if _acc_us < TICK_US:
+				return
+			_acc_us -= TICK_US
+			_begin_online()
+		var r: Dictionary = operating.advance(deadline)
+		if r.is_empty():
+			return
+		_online_done(r)
+		if not _queue.is_empty() or Time.get_ticks_usec() >= deadline:
+			return
 
 
-## One online tick with anchor += 1000 (FT-02 §10.4, IR-02). Not a save point: published at once.
-## Save point (15th tick since the last commit, or a repair finished / a unit expired this tick):
-## committed first and published only on success; on failure memory stays at the tick before.
-## The anchor must stay <= 2^53 - 1 like t (FT-02 §10.1, World.validate; Tick.step guards t): past
-## it the candidate is a failed assertion (§9.5) before any publish or save, and is never clamped.
+func _begin_online() -> void:
+	_job_w = world.duplicate(true)
+	operating.begin(cat, eco, _job_w)
+	_job_kind = "online"
+
+
+## A batch job's tick was being run on _batch itself: that uncommitted batch goes too.
+func _drop_job() -> void:
+	if _job_kind == "batch":
+		_batch = {}
+	operating.discard()
+	_job_kind = ""
+	_job_w = {}
+
+
+## One online tick run to its end now (the tests' direct tick; ONLINE frames use _online()).
 func _online_tick() -> void:
-	var c: Dictionary = world.duplicate(true)
-	var r: Dictionary = operating.step(cat, eco, c)
+	_begin_online()
+	_online_done(operating.advance(FAR_US))
+
+
+## The end of an online tick job, with anchor += 1000 (FT-02 §10.4, IR-02). Not a save point:
+## published at once. Save point (15th tick since the last commit, or a repair finished / a unit
+## expired this tick): committed first and published only on success; on failure memory stays at the
+## tick before. The anchor must stay <= 2^53 - 1 like t (FT-02 §10.1, World.validate; Tick.step guards
+## t): past it the candidate is a failed assertion (§9.5) before any publish or save, never clamped.
+func _online_done(r: Dictionary) -> void:
+	var c: Dictionary = _job_w
+	_job_w = {}
+	_job_kind = ""
 	if not r["ok"]:
 		_fault("内部校验失败：" + str(r["errors"][0]))
 		return
@@ -662,13 +799,29 @@ func take_recoveries() -> Array:
 
 
 ## Catch-up progress for display: committed ticks of the running job, its total, and the ticks
-## already run in the uncommitted batch (not part of any report).
+## already run in the uncommitted batch (not part of any report; a tick whose job is still running
+## is not counted).
 func progress() -> Dictionary:
 	var j = world.get("catchup")
 	if j == null:
 		return {"done": 0, "total": 0, "running": 0}
-	var run: int = _batch["t"] - world["t"] if not _batch.is_empty() else 0
+	var run: int = _batch["t"] - world["t"] - (1 if _job_kind == "batch" else 0) if not _batch.is_empty() else 0
 	return {"done": world["t"] - j["start_t"], "total": j["target_t"] - j["start_t"], "running": run}
+
+
+## Display only (P-3): the tick job being worked on, {} when none: kind "online" | "batch", its
+## OperatingStep phase and position.
+func tick_job() -> Dictionary:
+	if _job_kind == "":
+		return {}
+	var p: Dictionary = operating.job_progress()
+	p["kind"] = _job_kind
+	return p
+
+
+## Display only: the number of held commands (P-2 b).
+func queued() -> int:
+	return _queue.size()
 
 
 ## Explicit takeover of a stale writer lock, then reopen.
@@ -681,9 +834,12 @@ func takeover(args: PackedStringArray) -> void:
 
 ## Exit (U-13): ONLINE memory ahead of the checkpoint is committed; a failure leaves the checkpoint,
 ## and the next open recomputes the rest from now - anchor. HALTED / RECOVERING commit nothing.
+## A running tick job and the commands held for it are dropped: never committed, never run (S1).
 func shutdown() -> void:
 	if store == null:
 		return
+	_drop_job()
+	_queue = []
 	if state == "ready" and world["t"] != ckpt_t and World.validate(cat, world).is_empty():
 		var c: Dictionary = store.commit(world)
 		if c["ok"]:

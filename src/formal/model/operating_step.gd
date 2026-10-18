@@ -207,3 +207,246 @@ func future_sale(cat, eco, w: Dictionary) -> Dictionary:
 			return {"ok":true,"sale":true}
 		if use_cache and i+1 < eco.cycle_s: path.append(forecast_key(c))
 	return {"ok":true,"sale":false}
+
+
+## ---- FT05-IR-02 S1: step() as a resumable job; step() above stays the synchronous reference ----
+## begin() takes the caller's private candidate w, advanced IN PLACE as by step(). Each advance() runs
+## at least one Tick.step and stops before the next one once Time.get_ticks_usec() >= deadline_us.
+## The work, its order, the counters and the cache writes are step()'s: the report advance() returns
+## at the end equals step()'s, and w then equals step()'s world. advance() returns {} while unfinished.
+## Phases: main (core Tick + automatic) -> collect (assess up to the probes) -> probe (candidate i,
+## tick k of 6) -> post (affordability, source predicate, cache entry) -> forecast (tick j) -> aid.
+## At most one job per OperatingStep; begin() replaces it, discard() drops it.
+var _job: Dictionary = {}
+
+func running() -> bool:
+	return not _job.is_empty()
+
+func discard() -> void:
+	_job = {}
+
+func begin(cat, eco, w: Dictionary) -> void:
+	_job = {"cat":cat,"eco":eco,"c":w,"ph":"main","r":{},"a":{},"ds":[],"i":0,"k":0,"pc":{},"pd":{},
+		"q":{},"path":[],"j":0,"fc":{}}
+
+## Display only: the phase and its position ({} without a job).
+func job_progress() -> Dictionary:
+	if _job.is_empty(): return {}
+	return {"phase":_job["ph"],"probe":_job["i"],"probes":_job["ds"].size(),"probe_tick":_job["k"],
+		"forecast_tick":_job["j"],"window":_job["eco"].cycle_s}
+
+func advance(deadline_us: int) -> Dictionary:
+	var j: Dictionary = _job
+	var cat = j["cat"]
+	var eco = j["eco"]
+	var c: Dictionary = j["c"]
+	var ticked := false
+	while true:
+		if ticked and (j["ph"] == "probe" or j["ph"] == "forecast") and Time.get_ticks_usec() >= deadline_us:
+			return {}
+		match j["ph"]:
+			"main":
+				if c["bankrupt"] == 1:
+					return _done({"ok":false,"errors":["bankrupt world cannot advance"],"t":c["t"]})
+				var r := Tick.step(cat,eco,c)
+				ticked = true
+				r["auto_repairs"] = []
+				r["first_aid"] = 0
+				r["aid_grant_uC"] = 0
+				r["aid_device"] = 0
+				r["bankrupt"] = 0
+				r["recovery_reason"] = ""
+				if not r["ok"]: return _done(r)
+				r["auto_repairs"] = automatic(cat,c)
+				j["r"] = r
+				j["ph"] = "collect"
+			"collect":
+				_collect(j)
+			"probe":
+				# repair_probe(): copy and hypothetical repair before tick 1, the verdict after tick 6.
+				if j["k"] == 0:
+					var pc: Dictionary = c.duplicate(true)
+					var nd := World.device(pc,j["ds"][j["i"]]["id"])
+					var fee: int = Commands.repair_quote(cat,nd)["fee_C"]
+					var have := World.coins_uC(pc)
+					pc["coins_uC"] = Dec.fmt(have-fee*Dec.UC_PER_C) if have > fee*Dec.UC_PER_C else "0"
+					nd["repair"] = {"kind":"normal","end_t":pc["t"]+5,"paid_C":fee}
+					j["pc"] = pc
+					j["pd"] = nd
+				var pr := Tick.step(cat,eco,j["pc"])
+				ticked = true
+				candidate_ticks += 1
+				if not pr["ok"]: return _fail(j,"aid repair projection: "+str(pr["errors"]))
+				automatic(cat,j["pc"])
+				j["k"] += 1
+				if j["k"] == 6:
+					var pd: Dictionary = j["pd"]
+					var sale := 0
+					for f in pr["fields"]:
+						if f["in"]["field"] == pd["field"]: sale = f["out"]["income_uC"]
+					j["pc"] = {}
+					j["pd"] = {}
+					j["k"] = 0
+					if sale > 0 and pd["heat_mH"] <= 100000:
+						j["q"] = j["ds"][j["i"]]
+						j["ph"] = "post"
+					else:
+						j["i"] += 1
+						if j["i"] == j["ds"].size(): j["ph"] = "post"
+			"post":
+				_post(j)
+			"forecast":
+				# future_sale()'s loop, one projection tick per pass.
+				if j["j"] == 0: j["fc"] = c.duplicate(true)
+				var fr := Tick.step(cat,eco,j["fc"])
+				ticked = true
+				forecast_ticks += 1
+				if not fr["ok"]: return _fail(j,"aid future projection: "+str(fr["errors"]))
+				automatic(cat,j["fc"])
+				var i: int = j["j"]
+				if fr["income_uC"] > 0:
+					if use_cache:
+						if forecast_cache.size()+j["path"].size() > eco.cycle_s: forecast_cache.clear()
+						for key in j["path"]: forecast_cache[key] = true
+					_decide(j,true)
+				else:
+					if use_cache and i+1 < eco.cycle_s: j["path"].append(forecast_key(j["fc"]))
+					j["j"] = i+1
+					if j["j"] == eco.cycle_s: _decide(j,false)
+			"aid":
+				return _done(_aid(j))
+	return {}
+
+func _done(r: Dictionary) -> Dictionary:
+	_job = {}
+	return r
+
+## assess()'s error return as step() reports it.
+func _fail(j: Dictionary, error: String) -> Dictionary:
+	var r: Dictionary = j["r"]
+	r["ok"] = false
+	r["errors"].append(error)
+	return _done(r)
+
+func _none(j: Dictionary, reason: String) -> void:
+	j["a"] = {"ok":true,"id":0,"reason":reason}
+	j["ph"] = "aid"
+
+## assess() up to its probe loop.
+func _collect(j: Dictionary) -> void:
+	var cat = j["cat"]
+	var eco = j["eco"]
+	var w: Dictionary = j["c"]
+	if j["r"]["income_uC"] > 0:
+		_none(j,"selling")
+		return
+	var ds: Array = []
+	var fields := {}
+	var rates: Dictionary = eco.rates(w["researched"])
+	for d in w["devices"]:
+		if cat.kinds[d["kind"]]["role"] != "generator" or d["status"] != "normal_expired" or d["repair"] != null or not d["gen_on"]: continue
+		var f := World.field_rec(w,d["field"])
+		if not f["enabled"] or f["paused"]: continue
+		if not fields.has(f["id"]):
+			var devs: Array = w["devices"].filter(func(x):return x["field"] == f["id"])
+			var g := Flow.gather(eco,rates,f,devs,eco.phase_index(w["t"]))
+			fields[f["id"]] = Flow.route(g)
+		var o: Dictionary = fields[f["id"]]
+		if not o["connected"] or o["sale_req"] == 0: continue
+		ds.append(d)
+	if ds.is_empty():
+		_none(j,"no_normal_sale_candidate")
+		return
+	ds.sort_custom(func(a,b):
+		var ca: int = Commands.repair_quote(cat,a)["fee_C"]
+		var cb: int = Commands.repair_quote(cat,b)["fee_C"]
+		if ca != cb: return ca < cb
+		if a["field"] != b["field"]: return a["field"] < b["field"]
+		return a["id"] < b["id"])
+	if World.coins_uC(w) >= Commands.repair_quote(cat,ds.back())["fee_C"]*Dec.UC_PER_C:
+		_none(j,"can_afford")
+		return
+	j["ds"] = ds
+	j["ph"] = "probe"
+
+## assess() after its probe loop, up to future_sale()'s projection.
+func _post(j: Dictionary) -> void:
+	var cat = j["cat"]
+	var eco = j["eco"]
+	var w: Dictionary = j["c"]
+	if j["q"].is_empty():
+		_none(j,"repair_cannot_restore_safe_sale")
+		return
+	if World.coins_uC(w) >= Commands.repair_quote(cat,j["q"])["fee_C"]*Dec.UC_PER_C:
+		_none(j,"can_afford")
+		return
+	var source := false
+	var connected := {}
+	for f in w["fields"]:
+		var net := [false,false,false,false]
+		var customer := false
+		for d in w["devices"]:
+			if d["field"] != f["id"]: continue
+			if eco.role[d["kind"]] == "network": net[eco.stage[d["kind"]]] = true
+			if eco.role[d["kind"]] == "customer": customer = true
+		connected[f["id"]] = customer and not (false in net)
+	for d in w["devices"]:
+		var f := World.field_rec(w,d["field"])
+		if not f["enabled"] or not connected[f["id"]]: continue
+		var role: String = cat.kinds[d["kind"]]["role"]
+		if role == "storage" and d["stock_mE"] > 0: source = true
+		if role != "generator" or f["paused"] or not d["gen_on"]: continue
+		if d["status"] == "ok" or (d["repair"] != null and d["repair"]["kind"] == "normal"): source = true
+		if d["status"] == "normal_expired" and f["auto_maint"] and "T2-01" in w["researched"] and World.coins_uC(w) >= Commands.repair_quote(cat,d)["fee_C"]*Dec.UC_PER_C: source = true
+	if not source:
+		_decide(j,false)
+		return
+	var path: Array = []
+	if use_cache:
+		var k0 := forecast_key(w)
+		if forecast_cache.has(k0):
+			cache_hits += 1
+			_decide(j,true)
+			return
+		path.append(k0)
+	j["path"] = path
+	if eco.cycle_s <= 0:
+		_decide(j,false)
+		return
+	j["ph"] = "forecast"
+
+## assess()'s last lines, from the future_sale() result.
+func _decide(j: Dictionary, sale: bool) -> void:
+	j["fc"] = {}
+	if sale:
+		_none(j,"waiting_for_existing_capacity")
+		return
+	j["a"] = {"ok":true,"id":j["q"]["id"],"reason":"normal_expiry_no_funds"}
+	j["ph"] = "aid"
+
+## step() after assess().
+func _aid(j: Dictionary) -> Dictionary:
+	var cat = j["cat"]
+	var c: Dictionary = j["c"]
+	var r: Dictionary = j["r"]
+	var a: Dictionary = j["a"]
+	r["recovery_reason"] = a["reason"]
+	if a.get("id",0) != 0:
+		if c["first_aid_used"] == 0:
+			var d := World.device(c,a["id"])
+			var fee: int = Commands.repair_quote(cat,d)["fee_C"]
+			var have := World.coins_uC(c)
+			if have < 0 and fee*Dec.UC_PER_C > Dec.INT64_MAX + have:
+				r["ok"] = false
+				r["errors"].append("aid grant %d - (%d) above int64" % [fee*Dec.UC_PER_C,have])
+				return r
+			r["aid_grant_uC"] = fee*Dec.UC_PER_C-have
+			r["aid_device"] = d["id"]
+			c["coins_uC"] = "0"
+			c["first_aid_used"] = 1
+			d["repair"] = {"kind":"normal","end_t":c["t"]+5,"paid_C":fee}
+			r["first_aid"] = 1
+		else:
+			c["bankrupt"] = 1
+			r["bankrupt"] = 1
+	return r

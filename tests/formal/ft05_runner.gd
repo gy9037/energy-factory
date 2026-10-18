@@ -1372,10 +1372,16 @@ func bankrupt_v07(n: int) -> void:
 		"reopen_seq":s.store.seq_hw})
 	s.shutdown()
 
+## One second for every lane, then (FT05-IR-02 S1) frames with no time passing until the lane's tick
+## job has ended, so the lanes are compared tick for tick whatever their frame budget.
 func tick_both(lanes: Array) -> void:
 	wall += 1000
 	mono += 1000000
-	for x in lanes: x.frame()
+	for x in lanes:
+		x.frame()
+		while not x.tick_job().is_empty():
+			x.frame()
+			measures["tick_both_job_frames"] = measures.get("tick_both_job_frames",0)+1
 
 func same(label: String, a, b) -> void:
 	eq(label+" cached == reference",
