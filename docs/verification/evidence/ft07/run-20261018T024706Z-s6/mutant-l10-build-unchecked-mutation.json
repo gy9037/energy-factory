@@ -1,0 +1,11 @@
+{
+  "mutant": "l10-build-unchecked",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "375ade05e2b30eec92b34e32b47ba277e479fed874738fa57b21579060316854",
+  "mutant_copy": "drivers/mutants/layout_dialog-l10-build-unchecked.gd",
+  "mutant_sha256": "fbad2dd70853b02900ae15aedea3dbb25ad610d5d400ffde38f63e43e00e84fd",
+  "old": "\tvar why := _reasons(-1, it)\n\tif not why.is_empty():\n\t\tnotice = \"草稿：不能放置 %s：%s\" % [kind, Reasons.join(cat, why)]\n\t\t_refresh_side()\n\t\treturn\n",
+  "new": ""
+}

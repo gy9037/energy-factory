@@ -285,7 +285,7 @@ func _build_ui() -> void:
 	layout_btn.name = "Layout"
 	layout_btn.text = "布局…"
 	layout_btn.focus_mode = Control.FOCUS_NONE
-	layout_btn.tooltip_text = "在草稿里规划本场布局并保存图纸；草稿是预览，不改变游戏，游戏照常经营"
+	layout_btn.tooltip_text = "在草稿里规划本场布局、保存图纸；草稿是预览，查看差额并确认后才应用到游戏，游戏照常经营"
 	layout_btn.pressed.connect(_open_layout)
 	th.add_child(layout_btn)
 	operating_feedback = Label.new()

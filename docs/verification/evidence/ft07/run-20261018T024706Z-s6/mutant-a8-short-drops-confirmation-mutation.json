@@ -1,0 +1,11 @@
+{
+  "mutant": "a8-short-drops-confirmation",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "375ade05e2b30eec92b34e32b47ba277e479fed874738fa57b21579060316854",
+  "mutant_copy": "drivers/mutants/layout_dialog-a8-short-drops-confirmation.gd",
+  "mutant_sha256": "85f3044142ca8443e44076a29cc41a8e8cbe0d051c2a6d44a9456aef4690d45d",
+  "old": "\t\t\theld = {\"nonce\": n, \"qk\": qk}\n",
+  "new": "\t\t\ts.layout_drop_nonce(n)\n"
+}

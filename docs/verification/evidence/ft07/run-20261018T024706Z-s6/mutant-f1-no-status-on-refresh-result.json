@@ -1,0 +1,32 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "mode": "mutant",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 394,
+  "failures": 13,
+  "failed": [
+    "D01 modal status changes on the same frame although t did not move",
+    "D01 HALTED: modal retry shown, main halt bar shown",
+    "D01 HALTED ends the draft build mode at once",
+    "D01 HALTED: draft menu, save, save-as, name and remove disabled",
+    "D01 HALTED: draft build mode refused",
+    "D01 modal retry while the fault persists stays HALTED, notice in the status",
+    "D01 modal retry after the fault clears: READY, status back, notice shown",
+    "D01 READY again: draft editable",
+    "D01 catch-up done: READY, the offline result notice is readable in the modal",
+    "D03 one online tick (a new published world) makes exactly one new quote",
+    "D03 the table behind is quoted again with a new key; the summary is not",
+    "D03 COINS_SHORT online income covers the shortfall (200 ticks)",
+    "D03 COINS_SHORT totals now show balance -> estimate"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 10.59
+}

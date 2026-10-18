@@ -1,0 +1,11 @@
+{
+  "mutant": "a12-no-receipt",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "375ade05e2b30eec92b34e32b47ba277e479fed874738fa57b21579060316854",
+  "mutant_copy": "drivers/mutants/layout_dialog-a12-no-receipt.gd",
+  "mutant_sha256": "3341e499f0328c980903140a94c95184c88ee4d87ef4be6e064c9202b617a68c",
+  "old": "回执见差额表上方\" % m.session.last_saved_seq\n\tresult_lines = PackedStringArray([_receipt_text(e)])\n",
+  "new": "回执见差额表上方\" % m.session.last_saved_seq\n\tresult_lines = PackedStringArray()\n"
+}

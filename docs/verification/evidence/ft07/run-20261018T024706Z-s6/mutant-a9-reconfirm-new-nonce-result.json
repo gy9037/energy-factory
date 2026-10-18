@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "mode": "mutant",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 394,
+  "failures": 3,
+  "failed": [
+    "D03 COINS_SHORT re-confirmation while still short: the same confirmation is used and kept, no second nonce",
+    "D03 COINS_SHORT funds arrived and 10 more ticks ran: nothing applied by itself, the confirmation still kept",
+    "D03 COINS_SHORT explicit re-confirmation applies with the kept confirmation's nonce"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 8.563
+}

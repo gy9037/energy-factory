@@ -1,0 +1,11 @@
+{
+  "mutant": "l1-edit-outside-ready",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "375ade05e2b30eec92b34e32b47ba277e479fed874738fa57b21579060316854",
+  "mutant_copy": "drivers/mutants/layout_dialog-l1-edit-outside-ready.gd",
+  "mutant_sha256": "840fcc62b6594024b940e6d2835b7fd5937a9da4a7ebc7eec73cab7ee5dd04d9",
+  "old": "return m != null and m.session.state == \"ready\"",
+  "new": "return m != null"
+}

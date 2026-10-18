@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "mode": "mutant",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 394,
+  "failures": 4,
+  "failed": [
+    "D03 refreshes and frames without a change make no new quote",
+    "D03 one online tick (a new published world) makes exactly one new quote",
+    "D03 click selects draft R1 (slot 7); selecting makes no quote",
+    "D03 a draft edit makes exactly one new quote"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 8.099
+}

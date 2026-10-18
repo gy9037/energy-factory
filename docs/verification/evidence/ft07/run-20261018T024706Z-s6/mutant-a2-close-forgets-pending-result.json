@@ -1,0 +1,24 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "mode": "mutant",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 394,
+  "failures": 5,
+  "failed": [
+    "D04 reopen: says the transaction waits for a retry, editing and apply locked",
+    "D04 retry while the fault persists: still HALTED and pending, nothing committed",
+    "D04 the receipt is shown during the catch-up",
+    "D04 draft re-initialised to the new layout",
+    "D04 after the catch-up: READY, the receipt still shown, nothing pending"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 8.099
+}

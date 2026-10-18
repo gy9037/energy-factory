@@ -1,0 +1,11 @@
+{
+  "mutant": "a9-reconfirm-new-nonce",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "375ade05e2b30eec92b34e32b47ba277e479fed874738fa57b21579060316854",
+  "mutant_copy": "drivers/mutants/layout_dialog-a9-reconfirm-new-nonce.gd",
+  "mutant_sha256": "b4677896c9a5911a42a861ee9fd6653508fb152444c5a5c1bc662c30f7aae54e",
+  "old": "\tif not held.is_empty() and held[\"qk\"] == qk and s.layout_issued.has(held[\"nonce\"]):\n",
+  "new": "\tif false:\n"
+}

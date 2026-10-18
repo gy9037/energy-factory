@@ -1,0 +1,11 @@
+{
+  "mutant": "a2-close-forgets-pending",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "375ade05e2b30eec92b34e32b47ba277e479fed874738fa57b21579060316854",
+  "mutant_copy": "drivers/mutants/layout_dialog-a2-close-forgets-pending.gd",
+  "mutant_sha256": "0c2f2e640d28d2a9200714a813321013b265a7d6fdaf86d372613f7ff9e6abfd",
+  "old": "\t_drop_held()\n\t_stop_input()\n\titems = []\n",
+  "new": "\t_drop_held()\n\tpending_nonce = \"\"\n\t_stop_input()\n\titems = []\n"
+}

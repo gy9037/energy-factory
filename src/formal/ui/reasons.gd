@@ -120,6 +120,48 @@ static func replayed(receipt: Dictionary) -> String:
 	return "此前已应用（t=%d），本次没有重复执行" % receipt["t"]
 
 
+const CHAIN_TEXT := {"step_up": "升压", "transmission": "输电", "step_down": "降压", "distribution": "配电",
+	"customer": "售电客户"}
+const REPAIR_TEXT := {"normal": "普通维修", "thermal": "热修"}
+
+
+## FT-07 §5.2 risk object {code, ids, ...} of a layout quote, with its affected ids.
+static func risk(r: Dictionary) -> String:
+	var ids := ids_text(r["ids"])
+	match r["code"]:
+		"STOCK_LOSS":
+			if r["stock"] == "nonzero":
+				return "出售储能 %s：现有库存会随出售清空（数量以执行时为准）" % ids
+			return "出售储能 %s：当前库存为零" % ids
+		"UPGRADE_LOSS":
+			return "出售已升级设备 %s（L%d）：升级费用不退" % [ids, r["level"]]
+		"REPAIR_LOSS":
+			return "出售正在%s的发电机 %s：已付维修费不退" % [REPAIR_TEXT.get(r["repair_class"], r["repair_class"]), ids]
+		"CHAIN_BREAK":
+			var lost: PackedStringArray = []
+			for c in r["before"]:
+				if not (c in r["after"]):
+					lost.append(CHAIN_TEXT.get(c, c))
+			return "售电链断开：之后缺少%s（出售 %s），售电收入会停止" % ["、".join(lost), ids]
+		"RESEARCH_STOP":
+			return "科研停止：研究设备 %s 全部移除" % ids
+		"COOLING_CHANGE":
+			var t := "发电机 %s 的相邻散热改变：之前 %s，之后 %s" % [ids, ids_text(r["before"]), ids_text(r["after"])]
+			if not r["after_new"].is_empty():
+				t += "，另有新建散热 %d 台" % r["after_new"].size()
+			return t
+	return "%s %s" % [r["code"], ids]
+
+
+static func ids_text(ids: Array) -> String:
+	if ids.is_empty():
+		return "无"
+	var parts: PackedStringArray = []
+	for i in ids:
+		parts.append("#%d" % i)
+	return "、".join(parts)
+
+
 ## One layout target: kind, name, anchor and rotation.
 static func target(cat, it: Dictionary) -> String:
 	var nm: String = cat.kinds[it["kind"]]["name"] if cat.kinds.has(it["kind"]) else ""

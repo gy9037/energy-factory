@@ -1,0 +1,11 @@
+{
+  "mutant": "a10-back-keeps-held",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "375ade05e2b30eec92b34e32b47ba277e479fed874738fa57b21579060316854",
+  "mutant_copy": "drivers/mutants/layout_dialog-a10-back-keeps-held.gd",
+  "mutant_sha256": "dcd555bc53c574daee9725f67c4d51473500ac97de4c930d1f84c1ac90a6e4d2",
+  "old": "\t\tif not held.is_empty():\n\t\t\t_drop_held()\n\t\t\tt += \"；保留的确认已取消\"\n",
+  "new": ""
+}

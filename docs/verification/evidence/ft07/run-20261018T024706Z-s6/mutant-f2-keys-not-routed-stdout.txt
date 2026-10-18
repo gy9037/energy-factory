@@ -1,0 +1,80 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL D02 Delete removes it from the draft :: ["C1@3,3,1", "G1@2,6,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0", "C1@9,9,0"]
+FAIL D02 setup: draft dirty again (C1 at J10) :: ["C1@3,3,1", "G1@2,6,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0", "C1@9,9,0"]
+FAIL D02 load over unsaved edits asks first :: 
+FAIL D02 Esc closes the confirmation only, draft kept :: 
+FAIL D03 a draft edit makes exactly one new quote :: got=2 want=3
+FAIL D03 selling R1: R > 0, B = 0, negative net :: [0, 0, 0]
+FAIL D03 totals: negative net as net income, balance -> estimate, the note :: 购买 B 0 C · 退款 R 0 C
+净额 0 C
+余额 981 C → 预计 981 C
+退款按执行时寿命结算；当前预览，实际经营继续
+不能应用：草稿与当前布局相同，无需应用
+FAIL D03 table: counts, the sell line (real id, anchor, refund) and the research-stop risk :: 合计：出售 0 · 移动 0 · 购买 0 · 保留 8
+保留 #2 C1 散热风扇 L0 · D4 r0
+保留 #1 G1 风力发电机 L0 · 正常 · C3 r0
+保留 #3 N1 升压站 L0 · E3 r0
+保留 #4 N2 输电塔 L0 · G3 r0
+保留 #5 N3 降压变电站 L0 · H3 r0
+保留 #6 N4 配电站 L0 · E6 r0
+保留 #8 R1 研究室 L0 · H6 r0
+保留 #7 U1 居民供电接入站 L0 · G6 r0
+FAIL D03 apply open for a real change in READY :: 购买 B 0 C · 退款 R 0 C
+净额 0 C
+余额 981 C → 预计 981 C
+退款按执行时寿命结算；当前预览，实际经营继续
+不能应用：草稿与当前布局相同，无需应用
+FAIL D03 apply opens the confirmation; nothing issued yet :: 
+FAIL D03 the summary: confirm-first line, money lines, the note, counts, sell line and risk :: 
+FAIL D03 a tick leaves the open summary as it was (frozen) :: 
+FAIL D03 the table behind is quoted again with a new key; the summary is not :: 
+FAIL D03 the reason is shown with what changed, above the table ::  | 合计：出售 0 · 移动 1 · 购买 0 · 保留 7
+移动 #2 C1 散热风扇 L0 · J10 r0 → D4 r0
+保留 #1 G1 风力发电机 L0 · 正常 · C3 r0
+保留 #3 N1 升压站 L0 · E3 r0
+保留 #4 N2 输电塔 L0 · G3 r0
+保留 #5 N3 降压变电站 L0 · H3 r0
+保留 #6 N4 配电站 L0 · E6 r0
+保留 #8 R1 研究室 L0 · H6 r0
+保留 #7 U1 居民供电接入站 L0 · G6 r0
+风险：发电机 #1 的相邻散热改变：之前 无，之后 #2
+FAIL D03 R1 still in the world; the draft is kept for a new confirmation :: 
+FAIL D03 applied the confirmed key: R1 #8 sold, C1 #2 back at D4, saved :: 布局已应用，已保存（第 3 代）
+FAIL D03 apply message with the generation; the receipt above the table :: 已应用到游戏并保存（第 3 代）；回执见差额表上方 | 回执（t=2，场地 F01）：移动 #2；净额 0 C
+
+合计：出售 0 · 移动 0 · 购买 0 · 保留 8
+保留 #2 C1 散热风扇 L0 · D4 r0
+保留 #1 G1 风力发电机 L0 · 正常 · C3 r0
+保留 #3 N1 升压站 L0 · E3 r0
+保留 #4 N2 输电塔 L0 · G3 r0
+保留 #5 N3 降压变电站 L0 · H3 r0
+保留 #6 N4 配电站 L0 · E6 r0
+保留 #8 R1 研究室 L0 · H6 r0
+保留 #7 U1 居民供电接入站 L0 · G6 r0
+FAIL D03 COINS_SHORT Esc on the re-confirmation: only it closes, the kept confirmation is cancelled :: 未执行：金币不足，还差 100 C。已保留这次确认：收入到账后点“再次确认应用…”执行；不会自动执行
+FAIL D04 setup: R1 removed in the draft, apply open :: ["C1@3,3,0", "G1@2,2,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+FAIL D04 blueprint save failure: blueprint message only, game running, apply still open :: 图纸未保存：写入失败（注入）；草稿保留
+FAIL D04 game save failure on apply: HALTED with the transaction pending :: ready
+FAIL D04 the game failure is reported in the apply area; the blueprint message is untouched :: 
+FAIL D04 status: not applied, the store's reason, the retry saves this transaction, closing keeps it :: 游戏照常经营（已保存 · 第 1 代（验证目录））；草稿只是预览，未应用，保存图纸不改变游戏
+FAIL D04 close button warns the transaction stays; retry shown :: 关闭
+FAIL D04 HALTED pending: draft menu, save, save-as, name and remove disabled :: menu=false save=false as=false name=true rm=false
+FAIL D04 HALTED pending: press-and-drag on a draft device does not enter the move :: MOVE_PREVIEW
+FAIL D04 HALTED pending: draft build mode refused :: BUILD
+FAIL D04 HALTED pending: save paths write no blueprint :: got=["64713695fd25bf534452dca1693fc38b.0000000000000001.json", "64713695fd25bf534452dca1693fc38b.0000000000000002.json", "89f8e7c2e40ada340851be3fa8cd41fc.0000000000000001.pending"] want=["89f8e7c2e40ada340851be3fa8cd41fc.0000000000000001.pending"]
+FAIL D04 HALTED pending: apply closed, the reason names the next step :: 购买 B 0 C · 退款 R 0 C
+净额 0 C
+余额 980 C → 预计 980 C
+退款按执行时寿命结算；当前预览，实际经营继续
+不能应用：草稿与当前布局相同，无需应用
+FAIL D04 the Session refuses to cancel it :: got=["NONCE_UNKNOWN"] want=["PENDING_TXN"]
+FAIL D04 close the view: modal hidden, the transaction still pending :: 
+FAIL D04 reopen: says the transaction waits for a retry, editing and apply locked :: 
+FAIL D04 retry while the fault persists: still HALTED and pending, nothing committed :: ready
+FAIL D04 retry commits the pending transaction (its nonce in the log, R1 sold) :: []
+FAIL D04 the receipt is shown during the catch-up ::  | 合计：出售 0 · 移动 0 · 购买 0 · 保留 8
+FAIL D04 draft re-initialised to the new layout :: ["C1@3,3,0", "G1@2,2,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+FAIL D04 after the catch-up: READY, the receipt still shown, nothing pending :: ready | 
+FAIL D04 one transaction in the log :: got=0 want=1
+FT07_UI checks=394 failures=38 elapsed_ms=8019

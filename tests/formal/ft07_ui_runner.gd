@@ -1,11 +1,19 @@
 extends SceneTree
-## FT-07 S5 headless UI runner (kickoff checklist §6.2 D01/D02, §3.1, §8): the layout modal over the
-## real formal main scene. D01: full-window modal, independent draft, the world keeps running, and a
-## save fault (t unchanged), RECOVERING, READ_ONLY (second window) and BANKRUPT reach the modal at
-## once and stop editing. D02: draft drag / R / build / remove, initial value = current layout, load
-## never applies, overwrite asks first, save keeps the blueprint after cancel, a failed save keeps the
-## draft, a plain cancel adds no blueprint. Plus modal fit at 1280x720 / 1920x1080 x 100/125/150 %.
-## S5 issues no nonce and applies nothing (S6); every case checks the world and its files are untouched.
+## FT-07 S5/S6 headless UI runner (kickoff checklist §6.2 D01–D05, §3.1, §7.1, §8): the layout modal
+## over the real formal main scene. D01: full-window modal, independent draft, the world keeps running,
+## and a save fault (t unchanged), RECOVERING, READ_ONLY (second window) and BANKRUPT reach the modal
+## at once, stop editing and close apply with the next step. D02: draft drag / R / build / remove,
+## initial value = current layout, load never applies, overwrite asks first, save keeps the blueprint
+## after cancel, a failed save keeps the draft, a plain cancel adds no blueprint (no world change).
+## D03: difference table (B / R / net incl. negative net, balance → estimate, dynamic-refund note,
+## lines, risks), quoted again only on a world or draft change; apply needs Confirm of a frozen
+## summary; a change before Confirm is NEEDS_RECONFIRM and the old click never applies; a double
+## Confirm applies once; COINS_SHORT keeps the confirmation, nothing applies by itself, and close /
+## Back / an edit end it; game and blueprint save failures are reported apart. D04: a failed game save
+## leaves the transaction pending (HALTED): close warns and keeps it, editing is locked, Esc and close
+## never revoke it, the retry's receipt is shown and stays through the catch-up. D05 (fit): 1280x720 /
+## 1920x1080 x UI 100/125/150 % x map zoom 75/100/125/150 (all 24 combinations, none sampled) with the
+## longest texts (risks, apply confirmation, HALTED with a pending transaction).
 ## Run: HOME=/tmp/godot-home Godot --headless --path <worktree> --script tests/formal/ft07_ui_runner.gd \
 ##        ++ --scratch=<abs dir outside default user dirs> --out=<abs json path>
 ## Writes only below --scratch (verification dirs) and to --out. Exit code 0 only if every check
@@ -15,6 +23,7 @@ extends SceneTree
 const Catalog = preload("res://src/formal/content/catalog.gd")
 const World = preload("res://src/formal/model/world.gd")
 const Layout = preload("res://src/formal/model/layout.gd")
+const Dec = preload("res://src/formal/model/dec.gd")
 const WorldStore = preload("res://src/formal/save/world_store.gd")
 const GridBasis = preload("res://src/formal/ui/grid_basis.gd")
 const FormalMain = preload("res://src/formal/formal_main.gd")
@@ -24,6 +33,17 @@ const WINDOWS := [Vector2i(1280, 720), Vector2i(1920, 1080)]
 const SCALES := [100, 125, 150]
 ## The bootstrap layout as a normalised draft (sorted by kind), slot i = virtual id i + 1.
 const BOOT_ROWS := ["C1@3,3,0", "G1@2,2,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+## Apply closed outside READY: the reason shown must name the next step (D04).
+const NEXT := {"HALTED": "保存故障中，请先重试保存", "RECOVERING": "正在补算，完成后可以应用",
+	"READ_ONLY": "只读，关闭视图后可在主界面接管", "BANKRUPT": "已破产，关闭视图后可确认开始新一轮",
+	"HALTED pending": "交易待重试保存"}
+## Three new G1 (3 x 360 C) cost more than the layout save's balance.
+const G_CELLS := [Vector2i(2, 6), Vector2i(3, 6), Vector2i(5, 6)]
+const NOTE_DYN := "退款按执行时寿命结算；当前预览，实际经营继续"
+## Real ids in the layout save.
+const ID_C1 := 2
+const ID_R1 := 8
+const ZOOM_PCTS := [75, 100, 125, 150]
 
 var cat
 var results: Array = []
@@ -65,11 +85,14 @@ func _main(out: String) -> void:
 	await d01_readonly()
 	await d01_bankrupt()
 	await d02()
+	await d03()
+	await d03_coins()
+	await d04()
 	await fit()
 	await unmount()
 	# A script error aborts its phase without a failed check; every phase must reach its end.
 	cur = "runner"
-	eq("every phase ran to its end", done, ["D01", "D01 READ_ONLY", "D01 BANKRUPT", "D02", "S5 fit"])
+	eq("every phase ran to its end", done, ["D01", "D01 READ_ONLY", "D01 BANKRUPT", "D02", "D03", "D03 COINS_SHORT", "D04", "D05 fit"])
 	_finish(out, t0)
 
 
@@ -198,6 +221,30 @@ func seq() -> int:
 
 func snap() -> String:
 	return JSON.stringify([m.session.world["seq"], m.session.world["t"], m.session.world["devices"], m.session.world["coins_uC"]])
+
+
+func coins_C() -> int:
+	return Dec.coins_floor_C(World.coins_uC(m.session.world))
+
+
+func log_size() -> int:
+	return m.session.world["layout_txn_log"].size()
+
+
+func log_entry(n: String) -> Dictionary:
+	for e in m.session.world["layout_txn_log"]:
+		if e["nonce"] == n:
+			return e
+	return {}
+
+
+## The current layout of F01 in the world, normalised like a draft.
+func world_rows() -> Array:
+	var raw: Array = []
+	for x in m.session.world["devices"]:
+		if x["field"] == "F01":
+			raw.append({"kind": x["kind"], "x": x["x"], "y": x["y"], "rot": x["rot"]})
+	return rows(Layout.normalize_intent(cat, "F01", raw)["items"])
 
 
 ## World generation files of a save dir (a draft action must never write one).
@@ -335,6 +382,10 @@ func locked_checks(tag: String, dir: String) -> void:
 	d._on_save(false)
 	eq("%s: save paths write no blueprint" % tag, bp_files(dir), files)
 	eq("%s: draft kept unchanged" % tag, rows(d.items), before)
+	ok("%s: apply closed, the reason names the next step" % tag, d.apply_btn.disabled and d.totals.text.contains("不能应用：" + NEXT[tag]), d.totals.text)
+	var issued: Array = m.session.layout_issued.keys()
+	d._on_apply()
+	ok("%s: the apply entry opens no confirmation and issues nothing" % tag, not d.ask.visible and m.session.layout_issued.keys() == issued, "")
 	tap(KEY_ESCAPE)
 	await process_frame
 	ok("%s: Esc does not close the modal" % tag, d.visible, "")
@@ -654,50 +705,386 @@ func _items(r: Array) -> Array:
 	return out
 
 
-# ---------------------------------------------------------------- fit
+# ---------------------------------------------------------------- D03
 
 
-## The modal and every draft control stay inside the window at each size and UI scale.
+## Difference table, frozen confirmation, NEEDS_RECONFIRM, double Confirm.
+func d03() -> void:
+	cur = "D03"
+	var dir := layout_save("s6-d03")
+	await mount(dir, WINDOWS[0], 100)
+	if not ok("layout save ready", m.session.state == "ready", m.session.message):
+		return
+	var d = dlg()
+	m.layout_btn.pressed.emit()
+	await frames(2)
+	ok("clean draft: table all keep, apply closed with the reason", d.apply_btn.disabled and d.diff.text.begins_with("合计：出售 0 · 移动 0 · 购买 0 · 保留 8")
+		and d.totals.text.contains("不能应用：草稿与当前布局相同，无需应用"), d.totals.text + " | " + d.diff.text.get_slice("\n", 0))
+	ok("totals: B / R / net, balance -> estimate and the dynamic-refund note", d.totals.text.begins_with("购买 B 0 C · 退款 R 0 C\n净额 0 C\n余额 980 C → 预计 980 C\n" + NOTE_DYN), d.totals.text)
+	ok("no apply message yet: its line is hidden (no empty line in the fixed column)", d.apply_msg.text == "" and not d.apply_msg.visible, str(d.apply_msg.visible))
+	# Quoted again only on a world or draft change, never per refresh or frame.
+	var q0: int = d.quotes_made
+	for k in 3:
+		d.refresh_status()
+		await process_frame
+	eq("refreshes and frames without a change make no new quote", d.quotes_made, q0)
+	await tick_once()
+	eq("one online tick (a new published world) makes exactly one new quote", d.quotes_made, q0 + 1)
+	await click(dcpt(Vector2i(7, 5)))
+	eq("click selects draft R1 (slot 7); selecting makes no quote", [d.sel, d.quotes_made], [7, q0 + 1])
+	tap(KEY_DELETE)
+	await process_frame
+	eq("a draft edit makes exactly one new quote", d.quotes_made, q0 + 2)
+	var q: Dictionary = d.quote
+	var refund: int = q.get("refund_C", 0)
+	var have := coins_C()
+	ok("selling R1: R > 0, B = 0, negative net", q["ok"] and q["buy_C"] == 0 and refund > 0 and q["net_C"] == -refund, str([q.get("buy_C"), refund, q.get("net_C")]))
+	metrics["d03_refund_R1_C"] = refund
+	ok("totals: negative net as net income, balance -> estimate, the note", d.totals.text.begins_with("购买 B 0 C · 退款 R %d C\n净额 %d C（净收入 %d C）\n余额 %d C → 预计 %d C\n%s"
+		% [refund, -refund, refund, have, have + refund, NOTE_DYN]), d.totals.text)
+	ok("table: counts, the sell line (real id, anchor, refund) and the research-stop risk", d.diff.text.begins_with("合计：出售 1 · 移动 0 · 购买 0 · 保留 7")
+		and d.diff.text.contains("出售 #8 R1 ") and d.diff.text.contains("H6 r0 · 退款 %d C" % refund) and d.diff.text.contains("风险：科研停止：研究设备 #8 全部移除"), d.diff.text)
+	ok("apply open for a real change in READY", not d.apply_btn.disabled and d.apply_btn.text == "应用到游戏…" and not d.totals.text.contains("不能应用"), d.totals.text)
+	# Step 1 freezes the summary; nothing is issued before Confirm.
+	d.apply_btn.pressed.emit()
+	ok("apply opens the confirmation; nothing issued yet", d.ask.visible and d.ask.title.text == "确认把草稿应用到游戏（场地 F01）" and d.ask.ok_btn.text == "确认应用"
+		and m.session.layout_issued.is_empty(), d.ask.title.text)
+	var summary: String = d.ask.info.text
+	ok("the summary: confirm-first line, money lines, the note, counts, sell line and risk", summary.begins_with("确认后才执行；若确认前布局、价格或风险已经变化，不会执行，会请你重新确认。")
+		and summary.contains("净额 %d C（净收入 %d C）" % [-refund, refund]) and summary.contains(NOTE_DYN) and summary.contains("合计：出售 1 · 移动 0 · 购买 0 · 保留 7")
+		and summary.contains("出售 #8 R1") and summary.contains("风险：科研停止"), summary)
+	var qk_shown: String = d._shown.get("quote_key", "")
+	await tick_once()
+	ok("a tick leaves the open summary as it was (frozen)", d.ask.visible and d.ask.info.text == summary, "")
+	# The world changes while the confirmation is open: C1 #2 moves from D4 to J10 (a real command).
+	var mv: Dictionary = m.session.submit("move", [ID_C1, 3, 3, 0, 9, 9, 0])
+	await process_frame
+	ok("setup: C1 #2 moved in the world while the confirmation is open", mv["ok"] and World.device(m.session.world, ID_C1).get("x") == 9, str(mv["reasons"]))
+	ok("the table behind is quoted again with a new key; the summary is not", d.quote.get("quote_key", "") != qk_shown and d.ask.visible and d.ask.info.text == summary, "")
+	var after_move := snap()
+	d.ask.ok_btn.pressed.emit()
+	await process_frame
+	ok("Confirm of the old summary: NEEDS_RECONFIRM, nothing applied or issued", not d.ask.visible and log_size() == 0 and snap() == after_move
+		and m.session.layout_issued.is_empty() and m.session.state == "ready", "log=%d" % log_size())
+	ok("the reason is shown with what changed, above the table", d.apply_msg.text.begins_with("布局、价格或风险已变化，未执行；请查看新报价后重新确认")
+		and d.diff.text.begins_with("与你确认的报价相比：") and d.diff.text.contains("现在：移动 #2 C1") and d.diff.text.contains("原来：保留 #2 C1"), d.apply_msg.text + " | " + d.diff.text)
+	ok("R1 still in the world; the draft is kept for a new confirmation", World.device(m.session.world, ID_R1).get("kind", "") == "R1" and d.dirty
+		and not rows(d.items).has("R1@7,5,0") and not d.apply_btn.disabled, "")
+	# A new confirmation carries the new key; a double Confirm applies once.
+	d.apply_btn.pressed.emit()
+	var qk2: String = d._shown.get("quote_key", "")
+	ok("new confirmation carries the new key and lists the move back", d.ask.visible and qk2 == d.quote.get("quote_key", "") and qk2 != qk_shown
+		and d.ask.info.text.contains("移动 #2 C1") and d.ask.info.text.contains("J10 r0 → D4 r0"), d.ask.info.text)
+	d.ask.ok_btn.pressed.emit()
+	d.ask.ok_btn.pressed.emit()
+	await process_frame
+	eq("double Confirm: applied once (one log entry)", log_size(), 1)
+	var e: Dictionary = m.session.world["layout_txn_log"][0] if log_size() > 0 else {"t": -1, "quote_key": ""}
+	ok("applied the confirmed key: R1 #8 sold, C1 #2 back at D4, saved", e["quote_key"] == qk2 and World.device(m.session.world, ID_R1).is_empty()
+		and World.device(m.session.world, ID_C1).get("x") == 3 and m.session.state == "ready" and m.session.message.begins_with("布局已应用，已保存"), m.session.message)
+	ok("apply message with the generation; the receipt above the table", d.apply_msg.text == "已应用到游戏并保存（第 %d 代）；回执见差额表上方" % m.session.last_saved_seq
+		and d.diff.text.begins_with("回执（t=%d，场地 F01）：出售 #8；移动 #2；净额 %d C" % [e["t"], -refund]), d.apply_msg.text + " | " + d.diff.text)
+	ok("draft re-initialised to the new layout, nothing left to apply", rows(d.items) == world_rows() and not d.dirty and d.apply_btn.disabled
+		and d.totals.text.contains("无需应用") and d.notice.begins_with("布局已应用到游戏"), str(rows(d.items)))
+	eq("no confirmation left issued", m.session.layout_issued.size(), 0)
+	d.close_btn.pressed.emit()
+	await process_frame
+	ok("close: modal hidden, the receipt stays in the world log", not d.visible and log_size() == 1, "")
+	done.append(cur)
+
+
+## Apply + Confirm of a draft the balance cannot pay: COINS_SHORT keeps the confirmation; its nonce.
+func short_confirm(d) -> String:
+	d.apply_btn.pressed.emit()
+	d.ask.ok_btn.pressed.emit()
+	await process_frame
+	return d.held.get("nonce", "")
+
+
+func d03_coins() -> void:
+	cur = "D03 COINS_SHORT"
+	var dir := layout_save("s6-coins")
+	await mount(dir, WINDOWS[0], 100)
+	if not ok("layout save ready", m.session.state == "ready", m.session.message):
+		return
+	var d = dlg()
+	m.layout_btn.pressed.emit()
+	await frames(2)
+	for c in G_CELLS:
+		await draft_build("G1", c)
+	var have := coins_C()
+	var short: int = 3 * 360 - have
+	ok("setup: three new G1 in the draft cost more than the balance", rows(d.items).size() == 11 and short > 0 and d.quote["funding"].get("short_C") == short, str(d.quote.get("funding")))
+	ok("totals: B, positive net, the shortfall; apply stays open", d.totals.text.begins_with("购买 B 1080 C · 退款 R 0 C\n净额 1080 C（支出）\n余额 %d C：金币不足，还差 %d C\n%s" % [have, short, NOTE_DYN])
+		and not d.apply_btn.disabled, d.totals.text)
+	d.apply_btn.pressed.emit()
+	ok("the confirmation says it will not execute, will be kept and never runs by itself", d.ask.visible
+		and d.ask.info.text.contains("当前金币不足，还差 %d C：确认后不会执行，这次确认会保留；收入到账后可再次确认，不会自动执行。" % short), d.ask.info.text)
+	d.ask.ok_btn.pressed.emit()
+	await process_frame
+	var n1: String = d.held.get("nonce", "")
+	ok("Confirm: COINS_SHORT, nothing applied, the confirmation kept (I)", log_size() == 0 and n1 != "" and m.session.layout_issued.keys() == [n1]
+		and d.apply_btn.text == "再次确认应用…" and not d.apply_btn.disabled, d.apply_btn.text)
+	eq("message: not executed, kept, runs only on a re-confirmation", d.apply_msg.text, "未执行：金币不足，还差 %d C。已保留这次确认：收入到账后点“再次确认应用…”执行；不会自动执行" % short)
+	# Back from the re-confirmation ends the kept confirmation.
+	d.apply_btn.pressed.emit()
+	ok("re-confirmation opens", d.ask.visible, "")
+	d.ask.cancel_btn.pressed.emit()
+	await process_frame
+	ok("Back: the kept confirmation is cancelled (I empty)", d.held.is_empty() and m.session.layout_issued.is_empty() and d.apply_btn.text == "应用到游戏…", "")
+	eq("Back: message", d.apply_msg.text, "已返回，未执行；保留的确认已取消")
+	# Esc on the re-confirmation likewise; the modal stays.
+	var n2: String = await short_confirm(d)
+	d.apply_btn.pressed.emit()
+	tap(KEY_ESCAPE)
+	await process_frame
+	ok("Esc on the re-confirmation: only it closes, the kept confirmation is cancelled", n2 != "" and n2 != n1 and not d.ask.visible and d.visible
+		and d.held.is_empty() and m.session.layout_issued.is_empty(), d.apply_msg.text)
+	# A draft edit ends it.
+	var n3: String = await short_confirm(d)
+	await draft_build("C1", Vector2i(9, 9))
+	ok("a draft edit cancels the kept confirmation", n3 != "" and d.held.is_empty() and m.session.layout_issued.is_empty() and rows(d.items).has("C1@9,9,0"), "")
+	eq("edit: message", d.apply_msg.text, "草稿已修改：保留的确认已取消")
+	await click(dcpt(Vector2i(9, 9)))
+	tap(KEY_DELETE)
+	await process_frame
+	# Closing the view ends it.
+	var n4: String = await short_confirm(d)
+	d.close_btn.pressed.emit()
+	await process_frame
+	ok("close cancels the kept confirmation", n4 != "" and not d.visible and d.held.is_empty() and m.session.layout_issued.is_empty(), "")
+	# Kept, re-confirmed while short (same nonce), then income arrives: nothing runs by itself.
+	m.layout_btn.pressed.emit()
+	await frames(2)
+	for c in G_CELLS:
+		await draft_build("G1", c)
+	var n5: String = await short_confirm(d)
+	d.apply_btn.pressed.emit()
+	d.ask.ok_btn.pressed.emit()
+	await process_frame
+	ok("re-confirmation while still short: the same confirmation is used and kept, no second nonce", n5 != "" and d.held.get("nonce", "") == n5
+		and m.session.layout_issued.keys() == [n5] and log_size() == 0, str(m.session.layout_issued.keys()))
+	var ticks := 0
+	var ran := false
+	while ticks < 200 and not d.quote["funding"]["ok"]:
+		await tick_once()
+		ticks += 1
+		ran = ran or log_size() != 0 or d.held.get("nonce", "") != n5
+	metrics["coins_short_ticks_to_funded"] = ticks
+	for k in 10:
+		await tick_once()
+		ran = ran or log_size() != 0 or d.held.get("nonce", "") != n5
+	ok("online income covers the shortfall (%d ticks)" % ticks, d.quote["funding"]["ok"] and m.session.state == "ready", str(d.quote["funding"]))
+	ok("funds arrived and 10 more ticks ran: nothing applied by itself, the confirmation still kept", not ran and log_size() == 0
+		and m.session.layout_issued.keys() == [n5] and d.apply_btn.text == "再次确认应用…", "")
+	ok("totals now show balance -> estimate", d.totals.text.contains("余额 %d C → 预计 %d C" % [coins_C(), coins_C() - 1080]), d.totals.text)
+	d.apply_btn.pressed.emit()
+	ok("the re-confirmation summary has the estimate and no shortfall warning", d.ask.visible and d.ask.info.text.contains("→ 预计") and not d.ask.info.text.contains("金币不足"), d.ask.info.text)
+	d.ask.ok_btn.pressed.emit()
+	await process_frame
+	ok("explicit re-confirmation applies with the kept confirmation's nonce", log_size() == 1 and not log_entry(n5).is_empty() and d.held.is_empty()
+		and m.session.layout_issued.is_empty(), "log=%d" % log_size())
+	ok("three G1 built; the receipt is shown", d.diff.text.begins_with("回执（t=") and d.diff.text.contains("新建 #9、#10、#11") and d.apply_btn.text == "应用到游戏…", d.diff.text.get_slice("\n", 0))
+	d.close_btn.pressed.emit()
+	await process_frame
+	done.append(cur)
+
+
+# ---------------------------------------------------------------- D04
+
+
+## A failed game save leaves the layout transaction pending (HALTED) until a retry commits it.
+func d04() -> void:
+	cur = "D04"
+	var dir := layout_save("s6-d04")
+	await mount(dir, WINDOWS[0], 100)
+	if not ok("layout save ready", m.session.state == "ready", m.session.message):
+		return
+	var d = dlg()
+	m.layout_btn.pressed.emit()
+	await frames(2)
+	await click(dcpt(Vector2i(7, 5)))
+	tap(KEY_DELETE)
+	await process_frame
+	ok("setup: R1 removed in the draft, apply open", not rows(d.items).has("R1@7,5,0") and not d.apply_btn.disabled, str(rows(d.items)))
+	# A blueprint save failure is reported in the blueprint area only; the game is not affected.
+	d.bp.fault = {"write": true}
+	d.name_edit.text = "D04 图纸"
+	d.save_as_btn.pressed.emit()
+	ok("blueprint save failure: blueprint message only, game running, apply still open", d.bp_msg.text.begins_with("图纸未保存") and d.bp_msg.text.ends_with("草稿保留")
+		and d.apply_msg.text == "" and m.session.state == "ready" and d.status_label.text.begins_with("游戏照常经营") and not d.apply_btn.disabled, d.bp_msg.text)
+	d.bp.fault = {}
+	var bp_text: String = d.bp_msg.text
+	var base := snap()
+	var gens := world_files(dir)
+	m.session.store.fault = {"write": true}
+	d.apply_btn.pressed.emit()
+	d.ask.ok_btn.pressed.emit()
+	await process_frame
+	var n: String = m.session.layout_pending.get("nonce", "")
+	ok("game save failure on apply: HALTED with the transaction pending", m.session.state == "halted" and n != "" and d.pending_nonce == n, m.session.state)
+	ok("the game failure is reported in the apply area; the blueprint message is untouched", d.apply_msg.text == "游戏未保存：布局交易未应用；重试保存会保存本次交易，关闭视图不会撤销它"
+		and d.apply_msg.visible and d.bp_msg.text == bp_text, d.apply_msg.text)
+	# The failed write may leave a world-N.json.pending residue (store behaviour); no generation is committed.
+	var committed := world_files(dir).filter(func(f): return not f.ends_with(".pending"))
+	metrics["d04_world_files_after_failed_save"] = world_files(dir)
+	eq("nothing committed: world, committed generations and log as before", [snap(), committed, log_size()], [base, gens, 0])
+	ok("status: not applied, the store's reason, the retry saves this transaction, closing keeps it", d.status_label.text.begins_with("未应用：保存失败；重试将保存本次交易。")
+		and d.status_label.text.contains(m.session.message) and m.session.message.contains("写入失败")
+		and d.status_label.text.contains("关闭视图（待保存交易仍保留，不会撤销）"), d.status_label.text)
+	ok("close button warns the transaction stays; retry shown", d.close_btn.text == "关闭视图（待保存交易仍保留）" and d.retry_btn.visible, d.close_btn.text)
+	await locked_checks("HALTED pending", dir)
+	eq("Esc and the locked paths kept the pending transaction", m.session.layout_pending.get("nonce", ""), n)
+	eq("the Session refuses to cancel it", m.session.layout_drop_nonce(n)["reasons"].map(func(x): return x["code"]), ["PENDING_TXN"])
+	d.close_btn.pressed.emit()
+	await process_frame
+	ok("close the view: modal hidden, the transaction still pending", not d.visible and m.session.layout_pending.get("nonce", "") == n and m.session.state == "halted", "")
+	m.layout_btn.pressed.emit()
+	await frames(2)
+	ok("reopen: says the transaction waits for a retry, editing and apply locked", d.visible and d.apply_msg.text == "游戏未保存：上次的布局交易等待重试保存；关闭视图不会撤销它"
+		and d.apply_btn.disabled and d.totals.text.contains("不能应用：" + NEXT["HALTED pending"]) and d.close_btn.text == "关闭视图（待保存交易仍保留）"
+		and d.dmenu.button("C1").disabled, d.apply_msg.text)
+	d.retry_btn.pressed.emit()
+	await process_frame
+	ok("retry while the fault persists: still HALTED and pending, nothing committed", m.session.state == "halted" and m.session.layout_pending.get("nonce", "") == n
+		and log_size() == 0 and d.pending_nonce == n, m.session.state)
+	# The fault clears; the retry commits the transaction and a catch-up follows.
+	m.session.store.fault = {}
+	m.session.budget_us = 0
+	wall_ms = int(m.session.world["wall_consumed_ms"]) + 200000
+	d.retry_btn.pressed.emit()
+	await process_frame
+	var e := log_entry(n)
+	ok("retry commits the pending transaction (its nonce in the log, R1 sold)", not e.is_empty() and m.session.layout_pending.is_empty()
+		and World.device(m.session.world, ID_R1).is_empty(), str(m.session.layout_pending.keys()))
+	eq("a catch-up runs after the retry", m.session.state, "recovering")
+	var receipt := "回执（t=%d，场地 F01）：出售 #8" % e.get("t", -1)
+	ok("the receipt is shown during the catch-up", d.apply_msg.text == "重试成功：布局交易已应用并保存；回执见差额表上方" and d.diff.text.begins_with(receipt), d.apply_msg.text + " | " + d.diff.text.get_slice("\n", 0))
+	ok("draft re-initialised to the new layout", rows(d.items) == world_rows() and not rows(d.items).has("R1@7,5,0") and not d.dirty and d.pending_nonce == "", str(rows(d.items)))
+	m.session.budget_us = 1000000
+	for k in 60:
+		if m.session.state != "recovering":
+			break
+		await process_frame
+	ok("after the catch-up: READY, the receipt still shown, nothing pending", m.session.state == "ready" and d.visible
+		and d.apply_msg.text == "重试成功：布局交易已应用并保存；回执见差额表上方" and d.diff.text.begins_with(receipt) and d.close_btn.text == "关闭", "%s | %s" % [m.session.state, d.apply_msg.text])
+	eq("one transaction in the log", log_size(), 1)
+	if m.recovery_results.visible:
+		tap(KEY_ESCAPE)
+		await process_frame
+	d.close_btn.pressed.emit()
+	await process_frame
+	done.append(cur)
+
+
+# ---------------------------------------------------------------- D05 fit
+
+
+## Window edges, the non-scrolling side column, and every scrolled control brought into view.
+func fit_check(d, ws: Vector2i, tag: String) -> void:
+	var win := Rect2(Vector2.ZERO, Vector2(ws))
+	var bad: Array = []
+	for c in [d.box, d.title, d.close_btn, d.status_box, d.retry_btn, d.dmenu, d.dview, d.side_col, d.totals, d.apply_btn, d.apply_msg, d.side_scroll, d.notice_label]:
+		if c.is_visible_in_tree() and not win.encloses(c.get_global_rect()):
+			bad.append("%s %s" % [c.name, str(c.get_global_rect())])
+	ok("%s: modal, status, totals, apply and the side column inside the window" % tag, bad.is_empty(), str(bad))
+	var heights := {"scroll": int(d.side_scroll.size.y), "totals": int(d.totals.size.y), "apply_btn": int(d.apply_btn.size.y),
+		"apply_msg": int(d.apply_msg.size.y) if d.apply_msg.visible else 0, "status": int(d.status_box.size.y), "col": int(d.side_col.size.y)}
+	metrics["side_heights_" + tag] = heights
+	ok("%s: the scrolled part of the side column is usable (>= 60 px)" % tag, d.side_scroll.size.y >= 60, str(heights))
+	var sr: Rect2 = d.side_scroll.get_global_rect()
+	var hidden: Array = []
+	for c in [d.info, d.remove_btn, d.diff, d.bp_list, d.bp_used, d.name_edit, d.load_btn, d.save_btn, d.save_as_btn, d.delete_btn, d.bp_msg]:
+		d.side_scroll.ensure_control_visible(c)
+		await process_frame
+		var r: Rect2 = c.get_global_rect()
+		var in_x: bool = r.position.x >= sr.position.x - 0.5 and r.end.x <= sr.end.x + 0.5
+		var in_y: bool = r.position.y >= sr.position.y - 0.5 and r.end.y <= sr.end.y + 0.5
+		if r.size.y > sr.size.y:  # taller than the viewport: in view and scrollable over its height
+			in_y = r.position.y < sr.end.y and r.end.y > sr.position.y and d.side_scroll.get_v_scroll_bar().max_value + 0.5 >= d.side.size.y
+		if not (in_x and in_y):
+			hidden.append("%s %s in %s" % [c.name, str(r), str(sr)])
+	ok("%s: every scrolled control comes fully into view, none clipped sideways" % tag, hidden.is_empty(), str(hidden))
+	d.side_scroll.scroll_vertical = 0
+	await process_frame
+
+
+## D05: 1280x720 / 1920x1080 x UI 100/125/150 % x map zoom 75/100/125/150 (24 combinations), with the
+## longest texts: three sold devices (risks), the apply confirmation, HALTED with a pending transaction.
 func fit() -> void:
-	cur = "S5 fit"
-	var dir := layout_save("s5-fit")
+	cur = "D05 fit"
+	var dir := layout_save("s6-fit")
 	for ws in WINDOWS:
 		for pct in SCALES:
 			await mount(dir, ws, pct)
+			var tag := "%dx%d@%d%%" % [ws.x, ws.y, pct]
+			if not ok("%s: save ready" % tag, m.session.state == "ready", m.session.message):
+				continue
 			m.layout_btn.pressed.emit()
 			await frames(3)
 			var d = dlg()
-			var win := Rect2(Vector2.ZERO, Vector2(ws))
-			var bad: Array = []
-			for c in [d.box, d.close_btn, d.status_box, d.dmenu, d.dview, d.side, d.info, d.remove_btn, d.bp_list, d.name_edit,
-					d.load_btn, d.save_btn, d.save_as_btn, d.delete_btn, d.notice_label]:
-				if not win.encloses(c.get_global_rect()):
-					bad.append("%s %s" % [c.name, str(c.get_global_rect())])
-			var tag := "%dx%d@%d%%" % [ws.x, ws.y, pct]
-			ok("%s: modal and draft controls inside the window" % tag, bad.is_empty(), str(bad))
 			var vs: Vector2 = d.dview.size
 			metrics["dview_" + tag] = [int(vs.x), int(vs.y)]
+			ok("%s: draft view usable (>= 200 px)" % tag, vs.x >= 200 and vs.y >= 200, str(vs))
 			# The initial view is centred on the starting land (100 %). Where the view is narrower than that
-			# land (1280x720 at 125/150 %), the clipped device anchors are recorded and must come on screen
-			# through the draft pan (the MapInput host call a middle-drag uses).
+			# land (1280x720 at 125/150 %), the clipped device anchors are recorded; they must come on screen
+			# through the draft pan (checked at every zoom below).
 			var off: Array = []
 			for it in d.items:
 				var r: Rect2i = d.dview.basis.cell_rect(it["x"], it["y"])
 				if d.dview.hit_cell(Vector2(r.position) + Vector2(r.size) * 0.5) != Vector2i(it["x"], it["y"]):
 					off.append(GridBasis.coord(it["x"], it["y"]))
 			metrics["draft_offscreen_at_open_" + tag] = off
-			ok("%s: draft view usable (>= 200 px)" % tag, vs.x >= 200 and vs.y >= 200, str(vs))
 			if ws == WINDOWS[1] or pct == 100:
 				ok("%s: every draft device on screen at open" % tag, off.is_empty(), str(off))
-			var unreachable: Array = []
-			for it in d.items:
-				var c := Vector2i(it["x"], it["y"])
-				var r: Rect2i = d.dview.basis.cell_rect(c.x, c.y)
-				d.h_pan(Vector2(d.dview.map_rect().get_center()) - (Vector2(r.position) + Vector2(r.size) * 0.5))
-				r = d.dview.basis.cell_rect(c.x, c.y)
-				if d.dview.hit_cell(Vector2(r.position) + Vector2(r.size) * 0.5) != c:
-					unreachable.append(GridBasis.coord(c.x, c.y))
-			ok("%s: every draft device reachable by panning the draft view" % tag, unreachable.is_empty(), str(unreachable))
+			await fit_check(d, ws, tag + " READY clean")
+			# Longest table: sell R1 (slot 7), N1 (slot 3) and C1 (slot 1).
+			for slot in [7, 3, 1]:
+				d.h_select(slot)
+				d._remove_selected()
+			await frames(2)
+			ok("%s: setup: three sales with risks in the table" % tag, d.items.size() == 5 and d.diff.text.contains("风险：") and not d.apply_btn.disabled, d.diff.text)
+			metrics["text_len_" + tag] = {"totals": d.totals.text.length(), "diff": d.diff.text.length()}
+			await fit_check(d, ws, tag + " READY three sales")
+			d.apply_btn.pressed.emit()
+			await frames(2)
+			var abad: Array = []
+			for c in [d.ask.box, d.ask.title, d.ask.ok_btn, d.ask.cancel_btn]:
+				if not ok_rect(Rect2(Vector2.ZERO, Vector2(ws)), c):
+					abad.append("%s %s" % [c.name, str(c.get_global_rect())])
+			ok("%s: apply confirmation (three sales) with its buttons inside the window" % tag, d.ask.visible and abad.is_empty(), str(abad))
+			metrics["text_len_" + tag]["confirm"] = d.ask.info.text.length()
+			d.ask.cancel_btn.pressed.emit()
+			await process_frame
+			m.session.store.fault = {"write": true}
+			d.apply_btn.pressed.emit()
+			d.ask.ok_btn.pressed.emit()
+			await frames(2)
+			ok("%s: setup: HALTED with a pending transaction" % tag, m.session.state == "halted" and not m.session.layout_pending.is_empty()
+				and d.close_btn.text == "关闭视图（待保存交易仍保留）", m.session.state)
+			for zi in ZOOM_PCTS.size():
+				var c0 := Vector2(d.dview.map_rect().get_center())
+				while d.dview.basis.zi > zi and d.dview.zoom_step(c0, -1):
+					pass
+				while d.dview.basis.zi < zi and d.dview.zoom_step(c0, 1):
+					pass
+				await process_frame
+				var ztag := "%s zoom %d%%" % [tag, ZOOM_PCTS[zi]]
+				eq("%s: draft map zoom set" % ztag, d.dview.basis.zoom_pct(), ZOOM_PCTS[zi])
+				await fit_check(d, ws, ztag + " HALTED pending")
+				var unreachable: Array = []
+				for it in d.items:
+					var c := Vector2i(it["x"], it["y"])
+					var r: Rect2i = d.dview.basis.cell_rect(c.x, c.y)
+					d.h_pan(Vector2(d.dview.map_rect().get_center()) - (Vector2(r.position) + Vector2(r.size) * 0.5))
+					r = d.dview.basis.cell_rect(c.x, c.y)
+					if d.dview.hit_cell(Vector2(r.position) + Vector2(r.size) * 0.5) != c:
+						unreachable.append(GridBasis.coord(c.x, c.y))
+				ok("%s: every draft device reachable by panning the draft view" % ztag, unreachable.is_empty(), str(unreachable))
 			d.close_btn.pressed.emit()
 			await process_frame
 	done.append(cur)
+
+
+func ok_rect(win: Rect2, c: Control) -> bool:
+	return win.encloses(c.get_global_rect())

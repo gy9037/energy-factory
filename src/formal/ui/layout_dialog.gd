@@ -1,18 +1,27 @@
 extends Control
-## FT-07 S5 layout dialog (kickoff checklist §1, §3.1, §6.2, §8): a full-window modal over the formal
-## main scene holding a private draft of one field's layout. The draft has its own FieldView, MapInput
-## and build menu, and this node is their host (h_*). Draft rows are virtual: items {kind, x, y, rot}
-## drawn as fresh L0 devices with slot ids 1..n, so no real device id, heat, life or level is read into
-## the draft or a blueprint, and nothing here submits a command or a layout transaction to the Session.
-## Blueprints go through BlueprintStore (only blueprint files are written). The world keeps running
-## underneath; the host calls refresh_status() on every session change, so a save fault, read-only,
-## catch-up or bankruptcy shows at once even when world.t has not moved. Outside READY the draft is
-## kept but cannot be edited, loaded into or saved. Difference table, confirmation and apply: S6.
+## FT-07 layout dialog (kickoff checklist §1, §3.1, §5.2, §6.2, §7.1, §8): a full-window modal over the
+## formal main scene holding a private draft of one field's layout. The draft has its own FieldView,
+## MapInput and build menu, and this node is their host (h_*). Draft rows are virtual: items {kind, x, y,
+## rot} drawn as fresh L0 devices with slot ids 1..n, so no real device id, heat, life or level is read
+## into the draft or a blueprint. Blueprints go through BlueprintStore (only blueprint files are written).
+## The world keeps running underneath; the host calls refresh_status() on every session change, so a save
+## fault, read-only, catch-up or bankruptcy shows at once even when world.t has not moved. Outside READY
+## the draft is kept but cannot be edited, loaded into, saved or applied.
+## S6: the difference table is Session.layout_quote of the draft on the published world, made again only
+## when the world dictionary or the draft changes (never per frame); B / R / net / balance / estimate and
+## the dynamic-refund note stay on screen. Apply takes two explicit steps: "应用到游戏…" freezes the summary
+## shown and its quote_key; only Confirm of that summary issues a nonce for that key and applies it, so a
+## change in between makes the old click NEEDS_RECONFIRM and never carries a newer key. COINS_SHORT keeps
+## that confirmation (I) for an explicit re-confirmation and nothing applies by itself; an edit, load,
+## cancel or close drops it. A failed game save leaves the transaction pending (HALTED): the draft stays
+## locked, only retry or "close the view" (the transaction stays) remain, and after the commit the receipt
+## is found by its nonce and stays shown through the catch-up that follows.
 
 signal closed
 
 const World = preload("res://src/formal/model/world.gd")
 const Layout = preload("res://src/formal/model/layout.gd")
+const Dec = preload("res://src/formal/model/dec.gd")
 const BlueprintStore = preload("res://src/formal/save/blueprint_store.gd")
 const GridBasis = preload("res://src/formal/ui/grid_basis.gd")
 const MapInput = preload("res://src/formal/ui/map_input.gd")
@@ -25,6 +34,13 @@ const ROT_MARK := ["↑", "→", "↓", "←"]
 const STATE_CODE := {"halted": "HALTED", "readonly": "READ_ONLY", "recovering": "RECOVERING", "bankrupt": "BANKRUPT"}
 const STATE_COLOR := {"ready": Color("#26323d"), "halted": Color("#7a1f1a"), "readonly": Color("#6b5216"),
 	"recovering": Color("#1f4a6b"), "bankrupt": Color("#7a1f1a")}
+const OP_ORDER := ["sell", "move", "buy", "keep"]
+const OP_TEXT := {"sell": "出售", "move": "移动", "buy": "购买", "keep": "保留"}
+const COND_TEXT := {"ok": "正常", "normal_expired": "寿命耗尽", "heat_broken": "热损坏"}
+const NOTE_DYN := "退款按执行时寿命结算；当前预览，实际经营继续"
+## Why apply is closed outside READY, with the next step.
+const NEXT_STEP := {"halted": "保存故障中，请先重试保存", "readonly": "只读，关闭视图后可在主界面接管",
+	"recovering": "正在补算，完成后可以应用", "bankrupt": "已破产，关闭视图后可确认开始新一轮"}
 
 var m = null  # the formal main scene (session, notice, retry)
 var cat = null
@@ -45,6 +61,20 @@ var _bought: Array = []
 var _all_kinds := {}
 var entries: Array = []  # blueprint list rows shown, in list order
 var _ask_id := ""
+## Quote of the draft on the published world (Session.layout_quote) and the world it was made on.
+var quote: Dictionary = {}
+var quotes_made := 0
+var _q_world = null
+var _diff_lines := PackedStringArray()
+## The quote frozen into the open apply confirmation ({}: none open).
+var _shown: Dictionary = {}
+## The confirmation kept after COINS_SHORT: {nonce, qk} ({}: none).
+var held: Dictionary = {}
+## Nonce of the transaction a failed game save left pending, until its commit (or loss) is seen.
+var pending_nonce := ""
+## Detail of the last apply outcome (receipt, or what changed before NEEDS_RECONFIRM), above the table.
+var result_lines := PackedStringArray()
+var applying := false
 
 var box: PanelContainer
 var title: Label
@@ -55,9 +85,15 @@ var retry_btn: Button
 var dmenu
 var dview
 var dinput
+var side_col: VBoxContainer
+var totals: Label
+var apply_btn: Button
+var apply_msg: Label
+var side_scroll: ScrollContainer
 var side: VBoxContainer
 var info: Label
 var remove_btn: Button
+var diff: Label
 var bp_list: ItemList
 var bp_used: Label
 var name_edit: LineEdit
@@ -121,14 +157,43 @@ func _ready() -> void:
 	dview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_child(dview)
+	# Right column: totals and apply stay on screen; the rest scrolls (1280x720 at 150 %).
+	side_col = VBoxContainer.new()
+	side_col.name = "DraftSideCol"
+	body.add_child(side_col)
+	totals = Label.new()
+	totals.name = "DiffTotals"
+	totals.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	side_col.add_child(totals)
+	apply_btn = _button(side_col, "ApplyLayout", "应用到游戏…", _on_apply)
+	apply_msg = Label.new()
+	apply_msg.name = "ApplyMsg"
+	apply_msg.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	side_col.add_child(apply_msg)
+	side_scroll = ScrollContainer.new()
+	side_scroll.name = "DraftSideScroll"
+	side_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	side_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	side_col.add_child(side_scroll)
 	side = VBoxContainer.new()
 	side.name = "DraftSide"
-	body.add_child(side)
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	side_scroll.add_child(side)
 	info = Label.new()
 	info.name = "DraftInfo"
 	info.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	side.add_child(info)
 	remove_btn = _button(side, "RemoveSelected", "从草稿移除选中（Delete）", _remove_selected)
+	side.add_child(HSeparator.new())
+	var dl := Label.new()
+	dl.text = "差额表（当前预览，实际经营继续；未应用）"
+	dl.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	side.add_child(dl)
+	diff = Label.new()
+	diff.name = "DiffTable"
+	diff.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	side.add_child(diff)
 	side.add_child(HSeparator.new())
 	var bl := Label.new()
 	bl.text = "图纸（只保存草稿，不改变游戏）"
@@ -165,7 +230,7 @@ func _ready() -> void:
 	ask.name = "LayoutConfirm"
 	add_child(ask)
 	ask.confirmed.connect(_on_ask)
-	ask.closed.connect(func(): dview.grab_focus())
+	ask.closed.connect(_on_ask_closed)
 	dinput = MapInput.new(self)
 	dview.input = dinput
 	dmenu.kind_chosen.connect(_on_kind)
@@ -186,7 +251,8 @@ static func _button(parent: Node, n: String, t: String, f: Callable) -> Button:
 func set_ui_scale(s: float) -> void:
 	dview.set_ui_scale(s)
 	dmenu.custom_minimum_size = Vector2(roundi(210 * s), 0)
-	side.custom_minimum_size = Vector2(roundi(270 * s), 0)
+	side_col.custom_minimum_size = Vector2(roundi(270 * s), 0)
+	bp_list.custom_minimum_size = Vector2(0, roundi(72 * s))
 
 
 func set_art_theme(t: String) -> void:
@@ -219,6 +285,12 @@ func open(main) -> void:
 	preview_reasons = []
 	dview.set_preview({}, true)
 	notice = "草稿已按当前场地布局初始化（预览，未应用）"
+	held = {}
+	_shown = {}
+	result_lines = PackedStringArray()
+	apply_msg.text = ""
+	if pending_nonce != "" and not m.session.layout_pending.is_empty():
+		apply_msg.text = "游戏未保存：上次的布局交易等待重试保存；关闭视图不会撤销它"
 	_rebuild()
 	_reload_list()
 	visible = true
@@ -226,11 +298,13 @@ func open(main) -> void:
 	dview.grab_focus()
 
 
-## §6.2: closing drops the unsaved draft; saved blueprints stay; the game is not touched.
+## §6.2: closing drops the unsaved draft and an open confirmation; saved blueprints stay; a transaction
+## pending a save retry stays (the Session refuses to drop it).
 func close_view() -> void:
 	if not visible:
 		return
 	ask.close()
+	_drop_held()
 	_stop_input()
 	items = []
 	dirty = false
@@ -274,6 +348,7 @@ func _rebuild() -> void:
 		sel = 0
 		dview.selected = 0
 	dview.set_world(dw)
+	_q_world = null
 	_refresh_side()
 
 
@@ -285,6 +360,11 @@ func refresh_status() -> void:
 	if s.world.is_empty():
 		close_view()
 		return
+	_check_pending()
+	# The Session ended the kept confirmation (READ_ONLY, BANKRUPT, a model fault, a new round).
+	if not held.is_empty() and not s.layout_issued.has(held["nonce"]):
+		held = {}
+		apply_msg.text = "保留的确认已结束（%s），未执行；可以应用时请重新确认" % s.message
 	if World.field_rec(s.world, fid)["expansions_bought"] != _bought:
 		_rebuild()
 	if not can_edit():
@@ -296,7 +376,7 @@ func refresh_status() -> void:
 			t = "游戏照常经营（%s）；草稿只是预览，未应用，保存图纸不改变游戏" % m.top_save.text
 		"halted":
 			if not s.layout_pending.is_empty():
-				t = "未应用：保存失败；重试将保存本次交易。%s；时间暂停，草稿暂不能修改" % s.message
+				t = "未应用：保存失败；重试将保存本次交易。%s；时间暂停，草稿暂不能修改。请重试保存，或关闭视图（待保存交易仍保留，不会撤销）" % s.message
 			else:
 				t = "%s。时间暂停，所有操作已暂停；草稿暂不能修改、图纸暂不能保存，请重试保存或关闭视图" % s.message
 		"readonly":
@@ -342,6 +422,17 @@ func _refresh_side() -> void:
 		close_btn.text = "关闭视图（待保存交易仍保留）"
 	else:
 		close_btn.text = "取消并关闭（丢弃未保存的草稿）" if dirty else "关闭"
+	_quote_now()
+	var block := _apply_block()
+	apply_btn.disabled = block != "" or applying
+	apply_btn.text = "应用到游戏…" if held.is_empty() else "再次确认应用…"
+	totals.text = _totals_text(block)
+	apply_msg.visible = apply_msg.text != ""
+	var dlines := result_lines.duplicate()
+	if not dlines.is_empty():
+		dlines.append("")
+	dlines.append_array(_diff_lines)
+	diff.text = "\n".join(dlines)
 	info.text = _info_text()
 	notice_label.text = notice
 
@@ -430,10 +521,12 @@ func _remove_selected() -> void:
 	sel = 0
 	dview.selected = 0
 	notice = "草稿：已移除 %s（%s r%d）；未应用" % [it["kind"], GridBasis.coord(it["x"], it["y"]), it["rot"]]
+	_edited()
 	_rebuild()
 
 
-## Keys the host did not route elsewhere while the modal is open. Esc never closes the view.
+## Keys the host did not route elsewhere while the modal is open. Esc never closes the view (and never
+## touches a pending transaction); with a confirmation open it only closes that confirmation.
 func key_input(ev: InputEventKey) -> bool:
 	if ask.visible:
 		if ev.pressed and ev.keycode == KEY_ESCAPE:
@@ -451,6 +544,314 @@ func _on_kind(k: String) -> void:
 	dinput.begin_build(k)
 	dview.grab_focus()
 	_refresh_side()
+
+
+# ---------------------------------------------------------------- difference table and apply (S6)
+
+
+## The quote is made again only when the published world (replaced on every tick and commit) or the
+## draft (_rebuild) changed.
+func _quote_now() -> void:
+	var w: Dictionary = m.session.world
+	if is_same(w, _q_world):
+		return
+	_q_world = w
+	quote = m.session.layout_quote(fid, items)
+	quotes_made += 1
+	_diff_lines = _quote_lines(quote)
+
+
+## "" when the apply confirmation may open, else why not and what to do. A coin shortfall does not close
+## it: the confirmation is kept for a re-confirmation after income (§6.2), nothing applies by itself.
+func _apply_block() -> String:
+	var s = m.session
+	if not s.layout_pending.is_empty():
+		return "交易待重试保存"
+	if s.state != "ready":
+		return NEXT_STEP.get(s.state, s.message)
+	if quote.is_empty() or not quote["ok"]:
+		return "草稿无法报价"
+	if not quote["issues"].is_empty():
+		return "先解决差额表里列出的问题"
+	var f: Dictionary = quote["funding"]
+	if not f["ok"] and f["reason"]["code"] != "COINS_SHORT":
+		return Reasons.text(cat, f["reason"])
+	for l in quote["lines"]:
+		if l["op"] != "keep":
+			return ""
+	return "草稿与当前布局相同，无需应用"
+
+
+func _totals_text(block: String) -> String:
+	var lines := PackedStringArray()
+	if quote.is_empty() or not quote["ok"]:
+		lines.append("无法报价：" + Reasons.join(cat, quote.get("reasons", [])))
+	else:
+		lines.append_array(_money_lines(quote))
+	lines.append(NOTE_DYN)
+	if block != "":
+		lines.append("不能应用：" + block)
+	return "\n".join(lines)
+
+
+## §7.1: B / R / net and the balance of the world the quote was made on, with the estimate or the shortfall.
+func _money_lines(q: Dictionary) -> PackedStringArray:
+	var out := PackedStringArray()
+	var net: int = q["net_C"]
+	out.append("购买 B %d C · 退款 R %d C" % [q["buy_C"], q["refund_C"]])
+	if net > 0:
+		out.append("净额 %d C（支出）" % net)
+	elif net < 0:
+		out.append("净额 %d C（净收入 %d C）" % [net, -net])
+	else:
+		out.append("净额 0 C")
+	var have := Dec.coins_floor_C(World.coins_uC(m.session.world))
+	var f: Dictionary = q["funding"]
+	if f["ok"]:
+		out.append("余额 %d C → 预计 %d C" % [have, Dec.coins_floor_C(f["est_coins_uC"])])
+	elif f["reason"]["code"] == "COINS_SHORT":
+		out.append("余额 %d C：金币不足，还差 %d C" % [have, f["short_C"]])
+	else:
+		out.append("余额 %d C：%s" % [have, Reasons.text(cat, f["reason"])])
+	return out
+
+
+func _quote_lines(q: Dictionary) -> PackedStringArray:
+	var out := PackedStringArray()
+	if q.is_empty() or not q["ok"]:
+		return out
+	var counts := PackedStringArray()
+	for op in OP_ORDER:
+		counts.append("%s %d" % [OP_TEXT[op], q["lines"].filter(func(l): return l["op"] == op).size()])
+	out.append("合计：" + " · ".join(counts))
+	out.append_array(_facts(q))
+	return out
+
+
+## Every line (sell, move, buy, keep), then every issue and risk of q, one text each.
+func _facts(q: Dictionary) -> PackedStringArray:
+	var out := PackedStringArray()
+	for op in OP_ORDER:
+		for l in q["lines"]:
+			if l["op"] == op:
+				out.append(_line_text(l))
+	for r in q["issues"]:
+		out.append("问题：" + Reasons.text(cat, r))
+	for r in q["risks"]:
+		out.append("风险：" + Reasons.risk(r))
+	return out
+
+
+## §8 item 3: operation, real id, level, condition / repair class, source / target and the amount.
+func _line_text(l: Dictionary) -> String:
+	var t: String = OP_TEXT[l["op"]] + (" #%d " % l["id"] if l["id"] != null else " 新设备 ")
+	t += "%s %s L%d" % [l["kind"], cat.kinds[l["kind"]]["name"], l["level"]]
+	if l["condition_class"] != "non_g":
+		t += " · " + COND_TEXT.get(l["condition_class"], str(l["condition_class"]))
+	if l["repair_class"] != "none":
+		t += " · %s中" % Reasons.REPAIR_TEXT.get(l["repair_class"], str(l["repair_class"]))
+	match l["op"]:
+		"keep":
+			t += " · " + _at(l["from"])
+		"move":
+			t += " · %s → %s" % [_at(l["from"]), _at(l["target"])]
+		"buy":
+			t += " · %s · 采购 %d C" % [_at(l["target"]), l["purchase_C"]]
+		"sell":
+			t += " · %s · 退款 %d C" % [_at(l["from"]), l["refund_C"]]
+			if l["condition_class"] == "ok":
+				t += "（按执行时寿命）"
+	return t
+
+
+static func _at(p: Dictionary) -> String:
+	return "%s r%d" % [GridBasis.coord(p["x"], p["y"]), p["rot"]]
+
+
+## Step 1: the summary of the current quote and its quote_key are frozen into the confirmation. Later
+## refreshes update the table behind it, never the summary or the key its Confirm carries.
+func _on_apply() -> void:
+	if ask.visible or applying:
+		return
+	_quote_now()
+	if _apply_block() != "":
+		_refresh_side()
+		return
+	_shown = quote.duplicate(true)
+	var lines := PackedStringArray(["确认后才执行；若确认前布局、价格或风险已经变化，不会执行，会请你重新确认。"])
+	lines.append_array(_money_lines(_shown))
+	lines.append(NOTE_DYN)
+	var f: Dictionary = _shown["funding"]
+	if not f["ok"]:
+		lines.append("当前金币不足，还差 %d C：确认后不会执行，这次确认会保留；收入到账后可再次确认，不会自动执行。" % f["short_C"])
+	lines.append("")
+	lines.append_array(_quote_lines(_shown))
+	ask.open("apply", "确认把草稿应用到游戏（场地 %s）" % fid, lines, "确认应用")
+
+
+## Step 2: Confirm of the frozen summary. Its own key goes to the Session: with the nonce kept after
+## COINS_SHORT when that confirmation was for the same key, else with a fresh nonce for it.
+func _confirm_apply(shown: Dictionary) -> void:
+	if applying:
+		return
+	applying = true
+	var s = m.session
+	var qk: String = shown["quote_key"]
+	var n := ""
+	if not held.is_empty() and held["qk"] == qk and s.layout_issued.has(held["nonce"]):
+		n = held["nonce"]
+		held = {}
+	else:
+		_drop_held()
+		var iss: Dictionary = s.layout_issue_nonce(fid, items, qk)
+		if not iss["ok"]:
+			applying = false
+			_not_applied(iss["reasons"], shown, iss["quote"])
+			refresh_status()
+			return
+		n = iss["nonce"]
+	var r: Dictionary = s.layout_apply(fid, n, qk)
+	applying = false
+	if r["ok"]:
+		_applied(r["receipt"], r["replayed"])
+	else:
+		var codes: Array = r["reasons"].map(func(x): return x["code"])
+		if "SAVE_FAILED" in codes and s.layout_pending.get("nonce", "") == n:
+			pending_nonce = n
+			result_lines = PackedStringArray()
+			# The store's reason is in the status bar (kept current across retries); not repeated here.
+			apply_msg.text = "游戏未保存：布局交易未应用；重试保存会保存本次交易，关闭视图不会撤销它"
+		elif codes == ["COINS_SHORT"] and s.layout_issued.has(n):
+			held = {"nonce": n, "qk": qk}
+			result_lines = PackedStringArray()
+			apply_msg.text = "未执行：金币不足，还差 %d C。已保留这次确认：收入到账后点“再次确认应用…”执行；不会自动执行" \
+				% r["reasons"][0]["arg"]
+		else:
+			if s.layout_issued.has(n):
+				s.layout_drop_nonce(n)
+			_not_applied(r["reasons"], shown, r["quote"])
+	refresh_status()
+
+
+func _not_applied(reasons: Array, shown: Dictionary, newq) -> void:
+	var codes: Array = reasons.map(func(x): return x["code"])
+	result_lines = PackedStringArray()
+	if "NEEDS_RECONFIRM" in codes:
+		apply_msg.text = Reasons.text(cat, {"code": "NEEDS_RECONFIRM"}) + "（变化见差额表上方）"
+		result_lines.append("与你确认的报价相比：")
+		for c in _changes(shown, newq):
+			result_lines.append("· " + c)
+	elif "SAVE_FAILED" in codes:
+		apply_msg.text = "游戏未保存，布局未应用：" + Reasons.join(cat, reasons)
+	else:
+		apply_msg.text = "未执行：" + Reasons.join(cat, reasons)
+
+
+## What differs between the confirmed quote a and the new quote b.
+func _changes(a: Dictionary, b) -> PackedStringArray:
+	var out := PackedStringArray()
+	if typeof(b) != TYPE_DICTIONARY or not b.get("ok", false):
+		out.append("新的报价不可用：" + (Reasons.join(cat, b["reasons"]) if typeof(b) == TYPE_DICTIONARY else "无"))
+		return out
+	for k in [["buy_C", "购买 B"], ["refund_C", "退款 R"], ["net_C", "净额"]]:
+		if a[k[0]] != b[k[0]]:
+			out.append("%s：%d C → %d C" % [k[1], a[k[0]], b[k[0]]])
+	var fa := _facts(a)
+	var fb := _facts(b)
+	for t in fb:
+		if not (t in fa):
+			out.append("现在：" + t)
+	for t in fa:
+		if not (t in fb):
+			out.append("原来：" + t)
+	if out.is_empty():
+		out.append("设备状态或退款依据已变化")
+	return out
+
+
+func _applied(e: Dictionary, replayed: bool) -> void:
+	held = {}
+	if replayed:
+		apply_msg.text = Reasons.replayed(e)
+	else:
+		apply_msg.text = "已应用到游戏并保存（第 %d 代）；回执见差额表上方" % m.session.last_saved_seq
+	result_lines = PackedStringArray([_receipt_text(e)])
+	notice = "布局已应用到游戏；草稿已按新的当前布局重新初始化"
+	_reset_draft()
+
+
+func _receipt_text(e: Dictionary) -> String:
+	var res: Dictionary = e["result"]
+	var parts := PackedStringArray()
+	if not res["sold"].is_empty():
+		parts.append("出售 " + Reasons.ids_text(res["sold"]))
+	if not res["moved"].is_empty():
+		parts.append("移动 " + Reasons.ids_text(res["moved"]))
+	if not res["bought"].is_empty():
+		parts.append("新建 " + Reasons.ids_text(res["bought"]))
+	parts.append("净额 %d C" % Dec.parse(res["net_C"])["v"])
+	return "回执（t=%d，场地 %s）：%s" % [e["t"], e["field"], "；".join(parts)]
+
+
+## A transaction left pending by a failed game save: once memory no longer holds it, its receipt is
+## looked up by nonce (a retry committed it) and shown; the catch-up after the retry does not clear it.
+func _check_pending() -> void:
+	var s = m.session
+	if pending_nonce == "" or not s.layout_pending.is_empty():
+		return
+	var e = null
+	for x in s.world["layout_txn_log"]:
+		if x["nonce"] == pending_nonce:
+			e = x
+	pending_nonce = ""
+	if e == null:
+		result_lines = PackedStringArray()
+		apply_msg.text = "布局交易没有保存，未应用：%s" % s.message
+		return
+	apply_msg.text = "重试成功：布局交易已应用并保存；回执见差额表上方"
+	result_lines = PackedStringArray([_receipt_text(e)])
+	notice = "布局已应用到游戏；草稿已按新的当前布局重新初始化"
+	_reset_draft()
+
+
+func _reset_draft() -> void:
+	if building_kind() == "":
+		dinput.focus_lost()
+	items = _field_items()
+	dirty = false
+	sel = 0
+	dview.selected = 0
+	_rebuild()
+
+
+## §6.2: an edit, load, cancel or close ends the confirmation kept after COINS_SHORT (memory only).
+func _drop_held() -> void:
+	if held.is_empty():
+		return
+	m.session.layout_drop_nonce(held["nonce"])
+	held = {}
+
+
+func _edited() -> void:
+	if not held.is_empty():
+		_drop_held()
+		result_lines = PackedStringArray()
+		apply_msg.text = "草稿已修改：保留的确认已取消"
+
+
+## Back / Esc / a state change closed the apply confirmation without Confirm: it ends here.
+func _on_ask_closed() -> void:
+	if not _shown.is_empty():
+		_shown = {}
+		var t := "已返回，未执行" if can_edit() else "状态已变化，确认已关闭，未执行"
+		if not held.is_empty():
+			_drop_held()
+			t += "；保留的确认已取消"
+		apply_msg.text = t
+		if visible:
+			_refresh_side()
+	if visible:
+		dview.grab_focus()
 
 
 # ---------------------------------------------------------------- blueprints
@@ -521,6 +922,7 @@ func _load(id: String) -> void:
 	dview.selected = 0
 	bp_msg.text = "已载入图纸“%s”（第 %d 代）到草稿；未应用" % [r["name"], r["gen"]]
 	notice = "草稿：" + bp_msg.text
+	_edited()
 	_rebuild()
 
 
@@ -554,11 +956,20 @@ func _on_delete() -> void:
 		"只删除图纸文件，不改变游戏和草稿。"]), "删除图纸")
 
 
+## Confirm of the open confirmation. A second press after it closed (double click) does nothing.
 func _on_ask(tag: String) -> void:
+	if not ask.visible:
+		return
+	var shown := _shown
+	_shown = {}
 	ask.close()
 	if not can_edit():
+		_drop_held()
 		return
 	match tag:
+		"apply":
+			if not shown.is_empty():
+				_confirm_apply(shown)
 		"load":
 			_load(_ask_id)
 		"delete":
@@ -633,6 +1044,7 @@ func h_build(kind: String, a: Vector2i, rot: int) -> void:
 	items.append(it)
 	dirty = true
 	notice = "草稿：已放置 %s 于 %s r%d（未应用）" % [kind, GridBasis.coord(a.x, a.y), rot]
+	_edited()
 	_rebuild()
 
 
@@ -646,6 +1058,7 @@ func h_move(d: Dictionary, a: Vector2i, rot: int) -> Dictionary:
 	items[d["id"] - 1] = it
 	dirty = true
 	notice = "草稿：已移动 %s 到 %s r%d（未应用）" % [d["kind"], GridBasis.coord(a.x, a.y), rot]
+	_edited()
 	_rebuild()
 	return {"ok": true, "reasons": []}
 

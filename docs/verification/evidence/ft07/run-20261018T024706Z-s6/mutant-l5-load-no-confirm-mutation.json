@@ -1,0 +1,11 @@
+{
+  "mutant": "l5-load-no-confirm",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "375ade05e2b30eec92b34e32b47ba277e479fed874738fa57b21579060316854",
+  "mutant_copy": "drivers/mutants/layout_dialog-l5-load-no-confirm.gd",
+  "mutant_sha256": "758393a38b82b92311bc16ca0e90e9645297c21fad59378d0312523d1083ef9c",
+  "old": "\tif dirty:\n\t\t_ask_id = e[\"id\"]\n",
+  "new": "\tif false:\n\t\t_ask_id = e[\"id\"]\n"
+}
