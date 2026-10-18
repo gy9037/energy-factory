@@ -2,7 +2,9 @@ extends PanelContainer
 ## Selection / build / move detail panel (FT-03 minimal version; FT-08 redoes the information
 ## layer). The host composes the text; this panel only lays it out. Buttons never take keyboard
 ## focus, so they do not cancel a keyboard move on the map. M1 adds the generator row (repair,
-## cancel repair, 暂停发电/恢复发电) and a separate heat-risk warning line.
+## cancel repair, 暂停发电/恢复发电) and a separate heat-risk warning line. FT09 B04 adds the state
+## rows (icon + Chinese text per real condition, setting, repair progress or storage flow); an
+## animated row (storage flow) steps its frames on a visual clock unless reduced_motion.
 
 signal move_requested
 signal clear_requested
@@ -22,6 +24,12 @@ var repair_btn: Button
 var cancel_repair_btn: Button
 var gen_btn: Button
 var upgrade_btn: Button
+var states: VBoxContainer
+var reduced_motion := false
+var _rows: Array = []
+## [TextureRect, frame paths, fps] of the animated rows.
+var _anim: Array = []
+var _anim_t := 0.0
 
 
 func _ready() -> void:
@@ -38,6 +46,10 @@ func _ready() -> void:
 	var details := VBoxContainer.new()
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(details)
+	states = VBoxContainer.new()
+	states.name = "States"
+	states.visible = false
+	details.add_child(states)
 	body = Label.new()
 	body.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	details.add_child(body)
@@ -94,6 +106,59 @@ func show_info(t: String, lines: PackedStringArray, bad: PackedStringArray, h: S
 	clear_btn.visible = can_clear
 	show_gen({})
 	show_upgrade({})
+
+
+## State rows: [{"icons": [res path, ...] (one = still, several = animation frames), "fps",
+## "size" (Vector2, px), "text"}]; [] hides them. The host sets them on every panel refresh; the
+## same rows again keep the current nodes and animation.
+func show_states(rows: Array) -> void:
+	if rows == _rows:
+		return
+	_rows = rows.duplicate(true)
+	for c in states.get_children():
+		states.remove_child(c)
+		c.queue_free()
+	_anim.clear()
+	for r in rows:
+		var hb := HBoxContainer.new()
+		# No icon (stopped / pending flow): an empty slot of the same size keeps the text aligned.
+		var tr := TextureRect.new()
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.custom_minimum_size = r["size"]
+		tr.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		if not r["icons"].is_empty():
+			tr.texture = load(r["icons"][0])
+		tr.tooltip_text = r["text"]
+		hb.add_child(tr)
+		var l := Label.new()
+		l.text = r["text"]
+		l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hb.add_child(l)
+		states.add_child(hb)
+		if r["icons"].size() > 1:
+			_anim.append([tr, r["icons"], r.get("fps", 8.0)])
+	states.visible = not rows.is_empty()
+	_step_anim()
+
+
+func _process(dt: float) -> void:
+	if _anim.is_empty() or reduced_motion:
+		return
+	_anim_t += dt
+	_step_anim()
+
+
+## Animated rows show frame floor(clock x fps) mod n (frame 0 when reduced_motion).
+func _step_anim() -> void:
+	for a in _anim:
+		var n: int = a[1].size()
+		var i := 0 if reduced_motion else int(_anim_t * a[2]) % n
+		var t: Texture2D = load(a[1][i])
+		if a[0].texture != t:
+			a[0].texture = t
 
 
 func show_upgrade(u: Dictionary) -> void:

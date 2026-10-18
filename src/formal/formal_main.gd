@@ -22,6 +22,7 @@ const Reasons = preload("res://src/formal/ui/reasons.gd")
 const Feedback = preload("res://src/formal/ui/operating_feedback.gd")
 const RecoveryResults = preload("res://src/formal/ui/recovery_results.gd")
 const LayoutDialog = preload("res://src/formal/ui/layout_dialog.gd")
+const ArtB04 = preload("res://src/formal/ui/art_b04.gd")
 
 const UI_SCALES := [100, 125, 150]
 const ROT_MARK := ["↑", "→", "↓", "←"]
@@ -46,6 +47,8 @@ var preview: Dictionary = {}
 var preview_reasons: Array = []
 var notice := ""
 var _view_ready := false
+## B04 state rows of the selected device, collected by _fill_panel (SelectionPanel.show_states).
+var _panel_rows: Array = []
 ## "" = follow the local clock; "day" / "night" from ++ --theme=.
 var theme_fixed := ""
 var _theme_acc := 0.0
@@ -197,8 +200,12 @@ func _apply_theme() -> void:
 	var t := theme_fixed
 	if t == "":
 		t = FieldView.theme_for_hour(Time.get_datetime_dict_from_system()["hour"])
+	var changed: bool = t != view.art_theme
 	view.set_art_theme(t)
 	layout_dlg.set_art_theme(t)
+	# The B04 panel state rows carry themed icons.
+	if changed and session != null:
+		_refresh_panel()
 
 
 func set_ui_scale(s: float) -> void:
@@ -335,6 +342,7 @@ func _build_ui() -> void:
 	body.add_child(menu)
 	view = FieldView.new()
 	view.name = "FieldView"
+	view.live_motion = true
 	view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_child(view)
@@ -594,6 +602,12 @@ static func _cells_text(cells: Array) -> String:
 
 
 func _refresh_panel() -> void:
+	_panel_rows = []
+	_fill_panel()
+	panel.show_states(_panel_rows)
+
+
+func _fill_panel() -> void:
 	if session == null or session.world.is_empty() or cat == null:
 		panel.show_info("", [], [], "", false, false)
 		return
@@ -652,8 +666,10 @@ func _refresh_panel() -> void:
 		var g := {}
 		if kd["role"] == "generator":
 			g = _gen_info(w, d, kd, lines, dbad, warn)
+			_gen_rows(w, d)
 		if kd["role"] == "storage":
 			lines.append("库存 %d mE" % d["stock_mE"])
+			_storage_row(w, d)
 		if kd["role"] == "network":
 			var step: Dictionary = session.last_step
 			var perf := Feedback.field(step,fid) if step.get("t",-2)+1 == w["t"] else {}
@@ -709,6 +725,65 @@ func _gen_info(w: Dictionary, d: Dictionary, kd: Dictionary, lines: PackedString
 	for r in why:
 		bad.append("· 不能维修：" + Reasons.text(cat, r))
 	return g
+
+
+func _gen_rows(w: Dictionary, d: Dictionary) -> void:
+	_panel_rows.append_array(gen_state_rows(cat, w, d, view.art_theme))
+
+
+func _storage_row(w: Dictionary, d: Dictionary) -> void:
+	var step: Dictionary = session.last_step
+	var perf := Feedback.field(step, d["field"]) if step.get("t", -2) + 1 == w["t"] else {}
+	_panel_rows.append_array(storage_state_rows(d, perf, view.art_theme))
+
+
+## B04 detail rows of a generator (badge + Chinese text per real condition, most severe first),
+## then the field switch, the auto-maintenance setting (not a repair) and the repair progress.
+## Progress = elapsed / the model duration; frame floor(8 x progress) capped at 7, so the full bar
+## (frame 8) never shows before the model finishes the repair.
+static func gen_state_rows(cat, w: Dictionary, d: Dictionary, theme: String) -> Array:
+	var rows: Array = []
+	var bp := Vector2(ArtB04.BADGE_PX, ArtB04.BADGE_PX)
+	for m in FieldView.status_modes(d):
+		rows.append({"icons": [ArtB04.badge(m, theme)], "size": bp, "text": FieldView.MODE_TEXT[m]})
+	var fr := World.field_rec(w, d["field"])
+	if fr["paused"]:
+		rows.append({"icons": [ArtB04.badge("paused", theme)], "size": bp, "text": "本场地已暂停发电（场地开关）"})
+	if fr["auto_maint"] and "T2-01" in w["researched"]:
+		rows.append({"icons": [ArtB04.badge("auto-maintenance", theme)], "size": bp, "text": "自动维护已开启（设置，不是正在维修）"})
+	var rep = d["repair"]
+	if rep != null:
+		var dur: int = cat.repair_duration_s(d["kind"], rep["kind"] == "thermal")
+		var left := clampi(rep["end_t"] - w["t"], 0, dur)
+		var done := dur - left
+		rows.append({"icons": [ArtB04.repair_frame(theme, mini(ArtB04.REPAIR_FRACTIONS.size() - 2, done * 8 / dur))],
+			"size": Vector2(ArtB04.REPAIR_UNITS[0], ArtB04.REPAIR_UNITS[1]),
+			"text": "维修进度 %d%% · 剩 %d 秒" % [mini(99, done * 100 / dur), left]
+				+ ("（下一经营秒完成）" if left == 0 else "")})
+	return rows
+
+
+## B04 storage flow row (S1/S2/S3 only) from the real published delta of this device in the
+## latest operating second: charge ↓, discharge ↑ (a fixed screen axis), 0 = stopped (no motion).
+## No published second for the current time = pending, no motion.
+static func storage_state_rows(d: Dictionary, perf: Dictionary, theme: String) -> Array:
+	if not (d["kind"] in ArtB04.STORAGE_KINDS):
+		return []
+	var sz := Vector2(ArtB04.STORAGE_UNITS[0], ArtB04.STORAGE_UNITS[1]) * 0.5
+	var i: int = perf["in"]["s_ids"].find(d["id"]) if not perf.is_empty() else -1
+	if i < 0:
+		return [{"icons": [], "size": sz, "text": "充放电：待下一经营秒"}]
+	var ch: int = perf["out"]["s_ch"][i]
+	var dis: int = perf["out"]["s_dis"][i]
+	var delta := ch - dis
+	if delta == 0:
+		return [{"icons": [], "size": sz, "text": "充放电：停止（本秒无净充放）"}]
+	var dir := "charge" if delta > 0 else "discharge"
+	var icons: Array = []
+	for f in ArtB04.STORAGE_FRAMES:
+		icons.append(ArtB04.storage_frame(dir, theme, f))
+	var txt := ("充电 ↓ %s E/s" if delta > 0 else "放电 ↑ %s E/s") % Feedback.amount(absi(delta))
+	return [{"icons": icons, "fps": float(ArtB04.STORAGE_FRAMES), "size": sz, "text": txt}]
 
 
 ## Heat a generator kind adds per running second at full output (mH), current research.

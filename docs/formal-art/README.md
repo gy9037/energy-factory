@@ -10,7 +10,7 @@
 | 权利/限制 | 源表原文为 `No project LICENSE determination; no third-party bitmap used`。保留项目 LICENSE 尚未确定的事实；本次接入不构成发行权利审查。静态光照；没有 B04 动效 |
 | 替换/发布检查 | 用户或非作者反馈后生成新的不可变版本，经几何/命中/来源复核再替换；发布前核定项目权利与全部资源许可；不将内部可用记为发行通过 |
 | 导入/显示 | SVG 2×导入、mipmap；100×75 源格映射到 96×72 产品格，0.96×地图缩放；G1 源锚 [12,84]、其余 [12,30]；真实占格控制命中 |
-| 未接入 | B03/B04；菜单图标、预览图、自动维护图标与未用地形组件，详见 JSON 清单 |
+| 未接入 | B03/B04；菜单图标、预览图、自动维护图标与未用地形组件，详见 JSON 清单（M1 时点的登记；B03 地表整图后由下文批A/B 接入，B04 状态/动效层由批D 接入） |
 
 验证命令（从本工作树执行）：
 
@@ -76,4 +76,26 @@ python3 -B docs/formal-art/field_import.py ../../research --check
 
 ```sh
 python3 -B docs/formal-art/v005_import.py ../../research --check
+```
+
+# FT09 美术接入批D：B04 v004 状态/动效层
+
+依据运行选择 `research/FT09-art-baseline-20261016/runtime-selection.json`（`211edad7…0040d`，`policy_user_approved=true`）、批准记录 `approval-20261016T2025.json` 与显示策略 `RI-P5-formal-art-draft/2026-10-16-ft09-b04-state-motion-v004/DISPLAY-STRATEGY.md`。包内 `display-policy.json` / `DISPLAY-STRATEGY.md` 的文字仍写“PM proposal”，以批准记录为准（记录 `policy_status_note`）。本节为接入者自测，未经验收。
+
+| 项 | 登记 |
+| --- | --- |
+| 来源 | `research/RI-P5-formal-art-draft/deliveries/FT09-B04-state-motion-v004.zip`（SHA256 `6d939cbe…3468`，`manifest.json` `89c4772e…`）；包目录的 `SHA256SUMS`、`asset-list.json`、`profiles.json`、`motion-contract.json`、`display-policy.json`、`checks/rotorless-derivatives.json` 哈希与逐文件源路径/SHA256/字节数见 `b04-import-record.json` |
+| 产品文件 | `assets/formal/art-b04/` 下 446 张 SVG（`common/` 12、`overlays/` 352、`wind-body/` 8、`motion/` 74），**逐字节拷贝，无写入变换**；门禁要求拷贝的 SVG 没有命名空间前缀（即批C 那类 `ns0:`）。`.import` 为引擎导入后写出的版本（svg/scale 2.0、mipmap）。`src/formal/ui/art_b04.gd` 由导入脚本生成 |
+| 显示 | 地图上每座异常建筑一个固定 22 px 通用角标，取最严重状态（热损坏 > 超温 > 寿命耗尽 > 维修中 > 本设备已暂停），其余记“+N”，详情面板逐条列出；场地暂停改为地图顶部横幅“本场地已暂停发电”；自动维护只在详情面板列为设置。选中/悬停在建筑**之下**画地面轮廓（批C 的 5 个 v005 组合用对应的 v005 轮廓）。G1 机身与转子分画，转子只在发电中按 12 fps 转，停转保持朝向姿态偏移，`reduced_motion` 时冻结。储能流（8 fps，最近已发布经营秒的真实净充放）与维修进度（9 档，按模型 `repair.end_t`）只在详情面板。改动在 `field_view.gd`、`selection_panel.gd`、`formal_main.gd` |
+| 行为变化 | 选中原为建筑之上 4 px 蓝色格线框，现为建筑之下的地面轮廓（高建筑会盖住部分）；悬停在建筑上不再画白色格框（空地与建造/移动模式照旧）；v004 `states/` 图标由 B04 角标代替 |
+| 回退 | 删除 `assets/formal/art-b04/`、`src/formal/ui/art_b04.gd` 与记录，还原 `field_view.gd`、`selection_panel.gd`、`formal_main.gd`；`art-v004/states/` 原样在，回到 v004 状态图标 |
+| 冻结资源 | `assets/formal/art-v004/`、`art_v004.gd`、`assets/formal/art-v005/`、`art_v005.gd` 未改；`art-v004/states/*` 不再被画，文件保留 |
+| 未导入 | 493 对，逐 id 列于记录 `not_imported`：disabled 2（产品无停用机制）、focus 181（产品尚无键盘设备焦点，S7 网格光标引入后在导入器 `OVERLAY_MODES` 加 `focus` 重跑）、lifecycle 300（批准策略为每座一个通用角标）、superseded 10（批C 5 个 v005 组合的 v004 轮廓） |
+| 待裁定 | ① 紧凑/总览级在产品缩放 75–150% 下到不了，只能由测试强制；② focus 181 张随 S7 还是另开小批；③ `reduced_motion` 无玩家设置入口；④ 选中/悬停画法变化的观感；⑤ draw calls 最多 +31.8（crowd）。详见证据 README §8 |
+| 证据 | `docs/verification/evidence/ft09/run-20261018T042954Z-artD/` |
+
+验证命令（从本工作树执行，只读研究区，核对 ZIP、清单、包内文件、写入副本、`.import`、生成表与记录）：
+
+```sh
+python3 -B docs/formal-art/b04_import.py ../../research --check
 ```
