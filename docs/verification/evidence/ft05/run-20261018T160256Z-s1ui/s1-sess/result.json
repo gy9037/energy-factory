@@ -1,0 +1,1749 @@
+{
+  "args": [
+    "--verification-dir=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261018T160256Z-s1ui/s1-sess/save",
+    "--scratch=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261018T160256Z-s1ui/s1-sess/scratch",
+    "--out=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261018T160256Z-s1ui/s1-sess/result.json"
+  ],
+  "checks": 246,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "measurements": {
+    "J1_us": 495834,
+    "J2_us": 275372,
+    "J3_us": 484318,
+    "J4_us": 188093,
+    "J5_us": 1507463,
+    "J6_us": 1445182,
+    "J7_us": 11359146,
+    "run_us": 15755437
+  },
+  "pid": 26529,
+  "records": {
+    "J1": [
+      {
+        "candidate_ticks": 6,
+        "forecast_ticks": 361,
+        "frames": 368,
+        "reason": "waiting_for_existing_capacity"
+      }
+    ],
+    "J2": [
+      {
+        "layout_expected": [
+          true,
+          []
+        ],
+        "results": [
+          [
+            1,
+            "submit",
+            "priority",
+            true,
+            []
+          ],
+          [
+            2,
+            "submit",
+            "priority",
+            false,
+            [
+              "PRIORITY_SAME"
+            ]
+          ],
+          [
+            3,
+            "layout_apply",
+            "",
+            true,
+            []
+          ],
+          [
+            4,
+            "submit",
+            "priority",
+            false,
+            [
+              "PRIORITY_SAME"
+            ]
+          ],
+          [
+            5,
+            "submit",
+            "priority",
+            false,
+            [
+              "PRIORITY_SAME"
+            ]
+          ],
+          [
+            6,
+            "submit",
+            "priority",
+            false,
+            [
+              "PRIORITY_SAME"
+            ]
+          ],
+          [
+            7,
+            "submit",
+            "priority",
+            false,
+            [
+              "PRIORITY_SAME"
+            ]
+          ],
+          [
+            8,
+            "submit",
+            "priority",
+            false,
+            [
+              "PRIORITY_SAME"
+            ]
+          ],
+          [
+            9,
+            "submit",
+            "priority",
+            false,
+            [
+              "PRIORITY_SAME"
+            ]
+          ],
+          [
+            10,
+            "submit",
+            "priority",
+            false,
+            [
+              "PRIORITY_SAME"
+            ]
+          ],
+          [
+            11,
+            "submit",
+            "priority",
+            false,
+            [
+              "PRIORITY_SAME"
+            ]
+          ],
+          [
+            12,
+            "submit",
+            "priority",
+            false,
+            [
+              "PRIORITY_SAME"
+            ]
+          ],
+          [
+            13,
+            "submit",
+            "priority",
+            false,
+            [
+              "PRIORITY_SAME"
+            ]
+          ],
+          [
+            14,
+            "submit",
+            "priority",
+            false,
+            [
+              "PRIORITY_SAME"
+            ]
+          ],
+          [
+            15,
+            "submit",
+            "priority",
+            false,
+            [
+              "PRIORITY_SAME"
+            ]
+          ],
+          [
+            16,
+            "new_round",
+            "",
+            true,
+            []
+          ]
+        ]
+      }
+    ],
+    "J3": [
+      {
+        "credit_ticks": 1,
+        "t": 1080,
+        "trigger": "resume_hint"
+      },
+      {
+        "credit_ticks": 7,
+        "t": 1086,
+        "trigger": "long_frame"
+      }
+    ],
+    "J4": [
+      {
+        "expired": 1,
+        "fault": "{ \"write\": true }",
+        "first_aid": 1,
+        "frames": 7,
+        "reason": "normal_expiry_no_funds",
+        "seq": 3
+      },
+      {
+        "expired": 1,
+        "fault": "{ \"readback\": true }",
+        "first_aid": 1,
+        "frames": 7,
+        "reason": "normal_expiry_no_funds",
+        "seq": 3
+      },
+      {
+        "expired": 1,
+        "fault": "{ \"rename\": \"absent\" }",
+        "first_aid": 1,
+        "frames": 7,
+        "reason": "normal_expiry_no_funds",
+        "seq": 3
+      },
+      {
+        "expired": 1,
+        "fault": "{ \"rename\": \"other\" }",
+        "first_aid": 1,
+        "frames": 7,
+        "reason": "normal_expiry_no_funds",
+        "seq": 3
+      }
+    ],
+    "J5": [
+      {
+        "batch_seq_mid": 2,
+        "how": "shutdown",
+        "reopened_seq": 3
+      },
+      {
+        "batch_seq_mid": 2,
+        "how": "crash",
+        "reopened_seq": 3
+      }
+    ],
+    "J6": [
+      {
+        "max": {
+          "candidate_ticks": 366,
+          "forecast_ticks": 361,
+          "frames": 0,
+          "job_kinds": [],
+          "report": {
+            "bankrupt": 0,
+            "coins_uC": "0",
+            "credit_ms": 61000,
+            "dropped_ticks": 0,
+            "first_aid": 0,
+            "heat_broken": 0,
+            "job": 1,
+            "repairs": 0,
+            "rp_uRP": "0",
+            "ticks": 61,
+            "trunc_ms": 0
+          },
+          "seqs": [
+            3
+          ],
+          "world": "bdbeaad0e1728759f4bdc452b0dbd195f1ad07da7d94acc9ce4d3120d8e38f76"
+        },
+        "min": {
+          "candidate_ticks": 366,
+          "forecast_ticks": 361,
+          "frames": 787,
+          "job_kinds": [
+            "batch",
+            ""
+          ],
+          "report": {
+            "bankrupt": 0,
+            "coins_uC": "0",
+            "credit_ms": 61000,
+            "dropped_ticks": 0,
+            "first_aid": 0,
+            "heat_broken": 0,
+            "job": 1,
+            "repairs": 0,
+            "rp_uRP": "0",
+            "ticks": 61,
+            "trunc_ms": 0
+          },
+          "seqs": [
+            2,
+            3
+          ],
+          "world": "bdbeaad0e1728759f4bdc452b0dbd195f1ad07da7d94acc9ce4d3120d8e38f76"
+        },
+        "normal": {
+          "candidate_ticks": 366,
+          "forecast_ticks": 361,
+          "frames": 27,
+          "job_kinds": [
+            "batch",
+            ""
+          ],
+          "report": {
+            "bankrupt": 0,
+            "coins_uC": "0",
+            "credit_ms": 61000,
+            "dropped_ticks": 0,
+            "first_aid": 0,
+            "heat_broken": 0,
+            "job": 1,
+            "repairs": 0,
+            "rp_uRP": "0",
+            "ticks": 61,
+            "trunc_ms": 0
+          },
+          "seqs": [
+            2,
+            3
+          ],
+          "world": "bdbeaad0e1728759f4bdc452b0dbd195f1ad07da7d94acc9ce4d3120d8e38f76"
+        }
+      }
+    ],
+    "J7": [
+      {
+        "case": "night-dawn",
+        "credit_ticks": 400,
+        "gap_ms": 400000,
+        "readback_sha": [
+          "ae16e9cfc24177730ac4f185d80566e503cbb84e0c5250f2e9696f91197e7132",
+          "ae16e9cfc24177730ac4f185d80566e503cbb84e0c5250f2e9696f91197e7132",
+          "ae16e9cfc24177730ac4f185d80566e503cbb84e0c5250f2e9696f91197e7132"
+        ],
+        "settle_frames": [
+          2926,
+          96,
+          0
+        ],
+        "state": "ready",
+        "tick_frames": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "world_sha": "ae16e9cfc24177730ac4f185d80566e503cbb84e0c5250f2e9696f91197e7132"
+      },
+      {
+        "case": "solar-dies",
+        "credit_ticks": 61,
+        "gap_ms": 61000,
+        "readback_sha": [
+          "f8b341dfb296600430e050a8ae77c59a97091328c52c4a7b0514737c3526b24a",
+          "f8b341dfb296600430e050a8ae77c59a97091328c52c4a7b0514737c3526b24a",
+          "f8b341dfb296600430e050a8ae77c59a97091328c52c4a7b0514737c3526b24a"
+        ],
+        "settle_frames": [
+          66,
+          1,
+          0
+        ],
+        "state": "ready",
+        "tick_frames": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "world_sha": "f8b341dfb296600430e050a8ae77c59a97091328c52c4a7b0514737c3526b24a"
+      },
+      {
+        "case": "solar-dies-bankrupt",
+        "credit_ticks": 1,
+        "gap_ms": 61000,
+        "readback_sha": [
+          "07610e6e379147667cddc1c9b965d63d9f94e1df9a11b2a44ef397d668ab5855",
+          "07610e6e379147667cddc1c9b965d63d9f94e1df9a11b2a44ef397d668ab5855",
+          "07610e6e379147667cddc1c9b965d63d9f94e1df9a11b2a44ef397d668ab5855"
+        ],
+        "settle_frames": [
+          6,
+          0,
+          0
+        ],
+        "state": "bankrupt",
+        "tick_frames": [],
+        "world_sha": "07610e6e379147667cddc1c9b965d63d9f94e1df9a11b2a44ef397d668ab5855"
+      },
+      {
+        "case": "stock-only",
+        "credit_ticks": 61,
+        "gap_ms": 61000,
+        "readback_sha": [
+          "71c71b8541a377ee0801b8788e46efa620e3e5604e4703b4616bc9df6b1bf54d",
+          "71c71b8541a377ee0801b8788e46efa620e3e5604e4703b4616bc9df6b1bf54d",
+          "71c71b8541a377ee0801b8788e46efa620e3e5604e4703b4616bc9df6b1bf54d"
+        ],
+        "settle_frames": [
+          66,
+          1,
+          0
+        ],
+        "state": "ready",
+        "tick_frames": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "world_sha": "71c71b8541a377ee0801b8788e46efa620e3e5604e4703b4616bc9df6b1bf54d"
+      },
+      {
+        "case": "window-1440",
+        "credit_ticks": 61,
+        "gap_ms": 61000,
+        "readback_sha": [
+          "ee2a04cf49c53fa8538715ce42280fab6cb4061903f0ee1ab81c1553635eeb27",
+          "ee2a04cf49c53fa8538715ce42280fab6cb4061903f0ee1ab81c1553635eeb27",
+          "ee2a04cf49c53fa8538715ce42280fab6cb4061903f0ee1ab81c1553635eeb27"
+        ],
+        "settle_frames": [
+          1866,
+          52,
+          0
+        ],
+        "state": "ready",
+        "tick_frames": [
+          7,
+          1,
+          1,
+          7,
+          1,
+          1,
+          7,
+          1,
+          1
+        ],
+        "world_sha": "ee2a04cf49c53fa8538715ce42280fab6cb4061903f0ee1ab81c1553635eeb27"
+      },
+      {
+        "case": "fields",
+        "credit_ticks": 61,
+        "gap_ms": 61000,
+        "readback_sha": [
+          "a3f4c7a703ebba38067edb3b910bb89848394d559e18326e05dc002abd9bebd8",
+          "a3f4c7a703ebba38067edb3b910bb89848394d559e18326e05dc002abd9bebd8",
+          "a3f4c7a703ebba38067edb3b910bb89848394d559e18326e05dc002abd9bebd8"
+        ],
+        "settle_frames": [
+          102,
+          4,
+          0
+        ],
+        "state": "ready",
+        "tick_frames": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "world_sha": "a3f4c7a703ebba38067edb3b910bb89848394d559e18326e05dc002abd9bebd8"
+      },
+      {
+        "case": "same-tick-auto",
+        "credit_ticks": 61,
+        "gap_ms": 61000,
+        "readback_sha": [
+          "11452df1f8a454000120cd20b65a23e33029e20a4df08d6dc2c8e36dc0cfdfba",
+          "11452df1f8a454000120cd20b65a23e33029e20a4df08d6dc2c8e36dc0cfdfba",
+          "11452df1f8a454000120cd20b65a23e33029e20a4df08d6dc2c8e36dc0cfdfba"
+        ],
+        "settle_frames": [
+          102,
+          3,
+          0
+        ],
+        "state": "ready",
+        "tick_frames": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "world_sha": "11452df1f8a454000120cd20b65a23e33029e20a4df08d6dc2c8e36dc0cfdfba"
+      }
+    ]
+  },
+  "results": [
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J1 opens ONLINE with no job",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J1 first frame: job running (online, main done, probing)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J1 nothing published / saved / signalled while the job runs; progress strictly advances",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J1 phases seen",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J1 one Tick.step per frame: frames == 1 + candidate + forecast ticks",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J1 published once the reference world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J1 last_step == reference report",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J1 one changed signal, no save (not a save point)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J1 counters == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J1 second tick (cache hit) == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J1 second tick frames == 1 + candidate ticks",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 job running",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 submit during the job: QUEUED 1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 submit again: QUEUED 2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 issue during the job (published world)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 layout_apply during the job: QUEUED 3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 drop of a held apply: QUEUED 3, still issued",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 new_round during the job: QUEUED 16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 17th: QUEUE_FULL (submit, new_round)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 held count",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 nothing ran: memory and save dir unchanged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 job ended: tick published, no command run yet",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 one held command per frame, no tick while any is held",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 results in id order",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 #1 ran with the arguments as queued",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 #2 checked again on the new world: PRIORITY_SAME",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 #3 layout == Layout.apply on the world at its turn",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 #3 after its turn: in L / still issued",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 #4-#15 PRIORITY_SAME",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 #16 new round ran",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 round index + 1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J2 queue empty, ONLINE",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j3-resume_hint",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j3-resume_hint",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J3 resume_hint: held commands refused RECOVERING",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J3 resume_hint: the online tick in flight was not published",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J3 resume_hint: state RECOVERING, queue empty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J3 resume_hint: credit from now - anchor == model chain (1 ticks)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J3 resume_hint: report ticks",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j3-long_frame",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j3-long_frame",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J3 long_frame: held commands refused RECOVERING",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J3 long_frame: the online tick in flight was not published",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J3 long_frame: state RECOVERING, queue empty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J3 long_frame: credit from now - anchor == model chain (7 ticks)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J3 long_frame: report ticks",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j4-写入失败",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j4-写入失败",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"write\": true }: job running",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"write\": true }: save point failed -> HALTED, memory unchanged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"write\": true }: frozen candidate == reference step",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"write\": true }: held command refused HALTED",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"write\": true }: no generation published",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"write\": true }: retry commits the frozen candidate",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j4-读回字节不符",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j4-读回字节不符",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"readback\": true }: job running",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"readback\": true }: save point failed -> HALTED, memory unchanged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"readback\": true }: frozen candidate == reference step",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"readback\": true }: held command refused HALTED",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"readback\": true }: no generation published",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"readback\": true }: retry commits the frozen candidate",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j4-目标不存在",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j4-目标不存在",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"rename\": \"absent\" }: job running",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"rename\": \"absent\" }: save point failed -> HALTED, memory unchanged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"rename\": \"absent\" }: frozen candidate == reference step",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"rename\": \"absent\" }: held command refused HALTED",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"rename\": \"absent\" }: no generation published",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"rename\": \"absent\" }: retry commits the frozen candidate",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j4-目标内容不同",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j4-目标内容不同",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"rename\": \"other\" }: job running",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"rename\": \"other\" }: save point failed -> HALTED, memory unchanged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"rename\": \"other\" }: frozen candidate == reference step",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"rename\": \"other\" }: held command refused HALTED",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"rename\": \"other\" }: no generation published",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J4 { \"rename\": \"other\" }: retry commits the frozen candidate",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j5-online-shutdown",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j5-online-shutdown",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J5 online shutdown: mid-job",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J5 online shutdown: job and held commands dropped unrun",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J5 online shutdown: nothing committed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J5 online shutdown: reopen recomputes the tick",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j5-batch-shutdown",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j5-batch-shutdown",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J5 batch shutdown: mid-batch (C0 only)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J5 batch shutdown: reopen finishes the persisted job == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j5-online-crash",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j5-online-crash",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J5 online crash: mid-job",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J5 online crash: nothing committed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J5 online crash: reopen recomputes the tick",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j5-batch-crash",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j5-batch-crash",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J5 batch crash: mid-batch (C0 only)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J5 batch crash: reopen finishes the persisted job == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j6-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j6-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J6 min: memory changes only at a commit; running never goes back",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J6 min: commands refused RECOVERING (not held)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J6 min: result == model chain (61 ticks)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j6-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j6-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J6 normal: memory changes only at a commit; running never goes back",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J6 normal: commands refused RECOVERING (not held)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J6 normal: result == model chain (61 ticks)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j6-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j6-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J6 max: memory changes only at a commit; running never goes back",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J6 max: commands refused RECOVERING (not held)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J6 max: result == model chain (61 ticks)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J6 three budgets: same world and report",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J6 min budget: tick in flight seen as a batch job",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J6 max budget: start() finishes the batch (no frame)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J6 min budget needs more frames than normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 matrix fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 fields fixture F01 G1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 fields fixture F01 N1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 fields fixture F01 N2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 fields fixture F01 N3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 fields fixture F01 N4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 fields fixture F01 U1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 fields fixture F02 G1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 fields fixture F02 N1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 fields fixture F02 N2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 fields fixture F02 N3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 fields fixture F02 N4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 fields fixture F02 U1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-night-dawn-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-night-dawn-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-night-dawn-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-night-dawn-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-night-dawn-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-night-dawn-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 night-dawn recovered: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 night-dawn recovered == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 night-dawn online tick 1: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 night-dawn online tick 1 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 night-dawn online tick 2: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 night-dawn online tick 2 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 night-dawn online tick 3: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 night-dawn online tick 3 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 night-dawn readback identical (3 budgets)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-solar-dies-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-solar-dies-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-solar-dies-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-solar-dies-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-solar-dies-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-solar-dies-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 solar-dies recovered: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 solar-dies recovered == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 solar-dies online tick 1: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 solar-dies online tick 1 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 solar-dies online tick 2: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 solar-dies online tick 2 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 solar-dies online tick 3: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 solar-dies online tick 3 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 solar-dies readback identical (3 budgets)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-solar-dies-bankrupt-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-solar-dies-bankrupt-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-solar-dies-bankrupt-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-solar-dies-bankrupt-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-solar-dies-bankrupt-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-solar-dies-bankrupt-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 solar-dies-bankrupt recovered: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 solar-dies-bankrupt recovered == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 solar-dies-bankrupt readback identical (3 budgets)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-stock-only-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-stock-only-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-stock-only-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-stock-only-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-stock-only-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-stock-only-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 stock-only recovered: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 stock-only recovered == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 stock-only online tick 1: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 stock-only online tick 1 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 stock-only online tick 2: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 stock-only online tick 2 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 stock-only online tick 3: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 stock-only online tick 3 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 stock-only readback identical (3 budgets)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-window-1440-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-window-1440-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-window-1440-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-window-1440-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-window-1440-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-window-1440-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 window-1440 recovered: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 window-1440 recovered == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 window-1440 online tick 1: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 window-1440 online tick 1 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 window-1440 online tick 2: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 window-1440 online tick 2 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 window-1440 online tick 3: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 window-1440 online tick 3 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 window-1440 readback identical (3 budgets)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-fields-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-fields-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-fields-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-fields-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-fields-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-fields-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 fields recovered: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 fields recovered == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 fields online tick 1: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 fields online tick 1 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 fields online tick 2: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 fields online tick 2 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 fields online tick 3: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 fields online tick 3 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 fields readback identical (3 budgets)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-same-tick-auto-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-same-tick-auto-min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-same-tick-auto-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-same-tick-auto-normal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture j7-same-tick-auto-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture j7-same-tick-auto-max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 same-tick-auto recovered: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 same-tick-auto recovered == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 same-tick-auto online tick 1: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 same-tick-auto online tick 1 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 same-tick-auto online tick 2: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 same-tick-auto online tick 2 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 same-tick-auto online tick 3: three budgets same world",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 same-tick-auto online tick 3 == model chain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "J7 same-tick-auto readback identical (3 budgets)",
+      "ok": true
+    }
+  ],
+  "runner": "ft05_s1_session_runner.gd"
+}

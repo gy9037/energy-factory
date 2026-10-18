@@ -1,0 +1,383 @@
+{
+  "args": [
+    "--verification-dir=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261018T160256Z-s1ui/s1-ui/save",
+    "--scratch=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261018T160256Z-s1ui/s1-ui/scratch",
+    "--out=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261018T160256Z-s1ui/s1-ui/result.json"
+  ],
+  "checks": 60,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "measurements": {
+    "U1_us": 531698,
+    "U2_us": 23121,
+    "U3_us": 121269,
+    "U4_us": 151253,
+    "U5_us": 466518,
+    "run_us": 1298894
+  },
+  "pid": 26368,
+  "records": {
+    "U1": {
+      "after": "已保存 · 第 1 代（验证目录）",
+      "frames": 367,
+      "phases": {
+        "forecast": 361,
+        "probe": 6
+      },
+      "texts": [
+        "正在评估恢复：试修候选 1 / 1，已推演 0 / 6 秒（验证目录） · 操作将排队",
+        "正在评估恢复：试修候选 1 / 1，已推演 1 / 6 秒（验证目录） · 操作将排队",
+        "正在评估恢复：试修候选 1 / 1，已推演 2 / 6 秒（验证目录） · 操作将排队",
+        "正在评估恢复：试修候选 1 / 1，已推演 3 / 6 秒（验证目录） · 操作将排队",
+        "正在评估恢复：预测售电，已推演 0 / 1440 秒（验证目录） · 操作将排队"
+      ]
+    },
+    "U2": [
+      "已排队（第 1 号）：改为科研优先。正在评估恢复，结束后按顺序重新检查并执行，结果会显示在这里",
+      "已排队（第 2 号）：建造 C1 于 D3 r0。正在评估恢复，结束后按顺序重新检查并执行，结果会显示在这里",
+      "已排队（第 3 号）：移动 #2 C1 到 D4 r1。正在评估恢复，结束后按顺序重新检查并执行，结果会显示在这里",
+      "已排队（第 4 号）：#9 暂停发电。正在评估恢复，结束后按顺序重新检查并执行，结果会显示在这里",
+      "已保存 · 第 1 代（验证目录） · 正在执行排队的操作（剩 4 个）",
+      "（排队第 1 号）已改为科研优先",
+      "（排队第 2 号）未建造 C1：金币不足，还差 40 C",
+      "（排队第 3 号）已移动 #2 C1 到 D4 r1",
+      "（排队第 4 号）#9 已暂停发电"
+    ],
+    "U3": {
+      "first": "（排队第 5 号）已改为科研优先",
+      "full": "未改为科研优先：排队的操作已满，请等评估结束后再试",
+      "last": "（排队第 20 号）未改为科研优先：已经是科研优先"
+    },
+    "U4": [
+      {
+        "case": "U4 view open",
+        "held": "已确认并排队（第 21 号）：正在评估恢复，结束后在最新的游戏状态上重新检查并执行；这次确认不能取消，结果会显示在这里",
+        "notice": "（排队第 21 号）布局已应用到游戏并保存：回执（t=1083，场地 F01）：出售 #8；净额 -14 C",
+        "status": "游戏照常经营（正在评估恢复：试修候选 1 / 1，已推演 0 / 6 秒（验证目录） · 操作将排队）；已确认的布局交易排队第 21 号，评估结束后执行；草稿暂不能修改\n经营提示：（排队第 20 号）未改为科研优先：已经是科研优先"
+      },
+      {
+        "case": "U4 view closed",
+        "held": "已确认并排队（第 22 号）：正在评估恢复，结束后在最新的游戏状态上重新检查并执行；这次确认不能取消，结果会显示在这里",
+        "notice": "（排队第 22 号）布局已应用到游戏并保存：回执（t=1084，场地 F01）：出售 #7；净额 -7 C",
+        "status": "游戏照常经营（正在评估恢复：试修候选 1 / 1，已推演 0 / 6 秒（验证目录） · 操作将排队）；已确认的布局交易排队第 22 号，评估结束后执行；草稿暂不能修改\n经营提示：（排队第 21 号）布局已应用到游戏并保存：回执（t=1083，场地 F01）：出售 #8；净额 -14 C"
+      }
+    ],
+    "U5": {
+      "notice": "（排队第 1 号）未改为科研优先：正在补算离线时间，完成后才能操作；（排队第 2 号）布局未应用：正在补算离线时间，完成后才能操作",
+      "view": "未执行：正在补算离线时间，完成后才能操作"
+    }
+  },
+  "results": [
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture u1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture u1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U1 boot: ONLINE, no job, saved",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U1 the tick runs as a job across frames",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U1 layout view opens during the job",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U1 every job frame: top bar and view status = P-3 progress + 操作将排队",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U1 the job yielded in probe or forecast",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U1 job ended: back to saved",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U2 job running",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U2 priority: queued notice",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U2 a free C1 cell",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U2 build: queued notice",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U2 move: QUEUED, the notice kept after h_rejected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U2 pause generation: queued notice",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U2 nothing ran: memory unchanged, 4 held",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U2 top bar counts the held commands",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U2 job ended: top bar shows what is left",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U2 one per frame, each the handler's text for the model result at its turn",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U2 drained: nothing held, top bar saved",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U3 job running",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U3 16 held",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U3 17th: refused at once with the handler's text",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U3 still 16 held",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U3 the 16 run in order with their own texts",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U3 drained",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view open: job running",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "confirmation open for selling #8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view open: apply held",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view open: view says confirmed and queued, cannot cancel",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view open: draft locked, apply disabled, close keeps it",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view open: status bar names the queue number",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view open: the Session keeps the nonce (drop refused QUEUED)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view open: the sale is valid on the world at its turn",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view open: applied, in L",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view open: main notice = receipt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view open: view released",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view open: view shows the applied receipt, draft = new layout",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view closed: job running",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "confirmation open for selling #7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view closed: apply held",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view closed: view says confirmed and queued, cannot cancel",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view closed: draft locked, apply disabled, close keeps it",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view closed: status bar names the queue number",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view closed: the Session keeps the nonce (drop refused QUEUED)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view closed: closing kept the held apply",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view closed: the sale is valid on the world at its turn",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view closed: applied, in L",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view closed: main notice = receipt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view closed: view released",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U4 view closed: reopened clean and editable",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V05 solar fixture placed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "legal fixture u5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "commit fixture u5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U5 job running",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "confirmation open for selling #6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U5 two held",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U5 both refused RECOVERING, one notice",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U5 the nonce left I, the view released and shows the refusal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "U5 after catch-up: ONLINE, view editable",
+      "ok": true
+    }
+  ],
+  "runner": "ft05_s1_ui_runner.gd"
+}

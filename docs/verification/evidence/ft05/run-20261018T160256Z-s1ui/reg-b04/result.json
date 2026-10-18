@@ -1,0 +1,1058 @@
+{
+  "checks": 210,
+  "failures": 0,
+  "input": "B04 tables + controlled-clock Session fixtures on F01, real main UI",
+  "results": [
+    {
+      "detail": "",
+      "name": "rotor body table: 4 rotations x 2 themes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "overlay table: 22 kinds x 4 rotations x 2 themes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "distinct runtime paths = imported pairs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "every runtime path loads as a texture",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "status modes {  }",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "status modes { \"status\": <null> }",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "status modes { \"heat_mH\": 100000 }",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "status modes { \"heat_mH\": 100001 }",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "status modes { \"gen_on\": false }",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "status modes { \"status\": \"heat_broken\", \"heat_mH\": 200000, \"gen_on\": false }",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "status modes { \"status\": \"normal_expired\" }",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "status modes { \"status\": \"normal_expired\", \"repair\": { \"kind\": \"normal\", \"end_t\": 5, \"paid_C\": 1 } }",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "status modes { \"status\": \"heat_broken\", \"repair\": { \"kind\": \"thermal\", \"end_t\": 5, \"paid_C\": 1 }, \"heat_mH\": 150000, \"gen_on\": false }",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [96, -1, 0]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [72, -1, 0]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [71, -1, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [48, -1, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [47, -1, 2]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [68, 0, 0]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [67, 0, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [44, 0, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [43, 0, 2]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [76, 1, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [77, 1, 0]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [44, 1, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [43, 1, 2]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [52, 2, 2]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [53, 2, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [76, 2, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "level_for [77, 2, 0]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "real zooms 75..150 % (cell 72..144 px) always detail level",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "generating: ok + on + no repair + field running",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "not generating: field paused",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "not generating { \"gen_on\": false }",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "not generating { \"status\": \"normal_expired\" }",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "not generating { \"status\": \"heat_broken\" }",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "not generating { \"repair\": { \"kind\": \"normal\", \"end_t\": 1, \"paid_C\": 1 } }",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "storage charge row",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "storage discharge row",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "storage zero net delta stops (no motion)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "storage without a published second is pending",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flow never bound outside S1/S2/S3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 2, 2]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"C1\", 3, 3]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"N1\", 4, 2]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"N2\", 6, 2]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"N3\", 7, 2]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"N4\", 4, 5]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"U1\", 6, 5]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"R1\", 7, 5]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"S1\", 2, 5]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 9, 2]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 2, 7]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 9, 6]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 6, 6]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair row t+0 frame",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair row t+0 never full before the model finishes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair frame monotone",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair row t+1 frame",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair row t+1 never full before the model finishes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair frame monotone",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair row t+2 frame",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair row t+2 never full before the model finishes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair frame monotone",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair row t+3 frame",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair row t+3 never full before the model finishes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair frame monotone",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair row t+4 frame",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair row t+4 never full before the model finishes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair frame monotone",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair row t+5 frame",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair row t+5 never full before the model finishes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair frame monotone",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair row at end waits for the finishing second",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 2, 2]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"C1\", 3, 3]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"N1\", 4, 2]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"N2\", 6, 2]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"N3\", 7, 2]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"N4\", 4, 5]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"U1\", 6, 5]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"R1\", 7, 5]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"S1\", 2, 5]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 9, 2]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 2, 7]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 9, 6]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 6, 6]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture legal state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture committed state",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "the live map view may animate",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "groups cover each abnormal device once state 100%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "group mode/size/text/overlap state 100%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "healthy #1 and S1 carry no badge; #10/#11/#12 one each",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "#10 main badge = most severe, others as +N",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "#11 repairing",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "#12 normal-expired",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "groups cover each abnormal device once state 75%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "group mode/size/text/overlap state 75%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "detail level at 75%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "badge centre on the sprite #10 75%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "badge centre on the sprite #11 75%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "badge centre on the sprite #12 75%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "groups cover each abnormal device once state 100%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "group mode/size/text/overlap state 100%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "detail level at 100%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "badge centre on the sprite #10 100%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "badge centre on the sprite #11 100%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "badge centre on the sprite #12 100%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "groups cover each abnormal device once state 125%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "group mode/size/text/overlap state 125%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "detail level at 125%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "badge centre on the sprite #10 125%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "badge centre on the sprite #11 125%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "badge centre on the sprite #12 125%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "groups cover each abnormal device once state 150%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "group mode/size/text/overlap state 150%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "detail level at 150%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "badge centre on the sprite #10 150%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "badge centre on the sprite #11 150%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "badge centre on the sprite #12 150%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "outline and rotorless canvas = building canvas",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hover over a building",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "no hover outline while building",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "empty ground has no hover outline",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rotor frame centred on the pivot r0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rotor pivot inside the G1 sprite r0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rotor frame centred on the pivot r90",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rotor pivot inside the G1 sprite r90",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rotor frame centred on the pivot r180",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rotor pivot inside the G1 sprite r180",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rotor frame centred on the pivot r270",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rotor pivot inside the G1 sprite r270",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pose offsets r0/r90/r180/r270",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "field with a generating G1 spins",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reduced motion freezes the rotor",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visual clock: 12 fps",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rotor frame = (visual frame + offset) % 12 while generating",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "stopped G1 keeps its pose (offset)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "visual clock never advances the model",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "#10 rows",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "#10 row icons",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "state rows shown",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theme switch refreshes the row icons (no tick)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theme switch: panel shows the night icon",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "healthy G1 has no state rows",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "state rows hidden",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "network has no state rows",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "#11 repair rows",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "#11 repair progress from the model after 4 s",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repair finished by the model",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "finished repair: no progress row, healthy",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "S1 row = real delta (second 0)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "S1 flow animates",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "S1 row = real delta (second 1)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "S1 flow animates",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "S1 row = real delta (second 2)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "S1 flow animates",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pause G1 #1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pause G1 #11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pause G1 #13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "S1 row = real delta (second 3)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "S1 flow animates",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "S1 row = real delta (second 4)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "S1 flow animates",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "S1 row = real delta (second 5)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "S1 flow animates",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "charge and discharge both observed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "field pause",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "auto maintenance on",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "#12 rows with field pause and auto-maintenance",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "paused field does not spin",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "field pause adds no per-device badge",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "banner inside the map",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "same rows keep the nodes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "panel flow frame at 8 fps",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reduced motion: flow frame 0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 2, 2, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 6, 2, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 2, 3, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 6, 3, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 2, 4, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 6, 4, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 2, 5, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 6, 5, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 2, 6, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 6, 6, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 2, 7, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 6, 7, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 2, 8, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 6, 8, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 2, 9, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture build [\"G1\", 6, 9, 1]",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture legal crowd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fixture committed crowd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "groups cover each abnormal device once crowd 75%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "group mode/size/text/overlap crowd 75%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "crowd one badge per device 75%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "groups cover each abnormal device once crowd 100%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "group mode/size/text/overlap crowd 100%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "crowd one badge per device 100%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "groups cover each abnormal device once crowd 125%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "group mode/size/text/overlap crowd 125%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "crowd one badge per device 125%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "groups cover each abnormal device once crowd 150%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "group mode/size/text/overlap crowd 150%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "crowd one badge per device 150%",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "groups cover each abnormal device once crowd compact buckets",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "group mode/size/text/overlap crowd compact buckets",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "compact level held",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "compact buckets group neighbours",
+      "ok": true
+    }
+  ],
+  "runner": "ft09_b04_runner.gd"
+}
