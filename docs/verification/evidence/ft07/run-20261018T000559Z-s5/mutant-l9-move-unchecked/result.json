@@ -1,0 +1,893 @@
+{
+ "runner": "tests/formal/ft07_ui_runner.gd",
+ "checks": 141,
+ "failures": 19,
+ "elapsed_ms": 1895,
+ "engine": "4.7.2-stable (official)",
+ "input": "synthetic InputEvent via SubViewport.push_input; injected clock for the 350 ms hold; pinned session clocks (not real mouse, R-18)",
+ "metrics": {
+  "d01_fault_t": 14,
+  "dview_1280x720@100%": [
+   768,
+   597
+  ],
+  "draft_offscreen_at_open_1280x720@100%": [],
+  "dview_1280x720@125%": [
+   647,
+   581
+  ],
+  "draft_offscreen_at_open_1280x720@125%": [
+   "C3"
+  ],
+  "dview_1280x720@150%": [
+   528,
+   563
+  ],
+  "draft_offscreen_at_open_1280x720@150%": [
+   "C3"
+  ],
+  "dview_1920x1080@100%": [
+   1408,
+   957
+  ],
+  "draft_offscreen_at_open_1920x1080@100%": [],
+  "dview_1920x1080@125%": [
+   1287,
+   941
+  ],
+  "draft_offscreen_at_open_1920x1080@125%": [],
+  "dview_1920x1080@150%": [
+   1168,
+   923
+  ],
+  "draft_offscreen_at_open_1920x1080@150%": []
+ },
+ "results": [
+  {
+   "id": "setup",
+   "name": "catalog loads",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "setup",
+   "name": "scratch dir given (absolute)",
+   "ok": true,
+   "detail": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft07/run-20261018T000559Z-s5/mutant-l9-move-unchecked/scratch"
+  },
+  {
+   "id": "D01",
+   "name": "layout preset save written (s5-d01)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01",
+   "name": "layout save ready, clocks pinned (t=0)",
+   "ok": true,
+   "detail": "已加载存档"
+  },
+  {
+   "id": "D01",
+   "name": "layout button shown in READY",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01",
+   "name": "layout button opens the modal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01",
+   "name": "modal covers the whole window",
+   "ok": true,
+   "detail": "got=[P: (0, 0), S: (1280, 720)] want=[P: (0, 0), S: (1280, 720)]"
+  },
+  {
+   "id": "D01",
+   "name": "modal blocks the main scene: top bar, build menu and map are under the modal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01",
+   "name": "keyboard focus is on the draft view, not the main map",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01",
+   "name": "main map input idle",
+   "ok": true,
+   "detail": "got=IDLE want=IDLE"
+  },
+  {
+   "id": "D01",
+   "name": "draft initial value = current layout (normalised)",
+   "ok": true,
+   "detail": "got=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"] want=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D01",
+   "name": "draft devices are virtual slots 1..8 (not real ids)",
+   "ok": true,
+   "detail": "got=[1, 2, 3, 4, 5, 6, 7, 8] want=[1, 2, 3, 4, 5, 6, 7, 8]"
+  },
+  {
+   "id": "D01",
+   "name": "draft opens clean, says initialised and not applied",
+   "ok": true,
+   "detail": "草稿已按当前场地布局初始化（预览，未应用）"
+  },
+  {
+   "id": "D01",
+   "name": "title says draft preview, not applied",
+   "ok": true,
+   "detail": "布局（草稿预览，未应用）"
+  },
+  {
+   "id": "D01",
+   "name": "READY status: game running, draft not applied",
+   "ok": true,
+   "detail": "游戏照常经营（已保存 · 第 1 代（验证目录））；草稿只是预览，未应用，保存图纸不改变游戏"
+  },
+  {
+   "id": "D01",
+   "name": "close button: plain close when clean",
+   "ok": true,
+   "detail": "got=关闭 want=关闭"
+  },
+  {
+   "id": "D01",
+   "name": "opening wrote no world generation",
+   "ok": true,
+   "detail": "got=[\"world-1.json\"] want=[\"world-1.json\"]"
+  },
+  {
+   "id": "D01",
+   "name": "world keeps running under the modal (t=3), draft unchanged",
+   "ok": true,
+   "detail": "t=3"
+  },
+  {
+   "id": "D01",
+   "name": "setup: draft build mode C1",
+   "ok": true,
+   "detail": "got=BUILD want=BUILD"
+  },
+  {
+   "id": "D01",
+   "name": "save point under a write fault -> HALTED",
+   "ok": true,
+   "detail": "got=halted want=halted"
+  },
+  {
+   "id": "D01",
+   "name": "failed save: world t unchanged on that frame",
+   "ok": true,
+   "detail": "got=14 want=14"
+  },
+  {
+   "id": "D01",
+   "name": "modal status changes on the same frame although t did not move",
+   "ok": true,
+   "detail": "保存故障：写入失败（注入）。时间暂停，所有操作已暂停；草稿暂不能修改、图纸暂不能保存，请重试保存或关闭视图"
+  },
+  {
+   "id": "D01",
+   "name": "HALTED: modal retry shown, main halt bar shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01",
+   "name": "HALTED ends the draft build mode at once",
+   "ok": true,
+   "detail": "IDLE"
+  },
+  {
+   "id": "D01",
+   "name": "HALTED: close button still a plain close (no pending layout txn)",
+   "ok": true,
+   "detail": "got=关闭 want=关闭"
+  },
+  {
+   "id": "D01",
+   "name": "HALTED: draft menu, save, save-as, name and remove disabled",
+   "ok": true,
+   "detail": "menu=true save=true as=true name=false rm=true"
+  },
+  {
+   "id": "D01",
+   "name": "HALTED: press-and-drag on a draft device does not enter the move",
+   "ok": true,
+   "detail": "IDLE"
+  },
+  {
+   "id": "D01",
+   "name": "HALTED: draft build mode refused",
+   "ok": true,
+   "detail": "IDLE"
+  },
+  {
+   "id": "D01",
+   "name": "HALTED: save paths write no blueprint",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "D01",
+   "name": "HALTED: draft kept unchanged",
+   "ok": true,
+   "detail": "got=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"] want=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D01",
+   "name": "HALTED: Esc does not close the modal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01",
+   "name": "modal retry while the fault persists stays HALTED, notice in the status",
+   "ok": true,
+   "detail": "保存故障：写入失败（注入）。时间暂停，所有操作已暂停；草稿暂不能修改、图纸暂不能保存，请重试保存或关闭视图\n经营提示：重试未成功：保存失败：写入失败（注入）"
+  },
+  {
+   "id": "D01",
+   "name": "modal retry after the fault clears: READY, status back, notice shown",
+   "ok": true,
+   "detail": "游戏照常经营（已保存 · 第 4 代（验证目录））；草稿只是预览，未应用，保存图纸不改变游戏\n经营提示：重试成功，已保存（第 4 代）"
+  },
+  {
+   "id": "D01",
+   "name": "READY again: draft editable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01",
+   "name": "draft survived the fault and retry",
+   "ok": true,
+   "detail": "got=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"] want=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D01",
+   "name": "RECOVERING shown in the modal with the catch-up progress",
+   "ok": true,
+   "detail": "recovering | 正在补算离线时间 2 / 200 秒（暂不能操作）；草稿暂不能修改，补算完成后可继续编辑\n经营提示：重试成功，已保存（第 4 代）"
+  },
+  {
+   "id": "D01",
+   "name": "RECOVERING: draft menu, save, save-as, name and remove disabled",
+   "ok": true,
+   "detail": "menu=true save=true as=true name=false rm=true"
+  },
+  {
+   "id": "D01",
+   "name": "RECOVERING: press-and-drag on a draft device does not enter the move",
+   "ok": true,
+   "detail": "IDLE"
+  },
+  {
+   "id": "D01",
+   "name": "RECOVERING: draft build mode refused",
+   "ok": true,
+   "detail": "IDLE"
+  },
+  {
+   "id": "D01",
+   "name": "RECOVERING: save paths write no blueprint",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "D01",
+   "name": "RECOVERING: draft kept unchanged",
+   "ok": true,
+   "detail": "got=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"] want=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D01",
+   "name": "RECOVERING: Esc does not close the modal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01",
+   "name": "catch-up done: READY, the offline result notice is readable in the modal",
+   "ok": true,
+   "detail": "游戏照常经营（已保存 · 第 6 代（验证目录））；草稿只是预览，未应用，保存图纸不改变游戏\n经营提示：离线经营结果已保存：有效 200 秒，维修完成 0 次，热坏 0 台；可查看“离线结果”"
+  },
+  {
+   "id": "D01",
+   "name": "offline results open above the modal, the modal stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01",
+   "name": "Esc closes the offline results only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01",
+   "name": "draft survived the catch-up",
+   "ok": true,
+   "detail": "got=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"] want=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D01",
+   "name": "close: modal hidden, focus back on the main map",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01",
+   "name": "D01 wrote no blueprint file",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "D01 READ_ONLY",
+   "name": "second window on the same dir opens READ_ONLY",
+   "ok": true,
+   "detail": "got=readonly want=readonly"
+  },
+  {
+   "id": "D01 READ_ONLY",
+   "name": "READ_ONLY: modal opens, status says read only",
+   "ok": true,
+   "detail": "只读：只读：另一个窗口可能正在使用此存档。草稿不能修改，图纸不能保存；关闭视图后可在主界面接管\n经营提示：另一个窗口可能正在使用此存档（写锁已存在），本次只读"
+  },
+  {
+   "id": "D01 READ_ONLY",
+   "name": "READ_ONLY: draft initial value = current layout",
+   "ok": true,
+   "detail": "got=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"] want=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D01 READ_ONLY",
+   "name": "READ_ONLY: draft menu, save, save-as, name and remove disabled",
+   "ok": true,
+   "detail": "menu=true save=true as=true name=false rm=true"
+  },
+  {
+   "id": "D01 READ_ONLY",
+   "name": "READ_ONLY: press-and-drag on a draft device does not enter the move",
+   "ok": true,
+   "detail": "IDLE"
+  },
+  {
+   "id": "D01 READ_ONLY",
+   "name": "READ_ONLY: draft build mode refused",
+   "ok": true,
+   "detail": "IDLE"
+  },
+  {
+   "id": "D01 READ_ONLY",
+   "name": "READ_ONLY: save paths write no blueprint",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "D01 READ_ONLY",
+   "name": "READ_ONLY: draft kept unchanged",
+   "ok": true,
+   "detail": "got=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"] want=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D01 READ_ONLY",
+   "name": "READ_ONLY: Esc does not close the modal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01 READ_ONLY",
+   "name": "READ_ONLY: the blueprint store itself refuses to save (no writer lock)",
+   "ok": true,
+   "detail": "只读：未持有写锁"
+  },
+  {
+   "id": "D01 READ_ONLY",
+   "name": "READ_ONLY window wrote nothing",
+   "ok": true,
+   "detail": "got=[\"[6,215,[{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":true,\\\"heat_mH\\\":0,\\\"id\\\":1,\\\"kind\\\":\\\"G1\\\",\\\"level\\\":0,\\\"life_ms\\\":385000,\\\"paid_C\\\":360,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":\\\"ok\\\",\\\"stock_mE\\\":null,\\\"x\\\":2,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":2,\\\"kind\\\":\\\"C1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":50,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":3,\\\"y\\\":3},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":3,\\\"kind\\\":\\\"N1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":4,\\\"kind\\\":\\\"N2\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":5,\\\"kind\\\":\\\"N3\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":6,\\\"kind\\\":\\\"N4\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":7,\\\"kind\\\":\\\"U1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":70,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":8,\\\"kind\\\":\\\"R1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":140,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":5}],\\\"1229600000\\\"]\", []] want=[\"[6,215,[{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":true,\\\"heat_mH\\\":0,\\\"id\\\":1,\\\"kind\\\":\\\"G1\\\",\\\"level\\\":0,\\\"life_ms\\\":385000,\\\"paid_C\\\":360,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":\\\"ok\\\",\\\"stock_mE\\\":null,\\\"x\\\":2,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":2,\\\"kind\\\":\\\"C1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":50,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":3,\\\"y\\\":3},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":3,\\\"kind\\\":\\\"N1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":4,\\\"kind\\\":\\\"N2\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":5,\\\"kind\\\":\\\"N3\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":6,\\\"kind\\\":\\\"N4\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":7,\\\"kind\\\":\\\"U1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":70,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":8,\\\"kind\\\":\\\"R1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":140,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":5}],\\\"1229600000\\\"]\", []]"
+  },
+  {
+   "id": "D01 READ_ONLY",
+   "name": "first window still the writer",
+   "ok": true,
+   "detail": "got=ready want=ready"
+  },
+  {
+   "id": "D01 BANKRUPT",
+   "name": "layout preset save written (s5-bankrupt)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01 BANKRUPT",
+   "name": "setup: bankrupt world committed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01 BANKRUPT",
+   "name": "bankrupt save opens BANKRUPT",
+   "ok": true,
+   "detail": "got=bankrupt want=bankrupt"
+  },
+  {
+   "id": "D01 BANKRUPT",
+   "name": "BANKRUPT: modal opens, status says bankrupt and frozen",
+   "ok": true,
+   "detail": "已破产 · 存档不再推进：草稿不能修改，图纸不能保存；关闭视图后可确认开始新一轮"
+  },
+  {
+   "id": "D01 BANKRUPT",
+   "name": "BANKRUPT: draft initial value = current layout",
+   "ok": true,
+   "detail": "got=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"] want=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D01 BANKRUPT",
+   "name": "BANKRUPT: draft menu, save, save-as, name and remove disabled",
+   "ok": true,
+   "detail": "menu=true save=true as=true name=false rm=true"
+  },
+  {
+   "id": "D01 BANKRUPT",
+   "name": "BANKRUPT: press-and-drag on a draft device does not enter the move",
+   "ok": true,
+   "detail": "IDLE"
+  },
+  {
+   "id": "D01 BANKRUPT",
+   "name": "BANKRUPT: draft build mode refused",
+   "ok": true,
+   "detail": "IDLE"
+  },
+  {
+   "id": "D01 BANKRUPT",
+   "name": "BANKRUPT: save paths write no blueprint",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "D01 BANKRUPT",
+   "name": "BANKRUPT: draft kept unchanged",
+   "ok": true,
+   "detail": "got=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"] want=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D01 BANKRUPT",
+   "name": "BANKRUPT: Esc does not close the modal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D01 BANKRUPT",
+   "name": "BANKRUPT: nothing written",
+   "ok": true,
+   "detail": "got=[[\"world-1.json\", \"world-2.json\"], []] want=[[\"world-1.json\", \"world-2.json\"], []]"
+  },
+  {
+   "id": "D01 BANKRUPT",
+   "name": "BANKRUPT: modal closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D02",
+   "name": "layout preset save written (s5-d02)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D02",
+   "name": "layout save ready",
+   "ok": true,
+   "detail": "已加载存档"
+  },
+  {
+   "id": "D02",
+   "name": "draft starts as the current layout",
+   "ok": true,
+   "detail": "got=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"] want=[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D02",
+   "name": "draft hold + drag enters MOVE_PREVIEW",
+   "ok": true,
+   "detail": "got=MOVE_PREVIEW want=MOVE_PREVIEW"
+  },
+  {
+   "id": "D02",
+   "name": "draft move preview at C7 is legal",
+   "ok": true,
+   "detail": "移动 G1 风力发电机 · 格锚 C7 · 朝向 r0 ↑\n可以放下\n松开放下；R 旋转；右键或 Esc 取消"
+  },
+  {
+   "id": "D02",
+   "name": "drag moves G1 in the draft only",
+   "ok": true,
+   "detail": "[\"C1@3,3,0\", \"G1@2,6,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D02",
+   "name": "draft view shows G1 at C7, real map still at C3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D02",
+   "name": "world untouched by the draft move",
+   "ok": true,
+   "detail": "got=[1,0,[{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":true,\"heat_mH\":0,\"id\":1,\"kind\":\"G1\",\"level\":0,\"life_ms\":600000,\"paid_C\":360,\"repair\":null,\"rot\":0,\"status\":\"ok\",\"stock_mE\":null,\"x\":2,\"y\":2},{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":null,\"heat_mH\":null,\"id\":2,\"kind\":\"C1\",\"level\":0,\"life_ms\":null,\"paid_C\":50,\"repair\":null,\"rot\":0,\"status\":null,\"stock_mE\":null,\"x\":3,\"y\":3},{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":null,\"heat_mH\":null,\"id\":3,\"kind\":\"N1\",\"level\":0,\"life_ms\":null,\"paid_C\":120,\"repair\":null,\"rot\":0,\"status\":null,\"stock_mE\":null,\"x\":4,\"y\":2},{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":null,\"heat_mH\":null,\"id\":4,\"kind\":\"N2\",\"level\":0,\"life_ms\":null,\"paid_C\":80,\"repair\":null,\"rot\":0,\"status\":null,\"stock_mE\":null,\"x\":6,\"y\":2},{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":null,\"heat_mH\":null,\"id\":5,\"kind\":\"N3\",\"level\":0,\"life_ms\":null,\"paid_C\":120,\"repair\":null,\"rot\":0,\"status\":null,\"stock_mE\":null,\"x\":7,\"y\":2},{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":null,\"heat_mH\":null,\"id\":6,\"kind\":\"N4\",\"level\":0,\"life_ms\":null,\"paid_C\":80,\"repair\":null,\"rot\":0,\"status\":null,\"stock_mE\":null,\"x\":4,\"y\":5},{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":null,\"heat_mH\":null,\"id\":7,\"kind\":\"U1\",\"level\":0,\"life_ms\":null,\"paid_C\":70,\"repair\":null,\"rot\":0,\"status\":null,\"stock_mE\":null,\"x\":6,\"y\":5},{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":null,\"heat_mH\":null,\"id\":8,\"kind\":\"R1\",\"level\":0,\"life_ms\":null,\"paid_C\":140,\"repair\":null,\"rot\":0,\"status\":null,\"stock_mE\":null,\"x\":7,\"y\":5}],\"980000000\"] want=[1,0,[{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":true,\"heat_mH\":0,\"id\":1,\"kind\":\"G1\",\"level\":0,\"life_ms\":600000,\"paid_C\":360,\"repair\":null,\"rot\":0,\"status\":\"ok\",\"stock_mE\":null,\"x\":2,\"y\":2},{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":null,\"heat_mH\":null,\"id\":2,\"kind\":\"C1\",\"level\":0,\"life_ms\":null,\"paid_C\":50,\"repair\":null,\"rot\":0,\"status\":null,\"stock_mE\":null,\"x\":3,\"y\":3},{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":null,\"heat_mH\":null,\"id\":3,\"kind\":\"N1\",\"level\":0,\"life_ms\":null,\"paid_C\":120,\"repair\":null,\"rot\":0,\"status\":null,\"stock_mE\":null,\"x\":4,\"y\":2},{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":null,\"heat_mH\":null,\"id\":4,\"kind\":\"N2\",\"level\":0,\"life_ms\":null,\"paid_C\":80,\"repair\":null,\"rot\":0,\"status\":null,\"stock_mE\":null,\"x\":6,\"y\":2},{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":null,\"heat_mH\":null,\"id\":5,\"kind\":\"N3\",\"level\":0,\"life_ms\":null,\"paid_C\":120,\"repair\":null,\"rot\":0,\"status\":null,\"stock_mE\":null,\"x\":7,\"y\":2},{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":null,\"heat_mH\":null,\"id\":6,\"kind\":\"N4\",\"level\":0,\"life_ms\":null,\"paid_C\":80,\"repair\":null,\"rot\":0,\"status\":null,\"stock_mE\":null,\"x\":4,\"y\":5},{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":null,\"heat_mH\":null,\"id\":7,\"kind\":\"U1\",\"level\":0,\"life_ms\":null,\"paid_C\":70,\"repair\":null,\"rot\":0,\"status\":null,\"stock_mE\":null,\"x\":6,\"y\":5},{\"carry_heat\":null,\"carry_life\":null,\"expired_t\":null,\"field\":\"F01\",\"gen_on\":null,\"heat_mH\":null,\"id\":8,\"kind\":\"R1\",\"level\":0,\"life_ms\":null,\"paid_C\":140,\"repair\":null,\"rot\":0,\"status\":null,\"stock_mE\":null,\"x\":7,\"y\":5}],\"980000000\"]"
+  },
+  {
+   "id": "D02",
+   "name": "close button now discards the unsaved draft",
+   "ok": true,
+   "detail": "got=取消并关闭（丢弃未保存的草稿） want=取消并关闭（丢弃未保存的草稿）"
+  },
+  {
+   "id": "D02",
+   "name": "illegal drop (onto N1): draft unchanged, reason shown",
+   "ok": false,
+   "detail": "草稿：已移动 C1 到 E3 r0（未应用）"
+  },
+  {
+   "id": "D02",
+   "name": "R rotates the draft move preview",
+   "ok": false,
+   "detail": "{  }"
+  },
+  {
+   "id": "D02",
+   "name": "R then release: C1 rotated in the draft",
+   "ok": false,
+   "detail": "[\"C1@4,2,0\", \"G1@2,6,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D02",
+   "name": "draft menu C1 enters draft BUILD",
+   "ok": true,
+   "detail": "got=BUILD want=BUILD"
+  },
+  {
+   "id": "D02",
+   "name": "main map input not involved",
+   "ok": true,
+   "detail": "IDLE"
+  },
+  {
+   "id": "D02",
+   "name": "left click places C1 at J10 in the draft, mode stays",
+   "ok": false,
+   "detail": "[\"C1@4,2,0\", \"G1@2,6,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D02",
+   "name": "placing on an occupied cell is refused in the draft",
+   "ok": false,
+   "detail": "草稿：不能放置 C1：C1 散热风扇（4,2）朝向 0 与 N1 升压站（4,2）朝向 0 重叠"
+  },
+  {
+   "id": "D02",
+   "name": "Esc ends the draft build mode, the modal stays",
+   "ok": true,
+   "detail": "IDLE"
+  },
+  {
+   "id": "D02",
+   "name": "click selects the new draft C1 (slot 9)",
+   "ok": false,
+   "detail": "got=0 want=9"
+  },
+  {
+   "id": "D02",
+   "name": "Delete removes it from the draft",
+   "ok": false,
+   "detail": "[\"C1@4,2,0\", \"G1@2,6,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D02",
+   "name": "Esc in IDLE does not close the modal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D02",
+   "name": "world untouched by draft edits",
+   "ok": true,
+   "detail": "got=[\"[1,0,[{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":true,\\\"heat_mH\\\":0,\\\"id\\\":1,\\\"kind\\\":\\\"G1\\\",\\\"level\\\":0,\\\"life_ms\\\":600000,\\\"paid_C\\\":360,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":\\\"ok\\\",\\\"stock_mE\\\":null,\\\"x\\\":2,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":2,\\\"kind\\\":\\\"C1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":50,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":3,\\\"y\\\":3},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":3,\\\"kind\\\":\\\"N1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":4,\\\"kind\\\":\\\"N2\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":5,\\\"kind\\\":\\\"N3\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":6,\\\"kind\\\":\\\"N4\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":7,\\\"kind\\\":\\\"U1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":70,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":8,\\\"kind\\\":\\\"R1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":140,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":5}],\\\"980000000\\\"]\", [\"world-1.json\"]] want=[\"[1,0,[{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":true,\\\"heat_mH\\\":0,\\\"id\\\":1,\\\"kind\\\":\\\"G1\\\",\\\"level\\\":0,\\\"life_ms\\\":600000,\\\"paid_C\\\":360,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":\\\"ok\\\",\\\"stock_mE\\\":null,\\\"x\\\":2,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":2,\\\"kind\\\":\\\"C1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":50,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":3,\\\"y\\\":3},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":3,\\\"kind\\\":\\\"N1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":4,\\\"kind\\\":\\\"N2\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":5,\\\"kind\\\":\\\"N3\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":6,\\\"kind\\\":\\\"N4\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":7,\\\"kind\\\":\\\"U1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":70,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":8,\\\"kind\\\":\\\"R1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":140,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":5}],\\\"980000000\\\"]\", [\"world-1.json\"]]"
+  },
+  {
+   "id": "D02",
+   "name": "Esc with focus in the blueprint name field does not close the modal",
+   "ok": true,
+   "detail": "S5 草稿一"
+  },
+  {
+   "id": "D02",
+   "name": "Esc with no focused control (routed by the host) does not close the modal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D02",
+   "name": "save: blueprint written, game not changed",
+   "ok": false,
+   "detail": "图纸未保存：布局不合规：OCCUPIED；草稿保留"
+  },
+  {
+   "id": "D02",
+   "name": "one committed blueprint file",
+   "ok": false,
+   "detail": "got=[] want=[\".0000000000000001.json\"]"
+  },
+  {
+   "id": "D02",
+   "name": "stored blueprint = the draft (normalised)",
+   "ok": false,
+   "detail": "got=[] want=[\"C1@4,2,0\", \"G1@2,6,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D02",
+   "name": "list shows it, save now targets it",
+   "ok": false,
+   "detail": "保存图纸"
+  },
+  {
+   "id": "D02",
+   "name": "saving a blueprint wrote no world generation",
+   "ok": true,
+   "detail": "got=[\"[1,0,[{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":true,\\\"heat_mH\\\":0,\\\"id\\\":1,\\\"kind\\\":\\\"G1\\\",\\\"level\\\":0,\\\"life_ms\\\":600000,\\\"paid_C\\\":360,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":\\\"ok\\\",\\\"stock_mE\\\":null,\\\"x\\\":2,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":2,\\\"kind\\\":\\\"C1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":50,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":3,\\\"y\\\":3},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":3,\\\"kind\\\":\\\"N1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":4,\\\"kind\\\":\\\"N2\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":5,\\\"kind\\\":\\\"N3\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":6,\\\"kind\\\":\\\"N4\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":7,\\\"kind\\\":\\\"U1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":70,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":8,\\\"kind\\\":\\\"R1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":140,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":5}],\\\"980000000\\\"]\", [\"world-1.json\"]] want=[\"[1,0,[{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":true,\\\"heat_mH\\\":0,\\\"id\\\":1,\\\"kind\\\":\\\"G1\\\",\\\"level\\\":0,\\\"life_ms\\\":600000,\\\"paid_C\\\":360,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":\\\"ok\\\",\\\"stock_mE\\\":null,\\\"x\\\":2,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":2,\\\"kind\\\":\\\"C1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":50,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":3,\\\"y\\\":3},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":3,\\\"kind\\\":\\\"N1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":4,\\\"kind\\\":\\\"N2\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":5,\\\"kind\\\":\\\"N3\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":6,\\\"kind\\\":\\\"N4\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":7,\\\"kind\\\":\\\"U1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":70,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":8,\\\"kind\\\":\\\"R1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":140,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":5}],\\\"980000000\\\"]\", [\"world-1.json\"]]"
+  },
+  {
+   "id": "D02",
+   "name": "setup: draft dirty again (C1 at J10)",
+   "ok": false,
+   "detail": "[\"C1@4,2,0\", \"G1@2,6,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D02",
+   "name": "blueprint picked: load enabled",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "id": "D02",
+   "name": "load over unsaved edits asks first",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "id": "D02",
+   "name": "Esc closes the confirmation only, draft kept",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "id": "D02",
+   "name": "confirm: blueprint loaded into the draft, not applied",
+   "ok": false,
+   "detail": "图纸未保存：布局不合规：OCCUPIED；草稿保留"
+  },
+  {
+   "id": "D02",
+   "name": "loading wrote nothing to the world",
+   "ok": true,
+   "detail": "got=[\"[1,0,[{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":true,\\\"heat_mH\\\":0,\\\"id\\\":1,\\\"kind\\\":\\\"G1\\\",\\\"level\\\":0,\\\"life_ms\\\":600000,\\\"paid_C\\\":360,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":\\\"ok\\\",\\\"stock_mE\\\":null,\\\"x\\\":2,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":2,\\\"kind\\\":\\\"C1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":50,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":3,\\\"y\\\":3},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":3,\\\"kind\\\":\\\"N1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":4,\\\"kind\\\":\\\"N2\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":5,\\\"kind\\\":\\\"N3\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":6,\\\"kind\\\":\\\"N4\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":7,\\\"kind\\\":\\\"U1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":70,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":8,\\\"kind\\\":\\\"R1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":140,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":5}],\\\"980000000\\\"]\", [\"world-1.json\"]] want=[\"[1,0,[{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":true,\\\"heat_mH\\\":0,\\\"id\\\":1,\\\"kind\\\":\\\"G1\\\",\\\"level\\\":0,\\\"life_ms\\\":600000,\\\"paid_C\\\":360,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":\\\"ok\\\",\\\"stock_mE\\\":null,\\\"x\\\":2,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":2,\\\"kind\\\":\\\"C1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":50,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":3,\\\"y\\\":3},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":3,\\\"kind\\\":\\\"N1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":4,\\\"kind\\\":\\\"N2\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":5,\\\"kind\\\":\\\"N3\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":6,\\\"kind\\\":\\\"N4\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":7,\\\"kind\\\":\\\"U1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":70,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":8,\\\"kind\\\":\\\"R1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":140,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":5}],\\\"980000000\\\"]\", [\"world-1.json\"]]"
+  },
+  {
+   "id": "D02",
+   "name": "loaded draft equals the saved edits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D02",
+   "name": "close after save: modal hidden, blueprint kept",
+   "ok": false,
+   "detail": "[]"
+  },
+  {
+   "id": "D02",
+   "name": "reopen: draft = current layout (not the blueprint), list keeps it",
+   "ok": false,
+   "detail": "[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D02",
+   "name": "failed save: message says not saved, draft kept",
+   "ok": true,
+   "detail": "图纸未保存：写入失败（注入）；草稿保留"
+  },
+  {
+   "id": "D02",
+   "name": "failed save committed no blueprint file",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "id": "D02",
+   "name": "failed save: list still one blueprint",
+   "ok": false,
+   "detail": "got=0 want=1"
+  },
+  {
+   "id": "D02",
+   "name": "close button names the discard",
+   "ok": true,
+   "detail": "got=取消并关闭（丢弃未保存的草稿） want=取消并关闭（丢弃未保存的草稿）"
+  },
+  {
+   "id": "D02",
+   "name": "plain cancel: modal hidden, blueprint files unchanged",
+   "ok": true,
+   "detail": "[\"58dfd159b2d02428ad133a342b9b0784.0000000000000001.pending\"]"
+  },
+  {
+   "id": "D02",
+   "name": "reopen after cancel: the unsaved draft is gone",
+   "ok": true,
+   "detail": "[\"C1@3,3,0\", \"G1@2,2,0\", \"N1@4,2,0\", \"N2@6,2,0\", \"N3@7,2,0\", \"N4@4,5,0\", \"R1@7,5,0\", \"U1@6,5,0\"]"
+  },
+  {
+   "id": "D02",
+   "name": "D02 wrote no world generation and left the world as it was",
+   "ok": true,
+   "detail": "got=[\"[1,0,[{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":true,\\\"heat_mH\\\":0,\\\"id\\\":1,\\\"kind\\\":\\\"G1\\\",\\\"level\\\":0,\\\"life_ms\\\":600000,\\\"paid_C\\\":360,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":\\\"ok\\\",\\\"stock_mE\\\":null,\\\"x\\\":2,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":2,\\\"kind\\\":\\\"C1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":50,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":3,\\\"y\\\":3},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":3,\\\"kind\\\":\\\"N1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":4,\\\"kind\\\":\\\"N2\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":5,\\\"kind\\\":\\\"N3\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":6,\\\"kind\\\":\\\"N4\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":7,\\\"kind\\\":\\\"U1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":70,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":8,\\\"kind\\\":\\\"R1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":140,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":5}],\\\"980000000\\\"]\", [\"world-1.json\"]] want=[\"[1,0,[{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":true,\\\"heat_mH\\\":0,\\\"id\\\":1,\\\"kind\\\":\\\"G1\\\",\\\"level\\\":0,\\\"life_ms\\\":600000,\\\"paid_C\\\":360,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":\\\"ok\\\",\\\"stock_mE\\\":null,\\\"x\\\":2,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":2,\\\"kind\\\":\\\"C1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":50,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":3,\\\"y\\\":3},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":3,\\\"kind\\\":\\\"N1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":4,\\\"kind\\\":\\\"N2\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":5,\\\"kind\\\":\\\"N3\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":120,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":2},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":6,\\\"kind\\\":\\\"N4\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":80,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":4,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":7,\\\"kind\\\":\\\"U1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":70,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":6,\\\"y\\\":5},{\\\"carry_heat\\\":null,\\\"carry_life\\\":null,\\\"expired_t\\\":null,\\\"field\\\":\\\"F01\\\",\\\"gen_on\\\":null,\\\"heat_mH\\\":null,\\\"id\\\":8,\\\"kind\\\":\\\"R1\\\",\\\"level\\\":0,\\\"life_ms\\\":null,\\\"paid_C\\\":140,\\\"repair\\\":null,\\\"rot\\\":0,\\\"status\\\":null,\\\"stock_mE\\\":null,\\\"x\\\":7,\\\"y\\\":5}],\\\"980000000\\\"]\", [\"world-1.json\"]]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "layout preset save written (s5-fit)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "S5 fit",
+   "name": "1280x720@100%: modal and draft controls inside the window",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1280x720@100%: draft view usable (>= 200 px)",
+   "ok": true,
+   "detail": "(768.0, 597.0)"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1280x720@100%: every draft device on screen at open",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1280x720@100%: every draft device reachable by panning the draft view",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1280x720@125%: modal and draft controls inside the window",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1280x720@125%: draft view usable (>= 200 px)",
+   "ok": true,
+   "detail": "(647.0, 581.0)"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1280x720@125%: every draft device reachable by panning the draft view",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1280x720@150%: modal and draft controls inside the window",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1280x720@150%: draft view usable (>= 200 px)",
+   "ok": true,
+   "detail": "(528.0, 563.0)"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1280x720@150%: every draft device reachable by panning the draft view",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1920x1080@100%: modal and draft controls inside the window",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1920x1080@100%: draft view usable (>= 200 px)",
+   "ok": true,
+   "detail": "(1408.0, 957.0)"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1920x1080@100%: every draft device on screen at open",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1920x1080@100%: every draft device reachable by panning the draft view",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1920x1080@125%: modal and draft controls inside the window",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1920x1080@125%: draft view usable (>= 200 px)",
+   "ok": true,
+   "detail": "(1287.0, 941.0)"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1920x1080@125%: every draft device on screen at open",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1920x1080@125%: every draft device reachable by panning the draft view",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1920x1080@150%: modal and draft controls inside the window",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1920x1080@150%: draft view usable (>= 200 px)",
+   "ok": true,
+   "detail": "(1168.0, 923.0)"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1920x1080@150%: every draft device on screen at open",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "S5 fit",
+   "name": "1920x1080@150%: every draft device reachable by panning the draft view",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "runner",
+   "name": "every phase ran to its end",
+   "ok": true,
+   "detail": "got=[\"D01\", \"D01 READ_ONLY\", \"D01 BANKRUPT\", \"D02\", \"S5 fit\"] want=[\"D01\", \"D01 READ_ONLY\", \"D01 BANKRUPT\", \"D02\", \"S5 fit\"]"
+  }
+ ]
+}

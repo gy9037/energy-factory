@@ -1,0 +1,11 @@
+{
+  "mutant": "l9-move-unchecked",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "a98e9582839406c3bd9ca020c755dd139230a6374b78ad9ef07f7f9cd3198245",
+  "mutant_copy": "drivers/mutants/layout_dialog-l9-move-unchecked.gd",
+  "mutant_sha256": "7d3c76299e9736936b8dc2fb0df0fc313e14978daefe9cb601a25e2bfe70261c",
+  "old": "\tvar why := _reasons(d[\"id\"] - 1, it)\n\tif not why.is_empty():\n\t\treturn {\"ok\": false, \"reasons\": why}\n",
+  "new": ""
+}

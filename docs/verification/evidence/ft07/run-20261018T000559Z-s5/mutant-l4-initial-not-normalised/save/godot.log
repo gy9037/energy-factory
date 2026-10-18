@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL D01 draft initial value = current layout (normalised) :: got=["G1@2,2,0", "C1@3,3,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "U1@6,5,0", "R1@7,5,0"] want=["C1@3,3,0", "G1@2,2,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+FAIL D01 world keeps running under the modal (t=3), draft unchanged :: t=3
+FAIL D01 draft survived the fault and retry :: got=["G1@2,2,0", "C1@3,3,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "U1@6,5,0", "R1@7,5,0"] want=["C1@3,3,0", "G1@2,2,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+FAIL D01 draft survived the catch-up :: got=["G1@2,2,0", "C1@3,3,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "U1@6,5,0", "R1@7,5,0"] want=["C1@3,3,0", "G1@2,2,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+FAIL D01 READ_ONLY READ_ONLY: draft initial value = current layout :: got=["G1@2,2,0", "C1@3,3,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "U1@6,5,0", "R1@7,5,0"] want=["C1@3,3,0", "G1@2,2,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+FAIL D01 BANKRUPT BANKRUPT: draft initial value = current layout :: got=["G1@2,2,0", "C1@3,3,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "U1@6,5,0", "R1@7,5,0"] want=["C1@3,3,0", "G1@2,2,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+FAIL D02 draft starts as the current layout :: got=["G1@2,2,0", "C1@3,3,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "U1@6,5,0", "R1@7,5,0"] want=["C1@3,3,0", "G1@2,2,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+FAIL D02 draft view shows G1 at C7, real map still at C3 :: 
+FAIL D02 reopen: draft = current layout (not the blueprint), list keeps it :: ["G1@2,2,0", "C1@3,3,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "U1@6,5,0", "R1@7,5,0"]
+FAIL D02 reopen after cancel: the unsaved draft is gone :: ["G1@2,2,0", "C1@3,3,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "U1@6,5,0", "R1@7,5,0"]
+FT07_UI checks=141 failures=10 elapsed_ms=1626

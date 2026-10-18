@@ -21,6 +21,7 @@ const ExpansionDialog = preload("res://src/formal/ui/expansion_dialog.gd")
 const Reasons = preload("res://src/formal/ui/reasons.gd")
 const Feedback = preload("res://src/formal/ui/operating_feedback.gd")
 const RecoveryResults = preload("res://src/formal/ui/recovery_results.gd")
+const LayoutDialog = preload("res://src/formal/ui/layout_dialog.gd")
 
 const UI_SCALES := [100, 125, 150]
 const ROT_MARK := ["↑", "→", "↓", "←"]
@@ -83,6 +84,9 @@ var confirm_args: Dictionary = {}
 var round_btn: Button
 var auto_btn: Button
 var field_gen_btn: Button
+## FT-07 layout modal (S5: draft, initial layout, status strip, blueprints; nothing applied yet).
+var layout_btn: Button
+var layout_dlg
 var last_recovery_notice_t := -1
 var hover_label: Label
 var notice_label: Label
@@ -113,6 +117,7 @@ func _process(dt: float) -> void:
 	session.frame()
 	if session.state == "recovering":
 		_refresh_save()
+		layout_dlg.refresh_status()
 	# Consume complete recovery episodes, not only world.last_report (the final short tail job).
 	session.report_new = false
 	for records in session.take_recoveries():
@@ -193,6 +198,7 @@ func _apply_theme() -> void:
 	if t == "":
 		t = FieldView.theme_for_hour(Time.get_datetime_dict_from_system()["hour"])
 	view.set_art_theme(t)
+	layout_dlg.set_art_theme(t)
 
 
 func set_ui_scale(s: float) -> void:
@@ -204,6 +210,7 @@ func set_ui_scale(s: float) -> void:
 	menu.custom_minimum_size = Vector2(roundi(210 * s), 0)
 	panel.custom_minimum_size = Vector2(roundi(250 * s), 0)
 	dialog.ui_scale = s
+	layout_dlg.set_ui_scale(s)
 
 
 func _build_ui() -> void:
@@ -274,6 +281,13 @@ func _build_ui() -> void:
 	field_gen_btn.focus_mode = Control.FOCUS_NONE
 	field_gen_btn.pressed.connect(func(): _field_switch("paused"))
 	th.add_child(field_gen_btn)
+	layout_btn = Button.new()
+	layout_btn.name = "Layout"
+	layout_btn.text = "布局…"
+	layout_btn.focus_mode = Control.FOCUS_NONE
+	layout_btn.tooltip_text = "在草稿里规划本场布局并保存图纸；草稿是预览，不改变游戏，游戏照常经营"
+	layout_btn.pressed.connect(_open_layout)
+	th.add_child(layout_btn)
 	operating_feedback = Label.new()
 	operating_feedback.name = "OperatingFeedback"
 	operating_feedback.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
@@ -353,6 +367,13 @@ func _build_ui() -> void:
 	notice_label.name = "Notice"
 	notice_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	notice_label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	# Below the other overlays: a catch-up result opened while the layout modal is up stays readable.
+	layout_dlg = LayoutDialog.new()
+	layout_dlg.name = "LayoutDialog"
+	add_child(layout_dlg)
+	layout_dlg.closed.connect(func():
+		view.grab_focus()
+		_refresh())
 	dialog = ExpansionDialog.new()
 	dialog.name = "ExpansionDialog"
 	add_child(dialog)
@@ -362,7 +383,7 @@ func _build_ui() -> void:
 	recovery_results = RecoveryResults.new()
 	recovery_results.name = "RecoveryResults"
 	add_child(recovery_results)
-	recovery_results.closed.connect(func(): view.grab_focus())
+	recovery_results.closed.connect(func(): (layout_dlg.dview if layout_dlg.visible else view).grab_focus())
 	input = MapInput.new(self)
 	view.input = input
 	view.hover_changed.connect(func(_c): _refresh_status())
@@ -469,6 +490,9 @@ func _refresh() -> void:
 	blocked_retry.visible = st == "halted"
 	_refresh_save()
 	recovery_btn.disabled = recovery_records.is_empty()
+	# Opens in every state with a world: outside READY it is a read-only view of the draft.
+	layout_btn.visible = has_world
+	layout_btn.disabled = not has_world
 	operating_feedback.visible = has_world
 	round_btn.visible = has_world
 	if has_world:
@@ -510,6 +534,8 @@ func _refresh() -> void:
 			_fill_confirm()
 	_refresh_panel()
 	_refresh_status()
+	# §6.2: state, save fault and alerts reach the modal on every session change, t moved or not.
+	layout_dlg.refresh_status()
 
 
 ## Save / time state in the top bar; while RECOVERING the catch-up progress (committed + running).
@@ -728,6 +754,20 @@ func _open_expansion(eid: String) -> void:
 	if input.st == input.BUILD:
 		input.end_build()
 	dialog.open(cat, session.world, fid, eid, Commands.expansion_reasons(cat, session.world, fid, eid))
+
+
+## FT-07 layout modal over the whole window: the map input of the main view is ended first; the
+## world keeps running underneath and nothing is paused.
+func _open_layout() -> void:
+	if session == null or session.world.is_empty() or layout_dlg.visible:
+		return
+	if building_kind() != "":
+		input.end_build()
+	input.focus_lost()
+	dialog.close()
+	confirm.close()
+	layout_dlg.open(self)
+	_refresh()
 
 
 func _on_buy(eid: String) -> void:
@@ -989,6 +1029,10 @@ func _on_takeover() -> void:
 
 func _unhandled_key_input(ev: InputEvent) -> void:
 	if not ev is InputEventKey:
+		return
+	if layout_dlg.visible and not recovery_results.visible:
+		if layout_dlg.key_input(ev):
+			get_viewport().set_input_as_handled()
 		return
 	if dialog.visible or confirm.visible or recovery_results.visible:
 		if ev.pressed and ev.keycode == KEY_ESCAPE:

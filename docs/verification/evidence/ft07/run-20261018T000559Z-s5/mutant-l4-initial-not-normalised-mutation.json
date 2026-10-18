@@ -1,0 +1,11 @@
+{
+  "mutant": "l4-initial-not-normalised",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "a98e9582839406c3bd9ca020c755dd139230a6374b78ad9ef07f7f9cd3198245",
+  "mutant_copy": "drivers/mutants/layout_dialog-l4-initial-not-normalised.gd",
+  "mutant_sha256": "6da17df27ab2d7897a04b0e3a94aa84eb9ea2457fbab06f261c0585a3c59a587",
+  "old": "return Layout.normalize_intent(cat, fid, raw)[\"items\"]",
+  "new": "return raw"
+}
