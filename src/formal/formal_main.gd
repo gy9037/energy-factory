@@ -46,6 +46,7 @@ var selected := 0
 var preview: Dictionary = {}
 var preview_reasons: Array = []
 var notice := ""
+var _status_kbd := false  # the status line describes the keyboard cursor (last moved by keys)
 var _view_ready := false
 ## B04 state rows of the selected device, collected by _fill_panel (SelectionPanel.show_states).
 var _panel_rows: Array = []
@@ -394,7 +395,12 @@ func _build_ui() -> void:
 	recovery_results.closed.connect(func(): (layout_dlg.dview if layout_dlg.visible else view).grab_focus())
 	input = MapInput.new(self)
 	view.input = input
-	view.hover_changed.connect(func(_c): _refresh_status())
+	view.hover_changed.connect(func(_c):
+		_status_kbd = false
+		_refresh_status())
+	view.pointer_pressed.connect(func():
+		_status_kbd = false
+		_refresh_status())
 	menu.kind_chosen.connect(_on_kind)
 	menu.end_requested.connect(func(): input.end_build())
 	panel.move_requested.connect(_on_move_btn)
@@ -570,7 +576,13 @@ func _root_tag() -> String:
 
 
 func _refresh_status() -> void:
-	hover_label.text = _hover_text(view.hover) if session != null and not session.world.is_empty() else ""
+	var kc: Vector2i = view.kbd_cursor() if _status_kbd else GridBasis.NONE
+	if session == null or session.world.is_empty():
+		hover_label.text = ""
+	elif kc != GridBasis.NONE:
+		hover_label.text = "光标 " + _hover_text(kc)
+	else:
+		hover_label.text = _hover_text(view.hover)
 	notice_label.text = notice
 
 
@@ -649,7 +661,7 @@ func _fill_panel() -> void:
 		var dv := World.device(w, f["id"])
 		if not dv.is_empty() and dv.get("repair") != null:
 			lines.append("维修中：可以移动；" + REPAIR_HINT)
-		var h := "松开放下；R 旋转；右键、Esc 或切走窗口取消" if st == input.MOVE_PREVIEW else "方向键移动；R 旋转；Enter 放下；Esc 取消"
+		var h := "松开放下；R 旋转；右键、Esc、切走窗口或在地图外松开取消" if st == input.MOVE_PREVIEW else "方向键移动；R 旋转；Enter 放下；Esc 取消"
 		panel.show_info("移动 #%d %s" % [f["id"], f["kind"]], lines, bad, h, false, false)
 		return
 	if selected != 0:
@@ -689,7 +701,7 @@ func _fill_panel() -> void:
 		else:
 			panel.body.text += "\n本座可升级；" + _upgrade_effect(d)
 		return
-	panel.show_info("未选中", ["单击设备选中", "按住拖动：移动设备", "中键或 Space+左键拖动：平移", "滚轮：缩放 75/100/125/150%"], [], "", false, false)
+	panel.show_info("未选中", ["单击设备选中", "按住拖动：移动设备", "方向键移动格光标，Enter 选中光标处设备", "中键或 Space+左键拖动：平移", "滚轮：缩放 75/100/125/150%"], [], "", false, false)
 
 
 ## Generator detail (FT-01 §1, §4): status, switch, life, heat, cooling, repair; heat warnings;
@@ -1218,3 +1230,17 @@ func h_build_start_anchor() -> Vector2i:
 
 func h_build_ended() -> void:
 	_refresh()
+
+
+func h_follow() -> void:
+	view.follow()
+	_status_kbd = true
+	_refresh_status()
+
+
+func h_cursor_ok() -> bool:
+	return session != null and not session.world.is_empty() and view.has_focus()
+
+
+func h_cursor_clamp(c: Vector2i) -> Vector2i:
+	return view.cursor_clamp(c)

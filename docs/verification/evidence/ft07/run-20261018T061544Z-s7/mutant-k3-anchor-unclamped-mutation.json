@@ -1,0 +1,11 @@
+{
+  "mutant": "k3-anchor-unclamped",
+  "file": "src/formal/ui/map_input.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/map_input.gd",
+  "base_sha256": "e6785057b43a8c66489cebc3a470141b38136a785c99b1cd9245fd1d09d1592b",
+  "mutant_copy": "drivers/mutants/map_input-k3-anchor-unclamped.gd",
+  "mutant_sha256": "50dda1cb72a376dcba2f3b637766c1a39b67620165a773e06fad7e2df4328d24",
+  "old": "\t\tvar a: Vector2i = host.h_cursor_clamp(anchor + dir)\n",
+  "new": "\t\tvar a: Vector2i = anchor + dir\n"
+}

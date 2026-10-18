@@ -1,0 +1,27 @@
+{
+  "pass": true,
+  "status": "DETECTED (mutant rejected)",
+  "mode": "mutant",
+  "guard_status": "SPAWNED",
+  "engine_ok": true,
+  "defaults_identical": true,
+  "input_unchanged": true,
+  "stderr_error_lines": [],
+  "stderr_allowed": [],
+  "stderr_unexpected": [],
+  "checks": 456,
+  "failures": 8,
+  "failed": [
+    "E01 focus loss cancels the preview",
+    "E01 release after the cancel does nothing",
+    "E01 dragged over the column header: preview stays at its last anchor",
+    "E01 release off the map cancels",
+    "E01 hold completing off the map: preview at the device's own place",
+    "E01 125 %: 400 ms then 5.9 px: still a press",
+    "E01 125 %: 400 ms then 6 px: preview",
+    "E01 nothing moved by the cancelled drags"
+  ],
+  "detected": true,
+  "watchdog_fired": false,
+  "wall_s": 12.093
+}

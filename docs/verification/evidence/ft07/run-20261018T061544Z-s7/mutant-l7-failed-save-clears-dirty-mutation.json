@@ -1,0 +1,11 @@
+{
+  "mutant": "l7-failed-save-clears-dirty",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "982911a810846e6e069848aaa686a25c3e5bbed659e2908a3067a2a07c7fa02f",
+  "mutant_copy": "drivers/mutants/layout_dialog-l7-failed-save-clears-dirty.gd",
+  "mutant_sha256": "239cfe1b608468360451b5eb92f2b07a8f196b4d7a780e1158727dad8b824884",
+  "old": "\tif r[\"ok\"]:\n\t\tdirty = false\n",
+  "new": "\tdirty = false\n\tif r[\"ok\"]:\n"
+}

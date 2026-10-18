@@ -1,0 +1,11 @@
+{
+  "mutant": "e7-focus-loss-keeps-drag",
+  "file": "src/formal/ui/map_input.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/map_input.gd",
+  "base_sha256": "e6785057b43a8c66489cebc3a470141b38136a785c99b1cd9245fd1d09d1592b",
+  "mutant_copy": "drivers/mutants/map_input-e7-focus-loss-keeps-drag.gd",
+  "mutant_sha256": "92432b3b21da694ac9cf5a4d53396a03310278dcb89ce0830073730c13debf07",
+  "old": "\t\tPRESS_DEVICE:\n\t\t\tst = IDLE\n\t\tMOVE_PREVIEW, KEY_MOVE:\n\t\t\tcancel()\n\t\tPAN:\n\t\t\t_end_pan()\n",
+  "new": "\t\tPRESS_DEVICE:\n\t\t\tst = IDLE\n\t\tKEY_MOVE:\n\t\t\tcancel()\n\t\tPAN:\n\t\t\t_end_pan()\n"
+}

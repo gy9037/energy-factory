@@ -17,6 +17,9 @@ extends Control
 ## are grouped (unique device ids, most severe kept) when they collide or, at small cell widths, per
 ## screen bucket. The rotor turns on a visual clock only while that G1 really generates; the clock
 ## never advances the model, and reduced_motion freezes it.
+## Keyboard grid cursor (FT-07 S7, L-08): an amber cell frame on top of the map, drawn while the view
+## has focus and the last map use was the keyboard; its column / row headers light up like the hover's.
+## follow() pans just enough to keep the cursor (or the placing preview) inside the map rect.
 
 const GridBasis = preload("res://src/formal/ui/grid_basis.gd")
 const World = preload("res://src/formal/model/world.gd")
@@ -40,6 +43,8 @@ const C_HDR := Color("#1d2125")
 const C_HDR_TXT := Color("#d6dbe0")
 const C_HDR_HOT := Color("#f2c14e")
 const C_SEL := Color("#1d5fd1")
+const C_CURSOR := Color("#f2c14e")
+const C_CURSOR_EDGE := Color(0.05, 0.06, 0.07, 0.75)
 const C_OK := Color(0.18, 0.66, 0.33, 0.45)
 const C_BAD := Color(0.86, 0.24, 0.2, 0.45)
 const C_TAG := Color(0.08, 0.1, 0.12, 0.72)
@@ -96,6 +101,7 @@ var _rotor_hold := {}
 var map_level := -1
 
 signal hover_changed(cell: Vector2i)
+signal pointer_pressed  # a left press: the keyboard cursor is hidden, the pointer leads again
 
 
 ## Local clock rule (as P5): 06:00 <= t < 18:00 is day.
@@ -503,6 +509,9 @@ func _notification(what: int) -> void:
 		NOTIFICATION_FOCUS_EXIT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT:
 			if input != null:
 				input.focus_lost()
+			queue_redraw()
+		NOTIFICATION_FOCUS_ENTER:
+			queue_redraw()
 		NOTIFICATION_MOUSE_EXIT:
 			_set_hover(GridBasis.NONE)
 
@@ -548,6 +557,55 @@ func zoom_step(p: Vector2, dir: int) -> bool:
 	return true
 
 
+## Keyboard cursor cell to draw, or NONE (hidden after a mouse press, or without focus).
+func kbd_cursor() -> Vector2i:
+	if input == null or not input.cursor_shown or not has_focus():
+		return GridBasis.NONE
+	return input.cursor
+
+
+## c clamped into the field; NONE becomes the cell at the centre of the map rect.
+func cursor_clamp(c: Vector2i) -> Vector2i:
+	if c == GridBasis.NONE:
+		c = basis.cell_raw(Vector2(map_rect().get_center()))
+	return Vector2i(clampi(c.x, 0, basis.w - 1), clampi(c.y, 0, basis.h - 1))
+
+
+## Keep the keyboard focus on screen: the placing preview's footprint, else the cursor cell.
+func follow() -> void:
+	if not preview.is_empty():
+		ensure_visible(World.placed_cells(cat, preview["kind"], preview["x"], preview["y"], preview["rot"]))
+	elif input != null and input.cursor != GridBasis.NONE:
+		ensure_visible([input.cursor])
+	queue_redraw()
+
+
+## Pan the least amount that brings every cell inside the map rect (top-left wins if they cannot all
+## fit), then clamp as any pan does. No-op when they are already inside.
+func ensure_visible(cells: Array) -> void:
+	if basis == null or cells.is_empty():
+		return
+	var r := _rect(cells[0])
+	for c in cells:
+		r = r.merge(_rect(c))
+	var mr := Rect2(map_rect())
+	var d := Vector2.ZERO
+	if r.end.x > mr.end.x:
+		d.x = mr.end.x - r.end.x
+	if r.position.x + d.x < mr.position.x:
+		d.x = mr.position.x - r.position.x
+	if r.end.y > mr.end.y:
+		d.y = mr.end.y - r.end.y
+	if r.position.y + d.y < mr.position.y:
+		d.y = mr.position.y - r.position.y
+	if d == Vector2.ZERO:
+		return
+	basis.origin += Vector2i(d)
+	basis.clamp_to(map_rect())
+	_user_view = true
+	queue_redraw()
+
+
 func set_preview(p: Dictionary, ok: bool) -> void:
 	preview = p
 	preview_ok = ok
@@ -583,6 +641,8 @@ func _gui_input(ev: InputEvent) -> void:
 				if ev.pressed:
 					grab_focus()
 					input.left_down(ev.position)
+					queue_redraw()  # a mouse press hides the keyboard cursor
+					pointer_pressed.emit()
 				else:
 					input.left_up(ev.position)
 			MOUSE_BUTTON_MIDDLE:
@@ -823,18 +883,24 @@ func _draw() -> void:
 	# Cell cursor on empty ground and while building/moving (a hovered building has its outline).
 	if hover != GridBasis.NONE and hv == 0:
 		draw_rect(_rect(hover), Color(1, 1, 1, 0.9), false, 2.0)
+	# Keyboard grid cursor: dark edge under an amber frame, inset so a neighbour's frame stays apart.
+	var kc := kbd_cursor()
+	if kc != GridBasis.NONE:
+		var kr := _rect(kc).grow(-3.0)
+		draw_rect(kr, C_CURSOR_EDGE, false, 5.0)
+		draw_rect(kr, C_CURSOR, false, 3.0)
 	# Header strips (follow the map on one axis each; size follows UI scale, not map zoom).
 	draw_rect(Rect2(0, 0, size.x, hdr_h), C_HDR)
 	draw_rect(Rect2(0, 0, hdr_w, size.y), C_HDR)
 	for x in range(vr.position.x, vr.end.x):
 		if basis.col_center(x) < hdr_w:
 			continue
-		var hot := hover.x == x
+		var hot := hover.x == x or kc.x == x
 		draw_string(font, col_label_pos(x), GridBasis.col_label(x), HORIZONTAL_ALIGNMENT_LEFT, -1, hdr_fs, C_HDR_HOT if hot else C_HDR_TXT)
 	for y in range(vr.position.y, vr.end.y):
 		if basis.row_center(y) < hdr_h:
 			continue
-		var hot := hover.y == y
+		var hot := hover.y == y or kc.y == y
 		draw_string(font, row_label_pos(y), GridBasis.row_label(y), HORIZONTAL_ALIGNMENT_LEFT, -1, hdr_fs, C_HDR_HOT if hot else C_HDR_TXT)
 	draw_rect(Rect2(0, 0, hdr_w, hdr_h), C_HDR)
 	draw_string(font, Vector2(2, hdr_h - roundi(6 * ui_scale)), "%d%%" % basis.zoom_pct(), HORIZONTAL_ALIGNMENT_LEFT, hdr_w - 2, roundi(10 * ui_scale), C_HDR_TXT)

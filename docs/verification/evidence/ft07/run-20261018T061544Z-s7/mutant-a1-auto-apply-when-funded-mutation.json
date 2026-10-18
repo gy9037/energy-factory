@@ -1,0 +1,11 @@
+{
+  "mutant": "a1-auto-apply-when-funded",
+  "file": "src/formal/ui/layout_dialog.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/layout_dialog.gd",
+  "base_sha256": "982911a810846e6e069848aaa686a25c3e5bbed659e2908a3067a2a07c7fa02f",
+  "mutant_copy": "drivers/mutants/layout_dialog-a1-auto-apply-when-funded.gd",
+  "mutant_sha256": "f39b21a9b1edcb17babc46dc2d9c8ab3118ab736a468fa241f86d539ddb351e8",
+  "old": "\tif World.field_rec(s.world, fid)[\"expansions_bought\"] != _bought:\n\t\t_rebuild()\n",
+  "new": "\tif not held.is_empty() and not applying and s.layout_quote(fid, items).get(\"funding\", {}).get(\"ok\", false):\n\t\t_confirm_apply({\"quote_key\": held[\"qk\"]})\n\t\treturn\n\tif World.field_rec(s.world, fid)[\"expansions_bought\"] != _bought:\n\t\t_rebuild()\n"
+}

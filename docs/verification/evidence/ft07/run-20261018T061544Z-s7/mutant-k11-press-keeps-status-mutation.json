@@ -1,0 +1,11 @@
+{
+  "mutant": "k11-press-keeps-status",
+  "file": "src/formal/formal_main.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/formal_main.gd",
+  "base_sha256": "7cc92b37f5cd283bc132b2d2dd6ce26355964733337e162fb4559651161ab652",
+  "mutant_copy": "drivers/mutants/formal_main-k11-press-keeps-status.gd",
+  "mutant_sha256": "6640b68a9709adecbe5148eacc9cf44da8d2c8be44f899e4ad9301706da02850",
+  "old": "\tview.pointer_pressed.connect(func():\n\t\t_status_kbd = false\n\t\t_refresh_status())\n",
+  "new": ""
+}

@@ -1,0 +1,11 @@
+{
+  "mutant": "k7-cursor-without-focus",
+  "file": "src/formal/formal_main.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/formal_main.gd",
+  "base_sha256": "7cc92b37f5cd283bc132b2d2dd6ce26355964733337e162fb4559651161ab652",
+  "mutant_copy": "drivers/mutants/formal_main-k7-cursor-without-focus.gd",
+  "mutant_sha256": "3a8117de7d08fa3c940c7b4a930fc76a919f010cecc9c5d06c8bb2d91be7fb0d",
+  "old": "return session != null and not session.world.is_empty() and view.has_focus()",
+  "new": "return session != null and not session.world.is_empty()"
+}

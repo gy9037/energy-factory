@@ -1,5 +1,5 @@
 extends SceneTree
-## FT-07 S5/S6 headless UI runner (kickoff checklist §6.2 D01–D05, §3.1, §7.1, §8): the layout modal
+## FT-07 S5–S7 headless UI runner (kickoff checklist §6.2 D01–D05, E01/E02, §3.1, §7.1, §8): the layout modal
 ## over the real formal main scene. D01: full-window modal, independent draft, the world keeps running,
 ## and a save fault (t unchanged), RECOVERING, READ_ONLY (second window) and BANKRUPT reach the modal
 ## at once, stop editing and close apply with the next step. D02: draft drag / R / build / remove,
@@ -11,7 +11,15 @@ extends SceneTree
 ## Confirm applies once; COINS_SHORT keeps the confirmation, nothing applies by itself, and close /
 ## Back / an edit end it; game and blueprint save failures are reported apart. D04: a failed game save
 ## leaves the transaction pending (HALTED): close warns and keeps it, editing is locked, Esc and close
-## never revoke it, the retry's receipt is shown and stays through the catch-up. D05 (fit): 1280x720 /
+## never revoke it, the retry's receipt is shown and stays through the catch-up. E01 (main view drag):
+## release before 350 ms only selects; 350 ms and 6 px in either order (349 ms / 5.9 px stay a press,
+## also at 125 % map zoom); pressed-cell offset; R about the fixed anchor; arrows / Tab / wheel / middle
+## button mid-drag change nothing; illegal drop, right click, Esc, focus loss and a release off the map
+## cancel; a hold completing off the map previews in place. E02 (keyboard): the grid cursor appears only
+## with map focus (first arrow = view centre), stays on the field, the view follows it to both corners;
+## Enter on any cell of a machine selects it; M / arrows / R / Enter (cursor rides) and Esc (cursor
+## restored); a mouse press hides it; Tab / Shift-Tab only move focus and stay inside the layout modal
+## and a confirm (whose arrows never reach the map). D05 (fit): 1280x720 /
 ## 1920x1080 x UI 100/125/150 % x map zoom 75/100/125/150 (all 24 combinations, none sampled) with the
 ## longest texts (risks, apply confirmation, HALTED with a pending transaction).
 ## Run: HOME=/tmp/godot-home Godot --headless --path <worktree> --script tests/formal/ft07_ui_runner.gd \
@@ -88,11 +96,13 @@ func _main(out: String) -> void:
 	await d03()
 	await d03_coins()
 	await d04()
+	await e01()
+	await e02()
 	await fit()
 	await unmount()
 	# A script error aborts its phase without a failed check; every phase must reach its end.
 	cur = "runner"
-	eq("every phase ran to its end", done, ["D01", "D01 READ_ONLY", "D01 BANKRUPT", "D02", "D03", "D03 COINS_SHORT", "D04", "D05 fit"])
+	eq("every phase ran to its end", done, ["D01", "D01 READ_ONLY", "D01 BANKRUPT", "D02", "D03", "D03 COINS_SHORT", "D04", "E01", "E02", "D05 fit"])
 	_finish(out, t0)
 
 
@@ -975,6 +985,347 @@ func d04() -> void:
 	d.close_btn.pressed.emit()
 	await process_frame
 	done.append(cur)
+
+
+# ---------------------------------------------------------------- E01 drag hardening (main view)
+
+
+func dev_at(id: int) -> Vector2i:
+	var d: Dictionary = World.device(m.session.world, id)
+	return Vector2i(d["x"], d["y"])
+
+
+func ist() -> String:
+	return m.input.state_name()
+
+
+## A point on the column header strip above map column x (off the map: hit_cell is NONE there).
+func hdr_pt(x: int) -> Vector2:
+	return Vector2(cpt(Vector2i(x, 3)).x, m.view.get_global_rect().position.y + m.view.hdr_h * 0.5)
+
+
+func wheel_at(p: Vector2, dir: int, mask: int) -> void:
+	var b := MOUSE_BUTTON_WHEEL_UP if dir > 0 else MOUSE_BUTTON_WHEEL_DOWN
+	btn(p, b, true, mask)
+	btn(p, b, false, mask)
+
+
+## Press cell c of a device and hold 400 ms with a 10 px move: the move preview.
+func grab(c: Vector2i) -> void:
+	var p := cpt(c)
+	press(p)
+	now_ms += 400
+	drag(p + Vector2(10, 0))
+	await process_frame
+
+
+## Layout preset: G1 (#1, v3) covers C3..C5 = cells (2,2)..(2,4); presses go on its middle cell (2,3).
+func e01() -> void:
+	cur = "E01"
+	await mount(layout_save("e01"), Vector2i(1280, 720), 100)
+	var s0 := snap()
+	var p := cpt(Vector2i(2, 3))
+	eq("G1 #1 at C3 before any drag", dev_at(1), Vector2i(2, 2))
+	# Released before 350 ms: selection only, however far it moved.
+	press(p)
+	eq("press on a device: PRESS_DEVICE", ist(), "PRESS_DEVICE")
+	drag(p + Vector2(40, 0))
+	now_ms += 349
+	await frames(2)
+	eq("40 px + 349 ms: still a press", ist(), "PRESS_DEVICE")
+	release(p + Vector2(40, 0))
+	await process_frame
+	ok("released before 350 ms: selection only", ist() == "IDLE" and m.selected == 1 and snap() == s0, "%s sel=%d" % [ist(), m.selected])
+	# Move first, then hold still until 350 ms (the per-frame tick enters the preview).
+	press(p)
+	drag(p + Vector2(6, 0))
+	now_ms += 349
+	await frames(2)
+	eq("6 px then 349 ms: still a press", ist(), "PRESS_DEVICE")
+	now_ms += 1
+	await frames(2)
+	eq("6 px then 350 ms held still: preview (move first)", ist(), "MOVE_PREVIEW")
+	tap(KEY_ESCAPE)
+	release(p + Vector2(6, 0))
+	await process_frame
+	ok("Esc cancels the preview; nothing moved", ist() == "IDLE" and snap() == s0 and m.notice == "已取消移动，设备留在原位", "%s | %s" % [ist(), m.notice])
+	# Hold first, then move: 5.9 px is not enough, 6 px is.
+	press(p)
+	now_ms += 400
+	await frames(2)
+	eq("400 ms held still: still a press", ist(), "PRESS_DEVICE")
+	drag(p + Vector2(0, 5.9))
+	await process_frame
+	eq("400 ms then 5.9 px: still a press", ist(), "PRESS_DEVICE")
+	drag(p + Vector2(0, 6))
+	eq("400 ms then 6 px: preview (hold first)", ist(), "MOVE_PREVIEW")
+	btn(p + Vector2(0, 6), MOUSE_BUTTON_RIGHT, true, MOUSE_BUTTON_MASK_LEFT | MOUSE_BUTTON_MASK_RIGHT)
+	btn(p + Vector2(0, 6), MOUSE_BUTTON_RIGHT, false, MOUSE_BUTTON_MASK_LEFT)
+	release(p + Vector2(0, 6))
+	await process_frame
+	ok("right click cancels the preview; nothing moved", ist() == "IDLE" and snap() == s0, ist())
+	await e01_place()
+	done.append(cur)
+
+
+## Offset, fixed-anchor rotation, keys / wheel / middle button mid-drag, then the drops.
+func e01_place() -> void:
+	var v = m.view
+	# Pressed cell (2,3) has offset (0,1): dragged onto (5,7) the anchor is (5,6).
+	await grab(Vector2i(2, 3))
+	var q := cpt(Vector2i(5, 7))
+	drag(q)
+	ok("preview keeps the pressed-cell offset", ist() == "MOVE_PREVIEW" and m.input.anchor == Vector2i(5, 6), "%s %s" % [ist(), str(m.input.anchor)])
+	tap(KEY_R)
+	ok("R rotates about the fixed anchor cell", m.input.anchor == Vector2i(5, 6) and m.preview.get("rot") == 1 and m.preview.get("x") == 5 and m.preview.get("y") == 6, str(m.preview))
+	for i in 3:
+		tap(KEY_R)
+	eq("four R presses: back to r0", m.input.rot, 0)
+	var zi: int = v.basis.zi
+	var org: Vector2i = v.basis.origin
+	for k in [KEY_LEFT, KEY_DOWN, KEY_TAB]:
+		tap(k)
+	wheel_at(q, 1, MOUSE_BUTTON_MASK_LEFT)
+	btn(q, MOUSE_BUTTON_MIDDLE, true, MOUSE_BUTTON_MASK_LEFT | MOUSE_BUTTON_MASK_MIDDLE)
+	drag(q + Vector2(20, 0), MOUSE_BUTTON_MASK_LEFT | MOUSE_BUTTON_MASK_MIDDLE)
+	btn(q + Vector2(20, 0), MOUSE_BUTTON_MIDDLE, false, MOUSE_BUTTON_MASK_LEFT)
+	await process_frame
+	ok("mid-drag arrows / Tab / wheel / middle button: preview kept, no zoom, no pan, focus kept",
+		ist() == "MOVE_PREVIEW" and m.input.anchor == Vector2i(5, 6) and v.basis.zi == zi and v.basis.origin == org and v.has_focus(),
+		"%s %s zi=%d org=%s focus=%s" % [ist(), str(m.input.anchor), v.basis.zi, str(v.basis.origin), str(v.has_focus())])
+	release(q)
+	await process_frame
+	ok("legal release moves G1 to the previewed anchor", dev_at(1) == Vector2i(5, 6) and ist() == "IDLE" and m.notice.begins_with("已移动 #1 G1 到 F7"), "%s | %s" % [str(dev_at(1)), m.notice])
+	var s1 := snap()
+	# Illegal drop (onto C1 at D4): back in place with the reason, no command.
+	await grab(Vector2i(5, 7))
+	drag(cpt(Vector2i(3, 4)))
+	release(cpt(Vector2i(3, 4)))
+	await process_frame
+	ok("illegal release: G1 stays, reason shown", dev_at(1) == Vector2i(5, 6) and snap() == s1 and m.notice.begins_with("未移动，设备留在原位："), m.notice)
+	await e01_cancels(s1)
+
+
+## Focus loss, release off the map, hold completing off the map, and the 6 px threshold at 125 % map zoom.
+func e01_cancels(s1: String) -> void:
+	var v = m.view
+	await grab(Vector2i(5, 7))
+	drag(cpt(Vector2i(6, 8)))
+	v.release_focus()
+	await process_frame
+	ok("focus loss cancels the preview", ist() == "IDLE" and snap() == s1 and m.notice == "已取消移动，设备留在原位", "%s | %s" % [ist(), m.notice])
+	release(cpt(Vector2i(6, 8)))
+	await process_frame
+	eq("release after the cancel does nothing", snap(), s1)
+	await grab(Vector2i(5, 7))
+	drag(hdr_pt(5))
+	eq("dragged over the column header: preview stays at its last anchor", m.input.anchor, Vector2i(5, 6))
+	release(hdr_pt(5))
+	await process_frame
+	ok("release off the map cancels", ist() == "IDLE" and snap() == s1 and m.notice == "在地图外松开，已取消移动，设备留在原位", "%s | %s" % [ist(), m.notice])
+	press(cpt(Vector2i(5, 7)))
+	drag(hdr_pt(5))
+	now_ms += 400
+	await frames(2)
+	ok("hold completing off the map: preview at the device's own place", ist() == "MOVE_PREVIEW" and m.input.anchor == Vector2i(5, 6), "%s %s" % [ist(), str(m.input.anchor)])
+	tap(KEY_ESCAPE)
+	release(hdr_pt(5))
+	await process_frame
+	# The threshold is viewport px, the same at another map zoom.
+	wheel_at(cpt(Vector2i(5, 7)), 1, 0)
+	await process_frame
+	eq("wheel up while idle: map zoom 125 %", v.basis.zi, 2)
+	var p := cpt(Vector2i(5, 7))
+	press(p)
+	now_ms += 400
+	drag(p + Vector2(5.9, 0))
+	await frames(2)
+	eq("125 %: 400 ms then 5.9 px: still a press", ist(), "PRESS_DEVICE")
+	drag(p + Vector2(6, 0))
+	eq("125 %: 400 ms then 6 px: preview", ist(), "MOVE_PREVIEW")
+	tap(KEY_ESCAPE)
+	release(p + Vector2(6, 0))
+	await process_frame
+	ok("nothing moved by the cancelled drags", ist() == "IDLE" and snap() == s1, ist())
+
+
+# ---------------------------------------------------------------- E02 grid cursor, keyboard, Tab
+
+
+## Walk the (placed) keyboard cursor of input inp to cell c with arrow keys.
+func cursor_to(inp, c: Vector2i) -> void:
+	for i in 40:
+		var d: Vector2i = c - inp.cursor
+		if d == Vector2i.ZERO:
+			return
+		tap(KEY_RIGHT if d.x > 0 else KEY_LEFT if d.x < 0 else KEY_DOWN if d.y > 0 else KEY_UP)
+	ok("cursor reaches %s" % GridBasis.coord(c.x, c.y), false, str(inp.cursor))
+
+
+## Cell c is drawn fully inside the map rect of view v.
+func on_screen(v, c: Vector2i) -> bool:
+	return Rect2(v.map_rect()).encloses(v._rect(c))
+
+
+func tab(shift := false) -> void:
+	for pressed in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = KEY_TAB
+		e.physical_keycode = KEY_TAB
+		e.shift_pressed = shift
+		e.pressed = pressed
+		sv.push_input(e, true)
+
+
+## The focus owner is c or inside c.
+func focus_in(c: Control) -> bool:
+	var f := sv.gui_get_focus_owner()
+	return f != null and (f == c or c.is_ancestor_of(f))
+
+
+func e02() -> void:
+	cur = "E02"
+	await mount(layout_save("e02"), Vector2i(1280, 720), 100)
+	var v = m.view
+	var inp = m.input
+	var s0 := snap()
+	v.release_focus()
+	tap(KEY_RIGHT)
+	ok("arrow without map focus: no cursor", inp.cursor == GridBasis.NONE and v.kbd_cursor() == GridBasis.NONE, str(inp.cursor))
+	v.grab_focus()
+	tap(KEY_RIGHT)
+	var mid: Vector2i = v.cursor_clamp(GridBasis.NONE)
+	ok("first arrow with focus: cursor at the view centre, drawn", inp.cursor == mid and v.kbd_cursor() == mid and on_screen(v, mid), "%s mid=%s" % [str(inp.cursor), str(mid)])
+	ok("status line names the cursor cell", m.hover_label.text.begins_with("光标 " + GridBasis.coord(mid.x, mid.y) + " · "), m.hover_label.text)
+	tap(KEY_RIGHT)
+	eq("next arrow: one cell", inp.cursor, mid + Vector2i.RIGHT)
+	for i in 20:
+		tap(KEY_LEFT)
+		tap(KEY_UP)
+	ok("cursor stops at A1 and the view follows it", inp.cursor == Vector2i.ZERO and on_screen(v, inp.cursor), "%s org=%s" % [str(inp.cursor), str(v.basis.origin)])
+	for i in 20:
+		tap(KEY_RIGHT)
+		tap(KEY_DOWN)
+	var far := Vector2i(v.basis.w - 1, v.basis.h - 1)
+	ok("cursor stops at the far corner and the view follows it", inp.cursor == far and on_screen(v, far), "%s org=%s" % [str(inp.cursor), str(v.basis.origin)])
+	for c in [Vector2i(2, 2), Vector2i(2, 3), Vector2i(2, 4)]:
+		cursor_to(inp, c)
+		tap(KEY_ENTER)
+		ok("Enter on %s (any cell of G1) selects #1" % GridBasis.coord(c.x, c.y), m.selected == 1 and v.selected == 1, str(m.selected))
+		tap(KEY_ESCAPE)
+		eq("Esc clears the selection", m.selected, 0)
+	tap(KEY_ENTER)
+	cursor_to(inp, Vector2i(5, 8))
+	tap(KEY_ENTER)
+	ok("Enter on empty ground clears the selection", m.selected == 0 and snap() == s0 and ist() == "IDLE", str(m.selected))
+	await e02_move()
+	done.append(cur)
+
+
+## Keyboard move: M / arrows / R / Enter commits with the cursor riding along; Esc restores it.
+func e02_move() -> void:
+	var v = m.view
+	var inp = m.input
+	cursor_to(inp, Vector2i(2, 3))
+	tap(KEY_ENTER)
+	tap(KEY_M)
+	eq("M on the selection: KEY_MOVE", ist(), "KEY_MOVE")
+	tap(KEY_DOWN)
+	ok("arrow moves the anchor and the cursor rides along", inp.anchor == Vector2i(2, 3) and inp.cursor == Vector2i(2, 4), "%s %s" % [str(inp.anchor), str(inp.cursor)])
+	tap(KEY_ENTER)
+	ok("Enter commits the key move", dev_at(1) == Vector2i(2, 3) and ist() == "IDLE" and inp.cursor == Vector2i(2, 4) and m.notice.begins_with("已移动 #1 G1 到 C4"), "%s %s | %s" % [str(dev_at(1)), str(inp.cursor), m.notice])
+	var s1 := snap()
+	tap(KEY_M)
+	tap(KEY_RIGHT)
+	tap(KEY_RIGHT)
+	tap(KEY_R)
+	ok("key move preview: anchor E4 r1, cursor rides to E5", inp.anchor == Vector2i(4, 3) and inp.rot == 1 and inp.cursor == Vector2i(4, 4), "%s r%d %s" % [str(inp.anchor), inp.rot, str(inp.cursor)])
+	tap(KEY_ESCAPE)
+	ok("Esc: no move, cursor back where it was", ist() == "IDLE" and snap() == s1 and inp.cursor == Vector2i(2, 4) and m.notice == "已取消移动，设备留在原位", "%s %s | %s" % [ist(), str(inp.cursor), m.notice])
+	tap(KEY_M)
+	for i in 20:
+		tap(KEY_RIGHT)
+	ok("key move anchor stays on the field; its footprint is kept on screen", inp.anchor == Vector2i(v.basis.w - 1, 3) and on_screen(v, inp.anchor) and on_screen(v, inp.anchor + Vector2i(0, 2)),
+		"%s org=%s" % [str(inp.anchor), str(v.basis.origin)])
+	tap(KEY_ESCAPE)
+	eq("Esc after the far key move: nothing moved", snap(), s1)
+	# A mouse press hides the cursor; the next arrow shows it again from the pressed cell.
+	cursor_to(inp, Vector2i(5, 8))  # the view follows back from the far edge
+	ok("cursor at F9 drawn, status line names it", v.kbd_cursor() == Vector2i(5, 8) and m.hover_label.text.begins_with("光标 F9 · "), m.hover_label.text)
+	# The pointer already rests on F9 (no hover change): the press alone must hand the status line back.
+	v.hover = Vector2i(5, 8)
+	btn(cpt(Vector2i(5, 8)), MOUSE_BUTTON_LEFT, true, MOUSE_BUTTON_MASK_LEFT)
+	ok("mouse press hides the cursor and the status line follows the pointer", v.kbd_cursor() == GridBasis.NONE and m.hover_label.text.begins_with("F9 · "), m.hover_label.text)
+	release(cpt(Vector2i(5, 8)))
+	await process_frame
+	tap(KEY_DOWN)
+	eq("next arrow continues from the pressed cell", v.kbd_cursor(), Vector2i(5, 9))
+	await e02_tab(s1)
+
+
+## Tab only moves focus: never a command, never out of an open modal / confirm, arrows stay there.
+func e02_tab(s1: String) -> void:
+	var v = m.view
+	var inp = m.input
+	var c0: Vector2i = inp.cursor
+	var stay := true
+	for i in 16:
+		tab(i >= 12)
+		stay = stay and sv.gui_get_focus_owner() == v
+	ok("main scene: Tab / Shift-Tab keep focus on the map, no command, nothing selected",
+		stay and snap() == s1 and ist() == "IDLE" and m.selected == 0 and inp.cursor == c0, "%s %s" % [str(sv.gui_get_focus_owner()), ist()])
+	m.layout_btn.pressed.emit()
+	await frames(2)
+	var d = dlg()
+	ok("layout modal opens with the draft view focused", d.visible and sv.gui_get_focus_owner() == d.dview, str(sv.gui_get_focus_owner()))
+	stay = true
+	for i in 16:
+		tab(i >= 12)
+		stay = stay and focus_in(d)
+	ok("layout modal: Tab / Shift-Tab stay inside it, no command", stay and d.visible and snap() == s1, str(sv.gui_get_focus_owner()))
+	d.dview.grab_focus()
+	tap(KEY_RIGHT)
+	var dmid: Vector2i = d.dview.cursor_clamp(GridBasis.NONE)
+	ok("draft view: first arrow places its own cursor at its centre", d.dinput.cursor == dmid and d.dview.kbd_cursor() == dmid and inp.cursor == c0, "%s %s" % [str(d.dinput.cursor), str(dmid)])
+	cursor_to(d.dinput, Vector2i(2, 4))
+	tap(KEY_ENTER)
+	ok("draft view: Enter selects the draft machine under the cursor", d.sel != 0 and d.sel == d.h_occupant(Vector2i(2, 4)) and snap() == s1, str(d.sel))
+	# A draft drag: arrows are swallowed, so focus cannot move to the modal's other controls (that would cancel it).
+	var dp := dcpt(Vector2i(2, 4))
+	press(dp)
+	now_ms += 400
+	drag(dp + Vector2(10, 0))
+	await process_frame
+	for k in [KEY_DOWN, KEY_UP, KEY_LEFT, KEY_RIGHT]:
+		tap(k)
+	ok("draft drag: arrows swallowed, focus and the move preview kept", d.dinput.st == d.dinput.MOVE_PREVIEW and sv.gui_get_focus_owner() == d.dview, "%s %s" % [d.dinput.state_name(), str(sv.gui_get_focus_owner())])
+	tap(KEY_ESCAPE)
+	release(dp + Vector2(10, 0))
+	await process_frame
+	ok("Esc cancels the draft drag, draft unchanged", d.dinput.st == d.dinput.IDLE and not d.dirty and d.visible, d.dinput.state_name())
+	d.close_btn.pressed.emit()
+	await process_frame
+	m.layout_btn.pressed.emit()
+	await frames(2)
+	ok("reopened modal: no draft cursor until the first arrow", d.visible and d.dinput.cursor == GridBasis.NONE and d.dview.kbd_cursor() == GridBasis.NONE, str(d.dinput.cursor))
+	d.close_btn.pressed.emit()
+	await process_frame
+	v.grab_focus()
+	m._open_confirm({"tag": "new_round"})
+	await process_frame
+	ok("confirm opens with focus on its buttons", m.confirm.visible and focus_in(m.confirm), str(sv.gui_get_focus_owner()))
+	stay = true
+	for i in 8:
+		tab(i >= 6)
+		stay = stay and focus_in(m.confirm)
+	for k in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN]:
+		tap(k)
+		stay = stay and focus_in(m.confirm)
+	ok("confirm: Tab and arrows stay inside it; the map cursor does not move; no command",
+		stay and inp.cursor == c0 and snap() == s1 and ist() == "IDLE", "%s %s" % [str(sv.gui_get_focus_owner()), str(inp.cursor)])
+	tap(KEY_ESCAPE)
+	await process_frame
+	ok("Esc closes the confirm and the map gets focus back", not m.confirm.visible and v.has_focus() and snap() == s1, str(sv.gui_get_focus_owner()))
 
 
 # ---------------------------------------------------------------- D05 fit

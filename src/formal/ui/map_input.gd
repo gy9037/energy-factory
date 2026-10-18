@@ -2,9 +2,14 @@ extends RefCounted
 ## Map input state machine (FT-01 §8.1; FT-03 checklist §5.3). Pure logic: the view turns real
 ## events into these calls and the host implements the h_* callbacks. Time comes from `clock`
 ## (ms) so tests can drive the 350 ms threshold without waiting.
-## Interpretations used (proposals, PM to confirm): Q-07 hold time and 6 px may be met in either
-## order; Q-06 R keeps the anchor; 6 px is measured in view logical px; wheel does not zoom while a
-## device is pressed or previewed (R-05); a click on empty ground clears the selection.
+## Interpretations (L-09): hold time and 6 px may be met in either order; R keeps the anchor; 6 px
+## is measured in view logical px; wheel does not zoom while a device is pressed or previewed (R-05);
+## a click on empty ground clears the selection; a release off the map returns the device (no command).
+## Keyboard grid cursor (L-08): while the map has focus, arrows move `cursor` one cell (clamped to the
+## field), Enter selects the occupant (the whole machine, from any of its cells) or clears on empty
+## ground, M moves the selection. The cursor is drawn after keyboard use and hidden by a mouse press.
+## While placing, arrows keep the anchor on a field cell, so the preview can always be brought into
+## view; the host keeps the keyboard focus on screen (h_follow). Tab is not a map key.
 
 enum { IDLE, PRESS_DEVICE, MOVE_PREVIEW, KEY_MOVE, BUILD, PAN }
 const NAMES := ["IDLE", "PRESS_DEVICE", "MOVE_PREVIEW", "KEY_MOVE", "BUILD", "PAN"]
@@ -26,6 +31,10 @@ var pan_last := Vector2.ZERO
 var pan_back := IDLE
 var pan_button := 0
 var space := false
+var cursor := NONE  # keyboard grid cursor; NONE until first placed (the host shows the view centre)
+var cursor_back := NONE  # cursor before a keyboard move, restored when the move does not happen
+var cursor_rides := false  # the cursor was on the machine being key-moved, so it travels with it
+var cursor_shown := false  # last map use was the keyboard: the host draws the cursor
 
 
 func _init(h) -> void:
@@ -58,6 +67,7 @@ func _preview() -> void:
 func left_down(p: Vector2) -> void:
 	if st == PAN or st == MOVE_PREVIEW or st == PRESS_DEVICE:
 		return
+	cursor_shown = false
 	if space:
 		_begin_pan(p, MOUSE_BUTTON_LEFT)
 		return
@@ -65,6 +75,8 @@ func left_down(p: Vector2) -> void:
 		IDLE:
 			var c: Vector2i = host.h_cell_at(p)
 			var id: int = 0 if c == NONE else host.h_occupant(c)
+			if c != NONE:
+				cursor = c
 			host.h_select(id)
 			if id == 0:
 				return
@@ -78,6 +90,7 @@ func left_down(p: Vector2) -> void:
 			if c == NONE:
 				return
 			anchor = c
+			cursor = c
 			_preview()
 			host.h_build(build_kind, anchor, rot)
 			_preview()
@@ -91,7 +104,10 @@ func motion(p: Vector2) -> void:
 		PRESS_DEVICE:
 			_check_hold(p)
 		MOVE_PREVIEW:
-			var a: Vector2i = host.h_cell_raw(p) - press_off
+			var c: Vector2i = host.h_cell_at(p)
+			if c == NONE:
+				return  # off the map (headers, outside the view or the field): the preview stays
+			var a: Vector2i = c - press_off
 			if a != anchor:
 				anchor = a
 				_preview()
@@ -118,7 +134,9 @@ func _check_hold(p: Vector2) -> void:
 		return
 	st = MOVE_PREVIEW
 	rot = dev["rot"]
-	anchor = host.h_cell_raw(p) - press_off
+	# Pointer off the map when the hold completes: the preview starts at the device's own place.
+	var c: Vector2i = host.h_cell_at(p)
+	anchor = Vector2i(dev["x"], dev["y"]) if c == NONE else c - press_off
 	_preview()
 
 
@@ -130,20 +148,27 @@ func left_up(p: Vector2) -> void:
 		PRESS_DEVICE:
 			st = IDLE  # click: selection only
 		MOVE_PREVIEW:
+			var c: Vector2i = host.h_cell_at(p)
+			if c == NONE:
+				cancel("在地图外松开，已取消移动，设备留在原位")
+				return
 			motion(p)
-			_commit_move()
+			if _commit_move():
+				cursor = c
 
 
-func _commit_move() -> void:
+## Returns true if the device moved.
+func _commit_move() -> bool:
 	var same: bool = anchor == Vector2i(dev["x"], dev["y"]) and rot == dev["rot"]
 	var moved := dev
 	st = IDLE
 	host.h_preview({})
 	if same:
-		return  # no command, no save, field_rev unchanged
+		return false  # no command, no save, field_rev unchanged
 	var r: Dictionary = host.h_move(moved, anchor, rot)
 	if not r["ok"]:
 		host.h_rejected(r["reasons"])
+	return r["ok"]
 
 
 func middle_down(p: Vector2) -> void:
@@ -176,11 +201,13 @@ func right_down() -> void:
 			st = IDLE
 
 
-func cancel() -> void:
+func cancel(why := "已取消移动，设备留在原位") -> void:
 	if st == MOVE_PREVIEW or st == KEY_MOVE:
+		if st == KEY_MOVE:
+			cursor = cursor_back
 		st = IDLE
 		host.h_preview({})
-		host.h_notice("已取消移动，设备留在原位")
+		host.h_notice(why)
 
 
 func begin_build(kind: String) -> void:
@@ -213,8 +240,11 @@ func begin_key_move() -> void:
 	dev = _snap(host.h_device(sel))
 	anchor = Vector2i(dev["x"], dev["y"])
 	rot = dev["rot"]
+	cursor_back = cursor
+	cursor_rides = cursor != NONE and host.h_occupant(cursor) == sel
 	st = KEY_MOVE
 	_preview()
+	host.h_follow()
 
 
 ## Returns true if the key was used by the map.
@@ -235,11 +265,7 @@ func key(code: int, pressed: bool, echo: bool = false) -> bool:
 		KEY_DOWN:
 			dir = Vector2i.DOWN
 	if dir != Vector2i.ZERO:
-		if st == KEY_MOVE or st == BUILD:
-			anchor += dir
-			_preview()
-			return true
-		return false
+		return _arrow(dir)
 	if echo:
 		return false
 	match code:
@@ -265,13 +291,47 @@ func key(code: int, pressed: bool, echo: bool = false) -> bool:
 				return true
 		KEY_ENTER, KEY_KP_ENTER:
 			if st == KEY_MOVE:
-				_commit_move()
+				cursor = host.h_cursor_clamp(cursor) if _commit_move() and cursor_rides else cursor_back
 				return true
 			if st == BUILD:
 				host.h_build(build_kind, anchor, rot)
 				_preview()
 				return true
+			if st == IDLE and host.h_cursor_ok():
+				cursor = host.h_cursor_clamp(cursor)
+				cursor_shown = true
+				host.h_select(host.h_occupant(cursor))
+				host.h_follow()
+				return true
 	return false
+
+
+## Arrow keys. Placing (key move / build): the anchor moves one cell but stays on a field cell (a
+## footprint may still reach past the right / bottom edge, and the preview says why that is illegal);
+## the cursor travels along. Otherwise, while the map has focus, the cursor moves one cell inside the
+## field (with no cursor yet, the first press only places it at the view centre); during a press or
+## drag the key is swallowed so it cannot move UI focus away (which would cancel the drag).
+func _arrow(dir: Vector2i) -> bool:
+	if st == PAN and pan_back != IDLE:
+		return true
+	if st == KEY_MOVE or st == BUILD:
+		var a: Vector2i = host.h_cursor_clamp(anchor + dir)
+		if st == BUILD:
+			cursor = a
+		elif cursor_rides:
+			cursor += a - anchor
+		anchor = a
+		cursor_shown = true
+		_preview()
+		host.h_follow()
+		return true
+	if not host.h_cursor_ok():
+		return false
+	if st == IDLE:
+		cursor = host.h_cursor_clamp(cursor if cursor == NONE else cursor + dir)
+		cursor_shown = true
+		host.h_follow()
+	return true
 
 
 func focus_lost() -> void:

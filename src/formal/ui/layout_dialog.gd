@@ -281,6 +281,8 @@ func open(main) -> void:
 	bp_msg.text = ""
 	sel = 0
 	dview.selected = 0
+	dinput.cursor = GridBasis.NONE
+	dinput.cursor_shown = false
 	preview = {}
 	preview_reasons = []
 	dview.set_preview({}, true)
@@ -455,7 +457,7 @@ func _info_text() -> String:
 		if st == dinput.BUILD:
 			lines.append("左键或 Enter 放置（模式保持）；R 旋转；方向键移动格锚；Esc 或“结束建造”退出")
 		elif st == dinput.MOVE_PREVIEW:
-			lines.append("松开放下；R 旋转；右键或 Esc 取消")
+			lines.append("松开放下；R 旋转；右键、Esc 或在地图外松开取消")
 		else:
 			lines.append("方向键移动；R 旋转；Enter 放下；Esc 取消")
 	elif sel != 0:
@@ -465,7 +467,7 @@ func _info_text() -> String:
 		lines.append("按住拖动移动；M 后方向键移动、Enter 放下；移动时 R 旋转；Delete 移除")
 	else:
 		lines.append("草稿共 %d 台设备%s" % [items.size(), "（有未保存的编辑）" if dirty else ""])
-		lines.append("单击草稿中的设备选中；左侧选种类放置；中键或 Space+左键平移，滚轮缩放")
+		lines.append("单击草稿中的设备选中，或方向键移动格光标、Enter 选中；左侧选种类放置；中键或 Space+左键平移，滚轮缩放")
 	var notes := _notes()
 	if not notes.is_empty():
 		lines.append("提示（可以保存为图纸，应用前需满足）：")
@@ -1091,3 +1093,15 @@ func h_build_start_anchor() -> Vector2i:
 
 func h_build_ended() -> void:
 	_refresh_side()
+
+
+func h_follow() -> void:
+	dview.follow()
+
+
+func h_cursor_ok() -> bool:
+	return visible and dview.has_focus()
+
+
+func h_cursor_clamp(c: Vector2i) -> Vector2i:
+	return dview.cursor_clamp(c)

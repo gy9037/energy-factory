@@ -1,0 +1,11 @@
+{
+  "mutant": "e8-offmap-motion-raw",
+  "file": "src/formal/ui/map_input.gd",
+  "runner": "ft07ui",
+  "base_copy": "drivers/under-test-v1/map_input.gd",
+  "base_sha256": "e6785057b43a8c66489cebc3a470141b38136a785c99b1cd9245fd1d09d1592b",
+  "mutant_copy": "drivers/mutants/map_input-e8-offmap-motion-raw.gd",
+  "mutant_sha256": "2317ce74c95134490252ae0e51340794751b941c7e8721457644cd7c477d99cd",
+  "old": "\t\t\tif c == NONE:\n\t\t\t\treturn  # off the map (headers, outside the view or the field): the preview stays\n\t\t\tvar a: Vector2i = c - press_off\n",
+  "new": "\t\t\tvar a: Vector2i = host.h_cell_raw(p) - press_off\n"
+}

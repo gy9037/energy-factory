@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL D02 illegal drop (onto N1): draft unchanged, reason shown :: 草稿：已移动 C1 到 E3 r0（未应用）
+FAIL D02 R rotates the draft move preview :: {  }
+FAIL D02 R then release: C1 rotated in the draft :: ["C1@4,2,0", "G1@2,6,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+FAIL D02 left click places C1 at J10 in the draft, mode stays :: ["C1@4,2,0", "G1@2,6,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+FAIL D02 placing on an occupied cell is refused in the draft :: 草稿：不能放置 C1：C1 散热风扇（4,2）朝向 0 与 N1 升压站（4,2）朝向 0 重叠
+FAIL D02 click selects the new draft C1 (slot 9) :: got=0 want=9
+FAIL D02 Delete removes it from the draft :: ["C1@4,2,0", "G1@2,6,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+FAIL D02 save: blueprint written, game not changed :: 图纸未保存：布局不合规：OCCUPIED；草稿保留
+FAIL D02 one committed blueprint file :: got=[] want=[".0000000000000001.json"]
+FAIL D02 stored blueprint = the draft (normalised) :: got=[] want=["C1@4,2,0", "G1@2,6,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+FAIL D02 list shows it, save now targets it :: 保存图纸
+FAIL D02 setup: draft dirty again (C1 at J10) :: ["C1@4,2,0", "G1@2,6,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+FAIL D02 blueprint picked: load enabled :: 
+FAIL D02 load over unsaved edits asks first :: 
+FAIL D02 Esc closes the confirmation only, draft kept :: 
+FAIL D02 confirm: blueprint loaded into the draft, not applied :: 图纸未保存：布局不合规：OCCUPIED；草稿保留
+FAIL D02 close after save: modal hidden, blueprint kept :: []
+FAIL D02 reopen: draft = current layout (not the blueprint), list keeps it :: ["C1@3,3,0", "G1@2,2,0", "N1@4,2,0", "N2@6,2,0", "N3@7,2,0", "N4@4,5,0", "R1@7,5,0", "U1@6,5,0"]
+FAIL D02 failed save: list still one blueprint :: got=0 want=1
+FT07_UI checks=456 failures=19 elapsed_ms=7552
