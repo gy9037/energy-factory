@@ -1,0 +1,371 @@
+{
+  "checks": 45,
+  "failures": 0,
+  "mode": "demo",
+  "pid": 21049,
+  "records": {
+    "cases": [
+      {
+        "case": "p4 under its own name save.json, empty root",
+        "files_before": {
+          "save.json": "f4d36739bfae9614fb47edc76b9434313b1749612856117ba04d7eb60092810e"
+        },
+        "observed": {
+          "blocked_text": "",
+          "files_after": {
+            "save.json": "f4d36739bfae9614fb47edc76b9434313b1749612856117ba04d7eb60092810e",
+            "world-1.json": "d05bff8d542ab49f6ea72c67c9563ab20adb521a116871dd10038e70308ec18d"
+          },
+          "message": "新档已创建",
+          "notes": [],
+          "notice": "",
+          "state": "ready",
+          "world_seq": 1
+        }
+      },
+      {
+        "case": "p4 as world-1.json, empty root",
+        "files_before": {
+          "world-1.json": "f4d36739bfae9614fb47edc76b9434313b1749612856117ba04d7eb60092810e"
+        },
+        "observed": {
+          "blocked_text": "",
+          "files_after": {
+            "world-1.json": "f4d36739bfae9614fb47edc76b9434313b1749612856117ba04d7eb60092810e",
+            "world-2.json": "648e7df12e9909d0554b01761b8511a87d2320fc0fb4b1a9c239806a59b8c263"
+          },
+          "message": "新档已创建",
+          "notes": [
+            "world-1.json 是旧 demo 存档，正式测试版不读取（未改动）"
+          ],
+          "notice": "world-1.json 是旧 demo 存档，正式测试版不读取（未改动）",
+          "state": "ready",
+          "world_seq": 2
+        }
+      },
+      {
+        "case": "p3 as world-1.json, empty root",
+        "files_before": {
+          "world-1.json": "e43c4162b67aba289c4686ca7645d4ac4f05ae8a84bedb8903c82f449d2a35f8"
+        },
+        "observed": {
+          "blocked_text": "",
+          "files_after": {
+            "world-1.json": "e43c4162b67aba289c4686ca7645d4ac4f05ae8a84bedb8903c82f449d2a35f8",
+            "world-2.json": "648e7df12e9909d0554b01761b8511a87d2320fc0fb4b1a9c239806a59b8c263"
+          },
+          "message": "新档已创建",
+          "notes": [
+            "world-1.json 是旧 demo 存档，正式测试版不读取（未改动）"
+          ],
+          "notice": "world-1.json 是旧 demo 存档，正式测试版不读取（未改动）",
+          "state": "ready",
+          "world_seq": 2
+        }
+      },
+      {
+        "case": "p4 as world-6.json above the M1 generations",
+        "files_before": {
+          "world-3.json": "596cefbc200c995075aa74dcfe959df9be492b459085ee2650fa1c967cee7255",
+          "world-4.json": "4c12b8722f50b1691f9c5cb71f97ef2359aa9dc72acc2bab1c427bc5a5193668",
+          "world-5.json": "b9e0847931e1ca659e8d52ed186fc455301f8eb53002f9bb3b8f6526290e3476",
+          "world-6.json": "f4d36739bfae9614fb47edc76b9434313b1749612856117ba04d7eb60092810e"
+        },
+        "observed": {
+          "blocked_text": "",
+          "files_after": {
+            "world-3.json": "596cefbc200c995075aa74dcfe959df9be492b459085ee2650fa1c967cee7255",
+            "world-4.json": "4c12b8722f50b1691f9c5cb71f97ef2359aa9dc72acc2bab1c427bc5a5193668",
+            "world-5.json": "b9e0847931e1ca659e8d52ed186fc455301f8eb53002f9bb3b8f6526290e3476",
+            "world-6.json": "f4d36739bfae9614fb47edc76b9434313b1749612856117ba04d7eb60092810e"
+          },
+          "message": "已加载存档",
+          "notes": [
+            "world-6.json 是旧 demo 存档，正式测试版不读取（未改动）"
+          ],
+          "notice": "world-6.json 是旧 demo 存档，正式测试版不读取（未改动）",
+          "state": "ready",
+          "world_seq": 5
+        }
+      },
+      {
+        "case": "p3 as world-6.json above the M1 generations",
+        "files_before": {
+          "world-3.json": "596cefbc200c995075aa74dcfe959df9be492b459085ee2650fa1c967cee7255",
+          "world-4.json": "4c12b8722f50b1691f9c5cb71f97ef2359aa9dc72acc2bab1c427bc5a5193668",
+          "world-5.json": "b9e0847931e1ca659e8d52ed186fc455301f8eb53002f9bb3b8f6526290e3476",
+          "world-6.json": "e43c4162b67aba289c4686ca7645d4ac4f05ae8a84bedb8903c82f449d2a35f8"
+        },
+        "observed": {
+          "blocked_text": "",
+          "files_after": {
+            "world-3.json": "596cefbc200c995075aa74dcfe959df9be492b459085ee2650fa1c967cee7255",
+            "world-4.json": "4c12b8722f50b1691f9c5cb71f97ef2359aa9dc72acc2bab1c427bc5a5193668",
+            "world-5.json": "b9e0847931e1ca659e8d52ed186fc455301f8eb53002f9bb3b8f6526290e3476",
+            "world-6.json": "e43c4162b67aba289c4686ca7645d4ac4f05ae8a84bedb8903c82f449d2a35f8"
+          },
+          "message": "已加载存档",
+          "notes": [
+            "world-6.json 是旧 demo 存档，正式测试版不读取（未改动）"
+          ],
+          "notice": "world-6.json 是旧 demo 存档，正式测试版不读取（未改动）",
+          "state": "ready",
+          "world_seq": 5
+        }
+      }
+    ],
+    "classify": {
+      "p3": {
+        "decode_error": "旧 demo 存档",
+        "decode_kind": "demo",
+        "envelope_keys": [
+          "checksum",
+          "payload"
+        ],
+        "payload_format": "energy-factory-p3",
+        "payload_schema": 4.0
+      },
+      "p4": {
+        "decode_error": "旧 demo 存档",
+        "decode_kind": "demo",
+        "envelope_keys": [
+          "checksum",
+          "payload"
+        ],
+        "payload_format": "energy-factory-p4",
+        "payload_schema": 5.0
+      }
+    }
+  },
+  "results": [
+    {
+      "detail": "",
+      "name": "V03 demo input p4 hash equals the manifest",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4: archived shape is the demo save_store envelope {checksum, payload}, payload format energy-factory-p4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4: FT-02 §1.2 classifies it demo",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 demo input p3 hash equals the manifest",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p3: archived shape is the demo save_store envelope {checksum, payload}, payload format energy-factory-p3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p3: FT-02 §1.2 classifies it demo",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 under its own name save.json, empty root: state and message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 under its own name save.json, empty root: a name other than world-<seq>.json is never read: no note",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 under its own name save.json, empty root: a new formal save beside it",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 under its own name save.json, empty root: the demo file is still in place, byte-identical",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 under its own name save.json, empty root: nothing quarantined",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 under its own name save.json, empty root: files after exit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 as world-1.json, empty root: state and message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 as world-1.json, empty root: one explicit demo note naming the file",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 as world-1.json, empty root: a new formal save beside it",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 as world-1.json, empty root: the demo file is still in place, byte-identical",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 as world-1.json, empty root: nothing quarantined",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 as world-1.json, empty root: files after exit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p3 as world-1.json, empty root: state and message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p3 as world-1.json, empty root: one explicit demo note naming the file",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p3 as world-1.json, empty root: a new formal save beside it",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p3 as world-1.json, empty root: the demo file is still in place, byte-identical",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p3 as world-1.json, empty root: nothing quarantined",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p3 as world-1.json, empty root: files after exit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 demo-04: copy of world-3.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 demo-04: copy of world-4.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 demo-04: copy of world-5.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 as world-6.json above the M1 generations: state and message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 as world-6.json above the M1 generations: one explicit demo note naming the file",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 as world-6.json above the M1 generations: the M1 world-5 is the one loaded, unchanged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 as world-6.json above the M1 generations: the demo file is still in place, byte-identical",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 as world-6.json above the M1 generations: nothing quarantined",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p4 as world-6.json above the M1 generations: files after exit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 demo-05: copy of world-3.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 demo-05: copy of world-4.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 demo-05: copy of world-5.json byte-identical to the M1 archive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p3 as world-6.json above the M1 generations: state and message",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p3 as world-6.json above the M1 generations: one explicit demo note naming the file",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p3 as world-6.json above the M1 generations: the M1 world-5 is the one loaded, unchanged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p3 as world-6.json above the M1 generations: the demo file is still in place, byte-identical",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p3 as world-6.json above the M1 generations: nothing quarantined",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 real demo p3 as world-6.json above the M1 generations: files after exit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 demo: input world-3.json still equals the M1 archive hash",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 demo: input world-4.json still equals the M1 archive hash",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V03 demo: input world-5.json still equals the M1 archive hash",
+      "ok": true
+    }
+  ],
+  "runner": "ft05_v03_runner.gd",
+  "timing": {
+    "elapsed_us": 345689
+  }
+}

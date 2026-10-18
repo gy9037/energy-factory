@@ -1,0 +1,557 @@
+{
+  "advance_calls": {
+    "max": 4,
+    "min": 2097,
+    "normal": 1447
+  },
+  "args": [
+    "--verification-dir=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261018T142614Z-s1job/s1-v09-bmid/save",
+    "--scratch=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261018T142614Z-s1job/s1-v09-bmid/scratch",
+    "--out=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/docs/verification/evidence/ft05/run-20261018T142614Z-s1job/s1-v09-bmid/result.json",
+    "--mode=v09",
+    "--fixture=bmid",
+    "--ticks=3",
+    "--hot"
+  ],
+  "cases": [
+    {
+      "cache_hits": 0,
+      "cache_in": 0,
+      "cache_out": 0,
+      "candidate_ticks": 522,
+      "case": "V09 bmid tick 1 [cache]",
+      "forecast_ticks": 0,
+      "lanes": {
+        "max": {
+          "advance_calls": 1,
+          "timing": {
+            "longest_call_us": 4647012,
+            "total_us": 4654703
+          }
+        },
+        "min": {
+          "advance_calls": 523,
+          "timing": {
+            "longest_call_us": 76802,
+            "total_us": 5183829
+          }
+        },
+        "normal": {
+          "advance_calls": 363,
+          "timing": {
+            "longest_call_us": 20584,
+            "total_us": 4361711
+          }
+        }
+      },
+      "ok": true,
+      "reason": "normal_expiry_no_funds",
+      "t": 1080,
+      "tick_steps": 523,
+      "timing": {
+        "reference_us": 4641957
+      },
+      "world_sha": "59b2cd390181dbe6e18731e645f3b5a11777b29de522f36024e0bb2458e47351"
+    },
+    {
+      "cache_hits": 0,
+      "cache_in": 0,
+      "cache_out": 5,
+      "candidate_ticks": 522,
+      "case": "V09 bmid tick 2 [cache]",
+      "forecast_ticks": 5,
+      "lanes": {
+        "max": {
+          "advance_calls": 1,
+          "timing": {
+            "longest_call_us": 4849928,
+            "total_us": 4856916
+          }
+        },
+        "min": {
+          "advance_calls": 528,
+          "timing": {
+            "longest_call_us": 46210,
+            "total_us": 4741865
+          }
+        },
+        "normal": {
+          "advance_calls": 427,
+          "timing": {
+            "longest_call_us": 202416,
+            "total_us": 5085112
+          }
+        }
+      },
+      "ok": true,
+      "reason": "waiting_for_existing_capacity",
+      "t": 1081,
+      "tick_steps": 528,
+      "timing": {
+        "reference_us": 4961677
+      },
+      "world_sha": "497054bbe05153213fe338db57677622fe59284badec4acbb30d1f271163c266"
+    },
+    {
+      "cache_hits": 1,
+      "cache_in": 5,
+      "cache_out": 5,
+      "candidate_ticks": 522,
+      "case": "V09 bmid tick 3 [cache]",
+      "forecast_ticks": 0,
+      "lanes": {
+        "max": {
+          "advance_calls": 1,
+          "timing": {
+            "longest_call_us": 4169171,
+            "total_us": 4174317
+          }
+        },
+        "min": {
+          "advance_calls": 523,
+          "timing": {
+            "longest_call_us": 42539,
+            "total_us": 4304448
+          }
+        },
+        "normal": {
+          "advance_calls": 333,
+          "timing": {
+            "longest_call_us": 20688,
+            "total_us": 4201566
+          }
+        }
+      },
+      "ok": true,
+      "reason": "waiting_for_existing_capacity",
+      "t": 1082,
+      "tick_steps": 523,
+      "timing": {
+        "reference_us": 4424469
+      },
+      "world_sha": "2abc28636283758237a63bc3efb967d93be037662c8034caada25a2a7efa0918"
+    },
+    {
+      "cache_hits": 0,
+      "cache_in": 0,
+      "cache_out": 0,
+      "candidate_ticks": 522,
+      "case": "V09 bmid tick 1 hot [cache]",
+      "forecast_ticks": 0,
+      "lanes": {
+        "max": {
+          "advance_calls": 1,
+          "timing": {
+            "longest_call_us": 4154216,
+            "total_us": 4161331
+          }
+        },
+        "min": {
+          "advance_calls": 523,
+          "timing": {
+            "longest_call_us": 44483,
+            "total_us": 4376975
+          }
+        },
+        "normal": {
+          "advance_calls": 324,
+          "timing": {
+            "longest_call_us": 20164,
+            "total_us": 4146093
+          }
+        }
+      },
+      "ok": true,
+      "reason": "normal_expiry_no_funds",
+      "t": 1080,
+      "tick_steps": 523,
+      "timing": {
+        "reference_us": 4330748
+      },
+      "world_sha": "59b2cd390181dbe6e18731e645f3b5a11777b29de522f36024e0bb2458e47351"
+    }
+  ],
+  "checks": 70,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "fixture": "bmid",
+  "hot": true,
+  "job_cases": 4,
+  "measurements": {
+    "run_us": 73422157
+  },
+  "mode": "v09",
+  "pid": 75956,
+  "records": {
+    "V09_fixture": {
+      "devices_N": 783,
+      "fixture": "bmid",
+      "t": 1080,
+      "world_sha": "980594453151d31a98c58659b5fbb21ac7365e4a2de6e6b1c35c52419bddb185"
+    }
+  },
+  "results": [
+    {
+      "detail": "",
+      "name": "V09 fixture valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 fixture hash == profile world_hash",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] min report == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] min world == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] min counters == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] min cache == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] min job ended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] min one Tick.step per advance",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] normal report == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] normal world == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] normal counters == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] normal cache == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] normal job ended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] max report == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] max world == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] max counters == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] max cache == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] max job ended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 [cache] max a single advance",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] min report == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] min world == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] min counters == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] min cache == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] min job ended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] min one Tick.step per advance",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] normal report == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] normal world == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] normal counters == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] normal cache == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] normal job ended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] max report == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] max world == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] max counters == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] max cache == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] max job ended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 2 [cache] max a single advance",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] min report == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] min world == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] min counters == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] min cache == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] min job ended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] min one Tick.step per advance",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] normal report == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] normal world == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] normal counters == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] normal cache == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] normal job ended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] max report == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] max world == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] max counters == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] max cache == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] max job ended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 3 [cache] max a single advance",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] min report == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] min world == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] min counters == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] min cache == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] min job ended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] min one Tick.step per advance",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] normal report == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] normal world == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] normal counters == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] normal cache == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] normal job ended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] max report == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] max world == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] max counters == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] max cache == reference",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] max job ended",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "V09 bmid tick 1 hot [cache] max a single advance",
+      "ok": true
+    }
+  ],
+  "runner": "ft05_s1_job_runner.gd",
+  "ticks": 3
+}
