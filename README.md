@@ -2,6 +2,8 @@
 
 ## 2026-11-12 协作接手快照
 
+> 当前按用户要求仅同步协作必要资料。代码、设计稿、决定、任务与报告已在此分支；全量截图/运行日志保留本地，已停止上传。开始协作不依赖完整证据归档；需要定点视觉复验时按问题补充图片。
+
 **先读 [Agent 接手入口](docs/collaboration/START-HERE.md)。** 当前产品源码来自 `a465e382`（R9g14 第十批），仍为 review / needs-fix；下方 P0/P1 描述仅为历史。当前入口场景为 `formal_main.tscn`。
 
 - [当前状态](PROJECT.md) · [待办与接手顺序](docs/collaboration/START-HERE.md) · [设计稿导航](docs/collaboration/DESIGN.md)
