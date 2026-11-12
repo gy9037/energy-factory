@@ -1,0 +1,273 @@
+Godot 4.7.2-stable commit ed1daf0bf001b61586d9930840f2f1394092c079
+Raw file base: https://raw.githubusercontent.com/godotengine/godot/ed1daf0bf001b61586d9930840f2f1394092c079/<path>
+
+file core/io/file_access.h sha256 af758291657da9a3f454e6783923d8633e3e2b2516295cf0f5331394a6bca9fd
+file core/io/file_access.cpp sha256 4059251adffe2fa633572ee917578f78abfb8e813f4cf3f19578366d8a8d5ca5
+file drivers/unix/file_access_unix.cpp sha256 06a957f49525afd96a7563dd653583867d738763d38c39f5b17c874a9a298dcd
+file drivers/unix/dir_access_unix.cpp sha256 07aeda127111457212a2b9cd859c246a901c2c6c60f89dcfc435125aea298598
+file drivers/windows/file_access_windows.cpp sha256 edf1a55501f5b55e6e7ccc2e07e271f3016c557e973fb182c2a40cbb7f9f7139
+file drivers/windows/dir_access_windows.cpp sha256 5dfc05882fb39e5e8bb10ea89ef97d5fc44299d70811cc13eaacaadb2d6a0730
+file editor/editor_node.cpp sha256 ca8e106bffb9501c82cacc196075dfa968a7b9a44130bb84af357202215e3ca6
+file main/main.cpp sha256 1831257f5c8eb0707d278f04b21b1e4b3ba863f8dca5cab36022d4b19e36b8c1
+file core/os/time.cpp sha256 002ab44a4406ebff0766bd3d5e5e843e140e420de7562313bf516e2a6596540a
+file scene/main/node.h sha256 e2825e0196dfe645b872adab78f8039ddc4de4032f975e1d7d8370fe2cadf528
+file core/io/logger.cpp sha256 0e62bdfbc75ee6eb99e208bc96d9cca847e3118db9b52b3081ad2dc6c784d6d7
+
+=== core/io/file_access.h:145-145  (backup_save defaults to false)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/core/io/file_access.h#L145-L145
+  145| 	static inline bool backup_save = false;
+
+=== editor/editor_node.cpp:8428-8428  (only the editor enables backup_save)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/editor/editor_node.cpp#L8428-L8428
+ 8428| 	FileAccess::set_backup_save(EDITOR_GET("filesystem/on_save/safe_save_on_backup_then_rename"));
+
+=== drivers/unix/file_access_unix.cpp:329-331  (flush = fflush only)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/drivers/unix/file_access_unix.cpp#L329-L331
+  329| void FileAccessUnix::flush() {
+  330| 	ERR_FAIL_NULL_MSG(f, "File must be opened before use.");
+  331| 	fflush(f);
+
+=== drivers/windows/file_access_windows.cpp:375-378  (flush = fflush only)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/drivers/windows/file_access_windows.cpp#L375-L378
+  375| void FileAccessWindows::flush() {
+  376| 	ERR_FAIL_NULL(f);
+  377| 
+  378| 	fflush(f);
+
+=== drivers/unix/dir_access_unix.cpp:401-421  (rename = ::rename; EXDEV falls back to copy+remove)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/drivers/unix/dir_access_unix.cpp#L401-L421
+  401| Error DirAccessUnix::rename(String p_path, String p_new_path) {
+  402| 	if (p_path.is_relative_path()) {
+  403| 		p_path = get_current_dir().path_join(p_path);
+  404| 	}
+  405| 
+  406| 	p_path = fix_path(p_path);
+  407| 	if (p_path.ends_with("/")) {
+  408| 		p_path = p_path.left(-1);
+  409| 	}
+  410| 
+  411| 	if (p_new_path.is_relative_path()) {
+  412| 		p_new_path = get_current_dir().path_join(p_new_path);
+  413| 	}
+  414| 
+  415| 	p_new_path = fix_path(p_new_path);
+  416| 	if (p_new_path.ends_with("/")) {
+  417| 		p_new_path = p_new_path.left(-1);
+  418| 	}
+  419| 
+  420| 	int res = ::rename(p_path.utf8().get_data(), p_new_path.utf8().get_data());
+  421| 	if (res != 0 && errno == EXDEV) { // Cross-device move, use copy and remove.
+
+=== drivers/unix/dir_access_unix.cpp:463-479  (is_link (lstat S_ISLNK))
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/drivers/unix/dir_access_unix.cpp#L463-L479
+  463| bool DirAccessUnix::is_link(String p_file) {
+  464| 	if (p_file.is_relative_path()) {
+  465| 		p_file = get_current_dir().path_join(p_file);
+  466| 	}
+  467| 
+  468| 	p_file = fix_path(p_file);
+  469| 	if (p_file.ends_with("/")) {
+  470| 		p_file = p_file.left(-1);
+  471| 	}
+  472| 
+  473| 	struct stat flags = {};
+  474| 	if (lstat(p_file.utf8().get_data(), &flags) != 0) {
+  475| 		return false;
+  476| 	}
+  477| 
+  478| 	return S_ISLNK(flags.st_mode);
+  479| }
+
+=== drivers/unix/dir_access_unix.cpp:481-500  (read_link (readlink, one hop))
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/drivers/unix/dir_access_unix.cpp#L481-L500
+  481| String DirAccessUnix::read_link(String p_file) {
+  482| 	if (p_file.is_relative_path()) {
+  483| 		p_file = get_current_dir().path_join(p_file);
+  484| 	}
+  485| 
+  486| 	p_file = fix_path(p_file);
+  487| 	if (p_file.ends_with("/")) {
+  488| 		p_file = p_file.left(-1);
+  489| 	}
+  490| 
+  491| 	char buf[PATH_MAX];
+  492| 	memset(buf, 0, PATH_MAX);
+  493| 	ssize_t len = readlink(p_file.utf8().get_data(), buf, sizeof(buf));
+  494| 	String link;
+  495| 	if (len > 0) {
+  496| 		link.append_utf8(buf, len);
+  497| 	}
+  498| 	return link;
+  499| }
+  500| 
+
+=== drivers/windows/dir_access_windows.cpp:306-346  (rename: remove existing target, then MoveFileW)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/drivers/windows/dir_access_windows.cpp#L306-L346
+  306| Error DirAccessWindows::rename(String p_path, String p_new_path) {
+  307| 	String path = fix_path(p_path);
+  308| 	String new_path = fix_path(p_new_path);
+  309| 
+  310| 	// If we're only changing file name case we need to do a little juggling
+  311| 	if (path.to_lower() == new_path.to_lower()) {
+  312| 		if (dir_exists(path)) {
+  313| 			// The path is a dir; just rename
+  314| 			return MoveFileW((LPCWSTR)(path.utf16().get_data()), (LPCWSTR)(new_path.utf16().get_data())) != 0 ? OK : FAILED;
+  315| 		}
+  316| 		// The path is a file; juggle
+  317| 		// Note: do not use GetTempFileNameW, it's not long path aware!
+  318| 		Char16String tmpfile_utf16;
+  319| 		uint64_t id = OS::get_singleton()->get_ticks_usec();
+  320| 		while (true) {
+  321| 			tmpfile_utf16 = (path + itos(id++) + ".tmp").utf16();
+  322| 			HANDLE handle = CreateFileW((LPCWSTR)tmpfile_utf16.get_data(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
+  323| 			if (handle != INVALID_HANDLE_VALUE) {
+  324| 				CloseHandle(handle);
+  325| 				break;
+  326| 			}
+  327| 			if (GetLastError() != ERROR_FILE_EXISTS && GetLastError() != ERROR_SHARING_VIOLATION) {
+  328| 				return FAILED;
+  329| 			}
+  330| 		}
+  331| 
+  332| 		if (!::ReplaceFileW((LPCWSTR)tmpfile_utf16.get_data(), (LPCWSTR)(path.utf16().get_data()), nullptr, 0, nullptr, nullptr)) {
+  333| 			DeleteFileW((LPCWSTR)tmpfile_utf16.get_data());
+  334| 			return FAILED;
+  335| 		}
+  336| 
+  337| 		return MoveFileW((LPCWSTR)tmpfile_utf16.get_data(), (LPCWSTR)(new_path.utf16().get_data())) != 0 ? OK : FAILED;
+  338| 
+  339| 	} else {
+  340| 		if (file_exists(new_path)) {
+  341| 			if (remove(new_path) != OK) {
+  342| 				return FAILED;
+  343| 			}
+  344| 		}
+  345| 
+  346| 		return MoveFileW((LPCWSTR)(path.utf16().get_data()), (LPCWSTR)(new_path.utf16().get_data())) != 0 ? OK : FAILED;
+
+=== drivers/windows/dir_access_windows.cpp:469-478  (is_link (reparse point))
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/drivers/windows/dir_access_windows.cpp#L469-L478
+  469| 
+  470| bool DirAccessWindows::is_link(String p_file) {
+  471| 	String f = fix_path(p_file);
+  472| 
+  473| 	DWORD attr = GetFileAttributesW((LPCWSTR)(f.utf16().get_data()));
+  474| 	if (attr == INVALID_FILE_ATTRIBUTES) {
+  475| 		return false;
+  476| 	}
+  477| 
+  478| 	return (attr & FILE_ATTRIBUTE_REPARSE_POINT);
+
+=== drivers/windows/dir_access_windows.cpp:481-500  (read_link (GetFinalPathNameByHandleW))
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/drivers/windows/dir_access_windows.cpp#L481-L500
+  481| String DirAccessWindows::read_link(String p_file) {
+  482| 	String f = fix_path(p_file);
+  483| 
+  484| 	HANDLE hfile = CreateFileW((LPCWSTR)(f.utf16().get_data()), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, nullptr);
+  485| 	if (hfile == INVALID_HANDLE_VALUE) {
+  486| 		return f;
+  487| 	}
+  488| 
+  489| 	DWORD ret = GetFinalPathNameByHandleW(hfile, nullptr, 0, VOLUME_NAME_DOS | FILE_NAME_NORMALIZED);
+  490| 	if (ret == 0) {
+  491| 		return f;
+  492| 	}
+  493| 	Char16String cs;
+  494| 	cs.resize_uninitialized(ret + 1);
+  495| 	GetFinalPathNameByHandleW(hfile, (LPWSTR)cs.ptrw(), ret, VOLUME_NAME_DOS | FILE_NAME_NORMALIZED);
+  496| 	CloseHandle(hfile);
+  497| 
+  498| 	return String::utf16((const char16_t *)cs.ptr(), ret).trim_prefix(R"(\\?\)").replace_char('\\', '/');
+  499| }
+  500| 
+
+=== main/main.cpp:1517-1517  (--log-file argument)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/main/main.cpp#L1517-L1517
+ 1517| 		} else if (arg == "--log-file") { // write to log file
+
+=== main/main.cpp:2261-2261  (ensure_user_data_dir at every startup)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/main/main.cpp#L2261-L2261
+ 2261| 	OS::get_singleton()->ensure_user_data_dir();
+
+=== main/main.cpp:2317-2317  (file logging setting)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/main/main.cpp#L2317-L2317
+ 2317| 	GLOBAL_DEF("debug/file_logging/enable_file_logging.pc", true);
+
+=== main/main.cpp:2325-2342  (file logging under user dir)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/main/main.cpp#L2325-L2342
+ 2325| 	if (FileAccess::get_create_func(!log_file.is_empty() ? FileAccess::ACCESS_FILESYSTEM : FileAccess::ACCESS_USERDATA) &&
+ 2326| 			(!log_file.is_empty() || (!project_manager && !editor && GLOBAL_GET("debug/file_logging/enable_file_logging")))) {
+ 2327| 		// Don't create logs for the project manager as they would be written to
+ 2328| 		// the current working directory, which is inconvenient.
+ 2329| 		String base_path;
+ 2330| 		int max_files;
+ 2331| 		if (!log_file.is_empty()) {
+ 2332| 			base_path = log_file;
+ 2333| 			// Ensure log file name respects the specified override by disabling log rotation.
+ 2334| 			max_files = 1;
+ 2335| 		} else {
+ 2336| 			base_path = GLOBAL_GET("debug/file_logging/log_path");
+ 2337| 			max_files = GLOBAL_GET("debug/file_logging/max_log_files");
+ 2338| 		}
+ 2339| 		OS::get_singleton()->add_logger(memnew(RotatedFileLogger(base_path, max_files)));
+ 2340| 	}
+ 2341| 
+ 2342| 	if (main_args.is_empty() && String(GLOBAL_GET("application/run/main_scene")) == "") {
+
+=== core/os/time.cpp:380-382  (get_unix_time_from_system returns double)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/core/os/time.cpp#L380-L382
+  380| double Time::get_unix_time_from_system() const {
+  381| 	return OS::get_singleton()->get_unix_time();
+  382| }
+
+=== core/os/time.cpp:388-390  (get_ticks_usec)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/core/os/time.cpp#L388-L390
+  388| uint64_t Time::get_ticks_usec() const {
+  389| 	return OS::get_singleton()->get_ticks_usec();
+  390| }
+
+=== scene/main/node.h:502-505  (application resumed/paused/focus notifications)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/scene/main/node.h#L502-L505
+  502| 		NOTIFICATION_APPLICATION_RESUMED = 2014,
+  503| 		NOTIFICATION_APPLICATION_PAUSED = 2015,
+  504| 		NOTIFICATION_APPLICATION_FOCUS_IN = 2016,
+  505| 		NOTIFICATION_APPLICATION_FOCUS_OUT = 2017,
+
+=== core/io/logger.cpp:144-171  (rotate_file: make_dir_recursive(base_dir), then open base_path for WRITE)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/core/io/logger.cpp#L144-L171
+  144| void RotatedFileLogger::rotate_file() {
+  145| 	file.unref();
+  146| 
+  147| 	if (FileAccess::exists(base_path)) {
+  148| 		if (max_files > 1) {
+  149| 			String timestamp = Time::get_singleton()->get_datetime_string_from_system().replace_char(':', '.');
+  150| 			String backup_name = base_path.get_basename() + timestamp;
+  151| 			if (!base_path.get_extension().is_empty()) {
+  152| 				backup_name += "." + base_path.get_extension();
+  153| 			}
+  154| 
+  155| 			Ref<DirAccess> da = DirAccess::open(base_path.get_base_dir());
+  156| 			if (da.is_valid()) {
+  157| 				da->copy(base_path, backup_name);
+  158| 			}
+  159| 			clear_old_backups();
+  160| 		}
+  161| 	} else {
+  162| 		Ref<DirAccess> da = DirAccess::create(DirAccess::ACCESS_USERDATA);
+  163| 		if (da.is_valid()) {
+  164| 			da->make_dir_recursive(base_path.get_base_dir());
+  165| 		}
+  166| 	}
+  167| 
+  168| 	file = FileAccess::open(base_path, FileAccess::WRITE);
+  169| 	ERR_FAIL_COND_MSG(file.is_null(), "Failed to open log file for writing: " + base_path);
+  170| 	file->detach_from_objectdb(); // Note: This FileAccess instance will exist longer than ObjectDB, therefore can't be registered in ObjectDB.
+  171| }
+
+=== core/io/logger.cpp:173-177  (RotatedFileLogger constructor calls rotate_file)
+https://github.com/godotengine/godot/blob/ed1daf0bf001b61586d9930840f2f1394092c079/core/io/logger.cpp#L173-L177
+  173| RotatedFileLogger::RotatedFileLogger(const String &p_base_path, int p_max_files) :
+  174| 		base_path(p_base_path.simplify_path()),
+  175| 		max_files(p_max_files > 0 ? p_max_files : 1) {
+  176| 	rotate_file();
+  177| 

@@ -1,0 +1,748 @@
+{
+ "version": "terrain-production-v2",
+ "design_status_at_import": "assets-delivered / review",
+ "visual_result": "needs-fix",
+ "user_visual_approved": false,
+ "independent_review": false,
+ "production_ready": false,
+ "source_manifest": "research/2026-10-30-ui-design-pack/terrain-production-v2/manifest.json",
+ "source_manifest_sha256": "c56287974b10067f67bf9ce2e464d3dccce6b9dcd8dd327d2277231a0c7a504c",
+ "fields_json_sha256": "7d24b70651d2a8a74ead3c2188af946e63965c73bad68eaf94193ca3cadfd0f2",
+ "provenance": "regional paintings and cleared-ground materials made with an image-generation tool by the design task (prompts / references: _authoring/paint-jobs.json, _authoring/ground-generation.json; 23 paint jobs), composited and owner-clipped by the package scripts; no third-party stock imagery listed",
+ "licence": "internal design asset; usage terms of the image-generation tool output must be confirmed before any public release (release is not authorised); temporary for the R7 review candidate",
+ "use": "map terrain layers (FieldView) and region thumbnails (FieldThumbnail)",
+ "replacement_node": "stays until the user's visual review of terrain v2 (visualResult needs-fix); a revised delivery is imported into a new versioned directory; release check before any publication",
+ "derived": {
+  "thumbnails": {
+   "F01-day": {
+    "path": "res://assets/formal/terrain-v2/thumbs/F01-day.png",
+    "stage0_mean_abs_diff": 0.005,
+    "size": [
+     480,
+     270
+    ]
+   },
+   "F01-night": {
+    "path": "res://assets/formal/terrain-v2/thumbs/F01-night.png",
+    "stage0_mean_abs_diff": 0.005,
+    "size": [
+     480,
+     270
+    ]
+   },
+   "F02-day": {
+    "path": "res://assets/formal/terrain-v2/thumbs/F02-day.png",
+    "stage0_mean_abs_diff": 0.006,
+    "size": [
+     480,
+     288
+    ]
+   },
+   "F02-night": {
+    "path": "res://assets/formal/terrain-v2/thumbs/F02-night.png",
+    "stage0_mean_abs_diff": 0.005,
+    "size": [
+     480,
+     288
+    ]
+   },
+   "F03-day": {
+    "path": "res://assets/formal/terrain-v2/thumbs/F03-day.png",
+    "stage0_mean_abs_diff": 0.006,
+    "size": [
+     480,
+     270
+    ]
+   },
+   "F03-night": {
+    "path": "res://assets/formal/terrain-v2/thumbs/F03-night.png",
+    "stage0_mean_abs_diff": 0.006,
+    "size": [
+     480,
+     270
+    ]
+   },
+   "F04-day": {
+    "path": "res://assets/formal/terrain-v2/thumbs/F04-day.png",
+    "stage0_mean_abs_diff": 0.004,
+    "size": [
+     480,
+     206
+    ]
+   },
+   "F04-night": {
+    "path": "res://assets/formal/terrain-v2/thumbs/F04-night.png",
+    "stage0_mean_abs_diff": 0.004,
+    "size": [
+     480,
+     206
+    ]
+   },
+   "F05-day": {
+    "path": "res://assets/formal/terrain-v2/thumbs/F05-day.png",
+    "stage0_mean_abs_diff": 0.004,
+    "size": [
+     480,
+     283
+    ]
+   },
+   "F05-night": {
+    "path": "res://assets/formal/terrain-v2/thumbs/F05-night.png",
+    "stage0_mean_abs_diff": 0.004,
+    "size": [
+     480,
+     283
+    ]
+   },
+   "F06-day": {
+    "path": "res://assets/formal/terrain-v2/thumbs/F06-day.png",
+    "stage0_mean_abs_diff": 0.004,
+    "size": [
+     480,
+     260
+    ]
+   },
+   "F06-night": {
+    "path": "res://assets/formal/terrain-v2/thumbs/F06-night.png",
+    "stage0_mean_abs_diff": 0.004,
+    "size": [
+     480,
+     260
+    ]
+   }
+  },
+  "rule": "base + outer + inner + every obstacle (stage 0), map-rect crop, Lanczos to 480 px wide"
+ },
+ "assets": [
+  {
+   "id": "F01-day-base-cleared",
+   "role": "base",
+   "owner": null,
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F01/day/base-cleared.png",
+   "sha256": "d707bf8b6a85fc3390a6665752f69c5c9b9a9a140f2f1cc187599351fc491046",
+   "source_svg_sha256": "20ff35cb5f32527f8f25286da784b93f36d09be2cdebafdf421604396e0558d6",
+   "to": "assets/formal/terrain-v2/F01/day/base-cleared.png"
+  },
+  {
+   "id": "F01-day-permanent-outer",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F01/day/permanent-outer.png",
+   "sha256": "b2969f595eb16ca3da87e6149ce0f73f94bd1645743296ccd1750e000038fdbf",
+   "source_svg_sha256": "48ec64d161e9c053a874e0c984f2b7eb3142315dce5bdc4003506412d23abd59",
+   "to": "assets/formal/terrain-v2/F01/day/permanent-outer.png"
+  },
+  {
+   "id": "F01-day-permanent-inner",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F01/day/permanent-inner.png",
+   "sha256": "a0f2bf32ff2f8fd133af9c6345baf43a90c9f5c51b511f1aaebb0bad7dd5e953",
+   "source_svg_sha256": "5d7fc3e69f44be5e9fd4a1a9a9e043897f9d5c26e7d27f378cf04b3702124a33",
+   "to": "assets/formal/terrain-v2/F01/day/permanent-inner.png"
+  },
+  {
+   "id": "F01-day-F01-E1",
+   "role": "removable-obstacle",
+   "owner": "F01-E1",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F01/day/F01-E1.png",
+   "sha256": "3bdc6744b76e4e823dea18fbe788ace70cd4f60847f9afa230deb8a13fd67571",
+   "source_svg_sha256": "ac05c3a3f89f4cb41bf009cf5c6cc29c98871a4afe8612e10f89316d31adba53",
+   "to": "assets/formal/terrain-v2/F01/day/F01-E1.png"
+  },
+  {
+   "id": "F01-day-F01-E2",
+   "role": "removable-obstacle",
+   "owner": "F01-E2",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F01/day/F01-E2.png",
+   "sha256": "7e827841b2908d5a6215f33c942138b287bea175bdb2a3c2bdcee5d256277aad",
+   "source_svg_sha256": "b253ad4b24d6757160d60fd81080f9ad041a5c3e5fc530aed9c83fa6a0c30941",
+   "to": "assets/formal/terrain-v2/F01/day/F01-E2.png"
+  },
+  {
+   "id": "F01-night-base-cleared",
+   "role": "base",
+   "owner": null,
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F01/night/base-cleared.png",
+   "sha256": "e16439143662309a98f24bf767847bddcc766e5ce06dd22073d995d73542b748",
+   "source_svg_sha256": "3a36ceab549de1f59da2f39f96877c1f3550fef5ea93db7505e84bf09b8c3cae",
+   "to": "assets/formal/terrain-v2/F01/night/base-cleared.png"
+  },
+  {
+   "id": "F01-night-permanent-outer",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F01/night/permanent-outer.png",
+   "sha256": "0621ab92aa4c6658d4be38de0d26e14cb099bec11d23385a02da3517c545743d",
+   "source_svg_sha256": "29b999b8b6ad0b9f92ac9bd768a5478c64c08d29282b4a9f6a433d31b7c75a4c",
+   "to": "assets/formal/terrain-v2/F01/night/permanent-outer.png"
+  },
+  {
+   "id": "F01-night-permanent-inner",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F01/night/permanent-inner.png",
+   "sha256": "5fe0b365c14a8ee9cd2e6a03ab786551dd8a28229383d02df363d2c89db52cf2",
+   "source_svg_sha256": "71c1dd7aa8c6ce9ee6cb0b0eb1aa7c34c1636b99ee9cb0322e082b532ab2796b",
+   "to": "assets/formal/terrain-v2/F01/night/permanent-inner.png"
+  },
+  {
+   "id": "F01-night-F01-E1",
+   "role": "removable-obstacle",
+   "owner": "F01-E1",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F01/night/F01-E1.png",
+   "sha256": "3aec68adb542e0ea071419de5500f53af89997c68212024768f6fcc2cc76b0c9",
+   "source_svg_sha256": "42a3767a2f6234a9547e749bd7159b45c5df5de0a7c91528db2b0c4352b7e5f0",
+   "to": "assets/formal/terrain-v2/F01/night/F01-E1.png"
+  },
+  {
+   "id": "F01-night-F01-E2",
+   "role": "removable-obstacle",
+   "owner": "F01-E2",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F01/night/F01-E2.png",
+   "sha256": "31f4dd2961d0e2e40c58688d2d99c46d58749825ea98f089e60b2ac80d228d5c",
+   "source_svg_sha256": "bbc85db0cfc40bf98ccc12b520d1920ad906a339702834898b47c644edb905cc",
+   "to": "assets/formal/terrain-v2/F01/night/F01-E2.png"
+  },
+  {
+   "id": "F02-day-base-cleared",
+   "role": "base",
+   "owner": null,
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F02/day/base-cleared.png",
+   "sha256": "7ef4378e1d97118e955520c56cc73da443f254a9ca4d513d29208dab2742b7a1",
+   "source_svg_sha256": "f381960dd126ea992a9961d2efa72719abfc416e796667834207589bb48b32af",
+   "to": "assets/formal/terrain-v2/F02/day/base-cleared.png"
+  },
+  {
+   "id": "F02-day-permanent-outer",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F02/day/permanent-outer.png",
+   "sha256": "18fd9193bae88bd453cb371f394dc2bc890b27405b0532660631923223df0a2c",
+   "source_svg_sha256": "86247feedba3c89bbf5958a71fecffc98044a77f40bfd883571a7e0dfe7b310a",
+   "to": "assets/formal/terrain-v2/F02/day/permanent-outer.png"
+  },
+  {
+   "id": "F02-day-permanent-inner",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F02/day/permanent-inner.png",
+   "sha256": "75b0f5e587da3bb8174a0a92560ba0e7153cfefc1351d28638eb2af9d607a947",
+   "source_svg_sha256": "a4cac37ab1444362f9e2943c2343e43b1402c4b9125d023a6da33c3983be0a91",
+   "to": "assets/formal/terrain-v2/F02/day/permanent-inner.png"
+  },
+  {
+   "id": "F02-day-F02-E1",
+   "role": "removable-obstacle",
+   "owner": "F02-E1",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F02/day/F02-E1.png",
+   "sha256": "3efa9cafabb24fc6508dd21151301ee465b2c7e10e1ba03d2621984035048d60",
+   "source_svg_sha256": "ea39a8189bf505aec55d0827c21a620e68e0c375fcb105954b3e940ea832986e",
+   "to": "assets/formal/terrain-v2/F02/day/F02-E1.png"
+  },
+  {
+   "id": "F02-day-F02-E2",
+   "role": "removable-obstacle",
+   "owner": "F02-E2",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F02/day/F02-E2.png",
+   "sha256": "8b58c91d3532e36b77a5b4b04492ac2fb7ba97549942a0ab2ba76ac000aa9f01",
+   "source_svg_sha256": "3348928ef70a3ea7c067c5d6e32bcea7dfd9a5b1a94131d9964dacc91f8eb57d",
+   "to": "assets/formal/terrain-v2/F02/day/F02-E2.png"
+  },
+  {
+   "id": "F02-day-F02-E3",
+   "role": "removable-obstacle",
+   "owner": "F02-E3",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F02/day/F02-E3.png",
+   "sha256": "0afeef16a07c5f4f561b084c2154b32c4f43a4160134ed1c005b5396dc330209",
+   "source_svg_sha256": "96511f90559a3fe775b2a6d849ab1e3669ea1dc4ce80eb12c14a08bc3d26db10",
+   "to": "assets/formal/terrain-v2/F02/day/F02-E3.png"
+  },
+  {
+   "id": "F02-night-base-cleared",
+   "role": "base",
+   "owner": null,
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F02/night/base-cleared.png",
+   "sha256": "a90c13805a5083ac97df50fb98c628c14a50ac702a3b253a0fd56e98f8181e27",
+   "source_svg_sha256": "bc491aeac01cee492f813c1f1c51dad457c739646cca09f0f257b897db54d272",
+   "to": "assets/formal/terrain-v2/F02/night/base-cleared.png"
+  },
+  {
+   "id": "F02-night-permanent-outer",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F02/night/permanent-outer.png",
+   "sha256": "183558531d9debf965ce49f1007e458eb8d7959e30b637a1a934b9986ed37e27",
+   "source_svg_sha256": "8cd526705c7a5ec565426e59c8c36af614d64285656ee5678b0335ab7f613db6",
+   "to": "assets/formal/terrain-v2/F02/night/permanent-outer.png"
+  },
+  {
+   "id": "F02-night-permanent-inner",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F02/night/permanent-inner.png",
+   "sha256": "b73d56a11bd239a32c1bc6f82723b341db92fa7dab819173b58430f800bfe4a2",
+   "source_svg_sha256": "719829cea14168bef4a2938b06dc80f6cdccd639a7a188cd84ce82cd652aa79f",
+   "to": "assets/formal/terrain-v2/F02/night/permanent-inner.png"
+  },
+  {
+   "id": "F02-night-F02-E1",
+   "role": "removable-obstacle",
+   "owner": "F02-E1",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F02/night/F02-E1.png",
+   "sha256": "f6eecc26c0e95f0f9e2de85b58073ed6fa20bcef64a9d32296281233d6fe7f91",
+   "source_svg_sha256": "dc64971d952049f34667385bd2ad3c3e3584c22926ee7ce45e9bbce4e9de8589",
+   "to": "assets/formal/terrain-v2/F02/night/F02-E1.png"
+  },
+  {
+   "id": "F02-night-F02-E2",
+   "role": "removable-obstacle",
+   "owner": "F02-E2",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F02/night/F02-E2.png",
+   "sha256": "386bb9671d2e2ca72e8497db80554f152b3cddf42cd663e1d6ac66db21977bb4",
+   "source_svg_sha256": "d0ae587dbaafb900deaff6820a7aee075cbd7cbb66f707122fc53512e2755692",
+   "to": "assets/formal/terrain-v2/F02/night/F02-E2.png"
+  },
+  {
+   "id": "F02-night-F02-E3",
+   "role": "removable-obstacle",
+   "owner": "F02-E3",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F02/night/F02-E3.png",
+   "sha256": "d62fb614e97a23e4411197ccba9348fb92a22065aba1facb66e0f81719e65f82",
+   "source_svg_sha256": "e6fe8cd9867d50611169bec425fcdf41d3f35db0c08ed67ad6933feeaeba7682",
+   "to": "assets/formal/terrain-v2/F02/night/F02-E3.png"
+  },
+  {
+   "id": "F03-day-base-cleared",
+   "role": "base",
+   "owner": null,
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F03/day/base-cleared.png",
+   "sha256": "0d847a14c7b3791a36283d4ede7da8558f0a4746793ea0f2f533379de4fa0efe",
+   "source_svg_sha256": "37a68d2be6d1e361645fa221a170229223a109d279c15b8e8f5511aba2b75e9b",
+   "to": "assets/formal/terrain-v2/F03/day/base-cleared.png"
+  },
+  {
+   "id": "F03-day-permanent-outer",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F03/day/permanent-outer.png",
+   "sha256": "5ec9bc6efeea4dae54da5f8148c3b9fe4bb530c9c4c64c36dfa3bb4c037afdb0",
+   "source_svg_sha256": "4d3b860602ec3f6593db069841f57a43455b7dcb61441537d0fbe4a5db5139e9",
+   "to": "assets/formal/terrain-v2/F03/day/permanent-outer.png"
+  },
+  {
+   "id": "F03-day-permanent-inner",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F03/day/permanent-inner.png",
+   "sha256": "5c5fe68cfbce3d68fdba10cede4878fa39cf291ea8543355281b2fbb7bd30ff4",
+   "source_svg_sha256": "32a1e9f5271e3da01d50bda0a56d469b7c871e5adde2ef21fdfc072c65704cb2",
+   "to": "assets/formal/terrain-v2/F03/day/permanent-inner.png"
+  },
+  {
+   "id": "F03-day-F03-E1",
+   "role": "removable-obstacle",
+   "owner": "F03-E1",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F03/day/F03-E1.png",
+   "sha256": "b955610d4d3af929592ecfcd99f56083ca2287372c0b62214f89290678c2bbdc",
+   "source_svg_sha256": "b7ad031bf78b31acc70f0046e97791af361a1ab90c33a27ff85d3e85fa040a5f",
+   "to": "assets/formal/terrain-v2/F03/day/F03-E1.png"
+  },
+  {
+   "id": "F03-day-F03-E2",
+   "role": "removable-obstacle",
+   "owner": "F03-E2",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F03/day/F03-E2.png",
+   "sha256": "50f84f254e203697d0677d51ef3326e77116ed32e597b6fdc1acccf25a3b25d3",
+   "source_svg_sha256": "a85b67414569cfcff53791393a8e60448a6c34987fcef81bbc4b693db5408b5d",
+   "to": "assets/formal/terrain-v2/F03/day/F03-E2.png"
+  },
+  {
+   "id": "F03-day-F03-E3",
+   "role": "removable-obstacle",
+   "owner": "F03-E3",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F03/day/F03-E3.png",
+   "sha256": "c1ac29f9334b213fb78870962d415ea056d6dce487a16aa6ec58565501b51369",
+   "source_svg_sha256": "d3f27fed92cca0861f0dc8a9337b7e0dae34cd123b0ae3fd68577bfb4196fdb5",
+   "to": "assets/formal/terrain-v2/F03/day/F03-E3.png"
+  },
+  {
+   "id": "F03-night-base-cleared",
+   "role": "base",
+   "owner": null,
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F03/night/base-cleared.png",
+   "sha256": "1d8802ace552d4a22dc59c8471e59401348fca333a4ce153ae1caeff1e178786",
+   "source_svg_sha256": "18ae5058ec21c2ff19433f83d9997be8fee1a7d931934a88406d2105ddff60a6",
+   "to": "assets/formal/terrain-v2/F03/night/base-cleared.png"
+  },
+  {
+   "id": "F03-night-permanent-outer",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F03/night/permanent-outer.png",
+   "sha256": "94e82b9d8ead83e742220405bb642ba55007c1914a198e5dc23626425f4e7c60",
+   "source_svg_sha256": "7ece27890be98cdb2e180c78f2b4058fd48f30a654783a3fbb79727ee1d632ca",
+   "to": "assets/formal/terrain-v2/F03/night/permanent-outer.png"
+  },
+  {
+   "id": "F03-night-permanent-inner",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F03/night/permanent-inner.png",
+   "sha256": "3fbcd8aefd2f5ee9801c5a1016aa786219de0a8f48232f255a30e8cf355a86fc",
+   "source_svg_sha256": "e5036993c21df932487af78494cc05bd1dd4ae7660e6e4c573461b459a17c5ae",
+   "to": "assets/formal/terrain-v2/F03/night/permanent-inner.png"
+  },
+  {
+   "id": "F03-night-F03-E1",
+   "role": "removable-obstacle",
+   "owner": "F03-E1",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F03/night/F03-E1.png",
+   "sha256": "b293a6e9312a995962cd8256998ad433037d5988852607cbdad9b2bbf5ad224d",
+   "source_svg_sha256": "c4c618a5e5a81c115ffefbc5623fdc20aed73ba32e38a02f4990ab3ea74d5d1e",
+   "to": "assets/formal/terrain-v2/F03/night/F03-E1.png"
+  },
+  {
+   "id": "F03-night-F03-E2",
+   "role": "removable-obstacle",
+   "owner": "F03-E2",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F03/night/F03-E2.png",
+   "sha256": "425172ecc382fc824ae1aea0173934f16a485892e866a502eb9bad2d16a41b23",
+   "source_svg_sha256": "c37525328f0951735625ee41b0baed47f264f0232bf8eb4795923531f6892b69",
+   "to": "assets/formal/terrain-v2/F03/night/F03-E2.png"
+  },
+  {
+   "id": "F03-night-F03-E3",
+   "role": "removable-obstacle",
+   "owner": "F03-E3",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F03/night/F03-E3.png",
+   "sha256": "efbe75c1998ed5e90482532fca9327ff55f44cfc15496c7fa28796fd26241fed",
+   "source_svg_sha256": "ed33ca6a6966da171bbbb19fc148e38670debaff82574404f0fc1b6b7b185d5b",
+   "to": "assets/formal/terrain-v2/F03/night/F03-E3.png"
+  },
+  {
+   "id": "F04-day-base-cleared",
+   "role": "base",
+   "owner": null,
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F04/day/base-cleared.png",
+   "sha256": "c6030a07205334882b50b7524fe2224cee0f8996b18cc14b4e7f0ed2bb72117e",
+   "source_svg_sha256": "4fb122061bd0f66c7a6bfd962dc89d14e5defbce214cebd003fa226e6834e396",
+   "to": "assets/formal/terrain-v2/F04/day/base-cleared.png"
+  },
+  {
+   "id": "F04-day-permanent-outer",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F04/day/permanent-outer.png",
+   "sha256": "0f1223e0f5054a7cc88f124eb7cdeb92d4a503ee796dc485acb7332845eb0cdd",
+   "source_svg_sha256": "f04b5c57d41a61c0c14b642be96ef5254782194e08a3962d03eb5fdc0b1c827b",
+   "to": "assets/formal/terrain-v2/F04/day/permanent-outer.png"
+  },
+  {
+   "id": "F04-day-permanent-inner",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F04/day/permanent-inner.png",
+   "sha256": "a9853032bba504713345ea37d684eb8d53fc641a7df313576c0c7d9735a9643e",
+   "source_svg_sha256": "cabea2d38a14bebe808365ca237334c0c8eeeb31253961d5dcc20b91a576a6a8",
+   "to": "assets/formal/terrain-v2/F04/day/permanent-inner.png"
+  },
+  {
+   "id": "F04-day-F04-E1",
+   "role": "removable-obstacle",
+   "owner": "F04-E1",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F04/day/F04-E1.png",
+   "sha256": "d314925b1780ac58e0061f2d6bf562a26a1fd2ee910e40eb5806877c14db4c5b",
+   "source_svg_sha256": "c18dcc8e1e8cb902de4c51187d47dcbf8bae542ca37c357ebd2058a6fa2871eb",
+   "to": "assets/formal/terrain-v2/F04/day/F04-E1.png"
+  },
+  {
+   "id": "F04-day-F04-E2",
+   "role": "removable-obstacle",
+   "owner": "F04-E2",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F04/day/F04-E2.png",
+   "sha256": "de5500536cb91ecf5067d6b173334ceb813b4f3a40caa076db417fbbd5b8d887",
+   "source_svg_sha256": "a55ff00fa4220c06ea489bdaee0e12d755ad0eaa89489a8859a33c9dac9adbd0",
+   "to": "assets/formal/terrain-v2/F04/day/F04-E2.png"
+  },
+  {
+   "id": "F04-day-F04-E3",
+   "role": "removable-obstacle",
+   "owner": "F04-E3",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F04/day/F04-E3.png",
+   "sha256": "d957dcfb577d886ab49dfa4338bfd647ca5255fd8fe332cfd7bf757b7e96c9d2",
+   "source_svg_sha256": "861721db73d8a69bce007478017c4495b9b15b5336706d17ea254999b723987b",
+   "to": "assets/formal/terrain-v2/F04/day/F04-E3.png"
+  },
+  {
+   "id": "F04-night-base-cleared",
+   "role": "base",
+   "owner": null,
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F04/night/base-cleared.png",
+   "sha256": "a7843793770978176f748570b83cf2bc893cd7dd4fc53c743e9f7f68477c2a63",
+   "source_svg_sha256": "059f88ab815370d5828a74c28ebb09d4ad1dc90d7961c4447f5cdb10039a4356",
+   "to": "assets/formal/terrain-v2/F04/night/base-cleared.png"
+  },
+  {
+   "id": "F04-night-permanent-outer",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F04/night/permanent-outer.png",
+   "sha256": "9485d1dc1643f7c1047b520b600b9ab6e3171f10252e18bf434e4cef5f72ac82",
+   "source_svg_sha256": "d1e0bcd90b23d75c781e678134b22054765ce9dc594e842150d7754377882a02",
+   "to": "assets/formal/terrain-v2/F04/night/permanent-outer.png"
+  },
+  {
+   "id": "F04-night-permanent-inner",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F04/night/permanent-inner.png",
+   "sha256": "8f9db19743dd62b5d6219510dd7bc805171f55d350c21e3698872a2f3eaed646",
+   "source_svg_sha256": "a4846de51cfae50a43acd745b11b1c634de738f8e0c0409ab7a367ee44b00992",
+   "to": "assets/formal/terrain-v2/F04/night/permanent-inner.png"
+  },
+  {
+   "id": "F04-night-F04-E1",
+   "role": "removable-obstacle",
+   "owner": "F04-E1",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F04/night/F04-E1.png",
+   "sha256": "915b8aeba82c9b83c7f04f700e5f140a1f776fedf037e948711007181be8454c",
+   "source_svg_sha256": "e766a927868faf392fd672f5898d2d7ba79728151a74c5aaaefe9664e5be181f",
+   "to": "assets/formal/terrain-v2/F04/night/F04-E1.png"
+  },
+  {
+   "id": "F04-night-F04-E2",
+   "role": "removable-obstacle",
+   "owner": "F04-E2",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F04/night/F04-E2.png",
+   "sha256": "7d9bcd3c78e5a57765533cfbb5f7176751487ce5b8d76edc3f1f5d4be61f84ea",
+   "source_svg_sha256": "aca0a062198cf914a02271844965d440ee964a84842b783a72d1a13d44d4cd0f",
+   "to": "assets/formal/terrain-v2/F04/night/F04-E2.png"
+  },
+  {
+   "id": "F04-night-F04-E3",
+   "role": "removable-obstacle",
+   "owner": "F04-E3",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F04/night/F04-E3.png",
+   "sha256": "06056d154f40ee0447895cb3563f6a85c11abd94fe64ddf210b9d850840fdf2e",
+   "source_svg_sha256": "2cfc1e496ecf1c0b7249aa9e228d15313915c4c44927672f8077b21a593ab52c",
+   "to": "assets/formal/terrain-v2/F04/night/F04-E3.png"
+  },
+  {
+   "id": "F05-day-base-cleared",
+   "role": "base",
+   "owner": null,
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F05/day/base-cleared.png",
+   "sha256": "1f0da87c231b539b0410051fd747872697a6a8cb059188f5195bdcb66e7c1327",
+   "source_svg_sha256": "3372ba9bbff9c8063b9566a2d518e2cae8d4edabd4163e0736a0d30da4a8bc2c",
+   "to": "assets/formal/terrain-v2/F05/day/base-cleared.png"
+  },
+  {
+   "id": "F05-day-permanent-outer",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F05/day/permanent-outer.png",
+   "sha256": "21582e81b89ff6f2696a850e42c15bb5f23f23076a8c635c17fd89f2c2e148e6",
+   "source_svg_sha256": "b9304abadb23c4e999b394fee4f7cdcdd07aa04d4342d8b08a70c2ee8b309562",
+   "to": "assets/formal/terrain-v2/F05/day/permanent-outer.png"
+  },
+  {
+   "id": "F05-day-permanent-inner",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F05/day/permanent-inner.png",
+   "sha256": "b86741b4daa818c2d261722d3b8d5371ae4d061f94182a91325fb92de0a2f289",
+   "source_svg_sha256": "7e0aaa2e0c4393326d83f25377d887ea5b85411754c521ebdd2908254ec50aba",
+   "to": "assets/formal/terrain-v2/F05/day/permanent-inner.png"
+  },
+  {
+   "id": "F05-day-F05-E1",
+   "role": "removable-obstacle",
+   "owner": "F05-E1",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F05/day/F05-E1.png",
+   "sha256": "7058156a06638b0da6389adb57856e8445ec1d56d5b8b27c8dab5c4e78ae149e",
+   "source_svg_sha256": "4707c338263d27ab1f42be9b968644fba5a392eeba367ee0491ed029c8c1e114",
+   "to": "assets/formal/terrain-v2/F05/day/F05-E1.png"
+  },
+  {
+   "id": "F05-day-F05-E2",
+   "role": "removable-obstacle",
+   "owner": "F05-E2",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F05/day/F05-E2.png",
+   "sha256": "add9ef626ce5b8db1ced67550c2fc3baab0dfdec3c8d1fbd2d40350fe7098f96",
+   "source_svg_sha256": "f31f9c809e95638eb98e1b6a8d7f714a0d891d9594785609be82a6267f2af09f",
+   "to": "assets/formal/terrain-v2/F05/day/F05-E2.png"
+  },
+  {
+   "id": "F05-day-F05-E3",
+   "role": "removable-obstacle",
+   "owner": "F05-E3",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F05/day/F05-E3.png",
+   "sha256": "69a5b5972e62547b9fb2957104201001c6f3cebb59f83ce226f36508e80aad72",
+   "source_svg_sha256": "65cf662bd9319e9aaad52cf688f661deb16701e2c4cc44dfae99a08559de6a2c",
+   "to": "assets/formal/terrain-v2/F05/day/F05-E3.png"
+  },
+  {
+   "id": "F05-night-base-cleared",
+   "role": "base",
+   "owner": null,
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F05/night/base-cleared.png",
+   "sha256": "7553a5c97e22e1278c5092233912636e0397734f677843dfb33ed217c02c51c8",
+   "source_svg_sha256": "66922d295652fa93395e9ec63aa554b1eb60195dcbe49c987253f4b484e35fef",
+   "to": "assets/formal/terrain-v2/F05/night/base-cleared.png"
+  },
+  {
+   "id": "F05-night-permanent-outer",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F05/night/permanent-outer.png",
+   "sha256": "ae8ffbd89d896a84349896ca0463543d67943e67d25d8272c39fb906abb799e4",
+   "source_svg_sha256": "086a267b691a85cd169e2e264a1bbcf0cdf1c987377c2af1c177a7a46fdad656",
+   "to": "assets/formal/terrain-v2/F05/night/permanent-outer.png"
+  },
+  {
+   "id": "F05-night-permanent-inner",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F05/night/permanent-inner.png",
+   "sha256": "4c609e439defc446607f71c6f10f2078772751e72821c0a2a1a61f3f164e19a6",
+   "source_svg_sha256": "e0e6dcd5e29b44efa90350717927904dc882cc5a62d4451a769971cd01d9afcc",
+   "to": "assets/formal/terrain-v2/F05/night/permanent-inner.png"
+  },
+  {
+   "id": "F05-night-F05-E1",
+   "role": "removable-obstacle",
+   "owner": "F05-E1",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F05/night/F05-E1.png",
+   "sha256": "e59eba6a9e30163978ae1ce2509582addfc644169cf51cfb9e685ed2e14862eb",
+   "source_svg_sha256": "dfea129c799c78b7dbf78364a838c8064cecb3b55886903e6bc13c3a4c083f95",
+   "to": "assets/formal/terrain-v2/F05/night/F05-E1.png"
+  },
+  {
+   "id": "F05-night-F05-E2",
+   "role": "removable-obstacle",
+   "owner": "F05-E2",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F05/night/F05-E2.png",
+   "sha256": "59d0348d4dbcb72f9705fae08a4f93e1fde92b3b8f9935d4f50fd6c6a9f95c71",
+   "source_svg_sha256": "46203cc5d3e1dcf6fcfef7e09c00b7a551194f00193059ad13fca99aa47ca759",
+   "to": "assets/formal/terrain-v2/F05/night/F05-E2.png"
+  },
+  {
+   "id": "F05-night-F05-E3",
+   "role": "removable-obstacle",
+   "owner": "F05-E3",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F05/night/F05-E3.png",
+   "sha256": "561658aa89905caaf3214fe48fb50cf2de519f7cbcb356363d7d353ed0a25161",
+   "source_svg_sha256": "8cd5e33607e545a7c0970a71269bd72da453ed6432c994fa8a90a43eb0b0b680",
+   "to": "assets/formal/terrain-v2/F05/night/F05-E3.png"
+  },
+  {
+   "id": "F06-day-base-cleared",
+   "role": "base",
+   "owner": null,
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F06/day/base-cleared.png",
+   "sha256": "394572946750d2ad27e4e704100c20fced2501f1724472ab642efc7f720b5629",
+   "source_svg_sha256": "503008d9838f200d53e532e093808fc10172773aaa27f5c8c5ee9f6e6c66125c",
+   "to": "assets/formal/terrain-v2/F06/day/base-cleared.png"
+  },
+  {
+   "id": "F06-day-permanent-outer",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F06/day/permanent-outer.png",
+   "sha256": "8358d578bae8cc20765afed04a7378f605dea40aab13b91ae607bc27f241a708",
+   "source_svg_sha256": "1591faf5c9860ba73def02916e0700f31730a4be0b6471ec215d423ca4b4732a",
+   "to": "assets/formal/terrain-v2/F06/day/permanent-outer.png"
+  },
+  {
+   "id": "F06-day-permanent-inner",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F06/day/permanent-inner.png",
+   "sha256": "25b3d74f893ede2da36010739a8478b0f6595bb651be720b23e4da5439325ec3",
+   "source_svg_sha256": "e23b397148cbdbbb52a4360d339f9a803419bdd88b2316aa7bb186dc58be7380",
+   "to": "assets/formal/terrain-v2/F06/day/permanent-inner.png"
+  },
+  {
+   "id": "F06-day-F06-E1",
+   "role": "removable-obstacle",
+   "owner": "F06-E1",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F06/day/F06-E1.png",
+   "sha256": "4a31172ed7eb6a7e456ea45900bc9a3ddc6b8fb689b65e80f858e611fdb81193",
+   "source_svg_sha256": "1a88f4b262850446ee4244f7daf41fa535ab49726aafa1a10f6d95d13a3992eb",
+   "to": "assets/formal/terrain-v2/F06/day/F06-E1.png"
+  },
+  {
+   "id": "F06-day-F06-E2",
+   "role": "removable-obstacle",
+   "owner": "F06-E2",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F06/day/F06-E2.png",
+   "sha256": "1143f268a4424d83271f851f399755786dcd8b750a21607d14e2fe38bb404287",
+   "source_svg_sha256": "c531d7112b77cfb67a7d0be9216c7bf7ed81e6ebd903cdb26522e4ca4b2a2f0d",
+   "to": "assets/formal/terrain-v2/F06/day/F06-E2.png"
+  },
+  {
+   "id": "F06-day-F06-E3",
+   "role": "removable-obstacle",
+   "owner": "F06-E3",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F06/day/F06-E3.png",
+   "sha256": "1071d80405215fa0f04487e49ff3f09b85cce37777a895ecd4eaaf3b8446da99",
+   "source_svg_sha256": "f9d4a086d65ca443184150ce6407537e5bb17bcedd97771ae6268cc3fe61d20b",
+   "to": "assets/formal/terrain-v2/F06/day/F06-E3.png"
+  },
+  {
+   "id": "F06-night-base-cleared",
+   "role": "base",
+   "owner": null,
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F06/night/base-cleared.png",
+   "sha256": "273c513fcb4ab712eec003831a18b478979cc4e8a3c11d9c47de980672e4a322",
+   "source_svg_sha256": "147cdd1955b0a193121fc78b10a395b941ebf21c3fa087ee249d631c28f1c1b1",
+   "to": "assets/formal/terrain-v2/F06/night/base-cleared.png"
+  },
+  {
+   "id": "F06-night-permanent-outer",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F06/night/permanent-outer.png",
+   "sha256": "5d1111395f26a941fa7c4ed80e0dae60d867a6e4ac5e3f609fe0fbbd795d927c",
+   "source_svg_sha256": "b9e862cb70dd6b98af58bdda94dadb6e154f6fb834a6a464004bebd31a7b5c81",
+   "to": "assets/formal/terrain-v2/F06/night/permanent-outer.png"
+  },
+  {
+   "id": "F06-night-permanent-inner",
+   "role": "permanent",
+   "owner": "permanent",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F06/night/permanent-inner.png",
+   "sha256": "3a68c334ec530255faa68b683fa5905ded160eb80505526bdc48a73f8109952d",
+   "source_svg_sha256": "2dbb7962342515091dc8710bed31bee4bbf40e592019850811915821b46d5d8c",
+   "to": "assets/formal/terrain-v2/F06/night/permanent-inner.png"
+  },
+  {
+   "id": "F06-night-F06-E1",
+   "role": "removable-obstacle",
+   "owner": "F06-E1",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F06/night/F06-E1.png",
+   "sha256": "2f18b336cfdf521c3a34a211953a3934f7db278328dcb4c3f0d738b2e6ad7a03",
+   "source_svg_sha256": "6b8c24898e0fc1fa0d9f50283096c83971c9e639f7bc98e6914afc9d76a128d2",
+   "to": "assets/formal/terrain-v2/F06/night/F06-E1.png"
+  },
+  {
+   "id": "F06-night-F06-E2",
+   "role": "removable-obstacle",
+   "owner": "F06-E2",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F06/night/F06-E2.png",
+   "sha256": "153fbb2125debdad6b5986a3a8380d71e5cec425bbca73c6ad73a412a622ca12",
+   "source_svg_sha256": "83cbbda45379a64dee7f07a8f64ea4c9d1e02fabb960128d6b45feec57ad4d43",
+   "to": "assets/formal/terrain-v2/F06/night/F06-E2.png"
+  },
+  {
+   "id": "F06-night-F06-E3",
+   "role": "removable-obstacle",
+   "owner": "F06-E3",
+   "from": "research/2026-10-30-ui-design-pack/terrain-production-v2/F06/night/F06-E3.png",
+   "sha256": "488e5c15f011a5a968b3401dfcd730af0fa13e21d0549301097f9f6ca866f17f",
+   "source_svg_sha256": "31a8f0880460076030d5ff0c683e638d4bf2c239d237425ae23cbf47cff104d9",
+   "to": "assets/formal/terrain-v2/F06/night/F06-E3.png"
+  }
+ ]
+}

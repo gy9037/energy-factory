@@ -1,0 +1,11 @@
+UI-IMPL-R3 R9c done — review (not self-accepted; A3 final acceptance must re-lock this SHA; terrain v3 / G1 NOT user-approved), 2026-11-03
+executor: Claude Code / Opus 5.5 (claude-opus-5-5), session 2812aedc-9ccc-4bb4-a441-8e55258208a6
+branch feature/ui-design-pack-r9; product SHA a816c9b9d5541b61323c1d8a8cf785f5a42b7b8e (3627bd73 -> a816c9b9); no push / PR / merge
+done (R9d3): R9c-01 tool bar 52 / order / sizes; R9c-02 建造 layered icon + active style; R9c-03 top bar x188; R9c-04 flat right column, design card rects, fixed footer; R9c-05 radii / colours / weights / dark-gold disabled primary; R9c-06 '外围为永久地貌' note; R9c-07 A-05 copy + strip bound to the real tutorial entry (no GUIDE promise); R9c-08 build column 230/260, 63 px cards, no ruler, risk box kept inside params; R9c-09 exact heat sentences (no 'H'), ✓ above preview/frame; R9c-10 REG-LIST captions + card style / grid (1280 rows y214/444, 1920 y222/566)
+not fixed: R9c-11 terrain differences -> v3.1 / design
+needs-design / needs-PM: 125/150 geometry; B-CAMERA-FIT; gradients as midpoint fills; '(不可用)' labels; 设备详情… position; help H03 '100 H'; 1-2 px residuals (report 26.3)
+note: WIP commit 3627bd73 tracked 28 stray .uid files (9 under contract paths); untracked again in a816c9b9 — contracts 0 diff vs c9dfde6b at the final SHA
+import --check PASS (terrain-v3, v2, G1)
+suite-r3r9c: FINAL True, source_unchanged, head a816c9b9, 22 jobs 0 failures; targeted 21/22 0 failures, ft09_b04 3 pre-existing (unchanged)
+evidence: r9c/ 60 shots (A-01 / A-05 / A-02 / A-03 / REG-LIST x 1280/1920 x 100/125/150 x day/night), pages 1539/0, manifest r9c/screenshots.csv/.json (sha 0 mismatch, shell rects per shot)
+report: docs/verification/UI-IMPL-R3-S1.md section 26

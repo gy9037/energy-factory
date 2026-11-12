@@ -1,0 +1,9 @@
+UI-IMPL-R3 R3 done (executor: Claude Code / Opus 5.5, session 2812aedc-9ccc-4bb4-a441-8e55258208a6), 2026-11-01. Release-quality fixes; not self-accepted; task set to review. No push / merge. Economy / content / footprint / save unchanged (git diff 8dad8678..e00d3604 -- model save content = 0); session/observations changed with byte-identical catch-up results.
+final product SHA: e00d360488a1c007d38abb560484023aa26c8256
+performance: offline 1 h 7.4-8.1 s -> 2.27-2.30 s (meets <= 3 s); 8 h / 24 h(capped) 50.5-54.7 s -> 13.7-14.4 s (NOT <= 3 s); cold start 0.40-0.46 s; equivalence vs 5bcfdfdd 5/5 byte-identical; bound: Tick.step + world copy + progress ~0.25 ms per second => >= ~7 s CPU for 8 h; options in report §17.1
+C-03: needs decision (headroom shift cannot fit at 1280 under D7; reverted)
+C/RP: confirmations / repair button / sale confirmation now 金币 / 研究点 (layout draft quote text left, ~10 exact ft07ui assertions)
+other: settings chosen chip gold, completion card wrap, REG-LOCKED card action
+suite-r3r3 FINAL True, 22 jobs / 0 failures, head e00d3604; packaged walkthrough 47/0; migration ok; probe 23/0
+release: /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/release/2026-11-01_ui_r3_candidate_r3/ (ZIP sha256 5916595ab4a0a1439ad0493d25c64dfd0f850955a04ed856a8955c5978b1cc90)
+report: docs/verification/UI-IMPL-R3-S1.md §17

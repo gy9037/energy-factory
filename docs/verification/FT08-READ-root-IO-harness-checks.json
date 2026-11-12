@@ -1,0 +1,142 @@
+{
+  "status": "STATIC/SYNTHETIC PASS; runtime/root IO NOT RUN",
+  "utc": "2026-10-20T01:11:56.080320+00:00",
+  "session": "term_0facade5-de10-4e10-928c-00c1d2e35a05",
+  "model": "registered GPT-6.1-Sol xhigh; runtime tier not independently exposed",
+  "base_head": "0b1921a85deba17c02f8f53e73a6eea38743ddac",
+  "product_baseline": "88eb781128dbb8a40ae64426c79bc59883eee646",
+  "files": {
+    "tests/formal/read_io/canary.c": {
+      "bytes": 5721,
+      "sha256": "689ea93715bc1087749f731c7044cded293bf605c797aa0db591cf6ea38e6c91"
+    },
+    "tests/formal/read_io/driver.py": {
+      "bytes": 23584,
+      "sha256": "ab5b05eec3734a011123f798a15a2399876a470a77e2f7c52c8613b64b7f1510"
+    },
+    "tests/formal/read_io/markers.gd": {
+      "bytes": 1131,
+      "sha256": "9e5fc29d50154b1afd9b396179912e5d389e1186f1be5a94121dbf9fcad68491"
+    },
+    "tests/formal/read_io/observations_probe.gd": {
+      "bytes": 1235,
+      "sha256": "fef3f4653f4d68927ab7899977785f4d025bd24eb9f05831756b1ead1900864f"
+    },
+    "tests/formal/read_io/parser.py": {
+      "bytes": 11633,
+      "sha256": "152a1ed3230f0977dc457ca2559c7279bbf2c2429d17942bf827c510461d0911"
+    },
+    "tests/formal/read_io/runner.gd": {
+      "bytes": 8576,
+      "sha256": "76e4c563dba9cadd0c97ca9cdd07be0bfddf0efca232fe321e24744638aa6bd9"
+    },
+    "tests/formal/read_io/test_driver.py": {
+      "bytes": 2200,
+      "sha256": "56601706fe947e5a1a298b062f47a222cab2972cbe78a9e0e699c6ec83c2f8cf"
+    },
+    "tests/formal/read_io/test_parser.py": {
+      "bytes": 7471,
+      "sha256": "ebeb54ea03da7ab591a52d606df6459767168a699a99ab72162c71e60ab39ea2"
+    }
+  },
+  "checks": [
+    {
+      "kind": "synthetic-only",
+      "argv": [
+        "python3",
+        "-B",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/tests/formal/read_io/test_parser.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_boundary_not_clean_zero (__main__.ParserTests.test_boundary_not_clean_zero) ... ok\ntest_c_bound_resource_fd_lifetime (__main__.ParserTests.test_c_bound_resource_fd_lifetime) ... ok\ntest_c_unknown_truncated_and_write (__main__.ParserTests.test_c_unknown_truncated_and_write) ... ok\ntest_control_wrong_thread_or_failure_not_accepted (__main__.ParserTests.test_control_wrong_thread_or_failure_not_accepted) ... ok\ntest_cross_thread_fd_is_process_wide (__main__.ParserTests.test_cross_thread_fd_is_process_wide) ... ok\ntest_empty_never_zero (__main__.ParserTests.test_empty_never_zero) ... ok\ntest_every_control_required_at_both_ends (__main__.ParserTests.test_every_control_required_at_both_ends) ... ok\ntest_midnight_trace_resolution (__main__.ParserTests.test_midnight_trace_resolution) ... ok\ntest_missing_exit_overflow_and_bad_clocks (__main__.ParserTests.test_missing_exit_overflow_and_bad_clocks) ... ok\ntest_network_outside_canary_not_allowed (__main__.ParserTests.test_network_outside_canary_not_allowed) ... ok\ntest_provenance_requires_root_exact_single_pid (__main__.ParserTests.test_provenance_requires_root_exact_single_pid) ... ok\ntest_query_disk_and_network_are_failures (__main__.ParserTests.test_query_disk_and_network_are_failures) ... ok\ntest_synthetic_healthy_and_tid_not_pid (__main__.ParserTests.test_synthetic_healthy_and_tid_not_pid) ... ok\ntest_u_query_not_hidden_as_ui_work (__main__.ParserTests.test_u_query_not_hidden_as_ui_work) ... ok\ntest_unparsed_loss_and_foreign_owner (__main__.ParserTests.test_unparsed_loss_and_foreign_owner) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.068s\n\nOK\n"
+    },
+    {
+      "kind": "synthetic-only",
+      "argv": [
+        "python3",
+        "-B",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/tests/formal/read_io/test_driver.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_both_filters_and_bounded_timeout_required (__main__.TracerIdentityTests.test_both_filters_and_bounded_timeout_required) ... ok\ntest_duplicate_tracers_rejected (__main__.TracerIdentityTests.test_duplicate_tracers_rejected) ... ok\ntest_exact_sole_pid_root (__main__.TracerIdentityTests.test_exact_sole_pid_root) ... ok\ntest_nonroot_other_pid_or_extra_selector_rejected (__main__.TracerIdentityTests.test_nonroot_other_pid_or_extra_selector_rejected) ... ok\ntest_shell_or_sudo_wrapper_not_attach_proof (__main__.TracerIdentityTests.test_shell_or_sudo_wrapper_not_attach_proof) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+    },
+    {
+      "kind": "C-syntax-only; not loaded or executed",
+      "argv": [
+        "/usr/bin/clang",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsyntax-only",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/tests/formal/read_io/canary.c"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "kind": "Python AST; no tracing",
+      "files": [
+        "driver.py",
+        "parser.py",
+        "test_driver.py",
+        "test_parser.py"
+      ],
+      "exit": 0
+    },
+    {
+      "kind": "CLI help only",
+      "argv": [
+        "python3",
+        "-B",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-formal-f1/tests/formal/read_io/driver.py",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "usage: driver.py [-h] --run RUN [--source SOURCE]\n                 {prepare,check,launch,status,go,abort,analyze}\n\nNonroot operator harness. It never invokes sudo/fs_usage, changes privileges\nor signs code. prepare/check/launch/status/go/abort/analyze are explicit,\nseparate steps. launch is foreground; a human starts the printed exact sole-\nPID tracer in another terminal.\n\npositional arguments:\n  {prepare,check,launch,status,go,abort,analyze}\n\noptions:\n  -h, --help            show this help message and exit\n  --run RUN\n  --source SOURCE\n",
+      "stderr": ""
+    }
+  ],
+  "initial_synthetic_failures": [
+    {
+      "attempt": 1,
+      "tests": 15,
+      "failed": 1,
+      "name": "test_missing_exit_overflow_and_bad_clocks",
+      "actual": "NOT RUN",
+      "expected": "INCONCLUSIVE",
+      "cause": "fixture removed PC_POST exit, making required post control coverage unavailable",
+      "resolution": "use query exit for missing-exit case; control remains mandatory"
+    },
+    {
+      "attempt": 2,
+      "tests": 15,
+      "failed": 1,
+      "name": "test_missing_exit_overflow_and_bad_clocks",
+      "actual": "NOT RUN",
+      "expected": "INCONCLUSIVE",
+      "cause": "bad-clock fixture invalidated PC_PRE span, so control coverage correctly failed closed",
+      "resolution": "explicit per-fault expectations; bad clock destroying PC_PRE remains NOT RUN"
+    }
+  ],
+  "not_run": [
+    "Godot check-only",
+    "engine/runtime",
+    "native extension loading",
+    "positive controls",
+    "sudo",
+    "fs_usage/root trace",
+    "Q/U/C IO conclusion",
+    "V021",
+    "D3b",
+    "D4"
+  ],
+  "local_man": {
+    "path": "/usr/share/man/man1/fs_usage.1",
+    "sha256": "516b37f33b209156bb6ebffef63aa8f14c7c5b5c21535e09340ebb499dc8f97a"
+  },
+  "old_evidence_modified": false
+}

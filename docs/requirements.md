@@ -3,9 +3,11 @@
 Source: user project confirmation 2026-10-07 and run-recovery decisions of same date.
 Self-contained snapshot for this repository; not copied original game content.
 
-Current authorization update2026-10-07: DR-002 permits gated P0→P1→P2 continuous
-progress. P1/P2 issues/cards prepared, implementation waits for accepted/approved
-baseline; current-head user merge approval remains. P3/P4 not started. The initial
+Current authorization update2026-10-08: DR-005 permits existing P0–P4 scope with
+stacked development after predecessor local verification and independent review,
+as confirmed by the coordinator. Windows verification is deferred, not waived;
+current-head user approval and coordinator merge remain required for every PR.
+P3/P4 currently have documentation preparation only. The initial
 “only P0” wording below is retained as historical initial scope, not current permission.
 
 Product: independent energy-factory layout/idle game. Steam Windows/macOS first;

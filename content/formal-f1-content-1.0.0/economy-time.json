@@ -1,0 +1,122 @@
+{
+  "contract_version": "formal-f1-content-1.0.0",
+  "simulation_tick_s": 1,
+  "cycle_s": 1440,
+  "initial_cycle_offset_s": 360,
+  "seconds_per_operating_hour": 60,
+  "new_round_resets_clock": false,
+  "initial_coins_C": 2000,
+  "initial_research_RP": 0,
+  "offline_cap_initial_s": 28800,
+  "heat_threshold_H": "100",
+  "heat_extra_life_loss_s_s": "10",
+  "heat_cap_H": "1000",
+  "ambient_cooling_H_s": "0",
+  "phases": [
+    {
+      "start_hour": 0,
+      "end_hour": 6,
+      "name": "夜间",
+      "sun_factor": "0",
+      "demand_factor": {
+        "resident": ".75",
+        "commercial": ".20",
+        "industrial": ".90"
+      },
+      "price_C_E": {
+        "resident": ".035",
+        "commercial": ".040",
+        "industrial": ".025"
+      }
+    },
+    {
+      "start_hour": 6,
+      "end_hour": 9,
+      "name": "早高峰",
+      "sun_factor": ".40",
+      "demand_factor": {
+        "resident": "1.10",
+        "commercial": ".70",
+        "industrial": "1.00"
+      },
+      "price_C_E": {
+        "resident": ".050",
+        "commercial": ".060",
+        "industrial": ".035"
+      }
+    },
+    {
+      "start_hour": 9,
+      "end_hour": 12,
+      "name": "上午",
+      "sun_factor": ".90",
+      "demand_factor": {
+        "resident": ".90",
+        "commercial": "1.10",
+        "industrial": "1.00"
+      },
+      "price_C_E": {
+        "resident": ".040",
+        "commercial": ".075",
+        "industrial": ".035"
+      }
+    },
+    {
+      "start_hour": 12,
+      "end_hour": 15,
+      "name": "正午",
+      "sun_factor": "1.00",
+      "demand_factor": {
+        "resident": ".85",
+        "commercial": "1.00",
+        "industrial": "1.00"
+      },
+      "price_C_E": {
+        "resident": ".030",
+        "commercial": ".055",
+        "industrial": ".030"
+      }
+    },
+    {
+      "start_hour": 15,
+      "end_hour": 18,
+      "name": "下午",
+      "sun_factor": ".50",
+      "demand_factor": {
+        "resident": "1.10",
+        "commercial": "1.00",
+        "industrial": "1.00"
+      },
+      "price_C_E": {
+        "resident": ".055",
+        "commercial": ".080",
+        "industrial": ".040"
+      }
+    },
+    {
+      "start_hour": 18,
+      "end_hour": 24,
+      "name": "晚高峰",
+      "sun_factor": "0",
+      "demand_factor": {
+        "resident": "1.30",
+        "commercial": ".60",
+        "industrial": ".80"
+      },
+      "price_C_E": {
+        "resident": ".065",
+        "commercial": ".070",
+        "industrial": ".030"
+      }
+    }
+  ],
+  "initial_priority": "sale",
+  "storage_round_trip_efficiency": "1",
+  "refund_purchase_fraction": "0.10",
+  "first_aid_per_round": 1,
+  "levels": [
+    0,
+    1,
+    2
+  ]
+}

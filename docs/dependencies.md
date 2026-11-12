@@ -1,5 +1,7 @@
 # D001 tool and content provenance
 
+P1追加2026-10-08：复用同一Godot4.7.2标准编辑器/模板，无新工具下载或插件。p1_model/p1_main/p1.tscn及测试/中文UI为本任务原创，使用引擎控件和默认字体，无外部图像/音频。证据截图是运行捕获，不作为游戏资产。P0/P1各自user目录、模板和hash见对应verification。P1构建包仍忽略不提交。
+
 First introduced 2026-10-07 by OpenCode concertcalendar/gpt-6-astra.
 All tools/builds are ignored. No original research-game code/assets included.
 
@@ -10,6 +12,7 @@ All tools/builds are ignored. No original research-game code/assets included.
 |Godot license|https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/LICENSE.txt (MIT)|License and bundled third-party notices must accompany distribution|This PR is internal validation; final distribution notice/package review still required|
 |Python verification harness|Existing local Python3.13 stdlib|No added package dependencies|Runs GUI process, logs and snapshot assertions; no production Python dependency|
 |UI/logic/tests|Newly authored for this P0 task|Git commit identifies revision|Text/buttons/layout, no imported art/fonts/audio; engine default font subject to bundled engine notices|
+|Source Han Sans CN 2.005R (Regular, Medium)|Added 2026-11-09 (R9g14 batch 6). github.com/adobe-fonts/source-han-sans release 2.005R, commit 6c709ca7…, asset 19_SourceHanSansCN.zip (SHA256 3a769d1b…6236)|Regular e2bc8a2e…71a8e4; Medium a94e558a…432b01; LICENSE fcac737e…2bac5a2|SIL OFL 1.1; formal product default font (Regular) and 600 role (Medium); licence in licenses/SourceHanSans/; registry docs/formal-art/README.md. The formal product no longer uses the engine default font|
 
 Official release source: https://api.github.com/repos/godotengine/godot/releases/latest
 Fixed release: https://github.com/godotengine/godot/releases/tag/4.7.2-stable

@@ -1,0 +1,258 @@
+{
+  "contract_version": "formal-f1-content-1.0.1",
+  "nodes": [
+    {
+      "id": "T1-00",
+      "stage": 1,
+      "name": "基础供电",
+      "prerequisites": [],
+      "cost_RP": 0,
+      "unlock_buildings": [
+        "G1",
+        "C1",
+        "U1",
+        "R1",
+        "N1",
+        "N2",
+        "N3",
+        "N4"
+      ],
+      "unlock_fields": [
+        "F01"
+      ],
+      "effects": {
+        "initial": true
+      }
+    },
+    {
+      "id": "T1-01",
+      "stage": 1,
+      "name": "单座一级改良",
+      "prerequisites": [
+        "T1-00"
+      ],
+      "cost_RP": 120,
+      "unlock_buildings": [],
+      "unlock_fields": [],
+      "effects": {
+        "max_device_level": 1
+      }
+    },
+    {
+      "id": "T1-02",
+      "stage": 1,
+      "name": "基础网络改良",
+      "prerequisites": [
+        "T1-01"
+      ],
+      "cost_RP": 180,
+      "unlock_buildings": [],
+      "unlock_fields": [],
+      "effects": {
+        "network_factor": "1.10"
+      }
+    },
+    {
+      "id": "T2-00",
+      "stage": 2,
+      "name": "热管理与维护",
+      "prerequisites": [
+        "T1-02"
+      ],
+      "cost_RP": 360,
+      "unlock_buildings": [
+        "G4",
+        "C2",
+        "S1"
+      ],
+      "unlock_fields": [
+        "F02"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "T2-01",
+      "stage": 2,
+      "name": "自动正常维护",
+      "prerequisites": [
+        "T2-00"
+      ],
+      "cost_RP": 240,
+      "unlock_buildings": [],
+      "unlock_fields": [],
+      "effects": {
+        "auto_normal_maintenance_unlocked": true
+      }
+    },
+    {
+      "id": "T2-02",
+      "stage": 2,
+      "name": "散热工艺改良",
+      "prerequisites": [
+        "T2-00"
+      ],
+      "cost_RP": 480,
+      "unlock_buildings": [],
+      "unlock_fields": [],
+      "effects": {
+        "cooling_factor": "1.10"
+      }
+    },
+    {
+      "id": "T3-00",
+      "stage": 3,
+      "name": "时段与容量管理",
+      "prerequisites": [
+        "T2-00"
+      ],
+      "cost_RP": 1200,
+      "unlock_buildings": [
+        "G2",
+        "S2",
+        "U2",
+        "R2"
+      ],
+      "unlock_fields": [
+        "F03",
+        "F04"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "T3-01",
+      "stage": 3,
+      "name": "储能容量改良",
+      "prerequisites": [
+        "T3-00"
+      ],
+      "cost_RP": 1800,
+      "unlock_buildings": [],
+      "unlock_fields": [],
+      "effects": {
+        "storage_capacity_factor": "1.10"
+      }
+    },
+    {
+      "id": "T3-02",
+      "stage": 3,
+      "name": "离线保障十六小时",
+      "prerequisites": [
+        "T3-00"
+      ],
+      "cost_RP": 1200,
+      "unlock_buildings": [],
+      "unlock_fields": [],
+      "effects": {
+        "offline_cap_s": 57600
+      }
+    },
+    {
+      "id": "T4-00",
+      "stage": 4,
+      "name": "空间与专业设施",
+      "prerequisites": [
+        "T3-00"
+      ],
+      "cost_RP": 4800,
+      "unlock_buildings": [
+        "G3",
+        "C3",
+        "S3",
+        "U3",
+        "R3"
+      ],
+      "unlock_fields": [
+        "F05"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "T4-01",
+      "stage": 4,
+      "name": "单座二级改良",
+      "prerequisites": [
+        "T4-00"
+      ],
+      "cost_RP": 2400,
+      "unlock_buildings": [],
+      "unlock_fields": [],
+      "effects": {
+        "max_device_level": 2
+      }
+    },
+    {
+      "id": "T4-02",
+      "stage": 4,
+      "name": "科研转换改良",
+      "prerequisites": [
+        "T4-00"
+      ],
+      "cost_RP": 3600,
+      "unlock_buildings": [],
+      "unlock_fields": [],
+      "effects": {
+        "research_efficiency_factor": "1.10"
+      }
+    },
+    {
+      "id": "T5-00",
+      "stage": 5,
+      "name": "综合经营",
+      "prerequisites": [
+        "T4-00"
+      ],
+      "cost_RP": 18000,
+      "unlock_buildings": [
+        "G5",
+        "G6"
+      ],
+      "unlock_fields": [
+        "F06"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "T5-01",
+      "stage": 5,
+      "name": "电源转换改良",
+      "prerequisites": [
+        "T5-00"
+      ],
+      "cost_RP": 12000,
+      "unlock_buildings": [],
+      "unlock_fields": [],
+      "effects": {
+        "generator_power_factor": "1.10"
+      }
+    },
+    {
+      "id": "T5-02",
+      "stage": 5,
+      "name": "离线保障二十四小时",
+      "prerequisites": [
+        "T5-00"
+      ],
+      "cost_RP": 9000,
+      "unlock_buildings": [],
+      "unlock_fields": [],
+      "effects": {
+        "offline_cap_s": 86400
+      }
+    },
+    {
+      "id": "T5-03",
+      "stage": 5,
+      "name": "综合网络改良",
+      "prerequisites": [
+        "T5-00",
+        "T1-02"
+      ],
+      "cost_RP": 9000,
+      "unlock_buildings": [],
+      "unlock_fields": [],
+      "effects": {
+        "network_factor": "1.25"
+      }
+    }
+  ]
+}

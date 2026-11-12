@@ -1,0 +1,18 @@
+# UI-IMPL-R3-R9g-5-STARTUP — 执行交付 review
+
+- 状态：review；未独立验收、未Ready、未上线。
+- 执行者：Codex / GPT-6，唯一产品执行者；原终端term_566c9813-01ee-409c-8ac3-2c7a5a4106c4，精确服务session未暴露；无子代理，不代统筹。
+- 交付时间：2026-11-04T18:54:36.890978+08:00。原接受与逐步执行：/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/tasks/UI-IMPL-R3-R9g-5-CONTINUATION.md。
+- 固定源码/测试SHA：9d8a3f207a517508455dbe0f59599f87ea39e5ba。UI实现仍0ad4c1de9d3462ee2bd36e51d8dce9372a194519；相对8af91255e运行产品0diff。
+- 证据/报告提交：64a1452d548265b7f9aad941875b3220299f0f5f。本done单独提交，不循环自指。
+- 本轮修复：包probe在首次获焦点恢复尚未消费前发出建造的竞态；新增有界启动前置等待和恢复重放回归，保留全部原23项断言，不重试建造、不清resume_hint、不改产品恢复规则。
+- 根因证据：两次自然失败+确定性通知重放失败；修后30个冷启动180/0；完整重放26/0；去等待负对照8/2。原§33最初失败无trace，不能伪造其因果；根因和充分性待独立复核。
+- 完整suite：28物理/22逻辑任务，67004检查/0失败，FINAL true、source_unchanged=true。比旧67029少25仅为同一确认用例少5次Tab×每步5断言；去事件序号的唯一断言名称集合一致，test源码同字节；见suite-count-comparison.json。
+- 定向camera/A1/art/B04通过；新156页面+153地形=309图，review156+12+24=192唯一场景；另36图；R3 414/S4 528完整tag与旧集合一致，hash0差异。
+- 固定runtime 0mismatch；经济/content/占地/存档0契约diff。
+- 候选：/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/release/2026-11-04_ui_r9g5d_candidate/。git archive导出、smoke、1280/1920 probe各24/0、startup replay26/0、昼夜walk各49/0、demo smoke、codesign、7/7交付hash一致。未公证；walk含已披露合成输入/科研加速，不代真人首玩。
+- 原生鼠标补测：两次均unverified，工具拒绝窗口焦点/窗口不存在；未记成功点击。第二次固定PID也被拒绝，清理脚本运行时进程已不存在，未发信号；窗口消失根因未知，未找到同期对应崩溃报告，不据此证明无崩溃。
+- 报告：/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/UI-IMPL-R3-S1.md §34（1624行起）；证据入口：/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/r9g5d/review-handoff.md、startup-validation.json、review-192.csv、package-validation.json、native-firstclick/result.json、native-second/result.json。
+- 执行脚本已完成，pipeline-status.json=completed；不宣称仍有后台持续巡查。旧A3 watcher已退出，Orca定时巡查最近只有模型启动输出，独立A3未由本执行者实际派发；需统筹核源接力，不能把done视为已审完。
+- 未决/未验：COVER125/150用户范围决定；600合法Regular fallback保持；E8/r0/B04及G4修正的独立A3a/A3b/A3c/特殊矩阵、原生输入复验、PM初验/OpenCode终验、地貌/G1与当前SHA用户批准；Windows/英文/发布字体/性能/真人首玩/公证等发布门槛仍开。
+- 无push/PR/merge/发布，不自我验收；原§32/33、旧done/候选及失败证据均保留。

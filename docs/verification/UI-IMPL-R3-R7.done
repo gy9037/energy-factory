@@ -1,0 +1,12 @@
+UI-IMPL-R3 R7 done — art integration REVIEW CANDIDATE (not accepted, not Ready), 2026-11-02
+executor: Claude Code / Opus 5.5 (claude-opus-5-5), session 2812aedc-9ccc-4bb4-a441-8e55258208a6
+prereqs: design-g1-lower.done (G1-lower-v1, review) and design-terrain-production-v2.done (review, visualResult needs-fix, not user-approved) both present
+scope: G1-lower-v1 (56 assets, from R7a) + terrain-production-v2 (70 runtime layers + 12 derived thumbnails); logical 1x1 / 8x8 / hits / footprint / economy / content / save unchanged
+source: cd3868a8aa2c6a787c5adbf1f5b21b454b9a8866
+suite-r3r7b: FINAL True, source_unchanged, 22 jobs 0 failures (first run suite-r3r7 @500dae0b FINAL False: firstrun-shot fog-veil assertion + r3s4-shot timeout; fixed, kept in r7/logs)
+terrain job 841/0 (81 shots); pages 108 shots 3015/0; zh 569/0; targeted 0 failures except ft09_b04 3 pre-existing
+candidate: release/2026-11-02_ui_r3_candidate_r7 — EXPORT PASS, smoke 0, m1_package_probe 23/0, packaged walkthrough 49/0, migration ok
+ZIP 182,351,345 B sha256 6e9b1552f4f3139b03868e161d9aef6961060512bd5cbed4b75f697a5f1ee515
+open: user visual review (terrain needs-fix, G1 shape); G1 badge over lowered rotor (blocked); 1280@125/150 tower clip; terrain edge exposure (F01 1920@100 default, fit views); field-switch hitch 0.36-0.85 s and texture memory; image-generation output terms before release
+report: docs/verification/UI-IMPL-R3-S1.md section 22
+no push / PR / merge

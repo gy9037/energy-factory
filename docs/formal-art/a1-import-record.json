@@ -1,0 +1,2506 @@
+{
+ "purpose": "Art integration A1: v005 C1/S1/C3/G2/G3 in all four rotations x day/night (35 A1 combinations added to the 5 batch C r0/day ones) and 10 registered v005 menu SVGs",
+ "generator": "docs/formal-art/a1_import.py",
+ "decision": "decisions/2026-10-22-art-a1-a2-user-choice.md",
+ "dispatch": "tasks/ART-INTEGRATION-dispatch.md",
+ "source_root_relative_to_repo": "research",
+ "delivery": "art-delivery-20261022",
+ "delivery_status": "review",
+ "delivery_revision": "A1-fix 2026-10-22",
+ "manifest_sha256": "b56dc70b837f7ea28826c5fb11cab36d1c851943795a35fb6ebb5f590ce3573e",
+ "delivery_sha256sums_sha256": "774f756a79d95811feb19435f31c4e17f01ef0423b4929bd444c49e97494ea57",
+ "source_package": {
+  "dir": "research/RI-P5-formal-art-draft/2026-10-15-ft09-b03-redraw-v006-grassland/",
+  "zip": "research/RI-P5-formal-art-draft/deliveries/FT09-B03-redraw-v006-grassland.zip",
+  "zip_sha256": "257144f30584523f9fdce40f8c87bb65a8c4e8a3d02d720f693e9cf098612ecf",
+  "note": "inputs read from the unpacked research directory; per-file source SHA256 equal to v005-import-record.json / fields-import-record.json"
+ },
+ "rights": {
+  "origin": "project-original vector art: deterministic re-layout / night recolour of the approved v005 r0/day sources (FT09 B03 package); no original-game code or resources, no third-party bitmap, no font payload, no generative model (delivery manifest rights)",
+  "source_authorship": "Energy Factory（reactor-idle）项目",
+  "license": "All rights reserved / 保留所有权利; internal use only; no third-party assets; release rights review pending",
+  "limits": "fixed-camera re-layout, not a rotated picture (G2/C1/S1 look alike in all rotations, G3 panels always face south); warm v005 night lights coexist with the cool v004 ones (user choice 4); the current build menu uses the v2 B 32px role-symbol icons; the A 100x100 menu stays reference-only",
+  "replacement_plan": "a new sealed delivery (changed a1_build.py LAYOUT/WARM/NIGHT tables or an art-author redraw) re-imported through this script after review; unifying the v004 lights needs its own approved slice; release needs the rights review"
+ },
+ "copy_transform": "none: every copy is byte-for-byte (the A1 SVGs use the default SVG namespace, no ns0 prefix)",
+ "svg_import_scale": 2.0,
+ "display": "same as art_v004 / batch C: sprite top-left = footprint top-left cell - placement anchor (canvas px) x 0.96 x map zoom; the v005 canvas is 18 px taller than v004 below the same anchor; hit test by the real footprint only. B04 selected/hover outlines of the 35 A1 combinations stay the v004 overlays, drawn at their own v004 canvas size from the same top-left (field_view _outline_rect)",
+ "table": {
+  "file": "src/formal/ui/art_v005.gd",
+  "rows": 40,
+  "batch_c_r0_day": 5,
+  "a1": 35
+ },
+ "supersedes": "docs/formal-art/v005-import-record.json missing_combinations (35 explicit v004 fallbacks): kept as the batch C history; no C1/S1/C3/G2/G3 combination falls back to v004 any more",
+ "frozen_v004": "unchanged (assets/formal/art-v004, art_v004.gd)",
+ "rollback": "set A1_KINDS = [] and re-run, then delete the files --check reports as extra; the five kinds draw batch C r0/day and art_v004 elsewhere",
+ "batch_c": [
+  {
+   "key": "C1-r0-day",
+   "dest": "assets/formal/art-v005/buildings/C1-r0-day-v005-proposal.svg",
+   "sha256": "840b7395f56661f2d6937ad5ea5620197db9563726f548c91a2d2466d803628a",
+   "source_sha256": "78ea82fef416d13916fe66a78cc26ed1c715181858f3791cc7436964ab7850d0",
+   "imported_by": "docs/formal-art/v005_import.py (batch C)"
+  },
+  {
+   "key": "C3-r0-day",
+   "dest": "assets/formal/art-v005/buildings/C3-r0-day-v005-proposal.svg",
+   "sha256": "5d480037cfaf5db82efd31aa27bf83e72c52072907fae5627b194af75f040718",
+   "source_sha256": "a454555b729aa3ef15d347894c2a9e3c9433edd40d6d2395937e7e5960dae3f0",
+   "imported_by": "docs/formal-art/v005_import.py (batch C)"
+  },
+  {
+   "key": "G2-r0-day",
+   "dest": "assets/formal/art-v005/buildings/G2-r0-day-v005-proposal.svg",
+   "sha256": "9eec34a07921548dd602fdd3045ee83ffc2bac7420cc8329e96811f3da75ed70",
+   "source_sha256": "536c8c770955299654fa29e7273021a70375796c3bd41c3c92c7985cdddd55fb",
+   "imported_by": "docs/formal-art/v005_import.py (batch C)"
+  },
+  {
+   "key": "G3-r0-day",
+   "dest": "assets/formal/art-v005/buildings/G3-r0-day-v005-proposal.svg",
+   "sha256": "38d032c60dbe78058b4c13498182f21de56c20a52ecf186820ab53c359922ff9",
+   "source_sha256": "45059ccc877ba1aa3fbd69f132c86b6710f9b64e4cb8c0eebeffff813e61ae45",
+   "imported_by": "docs/formal-art/v005_import.py (batch C)"
+  },
+  {
+   "key": "S1-r0-day",
+   "dest": "assets/formal/art-v005/buildings/S1-r0-day-v005-proposal.svg",
+   "sha256": "50924e79cbddac67109fdc8cb7497f6ce946aa4a69d61de49259c0181fd4e7dc",
+   "source_sha256": "ea03c2b96d3d6097f6dc1c56a77b78705f4f8680ac7fda637acbc5c137fff9ab",
+   "imported_by": "docs/formal-art/v005_import.py (batch C)"
+  }
+ ],
+ "maps": [
+  {
+   "key": "C1-r0-night",
+   "kind": "C1",
+   "rot": 0,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/C1-r0-night-v005-a1.svg",
+   "sha256": "4e7cfe2d882d234efaca9bc227a8771416da4ab078fb4bc7923af68ea8222120",
+   "bytes": 4076,
+   "dest": "assets/formal/art-v005/buildings/C1-r0-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C1-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "78ea82fef416d13916fe66a78cc26ed1c715181858f3791cc7436964ab7850d0",
+   "method": "night palette recolour of r0 source",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     124,
+     135
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    124,
+    117,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 2
+  },
+  {
+   "key": "C1-r90-day",
+   "kind": "C1",
+   "rot": 90,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/C1-r90-day-v005-a1.svg",
+   "sha256": "a593071d7f9daa5bfbde348c1ce0606e6ea3fdc2601b64f62f4801484150a0b7",
+   "bytes": 4167,
+   "dest": "assets/formal/art-v005/buildings/C1-r90-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C1-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "78ea82fef416d13916fe66a78cc26ed1c715181858f3791cc7436964ab7850d0",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     124,
+     135
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    124,
+    117,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "C1-r90-night",
+   "kind": "C1",
+   "rot": 90,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/C1-r90-night-v005-a1.svg",
+   "sha256": "f09124f2be5506b64c6e68be4583959e11b286bfae96791c70b92bb8be75544e",
+   "bytes": 4169,
+   "dest": "assets/formal/art-v005/buildings/C1-r90-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C1-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "78ea82fef416d13916fe66a78cc26ed1c715181858f3791cc7436964ab7850d0",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     124,
+     135
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    124,
+    117,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 2
+  },
+  {
+   "key": "C1-r180-day",
+   "kind": "C1",
+   "rot": 180,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/C1-r180-day-v005-a1.svg",
+   "sha256": "4a493928446aff2ae3125c000d19a52df814910926f151c0354c2f74a5c75159",
+   "bytes": 4168,
+   "dest": "assets/formal/art-v005/buildings/C1-r180-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C1-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "78ea82fef416d13916fe66a78cc26ed1c715181858f3791cc7436964ab7850d0",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     124,
+     135
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    124,
+    117,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "C1-r180-night",
+   "kind": "C1",
+   "rot": 180,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/C1-r180-night-v005-a1.svg",
+   "sha256": "d552d36a0670f2e59e15c8f07415867ddb26f3133658390e2a5f06d6cd8c2126",
+   "bytes": 4170,
+   "dest": "assets/formal/art-v005/buildings/C1-r180-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C1-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "78ea82fef416d13916fe66a78cc26ed1c715181858f3791cc7436964ab7850d0",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     124,
+     135
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    124,
+    117,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 2
+  },
+  {
+   "key": "C1-r270-day",
+   "kind": "C1",
+   "rot": 270,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/C1-r270-day-v005-a1.svg",
+   "sha256": "4f5472367bb67179aad4defcfae3f4a5f272f7bc21f5a3f24bd4322f5a844a32",
+   "bytes": 4168,
+   "dest": "assets/formal/art-v005/buildings/C1-r270-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C1-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "78ea82fef416d13916fe66a78cc26ed1c715181858f3791cc7436964ab7850d0",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     124,
+     135
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    124,
+    117,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "C1-r270-night",
+   "kind": "C1",
+   "rot": 270,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/C1-r270-night-v005-a1.svg",
+   "sha256": "f1dcbbe4abf5f7644360ef58ea5d45978dd11cf46fcc57107ce5793f3975ba03",
+   "bytes": 4170,
+   "dest": "assets/formal/art-v005/buildings/C1-r270-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C1-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "78ea82fef416d13916fe66a78cc26ed1c715181858f3791cc7436964ab7850d0",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     124,
+     135
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    124,
+    117,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 2
+  },
+  {
+   "key": "S1-r0-night",
+   "kind": "S1",
+   "rot": 0,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/S1-r0-night-v005-a1.svg",
+   "sha256": "2ecdf6dd7584da595ed276ca4095fa18f639c2a51a898a1a0174ad6ba469f441",
+   "bytes": 2666,
+   "dest": "assets/formal/art-v005/buildings/S1-r0-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/S1-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "ea03c2b96d3d6097f6dc1c56a77b78705f4f8680ac7fda637acbc5c137fff9ab",
+   "method": "night palette recolour of r0 source",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     124,
+     135
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    124,
+    117,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 1
+  },
+  {
+   "key": "S1-r90-day",
+   "kind": "S1",
+   "rot": 90,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/S1-r90-day-v005-a1.svg",
+   "sha256": "616d304a263fe2637918987efe6ab097b47a9026abdab4a089c68720729b8378",
+   "bytes": 2758,
+   "dest": "assets/formal/art-v005/buildings/S1-r90-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/S1-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "ea03c2b96d3d6097f6dc1c56a77b78705f4f8680ac7fda637acbc5c137fff9ab",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     124,
+     135
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    124,
+    117,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "S1-r90-night",
+   "kind": "S1",
+   "rot": 90,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/S1-r90-night-v005-a1.svg",
+   "sha256": "1e08c419e9457e1704818120ff867674dcb8c5a7b1726bd98782653da38452e1",
+   "bytes": 2760,
+   "dest": "assets/formal/art-v005/buildings/S1-r90-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/S1-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "ea03c2b96d3d6097f6dc1c56a77b78705f4f8680ac7fda637acbc5c137fff9ab",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     124,
+     135
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    124,
+    117,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 1
+  },
+  {
+   "key": "S1-r180-day",
+   "kind": "S1",
+   "rot": 180,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/S1-r180-day-v005-a1.svg",
+   "sha256": "dc765e5ffe1b0e63894fa18a746e22b6be9c21bef64094a89b1ebeae21cf7da8",
+   "bytes": 2759,
+   "dest": "assets/formal/art-v005/buildings/S1-r180-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/S1-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "ea03c2b96d3d6097f6dc1c56a77b78705f4f8680ac7fda637acbc5c137fff9ab",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     124,
+     135
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    124,
+    117,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "S1-r180-night",
+   "kind": "S1",
+   "rot": 180,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/S1-r180-night-v005-a1.svg",
+   "sha256": "312fdf8b1541dcb9fa99290b6ff55ebafd838e9a6c9eaefedf7812b99cabbdfc",
+   "bytes": 2761,
+   "dest": "assets/formal/art-v005/buildings/S1-r180-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/S1-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "ea03c2b96d3d6097f6dc1c56a77b78705f4f8680ac7fda637acbc5c137fff9ab",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     124,
+     135
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    124,
+    117,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 1
+  },
+  {
+   "key": "S1-r270-day",
+   "kind": "S1",
+   "rot": 270,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/S1-r270-day-v005-a1.svg",
+   "sha256": "486f1707981f06505050332151d809d3bddaba1e09f18242241fd3142a85b87f",
+   "bytes": 2759,
+   "dest": "assets/formal/art-v005/buildings/S1-r270-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/S1-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "ea03c2b96d3d6097f6dc1c56a77b78705f4f8680ac7fda637acbc5c137fff9ab",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     124,
+     135
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    124,
+    117,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "S1-r270-night",
+   "kind": "S1",
+   "rot": 270,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/S1-r270-night-v005-a1.svg",
+   "sha256": "64827cbcd9b15ad519d7f86d2437c6cabfcb8d94dea90388ab32f5aaadbbc0af",
+   "bytes": 2761,
+   "dest": "assets/formal/art-v005/buildings/S1-r270-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/S1-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "ea03c2b96d3d6097f6dc1c56a77b78705f4f8680ac7fda637acbc5c137fff9ab",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     124,
+     135
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    124,
+    117,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 1
+  },
+  {
+   "key": "C3-r0-night",
+   "kind": "C3",
+   "rot": 0,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/C3-r0-night-v005-a1.svg",
+   "sha256": "d43bee7222f5dc5b55293a45ae4f89071302a137f437ddbc45523a6b2835512b",
+   "bytes": 7842,
+   "dest": "assets/formal/art-v005/buildings/C3-r0-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C3-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "a454555b729aa3ef15d347894c2a9e3c9433edd40d6d2395937e7e5960dae3f0",
+   "method": "night palette recolour of r0 source",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"324\" height=\"210\" viewBox=\"-12 -30 324 210\">",
+   "geometry": {
+    "canvas": [
+     324,
+     210
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     324,
+     210
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    324,
+    192,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 6
+  },
+  {
+   "key": "C3-r90-day",
+   "kind": "C3",
+   "rot": 90,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/C3-r90-day-v005-a1.svg",
+   "sha256": "f726027dec6c85671af6cb3e95e33a504e3bf884692f4692141a877e4da14da8",
+   "bytes": 8122,
+   "dest": "assets/formal/art-v005/buildings/C3-r90-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C3-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "a454555b729aa3ef15d347894c2a9e3c9433edd40d6d2395937e7e5960dae3f0",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"285\" viewBox=\"-12 -30 224 285\">",
+   "geometry": {
+    "canvas": [
+     224,
+     285
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     285
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     120,
+     37
+    ],
+    "footprint": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    267,
+    12,
+    30,
+    120,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "C3-r90-night",
+   "kind": "C3",
+   "rot": 90,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/C3-r90-night-v005-a1.svg",
+   "sha256": "269f65347b3dee4b1b6eecbb29508eb7ba383fc2f7e44960664651c1aac1c3cd",
+   "bytes": 8124,
+   "dest": "assets/formal/art-v005/buildings/C3-r90-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C3-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "a454555b729aa3ef15d347894c2a9e3c9433edd40d6d2395937e7e5960dae3f0",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"285\" viewBox=\"-12 -30 224 285\">",
+   "geometry": {
+    "canvas": [
+     224,
+     285
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     285
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     120,
+     37
+    ],
+    "footprint": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    267,
+    12,
+    30,
+    120,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 6
+  },
+  {
+   "key": "C3-r180-day",
+   "kind": "C3",
+   "rot": 180,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/C3-r180-day-v005-a1.svg",
+   "sha256": "104ce36a06d1f1017bf8170314912d55c02c537527682e2b8d215c011103ac99",
+   "bytes": 8107,
+   "dest": "assets/formal/art-v005/buildings/C3-r180-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C3-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "a454555b729aa3ef15d347894c2a9e3c9433edd40d6d2395937e7e5960dae3f0",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"324\" height=\"210\" viewBox=\"-12 -30 324 210\">",
+   "geometry": {
+    "canvas": [
+     324,
+     210
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     324,
+     210
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     220,
+     112
+    ],
+    "footprint": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    324,
+    192,
+    12,
+    30,
+    220,
+    112
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "C3-r180-night",
+   "kind": "C3",
+   "rot": 180,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/C3-r180-night-v005-a1.svg",
+   "sha256": "a70eee073a4412dcc62260209ae6047a6f559e90101a8036102b2baa20980a35",
+   "bytes": 8109,
+   "dest": "assets/formal/art-v005/buildings/C3-r180-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C3-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "a454555b729aa3ef15d347894c2a9e3c9433edd40d6d2395937e7e5960dae3f0",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"324\" height=\"210\" viewBox=\"-12 -30 324 210\">",
+   "geometry": {
+    "canvas": [
+     324,
+     210
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     324,
+     210
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     220,
+     112
+    ],
+    "footprint": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    324,
+    192,
+    12,
+    30,
+    220,
+    112
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 6
+  },
+  {
+   "key": "C3-r270-day",
+   "kind": "C3",
+   "rot": 270,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/C3-r270-day-v005-a1.svg",
+   "sha256": "ac3567a263441a276dc581605e0af52b43cf8ef04ff4474a23d05e06d784c6ba",
+   "bytes": 8119,
+   "dest": "assets/formal/art-v005/buildings/C3-r270-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C3-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "a454555b729aa3ef15d347894c2a9e3c9433edd40d6d2395937e7e5960dae3f0",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"285\" viewBox=\"-12 -30 224 285\">",
+   "geometry": {
+    "canvas": [
+     224,
+     285
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     285
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     187
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    267,
+    12,
+    30,
+    20,
+    187
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "C3-r270-night",
+   "kind": "C3",
+   "rot": 270,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/C3-r270-night-v005-a1.svg",
+   "sha256": "fb962d3af1fea9140bba6cf8f4af29e4e806c435617092f6db8012935f4a5305",
+   "bytes": 8121,
+   "dest": "assets/formal/art-v005/buildings/C3-r270-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C3-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "a454555b729aa3ef15d347894c2a9e3c9433edd40d6d2395937e7e5960dae3f0",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"285\" viewBox=\"-12 -30 224 285\">",
+   "geometry": {
+    "canvas": [
+     224,
+     285
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     285
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     187
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    267,
+    12,
+    30,
+    20,
+    187
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 6
+  },
+  {
+   "key": "G2-r0-night",
+   "kind": "G2",
+   "rot": 0,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/G2-r0-night-v005-a1.svg",
+   "sha256": "76ed8b7f6423899a4377a2bff14b81f7c353abcd84473034dc090275f85164cb",
+   "bytes": 5420,
+   "dest": "assets/formal/art-v005/buildings/G2-r0-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G2-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "536c8c770955299654fa29e7273021a70375796c3bd41c3c92c7985cdddd55fb",
+   "method": "night palette recolour of r0 source",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"210\" viewBox=\"-12 -30 224 210\">",
+   "geometry": {
+    "canvas": [
+     224,
+     210
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     210
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    192,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "G2-r90-day",
+   "kind": "G2",
+   "rot": 90,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/G2-r90-day-v005-a1.svg",
+   "sha256": "b9bb24987ca99fb0f687268516b1a5db68023bfc6a931af16e9501fc139ff30f",
+   "bytes": 5709,
+   "dest": "assets/formal/art-v005/buildings/G2-r90-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G2-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "536c8c770955299654fa29e7273021a70375796c3bd41c3c92c7985cdddd55fb",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"210\" viewBox=\"-12 -30 224 210\">",
+   "geometry": {
+    "canvas": [
+     224,
+     210
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     210
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     120,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    192,
+    12,
+    30,
+    120,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "G2-r90-night",
+   "kind": "G2",
+   "rot": 90,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/G2-r90-night-v005-a1.svg",
+   "sha256": "0a278e43d26c5814969860b1da080b0d87d2f281ef430f80c22e06e7f1259af7",
+   "bytes": 5711,
+   "dest": "assets/formal/art-v005/buildings/G2-r90-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G2-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "536c8c770955299654fa29e7273021a70375796c3bd41c3c92c7985cdddd55fb",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"210\" viewBox=\"-12 -30 224 210\">",
+   "geometry": {
+    "canvas": [
+     224,
+     210
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     210
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     120,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    192,
+    12,
+    30,
+    120,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "G2-r180-day",
+   "kind": "G2",
+   "rot": 180,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/G2-r180-day-v005-a1.svg",
+   "sha256": "1a8fa5d46d5f1edfa574ee471385e459dc2321cb97e0b15d68aba77f9d0cfabc",
+   "bytes": 5718,
+   "dest": "assets/formal/art-v005/buildings/G2-r180-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G2-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "536c8c770955299654fa29e7273021a70375796c3bd41c3c92c7985cdddd55fb",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"210\" viewBox=\"-12 -30 224 210\">",
+   "geometry": {
+    "canvas": [
+     224,
+     210
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     210
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     120,
+     112
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    192,
+    12,
+    30,
+    120,
+    112
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "G2-r180-night",
+   "kind": "G2",
+   "rot": 180,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/G2-r180-night-v005-a1.svg",
+   "sha256": "f2b99db3f0108dde2d9ed85806dc6ab2b1f1d2285e4d54ff4b46f862fe99ece9",
+   "bytes": 5720,
+   "dest": "assets/formal/art-v005/buildings/G2-r180-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G2-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "536c8c770955299654fa29e7273021a70375796c3bd41c3c92c7985cdddd55fb",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"210\" viewBox=\"-12 -30 224 210\">",
+   "geometry": {
+    "canvas": [
+     224,
+     210
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     210
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     120,
+     112
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    192,
+    12,
+    30,
+    120,
+    112
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "G2-r270-day",
+   "kind": "G2",
+   "rot": 270,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/G2-r270-day-v005-a1.svg",
+   "sha256": "97ea2e70ca73b7031bc8c1363797feac21ff2961dcbca8d21d0d7f4a6784a17b",
+   "bytes": 5710,
+   "dest": "assets/formal/art-v005/buildings/G2-r270-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G2-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "536c8c770955299654fa29e7273021a70375796c3bd41c3c92c7985cdddd55fb",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"210\" viewBox=\"-12 -30 224 210\">",
+   "geometry": {
+    "canvas": [
+     224,
+     210
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     210
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     112
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    192,
+    12,
+    30,
+    20,
+    112
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "G2-r270-night",
+   "kind": "G2",
+   "rot": 270,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/G2-r270-night-v005-a1.svg",
+   "sha256": "9e4ca39714a483a317089c164199d97fad2ed983dea89af51f1bc4bd40a57823",
+   "bytes": 5712,
+   "dest": "assets/formal/art-v005/buildings/G2-r270-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G2-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "536c8c770955299654fa29e7273021a70375796c3bd41c3c92c7985cdddd55fb",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"210\" viewBox=\"-12 -30 224 210\">",
+   "geometry": {
+    "canvas": [
+     224,
+     210
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     210
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     112
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    192,
+    12,
+    30,
+    20,
+    112
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "G3-r0-night",
+   "kind": "G3",
+   "rot": 0,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/G3-r0-night-v005-a1.svg",
+   "sha256": "b2864d378dbf6c6c06d06e916de9fd71be5556d05a3b1f1246997043b6059da5",
+   "bytes": 10367,
+   "dest": "assets/formal/art-v005/buildings/G3-r0-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G3-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "45059ccc877ba1aa3fbd69f132c86b6710f9b64e4cb8c0eebeffff813e61ae45",
+   "method": "night palette recolour of r0 source",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"324\" height=\"210\" viewBox=\"-12 -30 324 210\">",
+   "geometry": {
+    "canvas": [
+     324,
+     210
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     324,
+     210
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    324,
+    192,
+    12,
+    30,
+    20,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 2
+  },
+  {
+   "key": "G3-r90-day",
+   "kind": "G3",
+   "rot": 90,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/G3-r90-day-v005-a1.svg",
+   "sha256": "3ff1200467bc7843d62fe06ab8334aec80f4bf600ad9c6f860f7af0c03a7b830",
+   "bytes": 10600,
+   "dest": "assets/formal/art-v005/buildings/G3-r90-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G3-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "45059ccc877ba1aa3fbd69f132c86b6710f9b64e4cb8c0eebeffff813e61ae45",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"285\" viewBox=\"-12 -30 224 285\">",
+   "geometry": {
+    "canvas": [
+     224,
+     285
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     285
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     120,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    267,
+    12,
+    30,
+    120,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "G3-r90-night",
+   "kind": "G3",
+   "rot": 90,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/G3-r90-night-v005-a1.svg",
+   "sha256": "aacf57a4581e53f57a575a6fba8178cf8a96d28213b142ecd51e00afdec2c5eb",
+   "bytes": 10602,
+   "dest": "assets/formal/art-v005/buildings/G3-r90-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G3-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "45059ccc877ba1aa3fbd69f132c86b6710f9b64e4cb8c0eebeffff813e61ae45",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"285\" viewBox=\"-12 -30 224 285\">",
+   "geometry": {
+    "canvas": [
+     224,
+     285
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     285
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     120,
+     37
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    267,
+    12,
+    30,
+    120,
+    37
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 2
+  },
+  {
+   "key": "G3-r180-day",
+   "kind": "G3",
+   "rot": 180,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/G3-r180-day-v005-a1.svg",
+   "sha256": "5798ad9bb136058ae5b1897cb3880100d1d363848e71c8caded9a6ea0aae1f43",
+   "bytes": 10604,
+   "dest": "assets/formal/art-v005/buildings/G3-r180-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G3-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "45059ccc877ba1aa3fbd69f132c86b6710f9b64e4cb8c0eebeffff813e61ae45",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"324\" height=\"210\" viewBox=\"-12 -30 324 210\">",
+   "geometry": {
+    "canvas": [
+     324,
+     210
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     324,
+     210
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     220,
+     112
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    324,
+    192,
+    12,
+    30,
+    220,
+    112
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "G3-r180-night",
+   "kind": "G3",
+   "rot": 180,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/G3-r180-night-v005-a1.svg",
+   "sha256": "71dc45cb301f007b2f5403b782aec2191ad49ff4f23f360c81d5de5f5985f94f",
+   "bytes": 10606,
+   "dest": "assets/formal/art-v005/buildings/G3-r180-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G3-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "45059ccc877ba1aa3fbd69f132c86b6710f9b64e4cb8c0eebeffff813e61ae45",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"324\" height=\"210\" viewBox=\"-12 -30 324 210\">",
+   "geometry": {
+    "canvas": [
+     324,
+     210
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     324,
+     210
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     220,
+     112
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    324,
+    192,
+    12,
+    30,
+    220,
+    112
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 2
+  },
+  {
+   "key": "G3-r270-day",
+   "kind": "G3",
+   "rot": 270,
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/svg/G3-r270-day-v005-a1.svg",
+   "sha256": "2eba0bc1cda9f7d4166d644cd2e725618e952ce7d775e4001223a254610e79c2",
+   "bytes": 10601,
+   "dest": "assets/formal/art-v005/buildings/G3-r270-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G3-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "45059ccc877ba1aa3fbd69f132c86b6710f9b64e4cb8c0eebeffff813e61ae45",
+   "method": "fixed-camera footprint re-layout (rigid module translation)",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"285\" viewBox=\"-12 -30 224 285\">",
+   "geometry": {
+    "canvas": [
+     224,
+     285
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     285
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     187
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    267,
+    12,
+    30,
+    20,
+    187
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 0
+  },
+  {
+   "key": "G3-r270-night",
+   "kind": "G3",
+   "rot": 270,
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/svg/G3-r270-night-v005-a1.svg",
+   "sha256": "5b2dbfb4a3a07b862e64b0dafa463c31d708d825a42783ac5ee2bc1d181ad885",
+   "bytes": 10603,
+   "dest": "assets/formal/art-v005/buildings/G3-r270-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "derived_from": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G3-r0-day-v005-proposal.svg",
+   "derived_from_sha256": "45059ccc877ba1aa3fbd69f132c86b6710f9b64e4cb8c0eebeffff813e61ae45",
+   "method": "fixed-camera footprint re-layout (rigid module translation) + night palette recolour",
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"285\" viewBox=\"-12 -30 224 285\">",
+   "geometry": {
+    "canvas": [
+     224,
+     285
+    ],
+    "viewbox": [
+     -12,
+     -30,
+     224,
+     285
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     187
+    ],
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "v004_same_rot_geom": [
+    224,
+    267,
+    12,
+    30,
+    20,
+    187
+   ],
+   "geometry_check_vs_v004_same_rot": {
+    "canvas_w_eq_v004": true,
+    "canvas_h_eq_v004_plus_18": true,
+    "placement_anchor_eq_v004": true,
+    "status_anchor_eq_v004": true
+   },
+   "warm_light_elements": 2
+  }
+ ],
+ "menus": [
+  {
+   "kind": "C1",
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/menu/C1-menu-day-v005-a1.svg",
+   "sha256": "f512c854aa38a5338b767509a3c46b915fc414d566adb8ecc20c601f88e800c9",
+   "bytes": 4196,
+   "dest": "assets/formal/art-v005/menu/C1-menu-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "canvas": [
+    100,
+    100
+   ],
+   "derived_from_sha256": "78ea82fef416d13916fe66a78cc26ed1c715181858f3791cc7436964ab7850d0",
+   "fit": "whole r0/day source scaled to fit (no separate composition)",
+   "ui": "not displayed: the build menu has no icon slot"
+  },
+  {
+   "kind": "C1",
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/menu/C1-menu-night-v005-a1.svg",
+   "sha256": "bf1b3bbe37065e8f3726961ebc6bf245f4bb73a20c48e614288b7bd315dc3351",
+   "bytes": 4198,
+   "dest": "assets/formal/art-v005/menu/C1-menu-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "canvas": [
+    100,
+    100
+   ],
+   "derived_from_sha256": "78ea82fef416d13916fe66a78cc26ed1c715181858f3791cc7436964ab7850d0",
+   "fit": "whole r0/day source scaled to fit (no separate composition)",
+   "ui": "not displayed: the build menu has no icon slot"
+  },
+  {
+   "kind": "S1",
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/menu/S1-menu-day-v005-a1.svg",
+   "sha256": "43ac3bda3e04337236c97492be680d30d785a3f424f085c91c5f80442dc2d97e",
+   "bytes": 2792,
+   "dest": "assets/formal/art-v005/menu/S1-menu-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "canvas": [
+    100,
+    100
+   ],
+   "derived_from_sha256": "ea03c2b96d3d6097f6dc1c56a77b78705f4f8680ac7fda637acbc5c137fff9ab",
+   "fit": "whole r0/day source scaled to fit (no separate composition)",
+   "ui": "not displayed: the build menu has no icon slot"
+  },
+  {
+   "kind": "S1",
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/menu/S1-menu-night-v005-a1.svg",
+   "sha256": "284ac4da563ebf8c44d22274dc4fd658a57e593f95581c9cc36a35ff376084c8",
+   "bytes": 2794,
+   "dest": "assets/formal/art-v005/menu/S1-menu-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "canvas": [
+    100,
+    100
+   ],
+   "derived_from_sha256": "ea03c2b96d3d6097f6dc1c56a77b78705f4f8680ac7fda637acbc5c137fff9ab",
+   "fit": "whole r0/day source scaled to fit (no separate composition)",
+   "ui": "not displayed: the build menu has no icon slot"
+  },
+  {
+   "kind": "C3",
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/menu/C3-menu-day-v005-a1.svg",
+   "sha256": "791cdc674e8b1046c759ead6829280b77d245a53d9d9def7936bb2056bdf61a5",
+   "bytes": 7964,
+   "dest": "assets/formal/art-v005/menu/C3-menu-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "canvas": [
+    100,
+    100
+   ],
+   "derived_from_sha256": "a454555b729aa3ef15d347894c2a9e3c9433edd40d6d2395937e7e5960dae3f0",
+   "fit": "whole r0/day source scaled to fit (no separate composition)",
+   "ui": "not displayed: the build menu has no icon slot"
+  },
+  {
+   "kind": "C3",
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/menu/C3-menu-night-v005-a1.svg",
+   "sha256": "be56c7e32c8df110338047ee9df72c365fb2a3e8fb5905b9f863cf6a93d1d035",
+   "bytes": 7966,
+   "dest": "assets/formal/art-v005/menu/C3-menu-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "canvas": [
+    100,
+    100
+   ],
+   "derived_from_sha256": "a454555b729aa3ef15d347894c2a9e3c9433edd40d6d2395937e7e5960dae3f0",
+   "fit": "whole r0/day source scaled to fit (no separate composition)",
+   "ui": "not displayed: the build menu has no icon slot"
+  },
+  {
+   "kind": "G2",
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/menu/G2-menu-day-v005-a1.svg",
+   "sha256": "f4ad228b6956001eef3da6fedb4a96322f1548808bce7ddc898e85b2bc7227e5",
+   "bytes": 5535,
+   "dest": "assets/formal/art-v005/menu/G2-menu-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "canvas": [
+    100,
+    100
+   ],
+   "derived_from_sha256": "536c8c770955299654fa29e7273021a70375796c3bd41c3c92c7985cdddd55fb",
+   "fit": "whole r0/day source scaled to fit (no separate composition)",
+   "ui": "not displayed: the build menu has no icon slot"
+  },
+  {
+   "kind": "G2",
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/menu/G2-menu-night-v005-a1.svg",
+   "sha256": "0a6373255f56c1616d347f6e05ca1b79cf88ecc825f5dfae0e3a29ea0b5ae7df",
+   "bytes": 5537,
+   "dest": "assets/formal/art-v005/menu/G2-menu-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "canvas": [
+    100,
+    100
+   ],
+   "derived_from_sha256": "536c8c770955299654fa29e7273021a70375796c3bd41c3c92c7985cdddd55fb",
+   "fit": "whole r0/day source scaled to fit (no separate composition)",
+   "ui": "not displayed: the build menu has no icon slot"
+  },
+  {
+   "kind": "G3",
+   "theme": "day",
+   "source_file": "art-delivery-20261022/A1/menu/G3-menu-day-v005-a1.svg",
+   "sha256": "b7efd56f4b67cb1b98653b580638e3a0872ddf3fb3d77d43424c1e1178e35bc3",
+   "bytes": 10485,
+   "dest": "assets/formal/art-v005/menu/G3-menu-day-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "canvas": [
+    100,
+    100
+   ],
+   "derived_from_sha256": "45059ccc877ba1aa3fbd69f132c86b6710f9b64e4cb8c0eebeffff813e61ae45",
+   "fit": "whole r0/day source scaled to fit (no separate composition)",
+   "ui": "not displayed: the build menu has no icon slot"
+  },
+  {
+   "kind": "G3",
+   "theme": "night",
+   "source_file": "art-delivery-20261022/A1/menu/G3-menu-night-v005-a1.svg",
+   "sha256": "8375f9cf3f38f3fb16f35e7d9837c388f13f9a298c534d8917da6b0964098c00",
+   "bytes": 10487,
+   "dest": "assets/formal/art-v005/menu/G3-menu-night-v005-a1.svg",
+   "copy": "byte-for-byte",
+   "canvas": [
+    100,
+    100
+   ],
+   "derived_from_sha256": "45059ccc877ba1aa3fbd69f132c86b6710f9b64e4cb8c0eebeffff813e61ae45",
+   "fit": "whole r0/day source scaled to fit (no separate composition)",
+   "ui": "not displayed: the build menu has no icon slot"
+  }
+ ]
+}

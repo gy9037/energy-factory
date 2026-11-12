@@ -1,0 +1,10 @@
+UI-IMPL-R3 R2 done (executor: Claude Code / Opus 5.5, session 2812aedc-9ccc-4bb4-a441-8e55258208a6), 2026-11-01. Release-quality pass on the Chinese candidate; not self-accepted; task set to review. No push / merge. Economy / content / footprint / save contracts unchanged (git diff 8dad8678..5bcfdfdd -- model save session content = 0).
+final product SHA: 5bcfdfdd52a82c9b7bf4f91c5a10b5de4def370a
+fixes: C-01, C-02, N-01, N-02, T-08 title, stale page result line; 2 stale pre-R3 test assertions updated
+performance: target offline catch-up <= 3 s NOT MET — 1 h 7.4-8.1 s, 8 h / 24 h(capped) 50.5-54.7 s; cold start 0.40-0.53 s; longest frame ~130 ms; profile: observations.capture_step 76% of ~1.04 ms per catch-up second
+first player (packaged, real window, clicks): 47/0, 13 screenshots
+save migration (packaged): hotfix demo / R1 demo / hotfix walk / R1 walk ready; content 1.0.0 blocked, files unchanged
+suite-r3r2: FINAL True, 22 jobs / 0 failures, head 5bcfdfdd
+outside-suite runners: see report §16.5 (pre-existing failures equal to base 8dad8678; arg-gated drivers not run with args; ft10_ui_s2/s3 superseded by R3, not rewritten)
+release: /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/release/2026-11-01_ui_r3_candidate_r2/ (ZIP sha256 0faad2844f2365f6b2f79a7d1e57a9f8fd26874047b5c6eec063494606bb4587)
+report: docs/verification/UI-IMPL-R3-S1.md §16

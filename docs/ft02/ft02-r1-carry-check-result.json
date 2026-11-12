@@ -1,0 +1,88 @@
+{
+ "scope": "Author arithmetic/state-model check for FT-02 v1.0.1 R1; not product code, not independent test",
+ "inputs": {
+  "buildings.json": "d074de16fedec3d47231bde449a7b7856593363444204c41d8080d3a7450572f",
+  "technology.json": "5c5515d6f018ea64585e0ad1568a5d3b57af7512490e7ed40e4a0a212cee2980"
+ },
+ "script_sha256": "cfbf01b0b17cecfae744bba300167bf7e3c7987d161ed03ba53937d8f6b79818",
+ "g6_rated_mE": {
+  "L0 x1": 140000,
+  "L0 x11/10": 154000,
+  "L1 x1": 182000,
+  "L1 x11/10": 200200,
+  "L2 x1": 238000,
+  "L2 x11/10": 261800
+ },
+ "g6_heat_mH_full_output": {
+  "0": 6000,
+  "1": 7500,
+  "2": 9600
+ },
+ "g6_life_max_ms": 600000,
+ "D": 340340000,
+ "counterexample": {
+  "exact_ms": "2227/1820",
+  "old_int": 0,
+  "old_error": "2227/1820",
+  "old_violates": true,
+  "new_int": 1,
+  "new_carry": 76109000,
+  "new_error": "407/1820",
+  "new_identity": true
+ },
+ "pm_replay": {
+  "steps": 40000,
+  "max_numerator": 3267296925600,
+  "equals_pm_reported": true
+ },
+ "edge_cases": 576,
+ "rating_switch_steps": 28800,
+ "int64_bound": {
+  "max_coef": 9600,
+  "max_numerator_bound": 3267604339999,
+  "int64_max": 9223372036854775807,
+  "headroom_factor": 2822671,
+  "k_max": 2431
+ },
+ "illegal_step_rejected": 4,
+ "illegal_carry_load_rejected": {
+  "cases": 8,
+  "rejected": 8
+ },
+ "random_sequences": {
+  "sequences": 300,
+  "ticks_each": 600,
+  "world_ticks": 180000,
+  "coverage": {
+   "expire_heat_broken": 340,
+   "expire_normal_expired": 19,
+   "field_pause_toggle": 1225,
+   "heat_clamp": 600,
+   "life_floor_clamp": 16151,
+   "move": 1119,
+   "out_full": 42419,
+   "out_small_lt_0.1pct": 43335,
+   "out_zero": 356907,
+   "overheat_extra": 41578,
+   "repair_cancel": 15,
+   "repair_complete_normal": 9,
+   "repair_complete_thermal": 259,
+   "repair_start_normal": 9,
+   "repair_start_thermal": 279,
+   "research_T5-01": 298,
+   "save_reload": 9007,
+   "toggle_gen_on": 1204,
+   "upgrade_L1": 661,
+   "upgrade_L2": 515
+  }
+ },
+ "online_vs_batch": {
+  "hashes": [
+   "dafdd1a1f3cd30b2d7f788e3abdbede8f968fd304e50b243d7c3194689c3ec86",
+   "dafdd1a1f3cd30b2d7f788e3abdbede8f968fd304e50b243d7c3194689c3ec86"
+  ],
+  "equal": true
+ },
+ "failures": [],
+ "ok": true
+}
