@@ -1,0 +1,159 @@
+{
+ "page": "12SLOT-settings",
+ "design": "无设计图（todo.json design_dir=null）；按任务表 B1 与 A3 第 1 节判定。无设计图无法确认与效果图一致，无可见缺陷的行最高只记 PARTIAL。",
+ "old_page_level_diffs": "batch5_page_json / batch4_page_json 均为 null，无页面级旧差异口径可读。",
+ "batch7_items": ["B1"],
+ "before_read": ["1280x720-100-day-settings.png（第六批）——用于判断状态行断行变化"],
+ "page_common_observations": [
+  "对照第六批 1280@100 day：before 状态行为“…默认：界面 100%、主题自动（经营时间/）。”，行首“）。”；本批改为“…主题自动/（经营时间）。”，行首标点消除，“经营时间”未拆（B1 本页上报项已修）。",
+  "但新断点使状态行首行行尾留出明显空白：1280@100 约 65 px（字号约 12 px，约 5 字）、1280@150 约 70 px（约 4–5 字）、1920@100 约 66 px（约 5 字）、1920@125 约 44 px（约 3 字）、1920@150 约 70 px（约 4 字）；1280@125 约 17 px（约 1 字，<2 字）。像素为目测估计。即任务提示的“因连接保护造成新的大段行尾空白”，minor。",
+  "观察（未判，非本批范围）：100%/150% 档标题为带描边圆角框的“— 设置 · 仅本次会话”，125% 档为普通标题（1280@100 before 相同）；黄色框内“持久化由后续任务处理”含开发用语“持久化”；“不读取电脑凌晨来决定新档画面”与实现者所述 H12“电脑凌晨”待设计决定相同；1280@150 隐藏了三行辅助说明。"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-100-day-settings.png",
+   "sha256_from_list": "b83ff55106c51c19652ff6296437ed8817815e97b39bc45bd6db736c7d4532d8（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "状态行行首“）。”已消除（对照 before），但首行“…主题自动”后约 5 字行尾空白（minor，本批断行改动引起，已对照确认）。",
+   "batch7_items": {"B1": "partial（行首标点/拆词已消除；新增大段行尾空白）"},
+   "batch6_issues_status": [],
+   "new_issues": ["状态行首行行尾约 5 字空白（minor，确认由本批改动引起）"],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-100-night-settings.png",
+   "sha256_from_list": "82d02b7f7c066f89ffb1f2e5be6563f1b96572ea7b9eb27cbbc745890f31fb35（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "同 100 day：状态行无行首标点、无拆词；首行行尾约 5 字空白（minor）。",
+   "batch7_items": {"B1": "partial"},
+   "batch6_issues_status": [],
+   "new_issues": ["状态行首行行尾约 5 字空白（minor，推断同 day 由本批引起）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-125-day-settings.png",
+   "sha256_from_list": "92cfd075ee4d52fc6399e5a5ad8fa79afe0bc9ad4b17fc171b9102d816dd1273（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "状态行“…主题自动/（经营时间）。”，无行首标点、无拆词，行尾空白约 1 字（<2 字）。未见溢出、截断。无设计图，不能判 PASS。",
+   "batch7_items": {"B1": "resolved"},
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-125-night-settings.png",
+   "sha256_from_list": "39d5921e5faa2bc6c71906322facc0237e74e20b1fb1904446a28059ada69e05（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "同 125 day：状态行断行正常，行尾空白 <2 字。无设计图，不能判 PASS。",
+   "batch7_items": {"B1": "resolved"},
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-150-day-settings.png",
+   "sha256_from_list": "92d2c0b50cd3a930be72c3a5cacc7edf8566460dbd60af99a8bc41c26998db9f（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "状态行无行首标点、无拆词；首行“…主题自动”后约 4–5 字行尾空白（minor）。",
+   "batch7_items": {"B1": "partial"},
+   "batch6_issues_status": [],
+   "new_issues": ["状态行首行行尾约 4–5 字空白（minor，推断由本批引起）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-150-night-settings.png",
+   "sha256_from_list": "fbc48fdd331a18f3c976120aa46d703de12ad45036165c256db0e8953ed5e329（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "同 150 day：状态行首行行尾约 4–5 字空白（minor）。",
+   "batch7_items": {"B1": "partial"},
+   "batch6_issues_status": [],
+   "new_issues": ["状态行首行行尾约 4–5 字空白（minor）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-100-day-settings.png",
+   "sha256_from_list": "51be51731e2bbfbfc6d023af3853a6012e1ddfc1c5b9d6965f85edf2e72b764f（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "状态行无行首标点、无拆词；首行行尾约 5 字空白（minor）。",
+   "batch7_items": {"B1": "partial"},
+   "batch6_issues_status": [],
+   "new_issues": ["状态行首行行尾约 5 字空白（minor）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-100-night-settings.png",
+   "sha256_from_list": "68aba19986af78f0637586ef1da15150e1a416c4528d6bae7e2e688a2e7d2b51（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "同 1920@100 day：状态行首行行尾约 5 字空白（minor）。",
+   "batch7_items": {"B1": "partial"},
+   "batch6_issues_status": [],
+   "new_issues": ["状态行首行行尾约 5 字空白（minor）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-125-day-settings.png",
+   "sha256_from_list": "270f03630fdf455e9a83f76ae45470972c5b997f875023386df2a5854fd6ca7e（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "状态行无行首标点、无拆词；首行行尾约 3 字空白（minor）。",
+   "batch7_items": {"B1": "partial"},
+   "batch6_issues_status": [],
+   "new_issues": ["状态行首行行尾约 3 字空白（minor）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-125-night-settings.png",
+   "sha256_from_list": "4d9e6a5cfb4f8cd9eaca8b637067845bc3d86b9d4459cdf3e1f4fbdbeeace709（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "同 1920@125 day：状态行首行行尾约 3 字空白（minor）。",
+   "batch7_items": {"B1": "partial"},
+   "batch6_issues_status": [],
+   "new_issues": ["状态行首行行尾约 3 字空白（minor）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-150-day-settings.png",
+   "sha256_from_list": "b05441c189d2163374819761a58956815583d4638aad1a70f22d696cc7bb62bb（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "状态行无行首标点、无拆词；首行行尾约 4 字空白（minor）。",
+   "batch7_items": {"B1": "partial"},
+   "batch6_issues_status": [],
+   "new_issues": ["状态行首行行尾约 4 字空白（minor）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-150-night-settings.png",
+   "sha256_from_list": "86336b8b47e2f9d35bc8e80e8516d79f3ef712defa8615f34066eb3b0a3ad191（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "同 1920@150 day：状态行首行行尾约 4 字空白（minor）。",
+   "batch7_items": {"B1": "partial"},
+   "batch6_issues_status": [],
+   "new_issues": ["状态行首行行尾约 4 字空白（minor）"],
+   "before_read": false,
+   "viewed": true
+  }
+ ],
+ "counts": {"PASS": 0, "FAIL": 10, "PARTIAL": 2, "not-viewed": 0}
+}

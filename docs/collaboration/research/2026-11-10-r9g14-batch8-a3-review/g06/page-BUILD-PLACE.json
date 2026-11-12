@@ -1,0 +1,119 @@
+{
+  "page": "BUILD-PLACE",
+  "batch8_items": ["W1/W2 断行（§12.2 四条）"],
+  "design_files_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/BUILD-PLACE/mockup.png（1280/100/day）",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/BUILD-PLACE/mockup-1920-100-day.png"
+  ],
+  "page_level_note": "全部 9 张与设计不一致的页面级差异仍在（batch7 记 D1–D7；本人目视可见：‘已购 8×8 · 64 格 · 外围为永久地貌’由地图左下浮签移到地图标题下；多出缩放读数‘75%’/‘适配视口 · 81%’；左列提示‘滚动查看全部建筑’与设计‘两行卡片 · 列表可滚动’不同；设备参数‘寿命’对设计‘剩余寿命’、数值字级与设计不同；右栏多出设计没有的热风险警告框；底栏多出‘C6 · 可建地’；地形美术与设计不同）。本批只涉及 W1/W2 断行，页面级差异不在本批范围。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/BUILD-PLACE-1280x720-100-day.png",
+      "sha256_from_list": "229bddea01d759dd7379bfae64a58806fb70b4abcf5a06229d5446953570e1a1（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "对照 mockup.png：仍在：batch7 记的页面级设计差异 D1、D2、D3、D4、D5、D7（见 page_level_note）。警告框文案已是本批新文案‘……热量超 / 过 100 后，每秒额外损失 10 秒寿命；寿命耗尽会 / 发生热损坏，热修更贵，修后暂停。’，三行排满。仍在：警告框文字 3 行、框高约 5 行，下半空白。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "风险说明已改为‘热量超过 100 后’，数字‘100’与前后未分离成问题；无行首禁则标点、无 ≥2 字行尾空白；‘超/过’‘会/发生’为汉字间断行，按 §12 不计"}],
+      "wrap_issues": [],
+      "new_issues": ["minor（旧，非本批）：左列末卡‘降压变电站’第二行被列表视口底边裁去下半（建造列表未接入整行规则，D8 §5 已列为不在本批；设计左列末卡也被截）"],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/BUILD-PLACE-1280x720-100-night.png",
+      "sha256_from_list": "73e8ac5e5bda582d9fa946773408b7cf11692508a66daf95b3285b6eca5a7176（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无夜间设计图，对照 mockup.png（日间）：仍在 D1、D2、D3、D4、D5、D7。警告框断行与日间 100% 相同。仍在：警告框下半空白。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "同日间 100%"}],
+      "wrap_issues": [],
+      "new_issues": ["minor（旧，非本批）：左列末卡‘降压变电站’第二行下半被裁（同日间）"],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/BUILD-PLACE-1280x720-125-night.png",
+      "sha256_from_list": "177a299fc8c2e5744cb336389edb1ec652a8cdb566228eb316302a56c5f7ccda（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup.png：仍在 D1、D2、D3、D4、D6、D7；底栏无主题段。警告框为短文案‘无相邻散热：超温加速寿命损失 / 超温耗尽寿命将发生热损坏。 / 查看风险详情’，第一行为独立一行（硬换行，非自动折行，不按行尾空白计）。与第七批 before 图目视无可见差异（hash 不同，差异不可辨）。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "无行首禁则标点、无数字单位拆开、无拉丁/数字串拆开；可见正文无 ≥2 字自动折行行尾空白"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/BUILD-PLACE-1280x720-125-night.png（为确认 hash 变化原因与有无回退；目视一致）",
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/BUILD-PLACE-1920x1080-100-day.png",
+      "sha256_from_list": "c82d0f2b89ebb30cdb246d7f566797fecdb6ceff7e287c0a5df36df4370516fc（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "对照 mockup-1920-100-day.png：仍在 D1（右侧‘适配视口 · 81%’）、D2、D3、D4、D5、D7。警告框新文案‘……热量超过 100 / 后，每秒额外损失 10 秒寿命；寿命耗尽会发生热损坏，热 / 修更贵，修后暂停。’。按 §12 不计：‘热/修’汉字间断行。仍在：警告框文字 3 行、框高约 5 行，下半空白。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "‘100’与‘后’分行：‘后’不是单位，不违反 §12 第 2 条；无行首禁则、无 ≥2 字行尾空白"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/BUILD-PLACE-1920x1080-125-day.png",
+      "sha256_from_list": "6cbfc3ded9ef2d9aa1d11d5a612700b953a7f7619cc9481ada63cc523cb66a67（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup-1920-100-day.png：仍在 D1、D2、D3、D4、D5、D7。警告框‘……热量超过 / 100 后，每秒额外损失 10 秒寿命；寿命耗尽会发生热 / 损坏，热修更贵，修后暂停。’第一行行尾空白约 1.5 字（<2）。按 §12 不计：旧‘会发/生’已不在（现为‘发生热/损坏’汉字间断行）。仍在：左列末卡‘太阳能电站’第二行‘3,600 · 3×2 · 需 T4-00’下缘被列表视口裁去少许。仍在：警告框下半空白（3 行文字、框高约 4.5 行）。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "‘100 后’整体下移、未拆数字；无行首禁则、无 ≥2 字行尾空白"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/BUILD-PLACE-1920x1080-150-day.png",
+      "sha256_from_list": "3562db4f08282fb2424c6c757ff97cbc3de477df5e6a17d0c7795ea37c254777（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup-1920-100-day.png：仍在 D1、D2、D3、D4、D5、D7。警告框断行同 125%（‘热量超过 / 100 后……会发生热 / 损坏……’）。按 §12 不计：旧‘会发/生’已不在。仍在：左列末卡‘太阳能阵列’只露标题行、下半被‘滚动查看全部建筑’提示行压住/裁去。仍在：警告框文字 3 行、框高约 5 行，下半空白。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "同 125%"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/BUILD-PLACE-1920x1080-100-night.png",
+      "sha256_from_list": "37ba348e96cb5a70b1aed081e109c8979797b2611f2dd944fb3f954148857c3c（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无夜间设计图，对照 mockup-1920-100-day.png：仍在 D1、D2、D3、D4、D5、D7。警告框断行同日间 100%。按 §12 不计：‘热/修’。仍在：警告框下半空白。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "同日间 100%"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/BUILD-PLACE-1920x1080-125-night.png",
+      "sha256_from_list": "bc7a976b5295c17de37011b2989d9081f238be3defe947b228b6c328941ef0d9（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图：仍在 D1、D2、D3、D4、D5、D7。警告框断行同日间 125%。按 §12 不计：旧‘会发/生’已不在。仍在：左列末卡‘太阳能电站’第二行下缘被裁（同日间 125%）。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "同日间 125%"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/BUILD-PLACE-1920x1080-150-night.png",
+      "sha256_from_list": "d687e077f43985285dff54cb0c4836c71530d25b2131299c36e9cce56aede42e（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图：仍在 D1、D2、D3、D4、D5、D7。警告框断行同日间 150%。按 §12 不计：旧‘会发/生’已不在。仍在：左列末卡‘太阳能阵列’只露标题行（同日间 150%）。仍在：警告框下半空白。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "同日间 150%"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    }
+  ]
+}

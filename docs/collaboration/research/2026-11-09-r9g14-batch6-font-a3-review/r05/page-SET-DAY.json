@@ -1,0 +1,21 @@
+{
+  "page": "SET-DAY",
+  "reviewer_note": "仅看换字体带来的问题；不判定页面整体 PASS/FAIL。sha256 取自 todo.json，未由本人重算。6 行 hash 互不相同，均单独 Read。本页对照了 2 张 before：1280@100 day、1280@150 day。",
+  "page_observations": [
+    "全部文字为同一黑体字面，未见方块、问号、回退字形；按钮文字均在框内，无截断、无压叠。",
+    "页脚说明“当前界面…默认：界面 100%、主题自动（经营时间）。”末尾换行受字宽影响：第五批 1280@100 为单行完整；本批 1280@100 末尾句号“。”单独掉到第二行（行首标点），对话框因此增高一行（约 12px，仍在窗口内）。1920@100 同样现象（未读 before，推断同因）。",
+    "1280@125、1920@125：页脚断在“（经营时 / 间）。”，“时间”被拆开且下一行以孤字开头（未读 before，推断为换字体后字宽变化引起）。",
+    "1280@150、1920@150：页脚第二行以“）。”开头。第五批 1280@150 第二行已是单独的“。”（行首标点既有），本批只是多带了“）”，不判为本批新引入；1920@150 未读 before，按同宽推断。",
+    "全角“·”在“设置 · 仅本次会话”“自动 · 跟经营时间”、页脚、状态栏中比第五批更松（对照 before 确认）；“自动 · 跟经营时间”按钮在 100% 变宽但未挤占“白天”“夜晚”。属已报告需设计决定项 1。",
+    "第五批数字（06:00–18:00、100%、150%）为 Open Sans SemiBold 偏粗，本批与中文统一为 Regular。",
+    "字重层次：对话框标题与小节标题“界面缩放/主题/语言”与正文的差异主要靠字号，Medium 与 Regular 区分弱但可读，不影响读取。"
+  ],
+  "rows": [
+    {"window": "1280x720", "scale": 100, "theme": "day", "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1280-day/screens/SET-DAY-1280x720-100-day.png", "sha256_from_list": "c0dab305dff7a31bd70f54d151b75bac5143c3b91eb517ac9574ec3f8dd38df2 (未由本人重算)", "result": "font-issue", "issues": ["minor：页脚说明末尾“。”单独成行（行首标点）；第五批同位置为单行完整，确认为换字体后字宽变化引起（C2-R9g14B6-r05-01）"], "before_read": true, "viewed": true},
+    {"window": "1280x720", "scale": 125, "theme": "day", "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1280-day/screens/SET-DAY-1280x720-125-day.png", "sha256_from_list": "a6dd7bbc7b7edf7007abaa465b41f657bb20d2d95115e9b1feb68614bf821262 (未由本人重算)", "result": "font-issue", "issues": ["minor：页脚断在“（经营时 / 间）。”，拆词，次行以孤字开头（未读 before，推断为换字体引起）（C2-R9g14B6-r05-02）"], "before_read": false, "viewed": true},
+    {"window": "1280x720", "scale": 150, "theme": "day", "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1280-day/screens/SET-DAY-1280x720-150-day.png", "sha256_from_list": "d88ddad4df398d8ee2f1a2695c72bd657c6239904d419ec8f0c9c29890000084 (未由本人重算)", "result": "font-ok", "issues": [], "observations": ["页脚第二行以“）。”开头；第五批已有单独“。”行首，既有问题，非本批引入"], "before_read": true, "viewed": true},
+    {"window": "1920x1080", "scale": 100, "theme": "day", "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1920-day/screens/SET-DAY-1920x1080-100-day.png", "sha256_from_list": "47906ed968dff7953193a58e63699cb39facb98c70db4d2aaa59b3950b595034 (未由本人重算)", "result": "font-issue", "issues": ["minor：页脚说明末尾“。”单独成行（行首标点）；未读本变体 before，按 1280@100 同宽对话框对照推断为换字体引起（C2-R9g14B6-r05-01）"], "before_read": false, "viewed": true},
+    {"window": "1920x1080", "scale": 125, "theme": "day", "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1920-day/screens/SET-DAY-1920x1080-125-day.png", "sha256_from_list": "7680219e3c88b2a180103a26e0be09f2f40f9ba97f2f253fb5a51b4d5d9c50e3 (未由本人重算)", "result": "font-issue", "issues": ["minor：页脚断在“（经营时 / 间）。”，拆词（推断为换字体引起）（C2-R9g14B6-r05-02）"], "before_read": false, "viewed": true},
+    {"window": "1920x1080", "scale": 150, "theme": "day", "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1920-day/screens/SET-DAY-1920x1080-150-day.png", "sha256_from_list": "813faa20cdb87699f63d71e78fb158a3c28f13bc95c07e8fab6c54f8a66eb90a (未由本人重算)", "result": "font-ok", "issues": [], "observations": ["页脚第二行以“）。”开头；按 1280@150 before 推断行首标点既有，非本批引入"], "before_read": false, "viewed": true}
+  ]
+}

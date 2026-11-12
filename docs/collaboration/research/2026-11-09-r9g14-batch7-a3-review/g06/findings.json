@@ -1,0 +1,38 @@
+{
+ "group": "g06",
+ "pages": ["BUILD-PLACE", "BUILD-REMOTE", "EXP-03"],
+ "rows_total": 27,
+ "note": "本组三页在 todo.json 中均为“连带（无本页指定项）”。本人只读截图与设计图，未运行任何程序；sha256 取自 todo.json，未由本人重算。结论由统筹与其他组合并核定。",
+ "a_items": [
+  {"item":"A1","status":"not-in-group","reason":"帮助页事项，本组无帮助页；本组可见文字中未见玩家可见“RP”（顶栏、经营概况均写“研究点”）"},
+  {"item":"A2","status":"not-in-group","reason":"H11 事项，本组无帮助页"},
+  {"item":"A3","status":"not-in-group","reason":"帮助底栏事项，本组无帮助页"},
+  {"item":"A4","status":"not-in-group","reason":"帮助正文事项，本组无帮助页"},
+  {"item":"A5","status":"not-in-group","reason":"帮助页文案事项，本组无帮助页"},
+  {"item":"B1","status":"partial","scope_note":"本组无 B1 上报位置；按连带检查","evidence":[
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/BUILD-PLACE-1920x1080-100-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/BUILD-PLACE-1920x1080-125-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/EXP-03-1280x720-100-day.png"],
+   "reason":"未见本批引起的新拆词或回退（两张已对照 before 目视相同）；“100 热量”等数字单位均未拆。但本组仍有通用断行保护未覆盖的残留：BUILD-PLACE 警告框“热/修”（1920@100）、“会发/生”（1920@125/150）拆词；EXP-03 1280@100 day 底栏通知条句号“。”孤立折行并被裁。均为第六批已存在（前两张已对照 before 的为确认，其余推断），不是本批回退，但说明 B1 机制只覆盖上报标签，未全局生效。"},
+  {"item":"B2","status":"not-in-group","reason":"B2 接入区域（差额表、右栏详情 FLOW-CANCEL-REPAIR、帮助目录）不在本组页面；本组右栏与列表未见整行规则带来的异常留白或回退。BUILD-PLACE 左列建造列表末卡被截（非 B2 接入区域，设计末卡也被截）"},
+  {"item":"B3","status":"resolved","evidence":[
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/BUILD-PLACE-1280x720-100-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/BUILD-PLACE-1920x1080-100-day.png"],
+   "reason":"连带：BUILD-PLACE 12 张上的“风机底座 · 1×1”悬浮标签末字均不贴边，右侧留白与左侧接近；与第六批相比目视差别极小（+2px 级），未见回退。B3 指定页 LAY-01 不在本组。"},
+  {"item":"C1","status":"partial","evidence":[
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/BUILD-REMOTE-1280x720-100-night.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/EXP-03-1920x1080-100-day.png"],
+   "reason":"仅观察，不强判：经营概况数值在 100% 与 125/150% 下目视粗细接近、均略重于标签，但 Regular/Medium 在此字号本人无法可靠分辨。实现者称运行时字面已是 Medium（无产品改动），本人未核源码。"}
+ ],
+ "b_batch6_issues": {"count":0,"note":"本组 27 行 batch6_issues 均为空数组，无需逐条处理。"},
+ "c_new_differences": [
+  {"id":"C2-R9g14B7-g06-01","page":"EXP-03","variant":"1280x720@100 day","phenomenon":"底栏扩建通知条单行放不下：首行排到“永久地形保留”，句号“。”单独折到第二行，第二行只露上半并被通知框下沿裁切；通知框高出底栏、压到地图下缘。同页 1280@100 night（主题段较短）与 125/150%（无主题段）单行放下。","design_basis":"pages-r3/EXP-03/mockup.png：底栏无此通知条，只有状态与操作提示；A3 第 1 节：截断/溢出不得 PASS","severity":"major","caused_by_batch7":"否（确认：第六批同位置 suite-r3r9g14b6-r2 EXP-03-1280x720-100-day.png 目视相同；第六批复验未记录此问题）"},
+  {"id":"C2-R9g14B7-g06-02","page":"BUILD-PLACE","variant":"1920x1080@100 day/night","phenomenon":"右栏橙色警告框正文“寿命耗尽会发生热损坏，热 / 修更贵”把“热修”拆在两行。","design_basis":"设计图无此警告框（设计差异 D3）；任务 B1 要求换字体后不拆词","severity":"minor","caused_by_batch7":"否（day 已对照第六批，确认相同；night 推断相同）"},
+  {"id":"C2-R9g14B7-g06-03","page":"BUILD-PLACE","variant":"1920x1080@125/150 day/night","phenomenon":"同一警告框“寿命耗尽会发 / 生热损坏”把“发生”拆在两行。","design_basis":"同上","severity":"minor","caused_by_batch7":"推断否（未读 before；“发生”不在 CJK_WORDS 词表，ICU 无中文词典）"},
+  {"id":"C2-R9g14B7-g06-04","page":"BUILD-PLACE","variant":"1280@100 day/night、1920@100/150 day/night","phenomenon":"警告框文字 3 行，框高约 5–6 行，下半大片空白。","design_basis":"设计无此框；层次/留白","severity":"minor","caused_by_batch7":"否（1280@100 day 与 1920@100 day 已对照第六批，相同）"},
+  {"id":"C2-R9g14B7-g06-05","page":"BUILD-PLACE","variant":"1280@150 day/night、1920@125/150 day/night","phenomenon":"左列建造列表末张卡片被底部提示行/视口截去（1280@150 卡底边压住、1920@125 第二行下半被裁、1920@150 只露标题行）。","design_basis":"设计 1280/1920@100 末卡也被截；不在 B2 接入区域","severity":"minor","caused_by_batch7":"推断否（非本批 B2 接入区域）"},
+  {"id":"C2-R9g14B7-g06-06","page":"BUILD-REMOTE / EXP-03","variant":"1280@125/150","phenomenon":"收入卡第 2、3 行间约一行空白，经营概况卡下方空白。","design_basis":"mockup.png 收入卡与经营概况卡紧凑无空行","severity":"minor","caused_by_batch7":"否（BUILD-REMOTE 1280@125 day 已对照第六批，相同）"},
+  {"id":"C2-R9g14B7-g06-07","page":"EXP-03","variant":"1920@150 day/night","phenomenon":"底栏通知条文字几乎占满框高，上下内距约 1–2px。","design_basis":"设计无此通知条","severity":"minor","caused_by_batch7":"推断否（未读 before）"}
+ ],
+ "page_level_design_diffs_note":"三页的设计级差异（地图美术、卡头第二行/缩放百分比、右栏收入卡/警告框文案、底栏主题段、125/150% 版式、教程卡等）分列于各 page-*.json 的 common_design_diffs，均判“仍在”，非本批引入（推断）。"
+}

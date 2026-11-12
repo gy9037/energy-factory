@@ -1,0 +1,191 @@
+{
+  "page": "H10",
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H10/mockup.png（1280/100/day）",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H10/mockup-1920-100-day.png"
+  ],
+  "before_read": [],
+  "page_notes": "W3：设计原文“运营页的现金明细列出售电收入…”——产品已恢复为“现金明细列出售电收入”（第七批为“分别列出”），已验证（目视，全部 12 张）。第一段产品仍为“实际退款在成交时按该台实际建造价×10%×剩余寿命／寿命上限重新计算（向下取整）”，设计为“实际退款在成交时重新计算：该台实际建造价×10%×剩余寿命 / 寿命上限（向下取整）”——属实现者 W3 表中“保留”项（report.md §2 W3 H10 行，理由为 ≥2em 行尾实测），与设计不一致，已列需设计决定（§6 第 4 条）。12 张中未见行首禁则标点/“×”/“→”、未见数字与单位分开、未见拉丁/数字串拆开、未见非段末行 ≥2 字行尾空白。“×”以全角宽字形显示（用户 §11 接受现状）。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-100-day.png",
+      "sha256_from_list": "11291c261dd10e5f486570be19bd70dd32ecfe01d9c1cefed3ffc2dbc01d1c38（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup.png。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（标题栏多副标题“只读：查看和定位不会改动游戏”、底部“?”未确认阅读提示替代设计“当前状态：未确认已阅读”、定位按钮“定位：运营页 · F01 现金明细”vs 设计“定位相关入口”）；仍在：C2-R9g14B5-H10-EXTRA-SELECT-NOTE（灰字“需要先在地图或设备页选中一台设备，才能定位到它。”，实现者称需设计决定）。第一段文案与设计不同（W3 保留项）。断行：第 1 段“…×10%×剩余寿 / 命／寿命上限…”“…出售储能 / 会丢弃…”，第 2 段“…出售、 / 升级、土地…”。已不在：“出售储 / 能”（第七批记，现“储能”同在第 2 行末；且按 §12 不计）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "无四条问题；“寿 / 命”为汉字间断行，§12 允许"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "“现金明细列出”已恢复设计原文；第一段公式句仍为第七批改写（实现者保留并给出实测理由，需设计决定）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-125-day.png",
+      "sha256_from_list": "83232e1ef1c6cddf4e29c728be607132a7db842afb42ac10c6d6cad9aa56cd1e（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（标题栏无副标题而“Esc 返回”贴在标题旁、弹窗加宽、底部 ? 提示、定位按钮文案）；仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150（底栏无“主题：…”）；仍在：C2-R9g14B5-H10-EXTRA-SELECT-NOTE；仍在：两段之间几乎无段距。断行：“…剩余寿命／寿命 / 上限…”“…成交时的实 / 际库存。”“…升级、土 / 地、救助等…”，均为汉字间断行。“升 / 级”（第七批记）已不在；“实 / 际”“土 / 地”按 §12 不计。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "无四条问题"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 1280@100"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-150-day.png",
+      "sha256_from_list": "6746bd7a55ef0569ebd89ac0f3d9313ed08113ce508ad8848c316f86c1b57833（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150；仍在：C2-R9g14B5-H10-EXTRA-SELECT-NOTE（灰字行完整，未被遮挡）；段距近 0。断行：“…×10%×剩余 / 寿命／…出售 / 储能会丢弃…”“…维修、购买、出 / 售、升级…”。第 2 段“出 / 售”为汉字间断行，按 §12 不计（第七批此处为“购买、 / 出售”，断点因“现金明细列出”恢复原文而移动，推断）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "无四条问题"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 1280@100"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H10-1280x720-100-night.png",
+      "sha256_from_list": "26b3128836e31ed614fb7c19cbe5aaa431f3157dd3aa06f14a7f9bc7534da3cb（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（night），以 mockup.png 为参照。弹窗内容与断行同 1280@100 day（夜间地图，底栏“主题：夜晚 · 启动参数”）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。已不在：“储 / 能”拆分（且按 §12 不计）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "同 day"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H10-1280x720-125-night.png",
+      "sha256_from_list": "83232e1ef1c6cddf4e29c728be607132a7db842afb42ac10c6d6cad9aa56cd1e（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1280@125 day 同 hash，照抄结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL（夜间图与白天字节相同）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "同 1280@125 day"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 1280@125 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-125-day.png"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H10-1280x720-150-night.png",
+      "sha256_from_list": "6746bd7a55ef0569ebd89ac0f3d9313ed08113ce508ad8848c316f86c1b57833（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1280@150 day 同 hash，照抄结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "同 1280@150 day"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 1280@150 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-150-day.png"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-100-day.png",
+      "sha256_from_list": "245970d8f446fd1b6a75ea30adc09850c5c496f76947b55d2fba5fe90c6bc957（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup-1920-100-day.png。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗约 x441–1479，设计约 341–1579；副标题；底部 ? 提示；定位按钮文案）；仍在：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。弹窗较窄，断行与设计不同（设计两段各 2 行，产品 3/2 行）。断行：“…×10%×剩余寿 / 命／…出售储能 / 会丢弃成交时的实际库存。”“…购买、出售、 / 升级、土地…”。已不在：“出售储 / 能”（且按 §12 不计）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "无四条问题"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "“现金明细列出”与设计一致；第一段公式句仍与设计不同（保留项）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-125-day.png",
+      "sha256_from_list": "48af2e1fa1301fe12e1621123f47f03680a5ec97f053589f0b0af732d1cea400（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗约 x376–1544、副标题、底部 ? 提示、定位按钮文案）；仍在：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。断行同 1920@100（“剩余寿 / 命”“出售储能 / 会丢弃”“出售、 / 升级”）。已不在：“出售储 / 能”（且按 §12 不计）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "无四条问题"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 1920@100"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-150-day.png",
+      "sha256_from_list": "15fe1d4128986eeff639bd7fe81d52a9cf3a3f518931562865aff12180279015（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗约 x278–1641，盖住右栏左部与标题）；仍在：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。断行同 1920@100（“剩余寿 / 命”“出售储能 / 会丢弃”“出售、 / 升级”），首行末“剩余寿”贴近右界。已不在：“出售储 / 能”（且按 §12 不计）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "无四条问题"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 1920@100"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H10-1920x1080-100-night.png",
+      "sha256_from_list": "1424781866f55619bc1dd117fd051dbe86b76a0794b191e7a92c46d94a328ba8（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（night），以 mockup-1920-100-day.png 为参照。弹窗与断行同 1920@100 day（夜间地图，底栏“主题：夜晚 · 启动参数”）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。已不在：“储 / 能”拆分（且按 §12 不计）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "同 day"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H10-1920x1080-125-night.png",
+      "sha256_from_list": "2542822156859e42e976ba202cdc86476d29597e948c550e08b9458dfe20bd4c（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。同 1920@125 day（夜间地图）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。已不在：“储 / 能”拆分（且按 §12 不计）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "同 day"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H10-1920x1080-150-night.png",
+      "sha256_from_list": "1eb1fd4f44b55827397719fd11c2d841c3be4f2e4fc03b386d10e45a95a6ed3b（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。同 1920@150 day（夜间地图）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。已不在：“储 / 能”拆分（且按 §12 不计）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "同 day"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    }
+  ]
+}

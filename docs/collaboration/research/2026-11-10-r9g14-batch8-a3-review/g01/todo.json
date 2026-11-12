@@ -1,0 +1,218 @@
+{
+ "source": "research/2026-11-09-r9g14-claude-dev-batch8-wrap/screenshots.json",
+ "pages": [
+  {
+   "page": "A1-build",
+   "images": 5,
+   "batch8_items": [
+    "W1/W2 断行（§12.2 四条）"
+   ],
+   "design_dir": null,
+   "design_files": []
+  },
+  {
+   "page": "A1-fit",
+   "images": 2,
+   "batch8_items": [
+    "W1/W2 断行（§12.2 四条）"
+   ],
+   "design_dir": null,
+   "design_files": []
+  },
+  {
+   "page": "A1-selected",
+   "images": 2,
+   "batch8_items": [
+    "W1/W2 断行（§12.2 四条）"
+   ],
+   "design_dir": null,
+   "design_files": []
+  },
+  {
+   "page": "FIRSTRUN-tutorial",
+   "images": 1,
+   "batch8_items": [
+    "W1/W2 断行（§12.2 四条）"
+   ],
+   "design_dir": null,
+   "design_files": []
+  }
+ ],
+ "rows": [
+  {
+   "page": "A1-build",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/a1-shot/screens/a1-1280x720@100-build.png",
+   "sha256": "dd5a770f8e0b0cd9009f590d9170656dc4bbfe6aea7f2b43be5bf024344cf370",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1280x720@100-build.png",
+   "batch7_review": {
+    "main": {
+     "result": "PARTIAL",
+     "diff": "无设计图，无法确认与效果图一致。与第六批对照仅见浮标标签右缘略加宽，其余像素布局目视相同。风险说明 4 行：“…超过 / 100 热量后，…寿命耗尽 / 会发生热损坏…”，行尾无明显 ≥2 字空白、无拆词。列表末卡被截为既有现象。",
+     "new_issues": []
+    }
+   }
+  },
+  {
+   "page": "A1-build",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/a1-shot/screens/a1-1280x720@125-build.png",
+   "sha256": "3e3672f1fcb206cd994fbfef4a6af337508c42333856541dfdeeab4f0aa48883",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1280x720@125-build.png",
+   "batch7_review": {
+    "main": {
+     "result": "PARTIAL",
+     "diff": "无设计图，无法确认与效果图一致。风险说明为短版两行+“查看风险详情”，在框内；参数表右对齐数值完整；浮标右侧有内距。未见换行/溢出问题。",
+     "new_issues": []
+    }
+   }
+  },
+  {
+   "page": "A1-build",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/a1-shot/screens/a1-1920x1080@100-build.png",
+   "sha256": "e671bd7814aae9add291e2ffbded756a252445fe4839d179b816947584e1f63e",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1920x1080@100-build.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无设计图。右栏风险说明三行：“…超过 100 热量 / 后，每秒额外损失 10 秒寿命；寿命耗尽会发生热损坏，热 / 修更贵，修后暂停。”——“热修”被拆开（拆词）。其余（列表、参数、供电路径、浮标）完整。",
+     "new_issues": [
+      {
+       "id": "C2-R9g14B7-A1BUILD-WARN-SPLIT",
+       "desc": "风险说明“热/修更贵”拆词",
+       "severity": "minor",
+       "caused_by_batch7": "未确认（本变体未对照第六批图；第六批复验该行未记此项）"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "page": "A1-build",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/a1-shot/screens/a1-1920x1080@125-build.png",
+   "sha256": "315ace3c6556c7c6380ac4b83d5f9f133bae6e2a080d478daf23e211a06f003b",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1920x1080@125-build.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无设计图。右栏风险说明三行：“没有相邻散热设施：运行时热量只升不降。超过 / 100 热量后，每秒额外损失 10 秒寿命；寿命耗尽会发 / 生热损坏，热修更贵，修后暂停。”首行“超过”后至框右内缘约 2.5 字空白；“发生”被拆开。对照第六批同位置：第六批为“超过 100 / 热量后 … 会发生热 / 损坏”（数字与单位拆开、“热损坏”拆开），本批数字+单位已连上，但带来首行行尾空白与新的拆词位置。",
+     "new_issues": [
+      {
+       "id": "C2-R9g14B7-A1BUILD-WARN-TAILGAP",
+       "desc": "风险说明首行“超过”后行尾空白约 2.5 字",
+       "severity": "minor",
+       "caused_by_batch7": "确认（与第六批同位置对照，断行由本批改变）"
+      },
+      {
+       "id": "C2-R9g14B7-A1BUILD-WARN-SPLIT",
+       "desc": "风险说明“会发/生热损坏”拆词",
+       "severity": "minor",
+       "caused_by_batch7": "确认拆词位置由本批改变（第六批为“热/损坏”拆开，属既有拆词转移）"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "page": "A1-build",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/a1-shot/screens/a1-1920x1080@150-build.png",
+   "sha256": "97cce683354b03580b66d4b80e41a881a2d097213ae928ea2eb0d05bbd6cbb7f",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1920x1080@150-build.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无设计图。右栏风险说明与 1920@125 同样断行：“…超过 / 100 热量后，…寿命耗尽会发 / 生热损坏，热修更贵，修后暂停。”首行“超过”后约 2–2.5 字空白；“发/生”拆开。说明框下部留有较大空白（框高大于文字）。其余元素完整。",
+     "new_issues": [
+      {
+       "id": "C2-R9g14B7-A1BUILD-WARN-TAILGAP",
+       "desc": "风险说明首行“超过”后行尾空白约 2–2.5 字",
+       "severity": "minor",
+       "caused_by_batch7": "推断（与 1920@125 同机制；本变体未对照第六批图）"
+      },
+      {
+       "id": "C2-R9g14B7-A1BUILD-WARN-SPLIT",
+       "desc": "风险说明“会发/生热损坏”拆词",
+       "severity": "minor",
+       "caused_by_batch7": "推断（同上）"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "page": "A1-fit",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/a1-shot/screens/a1-1280x720@125-fit.png",
+   "sha256": "53108b35c746fb9d490b3b9c49db08d43a0140da315d0ed10af881eeb1f440cc",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1280x720@125-fit.png",
+   "batch7_review": null
+  },
+  {
+   "page": "A1-fit",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/a1-shot/screens/a1-1920x1080@150-fit.png",
+   "sha256": "a6a29eb2028d2999f9acfd6878f6e7a42d9ef1245ef39763accb28353c859fef",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1920x1080@150-fit.png",
+   "batch7_review": null
+  },
+  {
+   "page": "A1-selected",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/a1-shot/screens/a1-1280x720@125-selected.png",
+   "sha256": "8378925962df7d1d7f76f8319ff576bfb686adf8bdee771041467c56cbee1f58",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1280x720@125-selected.png",
+   "batch7_review": {
+    "main": {
+     "result": "PARTIAL",
+     "diff": "无设计图。“选中高亮，其他淡化”单行、参数右对齐、供电路径两行卡完整；“设备详情…”在卡内。未见问题。",
+     "new_issues": []
+    }
+   }
+  },
+  {
+   "page": "A1-selected",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/a1-shot/screens/a1-1280x720@150-selected.png",
+   "sha256": "cc31f657ed225435de97491927e592d3e0b5d9852e9bcfa56673df2b6224f6dd",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1280x720@150-selected.png",
+   "batch7_review": {
+    "main": {
+     "result": "PARTIAL",
+     "diff": "无设计图。同 125%，全部在容器内；浮标右内距正常。未见问题。",
+     "new_issues": []
+    }
+   }
+  },
+  {
+   "page": "FIRSTRUN-tutorial",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/firstrun-shot/screens/firstrun-1280x720-tutorial.png",
+   "sha256": "8ee2cb57c3dbe2ca4004d96c0130760c494d3e6883b36331a7b3452237623e69",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/firstrun-shot/screens/firstrun-1280x720-tutorial.png",
+   "batch7_review": null
+  }
+ ]
+}

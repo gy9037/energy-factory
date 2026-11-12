@@ -1,0 +1,107 @@
+{
+ "group": "g02",
+ "pages": ["12SLOT-draft", "12SLOT-locate", "12SLOT-settings"],
+ "images": 33,
+ "viewed": 33,
+ "method": "逐张 Read 第八批 PNG 目视；无设计图（3 页 design_dir 均为 null）；读 1 张 before（1920x1080-125-night-locate，第七批）。sha256 取自 todo.json，未由本人重算。像素位置为目测近似。",
+ "items": [
+  {
+   "id": "W1",
+   "verdict": "resolved",
+   "paths": ["12SLOT-draft 全部 12 张", "12SLOT-locate 全部 9 张", "12SLOT-settings 全部 12 张"],
+   "reason": "本组可见正文（差额表、草稿操作说明、教程浮窗 F0x 行与 TUT 行、设置状态行）未见行首禁则标点或“×”“→”、未见数字与单位拆开（“980 金币”“12000 金币”“0 金币”）、未见拉丁/数字串拆开（Enter、Space+左键、T3-00、06:00–18:00、TUT-01 等）。汉字间断行（继/续、未/应用、选种/类、选/中、时/间）按 §12 不计。"
+  },
+  {
+   "id": "W2",
+   "verdict": "resolved",
+   "paths": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-100-day-settings.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-150-day-settings.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-150-day-draft.png"
+   ],
+   "reason": "12SLOT-settings 12 张状态行第 1 行均延伸到正文右界（余量 <1 字），第七批的 3–5 字行尾空白全部消失；第 2 行“间）”/“时间）”为段末不计。草稿操作说明（W2 改“也可用”）在 1920@100/125/150 均无 ≥2 字行尾空白、Enter 不再孤立。文案去掉句末“。”和“也可用”属实现者已列需设计决定（D8 §6-4）。"
+  },
+  {"id": "W3", "verdict": "not-in-group", "paths": [], "reason": "本组不含帮助页 H01–H14。"},
+  {
+   "id": "B2",
+   "verdict": "resolved",
+   "paths": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-100-day-draft.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-100-day-draft.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-125-day-draft.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-150-day-draft.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-150-day-draft.png"
+   ],
+   "reason": "12SLOT-draft 差额表 12 张首屏末行均完整，被遮行整行隐藏，未见只露上半/下半的文字行（任务指定的 1280@100、1920@100/125/150 day/night 全部达成）。隐藏后按钮行上方留约 15–30px 空白（≤1 行），1280@150 只剩一整行 + 约 29px 空白，判 minor，实现者已列需设计决定（D8 §6-1），不判本批未修。"
+  },
+  {
+   "id": "B2b",
+   "verdict": "partial",
+   "paths": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-150-day-locate.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-150-day-locate.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-100-day-locate.png"
+   ],
+   "reason": "首行裁切：9 张均已不在（1280@150 首行 F05、1920@150 首行 F03、其余首行 F03/F04 完整）。压右栏：1920@150、1280@100 不再压右栏（浮窗在导航栏与右栏之间），1920@100/125 本不压；1280@150 day/night 仍整窗居中盖住右栏大部分及顶栏读数——实现者已列需设计决定（D8 §6-3），故整体记 partial 而非 not-resolved。本组无 1280@125 locate 图。"
+  }
+ ],
+ "batch7_known": [
+  {"item": "12SLOT-draft 1280@100 day/night：差额表首屏第 3 行“采购支出…”下半被按钮行遮", "status": "resolved"},
+  {"item": "12SLOT-draft 1280@100/125 day/night：“继/续”拆词", "status": "not-counted-under-§12"},
+  {"item": "12SLOT-draft 1280@150 day/night：建造列表第 3 卡“太阳能电站”只露上半（观察，非 B2 范围）", "status": "not-resolved"},
+  {"item": "C2-R9g14B6-002：12SLOT-draft 1920@100 day/night 差额表末行“续”下半被裁", "status": "resolved"},
+  {"item": "12SLOT-draft 1920@100/125/150：“未/应用”拆词", "status": "not-counted-under-§12"},
+  {"item": "12SLOT-draft 1920@100：“选种/类放置”拆词", "status": "not-counted-under-§12"},
+  {"item": "12SLOT-draft 1920@125 day/night：差额表末行“退款…实际经”下半被遮", "status": "resolved"},
+  {"item": "12SLOT-draft 1920@150 day/night：差额表末行“余额 980 金币 → 预计 980 金币”下半被遮", "status": "resolved"},
+  {"item": "C2-R9g14B6-001：1920@150 “Ente/r 选中”（第七批已 resolved）", "status": "resolved"},
+  {"item": "s02-12SLOT-locate-1280-150-day/night：首行“F04 峡谷厂区…”上半被裁", "status": "resolved"},
+  {"item": "C2-R9g14B7-g03-006 / s02-12SLOT-locate-1920-150-day/night：首行“F02 河湾工厂…”上半被裁", "status": "resolved"},
+  {"item": "C2-R9g14B7-g03-007：1920@150 教程浮窗压住右栏左缘", "status": "resolved"},
+  {"item": "12SLOT-settings 1280@100、1920@100 day/night：状态行首行约 5 字行尾空白", "status": "resolved"},
+  {"item": "12SLOT-settings 1280@150、1920@150 day/night（C2-R9g14B6-SET-WRAP 衍生）：首行约 4–5 字行尾空白", "status": "resolved"},
+  {"item": "12SLOT-settings 1920@125 day/night：首行约 3 字行尾空白", "status": "resolved"}
+ ],
+ "new_issues": [
+  {
+   "id": "C2-R9g14B8-g02-001",
+   "page": "12SLOT-draft",
+   "variants": ["1280x720@150 day", "1280x720@150 night"],
+   "phenomenon": "差额表首屏由第七批的两整行减为一整行“差额表（当前预览，实际经营”，下方到按钮行约 29px 空白；首屏看不到任何差额数值，需滚动。",
+   "design_basis": "无设计图；R9d §1.2 差额区固定 64/160（D8 §6-1 引用，未本人核对）",
+   "severity": "minor",
+   "caused_by_batch8": "确认（对照 todo batch7_review 两整行的描述；B2 整行规则所致）；实现者已列需设计决定"
+  },
+  {
+   "id": "C2-R9g14B8-g02-002",
+   "page": "12SLOT-draft",
+   "variants": ["1280x720@100 day/night", "1920x1080@100 day/night", "1920x1080@125 day/night", "1920x1080@150 day/night"],
+   "phenomenon": "差额表末行整行隐藏后，按钮行上方留约 15–25px 空白（≤1 行）。",
+   "design_basis": "无设计图",
+   "severity": "minor",
+   "caused_by_batch8": "确认（B2 改动的预期结果）；实现者已列需设计决定（D8 §6-1）"
+  },
+  {
+   "id": "C2-R9g14B8-g02-003",
+   "page": "12SLOT-locate",
+   "variants": ["1280x720@150 day", "1280x720@150 night"],
+   "phenomenon": "教程浮窗仍整窗居中，盖住右栏大部分（只露右侧残字“输电/降压/8 台/电优先/研究点”等）并盖住顶栏读数（标题、日期、金币、研究点只露上沿）。",
+   "design_basis": "无设计图",
+   "severity": "major",
+   "caused_by_batch8": "否（既有，推断；第七批 1920@150 同类已记 g03-007，1280@150 实现者 D8 §2 B2b 明确未改）；实现者已列需设计决定（D8 §6-3）"
+  },
+  {
+   "id": "C2-R9g14B8-g02-004",
+   "page": "12SLOT-locate / 12SLOT-settings",
+   "variants": ["12SLOT-locate 1920x1080@125 night", "12SLOT-settings 1280x720@125 day/night", "12SLOT-settings 1920x1080@125 day/night"],
+   "phenomenon": "125% 下浮窗/设置窗标题为纯文字（“教程”“设置 · 仅本次会话”），没有 100%/150% 的“—”折叠条框样式，缩放间不一致。",
+   "design_basis": "无设计图",
+   "severity": "minor",
+   "caused_by_batch8": "否：locate 1920@125 night 与第七批 before 目视相同（已验证）；settings 未对照 before（推断既有）。非本批范围，仅记观察"
+  }
+ ],
+ "not_counted_notes": [
+  "12SLOT-draft 各缩放建造列表底部露出下一张卡上边框或半张卡（1280@150 第 3 卡“太阳能电站”半露）：可滚动列表，不在本批 B2 清单，D8 §5 已列为未接入整行规则的滚动区。",
+  "12SLOT-settings 1280@150 紧凑布局缺少三行说明小字：未对照 before，推断既有，非本批。"
+ ]
+}

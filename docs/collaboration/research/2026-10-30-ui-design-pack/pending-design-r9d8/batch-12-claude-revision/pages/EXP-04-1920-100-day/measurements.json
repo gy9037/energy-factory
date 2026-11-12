@@ -1,0 +1,5821 @@
+{
+ "vectorArrows": [],
+ "vectorIcons": [
+  {
+   "icon": "pack-outline",
+   "rect": [
+    363.5,
+    268,
+    585,
+    351
+   ],
+   "parent": "box exp-preview"
+  }
+ ],
+ "geometry": {
+  "version": "R9d8-b12-20261110-v1",
+  "revisions": [
+   "b12-EXP-m-status-body+2",
+   "b12-EXP-k-reason-ff8a7a",
+   "b12-EXP-g2-statusbar-overlap-measured",
+   "b11-item1-overview-values-600-at-100",
+   "b11-item2-EXP04-candidate",
+   "b06-F01-nav",
+   "b06-F01-income-gradient",
+   "b06-F01-route-state",
+   "b06-F02-dev-repair-amount-explicit",
+   "b07-R01-dev-columns",
+   "b07-R02-card-status",
+   "b07-R03-footprint-shape",
+   "b07-R05-scrollbar",
+   "b07-R06-pending",
+   "b07-B1-filterscroll-variant",
+   "b07-B3-vector-check",
+   "b07-B4-upgrade-reason",
+   "b07-B5-key-amount",
+   "b07-B7-arrow-rule",
+   "b08-3-repair-body-role",
+   "b08-4-income-total-key-amount",
+   "b08-6-b4-group-spacing",
+   "b08-7-main-route-hi",
+   "b08-R04-card-wrap",
+   "b09-1-main-state-healthy",
+   "b09-2-outer-box-offsets",
+   "b09-3-long-name-fixture",
+   "b10-1-source-han-sans-cn-regular-medium"
+  ],
+  "cardConvention": "outer box incl. 1px border; spec offsets from outer edge; CSS = spec - 1",
+  "kind": "EXP",
+  "ui": 100,
+  "theme": "day",
+  "chosen": "U3",
+  "window": [
+   1920,
+   1080
+  ],
+  "variant": "current",
+  "sourceMode": "design synthesis, not product execution",
+  "exp": {
+   "table": "R9d4.md:156-163",
+   "modal": [
+    340,
+    180,
+    1240,
+    720
+   ],
+   "head": 64,
+   "foot": 68,
+   "col": 584,
+   "preview": [
+    584,
+    351
+   ],
+   "leftCol": [
+    24,
+    88
+   ],
+   "rightCol": [
+    632,
+    88
+   ],
+   "usableH": 540,
+   "rightContentH": 316,
+   "leftContentH": 407,
+   "fonts": {
+    "body": 16,
+    "status": 18,
+    "statusWeight": 600,
+    "sec": 14,
+    "mtitle": 18,
+    "btnFs": 16,
+    "coin": 16
+   },
+   "reasonColor": "#ff8a7a",
+   "tableLabel": {
+    "color": "#deeaed",
+    "weight": 400
+   },
+   "topBarOverlap": 0,
+   "statusBarOverlap": null,
+   "modalBottom": 900,
+   "sizeDecision": "R9d4 §5 values kept (decision §13.3); top-bar / 150% status-bar overlap accepted",
+   "terrainComposite": {
+    "nativeSize": [
+     2000,
+     1200
+    ],
+    "drawnSize": [
+     585,
+     351
+    ],
+    "layers": 5,
+    "method": "native-resolution composite, single high-quality downscale"
+   }
+  },
+  "condition": {
+   "page": "EXP-04",
+   "window": [
+    1920,
+    1080
+   ],
+   "ui": 100,
+   "theme": "day",
+   "state": "coins only (R9d4.md:177 EXP-04 资金不足且科技已满足)",
+   "balance": 400,
+   "cost": 492,
+   "shortfall": 92,
+   "tech": {
+    "id": "T1-01",
+    "name": "单座一级改良"
+   },
+   "background": "none (no 1920 main-interface design in this system; empty canvas under the mask)",
+   "approved": false
+  }
+ },
+ "rects": {
+  "exp-modal": [
+   340,
+   180,
+   1240,
+   720
+  ],
+  "exp-head": [
+   341,
+   181,
+   1238,
+   63
+  ],
+  "exp-title": [
+   404,
+   198,
+   1012,
+   28
+  ],
+  "exp-esc": [
+   1436,
+   200,
+   120,
+   24
+  ],
+  "exp-preview": [
+   364,
+   268,
+   584,
+   351
+  ],
+  "exp-caption": [
+   364,
+   627,
+   584,
+   48
+  ],
+  "exp-status": [
+   972,
+   268,
+   584,
+   28
+  ],
+  "exp-cost": [
+   972,
+   296,
+   584,
+   24
+  ],
+  "exp-balance": [
+   972,
+   320,
+   584,
+   24
+  ],
+  "exp-reason-1": [
+   972,
+   344,
+   584,
+   24
+  ],
+  "exp-reason-2": [
+   972,
+   368,
+   584,
+   24
+  ],
+  "exp-table": [
+   972,
+   404,
+   584,
+   144
+  ],
+  "exp-note": [
+   972,
+   560,
+   584,
+   24
+  ],
+  "exp-foot": [
+   341,
+   832,
+   1238,
+   67
+  ],
+  "exp-back": [
+   1212,
+   848,
+   96,
+   36
+  ],
+  "exp-buy": [
+   1316,
+   848,
+   240,
+   36
+  ]
+ },
+ "containment": [
+  {
+   "id": "exp-modal",
+   "present": true,
+   "rect": [
+    340,
+    180,
+    1240,
+    720
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [],
+   "parentBoxOverflow": null,
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-head",
+   "present": true,
+   "rect": [
+    341,
+    181,
+    1238,
+    63
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-title",
+   "present": true,
+   "rect": [
+    404,
+    198,
+    1012,
+    28
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-esc",
+   "present": true,
+   "rect": [
+    1436,
+    200,
+    120,
+    24
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-preview",
+   "present": true,
+   "rect": [
+    364,
+    268,
+    584,
+    351
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-caption",
+   "present": true,
+   "rect": [
+    364,
+    627,
+    584,
+    48
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-status",
+   "present": true,
+   "rect": [
+    972,
+    268,
+    584,
+    28
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-cost",
+   "present": true,
+   "rect": [
+    972,
+    296,
+    584,
+    24
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-balance",
+   "present": true,
+   "rect": [
+    972,
+    320,
+    584,
+    24
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-reason-1",
+   "present": true,
+   "rect": [
+    972,
+    344,
+    584,
+    24
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-reason-2",
+   "present": true,
+   "rect": [
+    972,
+    368,
+    584,
+    24
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-table",
+   "present": true,
+   "rect": [
+    972,
+    404,
+    584,
+    144
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-note",
+   "present": true,
+   "rect": [
+    972,
+    560,
+    584,
+    24
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-foot",
+   "present": true,
+   "rect": [
+    341,
+    832,
+    1238,
+    67
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-back",
+   "present": true,
+   "rect": [
+    1212,
+    848,
+    96,
+    36
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "exp-buy",
+   "present": true,
+   "rect": [
+    1316,
+    848,
+    240,
+    36
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [
+    {
+     "id": "exp-modal",
+     "rect": [
+      341,
+      181,
+      1238,
+      718
+     ],
+     "scrollTop": 0,
+     "scrollable": false,
+     "overflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ],
+   "parentBoxOverflow": {
+    "parent": "exp-modal",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  }
+ ],
+ "targets": [
+  {
+   "target": "exp-title",
+   "text": "扩建 E1 · 资金不足",
+   "fontSize": 18,
+   "lineHeight": "28px",
+   "fontWeight": "600",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      404,
+      198,
+      159.219,
+      28
+     ],
+     "inkBox": [
+      404.648,
+      204.628,
+      157.986,
+      17.01
+     ],
+     "advance": 159.21,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-esc",
+   "text": "Esc 返回",
+   "fontSize": 14,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      1502.922,
+      200,
+      53.078,
+      24
+     ],
+     "inkBox": [
+      1504.336,
+      206.464,
+      50.526,
+      12.642
+     ],
+     "advance": 53.074,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-caption-1",
+   "text": "F01 平原试验站 · 扩建 E1 · 新增 41 格（金色轮廓）",
+   "fontSize": 14,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      364,
+      627,
+      331.922,
+      24
+     ],
+     "inkBox": [
+      365.414,
+      633.016,
+      320.768,
+      13.328
+     ],
+     "advance": 331.912,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-caption-2",
+   "text": "新增轮廓：共 1 块，41 格（B2–L11 范围内）",
+   "fontSize": 14,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      364,
+      651,
+      279.469,
+      24
+     ],
+     "inkBox": [
+      364.588,
+      657.016,
+      269.15,
+      13.482
+     ],
+     "advance": 279.468,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-status",
+   "text": "金币不足，暂不能购买",
+   "fontSize": 18,
+   "lineHeight": "28px",
+   "fontWeight": "600",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      972,
+      268,
+      180,
+      28
+     ],
+     "inkBox": [
+      972.468,
+      274.628,
+      178.488,
+      17.532
+     ],
+     "advance": 180,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-cost-amount",
+   "text": "492",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      1040,
+      296,
+      26.641,
+      24
+     ],
+     "inkBox": [
+      1040.32,
+      303.384,
+      25.52,
+      11.824
+     ],
+     "advance": 26.64,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-unit",
+   "text": "12",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      1163.203,
+      296,
+      17.766,
+      24
+     ],
+     "inkBox": [
+      1164.611,
+      303.384,
+      15.552,
+      11.616
+     ],
+     "advance": 17.76,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-balance-amount",
+   "text": "400",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      1059.594,
+      320,
+      26.641,
+      24
+     ],
+     "inkBox": [
+      1059.914,
+      327.384,
+      25.536,
+      11.824
+     ],
+     "advance": 26.64,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-short",
+   "text": "92",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      1157.828,
+      320,
+      17.766,
+      24
+     ],
+     "inkBox": [
+      1158.532,
+      327.384,
+      16.256,
+      11.824
+     ],
+     "advance": 17.76,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-reason-head",
+   "text": "无法购买：",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      972,
+      344,
+      80,
+      24
+     ],
+     "inkBox": [
+      972.624,
+      349.56,
+      68.592,
+      14.736
+     ],
+     "advance": 80,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-reason",
+   "text": "· 金币不足，还差 ",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      972,
+      368,
+      131.594,
+      24
+     ],
+     "inkBox": [
+      978.304,
+      373.416,
+      124.32,
+      15.296
+     ],
+     "advance": 131.584,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-reason-amount",
+   "text": "92",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      1127.172,
+      367.5,
+      17.766,
+      24
+     ],
+     "inkBox": [
+      1127.876,
+      374.884,
+      16.256,
+      11.824
+     ],
+     "advance": 17.76,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-cap-0",
+   "text": "土地包",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      972,
+      409.5,
+      48,
+      24
+     ],
+     "inkBox": [
+      972.832,
+      414.98,
+      46.544,
+      14.464
+     ],
+     "advance": 48,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-val-0",
+   "text": "E1",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "600",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      1537.266,
+      409.5,
+      18.734,
+      24
+     ],
+     "inkBox": [
+      1538.818,
+      416.708,
+      16.144,
+      11.792
+     ],
+     "advance": 18.72,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-cap-1",
+   "text": "新增格数",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      972,
+      445.5,
+      64,
+      24
+     ],
+     "inkBox": [
+      972.672,
+      450.996,
+      62.88,
+      14.832
+     ],
+     "advance": 64,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-val-1",
+   "text": "41 格",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "600",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      1518.156,
+      445.5,
+      37.844,
+      24
+     ],
+     "inkBox": [
+      1518.476,
+      450.98,
+      37.2,
+      14.88
+     ],
+     "advance": 37.84,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-cap-2",
+   "text": "总价",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      972,
+      481.5,
+      32,
+      24
+     ],
+     "inkBox": [
+      972.688,
+      487.028,
+      30.832,
+      14.88
+     ],
+     "advance": 32,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-total",
+   "text": "492",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "600",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      1528.625,
+      481.5,
+      27.375,
+      24
+     ],
+     "inkBox": [
+      1528.945,
+      488.82,
+      26.24,
+      11.904
+     ],
+     "advance": 27.36,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-cap-3",
+   "text": "科技条件",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      972,
+      518,
+      64,
+      24
+     ],
+     "inkBox": [
+      972.448,
+      523.528,
+      62.8,
+      14.768
+     ],
+     "advance": 64,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-val-3",
+   "text": "已研究（单座一级改良）",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "600",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      1380,
+      518,
+      176,
+      24
+     ],
+     "inkBox": [
+      1381.472,
+      523.272,
+      163.632,
+      15.296
+     ],
+     "advance": 176,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "exp-note",
+   "text": "购买并保存成功后，仅清除本次扩建范围内的可移除障碍，永久地形保留。",
+   "fontSize": 14,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      972,
+      561,
+      462,
+      24
+     ],
+     "inkBox": [
+      972.532,
+      567.142,
+      452.326,
+      13.356
+     ],
+     "advance": 462,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "action-exp-back",
+   "text": "返回",
+   "fontSize": 16,
+   "lineHeight": "26px",
+   "fontWeight": "400",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      1244,
+      853,
+      32,
+      26
+     ],
+     "inkBox": [
+      1244.512,
+      859.816,
+      30.192,
+      14.448
+     ],
+     "advance": 32,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "action-exp-buy",
+   "text": "确认购买（不可用）",
+   "fontSize": 16,
+   "lineHeight": "26px",
+   "fontWeight": "600",
+   "fontFamily": "SHSCN",
+   "lines": [
+    {
+     "lineBox": [
+      1364,
+      853,
+      144,
+      26
+     ],
+     "inkBox": [
+      1364.48,
+      859.272,
+      132.624,
+      15.296
+     ],
+     "advance": 144,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  }
+ ],
+ "overlaps": [],
+ "failures": {
+  "keyNotContained": [],
+  "inkPartiallyClipped": [],
+  "inkOutsideLineBox": [],
+  "inkOutsideParent": [],
+  "inkPastAdvance": [],
+  "neighbourInkOverlaps": 0,
+  "occludedText": [],
+  "horizontalScrollOverflow": []
+ },
+ "reported": {
+  "inkFullyHidden": [],
+  "inkOutsideParentContentBox": [],
+  "canvasDomAdvanceMismatchOver1px": [],
+  "multiLineElements": [],
+  "textNodes": 28,
+  "dataInkTextNodes": 28,
+  "nonDataInkTextNodes": 0,
+  "notMeasurable": {
+   "inputPlaceholders": []
+  }
+ },
+ "ink": [
+  {
+   "idx": 0,
+   "dataInk": true,
+   "element": "span.w6",
+   "text": "扩建 E1 · 资金不足",
+   "target": "exp-title",
+   "rect": [
+    404,
+    198,
+    159.219,
+    28
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 18,
+   "fontWeight": "600",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(232, 237, 240)",
+   "lineCount": 1,
+   "parent": "exp-title",
+   "parentChain": [
+    "exp-title"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    404,
+    198,
+    1012,
+    28
+   ],
+   "parentContentBox": [
+    404,
+    198,
+    1012,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "扩建 E1 · 资金不足",
+     "lineBox": [
+      404,
+      198,
+      159.219,
+      28
+     ],
+     "inkBox": [
+      404.648,
+      204.628,
+      157.986,
+      17.01
+     ],
+     "advance": 159.21,
+     "rangeWidth": 159.219,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      404.648,
+      204.628,
+      157.986,
+      17.01
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 1,
+   "dataInk": true,
+   "element": "span",
+   "text": "Esc 返回",
+   "target": "exp-esc",
+   "rect": [
+    1502.922,
+    200,
+    53.078,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 14,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(162, 188, 198)",
+   "lineCount": 1,
+   "parent": "exp-esc",
+   "parentChain": [
+    "exp-esc"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    1436,
+    200,
+    120,
+    24
+   ],
+   "parentContentBox": [
+    1436,
+    200,
+    120,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "Esc 返回",
+     "lineBox": [
+      1502.922,
+      200,
+      53.078,
+      24
+     ],
+     "inkBox": [
+      1504.336,
+      206.464,
+      50.526,
+      12.642
+     ],
+     "advance": 53.074,
+     "rangeWidth": 53.078,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1504.336,
+      206.464,
+      50.526,
+      12.642
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 2,
+   "dataInk": true,
+   "element": "span",
+   "text": "F01 平原试验站 · 扩建 E1 · 新增 41 格（金色轮廓）",
+   "target": "exp-caption-1",
+   "rect": [
+    364,
+    627,
+    331.922,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 14,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(162, 188, 198)",
+   "lineCount": 1,
+   "parent": "expline",
+   "parentChain": [
+    "expline"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    364,
+    627,
+    584,
+    24
+   ],
+   "parentContentBox": [
+    364,
+    627,
+    584,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "F01 平原试验站 · 扩建 E1 · 新增 41 格（金色轮廓）",
+     "lineBox": [
+      364,
+      627,
+      331.922,
+      24
+     ],
+     "inkBox": [
+      365.414,
+      633.016,
+      320.768,
+      13.328
+     ],
+     "advance": 331.912,
+     "rangeWidth": 331.922,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      365.414,
+      633.016,
+      320.768,
+      13.328
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 3,
+   "dataInk": true,
+   "element": "span",
+   "text": "新增轮廓：共 1 块，41 格（B2–L11 范围内）",
+   "target": "exp-caption-2",
+   "rect": [
+    364,
+    651,
+    279.469,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 14,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(162, 188, 198)",
+   "lineCount": 1,
+   "parent": "expline",
+   "parentChain": [
+    "expline"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    364,
+    651,
+    584,
+    24
+   ],
+   "parentContentBox": [
+    364,
+    651,
+    584,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "新增轮廓：共 1 块，41 格（B2–L11 范围内）",
+     "lineBox": [
+      364,
+      651,
+      279.469,
+      24
+     ],
+     "inkBox": [
+      364.588,
+      657.016,
+      269.15,
+      13.482
+     ],
+     "advance": 279.468,
+     "rangeWidth": 279.469,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      364.588,
+      657.016,
+      269.15,
+      13.482
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 4,
+   "dataInk": true,
+   "element": "span.w6",
+   "text": "金币不足，暂不能购买",
+   "target": "exp-status",
+   "rect": [
+    972,
+    268,
+    180,
+    28
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 18,
+   "fontWeight": "600",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(232, 237, 240)",
+   "lineCount": 1,
+   "parent": "exp-status",
+   "parentChain": [
+    "exp-status"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    268,
+    584,
+    28
+   ],
+   "parentContentBox": [
+    972,
+    268,
+    584,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "金币不足，暂不能购买",
+     "lineBox": [
+      972,
+      268,
+      180,
+      28
+     ],
+     "inkBox": [
+      972.468,
+      274.628,
+      178.488,
+      17.532
+     ],
+     "advance": 180,
+     "rangeWidth": 180,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      972.468,
+      274.628,
+      178.488,
+      17.532
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 5,
+   "dataInk": true,
+   "element": "span",
+   "text": "费用：",
+   "target": null,
+   "rect": [
+    972,
+    296,
+    48,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "exp-cost",
+   "parentChain": [
+    "exp-cost"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    296,
+    584,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    296,
+    584,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "费用：",
+     "lineBox": [
+      972,
+      296,
+      48,
+      24
+     ],
+     "inkBox": [
+      972.688,
+      301.56,
+      36.528,
+      14.8
+     ],
+     "advance": 48,
+     "rangeWidth": 48,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      972.688,
+      301.56,
+      36.528,
+      14.8
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 6,
+   "dataInk": true,
+   "element": "span",
+   "text": "492",
+   "target": "exp-cost-amount",
+   "rect": [
+    1040,
+    296,
+    26.641,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "exp-cost",
+   "parentChain": [
+    "exp-cost"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    296,
+    584,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    296,
+    584,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "492",
+     "lineBox": [
+      1040,
+      296,
+      26.641,
+      24
+     ],
+     "inkBox": [
+      1040.32,
+      303.384,
+      25.52,
+      11.824
+     ],
+     "advance": 26.64,
+     "rangeWidth": 26.641,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1040.32,
+      303.384,
+      25.52,
+      11.824
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 7,
+   "dataInk": true,
+   "element": "span",
+   "text": " = 41 格 × ",
+   "target": null,
+   "rect": [
+    1066.641,
+    296,
+    76.563,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "pre",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "exp-cost",
+   "parentChain": [
+    "exp-cost"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    296,
+    584,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    296,
+    584,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "= 41 格 ×",
+     "lineBox": [
+      1070.219,
+      296,
+      69.406,
+      24
+     ],
+     "inkBox": [
+      1070.827,
+      301.544,
+      65.936,
+      14.752
+     ],
+     "advance": 69.392,
+     "rangeWidth": 69.406,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1070.827,
+      301.544,
+      65.936,
+      14.752
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 8,
+   "dataInk": true,
+   "element": "span",
+   "text": "12",
+   "target": "exp-unit",
+   "rect": [
+    1163.203,
+    296,
+    17.766,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "exp-cost",
+   "parentChain": [
+    "exp-cost"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    296,
+    584,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    296,
+    584,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "12",
+     "lineBox": [
+      1163.203,
+      296,
+      17.766,
+      24
+     ],
+     "inkBox": [
+      1164.611,
+      303.384,
+      15.552,
+      11.616
+     ],
+     "advance": 17.76,
+     "rangeWidth": 17.766,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1164.611,
+      303.384,
+      15.552,
+      11.616
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 9,
+   "dataInk": true,
+   "element": "span",
+   "text": "当前余额 ",
+   "target": null,
+   "rect": [
+    972,
+    320,
+    67.594,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "pre",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "exp-balance",
+   "parentChain": [
+    "exp-balance"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    320,
+    584,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    320,
+    584,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "当前余额",
+     "lineBox": [
+      972,
+      320,
+      64,
+      24
+     ],
+     "inkBox": [
+      973.84,
+      325.4,
+      61.712,
+      14.944
+     ],
+     "advance": 64,
+     "rangeWidth": 64,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      973.84,
+      325.4,
+      61.712,
+      14.944
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 10,
+   "dataInk": true,
+   "element": "span",
+   "text": "400",
+   "target": "exp-balance-amount",
+   "rect": [
+    1059.594,
+    320,
+    26.641,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "exp-balance",
+   "parentChain": [
+    "exp-balance"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    320,
+    584,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    320,
+    584,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "400",
+     "lineBox": [
+      1059.594,
+      320,
+      26.641,
+      24
+     ],
+     "inkBox": [
+      1059.914,
+      327.384,
+      25.536,
+      11.824
+     ],
+     "advance": 26.64,
+     "rangeWidth": 26.641,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1059.914,
+      327.384,
+      25.536,
+      11.824
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 11,
+   "dataInk": true,
+   "element": "span",
+   "text": "，还差 ",
+   "target": null,
+   "rect": [
+    1086.234,
+    320,
+    51.594,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "pre",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "exp-balance",
+   "parentChain": [
+    "exp-balance"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    320,
+    584,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    320,
+    584,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "，还差",
+     "lineBox": [
+      1086.234,
+      320,
+      48,
+      24
+     ],
+     "inkBox": [
+      1088.394,
+      325.528,
+      44.88,
+      15.184
+     ],
+     "advance": 48,
+     "rangeWidth": 48,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1088.394,
+      325.528,
+      44.88,
+      15.184
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 12,
+   "dataInk": true,
+   "element": "span",
+   "text": "92",
+   "target": "exp-short",
+   "rect": [
+    1157.828,
+    320,
+    17.766,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "exp-balance",
+   "parentChain": [
+    "exp-balance"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    320,
+    584,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    320,
+    584,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "92",
+     "lineBox": [
+      1157.828,
+      320,
+      17.766,
+      24
+     ],
+     "inkBox": [
+      1158.532,
+      327.384,
+      16.256,
+      11.824
+     ],
+     "advance": 17.76,
+     "rangeWidth": 17.766,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1158.532,
+      327.384,
+      16.256,
+      11.824
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 13,
+   "dataInk": true,
+   "element": "span",
+   "text": "；未执行购买，土地保持未购",
+   "target": null,
+   "rect": [
+    1175.594,
+    320,
+    208,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "exp-balance",
+   "parentChain": [
+    "exp-balance"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    320,
+    584,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    320,
+    584,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "；未执行购买，土地保持未购",
+     "lineBox": [
+      1175.594,
+      320,
+      208,
+      24
+     ],
+     "inkBox": [
+      1177.93,
+      325.544,
+      204.576,
+      16.032
+     ],
+     "advance": 208,
+     "rangeWidth": 208,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1177.93,
+      325.544,
+      204.576,
+      16.032
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 14,
+   "dataInk": true,
+   "element": "span",
+   "text": "无法购买：",
+   "target": "exp-reason-head",
+   "rect": [
+    972,
+    344,
+    80,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(255, 138, 122)",
+   "lineCount": 1,
+   "parent": "exp-reason-1",
+   "parentChain": [
+    "exp-reason-1"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    344,
+    584,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    344,
+    584,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "无法购买：",
+     "lineBox": [
+      972,
+      344,
+      80,
+      24
+     ],
+     "inkBox": [
+      972.624,
+      349.56,
+      68.592,
+      14.736
+     ],
+     "advance": 80,
+     "rangeWidth": 80,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      972.624,
+      349.56,
+      68.592,
+      14.736
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 15,
+   "dataInk": true,
+   "element": "span",
+   "text": "· 金币不足，还差 ",
+   "target": "exp-reason",
+   "rect": [
+    972,
+    368,
+    135.172,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "pre",
+   "color": "rgb(255, 138, 122)",
+   "lineCount": 1,
+   "parent": "exp-reason-2",
+   "parentChain": [
+    "exp-reason-2"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    368,
+    584,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    368,
+    584,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "· 金币不足，还差",
+     "lineBox": [
+      972,
+      368,
+      131.594,
+      24
+     ],
+     "inkBox": [
+      978.304,
+      373.416,
+      124.32,
+      15.296
+     ],
+     "advance": 131.584,
+     "rangeWidth": 131.594,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      978.304,
+      373.416,
+      124.32,
+      15.296
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 16,
+   "dataInk": true,
+   "element": "span",
+   "text": "92",
+   "target": "exp-reason-amount",
+   "rect": [
+    1127.172,
+    367.5,
+    17.766,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(255, 138, 122)",
+   "lineCount": 1,
+   "parent": "money",
+   "parentChain": [
+    "money"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    1107.171875,
+    367.5,
+    38,
+    24
+   ],
+   "parentContentBox": [
+    1107.171875,
+    367.5,
+    38,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "92",
+     "lineBox": [
+      1127.172,
+      367.5,
+      17.766,
+      24
+     ],
+     "inkBox": [
+      1127.876,
+      374.884,
+      16.256,
+      11.824
+     ],
+     "advance": 17.76,
+     "rangeWidth": 17.766,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1127.876,
+      374.884,
+      16.256,
+      11.824
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 17,
+   "dataInk": true,
+   "element": "span",
+   "text": "土地包",
+   "target": "exp-cap-0",
+   "rect": [
+    972,
+    409.5,
+    48,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "expcap",
+   "parentChain": [
+    "expcap",
+    "exprow"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    409.5,
+    230,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    409.5,
+    230,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "土地包",
+     "lineBox": [
+      972,
+      409.5,
+      48,
+      24
+     ],
+     "inkBox": [
+      972.832,
+      414.98,
+      46.544,
+      14.464
+     ],
+     "advance": 48,
+     "rangeWidth": 48,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [
+      {
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 0
+      }
+     ],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      972.832,
+      414.98,
+      46.544,
+      14.464
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 18,
+   "dataInk": true,
+   "element": "span.w6",
+   "text": "E1",
+   "target": "exp-val-0",
+   "rect": [
+    1537.266,
+    409.5,
+    18.734,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "600",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(232, 237, 240)",
+   "lineCount": 1,
+   "parent": "expval",
+   "parentChain": [
+    "expval",
+    "exprow"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    1210.40625,
+    409.5,
+    346,
+    24
+   ],
+   "parentContentBox": [
+    1210.40625,
+    409.5,
+    346,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "E1",
+     "lineBox": [
+      1537.266,
+      409.5,
+      18.734,
+      24
+     ],
+     "inkBox": [
+      1538.818,
+      416.708,
+      16.144,
+      11.792
+     ],
+     "advance": 18.72,
+     "rangeWidth": 18.734,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [
+      {
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 0
+      }
+     ],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1538.818,
+      416.708,
+      16.144,
+      11.792
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 19,
+   "dataInk": true,
+   "element": "span",
+   "text": "新增格数",
+   "target": "exp-cap-1",
+   "rect": [
+    972,
+    445.5,
+    64,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "expcap",
+   "parentChain": [
+    "expcap",
+    "exprow"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    445.5,
+    230,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    445.5,
+    230,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "新增格数",
+     "lineBox": [
+      972,
+      445.5,
+      64,
+      24
+     ],
+     "inkBox": [
+      972.672,
+      450.996,
+      62.88,
+      14.832
+     ],
+     "advance": 64,
+     "rangeWidth": 64,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [
+      {
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 0
+      }
+     ],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      972.672,
+      450.996,
+      62.88,
+      14.832
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 20,
+   "dataInk": true,
+   "element": "span.w6",
+   "text": "41 格",
+   "target": "exp-val-1",
+   "rect": [
+    1518.156,
+    445.5,
+    37.844,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "600",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(232, 237, 240)",
+   "lineCount": 1,
+   "parent": "expval",
+   "parentChain": [
+    "expval",
+    "exprow"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    1210.40625,
+    445.5,
+    346,
+    24
+   ],
+   "parentContentBox": [
+    1210.40625,
+    445.5,
+    346,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "41 格",
+     "lineBox": [
+      1518.156,
+      445.5,
+      37.844,
+      24
+     ],
+     "inkBox": [
+      1518.476,
+      450.98,
+      37.2,
+      14.88
+     ],
+     "advance": 37.84,
+     "rangeWidth": 37.844,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [
+      {
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 0
+      }
+     ],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1518.476,
+      450.98,
+      37.2,
+      14.88
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 21,
+   "dataInk": true,
+   "element": "span",
+   "text": "总价",
+   "target": "exp-cap-2",
+   "rect": [
+    972,
+    481.5,
+    32,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "expcap",
+   "parentChain": [
+    "expcap",
+    "exprow"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    481.5,
+    230,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    481.5,
+    230,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "总价",
+     "lineBox": [
+      972,
+      481.5,
+      32,
+      24
+     ],
+     "inkBox": [
+      972.688,
+      487.028,
+      30.832,
+      14.88
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [
+      {
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 0
+      }
+     ],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      972.688,
+      487.028,
+      30.832,
+      14.88
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 22,
+   "dataInk": true,
+   "element": "span.w6",
+   "text": "492",
+   "target": "exp-total",
+   "rect": [
+    1528.625,
+    481.5,
+    27.375,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "600",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "expval",
+   "parentChain": [
+    "expval",
+    "exprow"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    1210.40625,
+    481.5,
+    346,
+    24
+   ],
+   "parentContentBox": [
+    1210.40625,
+    481.5,
+    346,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "492",
+     "lineBox": [
+      1528.625,
+      481.5,
+      27.375,
+      24
+     ],
+     "inkBox": [
+      1528.945,
+      488.82,
+      26.24,
+      11.904
+     ],
+     "advance": 27.36,
+     "rangeWidth": 27.375,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [
+      {
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 0
+      }
+     ],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1528.945,
+      488.82,
+      26.24,
+      11.904
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 23,
+   "dataInk": true,
+   "element": "span",
+   "text": "科技条件",
+   "target": "exp-cap-3",
+   "rect": [
+    972,
+    518,
+    64,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "expcap",
+   "parentChain": [
+    "expcap",
+    "exprow"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    518,
+    230,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    518,
+    230,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "科技条件",
+     "lineBox": [
+      972,
+      518,
+      64,
+      24
+     ],
+     "inkBox": [
+      972.448,
+      523.528,
+      62.8,
+      14.768
+     ],
+     "advance": 64,
+     "rangeWidth": 64,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [
+      {
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 0
+      }
+     ],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      972.448,
+      523.528,
+      62.8,
+      14.768
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 24,
+   "dataInk": true,
+   "element": "span.w6",
+   "text": "已研究（单座一级改良）",
+   "target": "exp-val-3",
+   "rect": [
+    1380,
+    518,
+    176,
+    24
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "600",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(232, 237, 240)",
+   "lineCount": 1,
+   "parent": "expval",
+   "parentChain": [
+    "expval",
+    "exprow"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    1210.40625,
+    518,
+    346,
+    24
+   ],
+   "parentContentBox": [
+    1210.40625,
+    518,
+    346,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "已研究（单座一级改良）",
+     "lineBox": [
+      1380,
+      518,
+      176,
+      24
+     ],
+     "inkBox": [
+      1381.472,
+      523.272,
+      163.632,
+      15.296
+     ],
+     "advance": 176,
+     "rangeWidth": 176,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [
+      {
+       "left": 0,
+       "top": 0,
+       "right": 0,
+       "bottom": 0
+      }
+     ],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1381.472,
+      523.272,
+      163.632,
+      15.296
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 25,
+   "dataInk": true,
+   "element": "span",
+   "text": "购买并保存成功后，仅清除本次扩建范围内的可移除障碍，永久地形保留。",
+   "target": "exp-note",
+   "rect": [
+    972,
+    563,
+    462,
+    20
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 14,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "normal",
+   "color": "rgb(162, 188, 198)",
+   "lineCount": 1,
+   "parent": "exp-note",
+   "parentChain": [
+    "exp-note"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    972,
+    560,
+    584,
+    24
+   ],
+   "parentContentBox": [
+    972,
+    560,
+    584,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "购买并保存成功后，仅清除本次扩建范围内的可移除障碍，永久地形保留。",
+     "lineBox": [
+      972,
+      561,
+      462,
+      24
+     ],
+     "inkBox": [
+      972.532,
+      567.142,
+      452.326,
+      13.356
+     ],
+     "advance": 462,
+     "rangeWidth": 462,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      972.532,
+      567.142,
+      452.326,
+      13.356
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 26,
+   "dataInk": true,
+   "element": "span",
+   "text": "返回",
+   "target": "action-exp-back",
+   "rect": [
+    1244,
+    853,
+    32,
+    26
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(216, 230, 233)",
+   "lineCount": 1,
+   "parent": "exp-back",
+   "parentChain": [
+    "exp-back"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    1213,
+    849,
+    94,
+    34
+   ],
+   "parentContentBox": [
+    1221,
+    849,
+    78,
+    34
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "返回",
+     "lineBox": [
+      1244,
+      853,
+      32,
+      26
+     ],
+     "inkBox": [
+      1244.512,
+      859.816,
+      30.192,
+      14.448
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1244.512,
+      859.816,
+      30.192,
+      14.448
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 27,
+   "dataInk": true,
+   "element": "span.w6",
+   "text": "确认购买（不可用）",
+   "target": "action-exp-buy",
+   "rect": [
+    1364,
+    853,
+    144,
+    26
+   ],
+   "fontFamily": "SHSCN",
+   "fontSize": 16,
+   "fontWeight": "600",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(196, 178, 142)",
+   "lineCount": 1,
+   "parent": "exp-buy",
+   "parentChain": [
+    "exp-buy"
+   ],
+   "rule": "b09",
+   "parentInnerBox": [
+    1317,
+    849,
+    238,
+    34
+   ],
+   "parentContentBox": [
+    1325,
+    849,
+    222,
+    34
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "确认购买（不可用）",
+     "lineBox": [
+      1364,
+      853,
+      144,
+      26
+     ],
+     "inkBox": [
+      1364.48,
+      859.272,
+      132.624,
+      15.296
+     ],
+     "advance": 144,
+     "rangeWidth": 144,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsContainers": [],
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "exp-modal",
+       "scrollable": false,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1364.48,
+      859.272,
+      132.624,
+      15.296
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  }
+ ],
+ "scrolls": [],
+ "cardInsets": [],
+ "detectorRule": "b09",
+ "images": 15,
+ "missingImages": [],
+ "deviceScale": 1,
+ "viewport": [
+  1920,
+  1080
+ ],
+ "fontsReady": "loaded",
+ "fontFaces": [
+  {
+   "family": "SHSCN",
+   "weight": "400",
+   "status": "loaded"
+  },
+  {
+   "family": "SHSCN",
+   "weight": "600",
+   "status": "loaded"
+  }
+ ],
+ "platformFonts": {
+  "nodes": 28,
+  "faceGlyphTally": {
+   "SourceHanSansCN-Medium": 51,
+   "SourceHanSansCN-Regular": 176
+  },
+  "glyphTallyByCssWeight": {
+   "600:SourceHanSansCN-Medium": 51,
+   "400:SourceHanSansCN-Regular": 176
+  },
+  "targets": [
+   {
+    "idx": 0,
+    "text": "扩建 E1 · 资金不足",
+    "dataInk": true,
+    "target": "exp-title",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN Medium",
+      "postScriptName": "SourceHanSansCN-Medium",
+      "isCustomFont": true,
+      "glyphCount": 12
+     }
+    ],
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium"
+   },
+   {
+    "idx": 1,
+    "text": "Esc 返回",
+    "dataInk": true,
+    "target": "exp-esc",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 6
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 2,
+    "text": "F01 平原试验站 · 扩建 E1 · 新增 41 格（金色轮廓）",
+    "dataInk": true,
+    "target": "exp-caption-1",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 33
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 3,
+    "text": "新增轮廓：共 1 块，41 格（B2–L11 范围内）",
+    "dataInk": true,
+    "target": "exp-caption-2",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 27
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 4,
+    "text": "金币不足，暂不能购买",
+    "dataInk": true,
+    "target": "exp-status",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN Medium",
+      "postScriptName": "SourceHanSansCN-Medium",
+      "isCustomFont": true,
+      "glyphCount": 10
+     }
+    ],
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium"
+   },
+   {
+    "idx": 6,
+    "text": "492",
+    "dataInk": true,
+    "target": "exp-cost-amount",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 3
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 8,
+    "text": "12",
+    "dataInk": true,
+    "target": "exp-unit",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 2
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 10,
+    "text": "400",
+    "dataInk": true,
+    "target": "exp-balance-amount",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 3
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 12,
+    "text": "92",
+    "dataInk": true,
+    "target": "exp-short",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 2
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 14,
+    "text": "无法购买：",
+    "dataInk": true,
+    "target": "exp-reason-head",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 5
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 15,
+    "text": "· 金币不足，还差 ",
+    "dataInk": true,
+    "target": "exp-reason",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 10
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 16,
+    "text": "92",
+    "dataInk": true,
+    "target": "exp-reason-amount",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 2
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 17,
+    "text": "土地包",
+    "dataInk": true,
+    "target": "exp-cap-0",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 3
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 18,
+    "text": "E1",
+    "dataInk": true,
+    "target": "exp-val-0",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN Medium",
+      "postScriptName": "SourceHanSansCN-Medium",
+      "isCustomFont": true,
+      "glyphCount": 2
+     }
+    ],
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium"
+   },
+   {
+    "idx": 19,
+    "text": "新增格数",
+    "dataInk": true,
+    "target": "exp-cap-1",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 4
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 20,
+    "text": "41 格",
+    "dataInk": true,
+    "target": "exp-val-1",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN Medium",
+      "postScriptName": "SourceHanSansCN-Medium",
+      "isCustomFont": true,
+      "glyphCount": 4
+     }
+    ],
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium"
+   },
+   {
+    "idx": 21,
+    "text": "总价",
+    "dataInk": true,
+    "target": "exp-cap-2",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 2
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 22,
+    "text": "492",
+    "dataInk": true,
+    "target": "exp-total",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN Medium",
+      "postScriptName": "SourceHanSansCN-Medium",
+      "isCustomFont": true,
+      "glyphCount": 3
+     }
+    ],
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium"
+   },
+   {
+    "idx": 23,
+    "text": "科技条件",
+    "dataInk": true,
+    "target": "exp-cap-3",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 4
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 24,
+    "text": "已研究（单座一级改良）",
+    "dataInk": true,
+    "target": "exp-val-3",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN Medium",
+      "postScriptName": "SourceHanSansCN-Medium",
+      "isCustomFont": true,
+      "glyphCount": 11
+     }
+    ],
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium"
+   },
+   {
+    "idx": 25,
+    "text": "购买并保存成功后，仅清除本次扩建范围内的可移除障碍，永久地形保留。",
+    "dataInk": true,
+    "target": "exp-note",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 33
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 26,
+    "text": "返回",
+    "dataInk": true,
+    "target": "action-exp-back",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 2
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 27,
+    "text": "确认购买（不可用）",
+    "dataInk": true,
+    "target": "action-exp-buy",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN Medium",
+      "postScriptName": "SourceHanSansCN-Medium",
+      "isCustomFont": true,
+      "glyphCount": 9
+     }
+    ],
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium"
+   }
+  ],
+  "all": [
+   {
+    "idx": 0,
+    "text": "扩建 E1 · 资金不足",
+    "dataInk": true,
+    "target": "exp-title",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN Medium",
+      "postScriptName": "SourceHanSansCN-Medium",
+      "isCustomFont": true,
+      "glyphCount": 12
+     }
+    ],
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium"
+   },
+   {
+    "idx": 1,
+    "text": "Esc 返回",
+    "dataInk": true,
+    "target": "exp-esc",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 6
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 2,
+    "text": "F01 平原试验站 · 扩建 E1 · 新增 41 格（金色轮廓）",
+    "dataInk": true,
+    "target": "exp-caption-1",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 33
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 3,
+    "text": "新增轮廓：共 1 块，41 格（B2–L11 范围内）",
+    "dataInk": true,
+    "target": "exp-caption-2",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 27
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 4,
+    "text": "金币不足，暂不能购买",
+    "dataInk": true,
+    "target": "exp-status",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN Medium",
+      "postScriptName": "SourceHanSansCN-Medium",
+      "isCustomFont": true,
+      "glyphCount": 10
+     }
+    ],
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium"
+   },
+   {
+    "idx": 5,
+    "text": "费用：",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 3
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 6,
+    "text": "492",
+    "dataInk": true,
+    "target": "exp-cost-amount",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 3
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 7,
+    "text": " = 41 格 × ",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 10
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 8,
+    "text": "12",
+    "dataInk": true,
+    "target": "exp-unit",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 2
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 9,
+    "text": "当前余额 ",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 5
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 10,
+    "text": "400",
+    "dataInk": true,
+    "target": "exp-balance-amount",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 3
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 11,
+    "text": "，还差 ",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 4
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 12,
+    "text": "92",
+    "dataInk": true,
+    "target": "exp-short",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 2
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 13,
+    "text": "；未执行购买，土地保持未购",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 13
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 14,
+    "text": "无法购买：",
+    "dataInk": true,
+    "target": "exp-reason-head",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 5
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 15,
+    "text": "· 金币不足，还差 ",
+    "dataInk": true,
+    "target": "exp-reason",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 10
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 16,
+    "text": "92",
+    "dataInk": true,
+    "target": "exp-reason-amount",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 2
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 17,
+    "text": "土地包",
+    "dataInk": true,
+    "target": "exp-cap-0",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 3
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 18,
+    "text": "E1",
+    "dataInk": true,
+    "target": "exp-val-0",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN Medium",
+      "postScriptName": "SourceHanSansCN-Medium",
+      "isCustomFont": true,
+      "glyphCount": 2
+     }
+    ],
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium"
+   },
+   {
+    "idx": 19,
+    "text": "新增格数",
+    "dataInk": true,
+    "target": "exp-cap-1",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 4
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 20,
+    "text": "41 格",
+    "dataInk": true,
+    "target": "exp-val-1",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN Medium",
+      "postScriptName": "SourceHanSansCN-Medium",
+      "isCustomFont": true,
+      "glyphCount": 4
+     }
+    ],
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium"
+   },
+   {
+    "idx": 21,
+    "text": "总价",
+    "dataInk": true,
+    "target": "exp-cap-2",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 2
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 22,
+    "text": "492",
+    "dataInk": true,
+    "target": "exp-total",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN Medium",
+      "postScriptName": "SourceHanSansCN-Medium",
+      "isCustomFont": true,
+      "glyphCount": 3
+     }
+    ],
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium"
+   },
+   {
+    "idx": 23,
+    "text": "科技条件",
+    "dataInk": true,
+    "target": "exp-cap-3",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 4
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 24,
+    "text": "已研究（单座一级改良）",
+    "dataInk": true,
+    "target": "exp-val-3",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN Medium",
+      "postScriptName": "SourceHanSansCN-Medium",
+      "isCustomFont": true,
+      "glyphCount": 11
+     }
+    ],
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium"
+   },
+   {
+    "idx": 25,
+    "text": "购买并保存成功后，仅清除本次扩建范围内的可移除障碍，永久地形保留。",
+    "dataInk": true,
+    "target": "exp-note",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 33
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 26,
+    "text": "返回",
+    "dataInk": true,
+    "target": "action-exp-back",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN",
+      "postScriptName": "SourceHanSansCN-Regular",
+      "isCustomFont": true,
+      "glyphCount": 2
+     }
+    ],
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular"
+   },
+   {
+    "idx": 27,
+    "text": "确认购买（不可用）",
+    "dataInk": true,
+    "target": "action-exp-buy",
+    "fonts": [
+     {
+      "familyName": "Source Han Sans CN Medium",
+      "postScriptName": "SourceHanSansCN-Medium",
+      "isCustomFont": true,
+      "glyphCount": 9
+     }
+    ],
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium"
+   }
+  ],
+  "fontFaceMismatch": [],
+  "nonSourceHan": []
+ },
+ "fontLoadEvidence": {
+  "status": "loaded",
+  "faces": [
+   {
+    "family": "SHSCN",
+    "weight": "400",
+    "style": "normal",
+    "status": "loaded"
+   },
+   {
+    "family": "SHSCN",
+    "weight": "600",
+    "style": "normal",
+    "status": "loaded"
+   }
+  ],
+  "check400": true,
+  "check600": true,
+  "bodyFamily": "SHSCN",
+  "bodySynthesis": "none"
+ },
+ "modalOnly": {
+  "method": "background removed after screenshot; same detector (b09 rule)",
+  "failures": {
+   "keyNotContained": 0,
+   "inkPartiallyClipped": 0,
+   "inkOutsideLineBox": 0,
+   "inkOutsideParent": 0,
+   "inkPastAdvance": 0,
+   "neighbourInkOverlaps": 0,
+   "occludedText": 0,
+   "horizontalScrollOverflow": 0
+  },
+  "overlaps": [],
+  "occludedText": [],
+  "keyNotContained": [],
+  "textNodes": 28
+ },
+ "scrollbarPaint": [],
+ "id": "EXP-04-1920-100-day",
+ "condition": {
+  "page": "EXP",
+  "ui": 100,
+  "theme": "day",
+  "w": 1920
+ },
+ "renderedAt": "2026-11-10T05:23:53.408Z",
+ "browser": "153.0.8010.12",
+ "sourceHashes": {
+  "scene.html": "7daac66c73b8288711bf5189710919c897c357179e6808b800ae794fe8437407",
+  "scene.js": "cccdffac24b95143b785c0110936be33ffec73d78971d1054318c7474189781d",
+  "scene.css": "86525965208eb2999f1ad6dce2cdac727bb175b326567bcd6a666185ea5f334a",
+  "inputs.json": "8aa6999e2ce941973b7fce356fdc5621ef446453cde1c8037af739018240e017",
+  "prepare.py": "9fb065c4d5000b7ef2ea30d3b4739cff183a784e9bf7b3e593e28dd5debe1f96",
+  "render.mjs": "7e49028adca8209dab2f0a3e9a153511fe57eb2a2d54398441bda11d7776fb9f",
+  "fonts/SourceHanSansCN-Regular.otf": "e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4",
+  "fonts/SourceHanSansCN-Medium.otf": "a94e558a2fe972bee4f46bce0843abff37063fd68c33f1e7d9058f6f09432b01"
+ },
+ "errorsAll": [
+  "console:Unsafe attempt to load URL file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-12-claude-revision/scene.html?page=EXP&ui=100&theme=day&w=1920 from frame with URL file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-12-claude-revision/scene.html?page=EXP&ui=100&theme=day&w=1920. 'file:' URLs are treated as unique security origins.\n"
+ ],
+ "knownNoise": [
+  "console:Unsafe attempt to load URL file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-12-claude-revision/scene.html?page=EXP&ui=100&theme=day&w=1920 from frame with URL file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-12-claude-revision/scene.html?page=EXP&ui=100&theme=day&w=1920. 'file:' URLs are treated as unique security origins.\n"
+ ],
+ "errors": [],
+ "elapsedMs": 394,
+ "pngSHA256": "962cc07067678cd6526b99bccd6e687c9d43c3164b964b53d05d13302ed20dac"
+}

@@ -1,0 +1,73 @@
+{
+  "group": "g01",
+  "pages": ["A1-build", "A1-selected", "A1-default", "12SLOT-draft"],
+  "images_viewed": 16,
+  "before_read": 0,
+  "items": [
+    {
+      "id": "A1",
+      "verdict": "resolved",
+      "paths": [
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-150-day-draft.png",
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-150-night-draft.png",
+        "12SLOT-draft 其余 10 张（1280@100/125、1920@100/125/150 × day/night）"
+      ],
+      "reason": "12 张 12SLOT-draft 均无“差额表（当前预览，实际经营继续；未应用）”标题句。1280@150 首屏 2 整行（“采购支出 0 金币 · 出售回收 0”/“金币”）无半行，首条金额不可见属已知 R03。1280@100/125 由 0 数据行变为 2 整行；1920@100/125 为 6 条/7 视觉行（before 末行分别为“…实际经营继”与“余额…”），1920@150 为 4 条/5 视觉行（before 末行“净支出”）；均不比 before 少行，无半行。附带：1280@150 数字与单位拆行（已列需设计决定，见 new_issues）。before 状况取自 prev_review，未读 before 图。"
+    },
+    {
+      "id": "B1",
+      "verdict": "not-in-group",
+      "paths": [
+        ".../a1-shot/screens/a1-1280x720@100-build.png",
+        ".../matrix-shot/screens/1280x720-125-day-draft.png"
+      ],
+      "reason": "本组未含 FLOW-CANCEL-REPAIR 等 B1 重点页；本组可见的整行规则滚动区内无被裁卡（A1 右栏供电路径卡均完整，两排与↓箭头同显）。建造列表末卡/卡上边框细线（A1-build 1280@100 末卡被裁；12SLOT-draft 1280@100/125、1920@125 露下一卡上边框细线；1280@150 第 3 卡半露）仍在，属任务表“不在本批：建造列表末卡被裁”，B1 未顺带改善，照实记录，不判本批未修。"
+    },
+    {
+      "id": "C1",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "本组无教程浮窗图。"
+    },
+    {
+      "id": "D2",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "本组无帮助 H02 图。"
+    },
+    {
+      "id": "整行规则不回退",
+      "verdict": "resolved",
+      "paths": ["本组全部 16 张"],
+      "reason": "差额列表、A1 右栏、草稿右栏首屏末行均为整行，未见只露上半/下半的文字行；本组均为首屏图，无“到底”状态图。"
+    }
+  ],
+  "prev_known": [
+    {"page": "A1-build", "variant": "1280@100 day", "issue": "右栏风险说明 4 行（超/过、会/发生 汉字间断行）", "verdict": "not-counted（§12 不计；仍在）"},
+    {"page": "A1-build", "variant": "1280@100 day", "issue": "建造列表末卡“降压变电站”被截去下半", "verdict": "not-resolved（仍在；不在本批，既有）"},
+    {"page": "A1-default", "variant": "1920@100 day", "issue": "收入卡“当前收入”标签字号大于同行“— /秒”数值（minor，既有）", "verdict": "not-resolved（仍在；非本批）"},
+    {"page": "A1-default", "variant": "1920@100 day", "issue": "右栏经营概况下方约 380px 自然留白", "verdict": "not-counted（内容不足的自然留白）"},
+    {"page": "A1-selected", "variant": "1280@125 day", "issue": "供电路径卡下方约 3 行自然留白", "verdict": "not-counted"},
+    {"page": "12SLOT-draft", "variant": "1280@100 day/night", "issue": "差额表末行隐藏后留白约 15–20px（标题句两行）", "verdict": "resolved（标题句移除，现 2 数据整行；下方约 20px ≤1 行，属整行规则正常余量）"},
+    {"page": "12SLOT-draft", "variant": "1280@100 day", "issue": "建造列表第 5 张卡上边框露出", "verdict": "not-resolved（仍在；不在本批）"},
+    {"page": "12SLOT-draft", "variant": "1280@125 day/night", "issue": "差额首屏只有标题句两行", "verdict": "resolved"},
+    {"page": "12SLOT-draft", "variant": "1280@125 day/night", "issue": "建造列表第 4 张卡上边框细线", "verdict": "not-resolved（仍在；不在本批）"},
+    {"page": "12SLOT-draft", "variant": "1280@150 day/night", "issue": "差额首屏只一整行标题 + 约 30px 空白（首屏无数据）", "verdict": "resolved（2 整行数据；首条金额不可见属已知 R03）"},
+    {"page": "12SLOT-draft", "variant": "1280@150 day/night", "issue": "建造列表第 3 卡“太阳能电站”半露", "verdict": "not-resolved（仍在；不在本批）"},
+    {"page": "12SLOT-draft", "variant": "1920@100 day/night", "issue": "差额表末行隐藏后留白 15–20px（末行“…实际经营继”）", "verdict": "resolved（现 6 条/7 视觉行，末行“不能应用…”完整）"},
+    {"page": "12SLOT-draft", "variant": "1920@100 day", "issue": "右侧说明“左侧”贴近右栏右缘", "verdict": "not-resolved（仍在，未越界，观察）"},
+    {"page": "12SLOT-draft", "variant": "1920@125 day/night", "issue": "差额首屏 5 行 + 约 20px 空白", "verdict": "resolved（现 6 条/7 视觉行）"},
+    {"page": "12SLOT-draft", "variant": "1920@125 day/night", "issue": "建造列表第 7 张卡上边框细线", "verdict": "not-resolved（仍在；不在本批）"},
+    {"page": "12SLOT-draft", "variant": "1920@150 day/night", "issue": "差额首屏末行“净支出”+ 约 25px 空白", "verdict": "partial（现 4 条/5 视觉行，多 2 条；末行完整，下方仍约 25px ≤1 行余量）"}
+  ],
+  "new_issues": [
+    {
+      "id": "C2-R9g14B10-G01-001",
+      "page": "12SLOT-draft",
+      "variant": "1280x720@150 day/night",
+      "description": "差额列表首屏第 1 条“采购支出 0 金币 · 出售回收 0 / 金币”，数字“0”与单位“金币”分在两行（§12 第 2 条）。D10 report §6-3 已列需设计决定/既有（DiffTotals 未经 R3.cjk）；A1 后该行进入首屏可见。",
+      "severity": "minor",
+      "caused_by_batch10": "推断（换行问题既有；A1 使其进入首屏可见）"
+    }
+  ]
+}

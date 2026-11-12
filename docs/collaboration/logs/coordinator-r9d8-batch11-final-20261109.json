@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-09T20:24+0800",
+  "by": "OpenCode coordinator (claude-opus-5-5); not designer, not reviewer",
+  "subject": "R9d8 batch-11 (R9d8-b11-20261109-v1): 600 sync + EXP-04 design comparison",
+  "design": {"session": "78f1af1c-21f5-4792-af27-9cf5e9c0e8ef", "model": "claude-opus-5-5", "cost_usd": 7.28, "exit": 0, "writes_outside_O": "none (streamcheck)", "dir": "research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-11-claude-revision"},
+  "review": {"session": "f59605b4-d029-4930-bfb4-3f9c855d3526", "model": "claude-opus-5-5", "cost_usd": 2.97, "exit": 0, "tools": "Read 43, Grep 24, Glob 5, Write 4; no Bash", "writes_outside_O": "none", "png_reads": 14, "verdict": "accept-candidate-for-coordinator", "new_issues": "R9d8-B11-R01..R08 (3 low, 5 info)", "dir": "research/2026-11-09-r9d8-batch11-independent-review"},
+  "coordinator_spot_checks": [
+    "B11 scene.js:128 is the overview line with values marked 600; :127 b11 comment (review R05 confirmed: report said 126)",
+    "expansion_dialog.gd:469/:496 call Reasons.text (shared helper; supports review R03 scope concern)",
+    "R9d4.md:15 status bar 32 at y688 (supports review R02)"
+  ],
+  "result": "qualified acceptance of review conclusion; design candidate NOT approved for product integration; 32 geometry FAIL and all gates unchanged",
+  "user_decisions_needed": ["EXP-b2 keep red shortfall lines", "EXP-d2 1920 secondary text 12/14/16 vs 14/16/18 (tie to 1920 font-scale decision)", "EXP-g2 keep R9d4 §5 dialog sizes vs shrink-to-content", "EXP-m status line size: keep product body+2 vs card-title role", "EXP-j/EXP-k (PM): label colour; coin icon in EXP-only reasons line"]
+}

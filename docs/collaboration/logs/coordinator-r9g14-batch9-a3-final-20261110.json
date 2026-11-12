@@ -1,0 +1,56 @@
+{
+ "at": "2026-11-10T19:14+0800",
+ "by": "OpenCode 统筹（claude-opus-5-5），未参与实现与复验；限定终验，不冒充第三方盲审",
+ "subject": {
+  "batch": "R9g14 第九批（EXP-04 落实 + 第八批两处回退）",
+  "head": "a500c270176e2414e1c8fd4f5e6ada6932563469",
+  "base": "62537c90",
+  "commits": [
+   "f3879bf8",
+   "a500c270"
+  ],
+  "suite": "suite-r3r9g14b9 28 子运行 76688 checks 0 failures，final-integrity sha256 1b7969d3…b211（已验证）",
+  "diff_scope": "src/formal 4 文件、tests/formal 4 文件，+329/−6；无 push/PR/merge（已验证）"
+ },
+ "review": {
+  "dir": "research/2026-11-10-r9g14-batch9-a3-review",
+  "images_reviewed": 277,
+  "unchanged_carried_over": 870,
+  "groups_launched": 32,
+  "groups_interrupted_api499": "g07、g08、g10–g17、g21、g25、g28 共 13 组；未完成行逐次改派，g07/g08/g12/g13 已落盘部分计入",
+  "cost_usd": 30.26,
+  "totals": {
+   "FAIL": 220,
+   "PARTIAL": 57,
+   "PASS": 0
+  },
+  "process_checks": {
+   "models": "全部 claude-opus-5-5，session 与请求一致（已验证）",
+   "rows": "277 行，路径无重复、无缺失（已验证）",
+   "read_check": "aggregate.py 按 stream Read 记录核对：viewed=true 行 276 行均实际 Read，1 行 same-hash 源图已 Read；0 个问题（已验证）",
+   "viewed_field_format": "全部合规（字面 true 或 same-hash-as）",
+   "bash_violation": "8 次：g07/g16/g24/g30 echo skip、g21 echo、g25/g32 true、g23 与 g32 各 1 次只读 grep decisions 标题；均无写入，记违规"
+  }
+ },
+ "items": {
+  "X1_X3_X4": "resolved（g03、g04）：原因块保留、弹窗尺寸与状态行未变",
+  "X2": "resolved（g03、g04，目视）：1920 次要文字大一档，未裁切",
+  "X5": "resolved（g04 覆盖 EXP-04 金额行；g03 只覆盖无金额原因行，记 partial 是覆盖不全，非缺陷）。颜色保持 #ff8a7a，与 §13.5 文字所写候选 #efb5a6 不同，列入用户确认（另见 batch-12 审查 R9d8-B12-R01）",
+  "X6": "resolved（g03、g04）",
+  "R1": "resolved（g06）；统筹亲自对照第八批与第九批 FLOW-CANCEL-REPAIR 1280@150 day 右栏局部：“维修进度 0% · 剩 10 秒”第八批隐藏，第九批整行可见（已验证）",
+  "R2": "resolved（g01）；统筹亲自看 FIRSTRUN-tutorial 1280@100 顶部局部：地图标题“F01 平原试验站”与工具条 56%/−/场地总览/+/布局… 完整可见，浮窗在其下方（已验证）",
+  "B2b": "resolved，无回退（g01）",
+  "whole_line_rule": "19 组 resolved，未见半行回退",
+  "row_level_regressed": 0
+ },
+ "new_issues": {
+  "count": 3,
+  "list": [
+   "C2-R9g14B9-12SLOT-ENTRY-1920-150-TUTCARD-SMALL（minor，推断既有）",
+   "C2-R9g14B9-12SLOT-SETTINGS-TITLE-BAR-TIGHT（minor，推断既有）",
+   "C2-R9g14B9-EXP04-1280-100-HAICHA-SUSPECT（复验者存疑；统筹 8 倍放大核对“还差”无横线，为正常字形，不计，已验证）"
+  ]
+ },
+ "conclusion": "第九批范围内各项（X1–X6、R1、R2）全部达成，第八批两处回退已修，整行规则改动未造成半行回退，无行级 regressed；但未达到 A3 视觉验收标准（0 PASS，FAIL/PARTIAL 均来自既有设计差异）。是否批准 SHA a500c270 由用户决定；统筹建议：可以批准作为新基线（不授权 push/PR/merge），X5 颜色口径请用户一并确认。",
+ "gates": "单独分账，不并入 580、538、180、204、108、132、216、1147、541、437；32 项几何 FAIL、性能 FAIL、原生、Windows、英文、真人首玩、公证、用户 SHA 批准等门槛均不变。"
+}

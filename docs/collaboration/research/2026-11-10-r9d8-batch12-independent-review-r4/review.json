@@ -1,0 +1,28 @@
+{
+  "subject": "R9d8 batch-12 (R9d8-b12-20261110-v1)",
+  "reviewer": "independent static reviewer r4 (not d5c6701c / e30c64fc / c697d04b)",
+  "method": "Read/Glob/Grep/Write only; no commands, no rendering, no hash recompute",
+  "status": "in-progress",
+  "png_reads": 0,
+  "inherited_from_e30c64fc": {
+    "source": "research/2026-11-10-r9d8-batch12-independent-review-r2/review.json",
+    "adopted_items": ["1.EXP-m", "1.EXP-k-color (R9d8-B12-R01)", "1.diff-json", "1.byteIdentical-3-pages", "1.V11-R04-R08", "1.selftest"],
+    "spot_checks_by_r4": [
+      {"claim": "expansion_dialog.gd:343 R3.bold, :344 body_fs + 2, :60 REASON_RED #ff8a7a", "result": "match (Grep :60, :343, :344). Minor: :200 cited for ff8a7a; Grep shows the literal at :60 and comment :194 only (line 200 presumably uses the constant) - not material"},
+      {"claim": "selftest-negative-controls.json:7 pass true, :8 sensitivityAllExpectationsMet true", "result": "match (Grep)"}
+    ],
+    "redo": "none"
+  },
+  "inherited_from_c697d04b": {
+    "source": "research/2026-11-10-r9d8-batch12-independent-review-r3/review.json",
+    "adopted_items": ["1.images B12 EXP-04 1280@100/125/150 PASS-candidate", "1.images B11 EXP-04 1280@100 reference", "R01 note: deviation originates in coordinator prompt.txt:37, not designer overreach; still a user confirmation item"],
+    "note": "V12C used no issue numbers beyond R01; r4 starts at R9d8-B12-R02. r4 independently confirmed decisions :134 text '颜色沿用候选 #efb5a6 为推断，随实现复验' and prompt.txt:37 '颜色按产品现状 #ff8a7a'."
+  },
+  "items": {
+    "1.images": {
+      "B12/EXP-04-1920-100-day": {"verdict": "PASS-candidate", "reason": "status line '金币不足，暂不能购买' bold and visibly larger than body rows; reason block '无法购买： / · 金币不足，还差 [coin]92' in red (#ff8a7a-like) with coin icon (EXP-b2/k); preview caption, footnote and 'Esc 返回' readable, slightly larger than at 1280 (EXP-d2 14/16 plausible, not measured); table labels light; no clipping, overlap or fallback glyph seen; buttons 返回 / 确认购买（不可用） intact. Backdrop is plain dark mask without game chrome (R08 background note, not a defect of this batch). Table labels look slightly heavier than plain body text by eye; 400 weight per EXP-j not confirmable visually - see measurements check below.", "mark": "verified (visual); sizes not re-measured"},
+      "B12/EXP-04-1920-125-day": {"verdict": "PASS-candidate", "reason": "same structure scaled; status line bold above body; red reason block with coin; 1920 secondary text (caption, footnote, Esc 返回) larger than at 100; table labels light; no clipping/overlap/fallback glyph; modal fully clear of top and bottom edges (y~140..940) so no g2 overlap at 1920", "mark": "verified (visual)"},
+      "B12/EXP-04-1920-150-day": {"verdict": "PASS-candidate", "reason": "status line bold above body; red reason block with coin; secondary text scaled; no clipping/overlap/fallback glyph; modal y~100..980 clear of edges. Observation (all 3 1920 pages): large empty area below footnote and caption in modal body (~250px at 100) - inherited R9d4 fixed modal size, not new in B12, not a defect of this batch", "mark": "verified (visual)"}
+    }
+  }
+}

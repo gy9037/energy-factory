@@ -1,0 +1,56 @@
+{
+  "scope": "R9g14 第三批（commit 6e997d4601a3b5f594d0f4f91b723d253e8cf710，feature/ui-r9g14-batch3，以 D3/report.md 为准，本人未核仓库）A3 静态复验 g2 组：H02、H05、RES-DETAIL、RES-LOCKED，共 48 行（O/g2/todo.json）",
+  "path_prefix": "S = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b3/jobs/",
+  "coverage": {"rows": 48, "actually_read": 40, "same_hash": 8, "not_viewed": 0, "extra_reads": "第二批旧图 suite-r3r9g14b2/jobs/r3s4-shot-1280-day/screens/H02-1280x720-150-day.png 1 张，用于区分 H02“起。”孤立行是否本批引起", "design_refs": "每页只用 mockup.png（1280/100/day）与 mockup-1920-100-day.png，各读一次；试读 H02/mockup-1280-150-day.png 不存在；未列目录。"},
+
+  "a_batch3_items": [
+    {"item": 1, "id": "C2-R9g14B2-DEV-EMPTY-BODY-MONEY-TEXT", "verdict": "not-in-group", "images": [], "reason": "DEV-EMPTY 属 g1。"},
+    {"item": 2, "id": "C2-R9g14B2-H05-150-LEVEL-WRAP", "verdict": "resolved",
+     "images": ["S/r3s4-shot-1280-day/screens/H05-1280x720-150-day.png", "S/r3s4-shot-1280-day/screens/H05-1280x720-125-day.png", "S/r3s4-shot-1280-day/screens/H02-1280x720-125-day.png", "H02/H05 其余 20 张实读 + 4 same-hash"],
+     "reason": "24/24 行中所有“等级 n”都未被拆开：“等”“级”之间、“级”与数字之间均无断行。第二批 H05 1280@150 的“等 / 级 0”已消失，该行现为完整“等级 0→等级 1→等级 2…”起行。H05 1280@125 在“等级 0→”的箭头后折行，词本身完整。H02 1280@125 在“新建 / 为等级 0”处折行，词完整。WORD_SMART 副作用核查：无文字出框或被截；T1-01、T4-01、×0.8、×1.6、2×2、3×2、90°、A–Z、AA–AJ 均未被拆开。副作用一：H05 在 100/150（1280）和 100/125/150（1920）下，因“等级 0→等级 1→等级 2”整串不可断，第一段第 1 行在“升级，”后提前折行，行尾留约 40–65px 空白，见 C2-R9g14B3-H05-LEVEL-CHAIN-RAGGED（minor，本批引起）。副作用二：H02 1920@150 第三段末尾变为“行从 1 / 起。”孤立行；1280@150 旧图已有同样的“起。”孤立行（已对照第二批旧图），1920@150 第二批记录为“孤立句号”，现只是形态变化，问题仍在，见 C2-R9g14B3-H02-150-ORPHAN-QI（minor）。判 resolved 只针对“不拆等级 n”这一点。两张页面因其他差异仍为 FAIL。"},
+    {"item": 3, "id": "C2-R9g14B2-RES-DETAIL-NOTE-SIZE", "verdict": "resolved",
+     "images": ["S/r3s4-shot-1280-day/screens/RES-DETAIL-1280x720-100-day.png", "S/r3s4-shot-1920-day/screens/RES-DETAIL-1920x1080-100-day.png", "RES-DETAIL 其余 8 张实读 + 2 same-hash"],
+     "reason": "12/12 灰字“研究成功后必须保存成功，再显示完成。”目视字号与上方正文相同（1280@100 约 14px，1920@100 约 15–16px，125/150 按比例放大；误差约 ±1px）。颜色仍为灰，明显暗于白色正文，与设计同色系。位置在正文下方单独一行、左对齐，与 mockup.png 和 mockup-1920-100-day.png 一致。其他灰字未受影响：左卡“未满足：研究点不足，还差 120 研究点”仍是较小字号。附带：RES-LOCKED 右卡灰段落也与正文同字号，与本项口径一致。页面因旧差异仍为 FAIL。"},
+    {"item": 4, "id": "C2-R9g14B2-ACTIVATE-BTN-ICON-HALO / REPAIR-CONFIRM-COIN-BACKING", "verdict": "not-in-group", "images": [], "reason": "FLOW-ACTIVATE、FLOW-REPAIR 属 g3；本组页面中没有 PriceButton。"},
+    {"item": 5, "id": "C2-R9g14B2-DEV-DETAIL-PANEL-CONTENT（内部代号）", "verdict": "not-in-group", "images": [], "reason": "DEV-DETAIL、DEV-ALERT 属 g1。附带观察：RES-LOCKED 右卡仍显示设备 kind 代号 G4/C2/S1（不在第 5 项范围，见 C2-R9g14B3-RES-LOCKED-EFFECTS-COPY）。"},
+    {"item": 6, "id": "第二批第 4 项补证：RES-LOCKED“研究 · 锁定”判定", "verdict": "resolved",
+     "images": ["S/r3s4-shot-1280-day/screens/RES-LOCKED-1280x720-100-day.png", "S/r3s4-shot-1280-day/screens/RES-LOCKED-1280x720-150-day.png", "S/r3s4-shot-1920-day/screens/RES-LOCKED-1920x1080-100-day.png", "S/r3s4-shot-1920-day/screens/RES-LOCKED-1920x1080-150-day.png", "RES-LOCKED 其余 6 张实读 + 2 same-hash"],
+     "reason": "任务点名的 4 张 day 图都已实读，其余 8 行也已覆盖。12/12 页标题为“研究 · 锁定”，写法与设计一致（中点两侧的间距按产品统一样式）。对象为 T2-00 · 热管理与维护，与设计相同。前置 T1-02 标“（未完成）”。锁定原因“未满足：需先研究 T1-02；研究点不足，还差 360 研究点”列出了前置和研究点两个原因，判定正确。主按钮“研究（不可用）”为禁用态（暗金、灰字），与设计一致。“定位前置 T1-02”可用，设计写“定位前置”。状态判定与写法正确。页面因返回片、两栏比例、左卡文案、字重和右卡内容等差异仍为 FAIL。"}
+  ],
+
+  "b_new_differences": [
+    {"id": "C2-R9g14B3-RES-LOCKED-EFFECTS-COPY", "page": "RES-LOCKED", "variants": "12/12",
+     "observed": "右卡“研究说明”为四行“解锁 G4 燃煤发电厂 / 解锁 C2 散热器组 / 解锁 S1 储能电池柜 / 启用资格 F02 河湾工厂（仍需支付启用费）”，下接灰字段落“满足条件后一次扣研究点并立即生效，没有倒计时；重复点击不会重复扣。研究成功后必须保存成功，再显示完成。”。其中：(1) 含设备 kind 代号 G4/C2/S1，第三批第 5 项已把同类代号（G1）视为内部代号从设备详情中去掉；(2) “重复点击不会重复扣”是第二批已从 RES-DETAIL 删掉的说法；(3) 1920@125/150 灰段落在“再显 / 示完成”“再 / 显示完成”处折行。",
+     "design_basis": "pages-r3/RES-LOCKED/mockup.png、mockup-1920-100-day.png：右卡为“等级科技只取得逐座升级资格，不批量升级，不改变占地。满足条件后一次扣 研究点 并立即生效，没有倒计时。”，下接灰字“研究成功后必须保存成功，再显示完成。”，不含解锁清单和 kind 代号。设计图对 T2-00 沿用了等级科技的说明文字，可能是设计稿复用；按哪一版为准需设计决定。",
+     "severity": "minor",
+     "caused_by_batch3": "否。第三批第 6 项不改代码；灰段落与正文同字号来自第 3 项的 note_body，与本项口径一致，不算回归。这是本复验链第一次实读 RES-LOCKED，是否在第二批之前就存在没有核对，推断为既有。kind 代号是否算玩家可见内部值，请统筹按第 5 项的口径确定；如果算，严重度应上调为 major。",
+     "image": "S/r3s4-shot-1280-day/screens/RES-LOCKED-1280x720-100-day.png"},
+    {"id": "C2-R9g14B3-H05-LEVEL-CHAIN-RAGGED", "page": "H05", "variants": "1280@100 day/night、1280@150 day/night（约 40px）、1920@100/125/150 day/night；1280@125 不出现",
+     "observed": "第一段“…每座设备单独付费升级，”之后提前折行，整串“等级 0→等级 1→等级 2 需要两次…”移到下一行，第 1 行行尾留约 40–65px 空白（3–4 个字宽）。没有文字出框或被截。",
+     "design_basis": "pages-r3/H05/mockup.png、mockup-1920-100-day.png：第 1 行排满，在“需要两次、每次都 / 付费”处折行（设计写 L0→L1→L2，较短）。",
+     "severity": "minor",
+     "caused_by_batch3": "是。第 2 项把“等级 n”改为不可断，并改用 WORD_SMART，ICU 在“→”两侧也不断行，整串不能拆开。1280@125 在“等级 0→”后可以断行，所以那一档没有这个问题。",
+     "image": "S/r3s4-shot-1920-day/screens/H05-1920x1080-100-day.png"},
+    {"id": "C2-R9g14B3-H02-150-ORPHAN-QI", "page": "H02", "variants": "1280@150 day/night（同 hash）、1920@150 day/night",
+     "observed": "第三段“…之后是 AA–AJ，行从 1”在行尾，下一行只剩“起。”，数字和量词被拆开，末行只有 2 个字。",
+     "design_basis": "pages-r3/H02 设计图第三段“行从 1 起。”在同一行，没有孤立行。",
+     "severity": "minor",
+     "caused_by_batch3": "1280@150 不是本批引起：对照第二批旧图 suite-r3r9g14b2/.../H02-1280x720-150-day.png，旧图同样是“行从 1 / 起。”，第二批 g1 没有记录。1920@150 第二批记为“第三段末孤立句号”，现在变为“起。”孤立行，问题仍在，只是形态变了；第二批旧图本人没读，推断形态变化来自 WORD_SMART。",
+     "image": "S/r3s4-shot-1920-day/screens/H02-1920x1080-150-day.png"}
+  ],
+
+  "observations_not_findings": [
+    "H02 全部变体中“T 形），每次”“0），R 旋转”的全角逗号后有明显空隙（设计无）；是否本批引起无法区分（未对照第二批 100% 旧图），未单列 id。",
+    "RES-DETAIL 1920@125/150 正文“没有倒 / 计时。”“没有 / 倒计时。”词中折行，属 rs_effects 正文（不受第 2 项影响），推断既有，未单列 id。"
+  ],
+
+  "old_differences_still_present": [
+    "H02、H05：C2-R9g14B2-HELP-DIALOG-STRUCTURE（24/24）；C2-R9g14B2-H02-COPY-VS-MOCKUP（12/12）；C2-R9g14B2-H05-COPY-VS-MOCKUP（12/12）；H02 1920@150 孤立句末（形态变为“起。”）",
+    "RES-DETAIL：C2-CL-RES-BACKCHIP、C2-CL-RES-DETAIL-SPLIT、C2-CL-RES-DETAIL-COPY、CARD-WEIGHT（12/12）",
+    "RES-LOCKED：返回片、两栏比例、左卡文案（未满足行/（未完成）/定位前置 T1-02）、字重，与 RES-DETAIL 的旧差异同源（12/12；本复验链首次实读，按同源推断为既有）",
+    "1280@125/150 底栏缺主题段：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150（四页均有）",
+    "1280@125/150 night 与 day 字节相同：C2-R9g14S-NIGHT-BYTE-IDENTICAL（四页各 2 对，共 8 行）"
+  ],
+
+  "limits": "静态截图目视；sha256 照抄清单，未重算；未运行引擎/GUI；字号与像素为目视估计（±1–2px）；无同变体设计图的 40 行以同宽度 100/day 设计图为参照。本文件不代表批准，不签任何门槛，不宣称视觉通过。"
+}

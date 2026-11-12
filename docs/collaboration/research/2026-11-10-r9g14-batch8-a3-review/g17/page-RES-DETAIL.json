@@ -1,0 +1,37 @@
+{
+  "page": "RES-DETAIL",
+  "design_read": ["pages-r3/RES-DETAIL/mockup-1920-100-day.png"],
+  "design_note": "两行均为 1920@125，无同变体设计图，对照 mockup-1920-100-day.png。",
+  "rows": [
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/RES-DETAIL-1920x1080-125-day.png",
+      "sha256_from_list": "4859abd97f6a12ad3a1447b4ec1c2e32e8ab0132806ec73a47b4cf8b966b1f38（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。仍在：BACKCHIP（多“‹ 全部科技”返回小签）；仍在：DETAIL-SPLIT（左右卡宽比约 880:880，设计约 1020:756）；仍在：DETAIL-COPY（左卡多“未满足：研究点不足，还差 120 研究点”行，“全部前置”值为“T1-00（已完成）”，按钮为“定位前置 T1-00”，设计为“T1-00”“定位前置”；右卡高度随内容收缩，设计与左卡等高）；仍在：CARD-WEIGHT（卡标题/行标签/数值字重弱于设计粗体）。已不在：第七批“没有/倒计时。”首行约 1 字行尾空白——现右卡说明断为“…并立即生效，没有倒 / 计时。”，首行排满至卡片右内边，无行尾空白；此汉字间断行按 §12 不计（与设计“没/有倒计时”断点不同，属卡宽差异）。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "右卡说明“倒/计时”为汉字间断行，按 §12 允许；首行无行尾空白；“120 研究点”“0 研究点”“T1-00”未拆；无行首禁则标点。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "batch7_known": [
+        {"id": "C2-R9g14B6-g13-03", "status": "not-counted-under-§12", "note": "第七批已判 resolved（当时断为“没有/倒计时”）；本批因去掉词表变为“没有倒/计时。”，属汉字间断行，按 §12 不计；无行尾空白。"}
+      ],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/RES-DETAIL-1920x1080-125-night.png",
+      "sha256_from_list": "eab6deab8c950cc6a6498e872a2f3706df2e470a5c0d9f92c9dea4bd895ccb51（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。与 day 一致：仍在 BACKCHIP、DETAIL-SPLIT、DETAIL-COPY、CARD-WEIGHT；画面除底栏“主题：夜晚 · 启动参数”外与 day 目视相同（夜间主题配色未体现差异，属已知 day/night 同构现象）。右卡说明断为“没有倒 / 计时。”，按 §12 不计，首行无行尾空白。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "同 day。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "batch7_known": [
+        {"id": "C2-R9g14B6-g13-03", "status": "not-counted-under-§12", "note": "同 day。"}
+      ],
+      "before_read": "未读",
+      "viewed": "yes"
+    }
+  ]
+}

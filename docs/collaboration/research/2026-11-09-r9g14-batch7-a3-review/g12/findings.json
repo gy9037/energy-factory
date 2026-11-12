@@ -1,0 +1,57 @@
+{
+ "group": "g12",
+ "pages": ["FLOW-REPAIR-DISABLED", "FLOW-UPGRADE", "H01"],
+ "note": "静态目视复验，未重算 hash、未运行引擎。结论只针对本组 33 张图；不代批准、不签门槛、不宣称视觉通过。",
+ "a_items": {
+  "A1": {"status": "not-in-group", "note": "本组无 H04/H11。顺带：H01 12 张玩家可见文字无“RP”；FLOW-* 顶栏为“0 研究点”。"},
+  "A2": {"status": "not-in-group", "note": "本组无 H11。"},
+  "A3": {"status": "resolved", "scope": "H01 12/12",
+         "paths": ["…/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H01-1280x720-100-day.png", "…/r3s4-shot-1280-day/screens/H01-1280x720-150-day.png", "…/r3s4-shot-1920-day/screens/H01-1920x1080-150-day.png"],
+         "reason": "底栏一行三个等高按钮，高度接近设计；“定位：运营页 · F01 实时流向”保留前缀、无省略（放得下）；1280@150 目录 H01–H14 全部可见、当前项可见、无半行。H01 在第六批本就只有一个定位按钮且为单行（对照 before 1280@100/150），所以本页只能证明无回退，不能证明多按钮页的修复。按钮文字与设计“定位相关入口”不同属于旧差异 HELP-DIALOG-STRUCTURE（仍在）。"},
+  "A4": {"status": "partial", "scope": "H01",
+         "paths": ["…/r3s4-shot-1280-day/screens/H01-1280x720-150-day.png"],
+         "reason": "12/12 正文无 ≥2 字行尾空白、左对齐、无拉松、无孤字；但为此加的“最后再由客户接入站”文案在 1280@150（day/night 同 hash）引入新拆词“客/户”“弃/掉”（第六批同位置无），违反 A4“不得重新引入拆词”。文案偏离设计（设计为“再由客户接入站”），实现者称需设计决定，如实记差异。H05 不在本组。"},
+  "A5": {"status": "not-in-group", "note": "本组无 H03/H10/H11/H12/H14。"},
+  "B1": {"status": "partial",
+         "paths": ["…/r3s4-shot-1280-day/screens/H01-1280x720-100-day.png", "…/r3s4-shot-1280-day/screens/H01-1280x720-150-day.png", "…/r3s4-shot-1920-day/screens/FLOW-REPAIR-DISABLED-1920x1080-100-day.png", "…/r3s4-shot-1920-day/screens/FLOW-REPAIR-DISABLED-1920x1080-125-day.png"],
+         "reason": "H01：上报的“客户接/入站”在 12/12 已消除；但“往下送多/少”12/12 仍在（既有，不在上报清单），1280@150 新增“客/户”“弃/掉”（确认由本批引起）。FLOW-REPAIR-DISABLED（连带，背景右栏超温提示）：1920@100 上报类“秒寿/命”已消除，但同段重排后出现“散热设/施”（第六批同位置未拆，推断由本批引起）；1920@125/150 为“相/邻”拆词（before 未读，是否新增未核）。数字与单位（10 秒、100 热量、24 电量/秒）、“→”均未拆开或落到行首。"},
+  "B2": {"status": "not-in-group", "note": "本组无 12SLOT-draft/LAY-04/12SLOT-help/FLOW-CANCEL-REPAIR。H01 1280@150 目录无半行（与 A3 一起记）。"},
+  "B3": {"status": "resolved", "scope": "FLOW-REPAIR-DISABLED、FLOW-UPGRADE 地图悬浮标签（连带）",
+         "paths": ["…/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-100-day.png", "…/r3s4-shot-1920-day/screens/FLOW-REPAIR-DISABLED-1920x1080-100-day.png", "…/r3s4-shot-1280-day/screens/FLOW-UPGRADE-1280x720-100-day.png"],
+         "reason": "“风机底座 · 1×1”标签框比第六批同位置略宽（左右各约 1–2 px），末字“1”不贴边。B3 的主要被验页 LAY-01 不在本组。"},
+  "C1": {"status": "not-in-group", "note": "本组页面经营概况多被弹窗遮挡（H01 1920 背景右栏可见“8 台/售电优先/0 研究点”，但不是 100/125/150 对照用的主视图），不作判断。"}
+ },
+ "batch6_issues": {
+  "count": 0,
+  "note": "本组 33 行 batch6_issues 全部为空数组，无需逐条处理。"
+ },
+ "new_diffs": [
+  {"id": "C2-R9g14B7-H01-1280-150-NEW-WORD-SPLIT",
+   "page": "H01", "variants": ["1280x720@150 day", "1280x720@150 night（同 hash）"],
+   "phenomenon": "正文第 1 段“…，最后再由客 / 户接入站（U）…但电全部弃 / 掉，没有收入。”——拆“客户”“弃掉”。",
+   "design_basis": "pages-r3/H01/mockup.png 正文为“再由客户接入站（U）”，A4/B1 要求不得拆词；第六批同位置为“再由客户接 / 入站”“弃掉，/ 没有收入。”",
+   "severity": "minor",
+   "caused_by_batch7": "确认（before 同位置无此两处；为 A4“最后”文案微调与 B1 词表连接后的断点转移）"},
+  {"id": "C2-R9g14B7-REPAIR-BG-WARN-REWRAP-SPLIT",
+   "page": "FLOW-REPAIR-DISABLED", "variants": ["1920x1080@100 day/night", "1920x1080@125 day/night", "1920x1080@150 day/night"],
+   "phenomenon": "背景右栏超温提示：1920@100“只有相邻散热设 / 施能降温”拆“设施”；1920@125/150“只有相 / 邻散热设施能降温”拆“相邻”。",
+   "design_basis": "本页无设计图；按 B1“拆词已消除”与 A3 第 1 节第 4 条判定。",
+   "severity": "minor",
+   "caused_by_batch7": "100%：确认（第六批同位置为“散热设施 / 能降温”，本批“10 秒寿命”整体连接后段落重排出现）；125/150：推断，before 未读"},
+  {"id": "观察（不编号）",
+   "page": "H01", "variants": ["1280x720@125 day/night（同 hash）"],
+   "phenomenon": "第 1 段次行以“（U）”开头，代号与“接入站”分行；全角开括号自带左侧留白，次行视觉略缩进。",
+   "design_basis": "设计图“接入站（U）”连排；开括号行首不属禁则。",
+   "severity": "minor",
+   "caused_by_batch7": "未核（before 未读）"}
+ ],
+ "carried_unresolved_not_in_scope": [
+  "仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（H01 12/12）",
+  "仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150（1280@125/150 各页）",
+  "仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL（H01 1280@125、1280@150）",
+  "仍在：C2-R9g14B4-REPAIR-DISABLED-BG-WARN-LEFT-CLIP（FLOW-REPAIR-DISABLED 1920 六张）",
+  "仍在：FLOW-REPAIR-DISABLED 页面级 (c)(d)(e) 与 1280 背景供电路径卡被按钮行截断",
+  "仍在：FLOW-UPGRADE 页面级差异 P1–P5（正文文案/行数、分隔线、返回焦点描边、背景右栏、1920@100 弹窗宽），本人对照设计观察，无旧 page json",
+  "仍在：H01“往下送多 / 少”（12/12）、1280@125“配电决 / 定”拆词（第五批已记，推断既有）"
+ ]
+}

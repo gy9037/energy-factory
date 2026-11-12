@@ -1,0 +1,19 @@
+{
+  "page": "SET-NIGHT",
+  "note": "只看换字体带来的问题，不判定页面整体 PASS/FAIL。sha256 抄自 todo.json，未由本人重算。before 图对照：1280x720-100-night、1280x720-150-night（共 2 张）。",
+  "page_observations": [
+    "全部文字为同一黑体字面，未见方块/问号/回退字形。",
+    "页底说明行“当前界面：…·默认：界面 100%、主题自动（经营时间）。”在全部 6 个变体都折成两行，第二行只剩“。”/“）。”/“间）。”。旧图 1280@100 为一行，1280@150 旧图已有孤立“。”。",
+    "全角“·”变宽：标题“设置 · 仅本次会话”、按钮“自动 · 跟经营时间”、顶栏“第 1 天 · 06:09”、底栏提示“鼠标悬停查看 · M 移动 · R 旋转 · Esc 返回”分隔明显变松，未溢出（需设计决定项，记录效果）。",
+    "字重：分节标题“界面缩放/主题/语言”与正文仅靠字号区分，Medium/Regular 差别弱但可读；旧字体下数字“06:00–18:00”“100%”为 SemiBold 加粗，现与正文同字重，属预期变化。",
+    "对话框整体比旧图高约 25px（1280@100：y53–665 vs y65–652），按钮仍在框内。"
+  ],
+  "rows": [
+    {"window": "1280x720", "scale": 100, "theme": "night", "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1280-night/screens/SET-NIGHT-1280x720-100-night.png", "sha256_from_list": "9fcd4002b77a8c8dc954d99aabdf4b095b0cae94bc8d80c3d4f72eafe0df2fa9（抄自 todo.json，未由本人重算）", "result": "font-issue", "issues": ["minor：页底来源说明行末“。”单独折到第二行（行首标点/孤字）；旧图同位置为一行完整显示，确认由换字体后“·”及字宽变宽引起"], "before_read": true, "viewed": true},
+    {"window": "1280x720", "scale": 125, "theme": "night", "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1280-night/screens/SET-NIGHT-1280x720-125-night.png", "sha256_from_list": "c0a53e853d2218013174b4b9cbc2f662209830c600333a93b162c789d9e43360（抄自 todo.json，未由本人重算）", "result": "font-issue", "issues": ["minor：页底来源说明行“经营时间”被拆开，第二行为“间）。”（拆词）；未对照旧图，推断与字宽变宽有关"], "before_read": false, "viewed": true},
+    {"window": "1280x720", "scale": 150, "theme": "night", "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1280-night/screens/SET-NIGHT-1280x720-150-night.png", "sha256_from_list": "ce36e53bcc412ab5f1786d604698abb82d850f1f924c4b724745c8bc0d2c8a69（抄自 todo.json，未由本人重算）", "result": "font-ok", "issues": [], "observation": "页底来源说明第二行为“）。”（行首标点）；对照旧图该处已是孤立“。”，属既有问题，不记为换字体引起", "before_read": true, "viewed": true},
+    {"window": "1920x1080", "scale": 100, "theme": "night", "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1920-night/screens/SET-NIGHT-1920x1080-100-night.png", "sha256_from_list": "c46bee78f5872c6524c231179d3e97d4b5f66461cdd9a6b8145a383cf6743919（抄自 todo.json，未由本人重算）", "result": "font-issue", "issues": ["minor：页底来源说明行末“。”单独折到第二行（行首标点/孤字）；未对照本变体旧图，按 1280@100 旧图为一行推断由换字体引起"], "before_read": false, "viewed": true},
+    {"window": "1920x1080", "scale": 125, "theme": "night", "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1920-night/screens/SET-NIGHT-1920x1080-125-night.png", "sha256_from_list": "af8df9ede1604ae700a54fe5b18e361f0f013f631c3d960b9370c93ea8d0cc04（抄自 todo.json，未由本人重算）", "result": "font-issue", "issues": ["minor：页底来源说明行“经营时间”被拆开，第二行为“间）。”（拆词）；未对照旧图，推断"], "before_read": false, "viewed": true},
+    {"window": "1920x1080", "scale": 150, "theme": "night", "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1920-night/screens/SET-NIGHT-1920x1080-150-night.png", "sha256_from_list": "ff345fb58956a6a0ed67151c4f1d271583375fcc713c9c3cb889daeea084eb91（抄自 todo.json，未由本人重算）", "result": "font-issue", "issues": ["minor：页底来源说明第二行以“）。”开头（行首标点）；未对照旧图，是否换字体引起为推断/不确定（1280@150 旧图同类位置已有孤立“。”）"], "before_read": false, "viewed": true}
+  ]
+}

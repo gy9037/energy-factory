@@ -1,0 +1,88 @@
+{
+ "group": "g07",
+ "pages": ["A-10", "A-INCOME-PENDING", "BUILD-INVALID", "BUILD-PLACE", "BUILD-HOVER", "STATE-OFFLINE", "T-07"],
+ "note": "A-10 至 BUILD-HOVER 由前序会话完成；STATE-OFFLINE、T-07 与本汇总由续做会话完成（见 acceptance.json / acceptance-cont.json）。20 行全部本人 Read（viewed=true），结果 20 FAIL。FAIL 来自既有页面级设计差异，非本批引起。",
+ "items": [
+  {
+   "id": "A1",
+   "verdict": "not-in-group",
+   "paths": [],
+   "reason": "本组 7 页无差额表/EXP 扩建弹窗。"
+  },
+  {
+   "id": "B1",
+   "verdict": "not-in-group",
+   "paths": [],
+   "reason": "本组 20 行右栏卡（收入、供电路径、经营概况）均完整显示，无被裁卡，B1 无可检查对象，各行记 not-applicable；未见只露上边框或假下边框的右栏卡。建造列表末卡被裁（BUILD-INVALID 两行、BUILD-PLACE 两行）属任务表“不在本批”，与 before 相同，未改善也未回退（见 new_issues C2-R9g14B10-G07-02）。重点位置 FLOW-CANCEL-REPAIR 不在本组。"
+  },
+  {
+   "id": "C1",
+   "verdict": "resolved",
+   "paths": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1920-night/screens/T-07-1920x1080-150-night.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1920-day/screens/T-07-1920x1080-100-day.png"
+   ],
+   "reason": "仅针对本组可见范围：T-07 只有 1920@100 day、1920@150 night 两行，要求位置与第九批相同。1920@150 night 已读 before，引导条位置与内容目视无可辨差异；1920@100 day 未读 before，按 prev 描述推断一致。本组无 1280@125/150 的 C1 主要检查对象，C1 主改动未在本组验证。"
+  },
+  {
+   "id": "D2",
+   "verdict": "not-in-group",
+   "paths": [],
+   "reason": "本组无 H02 帮助页。"
+  },
+  {
+   "id": "whole-line-rule",
+   "verdict": "resolved",
+   "paths": ["本组全部 20 行（见各 page-*.json）"],
+   "reason": "右栏滚动区首屏末行无只露上/下半的文字行，未回退。建造列表末卡次行半截（BUILD-INVALID、BUILD-PLACE）为既有“不在本批”项，与 before 相同，不计为回退。"
+  }
+ ],
+ "prev_known": [
+  {"page": "A-10", "variant": "1280x720@125 night", "item": "横幅文案“（注入）”、收入卡结构、底栏胶囊、建造未灰显、布局…未禁用、地图副行、75%、⊗、夜间地貌", "verdict": "not-resolved"},
+  {"page": "A-10", "variant": "1280x720@150 night", "item": "同 1280/150/day 页面级差异；横幅“请重 / 试保存。”按 §12 不计", "verdict": "not-resolved（断行项 not-counted）"},
+  {"page": "A-10", "variant": "1920x1080@125 day", "item": "横幅文案/层级、收入卡、底栏胶囊字号与贴边、建造未灰显、布局…未禁用、75%、⊗", "verdict": "not-resolved"},
+  {"page": "A-10", "variant": "1920x1080@125 night", "item": "页面级差异同 page_note；底栏主题段", "verdict": "not-resolved"},
+  {"page": "A-INCOME-PENDING", "variant": "1280x720@100 night", "item": "教程横幅多出、75%、底栏主题段", "verdict": "not-resolved"},
+  {"page": "A-INCOME-PENDING", "variant": "1920x1080@100 day", "item": "教程横幅、适配视口·79%、底栏主题段、收入卡字号、“0 研究点”层级", "verdict": "not-resolved"},
+  {"page": "A-INCOME-PENDING", "variant": "1920x1080@125 day", "item": "同上页面级差异", "verdict": "not-resolved"},
+  {"page": "A-INCOME-PENDING", "variant": "1920x1080@150 day", "item": "common_diffs_vs_design；引导卡按钮底距卡底约 14px 较紧", "verdict": "not-resolved"},
+  {"page": "BUILD-INVALID", "variant": "1280x720@100 night", "item": "两行地图头、入门条、警告框、右栏滚动条、底栏主题段；警告框断行", "verdict": "not-resolved（断行项 not-counted）"},
+  {"page": "BUILD-INVALID", "variant": "1920x1080@125 night", "item": "common_page_diffs_vs_design；左栏末卡“太阳能电站”次行只露上部", "verdict": "not-resolved（末卡属不在本批）"},
+  {"page": "BUILD-INVALID", "variant": "1920x1080@125 night", "item": "C2-R9g14B7-G10-02", "verdict": "resolved（沿用已不在）"},
+  {"page": "BUILD-INVALID", "variant": "1920x1080@125 night", "item": "C2-R9g14B7-G10-01（断行）", "verdict": "not-counted"},
+  {"page": "BUILD-PLACE", "variant": "1280x720@125 night", "item": "D1、D2、D3、D4、D6、D7；底栏无主题段", "verdict": "not-resolved"},
+  {"page": "BUILD-PLACE", "variant": "1920x1080@125 day", "item": "D1、D2、D3、D4、D5、D7；警告框下半空白；左列末卡次行被裁少许", "verdict": "not-resolved"},
+  {"page": "BUILD-PLACE", "variant": "1920x1080@125 day", "item": "警告框“发生热 / 损坏”断行", "verdict": "not-counted"},
+  {"page": "BUILD-HOVER", "variant": "1920x1080@125 day", "item": "common_page_diffs 4 项", "verdict": "not-resolved"},
+  {"page": "BUILD-HOVER", "variant": "1920x1080@100 night", "item": "页面级 (1)–(4)；状态栏主题段", "verdict": "not-resolved"},
+  {"page": "STATE-OFFLINE", "variant": "1920x1080@100 day", "item": "页面级 P1–P4", "verdict": "not-resolved"},
+  {"page": "STATE-OFFLINE", "variant": "1920x1080@125 day", "item": "q_codes ①–⑤", "verdict": "not-resolved"},
+  {"page": "STATE-OFFLINE", "variant": "1920x1080@125 day", "item": "C2-R9g14B7-G08-02 “0研究点”间隙小", "verdict": "not-resolved"},
+  {"page": "STATE-OFFLINE", "variant": "1920x1080@125 day", "item": "C2-R9g14B7-G08-04 地图上下深色空带", "verdict": "not-resolved"},
+  {"page": "STATE-OFFLINE", "variant": "1920x1080@125 day", "item": "C2-R9g14B7-G08-03 经营概况标题与设备行间距偏紧", "verdict": "not-resolved"},
+  {"page": "STATE-OFFLINE", "variant": "1920x1080@150 day", "item": "页面级 P1–P4；地图上缘窄深色带；状态栏通知条竖向内距很小", "verdict": "not-resolved"},
+  {"page": "STATE-OFFLINE", "variant": "1920x1080@100 night", "item": "页面级 P1–P5", "verdict": "not-resolved"},
+  {"page": "T-07", "variant": "1920x1080@100 day", "item": "页面级 P1–P4", "verdict": "not-resolved"},
+  {"page": "T-07", "variant": "1920x1080@100 day", "item": "收入卡“当前 / 售电”断行", "verdict": "not-counted"},
+  {"page": "T-07", "variant": "1920x1080@150 night", "item": "D1、D2、D3、D5", "verdict": "not-resolved"},
+  {"page": "T-07", "variant": "1920x1080@150 night", "item": "SEP-TAIL", "verdict": "resolved（沿用已不在；“当 / 前”按 §12 不计）"}
+ ],
+ "new_issues": [
+  {
+   "id": "C2-R9g14B10-G07-01",
+   "page": "BUILD-INVALID",
+   "variant": "1920x1080@125 night",
+   "description": "红色错误条“与已有设备 #2 重叠”左端图标被条左边缘截去大半，只露细小残形（约 x≈1538）。本轮首次记录；before 同样存在。",
+   "severity": "minor",
+   "caused_by_batch10": "否"
+  },
+  {
+   "id": "C2-R9g14B10-G07-02",
+   "page": "BUILD-PLACE",
+   "variant": "1280x720@125 night",
+   "description": "建造列表“升压站”卡下方、列表下沿露出下一张卡（输电塔）的上边框细条（约 y592–598），即建造列表的“只露卡上边框”。属任务表“不在本批：建造列表末卡”，before 相同；本轮首次单列记录。",
+   "severity": "minor",
+   "caused_by_batch10": "否"
+  }
+ ]
+}

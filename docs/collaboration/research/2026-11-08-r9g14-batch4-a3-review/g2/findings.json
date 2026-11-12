@@ -1,0 +1,57 @@
+{
+  "scope": "R9g14 第四批（commit 57d43e6291624c0862fced9f66f108b4b435a73e，feature/ui-r9g14-batch4，以 D4/report.md 和任务文件为准，本人未核仓库）A3 静态复验 g2 组：H02、H05、RES-LOCKED、RES-DETAIL，共 48 行（O/todo.json）。",
+  "path_prefix": "S = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b4/jobs/",
+  "coverage": {"rows": 48, "actually_read": 40, "same_hash": 8, "not_viewed": 0, "design_refs": "每页 mockup.png 与 mockup-1920-100-day.png 各读一次（共 8 张）；试读 H02/mockup-1920-150-day.png，文件不存在；没有列目录。"},
+
+  "a_batch4_items": [
+    {"item": 1, "id": "C2-R9g14B3-DEV-EMPTY-AMOUNT-BOLD", "verdict": "not-in-group", "images": [], "reason": "属 g1。"},
+    {"item": 2, "id": "C2-R9g14B3-GOLD-BTN-COIN-LOW-CONTRAST", "verdict": "not-in-group", "images": [], "reason": "属 g3；本组页面没有 PriceButton。"},
+    {"item": 3, "id": "C2-R9g14B3-H05-LEVEL-CHAIN-RAGGED（含 H02 150%“1 / 起。”）", "verdict": "partial",
+     "images": ["S/r3s4-shot-1920-day/screens/H05-1920x1080-100-day.png", "S/r3s4-shot-1280-day/screens/H05-1280x720-150-day.png", "S/r3s4-shot-1920-day/screens/H02-1920x1080-150-day.png", "S/r3s4-shot-1280-day/screens/H02-1280x720-150-day.png", "H02/H05 其余 16 张实读 + 4 same-hash"],
+     "reason": "已解决部分：H05 12/12 首行排满到右缘，“单独付费升级，”后的大段行尾空白消失（1280@125 首行断在“等级 0→”后，也排满）；各段末行左对齐，单行段（H05 第三段、H02 100% 第三段）未被拉伸；24/24 中“等级 n”内部没有断开；T1-01、T4-01、×0.8、×1.6、2×2、3×2、A–Z、AA–AJ 没有被拉开；标点没有被挤压。H02 150% 的“从 1 起”已不再拆开。未解决或有副作用：(1) H05 首行字距被拉松且不均，“等级”两字仍紧贴，其两侧和“允 许 升 到”“单 独 付 费 升 级”等字间明显变宽，“等级 科技”之间出现近一个空格的空隙，1920 各档最明显；(2) H02 150%（1280 与 1920）孤立行没有消失，只是从“1 / 起。”变成上一行行尾孤立“行”字、末行 4 字“从 1 起。”；1920@150 该行字距被明显拉松（“同 场 移 动 和 旋 转 免 费…”）。所以本项判 partial：主诉的行尾空白已解决，但换来了字距不均，H02 孤立行也只是换了形态。"},
+    {"item": "4(a)", "id": "RES-LOCKED / RES-DETAIL 右卡解锁清单去 kind 代号", "verdict": "resolved",
+     "images": ["S/r3s4-shot-1280-day/screens/RES-LOCKED-1280x720-100-day.png", "S/r3s4-shot-1920-day/screens/RES-LOCKED-1920x1080-100-day.png", "RES-LOCKED 其余 8 张实读 + 2 same-hash", "RES-DETAIL 10 张实读 + 2 same-hash"],
+     "reason": "RES-LOCKED 12/12 解锁清单为“解锁 燃煤发电厂 / 解锁 散热器组 / 解锁 储能电池柜”，没有 G4/C2/S1。RES-DETAIL 12/12 截图对象是 T1-01，右卡没有解锁清单，只能确认没有代号。“启用资格 F02 河湾工厂（仍需支付启用费）”保留了代号加名称，与页头“F01 平原试验站”写法一致；但 RES-LOCKED 设计图右卡本来没有这份清单（是等级科技说明），这种写法是否与设计一致无法直接对照，需设计决定。resolved 只针对“去掉 kind 代号”这一点；右卡内容与设计不同（C2-R9g14B3-RES-LOCKED-EFFECTS-COPY）仍在。"},
+    {"item": "4(b)", "id": "热修确认正文去代号与“ H”", "verdict": "not-in-group", "images": [], "reason": "属 g3（FLOW-REPAIR）。"},
+    {"item": 5, "id": "禁用态补证 FLOW-REPAIR-DISABLED", "verdict": "not-in-group", "images": [], "reason": "属 g3。"}
+  ],
+
+  "b_new_differences": [
+    {"id": "C2-R9g14B4-HELP-JUSTIFY-LOOSE-LINE", "page": "H05（主要）、H02",
+     "variants": "H05：1920@100/125/150 day/night 明显，1280@100/125/150 轻度；H02：1920@150 day/night 明显，1280@150 轻度",
+     "observed": "帮助正文改为两端对齐后，提前断行的那一行把行尾剩余宽度分到字间，字距明显变松且不均匀：“等级”作为不可断单元两字紧贴，周围字间变宽，如 H05“等级 科技只给”“允 许 升 到 等级 1”“单 独 付 费 升 级”；H02 1920@150 第三段首行“同 场 移 动 和 旋 转 免 费 … 寿 命 和 维 修 状 态”整行发散，与上两段正常字距的行对比明显。",
+     "design_basis": "pages-r3/H05、H02 的 mockup.png、mockup-1920-100-day.png：正文字距统一，没有拉开的行（设计写 L0/L1，较短，首行自然排满）。",
+     "severity": "minor",
+     "caused_by_batch4": "是（第 3 项改用 HORIZONTAL_ALIGNMENT_FILL）。实现者已在 D4/report.md 第 4 节第 2 条列为需设计决定。",
+     "image": "S/r3s4-shot-1920-day/screens/H05-1920x1080-100-day.png"},
+    {"id": "C2-R9g14B4-H02-150-ORPHAN-HANG", "page": "H02", "variants": "1280@150 day/night（同 hash）、1920@150 day/night",
+     "observed": "第三段由第三批的“…行从 1 / 起。”变为“…之后是 AA–AJ，行 / 从 1 起。”：“从 1 起”不再拆开，但上一行行尾留下孤立的“行”字，与“从 1 起”分属两行，末行只有 4 个字。1920@150 该行还被明显拉松（见 HELP-JUSTIFY-LOOSE-LINE）。",
+     "design_basis": "pages-r3/H02 设计图第三段“行从 1 起。”在同一行，没有孤立字。",
+     "severity": "minor",
+     "caused_by_batch4": "是（第 3 项把“从 1 起”设为不可断，断点前移）。它替代了 C2-R9g14B3-H02-150-ORPHAN-QI，问题本身仍在，只是换了形态。",
+     "image": "S/r3s4-shot-1920-day/screens/H02-1920x1080-150-day.png"},
+    {"id": "C2-R9g14B4-H02-1920-150-GOUMAI-SPLIT", "page": "H02", "variants": "1920@150 day/night",
+     "observed": "第二段“左键或 Enter 在合法位置购 / 买（新建为等级 0）”把“购买”一词拆在两行。",
+     "design_basis": "设计图（1920@100）此处为“…在合法位置购买 L0，R 旋转，Esc / 或“结束建造”退出。”，不拆词。",
+     "severity": "minor",
+     "caused_by_batch4": "不能确定。D4 称断行位置没有改变，推断来自第三批的 WORD_SMART 和本档宽度，但没有对照第三批 H02 1920@150 旧图，也不在 V3 记录中。",
+     "image": "S/r3s4-shot-1920-day/screens/H02-1920x1080-150-day.png"}
+  ],
+
+  "observations_not_findings": [
+    "H02 全部变体“T 形），每次”全角逗号后的空隙仍在（V3 已记观察）。",
+    "RES-LOCKED 中“F02”、H05 中“T1-01”等拉丁/数字为 600 字重，与常规中文混排，属 D4 第 4 节第 1 条全局字重问题，不在本批。",
+    "RES-DETAIL 1280@150“满足条 / 件后”、1920@125/150“没有倒 / 计时”“没有 / 倒计时”词中折行；RES-LOCKED 1920@125/150 灰段落“再显 / 示完成”“再 / 显示完成”。均为研究页正文，不受本批改动影响，推断既有。",
+    "RES-LOCKED 灰段落仍含“重复点击不会重复扣”（V3 已记，在 RES-LOCKED-EFFECTS-COPY 内）。"
+  ],
+
+  "old_differences_still_present": [
+    "H02、H05：C2-R9g14B2-HELP-DIALOG-STRUCTURE（24/24）；C2-R9g14B2-H02-COPY-VS-MOCKUP（12/12）；C2-R9g14B2-H05-COPY-VS-MOCKUP（12/12）",
+    "RES-LOCKED：C2-R9g14B3-RES-LOCKED-EFFECTS-COPY（12/12，本批只去掉了代号）；返回片、两栏比例、左卡文案、字重（同 RES-DETAIL 同源，12/12）",
+    "RES-DETAIL：C2-CL-RES-BACKCHIP、C2-CL-RES-DETAIL-SPLIT、C2-CL-RES-DETAIL-COPY、CARD-WEIGHT（12/12）",
+    "C2-R9g14S-STATUSBAR-THEME-MISSING-125-150（四页 1280@125/150）",
+    "C2-R9g14S-NIGHT-BYTE-IDENTICAL（四页各 2 行，共 8 行）"
+  ],
+
+  "limits": "静态截图目视；sha256 照抄清单，没有由本人重算；没有运行引擎或 GUI，也没有使用 Bash；字距和坐标是目视估计（±1–2px）；无同变体设计图的 40 行以同宽 100/day 设计图为参照；H02 1920@150“购/买”拆词没有对照第三批旧图。本文件不代表批准，不签任何门槛，也不宣称视觉通过。"
+}

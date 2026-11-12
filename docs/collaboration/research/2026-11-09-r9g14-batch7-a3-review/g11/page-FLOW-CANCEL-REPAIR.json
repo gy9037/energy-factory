@@ -1,0 +1,162 @@
+{
+ "page": "FLOW-CANCEL-REPAIR",
+ "batch7_items": ["B1", "B2"],
+ "design_refs": {
+  "1280": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/FLOW-CANCEL-REPAIR/mockup.png（1280/100/day，读 1 次）",
+  "1920": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/FLOW-CANCEL-REPAIR/mockup-1920-100-day.png（读 1 次）",
+  "variant_note": "design_files 只列这两张；1280/100/day 与 1920/100/day 以外的 10 行均为“无同变体设计图”，按同窗口 100/day 图参照。设计：标题粗体“取消维修确认”（无 #1）；正文 2 行“取消当前维修，已付费用不退。/保留当前热量与寿命；该台暂停，不会自动再修。”；按钮“继续维修”（暗）+“确认取消维修”（金）；背景无选中、右栏“收入与供电”+供电路径+经营概况，底栏“供电链完整”。"
+ },
+ "page_level_old_diffs_source": "todo.json 中 batch5_page_json / batch4_page_json 均为 null；以下页面级差异由本人对照设计图记录（非沿用旧口径）。",
+ "common_page_level_diffs": "12 张都看到：(1) 标题多“（#1）”、常规字重，设计为粗体无编号；(2) 正文由设计 2 行扩为 4 行，含“#1 G1”“120 H”（玩家可见内部值 G1 / 单位 H，A3 第 1 节第 5 条），“已付 © 120不退还”数字与“不”之间无空格，文案与设计不一致；(3) 背景为选中“风力发电机”右栏（底座占地/设备参数/超温卡/状态/取消维修…/移动·恢复发电·升级）+ 左下“新手教程”条，设计为无选中、右栏“收入与供电”；底栏“发电停机”红字 + 长条热修通知，设计“供电链完整”+快捷键提示；(4) “继续维修”带琥珀焦点描边，设计无；(5) 1920@100 弹窗宽约 760、正文字号偏小，设计约 850。",
+ "rows": [
+  {"window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/FLOW-CANCEL-REPAIR-1280x720-100-day.png",
+   "sha256_from_list": "de43c1ec41cf9d7fea9895d31b03a6fa8b8faef6df2972265a73eae26545523d（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照 mockup.png（同变体）。仍在：页面级 (1)(2)(3)(4)。右栏滚动区首屏末尾“供电路径”卡标题只露上半，下半被“取消维修…”按钮行压住（半行）。与第六批同位置图目视无差别。",
+   "batch7_items": [
+    {"item": "B1", "status": "partial", "note": "超温卡正文大半被弹窗遮住，可见部分无拆词；本变体无法完整判断“秒寿/命”。弹窗与通知无拆词、无行首标点。"},
+    {"item": "B2", "status": "not-resolved", "note": "右栏首屏末行（供电路径卡标题）半遮，仍是被按钮行半遮的形态。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": ["右栏首屏“供电路径”标题半行被“取消维修…”按钮压住（第六批同样存在，见 before 对照，非本批引起；B2 未覆盖此变体）"],
+   "before_read": true, "viewed": true},
+  {"window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/FLOW-CANCEL-REPAIR-1280x720-125-day.png",
+   "sha256_from_list": "55a64aeedbb4200cdbd24409c2f99fde8d790ecba24003f304585704972c1102（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup.png。仍在：页面级 (1)(2)(3)(4)。右栏首屏末尾只露下一张卡的上边框（约 1–2 px 线），无文字被切。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "超温卡可见部分“损失10秒寿命”同在一行，“也会扣除寿命。”未拆；无行首标点。"},
+    {"item": "B2", "status": "resolved", "note": "首屏无文字半行；仅残留下一卡上边框线（观察）。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false, "viewed": true},
+  {"window": "1280x720", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/FLOW-CANCEL-REPAIR-1280x720-150-day.png",
+   "sha256_from_list": "89d3ae5e2446f1634fdb6bf5f24c772d21a566237bc306155849a9f1c79439e1（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup.png。仍在：页面级 (1)(2)(3)(4)。右栏首屏末行“维修进度 0% · 剩 10 秒”完整，其下即“取消维修…”按钮。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "超温卡可见尾部“寿命”“寿命。”未拆（大半被弹窗遮）；弹窗正文无拆词。"},
+    {"item": "B2", "status": "resolved", "note": "首屏末行完整，无半行。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false, "viewed": true},
+  {"window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/FLOW-CANCEL-REPAIR-1280x720-100-night.png",
+   "sha256_from_list": "b6bdadef5c51ba1d39c000b0c682488ae6612a734c23a10101cc363d878a09ab（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup.png。同 1280/100/day，地图变暗，状态栏“主题：夜晚 · 启动参数”。仍在：页面级 (1)(2)(3)(4)；右栏“供电路径”标题半行被“取消维修…”压住。",
+   "batch7_items": [
+    {"item": "B1", "status": "partial", "note": "同 day：超温卡被弹窗遮住，可见部分无拆词。"},
+    {"item": "B2", "status": "not-resolved", "note": "同 day：供电路径卡标题半行。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": ["同 1280/100/day：右栏首屏半行（非本批引起，推断，与 day 同排版）"],
+   "before_read": false, "viewed": true},
+  {"window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/FLOW-CANCEL-REPAIR-1280x720-125-night.png",
+   "sha256_from_list": "e000ad415152e6aed0a08d69177f0aeba7fd8cd582b799ec549cd75dd5bbf951（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup.png。同 1280/125/day，地图变暗。仍在：页面级 (1)(2)(3)(4)。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "同 day：“损失10秒寿命”未拆。"},
+    {"item": "B2", "status": "resolved", "note": "同 day：无文字半行，仅下一卡上边框线。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false, "viewed": true},
+  {"window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/FLOW-CANCEL-REPAIR-1280x720-150-night.png",
+   "sha256_from_list": "c477e10212d0e9de24a585b743525a478862f644631d9fee661f3dd7dfe076ee（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup.png。同 1280/150/day，地图变暗。仍在：页面级 (1)(2)(3)(4)。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "同 day。"},
+    {"item": "B2", "status": "resolved", "note": "首屏末行完整。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false, "viewed": true},
+  {"window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/FLOW-CANCEL-REPAIR-1920x1080-100-day.png",
+   "sha256_from_list": "b7d0daa1617d60b25caa4173c6c66f47c0a1f548967a7937ec151d563ceb31b4（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照 mockup-1920-100-day.png（同变体）。仍在：页面级 (1)(2)(3)(4)(5)（弹窗约 760 宽、正文偏小）。右栏内容全部可见，无需滚动。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "超温卡“每秒额外损失 10 秒 / 寿命；暂停后若仍超温…”：“10 秒”整体在首行末、“寿命”在次行首，“秒寿/命”拆词已不在；无行首标点。"},
+    {"item": "B2", "status": "resolved", "note": "无滚动，首屏全部完整。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false, "viewed": true},
+  {"window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/FLOW-CANCEL-REPAIR-1920x1080-125-day.png",
+   "sha256_from_list": "69fa6623fb7255a4316af960ebc82a9ade31b14f88576fe73a3c5b975a56742e（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup-1920-100-day.png。仍在：页面级 (1)(2)(3)(4)。右栏供电路径两行完整。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "超温卡“每秒额外损失 / 10 秒寿命；…只有相 / 邻散热设施能降温。”：“10 秒寿命”整体换到次行，无拆词。“相/邻”在行间断开（“相邻”不在词表，属可断位置，观察，不判拆词）。"},
+    {"item": "B2", "status": "resolved", "note": "首屏末行完整。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false, "viewed": true},
+  {"window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/FLOW-CANCEL-REPAIR-1920x1080-150-day.png",
+   "sha256_from_list": "51f8ab18d7c9e628c2954b5658acb9e95b58c999309425bd8d61084d5b139064（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup-1920-100-day.png。仍在：页面级 (1)(2)(3)(4)。右栏供电路径第二行“接入/配电/降压”卡的“✓ 正常”只露上半，下半被滚动区底边切去，紧接“取消维修…”按钮（半行）。对照 before（第六批同位置）目视相同。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "超温卡“10 秒寿命”整体在次行首，无拆词（“相/邻”同 125，观察）。"},
+    {"item": "B2", "status": "not-resolved", "note": "任务表点名的 1920@150 “✓ 正常”半行仍在，与第六批同位置图一致。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": true, "viewed": true},
+  {"window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/FLOW-CANCEL-REPAIR-1920x1080-100-night.png",
+   "sha256_from_list": "b8d1593e84a6ef8cfd23178d6fcb724d2a1ee5b4e60f31b1dcb0f8d3a0c762e3（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup-1920-100-day.png。同 1920/100/day，地图变暗，状态栏“主题：夜晚 · 启动参数”。仍在：页面级 (1)(2)(3)(4)(5)。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "同 day。"},
+    {"item": "B2", "status": "resolved", "note": "无滚动。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false, "viewed": true},
+  {"window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/FLOW-CANCEL-REPAIR-1920x1080-125-night.png",
+   "sha256_from_list": "e204d3eb4c1883318c157d3e5260f1984a01cfa7c5a42bb451d3eaa9946ccddc（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup-1920-100-day.png。同 1920/125/day，地图变暗。仍在：页面级 (1)(2)(3)(4)。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "同 day。"},
+    {"item": "B2", "status": "resolved", "note": "首屏末行完整。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false, "viewed": true},
+  {"window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/FLOW-CANCEL-REPAIR-1920x1080-150-night.png",
+   "sha256_from_list": "f0b80203097d2edcfdbf34589e0778d5d29133e77ed28db1b451beaf2cca92ee（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup-1920-100-day.png。同 1920/150/day，地图变暗。仍在：页面级 (1)(2)(3)(4)；供电路径第二行“✓ 正常”半行被切。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "同 day。"},
+    {"item": "B2", "status": "not-resolved", "note": "同 day：“✓ 正常”半行仍在。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false, "viewed": true}
+ ],
+ "before_reads": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s4-shot-1280-day/screens/FLOW-CANCEL-REPAIR-1280x720-100-day.png",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s4-shot-1920-day/screens/FLOW-CANCEL-REPAIR-1920x1080-150-day.png"
+ ],
+ "counts": {"PASS": 0, "FAIL": 12, "PARTIAL": 0, "not-viewed": 0}
+}

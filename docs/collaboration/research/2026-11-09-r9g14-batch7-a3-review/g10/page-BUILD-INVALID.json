@@ -1,0 +1,107 @@
+{
+  "page": "BUILD-INVALID",
+  "batch7_items": ["连带（无本页指定项）；B1 通用断行保护（数字+单位“100 热量”）在本页右栏散热警告框生效"],
+  "design_used": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/BUILD-INVALID/mockup-1920-100-day.png（本组 4 行均无同变体设计图，以 1920/100/day 对照结构）"
+  ],
+  "old_diff_source": "batch5_page_json/batch4_page_json 均为 null；下列页面级差异为本人对照设计图所见，并经 before_path（1920@125 day）确认第六批已存在。",
+  "common_page_diffs": [
+    "仍在：右栏多出橙色散热警告框“没有相邻散热设施：运行时热量只升不降。超过 100 热量后，每秒额外损失 10 秒寿命；寿命耗尽会发生热损坏，热修更贵，修后暂停。”，框内文字下方有大块空白；设计右栏无此框",
+    "仍在：右栏多出红色错误条“与已有设备 #2 重叠”，设计无（设计只以地图红框+标签表达）",
+    "仍在：设备参数为“额定出力 24 电量/秒 · 热量 +1 热量/秒 · 寿命 600 秒”大号单行，设计为小标签+大数值+小单位、“剩余寿命”，字号层级不同",
+    "仍在：地图上无效格红框位于第二台设备（散热风扇）处且很小，悬浮标签“风机底座 · 1×1 该格已占用”为小号深底标签；设计红框套在风机底座、标签为大号金色字",
+    "仍在：地图底部多出“新手教程”引导卡，设计无",
+    "仍在：“已购 8×8 · 64 格 · 外围为永久地貌”移到场地标题下（大号），设计在地图左下角小徽标",
+    "仍在：左栏建造列表“未解锁 · 14”分组标题与“滚动查看全部建筑”提示与设计（“两行卡片 · 列表可滚动”、未分组）不同；列表末卡被提示行截半（设计末卡同样只露出一部分，但实际卡片样式/内容不同）",
+    "仍在：状态栏多出“D3 · 可建地 · #2 C1”格子信息",
+    "地图 v3 地貌与设计插画差异属允许艺术差异"
+  ],
+  "rows": [
+    {
+      "window": "1920x1080",
+      "scale": 125,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/BUILD-INVALID-1920x1080-125-day.png",
+      "sha256_from_list": "758f9050a862c8394a494bcbe11ee28cc4c7918e2611251961312ec32b76317d（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：见 common_page_diffs 全部各项",
+        "本批可见变化：散热警告框换行由第六批“…超过 100 / 热量后…寿命耗尽会发生热 / 损坏…”变为“…超过 / 100 热量后…寿命耗尽会发 / 生热损坏…”",
+        "无同变体设计图"
+      ],
+      "batch7_items": [
+        {"item": "B1（连带：数字与单位不拆）", "status": "“100 / 热量”拆开已消除（100 热量同行）；“热/损坏”拆词已消除", "verdict": "resolved"},
+        {"item": "B1（连带：不引入新拆词/行尾空白）", "status": "新出现“发/生”拆词（“会发 / 生热损坏”），首行“超过”后行尾空白约 2–3 字宽", "verdict": "regressed"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-G10-01：散热警告框“寿命耗尽会发 / 生热损坏”拆开“发生”（minor，确认由本批断行保护改变断点引起，对照第六批同位置图）",
+        "C2-R9g14B7-G10-02：散热警告框首行“…只升不降。超过”后行尾空白约 2–3 字宽（minor，确认由本批将“100 热量”连为不可断单元引起）"
+      ],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080",
+      "scale": 150,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/BUILD-INVALID-1920x1080-150-day.png",
+      "sha256_from_list": "a169418095b311d3dfa3b4f299008ded9b8e5e4ea28912836587032d472d8ece（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：见 common_page_diffs 全部各项；150% 下左栏末卡“太阳能阵列”仅露出上半，被“滚动查看全部建筑”行截断",
+        "散热警告框文字在 150% 下仍为小字号（与 125% 相同），明显小于右栏其他 150% 文字（推断为既有）",
+        "无同变体设计图"
+      ],
+      "batch7_items": [
+        {"item": "B1（连带：数字与单位不拆）", "status": "“100 热量”同行", "verdict": "resolved"},
+        {"item": "B1（连带：不引入新拆词/行尾空白）", "status": "与 125% 相同断点：“会发 / 生热损坏”拆词、首行“超过”后行尾空白约 2–3 字宽", "verdict": "regressed"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-G10-01（同 125 day）",
+        "C2-R9g14B7-G10-02（同 125 day）"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080",
+      "scale": 125,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/BUILD-INVALID-1920x1080-125-night.png",
+      "sha256_from_list": "13cc7899b3c9f282d30c397a621be1c3cee9156b85fa86a0176fe0e82ee3b530（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": ["仍在：见 common_page_diffs 全部各项", "无同变体设计图"],
+      "batch7_items": [
+        {"item": "B1（连带：数字与单位不拆）", "status": "“100 热量”同行", "verdict": "resolved"},
+        {"item": "B1（连带：不引入新拆词/行尾空白）", "status": "同 125 day：“会发 / 生热损坏”、首行行尾空白", "verdict": "regressed"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": ["C2-R9g14B7-G10-01（同 125 day）", "C2-R9g14B7-G10-02（同 125 day）"],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080",
+      "scale": 150,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/BUILD-INVALID-1920x1080-150-night.png",
+      "sha256_from_list": "b85f812fede37e852b24b6443a2aee42c29497b47190d3724c3379e1954b11e4（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": ["仍在：见 common_page_diffs 全部各项；左栏末卡被截半（同 150 day）", "无同变体设计图"],
+      "batch7_items": [
+        {"item": "B1（连带：数字与单位不拆）", "status": "“100 热量”同行", "verdict": "resolved"},
+        {"item": "B1（连带：不引入新拆词/行尾空白）", "status": "同 150 day：“会发 / 生热损坏”、首行行尾空白", "verdict": "regressed"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": ["C2-R9g14B7-G10-01（同 125 day）", "C2-R9g14B7-G10-02（同 125 day）"],
+      "before_read": false,
+      "viewed": true
+    }
+  ],
+  "before_paths_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1920-day/screens/BUILD-INVALID-1920x1080-125-day.png"
+  ],
+  "note": "第六批该警告框原有“100 / 热量”“热 / 损坏”拆开（第六批复验 batch6_issues 为空，未记录）；本批通用保护修好了这两处，但改变断点后出现“发 / 生”拆词与首行行尾空白。行尾空白宽度为目测估计。"
+}

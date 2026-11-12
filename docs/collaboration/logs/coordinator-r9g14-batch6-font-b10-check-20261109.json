@@ -1,0 +1,73 @@
+{
+ "at": "2026-11-09T12:09+0800",
+ "by": "OpenCode coordinator (claude-opus-5-5), limited engineering check, not visual acceptance",
+ "coordinator_lapse": "batch-10 finished 10:40 and batch6 12:02; coordinator wait shell did not resume the session; user prompted at ~12:05. No work lost.",
+ "batch6": {
+  "session": "f82cfeb4-f73b-4521-8cb7-26f6436ce000",
+  "model": "claude-opus-5-5",
+  "cost_usd": 17.04,
+  "exit": 0,
+  "commits": [
+   "77731a32",
+   "1f290952",
+   "d14d6696",
+   "74df50d6"
+  ],
+  "head": "74df50d62698684740a24228083df0a1f861d6bb",
+  "base": "7beec04d",
+  "last_commit_docs_only": true,
+  "suite": "suite-r3r9g14b6-r2",
+  "pass": true,
+  "source_unchanged": true,
+  "jobs": 28,
+  "checks": 72315,
+  "failures": 0,
+  "failed_first_attempt_kept": "suite-r3r9g14b6",
+  "fonts_in_repo_hash": "Regular/Medium/LICENSE match font lock",
+  "screenshots": 1147,
+  "missing": 0,
+  "mismatch": 0,
+  "pages": 123,
+  "perf_median_ms": {
+   "spawn_to_first_draw": [
+    2111.9,
+    1944.1
+   ],
+   "H02_first_open": [
+    39.7,
+    25.1
+   ]
+  },
+  "export_size_increase": "~15.5 MB (inferred)",
+  "notes": [
+   "font installed at runtime (not gui/theme/custom_font) after import-gate failure",
+   "used /tmp runtime copies (scratch, outside repo) — prompt forbade /tmp only for design batch; recorded",
+   "TaskStop of own headless probes x2; no foreign kills",
+   "GUI windows registered/released in relay"
+  ],
+  "needs_design": [
+   "fullwidth ·/× looser",
+   "build card halt · inconsistent",
+   "REG-LIST 1920@100 +3px",
+   "line height +1~2px",
+   "H05 first-line gap threshold 2.5em",
+   "Medium vs Regular weak hierarchy"
+  ]
+ },
+ "batch10": {
+  "session": "4e785d1f-6653-4eeb-ba3f-d1295c3262d6",
+  "cost_usd": 4.62,
+  "exit": 0,
+  "writes_outside": [],
+  "b09_unchanged": "240 files",
+  "font_hashes": "match",
+  "pngs": 61,
+  "unread": "10 scroll-0-top0 byte-identical to mockup.png (verified cmp)",
+  "selftest": "17/17",
+  "claims": "0 line-break changes, no overflow, needs-fix none"
+ },
+ "dispatched": {
+  "a3": "research/2026-11-09-r9g14-batch6-font-a3-review g01–g14, max 5 concurrent, $12 each",
+  "b10_review": "cb89a66f-108c-4bc7-8325-dcd09a5c2656 $20"
+ }
+}

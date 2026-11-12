@@ -1,0 +1,44 @@
+{
+ "page": "SYS-PROGRESS-DONE",
+ "batch7_items": ["连带（无本页指定项）"],
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/SYS-PROGRESS-DONE/mockup.png（1280/100/day，同变体）",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/SYS-PROGRESS-DONE/mockup-1920-100-day.png（1920@125 night 无同变体设计图，用它对照）"
+ ],
+ "old_diff_source": "todo.json 中 batch5_page_json / batch4_page_json 均为 null；以下“仍在”为本人对照设计图所见、第六批同位置两张图（均已读）同样存在的差异",
+ "page_level_diffs_seen": [
+  "仍在：设计的核心元素“本地进度已保存”弹窗（本地成就 1/6、经营教程 1/8、A01–A06 列表、查看通知历史/知道了）在截图中完全不存在，截图只是普通场地主界面（无遮罩）——本页状态未被呈现",
+  "仍在：右栏收入卡为“当前收入 1.20/秒 · 已记录 10 秒”而设计底层为“售电收入 待结算”（底层状态不同）"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/SYS-PROGRESS-DONE-1280x720-100-day.png",
+   "sha256_from_list": "16fbc350bf8e7e31be6c8a2ba2f15a51f46ed1b699cd0612d93de6f6e66b1d4c（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照同变体 mockup.png。仍在：“本地进度已保存”弹窗缺失（blocker 级页面级差异，第六批同样缺失，非本批引起）；底层收入卡状态与设计不同。与第六批同位置图目视无差别（hash 变化推断来自标签连接符/像素级重排，肉眼不可辨）。",
+   "batch7_items": [
+    {"item": "连带", "status": "no-visible-change", "note": "右栏“已记录 10 秒 · 售电 24 电量/秒”、经营概况、“已购 8×8 · 64 格 · 外围为永久地貌”标签均未见拆词/溢出/贴边；与 before 目视一致，无回退。"},
+    {"item": "C1（顺带观察，非本页指定）", "status": "observation", "note": "经营概况数值“8 台/售电优先/0 研究点”目视为 Medium 级字重，与 1920@125 无明显差异。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/SYS-PROGRESS-DONE-1920x1080-125-night.png",
+   "sha256_from_list": "0603c2877413175d3ed8c3416898f3d62d75961ebe57faa9658a52322bec5234（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。仍在：弹窗缺失；底层收入卡状态不同；地图视口上下各有一条深色空带（约 y133–150、y1012–1030），第六批同样存在。与第六批同位置图目视无差别。",
+   "batch7_items": [
+    {"item": "连带", "status": "no-visible-change", "note": "右栏文字、标签无拆词/溢出/贴边，与 before 目视一致，无回退。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": true,
+   "viewed": true
+  }
+ ]
+}

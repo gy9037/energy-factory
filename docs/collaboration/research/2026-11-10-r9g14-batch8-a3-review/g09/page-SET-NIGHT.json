@@ -1,0 +1,104 @@
+{
+  "page": "SET-NIGHT",
+  "design_read": ["pages-r3/SET-NIGHT/mockup-1920-100-night.png（仅 1920@100 night 同变体；其余 5 行无同变体设计图，按此图结构比对；mockup.png 未读）"],
+  "batch8_items_for_page": ["W1/W2 断行（§12.2 四条）"],
+  "s_codes_note": "第七批 diff 中 S1–S7 的编号定义不在 todo.json；本人按所见逐条描述：①标题栏为带边框的输入框样式并带“−”图标（设计为设置图标 + 加粗标题、下方贯通分隔线），1280@125 标题无框无图标；②左侧多出金色竖条；③区块标题（界面缩放/主题/语言）非加粗、字号层级弱于设计；④底部按钮区无分隔线，“关闭”非金色主按钮；⑤多出产品自有状态行“当前界面…默认：界面 100%、主题自动（经营时间）”（设计无）；⑥1280@125/150 缺区块说明行（调整文字…/不读取电脑凌晨…/语言只改变…）与区块分隔线；⑦对话框整体比设计窄、矮，提示卡比设计矮；另收入卡与设计“售电收入 待结算”不同、顶栏“已保存”带图标、地图头部缩放徽标。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/SET-NIGHT-1280x720-100-night.png",
+      "sha256_from_list": "01afced8f3234cb53f7eebaa798a16abbff649d567ec72b9548fa183c4ce7198（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，按 mockup-1920-100-night.png 结构比",
+        "仍在：s_codes_note ①②③④⑤⑦（第七批 S1–S5、S7）",
+        "已不在：状态说明首行止于“主题自动”、“（经营时间）。”整体换行留约 6 字行尾空白（C2-R9g14B7-SETN-STATUS-TAIL / s03 补查）——现状态行单行排完“…默认：界面 100%、主题自动（经营时间）”，句末“。”已按 W2 去掉，行末贴近正文右缘"
+      ],
+      "batch8_items": [{"item": "W2", "verdict": "resolved", "note": "状态行单行，无行尾空白、无行首标点"}, {"item": "W1", "verdict": "resolved", "note": "其余正文无四条问题；“06:00–18:00”未拆"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/SET-NIGHT-1280x720-125-night.png",
+      "sha256_from_list": "d564d4415b445e96b732042a9adc4db46e0a559dcabdc0282b08e54d9f41f617（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图",
+        "仍在：s_codes_note ①（此变体为纯文字标题）②③④⑤⑥⑦（第七批 S1–S7，含 S6 说明行与分隔线缺失）；状态栏无“主题：…”段",
+        "已不在：状态说明首行约 4–5 字行尾空白——现第 1 行排到“…主题自动（经营时”贴近右缘，第 2 行“间）”"
+      ],
+      "batch8_items": [{"item": "W2", "verdict": "resolved", "note": "第 1 行行尾无 ≥2 字空白；第 2 行“间）”以汉字开头，属汉字间断行（§12.2 不计），为段末短行"}, {"item": "W1", "verdict": "resolved", "note": "无行首禁则、无数字单位/区间拆开"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/SET-NIGHT-1280x720-150-night.png",
+      "sha256_from_list": "23bcb5192ad0ba8b345b5e8a48c2dd8afe5701ed06d224c3a18c12976663fe72（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图",
+        "仍在：s_codes_note ①–⑦（第七批 S1–S7，含 S6）；对话框几乎占满地图区并压住右栏左侧大半（第七批未单列，推断与第七批相同）；状态栏无“主题：…”段",
+        "已不在：状态说明首行约 6 字行尾空白——现第 1 行排到“…主题自动（经营时”贴近右缘，第 2 行“间）”"
+      ],
+      "batch8_items": [{"item": "W2", "verdict": "resolved", "note": "无 ≥2 字行尾空白"}, {"item": "W1", "verdict": "resolved", "note": "无四条问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/SET-NIGHT-1920x1080-100-night.png",
+      "sha256_from_list": "bc5157f5ad9769dd085c4e0a36692987f6834e34e2292fb403ac9a8404a1675e（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "同变体设计图 mockup-1920-100-night.png",
+        "仍在：s_codes_note ①②③④⑤（第七批 S1–S5、S7）；对话框比设计窄、矮（设计约 850×750，实际约 760×590，目测估计）；提示卡第一行非加粗",
+        "已不在：状态说明首行约 6–7 字行尾空白——现单行“…默认：界面 100%、主题自动（经营时间）”排完，行末贴近右缘"
+      ],
+      "batch8_items": [{"item": "W2", "verdict": "resolved", "note": "状态行单行，无行尾空白"}, {"item": "W1", "verdict": "resolved", "note": "无四条问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/SET-NIGHT-1920x1080-125-night.png",
+      "sha256_from_list": "c0bba109a80c2dc222746f462ff8424f5d1a2ec7a97190d496ebb040da81bc4a（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，按 mockup-1920-100-night.png 比",
+        "仍在：s_codes_note ①（此变体纯文字标题）②③④⑤⑦（第七批 S1–S5、S7）",
+        "已不在：状态说明首行约 4–5 字行尾空白——现第 1 行排到“…主题自动（经营时”（约 x=1368，右缘约 1372），第 2 行“间）”"
+      ],
+      "batch8_items": [{"item": "W2", "verdict": "resolved", "note": "无 ≥2 字行尾空白"}, {"item": "W1", "verdict": "resolved", "note": "无四条问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/SET-NIGHT-1920x1080-150-night.png",
+      "sha256_from_list": "c5548577669474166885afd71415926e98cbdd85ff6f59284d68d722f7a7fad2（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，按 mockup-1920-100-night.png 比",
+        "仍在：s_codes_note ①②③④⑤⑦（第七批 S1–S5、S7）",
+        "已不在：状态说明首行约 5–6 字行尾空白——现第 1 行排到“…主题自动（经营时”（约 x=1417，右缘约 1441，<2 字），第 2 行“间）”"
+      ],
+      "batch8_items": [{"item": "W2", "verdict": "resolved", "note": "无 ≥2 字行尾空白"}, {"item": "W1", "verdict": "resolved", "note": "无四条问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    }
+  ]
+}

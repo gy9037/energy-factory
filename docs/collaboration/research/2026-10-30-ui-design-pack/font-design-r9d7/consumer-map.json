@@ -1,0 +1,195 @@
+{
+  "productSHA": "9965ab3f0f3a61b4eb07b847989839e6e0b6dd6b",
+  "files": [
+    {
+      "path": "src/formal/ui/r3_style.gd",
+      "sha256": "565be91b68f296deb2fa505655c20a40764bf1b5330f3b845904a80e945df564",
+      "references": [
+        {
+          "line": 168,
+          "text": "\tfv.spacing_top = -roundi(fs * 0.2)"
+        },
+        {
+          "line": 169,
+          "text": "\tfv.spacing_bottom = -roundi(fs * 0.2)"
+        }
+      ]
+    },
+    {
+      "path": "src/formal/ui/layout_dialog.gd",
+      "sha256": "2e0de07280a118db4648475630b96d3254c4479cbeb82c7eea20ff2f2e8a24d0",
+      "references": [
+        {
+          "line": 543,
+          "text": "const LAY01_COLS := {\"1280\": {100: [240, 320], 125: [264, 328], 150: [288, 336]},"
+        },
+        {
+          "line": 555,
+          "text": "\tvar cols: Array = LAY01_COLS[cls][pct]"
+        },
+        {
+          "line": 709,
+          "text": "\t\t_tighten(l, bold, 14, s)"
+        },
+        {
+          "line": 711,
+          "text": "\t\t_tighten(c[\"caption\"], reg, 13, s)"
+        },
+        {
+          "line": 712,
+          "text": "\t\t_tighten(c[\"value\"], bold, 13, s)"
+        },
+        {
+          "line": 713,
+          "text": "\t_tighten(fc_extra, reg, 13, s)"
+        },
+        {
+          "line": 714,
+          "text": "\t_tighten(fc_tag, reg, 12, s)"
+        },
+        {
+          "line": 716,
+          "text": "\t\t_tighten(r[\"key\"], reg, 13, s)"
+        },
+        {
+          "line": 717,
+          "text": "\t\t_tighten(r[\"value\"], bold, 13, s)"
+        },
+        {
+          "line": 737,
+          "text": "\t\t_tighten(b, bold if b == apply_btn else reg, 14 if b == apply_btn else 13, s)"
+        },
+        {
+          "line": 739,
+          "text": "\t\t_tighten(l, reg, 13, s)"
+        },
+        {
+          "line": 741,
+          "text": "\t_tighten(name_edit, reg, 13, s)"
+        },
+        {
+          "line": 748,
+          "text": "\t\t_tighten(r[\"value\"], bold, 13, s)"
+        },
+        {
+          "line": 781,
+          "text": "\t\t_tighten(b, reg, 13, s)"
+        },
+        {
+          "line": 797,
+          "text": "static func _tight(f: Font, fs := 13) -> Font:"
+        },
+        {
+          "line": 800,
+          "text": "\tfv.spacing_top = -roundi(fs * 0.2)"
+        },
+        {
+          "line": 801,
+          "text": "\tfv.spacing_bottom = -roundi(fs * 0.2)"
+        },
+        {
+          "line": 806,
+          "text": "static func _tighten(c: Control, f: Font, base: int, s: float) -> void:"
+        },
+        {
+          "line": 815,
+          "text": "\t_tighten(b, font, 13, s)"
+        }
+      ]
+    },
+    {
+      "path": "src/formal/ui/supply_path.gd",
+      "sha256": "9360126e282ccc144ed502fe8179ac47e35e548f877464276fb4a4bd19e30308",
+      "references": [
+        {
+          "line": 203,
+          "text": "static func _tight(f: Font, fs := 13) -> Font:"
+        },
+        {
+          "line": 206,
+          "text": "\tfv.spacing_top = -roundi(fs * 0.2)"
+        },
+        {
+          "line": 207,
+          "text": "\tfv.spacing_bottom = -roundi(fs * 0.2)"
+        }
+      ]
+    },
+    {
+      "path": "src/formal/ui/overview_panel.gd",
+      "sha256": "84cbbaf02b5303ce7c7c31db8e6ce7a934f28ca0c6fc1be546656153bfd02805",
+      "references": [
+        {
+          "line": 334,
+          "text": "\ttitle.add_theme_font_override(\"font\", R3.tight(R3.bold(get_theme_default_font()), 24 if big else 22))"
+        },
+        {
+          "line": 338,
+          "text": "\tfield_line.add_theme_font_override(\"font\", R3.tight(get_theme_default_font(), sec))"
+        }
+      ]
+    },
+    {
+      "path": "src/formal/ui/selection_panel.gd",
+      "sha256": "697468e3419368b7728d7c71787d68795f2a3ce90f41b82c7096aef8d88c81eb",
+      "references": [
+        {
+          "line": 553,
+          "text": "\ttitle.add_theme_font_override(\"font\", R3.tight(R3.bold(get_theme_default_font()), 24 if big else 22))"
+        },
+        {
+          "line": 568,
+          "text": "\t\tl.add_theme_font_override(\"font\", R3.tight(R3.bold(get_theme_default_font()), card_t))"
+        },
+        {
+          "line": 599,
+          "text": "\twarn.add_theme_font_override(\"font\", R3.tight(get_theme_default_font(), sec))"
+        },
+        {
+          "line": 601,
+          "text": "\twarn_link.add_theme_font_override(\"font\", R3.tight(get_theme_default_font(), sec))"
+        }
+      ]
+    },
+    {
+      "path": "src/formal/ui/build_menu.gd",
+      "sha256": "7657361b038f683143c460086d52fa5353fc6e90a305bfeb0d84bd38fbda2d51",
+      "references": [
+        {
+          "line": 628,
+          "text": "\t\t(_count.get_parent().get_node(\"Title\") as Label).add_theme_font_override(\"font\", R3.tight(get_theme_default_font(), 20 if hz == 150 else 18))"
+        }
+      ]
+    },
+    {
+      "path": "src/formal/formal_main.gd",
+      "sha256": "5ab283aed54462a7540cd43d7ea4e73830ef3611f638e7f3d887c466b72414be",
+      "references": [
+        {
+          "line": 752,
+          "text": "\tbankrupt_title.add_theme_font_override(\"font\", R3.tight(get_theme_default_font(), 18 if hi else 14))"
+        },
+        {
+          "line": 754,
+          "text": "\tbankrupt_label.add_theme_font_override(\"font\", R3.tight(get_theme_default_font(), 16 if hi else 12))"
+        },
+        {
+          "line": 801,
+          "text": "\tbankrupt_round_btn.add_theme_font_override(\"font\", R3.tight(get_theme_default_font(), 18 if hi else 14))"
+        },
+        {
+          "line": 1878,
+          "text": "\t\tb.add_theme_font_override(\"font\", R3.tight(get_theme_default_font(), 18 if big else 16))"
+        },
+        {
+          "line": 2047,
+          "text": "\t\t\tfield_title.add_theme_font_override(\"font\", R3.tight(font, fs) if _hz_applied > 0 else font)"
+        },
+        {
+          "line": 2067,
+          "text": "\t\t\tb.add_theme_font_override(\"font\", R3.tight(get_theme_default_font(), fs))"
+        }
+      ]
+    }
+  ]
+}

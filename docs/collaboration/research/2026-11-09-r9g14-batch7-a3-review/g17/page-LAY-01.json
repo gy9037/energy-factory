@@ -1,0 +1,233 @@
+{
+  "page": "LAY-01",
+  "batch7_items_for_page": ["B3"],
+  "design_refs": {
+    "read": [
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/LAY-01/mockup.png（1280/100/day）",
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/LAY-01/mockup-1920-100-day.png"
+    ],
+    "note": "125/150 与 night 变体无同变体设计图，以同宽 100/day 设计图为参照。"
+  },
+  "old_diff_source": "todo.json 中 batch5_page_json 与 batch4_page_json 均为 null，无可引用的页面级旧差异 ID；以下页面级差异为本人对照设计图观察。",
+  "page_level_diffs_observed": "仍在（页面结构，本批未涉及）：设计为常规页（顶栏可见、标题“布局草稿”+副标题、右上“返回地图（Esc）”主按钮、左“选择建筑”列表、中地图下方“预计发电/预计售电/预计收入”三张大数卡与说明行、右“供电路径”+“采购与余额”+“撤销新增/保存图纸/检查并应用…”）；产品为全屏覆盖式对话框：顶栏被盖住，右上为“关闭”，左栏为“建造”+分类页签+“结束建造（Esc）”+差额/图纸页签+差额表，中间无三张数卡，右栏为“草稿供电路径（齐全）/预测产出/草稿最新预览”，底部为图纸名称输入框+另存/保存/检查并应用+状态条；标题“布局草稿”贴左边缘（x≈12，无左内距）。悬浮标签“风机底座 · 1×1”设计图中不存在（设计无悬浮标签），B3 只按“右内距与其他标签一致”判。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/LAY-01-1280x720-100-day.png",
+      "sha256_from_list": "e5ea189c81006eb322714f7c615d5b87bb902fd642c532344c35d02cb47dcbdb（未由本人重算）",
+      "result": "FAIL",
+      "diff": "设计：mockup.png（同变体）。仍在：页面结构差异（见 page_level_diffs_observed）。差额表首屏：第 3 行“采购支出 0 金币 · 出售回收 0 金币”只露上半，下半被“详情/载入/删除”按钮行遮住；“实际经营继 / 续”拆词。已对照 before_path（第六批同位置）：两图几乎一致，仅标签框右侧略宽（约 +2px）；差额表半行在第六批已存在，本批未改善。",
+      "batch7_items": {
+        "B3": "resolved（“1×1”末字与框右缘约 4–5px，不再贴边，与左内距相近）",
+        "B2_related(非本页指定项，差额表组件与 LAY-04 同)": "not-resolved（首屏末行半遮）"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）：差额表首屏末行被按钮行半遮。",
+        "C2-R9g14B7-LAY01-WORD-SPLIT（minor）：差额表标题“继 / 续”拆词。"
+      ],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/LAY-01-1280x720-125-day.png",
+      "sha256_from_list": "3b573ba733294031a2732efbb3ef3ea31f51812137525e6312419f1a040f94f4（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：页面结构差异。差额表首屏显示两整行后即为按钮行，未见半行；“实际经营继 / 续”拆词。左栏建造列表第 4 张卡只露顶边（列表滚动区，非 B2 指定区域）。",
+      "batch7_items": {
+        "B3": "resolved（“1×1”末字距框右缘约 4px）",
+        "B2_related(差额表)": "resolved（本档首屏末行完整）"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-WORD-SPLIT（minor）：“继 / 续”。"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/LAY-01-1280x720-150-day.png",
+      "sha256_from_list": "64d7f4ed5f7eadc71009c0e31d461f41b1380d17abd4270760703e6e18e22a21（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：页面结构差异。差额表“实际经营 / 继续；未应用）”两行完整，末行底部紧贴按钮行但未被遮。左栏第 3 张卡“太阳能电站”被“结束建造”区截去下半（建造列表滚动区，非 B2 指定区域）。悬浮标签字号未随缩放放大（相对 150% 界面显得很小，与其他文字层级不一致）。",
+      "batch7_items": {
+        "B3": "resolved（末字距框右缘约 4–5px）",
+        "B2_related(差额表)": "resolved（本档首屏两行完整）"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-BUILD-LIST-HALF-CARD-1280-150（minor，非本批引起，推断）：建造列表首屏末张卡被截半。"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/LAY-01-1280x720-100-night.png",
+      "sha256_from_list": "2bc9671a20c561ce14cee1ffd15161d717fb20dc77a5d38a7511447e89bed57f（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体（night）设计图，以 mockup.png 为参照。同 1280@100 day（夜间地图）：结构差异、差额表末行半遮、“继 / 续”。夜间下悬浮标签“1×1”末字后可见下层网格 ✓ 圆圈透出（标签底色半透明），末字区域显得拥挤。",
+      "batch7_items": {
+        "B3": "partial（内距本身已与 day 相同，约 4–5px；但夜间下层 ✓ 图标从标签末端透出，与末字重叠，观感仍像贴边/被压）",
+        "B2_related(差额表)": "not-resolved（首屏末行半遮）"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）",
+        "C2-R9g14B7-LAY01-WORD-SPLIT（minor）",
+        "C2-R9g14B7-LAY01-NIGHT-TAG-CHECK-SHOWTHROUGH（minor）：夜间标签末端透出下层 ✓ 圆圈。"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/LAY-01-1280x720-125-night.png",
+      "sha256_from_list": "f5598a4a7a1310d7e2f94f814ee9135aab38be765b79de02159cde301a6d291f（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。同 1280@125 day（夜间地图）。标签“1×1”末字处透出下层 ✓ 圆圈。",
+      "batch7_items": {
+        "B3": "partial（内距正常，但夜间 ✓ 透出与末字重叠）",
+        "B2_related(差额表)": "resolved（首屏两行完整）"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-WORD-SPLIT（minor）",
+        "C2-R9g14B7-LAY01-NIGHT-TAG-CHECK-SHOWTHROUGH（minor）"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/LAY-01-1280x720-150-night.png",
+      "sha256_from_list": "30fdc531915d0db4487f1abf604319ed5c6ec160b5e3452ca1b678a405620851（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。同 1280@150 day（夜间地图）。标签“1×1”末字处透出下层 ✓ 圆圈。",
+      "batch7_items": {
+        "B3": "partial（内距正常，但夜间 ✓ 透出与末字重叠）",
+        "B2_related(差额表)": "resolved"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-BUILD-LIST-HALF-CARD-1280-150（minor）",
+        "C2-R9g14B7-LAY01-NIGHT-TAG-CHECK-SHOWTHROUGH（minor）"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-01-1920x1080-100-day.png",
+      "sha256_from_list": "ccf71583af42130b33ab4ea6b06e14992bc6956fcfb9e60e6266819b3f167d44（未由本人重算）",
+      "result": "FAIL",
+      "diff": "设计：mockup-1920-100-day.png（同变体）。仍在：页面结构差异（全屏覆盖、无三张数卡、右栏内容不同、设计右栏“检查并应用…”在侧栏内而产品在底部）。差额表：“退款按执行时寿命结算；当前预览，实际经营继”之后的“续”只露上缘，被按钮行遮住；“未 / 应用）”“继 / 续”拆词。",
+      "batch7_items": {
+        "B3": "resolved（“1×1”末字距框右缘约 5–6px）",
+        "B2_related(差额表)": "not-resolved（首屏末行“续”半遮）"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）",
+        "C2-R9g14B7-LAY01-WORD-SPLIT（minor）：“未 / 应用”“继 / 续”。"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-01-1920x1080-125-day.png",
+      "sha256_from_list": "f42c50499b890bd6319e52bf97a7e2f5685f1e72ef79acf7022c97390351014e（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：页面结构差异。差额表末行“退款按执行时寿命结算；当前预览，实际经”下半被按钮行遮住；“未 / 应用）”拆词。",
+      "batch7_items": {
+        "B3": "resolved（末字距框右缘约 4–5px）",
+        "B2_related(差额表)": "not-resolved（首屏末行半遮）"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）",
+        "C2-R9g14B7-LAY01-WORD-SPLIT（minor）：“未 / 应用”。"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-01-1920x1080-150-day.png",
+      "sha256_from_list": "b4d4bcc15e8d668b971d9f74fe7fc7083cf5eafa5f14bfa945231b7f7651f9a2（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：页面结构差异。差额表末行“余额 992 金币 → 预计 992 金币”下缘被按钮行切去；右栏操作提示“方向键移 / 动格锚”拆词；悬浮标签字号未随 150% 放大。",
+      "batch7_items": {
+        "B3": "resolved（末字距框右缘约 4–5px）",
+        "B2_related(差额表)": "not-resolved（首屏末行下缘被切）"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）",
+        "C2-R9g14B7-LAY01-WORD-SPLIT（minor）：右栏“移 / 动”。"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/LAY-01-1920x1080-100-night.png",
+      "sha256_from_list": "f6232d3b6d85daad52c3846f10a52439bbfb5d63456e51e49e2930072bddf688（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体（night）设计图，以 mockup-1920-100-day.png 为参照。同 1920@100 day（夜间地图）：结构差异、差额表末行“续”半遮、“未 / 应用”“继 / 续”。标签“1×1”末字处透出下层 ✓ 圆圈。",
+      "batch7_items": {
+        "B3": "partial（内距正常，但夜间 ✓ 透出与末字重叠）",
+        "B2_related(差额表)": "not-resolved"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）",
+        "C2-R9g14B7-LAY01-WORD-SPLIT（minor）",
+        "C2-R9g14B7-LAY01-NIGHT-TAG-CHECK-SHOWTHROUGH（minor）"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/LAY-01-1920x1080-125-night.png",
+      "sha256_from_list": "2a61f684fab88252157b7391af0d8f1749cc03d0aa4a25669fc9e188bd2e687b（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。同 1920@125 day（夜间地图）：差额表末行半遮、“未 / 应用”。标签末字处透出 ✓ 圆圈。",
+      "batch7_items": {
+        "B3": "partial（内距正常，但夜间 ✓ 透出与末字重叠）",
+        "B2_related(差额表)": "not-resolved"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）",
+        "C2-R9g14B7-LAY01-WORD-SPLIT（minor）",
+        "C2-R9g14B7-LAY01-NIGHT-TAG-CHECK-SHOWTHROUGH（minor）"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/LAY-01-1920x1080-150-night.png",
+      "sha256_from_list": "d1896825fc293b27af7da0ddc2bfc95f2bd1ca982f2ba9765ad0622c71e1c3bd（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。同 1920@150 day（夜间地图）：差额表末行下缘被切、右栏“移 / 动”拆词。标签末字处透出 ✓ 圆圈。",
+      "batch7_items": {
+        "B3": "partial（内距正常，但夜间 ✓ 透出与末字重叠）",
+        "B2_related(差额表)": "not-resolved"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）",
+        "C2-R9g14B7-LAY01-WORD-SPLIT（minor）",
+        "C2-R9g14B7-LAY01-NIGHT-TAG-CHECK-SHOWTHROUGH（minor）"
+      ],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

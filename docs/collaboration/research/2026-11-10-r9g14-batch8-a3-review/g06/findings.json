@@ -1,0 +1,70 @@
+{
+  "group": "g06",
+  "pages": ["BUILD-PLACE", "EXP-03", "SET-AUTO"],
+  "images": {"total": 27, "viewed": 27, "not_viewed": 0, "PASS": 0, "FAIL": 27, "PARTIAL": 0},
+  "items": [
+    {
+      "item": "W1",
+      "verdict": "resolved",
+      "scope_in_group": "BUILD-PLACE 9、EXP-03 12、SET-AUTO 6 张的全部可见正文",
+      "evidence": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/BUILD-PLACE-1920x1080-125-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/BUILD-PLACE-1920x1080-150-day.png"
+      ],
+      "reason": "本组可见文字中由本批断行改动影响的部分（BUILD-PLACE 风险警告框、SET-AUTO 状态行）均无行首禁则标点/×/→、无数字与单位分离、无拉丁/数字串拆开；剩余断开均为汉字之间（热/修、发生热/损坏、主/题、自/动），按 §12 不计。唯一的行首禁则问题是 EXP-03 1280@100 day 底栏通知条孤立‘。’，属 g06-01，任务表列为不在本批，不计入 W1 判定。"
+    },
+    {
+      "item": "W2",
+      "verdict": "resolved",
+      "scope_in_group": "SET-AUTO 6 张设置状态行；BUILD-PLACE 风险说明（A-02 同一文案）",
+      "evidence": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/SET-AUTO-1280x720-100-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/SET-AUTO-1920x1080-100-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/BUILD-PLACE-1920x1080-100-day.png"
+      ],
+      "reason": "SET-AUTO 状态行六个变体第一行均排到右边缘（无 ≥2 字行尾空白），句末‘。’已按 D8 W2 删除；风险说明已改为‘热量超过 100 后’，1920@125/150 第一行止于‘热量超过’，行尾空白约 1.5 字（<2）。文案改动偏离原文（状态行去句号、风险说明语序）属 D8 §6 第 4 条需设计/用户确认，本组不判。"
+    },
+    {"item": "W3", "verdict": "not-in-group", "reason": "本组无帮助页（H01–H14）截图"},
+    {"item": "B2", "verdict": "not-in-group", "reason": "本组无差额表/右栏整行接入点/帮助目录截图。注：BUILD-PLACE 左侧建造列表末卡被裁（1280@100、1920@125/150）属未接入整行规则的滚动区，D8 §5 已列为不在本批，按旧问题记录"},
+    {"item": "B2b", "verdict": "not-in-group", "reason": "本组无 12SLOT-locate / 12SLOT-tutorial 截图"}
+  ],
+  "batch7_known": [
+    {"page": "BUILD-PLACE", "variants": "全部 9 张", "issue": "页面级设计差异 D1–D7（1280@125 night 为 D1–D4、D6、D7）", "verdict": "not-resolved", "note": "不在本批范围"},
+    {"page": "BUILD-PLACE", "variants": "1280@100 day/night、1920@100 day/night、1920@150 day/night", "issue": "minor：警告框文字 3 行、框高约 5 行，下半空白", "verdict": "not-resolved"},
+    {"page": "BUILD-PLACE", "variants": "1920@100 day/night", "issue": "minor：警告框‘热/修’拆词", "verdict": "not-counted-under-§12"},
+    {"page": "BUILD-PLACE", "variants": "1920@125 day/night、1920@150 day/night", "issue": "minor：警告框‘会发/生’拆词", "verdict": "not-counted-under-§12", "note": "且已不在：新文案下该处为‘会发生热/损坏’"},
+    {"page": "BUILD-PLACE", "variants": "1920@125 day/night", "issue": "minor：左列末卡‘太阳能电站’第二行下缘被列表视口裁去", "verdict": "not-resolved", "note": "D8 §5 列为不在本批"},
+    {"page": "BUILD-PLACE", "variants": "1920@150 day/night", "issue": "minor：左列末卡‘太阳能阵列’只露标题行、被提示行压住", "verdict": "not-resolved", "note": "D8 §5 列为不在本批"},
+    {"page": "EXP-03", "variants": "全部 12 张", "issue": "页面级设计差异 D1–D6", "verdict": "not-resolved", "note": "不在本批范围"},
+    {"page": "EXP-03", "variants": "1280@100 day", "issue": "major：底栏通知条单行放不下，‘。’折到被裁第二行（孤立行首标点 + 截断），通知框溢出底栏压住地图（g06-01）", "verdict": "not-resolved", "note": "任务表明列‘不在本批’；按 §12 第 1 条仍是行首禁则标点问题"},
+    {"page": "EXP-03", "variants": "1920@150 day/night", "issue": "minor：通知条文字上下内距约 1–2px", "verdict": "not-resolved"},
+    {"page": "SET-AUTO", "variants": "1280@100 day", "issue": "页面级设计差异（标题栏、黄竖条、字重、按钮、多出状态行、提示框、底栏）", "verdict": "not-resolved", "note": "不在本批范围；其余 5 行 batch7_review 为 null，本人同样看到这些差异"}
+  ],
+  "new_issues": [
+    {
+      "id": "C2-R9g14B8-EXP03-INCOME-CARD-GAP",
+      "page": "EXP-03",
+      "variants": ["1280x720@125 day", "1280x720@150 day", "1280x720@125 night", "1280x720@150 night"],
+      "phenomenon": "右栏收入卡‘累计收入 · 近60秒’行与‘已记录 1 秒 · 售电 24 电量/秒’行之间多出约一行空白，卡片显得松散（1280@100 与 1920 各缩放无此空行）。",
+      "design_basis": "mockup.png 收入卡为两行紧凑排布（‘售电收入 · 待结算’+‘首次经营结算后更新’），无行间空带；无 1280@125/150 同变体设计图。",
+      "severity": "minor",
+      "caused_by_batch8": "推断否：本批改动文件不含收入卡；第七批复验未记录此现象，本人未读这些变体的 before 图，未确认",
+      "first_recorded_by_batch8_review": true
+    },
+    {
+      "id": "C2-R9g14B8-SETAUTO-NOTE-MISSING-125-150",
+      "page": "SET-AUTO",
+      "variants": ["1280x720@125 day", "1280x720@150 day"],
+      "phenomenon": "主题说明下的小字‘不读取电脑凌晨来决定新档画面；手动主题不改变经营时段。’在 1280@125/150 不显示（1280@100 与 1920 全部缩放均显示）。",
+      "design_basis": "mockup.png 与 mockup-1920-100-day.png 均有该说明行；无 1280@125/150 同变体设计图。",
+      "severity": "minor",
+      "caused_by_batch8": "确认否：已对照第七批 before 1280@125 day，同样缺该行；属旧状态，本轮首次在本组记录（是否为有意的小窗精简需设计确认）",
+      "first_recorded_by_batch8_review": true
+    }
+  ],
+  "notes": [
+    "BUILD-PLACE 1280@125 night 与第七批 before 目视无可见差异（hash 不同、差异不可辨）。",
+    "所有 sha256 取自 todo.json，未由本人重算。",
+    "本组未发现由本批改动引起的回退（文字消失、截断、布局跳动）。"
+  ]
+}

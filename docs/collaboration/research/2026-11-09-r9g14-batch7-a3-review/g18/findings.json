@@ -1,0 +1,44 @@
+{
+ "group": "g18",
+ "pages": ["LAY-04", "LAY-07", "LAY-08"],
+ "images": 36,
+ "viewed": 36,
+ "note": "静态目视复验，sha256 未由本人重算（取自 todo.json）。不代批准，不宣称视觉通过。",
+ "a_items": [
+  {"item": "A1", "status": "not-in-group", "reason": "本组无帮助页。"},
+  {"item": "A2", "status": "not-in-group", "reason": "本组无 H11。"},
+  {"item": "A3", "status": "not-in-group", "reason": "本组无帮助底栏。"},
+  {"item": "A4", "status": "not-in-group", "reason": "本组无帮助正文。"},
+  {"item": "A5", "status": "not-in-group", "reason": "本组无 H03/H10/H11/H12/H14。"},
+  {"item": "B1", "status": "partial（连带观察，非本组指定项）",
+   "evidence": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-04-1920x1080-150-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-04-1920x1080-100-day.png"],
+   "reason": "布局草稿右栏说明的“Ente/r”拆词在 1920@150 已修好（对照第六批 before 确认）；但差额表与右栏说明在 1920@100/125 仍有“未/应用”“继/续”“种/类”词中断行（词表未覆盖），见 C2-R9g14B7-LAY04-01。"},
+  {"item": "B2", "status": "not-resolved",
+   "evidence": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/LAY-04-1280x720-100-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-04-1920x1080-100-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-04-1920x1080-125-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-04-1920x1080-150-day.png"],
+   "reason": "LAY-04 差额表首屏末行在 12 个变体中 8 个（1280@100 day/night、1920@100/125/150 day/night）仍被“详情/载入/删除”按钮行半遮；1280@100 day 与 1920@150 day 已对照第六批 before，目视无变化。1280@125/150 首屏末行完整（未对照 before，不确定是否本批变化）。推断：按钮行覆盖在滚动视口之上，whole_lines 按视口计算的底部内距未把按钮行高度算入。LAY-07/LAY-08 背景中同一差额表表现相同。"},
+  {"item": "B3", "status": "not-in-group", "reason": "本组无 LAY-01。"},
+  {"item": "C1", "status": "not-in-group", "reason": "本组截图为布局草稿对话框，主界面经营概况不可见。"}
+ ],
+ "b_batch6_issues": [],
+ "b_note": "本组 36 行 batch6_issues 均为空，无需逐条处理。",
+ "c_new_diffs": [
+  {"id": "C2-R9g14B7-LAY04-01",
+   "page": "LAY-04（LAY-07、LAY-08 背景同样可见）",
+   "variants": "1920x1080@100 day/night（继/续、未/应用、种/类）、1920x1080@125 day/night（未/应用）",
+   "phenomenon": "布局草稿左下差额表标题“差额表（当前预览，实际经营继续；未/应用）”、退款行“…实际经营继/续”、右栏操作说明“左侧选种/类放置”在词中间断行。",
+   "design_basis": "设计图 LAY-04/07/08 无布局草稿对话框可比；依据任务表 B1 与 A3 第 1 节的“无拆词”要求。",
+   "severity": "minor",
+   "caused_by_batch7": "否（推断）：本人未读这些变体的第六批 before；B1 词表未覆盖“继续/应用/种类”，推断为既有、本批未处理，不是回退。"}
+ ],
+ "page_level_diffs_still_present": [
+  "LAY-04：截图为布局草稿对话框 + 底部保存状态条，设计为主界面上“图纸保存成功”模态（含“返回草稿”按钮、“不保存金币、寿命、库存”）。",
+  "LAY-07：背景非主界面；模态正文与设计不同（缺“仅可载入同一场地图纸”）；主按钮“覆盖草稿并载入”≠“载入到草稿”；分隔线内缩；1920@150 模态压住右栏首字。",
+  "LAY-08：背景非主界面；模态正文与设计不同；分隔线内缩；1920@150 模态压住右栏首字。"
+ ]
+}

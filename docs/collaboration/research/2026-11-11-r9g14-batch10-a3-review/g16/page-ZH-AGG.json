@@ -1,0 +1,39 @@
+{
+  "page": "ZH-AGG",
+  "design_read": [],
+  "design_note": "无设计图（design_dir 为 null）",
+  "candidate_read": [],
+  "before_read_files": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-AGG-1280x720-100-day.png"],
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s5-zh/screens/ZH-AGG-1280x720-100-day.png",
+      "sha256_from_list": "220d55409c1c1edd0b1c388728f81935e6096ffe340f063edf451d6d2121a202（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，不能判 PASS。已读 before（第九批同位置）对照：唯一可辨差异在右栏滚动区底部——“供电路径”卡可见底由约 y578 收到约 y572（标题墨迹下沿），左右竖边随之变短；其余（顶栏、地图、入门条、设备参数、警示框、状态行、热修按钮、底部三按钮、状态栏）目视无可辨差异。“供电路径”卡头（上边框 + 内边距 + 标题行）完整可见，节点两排整块隐藏，卡底开口、无下边框、无空卡底条——符合 B1 已决规则（卡头放得下即显示卡头，后续单位隐藏，被裁卡底开口）。已不在（按 B1 已决口径）：C2-R9g14B8-ZH-AGG-PATH-CARD-OPEN-FRAME 所指“只露上边框与左右竖边”——现卡头标题完整，竖边止于标题墨迹下沿，属已决开口卡底画法；节点行看不到是 B1 设计结果。仍在：警示框文字下方约 2 行高空白（约 y400–432）。已不在：第七批节点行被热修按钮行半遮。按 §12 不计：警示框“损/失 10 秒寿命”汉字间断行。",
+      "batch10_items": [
+        {"item": "B1", "verdict": "resolved", "note": "供电路径卡头完整可见（标题“供电路径”无裁切），节点排整块隐藏，无孤立箭头，卡底开口、无假下边框；可见底较 before 收紧约 6 px 至标题墨迹下沿"},
+        {"item": "整行规则", "verdict": "resolved", "note": "右栏滚动区首屏末单位为完整卡头，无半行；状态行“热损坏/超温/本设备已暂停”完整"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s5-zh/screens/ZH-AGG-1280x720-100-night.png",
+      "sha256_from_list": "3f0895417d7a7563c3e892face8d838864f7862cd025bbc4d63e2ef6df7c6de4（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，不能判 PASS。与本批 day 同构（地图夜间配色，面板相同）：“供电路径”卡头完整、可见底约 y572、节点排隐藏、卡底开口无下边框。before 未读（night）；与本批 day 及 day-before 对照推断变化同 day（卡可见底收紧）。已不在（按 B1 已决口径）：C2-R9g14B8-ZH-AGG-PATH-CARD-OPEN-FRAME“只露上边框”。仍在：警示框下方约 2 行高空白。已不在：第七批节点行半遮。按 §12 不计：警示框“损/失”。",
+      "batch10_items": [
+        {"item": "B1", "verdict": "resolved", "note": "同 day：卡头完整，节点排隐藏，开口卡底"},
+        {"item": "整行规则", "verdict": "resolved", "note": "无半行"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

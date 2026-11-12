@@ -1,0 +1,161 @@
+{
+ "page": "12SLOT-help",
+ "design": "无设计图（todo.json design_dir=null）；按任务表 A3/B1/B2（另顺带记 A1/A5 可见项）与 A3 第 1 节判定。所有变体显示的都是 H14 内容与版本。",
+ "old_page_level_diffs": "batch5_page_json / batch4_page_json 均为 null，无页面级旧差异口径可读。",
+ "batch7_items": ["A3", "B1", "B2"],
+ "before_read": ["1280x720-150-day-help.png（第六批）——用于判断 A3 底栏与 1280@150 目录半行是否修好"],
+ "page_common_observations": [
+  "仍在（实现者称需设计决定）：H14 正文多出“本地进度（已保存）：成就 0／6 · 教程完成 2／8 · 已阅读帮助 1／14。”一段（A5 保留项）。按 A3 第 1 节“多出必读区块”不能判 PASS。",
+  "H14 已知限制段含“持久化尚未接入”——实现者称与 H14 设计原文一致（A5 只要求 H12 去掉），本人未读设计图，不判。",
+  "A1：本页可见文字无“RP”，用“科研点”“研究点”。",
+  "1280@125/150 标题栏只显示“帮助 Esc 返回”，无 1280@100 与 1920 各档的“只读：查看和定位不会改动游戏”副标题；1280@150 第六批 before 同样没有，非本批回退（观察，未判）。1280@125/150 段落间无段距，其他变体有段距（观察；1280@150 before 相同）。"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-100-day-help.png",
+   "sha256_from_list": "6b726d46c9847b6dd72326167aac3b04183a1f9d77c8bcd9dbef1a6b704fdf4a（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在（实现者称需设计决定）：H14 本地进度段。底栏“返回来源页面 / 定位：研究页 · T1-00 / 定位：区域页 · F01 / 标记已阅读”一行四个等高按钮，保留“定位：”前缀、无省略。目录 H01–H14 全部可见，H14 选中可见，无半行。正文“…只表示导览已阅，不/代表全部解锁”把“不代表”拆成行尾孤“不”（minor，观察）。",
+   "batch7_items": {"A1": "resolved（无 RP）", "A3": "resolved（一行等高，前缀保留）", "A5": "仍在（H14 本地进度段，实现者称需设计决定）", "B1": "partial（“不/代表”）", "B2": "resolved（目录无半行）"},
+   "batch6_issues_status": [],
+   "new_issues": ["“不/代表”断开（minor，非 B1 上报词）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-100-night-help.png",
+   "sha256_from_list": "67d2f650ddaf38e1cda57238818bce1eafcc9bffec8c6e539c94d0adad21e201（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "与 100 day 相同：仍在 H14 本地进度段；底栏一行四个等高按钮；目录完整；“不/代表”断开。",
+   "batch7_items": {"A1": "resolved", "A3": "resolved", "A5": "仍在（H14 本地进度段）", "B1": "partial（“不/代表”）", "B2": "resolved"},
+   "batch6_issues_status": [],
+   "new_issues": ["“不/代表”断开（minor）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-125-day-help.png",
+   "sha256_from_list": "ad67abccc0f840909b6fc03d00f0bcaca95b40cff8f9f668c9d5d6ef409e4392（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在 H14 本地进度段。底栏一行四个等高按钮，保留“定位：”前缀。目录 H01–H14 完整、H14 选中可见。正文断行未见拆词（“成就和教程只记录在/本机存档里”“…或已/掌握”）；未见 ≥2 字行尾空白。",
+   "batch7_items": {"A1": "resolved", "A3": "resolved", "A5": "仍在（H14 本地进度段）", "B1": "resolved", "B2": "resolved"},
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-125-night-help.png",
+   "sha256_from_list": "ad67abccc0f840909b6fc03d00f0bcaca95b40cff8f9f668c9d5d6ef409e4392（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "与 1280@125 day 字节相同（同 hash，已知 day/night 同 hash 现象）；结果照抄：仍在 H14 本地进度段；底栏一行等高；目录完整。",
+   "batch7_items": {"A1": "resolved", "A3": "resolved", "A5": "仍在（H14 本地进度段）", "B1": "resolved", "B2": "resolved"},
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-125-day-help.png"
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-150-day-help.png",
+   "sha256_from_list": "085d1ead20c48d43284add622c595e203a88d3d05997c862de2736893b026be9（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照第六批 before：before 底栏“定位：研究页 · T1-00 / 定位：区域页 · F01”竖向两层堆叠、返回/标记被拉高，目录顶部“H01 供电链”被切成半行并出现滚动条；本批底栏改为一行四个等高按钮（前缀保留），底栏高度明显降低，目录 H01–H14 全部可见无滚动条，当前项 H14 可见。仍在 H14 本地进度段。仍在：正文“成就和教/程只记录在…”把“教程”拆开（before 相同，minor）。",
+   "batch7_items": {"A1": "resolved", "A3": "resolved（堆叠消除、目录完整、当前项可见）", "A5": "仍在（H14 本地进度段）", "B1": "partial（“教/程”仍拆，before 已有）", "B2": "resolved（目录顶半行消除）"},
+   "batch6_issues_status": [],
+   "new_issues": ["“教/程”拆词（minor；第六批未记，before 已存在，非本批回退）"],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-150-night-help.png",
+   "sha256_from_list": "085d1ead20c48d43284add622c595e203a88d3d05997c862de2736893b026be9（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "与 1280@150 day 字节相同（同 hash）；结果照抄：底栏一行等高、目录完整；仍在 H14 本地进度段；“教/程”拆词。",
+   "batch7_items": {"A1": "resolved", "A3": "resolved", "A5": "仍在（H14 本地进度段）", "B1": "partial（“教/程”）", "B2": "resolved"},
+   "batch6_issues_status": [],
+   "new_issues": ["“教/程”拆词（minor）"],
+   "before_read": false,
+   "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-150-day-help.png"
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-100-day-help.png",
+   "sha256_from_list": "9900bb973a492487cf9ff597f9977c52037652683346e81704cea857600da77d（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在 H14 本地进度段。底栏一行四个等高按钮，前缀保留。目录完整。“导览已阅，不/代表全部解锁”断开（minor）。",
+   "batch7_items": {"A1": "resolved", "A3": "resolved", "A5": "仍在（H14 本地进度段）", "B1": "partial（“不/代表”）", "B2": "resolved"},
+   "batch6_issues_status": [],
+   "new_issues": ["“不/代表”断开（minor）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-100-night-help.png",
+   "sha256_from_list": "a734c0a700aa2395c6d6d376fd60402c7cebd1942fed3f3e3a1fcb9b6f6efd40（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "同 1920@100 day：仍在 H14 本地进度段；底栏一行等高；“不/代表”断开。",
+   "batch7_items": {"A1": "resolved", "A3": "resolved", "A5": "仍在（H14 本地进度段）", "B1": "partial（“不/代表”）", "B2": "resolved"},
+   "batch6_issues_status": [],
+   "new_issues": ["“不/代表”断开（minor）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-125-day-help.png",
+   "sha256_from_list": "72d6b180e894644530cf52edd5a6c136e82f3ba76ec610f5cadda78038c38f99（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在 H14 本地进度段。底栏一行等高四按钮。目录完整。“不/代表”断开（minor）。",
+   "batch7_items": {"A1": "resolved", "A3": "resolved", "A5": "仍在（H14 本地进度段）", "B1": "partial（“不/代表”）", "B2": "resolved"},
+   "batch6_issues_status": [],
+   "new_issues": ["“不/代表”断开（minor）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-125-night-help.png",
+   "sha256_from_list": "5dad5b7070ed9ea25d2914dd53c90045f360f0679e2fdd275b69b1da401155b4（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "同 1920@125 day：仍在 H14 本地进度段；底栏一行等高；“不/代表”断开。",
+   "batch7_items": {"A1": "resolved", "A3": "resolved", "A5": "仍在（H14 本地进度段）", "B1": "partial（“不/代表”）", "B2": "resolved"},
+   "batch6_issues_status": [],
+   "new_issues": ["“不/代表”断开（minor）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-150-day-help.png",
+   "sha256_from_list": "06f64044c42d914f94225848c5b26ce63e26ede5d03a718c08c1dd64f8d28ab4（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在 H14 本地进度段。底栏一行等高四按钮，前缀保留。目录完整。“不/代表”断开（minor）。",
+   "batch7_items": {"A1": "resolved", "A3": "resolved", "A5": "仍在（H14 本地进度段）", "B1": "partial（“不/代表”）", "B2": "resolved"},
+   "batch6_issues_status": [],
+   "new_issues": ["“不/代表”断开（minor）"],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-150-night-help.png",
+   "sha256_from_list": "5c824dcf35855aa90732bfb1ea0c295cb194fa03063bbb29219ec2708db59eb4（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "同 1920@150 day：仍在 H14 本地进度段；底栏一行等高；“不/代表”断开。",
+   "batch7_items": {"A1": "resolved", "A3": "resolved", "A5": "仍在（H14 本地进度段）", "B1": "partial（“不/代表”）", "B2": "resolved"},
+   "batch6_issues_status": [],
+   "new_issues": ["“不/代表”断开（minor）"],
+   "before_read": false,
+   "viewed": true
+  }
+ ],
+ "counts": {"PASS": 0, "FAIL": 12, "PARTIAL": 0, "not-viewed": 0},
+ "fail_basis_note": "本页 12 行 FAIL 的共同依据是 H14 本地进度段（A5 实现者保留、需设计决定）。若设计决定保留该段，本页 1280@125 day/night 两行无其他可见缺陷，可由统筹改按“无设计图”口径重新核定；其余行另有 minor 断行问题。"
+}

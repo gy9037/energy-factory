@@ -1,0 +1,94 @@
+{
+  "group": "g04",
+  "pages": ["EXP-03", "EXP-04", "SET-AUTO", "STATE-BANKRUPT"],
+  "images_total": 33,
+  "items": [
+    {
+      "id": "X1",
+      "verdict": "resolved",
+      "paths": ["EXP-04 全部 12 张（例：.../suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-100-day.png）"],
+      "reason": "红色‘无法购买：’与‘· 金币不足，还差 [币] 92’两行在 12 张图中都在；EXP-03 无扩建弹窗（not-applicable）。"
+    },
+    {
+      "id": "X2",
+      "verdict": "resolved",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-100-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-150-day.png"
+      ],
+      "reason": "1920@100 对照 before：‘Esc 返回’、预览说明、底注都变大一档；1920@125/150 目视大于 1280 同缩放的同一文字。1280@100、1280@150 对照 before 不变。六组合均无裁切，说明两行、底注一行。字号为目视判断，未测像素。"
+    },
+    {
+      "id": "X3",
+      "verdict": "resolved",
+      "paths": ["EXP-04-1280x720-100-day.png、EXP-04-1280x720-150-day.png、EXP-04-1920x1080-100-day.png（均与 before 对照）"],
+      "reason": "读过 before 的 3 个变体中，弹窗外框位置尺寸与 before 相同；其余变体与同缩放 day/night 一致。"
+    },
+    {
+      "id": "X4",
+      "verdict": "resolved",
+      "paths": ["同 X3"],
+      "reason": "状态行‘金币不足，暂不能购买’的字号字重与 before 目视相同。"
+    },
+    {
+      "id": "X5",
+      "verdict": "resolved",
+      "paths": ["EXP-04 全部 12 张"],
+      "reason": "原因行为‘· 金币不足，还差 [金币图标] 92’，图标与数值同行、垂直对齐，数值后无‘金币’二字，‘无法购买：’仍在，颜色与 before 同一红色（#ff8a7a 类，未取色）。本组没有技术不足等无金额原因行的截图，‘无金额原因行不带图标’本组无法验证。"
+    },
+    {
+      "id": "X6",
+      "verdict": "resolved",
+      "paths": ["EXP-04-1280x720-150-day.png、EXP-04-1920x1080-100-day.png（与 before 对照）"],
+      "reason": "表格左列标签（土地包/新增格数/总价/科技条件）比 before 的灰色明显变亮，接近正文白；值仍为加重亮色。未取色。"
+    },
+    {
+      "id": "R1",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "FLOW-CANCEL-REPAIR 不在 g04。"
+    },
+    {
+      "id": "R2",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "FIRSTRUN-tutorial 不在 g04。"
+    },
+    {
+      "id": "B2b",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "12SLOT-locate / 12SLOT-tutorial 不在 g04。"
+    },
+    {
+      "id": "整行规则",
+      "verdict": "resolved",
+      "paths": ["EXP-03、SET-AUTO、STATE-BANKRUPT 全部行"],
+      "reason": "只限本组可见范围：33 张图中都没有只露上半或下半的文字行。本组页面的右栏/弹窗内容都在首屏放下，没有被整行隐藏后重新出现的行；所以本组只能证明‘未见回退’，不能证明墨迹带规则在滚动区边界上生效。EXP-03、SET-AUTO、STATE-BANKRUPT 中抽读的 before 与本批目视无可辨差异（推断 hash 差异来自地图/背景小块渲染）。"
+    }
+  ],
+  "prev_known": [
+    {"issue": "EXP-03 1280@100 day：底栏通知条句号‘。’孤立折到第二行、第二行被裁、通知框压地图下缘（g06-01）", "verdict": "not-resolved", "note": "仍在；任务表列为不在本批，不计为本批回退"},
+    {"issue": "EXP-03 1280@125/150 day/night：收入卡第二、三行间多出约一行空白", "verdict": "not-resolved", "note": "4 张均仍在；本批未改收入卡"},
+    {"issue": "EXP-03 1920@150 day/night：通知条文字上下内距约 1–2px", "verdict": "not-resolved", "note": "仍在"},
+    {"issue": "EXP-03 全部：页面级差异 D1–D6", "verdict": "not-resolved", "note": "仍在"},
+    {"issue": "SET-AUTO 1280@100 day：batch7 页面级差异（标题栏胶囊框、黄竖条、按钮不等宽、多出状态行等）", "verdict": "not-resolved", "note": "仍在"},
+    {"issue": "SET-AUTO 1280@100 day：W2 状态行行尾空白", "verdict": "resolved", "note": "仍无行尾空白，与上一轮一致"},
+    {"issue": "STATE-BANKRUPT 全部：common_diff_all_rows 页面级差异", "verdict": "not-resolved", "note": "8 张均仍在"},
+    {"issue": "STATE-BANKRUPT：告警卡/新一轮汉字间断行（设/备、图/纸、使/用、成就/与图纸）", "verdict": "not-counted", "note": "按 §12 汉字间断行不计"},
+    {"issue": "STATE-BANKRUPT 1920@125 day：告警卡旧拆分与行尾空白", "verdict": "resolved", "note": "已不在，与上一轮一致"},
+    {"issue": "EXP-04 全部 12 行", "verdict": "not-counted", "note": "prev_review 为 batch7-or-earlier，batch7_review=null，没有旧结论可对照"}
+  ],
+  "new_issues": [
+    {
+      "id": "C2-R9g14B9-EXP04-1280-100-HAICHA-SUSPECT",
+      "page": "EXP-04",
+      "variant": "1280x720@100 day/night",
+      "description": "待确认：红色原因行‘还差’二字处目视像有一道细横线，可能只是 100% 小字号下‘差’字横笔密集。整张图缩小显示，本人无法确认；125/150 及 1920 各变体没有这种现象。建议统筹放大核对，确认后才计为问题。",
+      "severity": "minor",
+      "caused_by_batch9": "推断"
+    }
+  ],
+  "design_decision_items_noted": "本组不涉及 D9 §6 / 第八批 §6 所列需设计决定项（差额表区域高度、只露上边框的卡片、1280@125/150 教程浮窗、W2/W3 文案），无需另记。",
+  "notes": "sha256 全部抄自 todo.json，未由本人重算。各页 PASS 0；与原设计图比全部 FAIL。按 §13 不计的项目见 page-EXP-04.json page_note。"
+}

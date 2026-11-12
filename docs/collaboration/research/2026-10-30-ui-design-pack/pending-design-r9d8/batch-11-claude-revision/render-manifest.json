@@ -1,0 +1,826 @@
+{
+ "version": "R9d8-b11-20261109-v1",
+ "status": "review-candidate (not self-approved; 32 geometry FAIL not claimed resolved)",
+ "renderer": "Playwright headless Chromium (chromium.launch({headless:true, ignoreDefaultArgs:[\"--hide-scrollbars\"]}))",
+ "browserVersion": "153.0.8010.12",
+ "deviceScaleFactor": 1,
+ "finalRun": "runs/run6-final.json",
+ "mode": "pending3+exp6",
+ "inputHashes": {
+  "scene.html": "581f6a91198f332f2dbe83f0d2acae01f76da3d8f9b9ab66d9d0a20026ef6177",
+  "scene.js": "d4de3cc9c9c8ce7cd79ebd06190166c0a7fe064ceb722fc5212f55801c255355",
+  "scene.css": "86525965208eb2999f1ad6dce2cdac727bb175b326567bcd6a666185ea5f334a",
+  "inputs.json": "8061a3efb0205b9ad60258190b86349cac8bd67d649502ea5ce60c3c585eee4d",
+  "prepare.py": "0bfe4f88507f6e48202319ff5d2ddff86259cad26831710b4060562336d2675d",
+  "render.mjs": "bf23c67e7c5489e1a3c14e3d2d2f7637d354e7765d94aed50b887cb55047bdae",
+  "fonts/SourceHanSansCN-Regular.otf": "e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4",
+  "fonts/SourceHanSansCN-Medium.otf": "a94e558a2fe972bee4f46bce0843abff37063fd68c33f1e7d9058f6f09432b01"
+ },
+ "inputHashesVerifiedNow": true,
+ "fontFiles": [
+  {
+   "file": "fonts/SourceHanSansCN-Regular.otf",
+   "sha256": "e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4",
+   "bytes": 8429224,
+   "fontLockSha256": "e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4",
+   "matchesFontLock": true,
+   "sameAsB10Copy": true
+  },
+  {
+   "file": "fonts/SourceHanSansCN-Medium.otf",
+   "sha256": "a94e558a2fe972bee4f46bce0843abff37063fd68c33f1e7d9058f6f09432b01",
+   "bytes": 8406556,
+   "fontLockSha256": "a94e558a2fe972bee4f46bce0843abff37063fd68c33f1e7d9058f6f09432b01",
+   "matchesFontLock": true,
+   "sameAsB10Copy": true
+  },
+  {
+   "file": "fonts/LICENSE.txt",
+   "sha256": "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2",
+   "bytes": 4463,
+   "fontLockSha256": "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2",
+   "matchesFontLock": true,
+   "sameAsB10Copy": true
+  }
+ ],
+ "fontLock": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-09-font-lock-source-han-sans/fonts-manifest.json",
+ "fontMapping": "CSS 400 -> SourceHanSansCN-Regular.otf; CSS 600 -> SourceHanSansCN-Medium.otf (usWeightClass 500, decision §10.2); font-synthesis:none",
+ "selftest": {
+  "file": "selftest-negative-controls.json",
+  "pass": true,
+  "checks": 20,
+  "checksTrue": 20,
+  "sensitivityAllExpectationsMet": true,
+  "new600Controls": {
+   "w6_fixture_600_uses_Medium": true,
+   "w6_negative_wrongFace_reported": true,
+   "loadedCheck_negative_missingFace_fails": true
+  }
+ },
+ "pages": [
+  {
+   "id": "A-INCOME-PENDING-1280-100-night-guide-off",
+   "condition": {
+    "page": "PENDING",
+    "ui": 100,
+    "theme": "night",
+    "guide": "off"
+   },
+   "png": "pages/A-INCOME-PENDING-1280-100-night-guide-off/mockup.png",
+   "sha256": "f4f11e144ebd4353db44bd11682dd92cb70410c7de8be8bac838478da6652b65",
+   "measurements": "pages/A-INCOME-PENDING-1280-100-night-guide-off/measurements.json",
+   "measurementsSHA256": "518960c7ea74562cc7efb13bbe81b5030b2f3b782862c507f00bf808485bedad",
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": null,
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 55
+   },
+   "b10SamePage": {
+    "sha256": "a02cbc8809b523d3a361f2a405b0f49dad13a209816c4bbb57e4796d58d81ff4",
+    "byteIdentical": false
+   },
+   "fontUseProof": {
+    "glyphTallyByCssWeight": {
+     "400:SourceHanSansCN-Regular": 212,
+     "600:SourceHanSansCN-Medium": 46
+    },
+    "fontFaceMismatchGlyphRuns": 0,
+    "nonSourceHanRuns": 0,
+    "facesLoaded": [
+     {
+      "family": "SHSCN",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+     },
+     {
+      "family": "SHSCN",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded"
+     }
+    ],
+    "check400": true,
+    "check600": true,
+    "bodyFamily": "SHSCN",
+    "fontSynthesis": null,
+    "onlyRegularAndMedium": true,
+    "placeholderNotCovered": {
+     "inputPlaceholders": []
+    }
+   }
+  },
+  {
+   "id": "A-INCOME-PENDING-1280-100-night-guide-on",
+   "condition": {
+    "page": "PENDING",
+    "ui": 100,
+    "theme": "night",
+    "guide": "on"
+   },
+   "png": "pages/A-INCOME-PENDING-1280-100-night-guide-on/mockup.png",
+   "sha256": "8de68791aab116368ebdd4b7a1d4e6649d348791810443d647385c69e5144396",
+   "measurements": "pages/A-INCOME-PENDING-1280-100-night-guide-on/measurements.json",
+   "measurementsSHA256": "1c1070e7f1993a159b909eb48b158beb48593afad07cf141a2989bf0a6416686",
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": null,
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 60
+   },
+   "b10SamePage": {
+    "sha256": "bf81d6d2d50d85d59d83605aa48e693d597c35389ec3edce1b56532e9e6f40c0",
+    "byteIdentical": false
+   },
+   "fontUseProof": {
+    "glyphTallyByCssWeight": {
+     "400:SourceHanSansCN-Regular": 248,
+     "600:SourceHanSansCN-Medium": 56
+    },
+    "fontFaceMismatchGlyphRuns": 0,
+    "nonSourceHanRuns": 0,
+    "facesLoaded": [
+     {
+      "family": "SHSCN",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+     },
+     {
+      "family": "SHSCN",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded"
+     }
+    ],
+    "check400": true,
+    "check600": true,
+    "bodyFamily": "SHSCN",
+    "fontSynthesis": null,
+    "onlyRegularAndMedium": true,
+    "placeholderNotCovered": {
+     "inputPlaceholders": []
+    }
+   }
+  },
+  {
+   "id": "A-01-ROUTE-1280-125-day",
+   "condition": {
+    "page": "MAIN",
+    "ui": 125,
+    "theme": "day"
+   },
+   "png": "pages/A-01-ROUTE-1280-125-day/mockup.png",
+   "sha256": "aa9063fdb36f725a2eb6ffff67203cf2aab06e2ab74b601f5fbabff05cd629a7",
+   "measurements": "pages/A-01-ROUTE-1280-125-day/measurements.json",
+   "measurementsSHA256": "9b3fa0111d3391f75a153b696f0044a19b058b387ffeb93cf0fee58e6ac886fe",
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": null,
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 55
+   },
+   "b10SamePage": {
+    "sha256": "aa9063fdb36f725a2eb6ffff67203cf2aab06e2ab74b601f5fbabff05cd629a7",
+    "byteIdentical": true
+   },
+   "fontUseProof": {
+    "glyphTallyByCssWeight": {
+     "400:SourceHanSansCN-Regular": 210,
+     "600:SourceHanSansCN-Medium": 46
+    },
+    "fontFaceMismatchGlyphRuns": 0,
+    "nonSourceHanRuns": 0,
+    "facesLoaded": [
+     {
+      "family": "SHSCN",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+     },
+     {
+      "family": "SHSCN",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded"
+     }
+    ],
+    "check400": true,
+    "check600": true,
+    "bodyFamily": "SHSCN",
+    "fontSynthesis": null,
+    "onlyRegularAndMedium": true,
+    "placeholderNotCovered": {
+     "inputPlaceholders": []
+    }
+   }
+  },
+  {
+   "id": "EXP-04-1280-100-day",
+   "condition": {
+    "page": "EXP",
+    "ui": 100,
+    "theme": "day",
+    "w": 1280,
+    "guide": "on"
+   },
+   "png": "pages/EXP-04-1280-100-day/mockup.png",
+   "sha256": "7c0ff45cc03a55e3f3366db9cf93f0f9f26a2860144519aaeadd38ba593bea27",
+   "measurements": "pages/EXP-04-1280-100-day/measurements.json",
+   "measurementsSHA256": "72cde6df1195b8cc31d5e665eda0eb5904e4e8274ba6a952cb6e04dea95e3bc0",
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "modalOnlyKeyNotContained": 0,
+    "modalOnlyInkOutsideParent": 0,
+    "modalOnlyInkPartiallyClipped": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": {
+     "occludedText": 60,
+     "neighbourInkOverlaps": 3
+    },
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 88
+   },
+   "b10SamePage": null,
+   "fontUseProof": {
+    "glyphTallyByCssWeight": {
+     "400:SourceHanSansCN-Regular": 422,
+     "600:SourceHanSansCN-Medium": 107
+    },
+    "fontFaceMismatchGlyphRuns": 0,
+    "nonSourceHanRuns": 0,
+    "facesLoaded": [
+     {
+      "family": "SHSCN",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+     },
+     {
+      "family": "SHSCN",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded"
+     }
+    ],
+    "check400": true,
+    "check600": true,
+    "bodyFamily": "SHSCN",
+    "fontSynthesis": null,
+    "onlyRegularAndMedium": true,
+    "placeholderNotCovered": {
+     "inputPlaceholders": []
+    }
+   }
+  },
+  {
+   "id": "EXP-04-1280-125-day",
+   "condition": {
+    "page": "EXP",
+    "ui": 125,
+    "theme": "day",
+    "w": 1280
+   },
+   "png": "pages/EXP-04-1280-125-day/mockup.png",
+   "sha256": "d49029569ce797076680e7dc794af1a6b78310ca604d86aa962983d5b63fec25",
+   "measurements": "pages/EXP-04-1280-125-day/measurements.json",
+   "measurementsSHA256": "3e03aa5c6ad41f7044988e0a6cd2bef3fca85fc1315c5a7f138ab455ef319025",
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "modalOnlyKeyNotContained": 0,
+    "modalOnlyInkOutsideParent": 0,
+    "modalOnlyInkPartiallyClipped": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": {
+     "occludedText": 55,
+     "neighbourInkOverlaps": 9
+    },
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 83
+   },
+   "b10SamePage": null,
+   "fontUseProof": {
+    "glyphTallyByCssWeight": {
+     "400:SourceHanSansCN-Regular": 386,
+     "600:SourceHanSansCN-Medium": 97
+    },
+    "fontFaceMismatchGlyphRuns": 0,
+    "nonSourceHanRuns": 0,
+    "facesLoaded": [
+     {
+      "family": "SHSCN",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+     },
+     {
+      "family": "SHSCN",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded"
+     }
+    ],
+    "check400": true,
+    "check600": true,
+    "bodyFamily": "SHSCN",
+    "fontSynthesis": null,
+    "onlyRegularAndMedium": true,
+    "placeholderNotCovered": {
+     "inputPlaceholders": []
+    }
+   }
+  },
+  {
+   "id": "EXP-04-1280-150-day",
+   "condition": {
+    "page": "EXP",
+    "ui": 150,
+    "theme": "day",
+    "w": 1280
+   },
+   "png": "pages/EXP-04-1280-150-day/mockup.png",
+   "sha256": "ce8a87c782cf6d4626e9dcb850aea340a0d1999a8f05884f3096e3cb5be935da",
+   "measurements": "pages/EXP-04-1280-150-day/measurements.json",
+   "measurementsSHA256": "3e190ebc7563c3e837071945cd3e584a2fa569ed0d189cac3f466bd4a38af656",
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "modalOnlyKeyNotContained": 0,
+    "modalOnlyInkOutsideParent": 0,
+    "modalOnlyInkPartiallyClipped": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": {
+     "occludedText": 55,
+     "neighbourInkOverlaps": 8
+    },
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 83
+   },
+   "b10SamePage": null,
+   "fontUseProof": {
+    "glyphTallyByCssWeight": {
+     "400:SourceHanSansCN-Regular": 386,
+     "600:SourceHanSansCN-Medium": 97
+    },
+    "fontFaceMismatchGlyphRuns": 0,
+    "nonSourceHanRuns": 0,
+    "facesLoaded": [
+     {
+      "family": "SHSCN",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+     },
+     {
+      "family": "SHSCN",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded"
+     }
+    ],
+    "check400": true,
+    "check600": true,
+    "bodyFamily": "SHSCN",
+    "fontSynthesis": null,
+    "onlyRegularAndMedium": true,
+    "placeholderNotCovered": {
+     "inputPlaceholders": []
+    }
+   }
+  },
+  {
+   "id": "EXP-04-1920-100-day",
+   "condition": {
+    "page": "EXP",
+    "ui": 100,
+    "theme": "day",
+    "w": 1920
+   },
+   "png": "pages/EXP-04-1920-100-day/mockup.png",
+   "sha256": "74607cacda1fe5926ba5676624d4f2999cfd2286bfafc0e8fffcc6fa9035b6ee",
+   "measurements": "pages/EXP-04-1920-100-day/measurements.json",
+   "measurementsSHA256": "8ae6389549832cb087ddd084accd6e818293db4b36d984988185e6210300c0d1",
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "modalOnlyKeyNotContained": 0,
+    "modalOnlyInkOutsideParent": 0,
+    "modalOnlyInkPartiallyClipped": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": {
+     "occludedText": 0,
+     "neighbourInkOverlaps": 0
+    },
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 28
+   },
+   "b10SamePage": null,
+   "fontUseProof": {
+    "glyphTallyByCssWeight": {
+     "600:SourceHanSansCN-Medium": 51,
+     "400:SourceHanSansCN-Regular": 176
+    },
+    "fontFaceMismatchGlyphRuns": 0,
+    "nonSourceHanRuns": 0,
+    "facesLoaded": [
+     {
+      "family": "SHSCN",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+     },
+     {
+      "family": "SHSCN",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded"
+     }
+    ],
+    "check400": true,
+    "check600": true,
+    "bodyFamily": "SHSCN",
+    "fontSynthesis": null,
+    "onlyRegularAndMedium": true,
+    "placeholderNotCovered": {
+     "inputPlaceholders": []
+    }
+   }
+  },
+  {
+   "id": "EXP-04-1920-125-day",
+   "condition": {
+    "page": "EXP",
+    "ui": 125,
+    "theme": "day",
+    "w": 1920
+   },
+   "png": "pages/EXP-04-1920-125-day/mockup.png",
+   "sha256": "012b41b6af9fc1f0eea725758add96b5d32e4673bf69a6a211707044612ba397",
+   "measurements": "pages/EXP-04-1920-125-day/measurements.json",
+   "measurementsSHA256": "76e8e230a9d203ae0d85f7005c992fbee68af02a0c3504a53e269422fb8b8ceb",
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "modalOnlyKeyNotContained": 0,
+    "modalOnlyInkOutsideParent": 0,
+    "modalOnlyInkPartiallyClipped": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": {
+     "occludedText": 0,
+     "neighbourInkOverlaps": 0
+    },
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 28
+   },
+   "b10SamePage": null,
+   "fontUseProof": {
+    "glyphTallyByCssWeight": {
+     "600:SourceHanSansCN-Medium": 51,
+     "400:SourceHanSansCN-Regular": 176
+    },
+    "fontFaceMismatchGlyphRuns": 0,
+    "nonSourceHanRuns": 0,
+    "facesLoaded": [
+     {
+      "family": "SHSCN",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+     },
+     {
+      "family": "SHSCN",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded"
+     }
+    ],
+    "check400": true,
+    "check600": true,
+    "bodyFamily": "SHSCN",
+    "fontSynthesis": null,
+    "onlyRegularAndMedium": true,
+    "placeholderNotCovered": {
+     "inputPlaceholders": []
+    }
+   }
+  },
+  {
+   "id": "EXP-04-1920-150-day",
+   "condition": {
+    "page": "EXP",
+    "ui": 150,
+    "theme": "day",
+    "w": 1920
+   },
+   "png": "pages/EXP-04-1920-150-day/mockup.png",
+   "sha256": "a02e36cf993551dbf04987952704d5a3d6d36ca64c5ddc4691c453e3b4d65caf",
+   "measurements": "pages/EXP-04-1920-150-day/measurements.json",
+   "measurementsSHA256": "a9ab60e925690534b3a491344cfc5f09f20c56d6eb6a4f734fc72f251f2622f9",
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "modalOnlyKeyNotContained": 0,
+    "modalOnlyInkOutsideParent": 0,
+    "modalOnlyInkPartiallyClipped": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": {
+     "occludedText": 0,
+     "neighbourInkOverlaps": 0
+    },
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 28
+   },
+   "b10SamePage": null,
+   "fontUseProof": {
+    "glyphTallyByCssWeight": {
+     "600:SourceHanSansCN-Medium": 51,
+     "400:SourceHanSansCN-Regular": 176
+    },
+    "fontFaceMismatchGlyphRuns": 0,
+    "nonSourceHanRuns": 0,
+    "facesLoaded": [
+     {
+      "family": "SHSCN",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded"
+     },
+     {
+      "family": "SHSCN",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded"
+     }
+    ],
+    "check400": true,
+    "check600": true,
+    "bodyFamily": "SHSCN",
+    "fontSynthesis": null,
+    "onlyRegularAndMedium": true,
+    "placeholderNotCovered": {
+     "inputPlaceholders": []
+    }
+   }
+  }
+ ],
+ "counts": {
+  "pages": 9,
+  "gatingPass": 9,
+  "fontFaceMismatchPages": 0,
+  "nonSourceHanPages": 0
+ },
+ "exp04Images": [
+  {
+   "png": "exp04/candidate-1280-100-day.png",
+   "sha256": "7c0ff45cc03a55e3f3366db9cf93f0f9f26a2860144519aaeadd38ba593bea27"
+  },
+  {
+   "png": "exp04/candidate-1280-125-day.png",
+   "sha256": "d49029569ce797076680e7dc794af1a6b78310ca604d86aa962983d5b63fec25"
+  },
+  {
+   "png": "exp04/candidate-1280-150-day.png",
+   "sha256": "ce8a87c782cf6d4626e9dcb850aea340a0d1999a8f05884f3096e3cb5be935da"
+  },
+  {
+   "png": "exp04/candidate-1920-100-day.png",
+   "sha256": "74607cacda1fe5926ba5676624d4f2999cfd2286bfafc0e8fffcc6fa9035b6ee"
+  },
+  {
+   "png": "exp04/candidate-1920-125-day.png",
+   "sha256": "012b41b6af9fc1f0eea725758add96b5d32e4673bf69a6a211707044612ba397"
+  },
+  {
+   "png": "exp04/candidate-1920-150-day.png",
+   "sha256": "a02e36cf993551dbf04987952704d5a3d6d36ca64c5ddc4691c453e3b4d65caf"
+  },
+  {
+   "png": "exp04/sheet-125-150-day.png",
+   "sha256": "be1030667d8a8b1c44c096d044c07f9346771f83320e0365820473ef5c73a252"
+  },
+  {
+   "png": "exp04/sheet-1280-100-day.png",
+   "sha256": "7348fa1b9c77f0eacfb02f0994eaf04bac8a9a10d655bfe984452c29bc17579e"
+  },
+  {
+   "png": "exp04/sheet-1920-100-day.png",
+   "sha256": "dbb9b5f719f042dd53423d1493e5c6658b850e2b76e41d7f586d784dd658312f"
+  }
+ ],
+ "exp04Sheets": {
+  "browser": "153.0.8010.12",
+  "note": "comparison sheets only; product screenshots are used to list differences, not as design source",
+  "sheets": [
+   {
+    "png": "exp04/sheet-1280-100-day.png",
+    "sha256": "7348fa1b9c77f0eacfb02f0994eaf04bac8a9a10d655bfe984452c29bc17579e",
+    "inputs": [
+     {
+      "path": "research/2026-10-30-ui-design-pack/pages-r3/EXP-04/mockup.png",
+      "sha256": "aff95e0b2d8d2766ef59e0910c7814b29b0d59c55ea1e97f3ecc0ebc0f189726"
+     },
+     {
+      "path": "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-100-day.png",
+      "sha256": "e79f0321026da3c5d396e98e1b79645c4c86d1d583b69b18c806cce0d0ca3feb"
+     },
+     {
+      "path": "research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-11-claude-revision/exp04/candidate-1280-100-day.png",
+      "sha256": "7c0ff45cc03a55e3f3366db9cf93f0f9f26a2860144519aaeadd38ba593bea27"
+     }
+    ]
+   },
+   {
+    "png": "exp04/sheet-1920-100-day.png",
+    "sha256": "dbb9b5f719f042dd53423d1493e5c6658b850e2b76e41d7f586d784dd658312f",
+    "inputs": [
+     {
+      "path": "research/2026-10-30-ui-design-pack/pages-r3/EXP-04/mockup-1920-100-day.png",
+      "sha256": "82740d0c845e2907a6a26fbc1f0049ff2bfade77e26a8edd4034415d2eb0a174"
+     },
+     {
+      "path": "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-100-day.png",
+      "sha256": "2d46f99f7fd6b81837f59a7117d3c3a4ba47e4813f1350da8c83ceecacb052d1"
+     },
+     {
+      "path": "research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-11-claude-revision/exp04/candidate-1920-100-day.png",
+      "sha256": "74607cacda1fe5926ba5676624d4f2999cfd2286bfafc0e8fffcc6fa9035b6ee"
+     }
+    ]
+   },
+   {
+    "png": "exp04/sheet-125-150-day.png",
+    "sha256": "be1030667d8a8b1c44c096d044c07f9346771f83320e0365820473ef5c73a252",
+    "inputs": [
+     {
+      "path": "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-125-day.png",
+      "sha256": "cd8297dc5efec1b820e67efd8e60616fb5b0270dd2883c85bc45bb416b1cd72e"
+     },
+     {
+      "path": "research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-11-claude-revision/exp04/candidate-1280-125-day.png",
+      "sha256": "d49029569ce797076680e7dc794af1a6b78310ca604d86aa962983d5b63fec25"
+     },
+     {
+      "path": "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-150-day.png",
+      "sha256": "753a5c0221fb3700ffc029f329bce6ac57ab0d4dd4a538e94d6d8eb67b071c46"
+     },
+     {
+      "path": "research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-11-claude-revision/exp04/candidate-1280-150-day.png",
+      "sha256": "ce8a87c782cf6d4626e9dcb850aea340a0d1999a8f05884f3096e3cb5be935da"
+     },
+     {
+      "path": "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-125-day.png",
+      "sha256": "8a6ae8213f18fa101e79ecf9ca511dee55dbe16d8a09f8cef46aa99055c26305"
+     },
+     {
+      "path": "research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-11-claude-revision/exp04/candidate-1920-125-day.png",
+      "sha256": "012b41b6af9fc1f0eea725758add96b5d32e4673bf69a6a211707044612ba397"
+     },
+     {
+      "path": "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-150-day.png",
+      "sha256": "d7b5243d5324be82ee0a94200043010769c69dae104546830e47c34ab89a7712"
+     },
+     {
+      "path": "research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-11-claude-revision/exp04/candidate-1920-150-day.png",
+      "sha256": "a02e36cf993551dbf04987952704d5a3d6d36ca64c5ddc4691c453e3b4d65caf"
+     }
+    ]
+   }
+  ]
+ },
+ "notReRendered": "the other 31 b10 pages (LAY 16 + fixture 2 + ROUTE 3 + DEV 6 + FILTERSCROLL 4) are not re-rendered: their scene code is unchanged (only pending() line 126 and new EXP code changed); A-01-ROUTE-1280-125-day was re-rendered as a control and is byte-identical to b10"
+}

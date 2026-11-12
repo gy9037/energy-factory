@@ -1,0 +1,27 @@
+{
+ "group": "g16",
+ "pages": ["H11", "H12", "H13"],
+ "rows_total": 36,
+ "method_note": "每张 path 均已 Read（同 hash 的 1280@125/150 night 行按 same-hash-as 照抄 day 结果）；每页读 2 张设计图（mockup.png、mockup-1920-100-day.png），其余变体无同变体设计图；before_path 未读（本组 batch6_issues 均为空，未出现需对照判断回退的情形）；页面级旧差异读自第五批 g2 page-H11/H12/H13.json 的 page_level_old_diffs 与 page_specific_diff。sha256 取自清单，未由本人重算。",
+ "a_items": [
+  {"item": "A1", "status": "resolved", "evidence": [".../suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H11-1280x720-100-day.png", ".../r3s4-shot-1920-day/screens/H11-1920x1080-100-day.png"], "reason": "H11 第二段为“金币和研究点变化”；H11/H12/H13 全部 36 张帮助页可见文字未见“RP”。"},
+  {"item": "A2", "status": "resolved", "evidence": [".../r3s4-shot-1280-day/screens/H11-1280x720-100-day.png", ".../r3s4-shot-1920-day/screens/H11-1920x1080-150-day.png"], "reason": "H11 第三段“首次指导尚未结束时，离线摘要先以非模态提示显示；可手动打开完整结果，引导卡保持可见。”在 12 个变体中均逐字可见，与 mockup.png 原文一致。"},
+  {"item": "A3", "status": "resolved", "evidence": [".../r3s4-shot-1280-day/screens/H12-1280x720-150-day.png", ".../r3s4-shot-1280-day/screens/H13-1280x720-150-day.png", ".../r3s4-shot-1280-day/screens/H11-1280x720-150-day.png"], "reason": "H11 两按钮、H12/H13 四按钮均为一行等高，不再竖向堆叠；底栏高度接近设计（1280@100 约 64 px vs 设计约 66 px）；本组所有变体均放得下，看到的形式是完整“定位：…”前缀，未出现去前缀或省略号；1280@150 目录 H01–H14 全部可见、当前项可见、无半行、无滚动条。保留差异：H12/H13 为两个具体定位按钮，设计为单个“定位相关入口”（实现者称需设计决定）；H11 无定位按钮（见 A5）。页面仍因其他差异判 FAIL。"},
+  {"item": "A4", "status": "resolved", "evidence": [".../r3s4-shot-1280-day/screens/H12-1280x720-100-day.png", ".../r3s4-shot-1280-day/screens/H13-1280x720-150-day.png"], "reason": "本组三页正文左对齐，无两端对齐拉松、无孤字，未见 ≥2 字行尾空白（H13 1280@150“按 R 旋转，”行尾约 1.5 字为最大）。A4 文案微调可见：H12“从经营时间 06:00”（设计“从经营 06:00”）、H13“按 R 旋转”（设计“R 旋转”）——偏离设计原文，需设计决定，不判为回退。H05 不在本组。残留词表外拆词另见 B1。"},
+  {"item": "A5", "status": "partial", "evidence": [".../r3s4-shot-1280-day/screens/H12-1280x720-100-day.png", ".../r3s4-shot-1280-day/screens/H11-1280x720-100-day.png"], "reason": "H12：三段与设计基本一致，“持久化尚未接入”“当前时段在运营页查看”“设置页…或自动”均已去除，第三段逐字一致（resolved）；残余“经营时间”（A4）与区间连接号短横“–”（设计长横“—”）。H11：设计底栏“定位相关入口”缺失、另有灰字“保存状态在顶栏与故障条；离线结果在“离线结果…”和结果卡。”——仍在（实现者称需设计决定）。H03/H10/H14 不在本组。"},
+  {"item": "B1", "status": "partial", "evidence": [".../r3s4-shot-1920-day/screens/H13-1920x1080-100-day.png", ".../r3s4-shot-1920-day/screens/H11-1920x1080-100-day.png", ".../r3s4-shot-1280-day/screens/H12-1280x720-125-day.png"], "reason": "上报项 H13“确 / 认”已消除（现“Enter / 确认”整词换行）；第五批 H11“截 / 断”（1920@125/150）、H12“从经 / 营”“，持 / 久化”已不在；未见数字与单位拆开、行首标点、行首“×”“→”；未见因连接保护造成的大段行尾空白、溢出或截断。仍有词表外 CJK 拆词：H11“离 / 线结果”（1280@100、1920 全部 6 张）、“金 / 币”（1280@125 d/n）、“暂 / 停”“截 / 断”（1280@150 d/n）；H12“开 / 始”（1280@125 d/n）；H13“拖 / 动”（1280@100 d/n、1920 全部）、“减 / 弱”（1920@150 d/n）。这些多为第五批已记的同类拆词，不属第六批 issues-index 上报的 H11/H12/H13 项（本组 batch6_issues 全空）。"},
+  {"item": "B2", "status": "not-in-group", "evidence": [], "reason": "B2 列明的页面（12SLOT-draft、LAY-04、12SLOT-help、FLOW-CANCEL-REPAIR）不在本组。连带观察：本组 1280@150 帮助目录无半行、无滚动条。"},
+  {"item": "B3", "status": "not-in-group", "evidence": [], "reason": "LAY-01 不在本组；本组画面未见悬浮标签。"},
+  {"item": "C1", "status": "not-in-group", "evidence": [".../r3s4-shot-1920-day/screens/H12-1920x1080-100-day.png", ".../r3s4-shot-1920-day/screens/H12-1920x1080-125-day.png"], "reason": "不在本组指定项。观察：背景右栏经营概况数值（8 台 / 售电优先 / 0 研究点）在 1920@100 与 1920@125 下目视字重差异不明显，在帮助弹窗遮罩下无法可靠分辨 Regular/Medium，不判。"}
+ ],
+ "batch6_issues": {
+  "count": 0,
+  "note": "本组 36 行 batch6_issues 均为空数组，无逐条处理项。"
+ },
+ "new_differences": [
+  {"id": "C2-R9g14B7-H11-RESIDUAL-CJK-SPLITS", "page": "H11", "variants": "1280@100 day/night、1920@100/125/150 day/night：“离 / 线结果”；1280@125 day/night（同 hash）：“金 / 币”；1280@150 day/night（同 hash）：“暂 / 停”“截 / 断”", "phenomenon": "正文中词表外双字词在行尾被拆开。", "design_basis": "pages-r3/H11/mockup.png 与 mockup-1920-100-day.png 中“离线结果”“金币”“暂停”“截断”均未拆。", "severity": "minor", "caused_by_batch7": "“离/线结果”“暂/停”：否（推断，第五批已记同类）；“截/断”1280@150：否（推断，同类既有）；“金/币”1280@125：未确定（推断，第二段 RP→研究点改字改变断点后出现）。"},
+  {"id": "C2-R9g14B7-H12-KAISHI-SPLIT-1280-125", "page": "H12", "variants": "1280@125 day/night（同 hash）", "phenomenon": "第二段“…从经营时间 06:00 开 / 始，不读取…”，“始，”落到下一行行首。", "design_basis": "pages-r3/H12/mockup.png 中“06:00 开始，”在同一行。", "severity": "minor", "caused_by_batch7": "否（推断；第五批 1280@125 已记“开 / 始”，本批文案改为“经营时间”后仍在）。"},
+  {"id": "C2-R9g14B7-H13-RESIDUAL-CJK-SPLITS", "page": "H13", "variants": "“拖 / 动”：1280@100 day/night、1920@100/125/150 day/night；“减 / 弱”：1920@150 day/night", "phenomenon": "第三段“再用左键拖 / 动；滚轮…”、第五段“…尚未接入。减 / 弱动态…”拆词。", "design_basis": "pages-r3/H13/mockup.png 与 mockup-1920-100-day.png 中“拖动”“减弱”未拆（设计自身有“滚 / 轮”“为中 / 心”字间断，判断以本词为准）。", "severity": "minor", "caused_by_batch7": "否（推断；第五批已记“拖 / 动”“减 / 弱”）。"},
+  {"id": "C2-R9g14B7-HELP-FOOTER-MULTI-LOCATE", "page": "H12、H13", "variants": "全部 24 行", "phenomenon": "底栏一行四按钮：返回来源页面 + 两个“定位：设置 · …/定位：运营页 · …”按钮 + 标记已阅读；设计为三按钮“返回来源页面 / 定位相关入口 / 标记已阅读”。几何已满足一行等高，但按钮组成和宽度分配与设计不同，1920@150 下按钮行从弹窗左侧约 1/4 处延伸到右侧。", "design_basis": "pages-r3/H12/mockup.png、pages-r3/H13/mockup.png、各自 mockup-1920-100-day.png 底栏。", "severity": "minor", "caused_by_batch7": "确认（本批把竖向堆叠改为同一行的形式；保留多个定位目标为实现者声明的需设计决定项）。"}
+ ]
+}

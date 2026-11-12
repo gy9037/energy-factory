@@ -1,0 +1,123 @@
+{
+ "page": "FLOW-REPAIR-DISABLED",
+ "design_read": "无设计图（todo.json design_dir=null）",
+ "before_read": [],
+ "page_level_diff_common": "无设计图，无法判 PASS；沿用第七批口径记 FAIL 并写“仍在 (c)(d)(e)”——即与 FLOW-REPAIR 相同的页面级差异（弹窗为 8 行键值式正文、右栏为设备详情而非收入与供电、左下新手教程横幅、1920 顶栏“适配视口 · 79%”等，以 FLOW-REPAIR 设计图为参照的推断）。本页弹窗末行“当前余额 [金币] 50，不足（还差 [金币] 70）”、按钮“确认热修 · [金币] 120（不可用）”（禁用态，符合决定 §10.5 写法）。1280@125/150 状态栏无“主题：…”段（STATUSBAR-THEME-MISSING-125-150）。",
+ "batch8_items_note": "本页 todo 只列 W1/W2。弹窗正文 8 行单行，按钮文字单行，无 §12.2 问题。1920 背景超温警示框为“…每秒额外损失 10 秒寿 / 命；暂停后若仍超温，仍会扣除寿命。只有相邻散热设施 / 能降温。”——第七批新记的“散热设 / 施能降温”拆词已不在；“寿 / 命”为汉字间断行，按 §12 不计；无行首禁则标点与行尾空白。连带观察（selection_panel 整行规则）：1280 各变体右栏只露“供电路径”标题与卡上部，节点行整行不显示，第七批“供电路径卡被底部按钮行截断（只露“发电/升压/输电”上半）”已不在；1280@100 卡片下沿至“移动/恢复发电/升级”按钮行之间约 50px 空白、卡片无底边——实现者已列需设计决定（D8 §6 第 1、2 条），minor。",
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-100-day.png",
+   "sha256_from_list": "7ccb9ba9794cea91827bb84eafd2315dd1ce4c6826d7af78dc54022fba530f09（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。仍在：(c)(d)。已不在：供电路径卡被底部按钮行截断（现只露“供电路径”标题，节点行整行隐藏）。背景超温提示大部分被弹窗遮挡，可见部分无 §12.2 问题。",
+   "batch8_items": [
+    {"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题"},
+    {"item": "B2（连带）", "verdict": "resolved", "note": "无半行；开口卡片与下方空白需设计决定"}
+   ],
+   "wrap_issues": [],
+   "new_issues": ["minor：右栏“供电路径”卡只露标题，卡无底边，其下至按钮行约 50px 空白；实现者已列需设计决定（D8 §6 第 1、2 条）"],
+   "before_read": null,
+   "viewed": "read"
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-125-day.png",
+   "sha256_from_list": "e3d9cc828b979ce204820434ec6c74081a1d1686cc42b0920e04749d5159c512（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。弹窗正文 8 行单行、按钮完整。仍在：(c)(d)；仍在：STATUSBAR-THEME-MISSING-125-150。已不在：供电路径卡被底部按钮行截断只露“发电/升压/输电”上半（现只露“供电路径”标题）。背景超温提示露出“损失10秒寿命 / 也会扣除寿命。”，与第七批同，未见行首标点；上行大部分被弹窗遮挡，是否段末无法判断，未计。",
+   "batch8_items": [
+    {"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题"},
+    {"item": "B2（连带）", "verdict": "resolved", "note": "同上"}
+   ],
+   "wrap_issues": [],
+   "new_issues": ["minor：“供电路径”卡只露标题与上部；需设计决定（D8 §6 第 2 条）"],
+   "before_read": null,
+   "viewed": "read"
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-150-day.png",
+   "sha256_from_list": "2e7f2b9633586ee2c14c43b8a8478ed1101a4b046dc61c19cf796e25a409bce5（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。页面级 (c)(d)；状态栏无“主题：…”段。弹窗压到右栏左半。右栏“供电路径”标题可见（卡只露上部）。第七批无本行记录。",
+   "batch8_items": [
+    {"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题"},
+    {"item": "B2（连带）", "verdict": "resolved", "note": "无半行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": ["minor：“供电路径”卡只露标题与上部；需设计决定"],
+   "before_read": null,
+   "viewed": "read"
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/FLOW-REPAIR-DISABLED-1280x720-100-night.png",
+   "sha256_from_list": "3a1ffb85b3bef295c8f255e86eab37adf7fdfc701cc3e66a380b7fab1d9eb079（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。同 1280@100 day，地图变暗，底栏“主题：夜晚 · 启动参数”。仍在：(c)(d)。已不在：供电路径卡截断。",
+   "batch8_items": [
+    {"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题"},
+    {"item": "B2（连带）", "verdict": "resolved", "note": "同 day"}
+   ],
+   "wrap_issues": [],
+   "new_issues": ["minor：同 1280@100 day（开口卡片 + 约 50px 空白）；需设计决定"],
+   "before_read": null,
+   "viewed": "read"
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/FLOW-REPAIR-DISABLED-1280x720-125-night.png",
+   "sha256_from_list": "b28f0edf0f21362895633e81bbfd4f9a170a79286cbd5e6a83846c25dfdda8dc（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。同 1280@125 day，地图变暗。仍在：(c)(d)；STATUSBAR-THEME-MISSING-125-150。已不在：供电路径卡截断。",
+   "batch8_items": [
+    {"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题"},
+    {"item": "B2（连带）", "verdict": "resolved", "note": "同 day"}
+   ],
+   "wrap_issues": [],
+   "new_issues": ["minor：同 1280@125 day；需设计决定"],
+   "before_read": null,
+   "viewed": "read"
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/FLOW-REPAIR-DISABLED-1280x720-150-night.png",
+   "sha256_from_list": "015239eddf5f0464d7a730160257ea957326250cafa99e34dd215337be1cd912（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。同 1280@150 day，地图变暗。页面级 (c)(d)；状态栏无“主题：…”段。第七批无本行记录。",
+   "batch8_items": [
+    {"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题"},
+    {"item": "B2（连带）", "verdict": "resolved", "note": "同 day"}
+   ],
+   "wrap_issues": [],
+   "new_issues": ["minor：同 1280@150 day；需设计决定"],
+   "before_read": null,
+   "viewed": "read"
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/FLOW-REPAIR-DISABLED-1920x1080-100-day.png",
+   "sha256_from_list": "7a6b1dbc8a3168b974ac665f9307fc2fc2623fa0131a0a8f0d074bb818d90515（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。仍在：(c)(d)(e)；仍在：BG-WARN-LEFT-CLIP（右栏红条“不能维修：金币不足，还差 [金币] 70”左缘符号只露局部）。右栏供电路径两排节点完整。超温警示框断行为“…损失 10 秒寿 / 命；…只有相邻散热设施 / 能降温。”：C2-R9g14B7-REPAIR-BG-WARN-REWRAP-SPLIT 的“设 / 施”已不在；“寿 / 命”汉字间断行按 §12 不计。",
+   "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题；“10 秒”“100 热量”“70”未拆，上两行贴右缘"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": null,
+   "viewed": "read"
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/FLOW-REPAIR-DISABLED-1920x1080-100-night.png",
+   "sha256_from_list": "bef0679b677111c605a157aa5d978c42cb0ce4af6e577628c1dcd36f828c6b7c（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。同 1920@100 day，地图变暗、底栏夜晚。仍在：(c)(d)(e)；仍在：BG-WARN-LEFT-CLIP。已不在：背景超温提示“散热设 / 施能降温”拆词（现“散热设施 / 能降温”）。",
+   "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "同 day"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": null,
+   "viewed": "read"
+  }
+ ]
+}

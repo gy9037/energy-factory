@@ -1,0 +1,143 @@
+{
+ "at": "2026-11-08T14:41:09.322Z",
+ "browser": "153.0.8010.12",
+ "version": "R9d8-b08-20261108-v1",
+ "passRule": "every entry of checks must be true (advance and exact line count are part of PASS)",
+ "pass": true,
+ "res": {
+  "checks": {
+   "keyNotContained_both": true,
+   "lineBox_行框过小": true,
+   "parent_dataInk_逐座升级不可用": true,
+   "parent_nonDataInk_非标注文字溢出": true,
+   "advance_italic_fff": true,
+   "overlap_甲乙": true,
+   "multiLine_exactly4_and_text_preserved": true,
+   "partial_horizontal": true,
+   "partial_vertical_scroll": true,
+   "occlusion": true,
+   "fontFallback_check_glyph": true,
+   "fixedFlexItem_overflow": true,
+   "contentSizedFlexItem_noFalsePositive": true
+  },
+  "keyNotContained": [
+   "k-off",
+   "k-clip"
+  ],
+  "inkOutsideLineBox": [
+   "行框过小"
+  ],
+  "inkOutsideParent": [
+   {
+    "text": "逐座升级不可用",
+    "dataInk": true
+   },
+   {
+    "text": "行框过小",
+    "dataInk": true
+   },
+   {
+    "text": "部分裁剪水平测试",
+    "dataInk": true
+   },
+   {
+    "text": "纵向半截",
+    "dataInk": true
+   },
+   {
+    "text": "非标注文字溢出",
+    "dataInk": false
+   },
+   {
+    "text": "固定宽弹性子项溢出",
+    "dataInk": true
+   }
+  ],
+  "inkPastAdvance": [
+   "fff"
+  ],
+  "neighbourInkOverlaps": [
+   "重叠甲|重叠乙"
+  ],
+  "multiLine": [
+   {
+    "text": "多行文字测量逐行盒子示例",
+    "lines": [
+     "多行文",
+     "字测量",
+     "逐行盒",
+     "子示例"
+    ]
+   }
+  ],
+  "inkPartiallyClipped": [
+   {
+    "text": "x",
+    "dataInk": false,
+    "axis": [
+     "vertical"
+    ],
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 7
+    }
+   },
+   {
+    "text": "部分裁剪水平测试",
+    "dataInk": true,
+    "axis": [
+     "horizontal"
+    ],
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 59.339996337890625,
+     "bottom": 0
+    }
+   },
+   {
+    "text": "纵向半截",
+    "dataInk": true,
+    "axis": [
+     "vertical"
+    ],
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 13.079999923706055
+    }
+   }
+  ],
+  "occludedText": [
+   {
+    "text": "重叠甲",
+    "at": [
+     39.3,
+     333.9
+    ],
+    "hit": "span"
+   },
+   {
+    "text": "被遮挡文字",
+    "at": [
+     649.9,
+     433.8
+    ],
+    "hit": "div.box"
+   }
+  ],
+  "nonPingFangRegular": [
+   {
+    "text": "✓",
+    "dataInk": true,
+    "familyName": "Lucida Grande",
+    "postScriptName": "LucidaGrande",
+    "isCustomFont": false,
+    "glyphCount": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "group": "r03",
+  "note": "本组 36 张均判 font-ok，无 blocker/major。以下 3 条均为 minor 观察，属实现者 report.md 第 5 节第 1、6 项已列的需设计决定范围，未计入 font-issue 计数。",
+  "findings": [
+    {
+      "id": "C2-R9g14B6-r03-01",
+      "page": "A-09、A-10、BUILD-HOVER",
+      "variants": "全部 36 张（1280/1920 × 100/125/150 × day/night）",
+      "phenomenon": "全角分隔点“·”两侧空隙明显变大：A-09 底栏“主题：白天 · 自动跟经营时间”；A-10/BUILD-HOVER 顶栏“第 1 天 · 06:09 早高峰”、收入卡“累计收入 · 近60秒”“已记录 10 秒 · 售电 24 电量/秒”、地图角标“已购 8×8 · 64 格 · 外围为永久地貌”、1920@100“适配视口 · 79%”、BUILD-HOVER 底栏“C3 · 草地 · #1 G1　鼠标悬停查看 · M 移动 · R 旋转 · Esc 返回”（一行 5–6 个点，最稀疏）。均未溢出、未截断、未与相邻控件重叠。",
+      "severity": "minor",
+      "counted_as_font_issue": false,
+      "before_compared": true,
+      "before_paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b5/jobs/r3s1-shot-1280-day/screens/A-10-1280x720-150-day.png"
+      ],
+      "caused_by_font": "确认（before 中同处为紧凑“第 1 天 · 06:09”“8×8·64 格”）"
+    },
+    {
+      "id": "C2-R9g14B6-r03-02",
+      "page": "A-09、A-10、BUILD-HOVER",
+      "variants": "全部 36 张",
+      "phenomenon": "“8×8”中的“×”为全角，读作“8 × 8”，数字与乘号间隙大（A-09 正文“从初始 8×8 空场开始”、A-10/BUILD-HOVER 地图角标“已购 8×8”）。可读。",
+      "severity": "minor",
+      "counted_as_font_issue": false,
+      "before_compared": true,
+      "before_paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b5/jobs/r3s1-shot-1280-day/screens/A-09-1280x720-150-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b5/jobs/r3s1-shot-1280-day/screens/A-10-1280x720-150-day.png"
+      ],
+      "caused_by_font": "确认（before 为紧凑 SemiBold “8×8”）"
+    },
+    {
+      "id": "C2-R9g14B6-r03-03",
+      "page": "A-10、BUILD-HOVER（A-09 程度较轻）",
+      "variants": "主要在 100%（1280 与 1920，day/night）",
+      "phenomenon": "字重层次偏弱：右栏“经营概况”标题（Medium）与其下“设备/经营策略/研究点”行（Regular）字号接近，主要靠位置区分；教程卡“新手教程”与正文、主次按钮文字字重差小，主按钮靠橙色底色区分。仍能分辨层次，不影响读取。另：旧字体下数字/拉丁为 SemiBold、显得比中文重，本批中英字重统一，整体更平。",
+      "severity": "minor",
+      "counted_as_font_issue": false,
+      "before_compared": false,
+      "caused_by_font": "推断（Medium 500 与 Regular 400 在 13–15px 差别小，与实现者第 5 节第 6 项一致；本组未对 100% 读 before）"
+    }
+  ],
+  "not_counted_page_level": [
+    "A-10 1280@150 day/night 保存失败横幅“请重 / 试保存。”拆开“重试”：before 1280@150 day 相同，非换字体引起。",
+    "A-09 底栏状态输入框文字贴框上下边：before 1280@150 day 相同，非换字体引起。",
+    "A-09 1280@125/150 day 与 night 同 hash：已知 day/night 同字节现象，非本批引入。"
+  ],
+  "not_checkable_in_group": [
+    "建造预览“× ”（原“✗ ”）前缀：BUILD-HOVER 为悬停状态，本组 36 张中未出现建造预览，未检查。"
+  ]
+}

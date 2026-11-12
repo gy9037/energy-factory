@@ -1,0 +1,103 @@
+{
+ "page": "FLOW-UPGRADE",
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/FLOW-UPGRADE/mockup-1920-100-day.png"
+ ],
+ "design_note": "只读 1 张设计图 mockup-1920-100-day.png；mockup.png（1280/100/day）未读，1280 行以上轮差异描述与 1920 设计图差异类推。各行除 1920@100 day 外均无同变体设计图。",
+ "before_read_list": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-125-night.png"
+ ],
+ "batch9_items_page": ["整行规则不回退", "断行 §12.2 四条；其他连带变化"],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-125-night.png",
+   "sha256_from_list": "bb91f04ce45ff2c8479ec539d3fdc0c6a271c5dfd680b76a02813872cf9db17e（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（未读 mockup.png，按上轮描述与 1920 设计图类推）。仍在：D1–D4（P1–P4：正文 4 行文案与设计 3 行不同、右栏为设备详情而非收入与供电、右栏底部按钮为移动/暂停发电/升级而非查看运营/扩建土地、地图标签）；仍在：STATUSBAR-THEME-MISSING-125-150（底栏无“主题：夜晚”段）。与 before（第八批同位置）逐区对照：目视与 before 无可辨差异（推断 hash 差异来自地图动画小块等渲染细节）。",
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏滚动区可见部分（底座占地、设备参数被弹窗遮住部分、供电路径格）无只露上/下半的文字行；供电路径卡下沿约 y 550 完整，其下为空白直到按钮栏。"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "弹窗正文 4 行均单行完整，无禁则标点行首、无数字单位分离；无文字消失、截断或布局跳动。"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-150-night.png",
+   "sha256_from_list": "a808528568b5e30f149914b759d76997747759dc57177d8c1cd5ade414406f6e（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图。弹窗约 x 140–1138，正文 4 行单行完整，最长行（占地、位置…等级 0）右侧余约 70 px。仍在：D1–D4（P1–P4）；仍在：STATUSBAR-THEME-MISSING-125-150（底栏无主题段）；仍在：背景标签（风机底座）与右栏设备参数/供电路径左半被弹窗遮挡。未读 before。",
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏可见部分（供电路径格输电/降压等）完整，格区下沿约 y 545，无半行文字。"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四类断行问题；未见文字消失、截断。"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-100-day.png",
+   "sha256_from_list": "e62963127c25e8706864ac00df33ac568d3282926a9dce9931252137d24cf80a（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照 mockup-1920-100-day.png：仍在：P1–P5（正文 4 行文案与设计 3 行“L0 → L1，费用 288。/尚未研究 T1-01…/位置、占地 1x1…”不同；右栏为风力发电机设备详情而非“收入与供电”+经营概况；底部按钮为移动/暂停发电/升级而非查看运营/扩建土地；地图标签“风机底座 · 1×1”设计无；弹窗宽度 580–1340 比设计 535–1385 窄、标题字号比设计小、按钮区无分隔底色）。标签“风机底座 · 1×1”完整。未读 before。",
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏底座占地、设备参数、供电路径各行完整，无半行。"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四类断行问题；无文字消失或截断。"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-125-day.png",
+   "sha256_from_list": "4f46933d24fed147721ac123f8f8df079749a94b4966cdc8cedc7cac986ab238（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（以 mockup-1920-100-day.png 为参照）。仍在：P1–P4（正文文案、右栏内容、底部按钮、地图标签）。正文 4 行单行完整。未读 before。",
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏各卡完整，供电路径下沿约 y 575，无半行。"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四类断行问题；无文字消失或截断。"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-150-day.png",
+   "sha256_from_list": "cfb5bea14671beb9d10cad8f5b2a3c18738536550c6f4c3a77e3bff25d04774d（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图。仍在：P1–P4。标签“风机底座 · 1×1”紧贴弹窗左缘（约 x 450 vs 弹窗 x 461）但未被遮挡。正文 4 行单行完整。未读 before。",
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏各卡完整，供电路径下沿约 y 640，无半行。"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四类断行问题；无文字消失或截断。"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/FLOW-UPGRADE-1920x1080-100-night.png",
+   "sha256_from_list": "5061f53efa793508cab3a03242a2bf92a7be2d85bc992bcd0dcc298d43999477（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图。同 1920@100 day，地图变暗，底栏“主题：夜晚 · 启动参数”。仍在：P1–P5。未读 before。",
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏各卡完整，无半行。"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四类断行问题；无文字消失或截断。"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

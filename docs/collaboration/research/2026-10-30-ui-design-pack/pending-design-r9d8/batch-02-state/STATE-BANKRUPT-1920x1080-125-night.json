@@ -1,0 +1,195 @@
+{
+  "version": "R9d8-contracts-20261105-v1",
+  "createdAt": "2026-11-05T07:30:34.320151+00:00",
+  "status": "review",
+  "kind": "component-design-contract-not-full-page-PNG",
+  "a3Index": 81,
+  "page": "STATE-BANKRUPT",
+  "window": [
+    1920,
+    1080
+  ],
+  "uiScale": 125,
+  "theme": "night",
+  "existingExactPNG": false,
+  "wholePageReferenceComplete": false,
+  "independentContractAcceptance": "pending",
+  "a3ResultUnchanged": "PARTIAL",
+  "auditSnapshotResult": "PARTIAL",
+  "a3Evidence": {
+    "path": "research/2026-10-30-ui-design-pack/acceptance-final-evidence/a3a/r9g6/main-192.json",
+    "sha256": "0c1564330f41c79968853cdcc2444f1d00b425ae4ef0379cdae84061e6ac5955",
+    "index": 81,
+    "actualImageSHA256": "80c59246eba2bed4f7fdb9bedbfb6c4b5659c341a91dcda2e4a545b4c056e747",
+    "geometryUsedForDesign": false,
+    "imageViewed": false
+  },
+  "productRuntimeVerifiedByThisTask": false,
+  "userVisualApprovedTerrain": false,
+  "userVisualApprovedG1": false,
+  "sources": [
+    {
+      "source": "R9d4",
+      "path": "research/2026-10-30-ui-design-pack/r9-design-a3-response.md",
+      "sha256": "d9d72c51f7df7b91185d430b121e9836ac4dcec004002a9135cb5b20461c2fa9",
+      "section": "§6",
+      "line": 184
+    },
+    {
+      "source": "GAP_AUDIT",
+      "path": "research/2026-11-05-r9g6-design-reference-gap-audit.md",
+      "sha256": "77eb8919125af205ef65a53fc51b9672b47c69570581c4da4debbdadc8291e75",
+      "section": "§4 STATE finite inheritance",
+      "line": null
+    },
+    {
+      "source": "A3_PLAN",
+      "path": "research/2026-10-30-ui-design-pack/a3-visual-acceptance-plan.md",
+      "sha256": "c8c2b785f222274eff01b44c1448949e7e5ef3ed5ea0353dad1b5912e4fc3eed",
+      "section": "six-axis/exact-condition baseline",
+      "line": null
+    }
+  ],
+  "parents": [
+    {
+      "page": "A-11",
+      "variant": "A-11--1920-125-night",
+      "path": "research/2026-10-30-ui-design-pack/pages-r3/A-11/mockup-1920-125-night.png",
+      "sha256": "a0aa8babf42b306fb2c3336497d0fd3296adbf66116cb29bb12356cd090bca14",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 125,
+      "theme": "night",
+      "role": "same-condition end shell only; NOT STATE-BANKRUPT exact image",
+      "wholeTargetReference": false
+    },
+    {
+      "page": "STATE-BANKRUPT",
+      "variant": "STATE-BANKRUPT--1920-100-day",
+      "path": "research/2026-10-30-ui-design-pack/pages-r3/STATE-BANKRUPT/mockup-1920-100-day.png",
+      "sha256": "bbb6edb8f3937451dc50aa281b587c681869c90fcc74502003cacd017cec3bc1",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 100,
+      "theme": "day",
+      "role": "STATE state-intent only; old layout superseded by R9d4 §6",
+      "wholeTargetReference": false
+    }
+  ],
+  "componentRules": {
+    "geometry": {
+      "coordinateSystem": "card y relative to right-column top; not absolute window y",
+      "rightX": 1520,
+      "rightWidth": 400,
+      "innerX": 1533,
+      "innerWidth": 374,
+      "riskRelative": [
+        13,
+        78,
+        374,
+        112
+      ],
+      "stateRelative": [
+        13,
+        200,
+        374,
+        232
+      ],
+      "newRoundRelative": [
+        13,
+        442,
+        374,
+        144
+      ],
+      "actions": {
+        "bottomGapToStatusBar": 13,
+        "height": 40,
+        "gap": 8,
+        "eachWidth": 183.0
+      },
+      "banner": {
+        "height": 60,
+        "beforeToolbar": true,
+        "reopenXRelative": 404,
+        "reopenYRelative": 12,
+        "reopenWidth": 160,
+        "reopenHeight": 36
+      },
+      "absoluteTopForHighScale": null,
+      "unresolved": "High-wide shell absolute top/status positions not newly defined; must not copy actual screenshot coordinates."
+    },
+    "cards": [
+      "真实结束原因/风险",
+      "本轮状态",
+      "新一轮清除/保留说明"
+    ],
+    "cardRows": {
+      "risk": {
+        "title": 28,
+        "body": 24,
+        "maxSummaryLines": 2
+      },
+      "state": {
+        "title": 28,
+        "labels": [
+          "金币",
+          "收入",
+          "发电设备状态",
+          "本轮救助"
+        ],
+        "rowHeight": 32
+      },
+      "newRound": {
+        "title": 28,
+        "highScaleLines": 4,
+        "highScaleLineHeight": 28
+      }
+    },
+    "actions": {
+      "footer": [
+        "查看帮助",
+        "开始新一轮…"
+      ],
+      "footerStyles": [
+        "normal",
+        "primary"
+      ],
+      "banner": "本轮已结束",
+      "bannerActionStyle": "normal dark; not primary gold",
+      "behavior": "Both reopen entries open existing confirmation; neither directly resets."
+    },
+    "semanticBranches": {
+      "cause": "Use authoritative stop reason; unknown is not bankruptcy or exhausted life",
+      "rescue": "未使用 / 已使用 only when true",
+      "income": "— / 尚无记录 when absent; known zero only shows 0",
+      "device": "本轮停止（设备状态：…） if original device flag remains running",
+      "retention": "Match actual existing restart contract; no changes to technology, RP, achievements, blueprints, equipment or land semantics"
+    },
+    "finiteInheritance": {
+      "allowed": [
+        "end banner placement/style",
+        "three-card order and specified rectangles",
+        "footer actions",
+        "theme-specific UI appearance not state values"
+      ],
+      "forbidden": [
+        "A-11 wallet/life/rescue values",
+        "borrowed A-11 image registered under STATE page ID",
+        "natural branch proof from forced fixture",
+        "one state image proving all causes"
+      ]
+    }
+  },
+  "uncovered": [
+    "No new STATE matching whole-page PNG; finite inheritance must be independently accepted before A3 uses it",
+    "24 natural-end branches across A-11/STATE require sole implementation executor runtime evidence; this task closes none",
+    "No final terrain/G1 approval, no fonts/amount decision changed",
+    "Absolute high-wide end-shell top/status position and font fit remain to verify; formulas must not be silently resolved from product",
+    "No automatic COVER125/150 authorization"
+  ],
+  "acceptanceBoundary": "非设计者先审合同与继承适用性；统筹限定复核后供原A3使用。不得据本合同将PARTIAL/FAIL改PASS；布局、元素、样式、无裁切、中文语义、首屏动作六轴精确标准不变。"
+}

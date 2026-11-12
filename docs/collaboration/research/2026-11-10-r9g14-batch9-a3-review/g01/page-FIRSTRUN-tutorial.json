@@ -1,0 +1,25 @@
+{
+ "page": "FIRSTRUN-tutorial",
+ "design": "无设计图（todo.json design_dir 为 null）",
+ "before_read_this_page": [],
+ "rows": [
+  {
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/firstrun-shot/screens/firstrun-1280x720-tutorial.png",
+   "sha256_from_list": "f2c5b26376a213b152f3a6bfe6e361e58a11265491304e923189c866040329f9（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图，只能记 PARTIAL。已不在：C2-R9g14B8-FIRSTRUN-TUT-TITLE-SLIVER——教程浮窗上沿下移到约 y 114（工具条下方），地图标题“F01 平原试验站”与工具条“56% / − / 场地总览 / + / 布局…”整行完整可见（压暗遮罩下），无残边。浮窗约 x 78–937，右栏左缘约 x 950，不压右栏；浮窗底缘约 y 672，在底栏（≈680）之上，“跳过全部引导 / 关闭”完整，浮窗自身内容不被裁。浮窗内：引导状态 4 行、说明行、TUT-01–TUT-08 八行及“复看 / 从这里开始 / 跳过此步”按钮完整，无被切行；TUT-08 下方至底部按钮约 100px 空白（既有内容不足留白，浮窗整体下移后略增，minor）。仍在：说明行“引导只给建议，不锁建造；复看只读，不会重置进度、不改变引导，也不改动游戏。”左缘约 x 88，比上方各行（x≈125）向左突出，左缘不齐（既有，minor）。底栏通知“已从 TUT-01 首次供电 开始引导（教程进度已保存）”完整。未读 before（以 prev_review 与实现报告 §3 描述对照）。",
+   "batch9_items": [
+    {"item": "R2", "verdict": "resolved", "note": "地图标题与工具条完整可见，浮窗上沿在工具条下方，无残边；浮窗右缘约 937 < 右栏 950，不压右栏；浮窗内容完整"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "浮窗与右栏均无半行"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "可见文字均单行；“0／8”“0／14”“TUT-01”等未拆；无文字消失"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

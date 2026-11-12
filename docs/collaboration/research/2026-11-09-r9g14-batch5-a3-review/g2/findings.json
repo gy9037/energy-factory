@@ -1,0 +1,70 @@
+{
+  "scope": "R9g14 第五批（commit 7beec04d9ac4f5015a390cca98b2065194e8ecdf，feature/ui-r9g14-batch5；以 D5/report.md 和任务文件为准，本人未核仓库）A3 静态复验 g2 组：H08–H14，共 84 行（O/todo.json）。",
+  "path_prefix": "S = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b5/jobs/",
+  "coverage": {
+    "rows": 84, "actually_read": 70, "same_hash": 14, "not_viewed": 0,
+    "design_refs": "每页 mockup.png 与 mockup-1920-100-day.png 各读一次，共 14 张；未列目录，其余变体注明“无同变体设计图”。",
+    "context_note": "H08、H09、H10 及部分 H11 图片在本人读图并记录后，因会话请求上限被从上下文中移除（工具结果显示 media removed）。page-H08/H09/H10.json 的描述是读图当时写下的，之后无法在本会话内再次核对。"
+  },
+
+  "a_batch5_items": [
+    {"item": 1, "id": "C2-R9g14B4-HELP-JUSTIFY-LOOSE-LINE", "verdict": "resolved（仅就本组 H08–H14 的“取消两端对齐、字距不再被拉松”）",
+     "images": ["S/r3s4-shot-1920-day/screens/H10-1920x1080-150-day.png", "S/r3s4-shot-1920-day/screens/H13-1920x1080-150-day.png", "S/r3s4-shot-1920-day/screens/H14-1920x1080-100-day.png", "H08–H14 共 70 张实读 + 14 same-hash"],
+     "reason": "84/84 行正文均为左对齐，字距均匀，各段末行左对齐，未见被拉松或不均匀的行。H05 首行、“→”行首、“等级 n”属 H05，不在本组，由 g1 判定。副作用：取消两端对齐后，原先被摊到字间的行尾空白重新显现。本组最明显的是 H10 150%：第一段首行在“建造价”后折行，“×10%×剩余寿命”整体移到下一行，1280@150 约 2 字、1920@150 约 3 字空白，另记 C2-R9g14B5-H10-150-TAIL-GAP。H13、H14 有约 1.5–2 字的行尾空白（拉丁词 Enter/Esc 或“（TUT-06”整体换行），未达大段。"},
+    {"item": 2, "id": "C2-R9g14B4-H02-150-ORPHAN-HANG / C2-R9g14B4-H02-1920-150-GOUMAI-SPLIT", "verdict": "not-in-group（H02 属 g1）；本组副作用核查：未见新问题",
+     "images": ["H08–H14 全部 84 行"],
+     "reason": "本组没有 H02。副作用核查：H08–H14 在 1280/1920 × 100/125/150 下都没有单字段末行，没有拆开的保护词（购买、从 1 起、等级 n 在本组正文中未出现）。断行与 D5 声称的“与第四批逐行相同”一致，但本人没有对照第四批旧图。仍有的既有现象见 D5 §4-3：普通词在行尾被拆开（如“晚高 / 峰”“≥采 / 购总价”“离线结 / 果”“剩余寿 / 命”“导览已 / 阅”“拖 / 动”），“标点 + 单字”行尾（如“，持 / 久化”“、晚 / 高峰”“，再 / 点”），两字段末行（“半卖。”“接入。”）。本人判断这些不是本批引起的，也不是新问题。"},
+    {"item": 3, "id": "C2-R9g14B4-REPAIR-DISABLED-NO-UNAVAILABLE-LABEL", "verdict": "not-in-group", "images": [], "reason": "属 g3；帮助页没有 price_button。"},
+    {"item": 4, "id": "C2-R9g14B4-REPAIR-DISABLED-COIN-FAINT-100", "verdict": "not-in-group", "images": [], "reason": "属 g3。"}
+  ],
+
+  "b_new_differences": [
+    {"id": "C2-R9g14B5-HELP-FOOTER-STACKED-LOCATE（page 文件中按页记为 H09/H12/H13/H14-FOOTER-STACKED-LOCATE）", "page": "H09、H12、H13、H14",
+     "variants": "四页各 12/12；列表被截或需要滚动：H09 1280@125（H14 需滚动）、1280@150（H12 起被截）、1920@125（H14 下半被截）；H12 1280@150（H13 半截，H14 不可见）；H13 1280@150（当前选中项 H13 只露上半）；H14 1280@150（当前选中项 H14 不可见）",
+     "observed": "这四页有 2–3 个“定位：…”按钮，它们竖向堆叠在底栏中部。“返回来源页面”和“标记已阅读”被拉成 2–3 倍高的大块，底栏高度约为设计的 2 倍。正文区和左侧章节列表因此被压缩，1280@150 下当前选中的章节项本身都可能看不到。",
+     "design_basis": "pages-r3/H09、H12、H13、H14 的 mockup.png 与 mockup-1920-100-day.png：底栏一行三个等高按钮“返回来源页面 / 定位相关入口 / 标记已阅读”，列表 H01–H14 完整可见。",
+     "severity": "major（1280@150 下章节列表被截，当前选中项不可见；A3 第 1 节第 4 条“裁切/设计要求同屏却需滚动”）；其余变体为 minor 级的布局差异",
+     "caused_by_batch5": "否（推断）。第五批只改了正文对齐和 price_button，帮助页底栏不在改动范围内。本人没有对照第四批旧图，也没有查到此前复验记录（V4/V3 未覆盖这几页）。",
+     "image": "S/r3s4-shot-1280-day/screens/H14-1280x720-150-day.png"},
+    {"id": "C2-R9g14B5-H11-RP-INTERNAL", "page": "H11", "variants": "12/12",
+     "observed": "第二段“结果卡说明有效与截断时长、金币和 RP 变化”，玩家可见文字中出现 RP。",
+     "design_basis": "pages-r3/H11 设计图写作“金币和 研究点 变化”；A3 第 1 节第 5 条明确把 RP 列为不能残留的玩家可见内部值。",
+     "severity": "major", "caused_by_batch5": "否（文案未改；D5 称 H01、H04、H06–H14 正文未动）。", "image": "S/r3s4-shot-1920-day/screens/H11-1920x1080-100-day.png"},
+    {"id": "C2-R9g14B5-H11-PARA3-MISSING", "page": "H11", "variants": "12/12",
+     "observed": "设计有第三段“首次指导尚未结束时，离线摘要先以非模态提示显示；可手动打开完整结果，引导卡保持可见。”，产品缺这一段。",
+     "design_basis": "pages-r3/H11/mockup.png、mockup-1920-100-day.png。",
+     "severity": "major（缺少设计要求的元素）", "caused_by_batch5": "否（推断）。", "image": "S/r3s4-shot-1280-day/screens/H11-1280x720-100-day.png"},
+    {"id": "C2-R9g14B5-H11-FOOTER-NO-LOCATE", "page": "H11", "variants": "12/12",
+     "observed": "底栏只有“返回来源页面”“标记已阅读”，缺“定位相关入口”。另外多一行灰字“保存状态在顶栏与故障条；离线结果在“离线结果…”和结果卡。”。",
+     "design_basis": "设计底栏三按钮，正文下无此灰字。",
+     "severity": "minor", "caused_by_batch5": "否（推断）。", "image": "S/r3s4-shot-1920-day/screens/H11-1920x1080-150-day.png"},
+    {"id": "C2-R9g14B5-H10-EXTRA-SELECT-NOTE", "page": "H10", "variants": "12/12",
+     "observed": "底部提示下方多一行灰字“需要先在地图或设备页选中一台设备，才能定位到它。”。本页的定位目标是“运营页 · F01 现金明细”，与“选中设备”无关，文义不符。",
+     "design_basis": "pages-r3/H10 设计图没有这一行。",
+     "severity": "minor", "caused_by_batch5": "否（推断）。", "image": "S/r3s4-shot-1920-day/screens/H10-1920x1080-150-day.png"},
+    {"id": "C2-R9g14B5-H10-150-TAIL-GAP", "page": "H10", "variants": "1280@150 day/night（同 hash）、1920@150 day/night",
+     "observed": "第一段首行在“该台实际建造价”后折行，“×10%×剩余寿命”整体移到下一行。首行行尾空白 1280@150 约 35px（约 2 字），1920@150 约 60px（约 3 字）。",
+     "design_basis": "设计图（100%）首行在“×10%×”处排满，没有大段行尾空白。",
+     "severity": "minor",
+     "caused_by_batch5": "是（推断）。第四批两端对齐时，这段空白被摊到字间；第五批改回左对齐后显现。成因可能是“×10%×剩余寿命”中拉丁符号和数字之间不可断，和 H05 的 LB23 同类，本人未核源码。本人没有对照第四批旧图。",
+     "image": "S/r3s4-shot-1920-day/screens/H10-1920x1080-150-day.png"},
+    {"id": "C2-R9g14B5-H12-COPY-VS-MOCKUP", "page": "H12", "variants": "12/12",
+     "observed": "第一段多出“；当前时段在运营页查看。”。第二段为“经营 06:00–18:00”“不读取电脑时间”。第三段为“可在设置页手动选择白天、夜晚或自动……本版本设置仅本次会话有效、不保存，持久化尚未接入。”，其中“持久化尚未接入”是开发状态措辞。底栏的定位按钮堆叠见 HELP-FOOTER-STACKED-LOCATE。",
+     "design_basis": "设计：“06:00—18:00 为白天”“不读取电脑凌晨来决定画面”“可在设置手动选择白天或夜晚……本版本设置仅本次会话生效。”",
+     "severity": "minor", "caused_by_batch5": "否。", "image": "S/r3s4-shot-1920-day/screens/H12-1920x1080-100-day.png"},
+    {"id": "C2-R9g14B5-H14-EXTRA-PROGRESS-LINE", "page": "H14", "variants": "12/12",
+     "observed": "正文多一段“本地进度（已保存）：成就 0 / 6 · 教程完成 0 / 8 · 已阅读帮助 0 / 14。”，“）：”之后有明显空隙。",
+     "design_basis": "pages-r3/H14 设计图只有两段正文，没有这一段。",
+     "severity": "minor", "caused_by_batch5": "否（推断）。", "image": "S/r3s4-shot-1920-day/screens/H14-1920x1080-100-day.png"}
+  ],
+
+  "old_differences_still_present": [
+    "C2-R9g14B2-HELP-DIALOG-STRUCTURE（H08–H14 共 84/84）。现象：标题栏多出“只读：查看和定位不会改动游戏”；设计正文下的灰字“当前状态：未确认已阅读”变为底部带大号 ? 图标的“未确认阅读：读完后可点…”；1920 弹窗约 1040px 宽，设计约 1240px；章节标题不是粗体；1280@125/150 段距几乎为 0。H08/H10 的定位按钮文案为“定位：运营页 · …”，不是设计的“定位相关入口”。",
+    "C2-R9g14S-STATUSBAR-THEME-MISSING-125-150（七页 1280@125/150，共 28 行）",
+    "C2-R9g14S-NIGHT-BYTE-IDENTICAL（七页各 2 行，共 14 行）",
+    "D5 §4-3 中文一般断行（普通词行尾拆开、标点 + 单字行尾、两字段末行），本组可见，属既有现象",
+    "拉丁字母和数字为 600 字重（D5 §4-1，全局字重问题，不在本批）"
+  ],
+
+  "limits": "只做了静态截图目视。sha256 照抄清单，本人没有重算。没有运行引擎或 GUI，没有使用 Bash。像素和字宽都是目视估计（±1–2px）。没有同变体设计图的行，以同宽 100/day 设计图为参照。本人没有对照第四批及更早的旧图，所以“是否本批引起”都是推断。H08–H10 的图在记录后被移出上下文，见 coverage.context_note。本文件不代表批准，不签任何门槛，不宣称视觉通过。"
+}

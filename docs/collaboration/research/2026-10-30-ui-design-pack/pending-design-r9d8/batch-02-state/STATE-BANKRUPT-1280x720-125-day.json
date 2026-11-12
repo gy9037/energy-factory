@@ -1,0 +1,210 @@
+{
+  "version": "R9d8-contracts-20261105-v1",
+  "createdAt": "2026-11-05T07:30:34.300300+00:00",
+  "status": "review",
+  "kind": "component-design-contract-not-full-page-PNG",
+  "a3Index": 74,
+  "page": "STATE-BANKRUPT",
+  "window": [
+    1280,
+    720
+  ],
+  "uiScale": 125,
+  "theme": "day",
+  "existingExactPNG": false,
+  "wholePageReferenceComplete": false,
+  "independentContractAcceptance": "pending",
+  "a3ResultUnchanged": "PARTIAL",
+  "auditSnapshotResult": "PARTIAL",
+  "a3Evidence": {
+    "path": "research/2026-10-30-ui-design-pack/acceptance-final-evidence/a3a/r9g6/main-192.json",
+    "sha256": "0c1564330f41c79968853cdcc2444f1d00b425ae4ef0379cdae84061e6ac5955",
+    "index": 74,
+    "actualImageSHA256": "c1d95dc386d741cf1192cd9397a37632ea3263e9c9ac6dda74d9321b3aa3a21b",
+    "geometryUsedForDesign": false,
+    "imageViewed": false
+  },
+  "productRuntimeVerifiedByThisTask": false,
+  "userVisualApprovedTerrain": false,
+  "userVisualApprovedG1": false,
+  "sources": [
+    {
+      "source": "R9d4",
+      "path": "research/2026-10-30-ui-design-pack/r9-design-a3-response.md",
+      "sha256": "d9d72c51f7df7b91185d430b121e9836ac4dcec004002a9135cb5b20461c2fa9",
+      "section": "§6",
+      "line": 184
+    },
+    {
+      "source": "GAP_AUDIT",
+      "path": "research/2026-11-05-r9g6-design-reference-gap-audit.md",
+      "sha256": "77eb8919125af205ef65a53fc51b9672b47c69570581c4da4debbdadc8291e75",
+      "section": "§4 STATE finite inheritance",
+      "line": null
+    },
+    {
+      "source": "A3_PLAN",
+      "path": "research/2026-10-30-ui-design-pack/a3-visual-acceptance-plan.md",
+      "sha256": "c8c2b785f222274eff01b44c1448949e7e5ef3ed5ea0353dad1b5912e4fc3eed",
+      "section": "six-axis/exact-condition baseline",
+      "line": null
+    }
+  ],
+  "parents": [
+    {
+      "page": "A-11",
+      "variant": "A-11--1280-125-day",
+      "path": "research/2026-10-30-ui-design-pack/pages-r3/A-11/mockup-1280-125-day.png",
+      "sha256": "20d6902141cdbbc06ff6e802eec7a9418f7b3a5a69aac2d1b28c5544e77b3cd6",
+      "size": [
+        1280,
+        720
+      ],
+      "scale": 125,
+      "theme": "day",
+      "role": "same-condition end shell only; NOT STATE-BANKRUPT exact image",
+      "wholeTargetReference": false
+    },
+    {
+      "page": "STATE-BANKRUPT",
+      "variant": "STATE-BANKRUPT--1280-100-day",
+      "path": "research/2026-10-30-ui-design-pack/pages-r3/STATE-BANKRUPT/mockup.png",
+      "sha256": "0e4a546f2da5369805e724e005ed42b7312c0385324dadd3e9fe6bceb6ff91fd",
+      "size": [
+        1280,
+        720
+      ],
+      "scale": 100,
+      "theme": "day",
+      "role": "STATE state-intent only; old layout superseded by R9d4 §6",
+      "wholeTargetReference": false
+    }
+  ],
+  "componentRules": {
+    "geometry": {
+      "risk": [
+        954,
+        128,
+        316,
+        112
+      ],
+      "state": [
+        954,
+        250,
+        316,
+        184
+      ],
+      "newRound": [
+        954,
+        444,
+        316,
+        184
+      ],
+      "actions": [
+        [
+          954,
+          644,
+          154.0,
+          36
+        ],
+        [
+          1116.0,
+          644,
+          154.0,
+          36
+        ]
+      ],
+      "mapBanner": [
+        64,
+        56,
+        880,
+        60
+      ],
+      "toolbar": [
+        64,
+        116,
+        880,
+        52
+      ],
+      "map": [
+        64,
+        168,
+        880,
+        520
+      ],
+      "bannerReopen": [
+        468,
+        68,
+        160,
+        36
+      ]
+    },
+    "cards": [
+      "真实结束原因/风险",
+      "本轮状态",
+      "新一轮清除/保留说明"
+    ],
+    "cardRows": {
+      "risk": {
+        "title": 28,
+        "body": 24,
+        "maxSummaryLines": 2
+      },
+      "state": {
+        "title": 28,
+        "labels": [
+          "金币",
+          "收入",
+          "发电设备状态",
+          "本轮救助"
+        ],
+        "rowHeight": 32
+      },
+      "newRound": {
+        "title": 28,
+        "highScaleLines": 4,
+        "highScaleLineHeight": 28
+      }
+    },
+    "actions": {
+      "footer": [
+        "查看帮助",
+        "开始新一轮…"
+      ],
+      "footerStyles": [
+        "normal",
+        "primary"
+      ],
+      "banner": "本轮已结束",
+      "bannerActionStyle": "normal dark; not primary gold",
+      "behavior": "Both reopen entries open existing confirmation; neither directly resets."
+    },
+    "semanticBranches": {
+      "cause": "Use authoritative stop reason; unknown is not bankruptcy or exhausted life",
+      "rescue": "未使用 / 已使用 only when true",
+      "income": "— / 尚无记录 when absent; known zero only shows 0",
+      "device": "本轮停止（设备状态：…） if original device flag remains running",
+      "retention": "Match actual existing restart contract; no changes to technology, RP, achievements, blueprints, equipment or land semantics"
+    },
+    "finiteInheritance": {
+      "allowed": [
+        "end banner placement/style",
+        "three-card order and specified rectangles",
+        "footer actions",
+        "theme-specific UI appearance not state values"
+      ],
+      "forbidden": [
+        "A-11 wallet/life/rescue values",
+        "borrowed A-11 image registered under STATE page ID",
+        "natural branch proof from forced fixture",
+        "one state image proving all causes"
+      ]
+    }
+  },
+  "uncovered": [
+    "No new STATE matching whole-page PNG; finite inheritance must be independently accepted before A3 uses it",
+    "24 natural-end branches across A-11/STATE require sole implementation executor runtime evidence; this task closes none",
+    "No final terrain/G1 approval, no fonts/amount decision changed"
+  ],
+  "acceptanceBoundary": "非设计者先审合同与继承适用性；统筹限定复核后供原A3使用。不得据本合同将PARTIAL/FAIL改PASS；布局、元素、样式、无裁切、中文语义、首屏动作六轴精确标准不变。"
+}

@@ -1,0 +1,81 @@
+{
+ "at": "2026-11-08T18:55+0800",
+ "by": "OpenCode coordinator (claude-opus-5-5); limited final check, not visual PASS, not third-party blind review",
+ "batch3_a3": {
+  "groups": {
+   "g1": {
+    "session": "ea402080-10dc-4cdd-8ce3-23fa9aa4c662",
+    "cost": 2.13,
+    "rows": 36,
+    "pass": 0,
+    "fail": 36
+   },
+   "g2": {
+    "session": "30353689-6ef6-4c5f-a893-8d04c0f2954b",
+    "cost": 2.82,
+    "rows": 48,
+    "pass": 0,
+    "fail": 48
+   },
+   "g3": {
+    "session": "c50e869b-fec7-4822-b899-12df2e852d34",
+    "cost": 1.53,
+    "rows": 24,
+    "pass": 0,
+    "fail": 24
+   }
+  },
+  "total": {
+   "rows": 108,
+   "PASS": 0,
+   "FAIL": 108,
+   "PARTIAL": 0,
+   "not_viewed": 0
+  },
+  "coordinator_checks": {
+   "model": "claude-opus-5-5 all",
+   "writes_outside": "none",
+   "rows_cover_todo": "108/108",
+   "viewed_true_backed_by_Read": "all",
+   "same_hash_backed": "all (10 rows)",
+   "bash": "g1/g2 Bash attempts denied (dontAsk); g3 ran 2 read-only commands (ls, grep) although not in --allowedTools, self-reported in summary; no writes"
+  },
+  "coordinator_spot_check": [
+   "DEV-DETAIL 1920/100/day: no G1/C3/旋转/t=/几何相邻C; still 资格 T1-01 / T4-01 — consistent with g1",
+   "FLOW-ACTIVATE 1920/100/day: dark disc gone; coin on amber button faint — consistent with g3",
+   "H05 1280/150/day: 等级 n not split; line 1 ends early after 升级， — consistent with g2"
+  ],
+  "items": {
+   "1": "partial (icon ok; amount drawn bold vs regular in design)",
+   "2": "resolved for no-split; side effect H05 ragged line",
+   "3": "resolved",
+   "4": "partial (disc gone; coin low contrast on amber; disabled state not in screenshots)",
+   "5": "resolved on 1920 (1280 card below fold, not visible)",
+   "6": "resolved (RES-LOCKED 12/12 correct)"
+  },
+  "new_diffs_caused_by_batch3": [
+   "C2-R9g14B3-DEV-EMPTY-AMOUNT-BOLD",
+   "C2-R9g14B3-H05-LEVEL-CHAIN-RAGGED",
+   "C2-R9g14B3-GOLD-BTN-COIN-LOW-CONTRAST"
+  ],
+  "new_diffs_preexisting": [
+   "C2-R9g14B3-DEV-DETAIL-FULLCARD-SCROLL-CUT",
+   "C2-R9g14B3-DEV-FULLCARD-RESIDUAL-TECH-WORDING",
+   "C2-R9g14B3-RES-LOCKED-EFFECTS-COPY (kind codes G4/C2/S1)",
+   "C2-R9g14B3-H02-150-ORPHAN-QI",
+   "C2-R9g14B3-REPAIR-1280-150-BG-PATH-TITLE-OVERLAP",
+   "FLOW-REPAIR dialog body still shows G1 / 120 H"
+  ],
+  "ledger": "separate; not merged into 580 / 538 / batch1 180 / batch2 204"
+ },
+ "b07_review": {
+  "session": "b1dc695b-c123-4287-858a-bb0dc13256bd",
+  "cost": 3.45,
+  "verdict": "accept-candidate-for-coordinator",
+  "pngs": "28/28 Read (stream verified); 18 PASS-candidate / 10 needs-decision / 0 FAIL",
+  "new_issues": "R9d8-B07-R01..R06 all low/info",
+  "coordinator": "limited accept of review; candidate NOT approved for product integration; pending decisions listed in summary.md",
+  "corrections": "decision §5 says b9ed9c06 continues; actual executor new session c27b5afc (prompt says so). decision §4 layout.gd path refers to product/energy-factory-art-p2-r2/src/formal/model/layout.gd:543-548 (coordinator re-read 18:55, content matches)"
+ },
+ "gates": "all unchanged (32 geometry FAIL, perf, native, Windows, English, human first-play, notarization, user SHA approval)"
+}

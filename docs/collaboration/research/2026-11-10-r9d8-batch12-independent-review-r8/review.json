@@ -1,0 +1,47 @@
+{
+  "subject": "R9d8 batch-12 (R9d8-b12-20261110-v1)",
+  "reviewer": "independent static reviewer r8 (relay)",
+  "method": "Read/Glob/Grep/Write only; no commands, no rendering, no hash recompute",
+  "status": "in-progress",
+  "png_reads_r8": 0,
+  "inherited": {
+    "items": [
+      {"item": "1.EXP-m: status line body+2, Medium; product expansion_dialog.gd:343-344 (R3.bold, body_fs + 2)", "source": "r2 (r7 re-grep match)", "verdict": "PASS"},
+      {"item": "1.EXP-b2 / d2 / g2 / j consistent with decisions §13", "source": "r2-r5", "verdict": "PASS"},
+      {"item": "1.EXP-k colour #ff8a7a vs §13.5 #efb5a6 = R9d8-B12-R01", "source": "r2, r3-r5; r7 update", "verdict": "RESOLVED by user decision §15 (:150, 2026-11-10T19:52): #ff8a7a confirmed, R01 treated as user-decided. Earlier r2 opinion (should have been a user-confirmation item, not PM-only) stands as process note only."},
+      {"item": "1.diff-json: keyRectChanged {} on 6 pages; only status-line font size and reason-block colour change", "source": "r2", "verdict": "supports claim (verified json)"},
+      {"item": "1.byteIdentical 3 comparison pages: recorded sha equal to B11 manifest/measurements", "source": "r2, spot-checked r3/r5", "verdict": "supported by recorded values; hashes not recomputed"},
+      {"item": "1.V11 R04 (+8 Medium glyphs, :6930 vs :6932), R05 (售电优先 B11 scene.js:128/:154), R06 PM item, R07 completed, R08 background note", "source": "r2", "verdict": "handled"},
+      {"item": "1.selftest 20/20, same check names as B11, selftest.html hash identical; render.mjs diff beyond VERSION line not verified", "source": "r2", "verdict": "PASS-candidate with limit"},
+      {"item": "1.images B12 EXP-04 1280@100/125/150 PASS-candidate", "source": "r3"},
+      {"item": "1.images B12 EXP-04 1920@100/125/150 PASS-candidate", "source": "r4"},
+      {"item": "1.images B11 1280@100 and 1920@100 reference; P9 EXP-04 1280@100 PASS-candidate (product consistent)", "source": "r3, r5"},
+      {"item": "fact_conflict R9d8-B12-R02: P9 described as unapproved, but §15 approved batch-9 SHA a500c270 as baseline", "source": "r7", "verdict": "verified text (decisions :145-149); no verdict change"},
+      {"item": "2a: A1 keeps 64 but does NOT show amount in 1280@150 first screen (proposal.json:37 false); R9d8-B12-R03", "source": "r7"},
+      {"item": "2b: E2 schematic PASS-candidate as schematic; B1 implementability residual ambiguities (i)-(iv); R9d8-B12-R04", "source": "r7"}
+    ],
+    "r8_spot_check": {"claim": "V11 R05: B11 scene.js '售电优先' rows at :128 and :154", "result": "match (Grep B11/scene.js :128, :154)"},
+    "redo": "none",
+    "not_read": "P9 1920@100 EXP-04 product screenshot (r6 interrupted mid-read; not re-read per instruction)"
+  },
+  "items": {
+    "2b_r8_addendum": {
+      "product_png": "P9 r3s4-shot-1280-day/screens/FLOW-CANCEL-REPAIR-1280x720-100-day.png",
+      "current_state_check": "matches proposal.json:8 — right column below '维修进度 0% · 剩 10 秒' shows an empty card top border/rounded corners (~10-12px, y~568-580) clipped before '取消维修…' row; no title visible. Measured E1 peekingFrame 12 in schematic is consistent.",
+      "rules_basis": "basis list cites decisions:75 §7(b)5, :125 §12.3, D8:40/:187, D9:32-33, R9d4.md:51/:100; R9d4.md:51 content was checked by r7 (title y8/h28). Not all lines re-grepped by r8.",
+      "pros_cons_fairness": "Fair. B2 cons (cards taller than viewport can never satisfy) is a real and correctly stated limit. B1 rule (6) re-uses accepted §7(b)5 blank band — no semantic change to approved rules; B1 is a new rule extension that needs user/PM adoption.",
+      "recommendation_opinion": "Agree B1, subject to R9d8-B12-R04 clarifications (卡头 height numeric, open-bottom drawing in Godot, behaviour at non-first-screen scroll offsets, horizontal arrows within a row).",
+      "verdict": "PASS-candidate (proposal) / needs-decision (user/PM adoption)",
+      "mark": "current-state = verified (visual); product cause = designer inference"
+    },
+    "2c": {
+      "mockup_c1_150": {"png": "proposals/c/c1-A-01-1280-150-day-tutorial.png", "verdict": "PASS-candidate (as schematic)", "reason": "panel sits between nav (x~72) and right column (x~928), below toolbar (y~116) to above status bar; right column 收入与供电/供电路径/经营概况/buttons and toolbar fully visible; 18px body ~44 chars/line, scroll bar shown, TUT-06 last visible whole row. Footer label '示意 · 方案 C1：地图列内…' present in image; '非整页设计稿' only in proposal.json:235 note (minor)."},
+      "rule_R9d3_88_check": "R9d3.md:88 reads '打开教程的焦点进入面板，关闭返回入口。离线卡不能取代本条或盖右栏。' — the 'not cover right column' clause applies to the offline card vs the tutorial entry strip, NOT directly to the tutorial panel. Designer's paraphrase in basis ('教程入口条：不能盖右栏') is a loose citation; it does not prove the tutorial panel must not cover the right column. Issue R9d8-B12-R05.",
+      "C1_vs_C2_closeness": "C1 is closer to the current approved/implemented rule: the panel is non-modal in product (proposal :8, D8 B2b 'between columns' rule already effective at 100%/1920), and C1 just extends that rule with width=min(). C2 matches the old TUT-02 modal mockup, but that mockup is recorded as '设计仍待审核' (proposal :14), so it is not an approved rule; and C2 changes interaction (modal) = behaviour change needing PM. R9d4.md:154 mask and :158-163 EXP values are for EXP modals, applying them to tutorial is analogy only. Conclusion: C1 closer (inference from cited lines, partially verified).",
+      "pros_cons_fairness": "Fair. C1 con about first-run entry strip overlap is disclosed. C3 cons correct (15-16 chars/line).",
+      "recommendation_opinion": "Agree C1.",
+      "issue": "R9d8-B12-R05",
+      "mark": "visual verified; R9d3:88 verified (grep); closeness = inference"
+    }
+  }
+}

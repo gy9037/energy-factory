@@ -1,0 +1,54 @@
+{
+  "page": "SET-NIGHT",
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/SET-NIGHT/mockup-1920-100-night.png"
+  ],
+  "page_level_diffs": {
+    "P1": "设计弹窗标题“[设置图标] 设置 · 仅本次会话”加粗大字，标题与正文间有分隔线；实现 125% 为纯文字标题，150% 标题被一个带边框的条框住并在左侧有“—”标记，左侧有金色竖条",
+    "P2": "设计分组标题“界面缩放/主题/语言”加粗；实现为常规字重",
+    "P3": "实现多出状态说明小字行“当前界面：…（来源：启动参数）· 当前主题：夜晚（生效：夜晚；来源：本会话设置）· 默认：界面 100%、主题自动（经营时 / 间）”（设计无）",
+    "P4": "设计底部按钮区与正文间有分隔线，“关闭”为金色主按钮；实现“关闭”为普通描边按钮，无分隔线",
+    "P5": "警告框：设计内容 2 行、框下留空；实现两行文字字号更大，框高贴合",
+    "P6": "背景页（右栏收入卡等）为实现 fixture，与设计“待结算”不同，不单独计"
+  },
+  "rows": [
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/SET-NIGHT-1920x1080-125-night.png",
+      "sha256_from_list": "0db2a67ac8f00642730fe89af33ccbc1226edfa4f5c1615e842e770719127f67（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，按 mockup-1920-100-night.png 比",
+        "仍在：s_codes_note ①（本变体纯文字标题）②③④⑤⑦（第七批 S1–S5、S7；代号定义未读，本人所列 P1–P5 均在）",
+        "已不在：状态说明首行 4–5 字行尾空白——仍为第 1 行排到“…主题自动（经营时”（约 x=1368，贴右缘），第 2 行“间）”；“时|间”汉字间断行按 §12 不计，段末短行不计"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "设置弹窗与右栏无滚动截断行"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；与 prev 描述一致，未见文字消失或截断（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/SET-NIGHT-1920x1080-150-night.png",
+      "sha256_from_list": "8e81aa8b8a3a7b32d872b132a94e0c54a1a60df0fd7b1908157b9cae0da1c211（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，按 mockup-1920-100-night.png 比",
+        "仍在：s_codes_note ①②③④⑤⑦（第七批 S1–S5、S7；本人所列 P1–P5 均在，含标题被边框条框住）",
+        "已不在：状态说明首行 5–6 字行尾空白——现第 1 行排到“…主题自动（经营时”（约 x=1417，右缘约 1441，<2 字），第 2 行“间）”，按 §12 不计"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无滚动截断行"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "page": "H14",
+  "batch7_items_for_page": ["A3", "A4", "B1", "A5"],
+  "design_refs": {
+    "read": [
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H14/mockup.png（1280/100/day）",
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H14/mockup-1920-100-day.png"
+    ],
+    "note": "todo.json design_files 只列这两张；125/150 与 night 变体无同变体设计图，以同宽 100/day 设计图为参照。"
+  },
+  "old_diff_source": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-09-r9g14-batch5-a3-review/g2/page-H14.json（page_level_old_diffs、page_specific_diff，仅读页面级字段）",
+  "page_level_old_diffs_status": {
+    "C2-R9g14B2-HELP-DIALOG-STRUCTURE": "仍在：标题旁副标题“只读：查看和定位不会改动游戏”；正文下方大“?”图标+“未确认阅读：读完后可点…”提示，替代设计“当前状态：未确认已阅读”小字；目录选中项为描边框而非设计的实底块；1920 弹窗宽约 1040px（设计约 1240px）；1280@125/150 标题行把“Esc 返回”放在标题旁而非右端。",
+    "C2-R9g14S-STATUSBAR-THEME-MISSING-125-150": "仍在：1280@125/150 底部状态栏无“主题：…”段（1280@100 与 1920 各档有）。",
+    "C2-R9g14S-NIGHT-BYTE-IDENTICAL": "仍在：1280@125、1280@150 day/night 同 hash（清单所列 sha256 相同；未由本人重算）。",
+    "C2-R9g14B5-H14-FOOTER-STACKED-LOCATE": "已不在（竖向堆叠已消除）：底栏一行四个等高按钮。但形式与设计不同：设计为三按钮“返回来源页面 / 定位相关入口 / 标记已阅读”，产品为“返回来源页面 / 定位：研究页 · T1-00 / 定位：区域页 · F01 / 标记已阅读”（实现者称需设计决定）。",
+    "C2-R9g14B5-H14-EXTRA-PROGRESS-LINE": "仍在（实现者称需设计决定）：正文多“本地进度（已保存）： 成就 0／6 · 教程完成 0／8 · 已阅读帮助 0／14。”，“）：”后仍有可见空隙。"
+  },
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H14-1280x720-100-day.png",
+      "sha256_from_list": "4ad5d446a250efbb31fd5880dabf923468e7899867dc8f1216c718e064660062（未由本人重算）",
+      "result": "FAIL",
+      "diff": "设计：mockup.png（同变体）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（副标题、底部大?提示替代“当前状态”、选中项描边）；H14-EXTRA-PROGRESS-LINE；底栏为四按钮（两个具体定位目标）而非设计三按钮“定位相关入口”。文案差异：设计“明确阅读确认”“只表示“导览已阅””，产品“明确的阅读确认”“只表示导览已阅”（A4 文案微调，需设计决定）。正文段距、左对齐、字距正常。",
+      "batch7_items": {
+        "A3": "resolved（堆叠消除：一行四个等高按钮，底栏高度约 625–690px 与设计接近；未出现去前缀/省略，按钮全文“定位：研究页 · T1-00”“定位：区域页 · F01”；多按钮形式与设计单按钮不一致，记差异，需设计决定）",
+        "A4": "resolved（行尾无≥2字空白：“判定完成”行尾约 1 字；无拉松、孤字、拆词；文案偏离设计原文另记）",
+        "B1": "resolved（本档无拆词，“导览已阅，”完整）",
+        "A5": "仍在（实现者称需设计决定）：本地进度段；“持久化尚未接入”在 H14 与设计原文一致"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H14-1280x720-125-day.png",
+      "sha256_from_list": "43881e95f3936912008bfc63de2d43e7ba71a4b7d4eb513a3afa5e98f95bc280（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（“Esc 返回”贴标题、副标题缺失但大?提示仍在、选中项描边）、C2-R9g14S-STATUSBAR-THEME-MISSING-125-150、H14-EXTRA-PROGRESS-LINE；段距几乎为 0（第五批已记，仍在）；底栏四按钮形式与设计不同。",
+      "batch7_items": {
+        "A3": "resolved（一行四个等高按钮，未去前缀/省略；形式差异同上）",
+        "A4": "resolved（“判定完成（TUT-06”“或已”行尾均 <1 字；无孤字拆词）",
+        "B1": "resolved（本档未见拆词）",
+        "A5": "仍在（实现者称需设计决定）：本地进度段"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H14-1280x720-150-day.png",
+      "sha256_from_list": "f3ef869851b334507fbf318db7628ce765e1a5dde1238af69220b73f93baba7d（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE、C2-R9g14S-STATUSBAR-THEME-MISSING-125-150、H14-EXTRA-PROGRESS-LINE；底栏四按钮形式与设计不同。仍在：第一段“成就和教 / 程只记录”拆词（第五批已记的“教 / 程”，词表未覆盖“教程”）。",
+      "batch7_items": {
+        "A3": "resolved（一行四个等高按钮；目录 H01–H14 全部可见，当前选中 H14 可见，目录无半行截断，无滚动条）",
+        "A4": "resolved（行尾无≥2字空白）",
+        "B1": "partial（“导览已阅”不再拆开；但“教 / 程”仍拆）",
+        "A5": "仍在（实现者称需设计决定）：本地进度段"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-H14-1280-150-JIAOCHENG-SPLIT（minor，旧问题延续，非本批引起，推断）：第一段“教 / 程”跨行拆开。"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H14-1280x720-100-night.png",
+      "sha256_from_list": "51f0a8ff5f74743109c11090cd70ad32954c57e7fa8a8f1f3de0737e21fa725f（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体（night）设计图，以 mockup.png 为参照。弹窗内容与 1280@100 day 一致（夜间地图、状态栏“主题：夜晚 · 启动参数”）。仍在：同 1280@100 day。",
+      "batch7_items": {
+        "A3": "resolved（同 day；形式差异同上）",
+        "A4": "resolved",
+        "B1": "resolved",
+        "A5": "仍在（实现者称需设计决定）：本地进度段"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H14-1280x720-125-night.png",
+      "sha256_from_list": "43881e95f3936912008bfc63de2d43e7ba71a4b7d4eb513a3afa5e98f95bc280（未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1280@125 day 同 hash，照抄结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL。",
+      "batch7_items": {
+        "A3": "resolved（同 1280@125 day）",
+        "A4": "resolved",
+        "B1": "resolved",
+        "A5": "仍在（实现者称需设计决定）：本地进度段"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H14-1280x720-125-day.png"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H14-1280x720-150-night.png",
+      "sha256_from_list": "f3ef869851b334507fbf318db7628ce765e1a5dde1238af69220b73f93baba7d（未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1280@150 day 同 hash，照抄结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL。",
+      "batch7_items": {
+        "A3": "resolved（同 1280@150 day：当前目录项可见、无半行）",
+        "A4": "resolved",
+        "B1": "partial（“教 / 程”仍拆）",
+        "A5": "仍在（实现者称需设计决定）：本地进度段"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-H14-1280-150-JIAOCHENG-SPLIT（同 1280@150 day）"
+      ],
+      "before_read": false,
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H14-1280x720-150-day.png"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H14-1920x1080-100-day.png",
+      "sha256_from_list": "83b1f17ad7f2a9a38433c6eeaf163ff96aadd8d21877e450b6e086b23e1e9587（未由本人重算）",
+      "result": "FAIL",
+      "diff": "设计：mockup-1920-100-day.png（同变体）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗宽约 1040px vs 设计约 1240px、副标题、底部大?提示、选中项描边）；H14-EXTRA-PROGRESS-LINE；底栏四按钮形式与设计三按钮不同；A4 文案差异（“明确的”“导览已阅”去引号）。",
+      "batch7_items": {
+        "A3": "resolved（一行四个等高按钮，未去前缀/省略；形式差异同上）",
+        "A4": "resolved（“判定完成”行尾约 1.5 字，<2 字；无孤字拆词）",
+        "B1": "resolved",
+        "A5": "仍在（实现者称需设计决定）：本地进度段"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H14-1920x1080-125-day.png",
+      "sha256_from_list": "35dd95027722e1b67a04addd4d7553b4d259c6f1e83ae60e19ecf81d4d2b9ef2（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE、H14-EXTRA-PROGRESS-LINE；底栏四按钮形式与设计不同。",
+      "batch7_items": {
+        "A3": "resolved（一行四个等高按钮；形式差异同上）",
+        "A4": "resolved（“判定完成”行尾约 1 字）",
+        "B1": "resolved（“成就和教程 / 只记录”完整，“导览已阅，”完整）",
+        "A5": "仍在（实现者称需设计决定）：本地进度段"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H14-1920x1080-150-day.png",
+      "sha256_from_list": "d2125a290fc24cee9ec7bedcaadaeaf27cb55085b6b3307f479e1facf8943d2c（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE、H14-EXTRA-PROGRESS-LINE；底栏四按钮形式与设计不同。第五批记的“导览已 / 阅”已不在。",
+      "batch7_items": {
+        "A3": "resolved（一行四个等高按钮；形式差异同上）",
+        "A4": "resolved",
+        "B1": "resolved（“导览已阅，不”同行）",
+        "A5": "仍在（实现者称需设计决定）：本地进度段"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H14-1920x1080-100-night.png",
+      "sha256_from_list": "be4b6eee7e6d13c11e28999e43a6f6124a9f9f2891162485edc785eaf2afedb1（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体（night）设计图，以 mockup-1920-100-day.png 为参照。弹窗内容与 1920@100 day 一致（夜间地图）。仍在：同 1920@100 day。",
+      "batch7_items": {
+        "A3": "resolved（形式差异同上）",
+        "A4": "resolved",
+        "B1": "resolved",
+        "A5": "仍在（实现者称需设计决定）：本地进度段"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H14-1920x1080-125-night.png",
+      "sha256_from_list": "5b46b3544db28710c3e764d028aa1ab1c8398be8a642ca6b4bf8bb524406ffd7（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。内容与 1920@125 day 一致（夜间地图）。仍在：同 1920@125 day。",
+      "batch7_items": {
+        "A3": "resolved（形式差异同上）",
+        "A4": "resolved",
+        "B1": "resolved",
+        "A5": "仍在（实现者称需设计决定）：本地进度段"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H14-1920x1080-150-night.png",
+      "sha256_from_list": "d19274ad7a142d93164a9e0cf4a14ca7a70f3035993be9d60cd85ac85e22cb5e（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。内容与 1920@150 day 一致（夜间地图）。仍在：同 1920@150 day。",
+      "batch7_items": {
+        "A3": "resolved（形式差异同上）",
+        "A4": "resolved",
+        "B1": "resolved",
+        "A5": "仍在（实现者称需设计决定）：本地进度段"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

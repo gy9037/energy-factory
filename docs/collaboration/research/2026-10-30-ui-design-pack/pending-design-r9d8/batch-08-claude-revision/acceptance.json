@@ -1,0 +1,30 @@
+{
+  "accepted": true,
+  "accepted_at": "2026-11-08T14:37:40Z",
+  "version": "R9d8-b08-20261108-v1",
+  "role": "R9d8 batch-08 continuation design executor (new Claude session; continues batch-07 session c27b5afc work, not a --resume). Not product implementer, reviewer or coordinator.",
+  "session": "see launch.json session_requested (0828ed89-81ba-410c-9abf-18db470cd4c7); model name not self-reported",
+  "files_read": [
+    {"path": "R/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-07-claude-revision/report.md", "sha256": "5027bc044b3c061911690114918b49b13b45fbdbeaaabb941006cd38b68d2d95"},
+    {"path": "R/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-07-claude-revision/CHANGES.md", "sha256": "9e4e8723e84312a988315297d31e18e35bb13e562c6fe0ad3f100c721ead66c6"},
+    {"path": "R/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-07-claude-revision/done.json", "sha256": "ede5f98300b2830522b99eb6286d22209d0c12604da859997b2242d01bc2def9"},
+    {"path": "R/research/2026-11-08-r9d8-batch07-independent-review/summary.md", "sha256": "2a94619b6c7351f98dcd4c8c91c5a876c1ff52a27d45e50f465aed0c84897752"},
+    {"path": "R/research/2026-11-08-r9d8-batch07-independent-review/review.json", "sha256": "e6657a578f474792afb947ccd2ab75fe8cfbe820e7c9891478010abec780c8e2", "note": "new_issues R9d8-B07-R01..R06 read in full; other sections skimmed by key"},
+    {"path": "R/decisions/2026-11-08-r9g14-followups-offscreen-render.md", "sha256": "476f68a9bc03bc960ddc044bb9701e2b9cde63347e0357d3105b77bc12f7b16e", "sections": "§6, §7 (also headings of §1-§5)"},
+    {"path": "D/pending-design-r9d8/sources/R9d4.md", "sha256": "d9d72c51f7df7b91185d430b121e9836ac4dcec004002a9135cb5b20461c2fa9", "lines": "1-56, 95-130"},
+    {"path": "D/pending-design-r9d8/sources/R9d3.md", "sha256": "99dfb0e64fd51edffdcb3e47af94f67a680671e4aef6f8e179bcecb5fef267c2", "lines": "44-67 (+grep hits for spacing)"},
+    {"path": "D/pending-design-r9d8/sources/R9d.md", "sha256": "95333140bd5b5f9415c65003ff1b76e2de4a922be3a5b5574b0af8632eebaeb6", "lines": "44-57"},
+    {"path": "B7 design sources scene.js / scene.css / render.mjs / prepare.py / pslog.sh", "sha256": {"scene.js": "56a5be3a6ceefb5f2cf5507b45934071cfeeeca9ac1eccf2af05fe8927e901b6", "scene.css": "025b21404419b8326eb99bf4dc6024c482d2229f6d26e7f41de34601054d347a", "render.mjs": "6035629aa9b486aff70fd9a2f2014717979e0f2a4339d972fb6e4958fb5fa6ac", "prepare.py": "20e620440e7a390474d90644fdc99b0c17e1d340b45b6f2a148eda310a380168", "pslog.sh": "bbb9b749b75c140e58e64a9f8a5eed2126667ed2fcd46c957ed362f5c8f06092"}}
+  ],
+  "accepted_scope": [
+    "Copy B7 design sources into O and record every difference in O/CHANGES.md",
+    "Decision §7(b) items 1-8: keep DEV current scheme (FILTERSCROLL carried over as comparison evidence with source+hash); accept B7 arrow-slot rule and document deviation from R9d3.md:66 '18px'; repair label/rest -> R9d4.md:120 body role; income '0.00' -> R9d4.md:124 key amount role (UI100 column); keep whole-line rule and correct the 'same as B6' wording (1280@125 loses 剩余寿命 row); choose and justify B4 group spacing; render main-interface path card at UI125/150 (1280 x 125/150 x day/night); keep 1920 DEV type scale (R9d4.md:128) as an open limitation",
+    "V7 low issues R02 (blockParent), R03 (console file: URL noise), R04 (cardrow nowrap), R05 (coverage limits of frame reachability / occlusion sample)",
+    "Run: selftest -> default 3 -> --all -> new path-card 4; Read every final PNG; manifest, report, done.json"
+  ],
+  "out_of_scope_kept": [
+    "No COVER125/150 expansion, no font fallback change (PingFangSC-Regular 400, font-synthesis:none), no economy/amount/copy semantic change, no tracing from product screenshots",
+    "Not resolving or claiming resolution of the 32 geometry FAIL items; candidate status review-candidate only, not self-approved",
+    "Writes only inside O (including temporary scripts); no visible browser, Godot, GUI, network, npm install, git, or killing processes"
+  ]
+}

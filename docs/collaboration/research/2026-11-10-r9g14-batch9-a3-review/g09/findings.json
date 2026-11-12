@@ -1,0 +1,34 @@
+{
+  "group": "g09",
+  "pages": ["ZH-G1BADGE-SELECTED-R0", "ZH-T06-short"],
+  "items": [
+    {"id": "X1", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗"},
+    {"id": "X2", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗"},
+    {"id": "X3", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗"},
+    {"id": "X4", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗"},
+    {"id": "X5", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗"},
+    {"id": "X6", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗"},
+    {"id": "R1", "verdict": "not-in-group", "paths": [], "reason": "本组无 FLOW-CANCEL-REPAIR"},
+    {"id": "R2", "verdict": "not-in-group", "paths": [], "reason": "本组无 FIRSTRUN-tutorial"},
+    {"id": "B2b", "verdict": "not-in-group", "paths": [], "reason": "本组无 12SLOT-locate / 12SLOT-tutorial"},
+    {
+      "id": "整行规则",
+      "verdict": "resolved",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-night.png"
+      ],
+      "reason": "不回退：右栏详情滚动区首屏末行“供电路径”标题完整，其下无半行文字/芯片；day 与第八批 before 目视无可辨差异。ZH-T06-short 无整行滚动区（not-applicable）。仅限本组 1280@100 两张，不代表其他页"
+    }
+  ],
+  "prev_known": [
+    {"issue": "C2-R9g14B8-G18-01 “供电路径”卡只露标题与上半边框（ZH-G1BADGE 1280@100 day/night）", "verdict": "not-resolved", "note": "仍在；已列需设计决定（D8 §6 第 2 条 / D9 §6），minor，不判为本批未修"},
+    {"issue": "C2-R9g14B7-G22-01 右栏“供电路径”芯片行半行（第八批已记已不在）", "verdict": "resolved", "note": "本批仍不在"},
+    {"issue": "ZH-G1BADGE 超温警示框下约 40 px 空白（既有）", "verdict": "not-resolved", "note": "仍在，非本批范围"},
+    {"issue": "ZH-G1BADGE 警示框“损/失”汉字间断行", "verdict": "not-counted", "note": "§12 汉字间断行不计"},
+    {"issue": "C2-R9g14B7-G22-02 ZH-T06 底栏状态消息字号偏大、下沿贴/压消息框底边（6 张）", "verdict": "not-resolved", "note": "6 张全部仍在；非本批范围"},
+    {"issue": "ZH-T06 弹窗下背景卡被部分盖住（模态遮罩下底层）", "verdict": "not-counted", "note": "既有模态底层，第八批复验未计为问题"},
+    {"issue": "ZH-T06 1280@125/150 底栏左侧不显示主题文字", "verdict": "not-resolved", "note": "仍在；第八批复验记为既有现象、交统筹判断是否为设计要求"}
+  ],
+  "new_issues": []
+}

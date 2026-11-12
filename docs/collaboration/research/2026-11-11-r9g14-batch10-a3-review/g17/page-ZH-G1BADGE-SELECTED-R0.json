@@ -1,0 +1,42 @@
+{
+  "page": "ZH-G1BADGE-SELECTED-R0",
+  "design": "无设计图（todo.json design_dir 为 null），无法判 PASS",
+  "rows": [
+    {
+      "window": "1280x720",
+      "scale": 100,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png",
+      "sha256_from_list": "0cc67bc96b87b80ce65399f4150d1255791cf094b7a9be3d1b8d305d8c1b6d95（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，无法判 PASS。与 before（已读）比，唯一可辨差异在右栏滚动区底端：“供电路径”卡的可见下沿由约 y578 收到约 y572（紧贴标题墨迹下沿），标题“供电路径”四字完整、卡上边框与左右竖边上段可见，下方无下边框、无空卡底条，节点排整块不显示；裁切线以下（约 572–590）为面板底色。其余区域（顶栏、左导航、地图与“风机底座 · 1×1”“+2”标签、底座占地卡、设备参数“24 电量/秒”“150 热量”“0 秒”、超温警示框三行、状态行“热损坏 / 超温 / 本设备已暂停”、“热修…（[金币] 120 · 10 秒）”、移动/恢复发电/升级、新手教程条、底栏）目视与 before 无可辨差异。仍在：供电路径卡只显示卡头（标题+上边框），节点不显示（C2-R9g14B8-G18-01）——按 B1 规则卡头完整可见属允许状态，见 batch10_items。已不在：C2-R9g14B7-G22-01 半行芯片。仍在：超温警示框下方约 40 px 空白（既有）。警示框“损/失”汉字间断行（§12 不计）。",
+      "batch10_items": [
+        {"item": "B1 卡片", "verdict": "resolved", "note": "供电路径卡头（上边框+上内边距+标题行）完整可见，卡底开口，无假下边框或空卡底条；无可见箭头（节点排整排隐藏）。可见底较 before 收紧约 6 px 至标题墨迹下沿。"},
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏滚动区首屏末项为完整标题行，无半行文字；滚动条可见。到底位置本图未覆盖。"},
+        {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四条断行问题；无文字消失、截断或布局跳动。"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720",
+      "scale": 100,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-night.png",
+      "sha256_from_list": "a434ad411134b6b93e03321e66fd348d6fedf583de20a1e8f11e6590cdc9434e（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，无法判 PASS。与本组 day 图同构：右栏“供电路径”卡可见下沿约 y572（标题墨迹下沿），标题完整、卡底开口、无假下边框，节点排不显示；推断与 day 相同为本批 B1 收紧（未读 night before）。风机黄色选框、“风机底座 · 1×1”“+2”、设备参数、警示框三行、状态行、热修按钮、底栏“主题：夜晚 · 启动参数”完整。仍在：供电路径卡只显示卡头（C2-R9g14B8-G18-01，按 B1 属允许状态）。已不在：C2-R9g14B7-G22-01 半行芯片。仍在：警示框下约 40 px 空白（既有）。",
+      "batch10_items": [
+        {"item": "B1 卡片", "verdict": "resolved", "note": "同 day：卡头完整、卡底开口、无假下边框、无孤立箭头。"},
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "首屏末项为完整标题行，无半行。"},
+        {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四条断行问题；无文字消失或截断。"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

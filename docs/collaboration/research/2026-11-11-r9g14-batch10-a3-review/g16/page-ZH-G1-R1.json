@@ -1,0 +1,54 @@
+{
+  "page": "ZH-G1-R1",
+  "design_read": [],
+  "design_note": "无设计图（design_dir 为 null）",
+  "candidate_read": [],
+  "before_read_files": [],
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s5-zh/screens/ZH-G1-R1-1280x720-100-day.png",
+      "sha256_from_list": "4eed36bec0fc9ba08ac0d951654db56b1fe5a7340ee913f94304964f0331c423（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，无法判 PASS。右栏“风力发电机”详情：底座占地、设备参数（24 电量/秒、0 热量、600 秒）、警示框、供电路径两排 6 节点及箭头均完整。警示框文字“…热量超 / 过 100 后，每秒额外损失 10 秒寿命；寿命耗尽会 / 发生热损坏，热修更贵，修后暂停。”与上一轮一致，汉字间断行按 §12 不计，“100 后”“10 秒”未拆。仍在：警示框文字下方约 2 行高空白（约 y400–432，C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE）。右栏滚动区首屏末行（供电路径卡、底部按钮行）无半行。新手教程入门条、底栏完整。before 未读；hash 变化来源未本人确认（推断：地图动画帧）；未见文字消失、截断、布局跳动。",
+      "batch10_items": [
+        {"item": "B1", "verdict": "not-applicable", "note": "供电路径卡完整，未被裁切"},
+        {"item": "整行规则", "verdict": "resolved", "note": "无半行"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s5-zh/screens/ZH-G1-R1-1280x720-150-night.png",
+      "sha256_from_list": "7905100f1dea9b3e877afee011eb8fce3a05dac665645bddc094c298eb261d1a（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，无法判 PASS。仍在：警示框三行“无相邻散热：超温加速寿命损失 / 超温耗尽寿命将发生热损坏。/ 查看风险详情”，末行距框下沿很近（约 2–3 px，既有，非本批引起）。右栏滚动区首屏末行（供电路径第二排节点、底部按钮）完整，无半行。顶栏、入门条、底栏完整。before 未读；目视与同组 ZH-G1-R0 1280@150 night 布局一致，未见文字消失、截断、布局跳动（推断 hash 差异来自地图动画）。",
+      "batch10_items": [
+        {"item": "B1", "verdict": "not-applicable", "note": "供电路径卡完整"},
+        {"item": "整行规则", "verdict": "resolved", "note": "无半行"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s5-zh/screens/ZH-G1-R1-1920x1080-100-night.png",
+      "sha256_from_list": "02a09cb2e8bc9f721c48a46941d2351b36069c8050a381600d632f7d3522c966（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。与 1920 day 同构（夜间配色，选中风机黄色框高亮）；“热量超过 100 / 后”（数字后接非单位汉字）与“热 / 修”按 §12 不计。仍在：警示框文字下方约 2 行高空白（约 y415–450，C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE）。供电路径六节点、底部按钮、入门条、状态栏完整，无半行。before 未读；未见文字消失、截断、布局跳动。",
+      "batch10_items": [
+        {"item": "B1", "verdict": "not-applicable", "note": "供电路径卡完整"},
+        {"item": "整行规则", "verdict": "resolved", "note": "无半行"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

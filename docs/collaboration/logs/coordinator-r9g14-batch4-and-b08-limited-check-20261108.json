@@ -1,0 +1,46 @@
+{
+ "at": "2026-11-08T23:37+0800",
+ "by": "OpenCode coordinator (claude-opus-5-5), limited engineering check, not visual acceptance",
+ "batch4": {
+  "session": "0e322469-a75b-40a0-9dd2-903b530a26f7",
+  "model_in_stream": "claude-opus-5-5",
+  "cost_usd": 11.84,
+  "exit": 0,
+  "commit": "57d43e6291624c0862fced9f66f108b4b435a73e",
+  "parent": "6e997d4601a3b5f594d0f4f91b723d253e8cf710",
+  "branch": "feature/ui-r9g14-batch4",
+  "files": 7,
+  "suite": "suite-r3r9g14b4",
+  "final_integrity_sha256": "2d49a42239829cadccc78b1709116a9b62ebd2ed80af6429b7d8008429e8c26d",
+  "pass": true,
+  "source_unchanged": true,
+  "jobs": 28,
+  "checks": 70545,
+  "failures": 0,
+  "screenshots": 132,
+  "missing": 0,
+  "hash_mismatch": 0,
+  "writes_outside_scope": [],
+  "worktree_dirty_src_tests_content": 0,
+  "process_notes": "executor stopped its own background tasks via TaskStop (one stuck headless Godot probe script it had started, one sleep loop); self-reported in report.md §7; no other processes touched; 0 Godot/claude processes remain",
+  "review_attention": [
+   "MoneyLabel body mode now draws with SystemFont (PingFang SC/YaHei/Noto) — Windows/Linux not run (Windows gate stays)",
+   "help body HORIZONTAL_ALIGNMENT_FILL justification side effects",
+   "coin outline ring + shadow 0.55"
+  ]
+ },
+ "batch08_design": {
+  "session": "0828ed89-81ba-410c-9abf-18db470cd4c7",
+  "model_in_stream": "claude-opus-5-5",
+  "cost_usd": 3.97,
+  "exit": 0,
+  "final_pages": 26,
+  "hash_ok": 26,
+  "read_in_stream": 26,
+  "carried_pages": 6,
+  "b07_sources_unchanged": true,
+  "writes_outside_O": "none in stream; /tmp/dbg-b07.mjs is batch-07 leftover",
+  "node_runs": 5,
+  "selftest": "13/13; r02 sensitivity expected FAIL observed"
+ }
+}

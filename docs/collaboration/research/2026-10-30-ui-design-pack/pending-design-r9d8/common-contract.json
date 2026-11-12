@@ -1,0 +1,89 @@
+{
+  "version": "R9d8-contracts-20261105-v1",
+  "status": "review",
+  "priority": [
+    "用户已批准限定决定",
+    "R9d4明确覆盖项",
+    "R9d3/R9d2/R9d各作用域",
+    "R3-income1未覆盖部分"
+  ],
+  "fonts": {
+    "fallback": "current legal Regular; no replacement/no synthetic bold",
+    "requestedWeights": [
+      400,
+      600
+    ],
+    "releaseP2": "600 remains open under 11-03 decision; R9g7/g8 experiments are not product fallback regressions",
+    "noSizeReduction": true
+  },
+  "colors": {
+    "surface.card": [
+      "#1A2A32",
+      "#13222A"
+    ],
+    "surface.income": [
+      "#223C38",
+      "#172B30"
+    ],
+    "surface.guide": [
+      "#22383E",
+      "#152630"
+    ],
+    "button.primary": [
+      "#EDBA70",
+      "#D59A4B"
+    ],
+    "button.disabled": {
+      "fill": "#665139",
+      "border": "#81704F",
+      "text": "#C4B28E"
+    }
+  },
+  "geometryTokens": {
+    "cardRadius": 9,
+    "incomeRadius": 7,
+    "buttonRadius": 6,
+    "wholeAsideRadius": 0,
+    "cardBorder": 1,
+    "noWholeAsideRoundedFrame": true
+  },
+  "dayNight": "UI geometry/tokens stay the same; use actual night art for night. Never darken a day screenshot or multiply UI scale into map scale.",
+  "tutorial": {
+    "height": 116,
+    "conditional": "Only when real consumer is active; page ID or demo-8 alone does not prove consumer on/off.",
+    "title": "新手教程",
+    "body": "先建造风力发电机，再补齐供电路径。",
+    "note": "打开入门教程，了解建造与供电步骤。",
+    "buttons": [
+      "跳过",
+      "查看入门教程"
+    ],
+    "noGuide": "No fake 1/5 or automatic steps. Skip is not completion.",
+    "source": "R9d3 §2; R9d4 §1.3 high layout"
+  },
+  "map": "Initial logical block and all G1 visible-frame envelope: margins >=8 logical px; terrain T covers V.grow(2). Entire shared basis moves; no separate art stretch or pure-color filler. D7 75%, except approved measured combinations only.",
+  "openDecisions": [
+    "COVER125/150 remains needs-user; no new global guard",
+    "final terrain/G1 user visual approval false",
+    "font/amount scope unchanged",
+    "natural bankrupt branch evidence belongs to sole product executor"
+  ],
+  "independentReviewChecklist": [
+    "Check parent file/hash/dimensions and condition equality",
+    "Read precisely overridden regions and unchanged-region boundaries",
+    "Reject copied data/state from parent A-01/A-05",
+    "Check geometry arithmetic and font ink, not only component boxes",
+    "Require same-condition full-page composition or explicitly accepted precise contract before A3 whole-page scoring",
+    "Preserve every old A3 result and its image identity"
+  ],
+  "iconSources": {
+    "icon-coins": {
+      "path": "research/2026-10-30-ui-design-pack/assets/UI组件/AS-28b01b9c0bcf-efui-icon-coins.svg",
+      "sha256": "e94257ee9fb381610eccd5678d41fbb9c1cb2ada658b7b754c222961b937a446"
+    },
+    "icon-rp": {
+      "path": "research/2026-10-30-ui-design-pack/assets/UI组件/AS-4023fe1cf9db-efui-icon-rp.svg",
+      "sha256": "bb39307bc3f56d2706c9eff6e06af9ab513ba89e44c80f15ffe1dc51c920dfd7"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "page": "FIRSTRUN-tutorial",
+  "design": "无设计图（todo.json design_dir 为 null）",
+  "batch8_items_for_page": ["W1/W2 断行（§12.2 四条）"],
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/firstrun-shot/screens/firstrun-1280x720-tutorial.png",
+      "sha256_from_list": "8ee2cb57c3dbe2ca4004d96c0130760c494d3e6883b36331a7b3452237623e69（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，只能记 PARTIAL。第七批该位置无复验记录。与第七批同位置图对照（已读 before_path）：唯一可见变化是“教程”浮窗水平位置——第七批浮窗约 x 212–1068，右缘压住右栏“收入与供电”约 120 px（标题、收入卡、供电路径左两列被盖）；第八批浮窗约 x 78–937，位于左侧导航栏与右栏之间，右栏“收入与供电”整栏露出、未被遮挡。这与 D8 report §2 B2b 所述“1280@100 改为在导航栏与右栏之间居中”一致（本页不是 12SLOT-locate，但为同一浮窗组件）。浮窗内部：引导状态 4 行、说明行、TUT-01–TUT-08 八行及每行“复看 / 从这里开始 / 跳过此步”按钮、底部“跳过全部引导 / 关闭”均完整，无被切行，TUT-08 与底部按钮之间约 3.5 行空白（第七批同样存在）。仍在（既有，与第七批相同）：说明行“引导只给建议，不锁建造；复看只读，不会重置进度、不改变引导，也不改动游戏。”左缘比上方各行（x≈125）向左突出到 x≈88，与其余文字左缘不齐。新观察：浮窗左移后盖住了地图标题区，“F01 平原试验站”标题被浮窗上边框压住，只在浮窗顶边上方露出约 2–3 px 的字形残边（第七批该标题完整可见于浮窗左侧）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "可见文字均为单行，无 §12.2 四条问题"},
+        {"item": "B2b（浮窗位置，同组件的 FIRSTRUN 变体；非 12SLOT-locate）", "verdict": "resolved", "note": "旁证：1280@100 浮窗不再压右栏；不计入本组 B2b 判定（本组无 12SLOT-locate/12SLOT-tutorial 图）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [
+        {
+          "id": "C2-R9g14B8-FIRSTRUN-TUT-TITLE-SLIVER",
+          "desc": "教程浮窗左移后压住地图标题“F01 平原试验站”，标题只在浮窗顶边上方露出约 2–3 px 字形残边（半露文字）",
+          "severity": "minor",
+          "caused_by_batch8": "确认（与第七批同位置图对照，浮窗位置由本批 B2b 改动改变；第七批标题完整可见）"
+        }
+      ],
+      "before_read": "已读 /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/firstrun-shot/screens/firstrun-1280x720-tutorial.png（用于判断浮窗位置变化）",
+      "viewed": "viewed"
+    }
+  ]
+}

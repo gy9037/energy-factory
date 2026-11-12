@@ -1,0 +1,69 @@
+{
+ "group": "g18",
+ "suite": "suite-r3r9g14b8-r2（HEAD 62537c90，用户未批准 SHA）",
+ "scope": "16 张：ZH-G1-R2 ×4、ZH-G1-R3 ×4、ZH-G1BADGE-SELECTED-R0 ×2、ZH-T06-short ×6；四页均无设计图",
+ "items": [
+  {
+   "item": "W1",
+   "verdict": "resolved",
+   "paths": [
+    "…/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R2-1920x1080-100-day.png",
+    "…/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png"
+   ],
+   "reason": "本组可见正文（右栏警示框、弹窗正文、教程条、底栏）只出现汉字间断行（“超/过”“会/发”“热/修”“损/失”），§12 允许；“100 热量”“10 秒寿命”“24 电量/秒”“1.0.1”及备份目录名均未拆；无行首禁则标点或“×”“→”。"
+  },
+  {
+   "item": "W2",
+   "verdict": "resolved",
+   "paths": [
+    "…/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R2-1280x720-100-day.png",
+    "…/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R3-1920x1080-100-day.png"
+   ],
+   "reason": "A-02 同源风险说明新文案“热量超过 100 后”在 ZH-G1-R2/R3 的 1280@100、1920@100 警示框中非段末行行尾均无 ≥2 字空白（1920 行1 末“100”贴右边）。本组无 SET/STATE-BANKRUPT/REG/草稿说明。"
+  },
+  {
+   "item": "W3",
+   "verdict": "not-in-group",
+   "paths": [],
+   "reason": "本组无帮助页。"
+  },
+  {
+   "item": "B2",
+   "verdict": "resolved",
+   "paths": [
+    "…/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png",
+    "…/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-night.png"
+   ],
+   "reason": "右栏详情首屏末端为完整的“供电路径”标题行，节点芯片行整块隐藏，第七批的半行芯片已不在。卡片只露上半边框，为实现者已列需设计决定（D8 §6 第 2 条），记 minor（C2-R9g14B8-G18-01），不判为本批未修。"
+  },
+  {
+   "item": "B2b",
+   "verdict": "not-in-group",
+   "paths": [],
+   "reason": "本组无 12SLOT-locate / 12SLOT-tutorial。"
+  }
+ ],
+ "batch7_known": [
+  {"id": "C2-R9g14B7-G22-01", "desc": "ZH-G1BADGE-SELECTED-R0 1280@100 day/night 右栏“供电路径”芯片行首屏半行", "verdict": "resolved", "evidence": "两张图均为标题整行 + 芯片整块隐藏，无半行（留有卡片上边框，见 C2-R9g14B8-G18-01）"},
+  {"id": "C2-R9g14B7-G22-02", "desc": "ZH-T06-short 状态栏消息字号偏大、下沿贴/压消息框底边（6 张）", "verdict": "not-resolved", "evidence": "6 张均仍在；不在本批范围"},
+  {"id": "ZH-G1-R2/R3 1920@100 day “热/修”拆分（第七批 diff 记为既有）", "verdict": "not-counted-under-§12", "evidence": "汉字间断行，§12 允许"},
+  {"id": "ZH-G1BADGE-SELECTED-R0 超温警示框下约 40 px 空白（第七批 diff 记，非第七批引入）", "verdict": "not-resolved", "evidence": "仍在，不在本批范围；ZH-G1-R2/R3 警示框下同样有约 40 px 空白"}
+ ],
+ "new_issues": [
+  {
+   "id": "C2-R9g14B8-G18-01",
+   "page": "ZH-G1BADGE-SELECTED-R0",
+   "variants": ["1280x720@100 day", "1280x720@100 night"],
+   "desc": "右栏详情滚动区首屏末端“供电路径”卡只露标题与上半边框（左右竖边、上圆角），下边框与节点卡整块隐藏，卡片看起来被截断；滚动区下方到“热修…”按钮之间无文字残片",
+   "design_basis": "无设计图；依据 A3 第 1 节第 4 条（裁切）",
+   "severity": "minor",
+   "note": "实现者已列需设计决定（D8 report §6 第 2 条），不判为本批未修",
+   "caused_by_batch8": "是（确认：本批 B2 整行规则把芯片行整块隐藏的结果）"
+  }
+ ],
+ "other_observations": [
+  "ZH-T06-short 1280@125、1280@150 底栏左侧不显示“主题：…”文字（1280@100、1920 三种显示）；已读第七批 1280@125 同位置图，第七批也不显示，非本批回退，第七批复验未记。不列为本批新差异，交统筹判断是否需另记。",
+  "ZH-T06-short 六张与第七批的可见差别为备份目录名时间戳（1280@125 已核实；其余推断）。"
+ ],
+ "independence": "本组执行者未参与 R9g14 实现、此前任何复验、R9d8 设计/审查或字体锁定；未调用 Bash；sha256 未由本人重算。"
+}

@@ -1,0 +1,58 @@
+{
+  "group": "g10",
+  "pages": ["STATE-READONLY", "A-07", "BUILD-HOVER", "BUILD-INVALID", "FLOW-ACTIVATE"],
+  "images": 18,
+  "a_items": {
+    "A1": {"status": "not-in-group", "reason": "本组无帮助页"},
+    "A2": {"status": "not-in-group", "reason": "本组无帮助页"},
+    "A3": {"status": "not-in-group", "reason": "本组无帮助页"},
+    "A4": {"status": "not-in-group", "reason": "本组无帮助页"},
+    "A5": {"status": "not-in-group", "reason": "本组无帮助页"},
+    "B1": {
+      "status": "partial",
+      "scope_note": "本组各页无指定 B1 项；只评通用断行保护在本组可见文本上的连带效果。",
+      "evidence": [
+        {"path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/FLOW-ACTIVATE-1280x720-125-day.png", "verdict": "resolved", "reason": "背景 REG-LOCKED 地形卡“11/0”拆数字已消除（对照第六批同位置）；1280@125 night 相同"},
+        {"path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/FLOW-ACTIVATE-1920x1080-100-day.png", "verdict": "partial", "reason": "背景地形卡孤立“。”已消除，但末行变为单字“们。”（孤字末行）；1920@100 night 相同"},
+        {"path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/FLOW-ACTIVATE-1920x1080-150-day.png", "verdict": "resolved（可见部分）", "reason": "地形卡 110 同行、末行非孤字；“启用之后”末行被截在视口外无法判断"},
+        {"path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/BUILD-INVALID-1920x1080-125-day.png", "verdict": "regressed（部分）", "reason": "散热警告框“100 / 热量”“热 / 损坏”两处拆分已消除，但新断点出现“发 / 生”拆词和首行“超过”后约 2–3 字行尾空白（4 张 BUILD-INVALID 图相同；对照第六批 125 day）"},
+        {"path": "STATE-READONLY / A-07 / BUILD-HOVER 共 8 张", "verdict": "no-visible-change", "reason": "对照第六批同位置（各页 1–2 张）目视无可分辨变化，无拆词/行首标点"}
+      ]
+    },
+    "B2": {"status": "not-in-group", "reason": "本组无 12SLOT-draft/LAY-04/12SLOT-help/FLOW-CANCEL-REPAIR；本组可见滚动区（BUILD-INVALID 左栏建造列表）不在整行规则接入范围，其 150% 末卡被截半为既有页面级差异"},
+    "B3": {"status": "not-in-group", "reason": "本组无 LAY-01；BUILD-HOVER/BUILD-INVALID 悬浮标签末字均为中文（运行中/已占用），不触发 +2px 规则，未见贴边"},
+    "C1": {"status": "observation-only", "reason": "非本组指定项。STATE-READONLY/A-07/BUILD-HOVER 经营概况数值在 100% 与 150% 目视字重相近，偏粗；无法凭目视确认是 Medium，不强判"}
+  },
+  "batch6_issues": {
+    "count": 0,
+    "note": "本组 18 行 batch6_issues 全为空，无需逐条处理。"
+  },
+  "old_ids_seen": [
+    {"id": "C2-R9g14S-STATUSBAR-THEME-MISSING-125-150", "page": "FLOW-ACTIVATE", "status": "1280@125 day/night 仍在；1920@150 day/night 已不在（状态栏可见“主题”段）"},
+    {"id": "C2-R9g14-REG-LOCKED-1920-ORPHAN-PERIOD", "page": "FLOW-ACTIVATE", "status": "孤立句号形态已不在；1920@100 day/night 末行为单字“们。”，孤字末行仍在（改变形态）"},
+    {"id": "C2-R9g14S-REG-LOCKED-AFTER-ORPHAN-PERIOD", "page": "FLOW-ACTIVATE", "status": "1920@150 day/night 该行末尾不可见，无法判断（未直接看到）"}
+  ],
+  "new_diffs": [
+    {
+      "id": "C2-R9g14B7-G10-01",
+      "page": "BUILD-INVALID",
+      "variants": ["1920x1080@125 day", "1920x1080@150 day", "1920x1080@125 night", "1920x1080@150 night"],
+      "phenomenon": "右栏散热警告框正文“寿命耗尽会发 / 生热损坏”在“发生”中间换行（拆词）",
+      "design_basis": "设计 mockup-1920-100-day.png 无此警告框（框本身属既有页面级差异）；依 A3 第 1 节第 4 条与本批 B1 “无拆词”要求判定",
+      "severity": "minor",
+      "caused_by_batch7": "确认（第六批同位置断点为“发生热 / 损坏”，本批将“100 热量”连成不可断单元后断点后移）"
+    },
+    {
+      "id": "C2-R9g14B7-G10-02",
+      "page": "BUILD-INVALID",
+      "variants": ["1920x1080@125 day", "1920x1080@150 day", "1920x1080@125 night", "1920x1080@150 night"],
+      "phenomenon": "同一警告框首行“…只升不降。超过”后行尾留约 2–3 字宽空白（“100 热量后”整体下移）",
+      "design_basis": "同上；依本批 B1“不得因连接保护造成新的大段行尾空白”",
+      "severity": "minor",
+      "caused_by_batch7": "确认（第六批首行为“…超过 100”，行尾无明显空白）；空白宽度为目测估计"
+    }
+  ],
+  "observations_not_filed": [
+    "BUILD-HOVER 1920@150 night 与 BUILD-INVALID 150% 的地图悬浮标签、散热警告框字号未随 UI 缩放放大（推断既有，未读对应 before，不列为新差异）"
+  ]
+}

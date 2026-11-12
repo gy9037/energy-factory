@@ -1,0 +1,25 @@
+{
+  "group": "g17",
+  "items": [
+    {"id": "A1", "verdict": "not-in-group", "paths": [], "reason": "本组无差额表页面。"},
+    {"id": "B1", "verdict": "resolved", "paths": [
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png",
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-night.png"
+    ], "reason": "右栏“供电路径”卡卡头（上边框+标题行）完整可见，可见下沿较第九批 before 收紧约 6 px 至标题墨迹下沿（约 y572），卡底开口，无假下边框/空卡底条，无孤立箭头。仅本组 1280@100 两张可见；FLOW-CANCEL-REPAIR 等重点页不在本组。"},
+    {"id": "C1", "verdict": "not-in-group", "paths": [], "reason": "本组无教程浮窗 1280@125/150 页面。"},
+    {"id": "D2", "verdict": "not-in-group", "paths": [], "reason": "本组无 H02 帮助页。"},
+    {"id": "整行规则", "verdict": "resolved", "paths": [
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png"
+    ], "reason": "G1BADGE 右栏首屏末项为完整标题行，无半行；ZH-T06-short 弹窗无滚动区，不适用。到底位置本组未覆盖。"}
+  ],
+  "prev_known": [
+    {"id": "C2-R9g14B8-G18-01", "pages": "ZH-G1BADGE-SELECTED-R0 1280@100 day/night", "verdict": "not-counted", "reason": "供电路径卡仍只显示卡头、节点不显示，但卡头完整、卡底开口，属 B1 规则（用户第 16 节 b）允许状态；原问题（露上边框残段）按 B1 口径不再计。可见下沿收紧至标题墨迹下沿。"},
+    {"id": "C2-R9g14B7-G22-01", "pages": "ZH-G1BADGE-SELECTED-R0", "verdict": "resolved", "reason": "半行芯片仍不在。"},
+    {"id": "G1BADGE 警示框下约 40 px 空白（既有）", "pages": "ZH-G1BADGE-SELECTED-R0", "verdict": "not-resolved", "reason": "仍在，既有，非本批范围。"},
+    {"id": "C2-R9g14B7-G22-02", "pages": "ZH-T06-short 6 张", "verdict": "not-resolved", "reason": "底栏状态消息字号偏大、下沿贴/压消息框底边，仍在；非本批范围。"},
+    {"id": "T06 背景卡被弹窗盖住（既有）", "pages": "ZH-T06-short 1280@100", "verdict": "not-counted", "reason": "模态遮罩下底层，既有，仍在。"},
+    {"id": "T06 正文后约 1 行空白（既有）", "pages": "ZH-T06-short", "verdict": "not-resolved", "reason": "仍在，既有。"},
+    {"id": "T06 1280@125/150 底栏左侧不显示主题文字（既有）", "pages": "ZH-T06-short 1280@125/150", "verdict": "not-resolved", "reason": "仍在，既有，交统筹判断。"}
+  ],
+  "new_issues": []
+}

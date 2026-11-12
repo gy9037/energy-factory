@@ -1,0 +1,279 @@
+{
+  "revision": "EN-remaining1",
+  "pages": [
+    {
+      "id": "B-01",
+      "title": "Layout B · Map and bottom command bar",
+      "priority": "P1",
+      "classification": "Direction proposal",
+      "review": "pending",
+      "coverage": "covered-design",
+      "implementation": "not integrated / not verified",
+      "goal": "An immersive map with a floating, three-card local overview and a two-row bottom command bar. The four primary commands stay in one row, with status text above.",
+      "boundary": "Keep the map, income semantics and real data sources shared with Layout A. This is the only B direction page; it does not specify every B state.",
+      "data": "Eight-device example at the start of operation. Current income is unknown (—); the empty recorded-income window totals 0.00. This is not a new empty save or measured runtime.",
+      "actions": "Build / Regions / Operations / Research in the bottom bar; View operations / Expand land in the floating overview. Return and focus behavior must match the corresponding A components.",
+      "layout": "Only 1280×720, 100%, day exists in the Chinese B-01 manifest. No extra 1920 or night counterpart is claimed.",
+      "limits": "The B layout and layout-switch entry remain proposals; this design does not enable them in the product.",
+      "variants": [
+        {
+          "id": "B-01--1280-100-day",
+          "width": 1280,
+          "height": 720,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/B-01/mockup.png"
+        }
+      ],
+      "source": "Chinese R3-income1 / B-01",
+      "actual": null
+    },
+    {
+      "id": "CONTROL-LOCKED",
+      "title": "Control center · Unlock requirements",
+      "priority": "P0",
+      "classification": "Proposal",
+      "review": "pending",
+      "coverage": "covered-design",
+      "implementation": "not integrated / not verified",
+      "goal": "Explain why the multi-region control center is unavailable, using two progress rows and a next-step action. A companion card explains what becomes available.",
+      "boundary": "Activate at least two regions and complete a full power path in each before this center opens. Do not create an additional research or purchase requirement.",
+      "data": "Synthetic progress: 1/2 activated regions and 1/2 regions with complete power paths. This is an illustrative state, not observed product data.",
+      "actions": "View Riverbend requirements opens the relevant region requirements; Back to map (Esc) returns without buying or activating anything.",
+      "layout": "Two-column explanatory cards reflow long English paragraphs. Keep progress fractions and the next-step action visible; allow vertical content scrolling.",
+      "limits": "Unlock evaluation and navigation targets require an implementation contract. Do not treat this proposal as an implemented unlock.",
+      "variants": [
+        {
+          "id": "CONTROL-LOCKED--1280-100-day",
+          "width": 1280,
+          "height": 720,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/CONTROL-LOCKED/mockup.png"
+        },
+        {
+          "id": "CONTROL-LOCKED--1920-100-day",
+          "width": 1920,
+          "height": 1080,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/CONTROL-LOCKED/mockup-1920-100-day.png"
+        }
+      ],
+      "source": "Chinese R3-income1 / CONTROL-LOCKED",
+      "actual": null
+    },
+    {
+      "id": "REG-ALERT",
+      "title": "Multi-region control center · Income and risks",
+      "priority": "P1",
+      "classification": "Proposal",
+      "review": "pending",
+      "coverage": "covered-design",
+      "implementation": "not integrated / not verified",
+      "goal": "Compare regional income, risk, device counts and strategy. Region thumbnails show their terrain; risk and research sections sit below.",
+      "boundary": "The center opens only after two regions each have a complete power path. Red denotes a missing/stopped or imminent-stop condition; orange denotes risk. Always include text with color.",
+      "data": "Explicit two-region synthetic fixture: total sales income 1.84/s = 1.12/s + 0.72/s; 2/6 regions; 24 research points; 8 devices per region; Riverbend turbine has 48 seconds remaining. This is not the eight-device demo.",
+      "actions": "Enter region / Locate device at risk / View research navigate to the corresponding target. Returning preserves the selected region and does not submit operations.",
+      "layout": "Wrap long risk explanations in their own rows; retain comparable values and readable region images. Full content may scroll; Back to map remains accessible.",
+      "limits": "Risk thresholds and command targets must bind to actual state. The illustrative less-than-60-second warning does not authorize a new economy or maintenance rule.",
+      "variants": [
+        {
+          "id": "REG-ALERT--1280-100-day",
+          "width": 1280,
+          "height": 720,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/REG-ALERT/mockup.png"
+        },
+        {
+          "id": "REG-ALERT--1920-100-day",
+          "width": 1920,
+          "height": 1080,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/REG-ALERT/mockup-1920-100-day.png"
+        }
+      ],
+      "source": "Chinese R3-income1 / REG-ALERT",
+      "actual": null
+    },
+    {
+      "id": "FLOW-IMPORT",
+      "title": "Import · Choose and validate a save",
+      "priority": "P1",
+      "classification": "Proposal / needs decision",
+      "review": "pending",
+      "coverage": "covered-design",
+      "implementation": "not integrated / not verified",
+      "goal": "A modal with a clear three-part explanation and fixed Cancel / Choose file actions. English paragraphs are separated; the primary button wraps if necessary.",
+      "boundary": "File selection alone must not replace current progress. Validate format, content version and integrity before a preview and separate replacement confirmation.",
+      "data": "No real file selected; no fabricated path, validation success or progress preview. The screenshot is a pre-selection design fixture.",
+      "actions": "Cancel or Esc returns without mutation. Choose file is the proposed entry to a native picker; cancellation leaves current progress unchanged.",
+      "layout": "1280×720 / 1920×1080, 100%, day; modal max width 980 px, fixed header/footer, scrollable text. Native picker visuals are not covered.",
+      "limits": "No import consumer or file operation is implemented here. Preview/replacement, archive/rollback policy, supported formats and authority require explicit contract before implementation.",
+      "variants": [
+        {
+          "id": "FLOW-IMPORT--1280-100-day",
+          "width": 1280,
+          "height": 720,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/FLOW-IMPORT/mockup.png"
+        },
+        {
+          "id": "FLOW-IMPORT--1920-100-day",
+          "width": 1920,
+          "height": 1080,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/FLOW-IMPORT/mockup-1920-100-day.png"
+        }
+      ],
+      "source": "Chinese R3-income1 / FLOW-IMPORT",
+      "actual": null
+    },
+    {
+      "id": "FLOW-EXPORT",
+      "title": "Export · Save a local copy",
+      "priority": "P1",
+      "classification": "Proposal / needs decision",
+      "review": "pending",
+      "coverage": "covered-design",
+      "implementation": "not integrated / not verified",
+      "goal": "A modal separates purpose, saved-version metadata and destination selection, keeping Cancel / Choose export destination visible.",
+      "boundary": "Export only a successfully committed save snapshot. Exporting a copy must not replace the active save. Never describe an in-memory pending candidate as safely saved.",
+      "data": "Illustrative metadata: content version 1.0.1, save generation 1. A real completion timestamp and destination must come from runtime; none is fabricated here.",
+      "actions": "Cancel/Esc returns without writing. Choose export destination proposes a native destination picker. Show success only after an actual successful write; errors retain the active progress.",
+      "layout": "Metadata uses separate English lines, not a compressed sentence. Long destinations wrap in the eventual result state; no reduced font or clipped action labels.",
+      "limits": "Destination naming, overwrite confirmation and failure handling are pending contracts. This design does not authorize file access or implement export.",
+      "variants": [
+        {
+          "id": "FLOW-EXPORT--1280-100-day",
+          "width": 1280,
+          "height": 720,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/FLOW-EXPORT/mockup.png"
+        },
+        {
+          "id": "FLOW-EXPORT--1920-100-day",
+          "width": 1920,
+          "height": 1080,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/FLOW-EXPORT/mockup-1920-100-day.png"
+        }
+      ],
+      "source": "Chinese R3-income1 / FLOW-EXPORT",
+      "actual": null
+    },
+    {
+      "id": "FLOW-IMPORT-ERROR",
+      "title": "Import failed · Current progress preserved",
+      "priority": "P1",
+      "classification": "Proposal / needs decision",
+      "review": "pending",
+      "coverage": "covered-design",
+      "implementation": "not integrated / not verified",
+      "goal": "An error modal with cause, preservation result and next action in separate paragraphs. Back / Choose another file remain visible.",
+      "boundary": "This example is a validation rejection before replacement. Current progress is unchanged. Do not reuse this assurance for a later write/rollback failure without actual evidence.",
+      "data": "Illustrative error: content-version mismatch. No invented version numbers, diagnostic file paths or successful recovery.",
+      "actions": "Back/Esc closes the error without replacing progress. Choose another file returns to selection and repeats validation. Never convert invalid input into a new game.",
+      "layout": "Use full-length English explanation with natural paragraph breaks. Error color must be accompanied by the written cause.",
+      "limits": "Only the pre-replacement validation failure is designed here. Future-version, corrupt data, write failure and rollback outcomes must have truthful, separately mapped results.",
+      "variants": [
+        {
+          "id": "FLOW-IMPORT-ERROR--1280-100-day",
+          "width": 1280,
+          "height": 720,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/FLOW-IMPORT-ERROR/mockup.png"
+        },
+        {
+          "id": "FLOW-IMPORT-ERROR--1920-100-day",
+          "width": 1920,
+          "height": 1080,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/FLOW-IMPORT-ERROR/mockup-1920-100-day.png"
+        }
+      ],
+      "source": "Chinese R3-income1 / FLOW-IMPORT-ERROR",
+      "actual": null
+    },
+    {
+      "id": "A-RISK",
+      "title": "Income and power · Capacity and shutdown risk",
+      "priority": "P0",
+      "classification": "Proposal",
+      "review": "pending",
+      "coverage": "covered-design",
+      "implementation": "not integrated / not verified",
+      "goal": "Retain the A overview: income with a concise inline risk explanation, functional power path, operations summary and fixed bottom actions.",
+      "boundary": "Show Generation as nearing shutdown (red) and Transmission capacity risk (orange). The path remains continuous; warnings do not erase already recorded income.",
+      "data": "Synthetic risk fixture, eight devices; no settled income is recorded in this snapshot (current —, cumulative 0.00). The Chinese note’s 12-second scenario is illustrative, not a newly defined threshold.",
+      "actions": "View operations opens detailed operational results; Expand land keeps its normal checks. Risk descriptions identify the relevant device/stage without using G1/N1/U1 as primary labels.",
+      "layout": "Inspector width 420 px for English; risk explanation sits inside income rather than adding another permanent card. Functional names stay whole; body scrolls if needed, actions remain fixed.",
+      "limits": "Capacity/lifetime risk mapping needs trusted runtime fields and thresholds. No simulation, economic change or product behavior is introduced.",
+      "variants": [
+        {
+          "id": "A-RISK--1280-100-day",
+          "width": 1280,
+          "height": 720,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/A-RISK/mockup.png"
+        },
+        {
+          "id": "A-RISK--1920-100-day",
+          "width": 1920,
+          "height": 1080,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/A-RISK/mockup-1920-100-day.png"
+        }
+      ],
+      "source": "Chinese R3-income1 / A-RISK",
+      "actual": null
+    },
+    {
+      "id": "LAY-BROKEN",
+      "title": "Layout draft · Missing power-path stage",
+      "priority": "P0",
+      "classification": "Proposal",
+      "review": "pending",
+      "coverage": "covered-design",
+      "implementation": "not integrated / not verified",
+      "goal": "Three-column workspace: building palette, legal-placement map plus output forecast, and path/purchase results. Keep ✓ markers visible at valid locations.",
+      "boundary": "The current draft lacks Transmission. Generation can exist while power sales and income remain zero. Forecasts are not settled income or wallet changes.",
+      "data": "Seven existing devices; no new devices; purchase cost 0, estimated balance 980; estimated generation 24 power/s, sales 0, income 0.00/s, discarded power 24/s. Morning residential price 0.050/power; healthy L0, sales-first assumptions.",
+      "actions": "Choose a building then a legal ✓ location; Undo additions reverses draft edits. Save blueprint and Check and apply are proposals; before applying, recheck funds, occupancy and current device state. Esc returns to the map.",
+      "layout": "English palette 240 px / report 355 px at 1280, 285 / 400 at 1920. The forecast is three stacked labeled rows; full assumptions and action labels wrap. Each long panel scrolls without shrinking the map or text to hide content.",
+      "limits": "Draft entry, persistence and apply checks need the existing product contract. This preview performs no purchases or save changes. Keep research use and discarded power distinct when showing a connected forecast.",
+      "variants": [
+        {
+          "id": "LAY-BROKEN--1280-100-day",
+          "width": 1280,
+          "height": 720,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/LAY-BROKEN/mockup.png"
+        },
+        {
+          "id": "LAY-BROKEN--1920-100-day",
+          "width": 1920,
+          "height": 1080,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3/LAY-BROKEN/mockup-1920-100-day.png"
+        }
+      ],
+      "source": "Chinese R3-income1 / LAY-BROKEN",
+      "actual": null
+    }
+  ],
+  "productIntegrated": false,
+  "review": "pending"
+}

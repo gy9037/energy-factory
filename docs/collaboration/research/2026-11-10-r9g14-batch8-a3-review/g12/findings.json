@@ -1,0 +1,76 @@
+{
+  "group": "g12",
+  "pages": ["FLOW-UPGRADE", "H01", "H03"],
+  "images_in_scope": 34,
+  "images_read": 30,
+  "same_hash_rows": 4,
+  "counts": {"PASS": 0, "FAIL": 34, "PARTIAL": 0, "not-viewed": 0},
+  "method": "静态目视（Read PNG），仅 Read/Write；sha256 取自 todo.json，未由本人重算。行尾空白宽度为目视估算（推断）。",
+  "items": [
+    {
+      "item": "W1",
+      "verdict": "resolved",
+      "scope_in_group": "H01、H03（帮助正文）、FLOW-UPGRADE（弹窗正文）",
+      "evidence": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H01-1280x720-150-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H03-1280x720-125-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H03-1920x1080-150-day.png"
+      ],
+      "reason": "34 张中所有可见正文按 §12 四条检查：无行首禁则标点/×/→；数字与单位均同行（100 热量、5 秒、10 寿命秒、31.2 电量/秒、1.25 热量/秒、0 研究点）；拉丁/数字串未拆（T1-01、T2-01、N1–N4、#1 G1）；断行均落在汉字之间或标点之后。词表去除后出现的汉字间断行（接入/站、救/助、送多/少等）按 §12 允许。"
+    },
+    {
+      "item": "W2",
+      "verdict": "resolved",
+      "scope_in_group": "本组三页无 W2 表所列位置（设置状态行、A-02 风险说明、STATE-BANKRUPT、REG-*、草稿说明）；仅检查本组正文的非段末行尾空白",
+      "evidence": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H03-1920x1080-150-day.png"
+      ],
+      "reason": "本组未见 ≥2 字的非段末行尾空白。最接近阈值的是 H03 1920@150 day/night 第三段第 1 行止于“救”，行尾约 39 px ≈ 1.9 字（不可断单元“助：”造成，目视估算，推断），未达阈值不记。W2 表的 5 处具体位置不在本组，判定只覆盖本组所见。"
+    },
+    {
+      "item": "W3",
+      "verdict": "resolved",
+      "scope_in_group": "H01（再由客户接入站）、H03（钱不够就跳过）",
+      "evidence": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H01-1280x720-125-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H03-1280x720-100-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H01/mockup.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H03/mockup.png"
+      ],
+      "reason": "H01、H03 正文与设计图逐字一致（第七批多出的“最后”“时”已去除）；12+12 张未见恢复后带来的行首标点或 ≥2 字行尾空白；H01 1280@125、H03 1280@125 的首段断点与设计图相同。文案一致不等于页面一致：两页仍因 HELP-DIALOG-STRUCTURE 等页面级差异判 FAIL。"
+    },
+    {
+      "item": "B2",
+      "verdict": "not-in-group",
+      "evidence": [],
+      "reason": "本组三页无 B2 列出的滚动区（差额表、右栏详情首屏末行）作为检查对象；帮助目录 14 项在全部变体完整显示，未见半行；FLOW-UPGRADE 右栏供电路径节点卡在各变体完整（1280@125/150 部分被弹窗遮住，属弹窗层，非 B2 规则）。"
+    },
+    {
+      "item": "B2b",
+      "verdict": "not-in-group",
+      "evidence": [],
+      "reason": "本组无 12SLOT-locate / 12SLOT-tutorial 图。"
+    }
+  ],
+  "batch7_known": [
+    {"id": "H01 第 1 段“最后再由客户 / 接入站”3 行（1280@100、1920@100/125/150 day/night）", "status": "resolved（部分）", "note": "“最后”已删、文案恢复设计原文；但 1280@100、1920@* 第 1 段仍为 3 行（设计 2 行），属 HELP-DIALOG-STRUCTURE 弹窗宽度差异，not-resolved。“接入/站”按 §12 不计。"},
+    {"id": "H01 第 2 段“往下送多 / 少”", "status": "not-counted-under-§12", "note": "仍在，汉字间断行。"},
+    {"id": "H01 1280@125 次行以“（U）”开头（观察）", "status": "resolved", "note": "现“（U）”在第 1 行末，次行以“按当期价格回款”起，与设计断点相同。"},
+    {"id": "H01 1280@125“配电决 / 定客户”", "status": "not-counted-under-§12", "note": "仍在；设计图同处亦如此断行。"},
+    {"id": "C2-R9g14B7-H01-1280-150-NEW-WORD-SPLIT（“客 / 户”“弃 / 掉”）", "status": "resolved", "note": "现为“接 / 入站”“弃掉，”在行尾；无论如何按 §12 亦不计。"},
+    {"id": "C2-R9g14B6-G09-01（“客户接 / 入站”）", "status": "not-counted-under-§12", "note": "1280@150 现为“客户接 / 入站（U）”，汉字间断行。"},
+    {"id": "C2-R9g14B7-H03-JIUZHU-SPLIT（“救 / 助”）", "status": "resolved（1280@100、1920@100/125 day/night：“救助：”整在行末）；not-counted-under-§12（1280@150、1920@150：仍拆，汉字间）"},
+    {"id": "C2-R9g14B7-H03-ZIJIN-SPLIT（1280@125“资 / 金”）", "status": "resolved", "note": "现“清空资金 / 和设备”；按 §12 亦不计。"},
+    {"id": "H03“维修期间不发 / 电”“只 / 算一次”“本 / 轮破产”“本轮破 / 产”", "status": "not-counted-under-§12"},
+    {"id": "H03 第二段末行仅“按钮。”", "status": "not-counted-under-§12", "note": "段末短行（2 字），不计。"},
+    {"id": "HELP-DIALOG-STRUCTURE（H01、H03 全部变体）", "status": "not-resolved", "note": "仍在：标题“只读…”、底部未确认阅读行、定位按钮文案、弹窗宽度与设计不同；不在本批范围。"},
+    {"id": "H03 中间按钮文字与设计不同", "status": "not-resolved", "note": "仍为“定位：运营页 · F01 风险设备”。"},
+    {"id": "STATUSBAR-THEME-MISSING-125-150（FLOW-UPGRADE/H01/H03 1280@125/150）", "status": "not-resolved"},
+    {"id": "C2-R9g14S-NIGHT-BYTE-IDENTICAL（H01/H03 1280@125/150 night）", "status": "not-resolved", "note": "todo 中 night 与 day hash 相同（未由本人重算）。"},
+    {"id": "1280@125/150 帮助紧凑布局、段间距约 0", "status": "not-resolved"},
+    {"id": "FLOW-UPGRADE P1–P5（正文文案/行数、右栏内容、底部按钮、地图标签等页面级差异）", "status": "not-resolved", "note": "对照第七批 1920@100 day 旧图目视无可见变化。"},
+    {"id": "FLOW-UPGRADE 1280@150 背景标签被弹窗遮挡", "status": "not-resolved"}
+  ],
+  "new_issues": [],
+  "new_issues_note": "本组未发现由本批改动引起的新差异（无截断、溢出、遮挡、回退或文字消失）。FLOW-UPGRADE 10 张 hash 变化但目视与第七批无可见差别（仅以 1920@100 day 对照确认）。"
+}

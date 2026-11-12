@@ -1,0 +1,142 @@
+{
+ "page": "STATE-HALT",
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-HALT/mockup.png（1280/100/day）",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-HALT/mockup-1920-100-day.png"
+ ],
+ "before_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/STATE-HALT-1280x720-125-day.png"
+ ],
+ "common_diff_vs_design": [
+  "D1 横幅正文为“保存故障：写入失败（注入）。地图停在保存失败之前的状态，时间暂停；所有操作已暂停，请重试保存。”，设计为“本次操作尚未保存，重试成功前保持暂停。”",
+  "D2 “重试保存”按钮在横幅最右，设计紧跟标题/正文右侧",
+  "D3 收入卡为“当前收入 1.20/秒 · 累计收入 近60秒 12.00 · 已记录 10 秒 · 售电 24 电量/秒”，设计为“售电收入 待结算 / 首次经营结算后更新”",
+  "D4 底栏多出消息条“未改为科研优先：保存故障中，所有操作已暂停，请先重试保存”，设计为“鼠标悬停查看 · M 移动 · R 旋转 · Esc 返回”",
+  "D5 状态栏主题段为“自动跟经营时间 / 启动参数”，设计为“演示布局”；工具条多出缩放百分比（75% / 适配视口 · 79%）",
+  "D6 顶栏“保存失败”带红色错误图标；钱包 992、时间 06:09 与设计 980、06:00 不同（演示数据）",
+  "允许差异：地图为 v3 地貌（设计插画有河流、房屋）",
+  "说明：prev_review 的 P1–P6 编号为上一轮复验所记，本人未读其明细；本人按上面 D1–D6 记录可见差异，推断与 P1–P6 同类"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/STATE-HALT-1280x720-100-day.png",
+   "sha256_from_list": "8df5ac05b5d82d2dc1cb5752f0590e06878e6c69c7b3ccdf989ba3e7b0901cf5（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：P1–P6（本人所见 D1–D6；对照 mockup.png，同变体）", "横幅正文单行，无断行问题", "目视未见文字消失、截断或布局跳动；变化推断为地图动画小块（未读 before 核对）"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "本变体无可滚动且被裁的文字区；右栏三卡全部完整，无半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题，无文字消失或截断"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/STATE-HALT-1280x720-125-day.png",
+   "sha256_from_list": "0e3356ba5b826a87903352a3e951e24b6125a2ec692b91e463251b815b086d1d（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：P1–P6（无同变体设计图，对照 mockup.png）", "横幅正文单行，止于“请重试保存。”", "收入卡第二、三行之间有约一行空隙（before 同样存在，非本批引起）", "目视与 before 无可辨差异（已读 before 核对）"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏经营概况卡在“研究点”行后留白、无半行；与 before 一致"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": true, "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/STATE-HALT-1280x720-150-day.png",
+   "sha256_from_list": "5acdbfb412fcb66fa2bcb9431d05d6dd2a32cdfe2e896bae74bfbd78eef0144b（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：P1–P6（无同变体设计图，对照 mockup.png）", "按 §12 不计：横幅正文“…所有操作已暂停，请重 / 试保存。”为汉字间断行，末行为段末行", "目视未见文字消失、截断或布局跳动（未读 before）"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏各卡完整，无半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；首行紧贴按钮左侧，无行尾空白"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/STATE-HALT-1280x720-100-night.png",
+   "sha256_from_list": "40136a040502220b6ef954e61f9d7a8a3abb5b77fae850a1a538c37c4e55924d（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["prev_review 无具体结论（batch7_review 为 null）；无同变体设计图，对照 mockup.png（日间）", "D1–D6 全部可见，与 1280/100/day 同构；夜间地貌艺术差异", "目视未见文字消失、截断或布局跳动（未读 before）"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/STATE-HALT-1280x720-125-night.png",
+   "sha256_from_list": "849bbbd2e2d23bb86e57010312cce4fb06bd8946e4a9da30e712704960297678（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["prev_review 无具体结论；无同变体设计图，对照 mockup.png", "D1–D6 可见，与 1280/125/day 同构（收入卡二、三行间空隙同 day）", "目视未见文字消失、截断或布局跳动（未读 before）"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/STATE-HALT-1280x720-150-night.png",
+   "sha256_from_list": "10b0d22c65d44f07cd551ae012e07b2cef882457421d00d9c364b42422999553（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["prev_review 无具体结论；无同变体设计图，对照 mockup.png", "D1–D6 可见；按 §12 不计：横幅“请重 / 试保存。”汉字间断行", "目视未见文字消失、截断或布局跳动（未读 before）"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/STATE-HALT-1920x1080-100-day.png",
+   "sha256_from_list": "6ba8674e39427cd54d19e1858edd244339be7c44934daa2e05b4f9b99ba0d096（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["prev_review 无具体结论；对照 mockup-1920-100-day.png（同变体）", "D1–D6 可见：横幅正文与按钮位置、收入卡写法、底栏消息条、主题段、工具条“适配视口 · 79%”均与设计不同", "整体字号层级较设计更细小（设计标题/数值更粗）", "目视未见文字消失、截断或布局跳动（未读 before）"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/STATE-HALT-1920x1080-125-day.png",
+   "sha256_from_list": "469831c1fb264fc3639db3830062a6cdd3190b120448328f4733193b492d095d（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["prev_review 无具体结论；无同变体设计图，对照 mockup-1920-100-day.png", "D1–D6 可见；经营概况标题与“设备”行间距较设计紧（同 1920@125 night 旧记 C2-R9g14B7-G08-03 一类）", "目视未见文字消失、截断或布局跳动（未读 before）"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/STATE-HALT-1920x1080-100-night.png",
+   "sha256_from_list": "3b45ccbad1f4183b97515b399970517547f141e0eeb6bf5ac686074b471e7fe3（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["prev_review 无具体结论；无同变体设计图，对照 mockup-1920-100-day.png（主题不同）", "D1–D6 可见，与 1920/100/day 同构；夜间地貌艺术差异", "目视未见文字消失、截断或布局跳动（未读 before）"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/STATE-HALT-1920x1080-125-night.png",
+   "sha256_from_list": "07527949210a59636141e03dc75ae1e2eb579b7e4bed03f1837ad8e15a915e6a（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：P1–P6 同类（D1–D6）；对照 mockup-1920-100-day.png（无同变体）", "仍在：经营概况标题与“设备”行间距过紧（C2-R9g14B7-G08-03）", "C2-R9g14B7-G08-02“0研究点”缺空格：本图顶栏芯片目视为“0 研究点”，数字与“研究”之间似有窄空格，但在此分辨率下不能确定空格宽度，记为不确定（未读 before 比对）", "目视未见文字消失、截断或布局跳动"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  }
+ ]
+}

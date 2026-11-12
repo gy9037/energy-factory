@@ -1,0 +1,96 @@
+{
+ "page": "FLOW-END",
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/FLOW-END/mockup.png（1280/100/day）",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/FLOW-END/mockup-1920-100-day.png（1920/100/day）"
+ ],
+ "before_read": [],
+ "page_level_diff_common": "页面级差异（本人对照设计图记录，各行“仍在”所指）：(1) 弹窗正文与设计不同——设计 4 行（结束第 1 轮…/清除：本轮设备、库存、单座等级、扩建与付费场地；金币重置为 [金币] 2000。/保留：科技、研究点、成就、图纸。/保存成功才开始新一轮；此操作不可撤销。），实现 6 行（多出“此操作不可撤销”前置、“各场暂停与自动维护开关”、“新一轮只启用 平原试验站，回到初始土地”、“保存失败会停在本轮并提示重试”，金额无金币图标、多数行无句末“。”）；(2) 右栏收入卡为“当前收入 1.20/秒 · 累计收入 近60秒 12.00 · 已记录 10 秒 · 售电 24 电量/秒”，设计为“售电收入 待结算 / 首次经营结算后更新”（状态数据差异，可能属允许的真实状态，但结构不同）；(3) 弹窗标题区/正文/按钮区之间的分隔线与设计不同（实现标题下为缩进细线，设计为通栏分隔），返回按钮为金色焦点框；顶栏多“75%/适配视口”缩放标签；1280@125/150 状态栏缺“主题：…”段（C2-R9g14S-STATUSBAR-THEME-MISSING-125-150）。第七批复验所记“(1)(2)(3)”原文未读取，本页以上述本人观察为准。",
+ "batch8_items_note": "本页只涉及 W1/W2（§12.2 断行）。弹窗正文各行在可见宽度下未见行首禁则标点、“×”“→”行首、数字与单位拆开（“2000”“1 轮”“2 轮”“1 项”“研究点 0”“10 秒”“24 电量/秒”均完整）、拉丁/数字串拆开；唯一换行为“…已付费启用的场地、/各场暂停与自动维护开关”，上行以“、”贴右缘结束，无行尾空白；其余为段末行。hash 变化处本人目视未能分辨（未读 before，推断为不可见连接符/栅格差异）。",
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/FLOW-END-1280x720-100-day.png",
+   "sha256_from_list": "44ad49f0a06ec4f206032ceaf0564373a666b93803fdb78d316604a490fdfead（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照 mockup.png（同变体）。仍在：页面级 (1)(2)(3)（见 page_level_diff_common）。弹窗正文 6 行，第 2 行“清除：…已付费启用的场地、”贴右缘，续行“各场暂停与自动维护开关”。",
+   "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见文字无 §12.2 四条问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": null,
+   "viewed": "read"
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/FLOW-END-1280x720-125-day.png",
+   "sha256_from_list": "7c8120b55ada9c09cec0c7587a5d3e969e06e8adc6058ef3b93847c0fadff059（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup.png。仍在：页面级 (1)(2)(3)；仍在：状态栏缺“主题：白天 · …”段（STATUSBAR-THEME-MISSING-125-150）。弹窗正文断行与 100% 相同（“…场地、/各场暂停…”）。右栏经营概况卡“研究点”行下方至按钮区有约 2 行空白（卡内留白，与第七批口径相同，未见半行）。",
+   "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": null,
+   "viewed": "read"
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/FLOW-END-1280x720-100-night.png",
+   "sha256_from_list": "74bce5c8f4a28700527620f90b61a063ff524c9c7e8592a738b428f2beb858a4（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup.png。同 1280/100/day，地图变暗，状态栏“主题：夜晚 · 启动参数”。仍在：页面级 (1)(2)(3)。",
+   "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": null,
+   "viewed": "read"
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/FLOW-END-1280x720-125-night.png",
+   "sha256_from_list": "cc7da8c0a36b05e6960a44f7a9908ec88e013d34935a2e7a03a38ab6e1fce00e（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup.png。同 1280/125/day，地图变暗。页面级 (1)(2)(3)；状态栏缺“主题：…”段（STATUSBAR-THEME-MISSING-125-150）。第七批无本行记录（batch7_review=null）。",
+   "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": null,
+   "viewed": "read"
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/FLOW-END-1920x1080-125-day.png",
+   "sha256_from_list": "a77adfa485c5176e8e85a109d6065e879fd1ee76938d044eb957dae5f096c045（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup-1920-100-day.png。页面级 (1)(2)(3)：弹窗正文 6 行（同 1280），收入卡结构不同，返回按钮金色焦点框；状态栏有“主题：白天 · 自动跟经营时间”。第七批无本行记录。",
+   "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "换行“…已付费启用的场地、/各场暂停与自动维护开关”，上行以“、”贴右缘；无 §12.2 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": null,
+   "viewed": "read"
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/FLOW-END-1920x1080-150-day.png",
+   "sha256_from_list": "2d371931873daae78a0d3a3f1f60923b7d8331567f8f59465564d61b2288a554（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup-1920-100-day.png。页面级 (1)(2)(3)，同 1920@125。右栏三张卡、按钮完整，经营概况卡下方空白为卡外区域。第七批无本行记录。",
+   "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题；“…场地、”贴右缘"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": null,
+   "viewed": "read"
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/FLOW-END-1920x1080-100-night.png",
+   "sha256_from_list": "636996decba0a4248c8e4434272a2bf476dfc81efc6a5a424cfafc676a664266（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup-1920-100-day.png。页面级 (1)(2)(3)；顶栏缩放标签为“适配视口 · 81%”（设计无）；状态栏“主题：夜晚 · 启动参数”。第七批无本行记录。",
+   "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": null,
+   "viewed": "read"
+  }
+ ]
+}

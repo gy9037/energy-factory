@@ -1,0 +1,23 @@
+{
+  "page": "SET-AUTO",
+  "design_read": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/SET-AUTO/mockup.png"],
+  "before_read": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/SET-AUTO-1280x720-100-day.png"],
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/SET-AUTO-1280x720-100-day.png",
+      "sha256_from_list": "3cbc7b30de1b00175e462aaaac15753f32715263740209dc18c1ce69f94e111d（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "对照 mockup.png：仍在：batch7 记的全部页面级差异——标题栏为胶囊框且图标为‘−’而非设置图标、弹窗左缘黄竖条、小节标题字重偏轻、主题按钮未等宽、多出状态行（‘当前界面：100%（来源：启动参数）· … · 默认：界面 100%、主题自动 /（经营时间）’）、提示框版式（字号更大、颜色不同）、‘减弱动态…’字号与位置（完整显示且字号偏大）、底栏按钮样式（‘关闭’非金色实底）。状态行句末无‘。’，第一行排到右边缘无行尾空白，第二行以开括号‘（’起头（开括号不属行首禁则）。已读 before：目视与 before 无可辨差异（hash 不同，推断为地图/背景小块渲染差异）。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "设置弹窗内容全部在首屏内，未见只露半行的文字；无滚动区裁切"},
+        {"item": "断行 §12.2", "verdict": "resolved", "note": "无行首禁则、‘100%’未拆、无 ≥2 字行尾空白"},
+        {"item": "其他连带变化", "verdict": "resolved", "note": "目视与 before 无可辨差异"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    }
+  ]
+}

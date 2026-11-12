@@ -1,0 +1,10990 @@
+{
+ "vectorArrows": [],
+ "vectorIcons": [],
+ "geometry": {
+  "version": "R9d8-b08-20261108-v1",
+  "revisions": [
+   "b06-F01-nav",
+   "b06-F01-income-gradient",
+   "b06-F01-route-state",
+   "b06-F02-dev-repair-amount-explicit",
+   "b07-R01-dev-columns",
+   "b07-R02-card-status",
+   "b07-R03-footprint-shape",
+   "b07-R05-scrollbar",
+   "b07-R06-pending",
+   "b07-B1-filterscroll-variant",
+   "b07-B3-vector-check",
+   "b07-B4-upgrade-reason",
+   "b07-B5-key-amount",
+   "b07-B7-arrow-rule",
+   "b08-3-repair-body-role",
+   "b08-4-income-total-key-amount",
+   "b08-6-b4-group-spacing",
+   "b08-7-main-route-hi",
+   "b08-R04-card-wrap"
+  ],
+  "kind": "DEV",
+  "ui": 125,
+  "theme": "day",
+  "chosen": "U3",
+  "window": [
+   1280,
+   720
+  ],
+  "variant": "current",
+  "sourceMode": "design synthesis, not product execution",
+  "candidate": {
+   "type": "DEV-fixed-dock",
+   "variant": "current",
+   "window": [
+    1280,
+    720
+   ],
+   "ui": 125,
+   "requestedDock": [
+    93,
+    634,
+    1158,
+    40
+   ],
+   "proposedDock": [
+    93,
+    624,
+    1158,
+    40
+   ],
+   "scrollDesign": [
+    93,
+    375,
+    1158,
+    241
+   ],
+   "scrollEnd": 616,
+   "scrollDockGap": 8,
+   "statusTop": 672,
+   "statusGap": 8,
+   "widths": [
+    92,
+    60,
+    96,
+    78
+   ],
+   "order": [
+    "locate",
+    "move",
+    "upgrade",
+    "repair"
+   ],
+   "alert": [
+    93,
+    235,
+    1158,
+    76
+   ],
+   "filter": [
+    93,
+    327,
+    1158,
+    32
+   ],
+   "outerChrome": {
+    "top": 70,
+    "nav": 72,
+    "footer": 48,
+    "source": "original scene.css high-scale tokens; R9d4 high A-only layout not silently applied to info page"
+   },
+   "repairAmountRole": {
+    "fontSize": 18,
+    "lineHeight": 28,
+    "source": "R9d4.md:124 关键金额/数值"
+   },
+   "upgrade": {
+    "text": "逐座升级",
+    "disabled": true,
+    "reason": "科技未解锁：单座一级改良",
+    "reasonPlacement": "same dock row, immediately right of the button",
+    "spacing": {
+     "buttonGap": 8,
+     "reasonGap": 6,
+     "groupGap": 16,
+     "source": "b08 item 6: R9d3.md:53 / R9d4.md:42 (6), R9d4.md:41/44 (8), R9d4.md:32 (12)"
+    }
+   },
+   "repairTextRole": {
+    "fontSize": 16,
+    "lineHeight": 24,
+    "source": "R9d4.md:120 正文/数据标签"
+   },
+   "approved": false,
+   "scrollSnap": {
+    "designHeight": 241,
+    "snappedClientHeight": 215,
+    "shrinkPx": 26,
+    "rule": "viewport bottom never cuts a text line on the first screen; slack added to scroll/dock gap"
+   },
+   "scroll": [
+    93,
+    375,
+    1158,
+    215
+   ]
+  }
+ },
+ "rects": {
+  "top": [
+   0,
+   0,
+   1280,
+   70
+  ],
+  "nav": [
+   0,
+   70,
+   72,
+   602
+  ],
+  "status": [
+   0,
+   672,
+   1280,
+   48
+  ],
+  "information-stage": [
+   72,
+   70,
+   1208,
+   602
+  ],
+  "page-title": [
+   93,
+   90,
+   938,
+   39
+  ],
+  "subtitle": [
+   93,
+   131,
+   938,
+   26
+  ],
+  "return": [
+   1061,
+   94,
+   190,
+   40
+  ],
+  "divider": [
+   93,
+   163,
+   1158,
+   1
+  ],
+  "info-tabs": [
+   93,
+   179,
+   1158,
+   40
+  ],
+  "alert": [
+   93,
+   235,
+   1158,
+   76
+  ],
+  "filter": [
+   93,
+   327,
+   1158,
+   32
+  ],
+  "device-scroll": [
+   93,
+   375,
+   1158,
+   215
+  ],
+  "device-action-dock": [
+   93,
+   624,
+   1158,
+   40
+  ],
+  "locate": [
+   93,
+   624,
+   92,
+   40
+  ],
+  "move": [
+   193,
+   624,
+   60,
+   40
+  ],
+  "upgrade": [
+   261,
+   624,
+   96,
+   40
+  ],
+  "upgrade-reason": [
+   363,
+   624,
+   190,
+   40
+  ],
+  "repair": [
+   569,
+   624,
+   78,
+   40
+  ]
+ },
+ "containment": [
+  {
+   "id": "page-title",
+   "present": true,
+   "rect": [
+    93,
+    90,
+    938,
+    39
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [],
+   "parentBoxOverflow": null,
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "subtitle",
+   "present": true,
+   "rect": [
+    93,
+    131,
+    938,
+    26
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [],
+   "parentBoxOverflow": null,
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "return",
+   "present": true,
+   "rect": [
+    1061,
+    94,
+    190,
+    40
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [],
+   "parentBoxOverflow": null,
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "info-tabs",
+   "present": true,
+   "rect": [
+    93,
+    179,
+    1158,
+    40
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [],
+   "parentBoxOverflow": null,
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "alert",
+   "present": true,
+   "rect": [
+    93,
+    235,
+    1158,
+    76
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [],
+   "parentBoxOverflow": null,
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "alert-repair-line",
+   "present": true,
+   "rect": [
+    110,
+    271,
+    333.516,
+    28
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [],
+   "parentBoxOverflow": {
+    "parent": "alert",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "device-scroll",
+   "present": true,
+   "rect": [
+    93,
+    375,
+    1158,
+    215
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [],
+   "parentBoxOverflow": null,
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "device-action-dock",
+   "present": true,
+   "rect": [
+    93,
+    624,
+    1158,
+    40
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [],
+   "parentBoxOverflow": null,
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "locate",
+   "present": true,
+   "rect": [
+    93,
+    624,
+    92,
+    40
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [],
+   "parentBoxOverflow": {
+    "parent": "device-action-dock",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "move",
+   "present": true,
+   "rect": [
+    193,
+    624,
+    60,
+    40
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [],
+   "parentBoxOverflow": {
+    "parent": "device-action-dock",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "upgrade",
+   "present": true,
+   "rect": [
+    261,
+    624,
+    96,
+    40
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [],
+   "parentBoxOverflow": {
+    "parent": "device-action-dock",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "upgrade-reason",
+   "present": true,
+   "rect": [
+    363,
+    624,
+    190,
+    40
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [],
+   "parentBoxOverflow": {
+    "parent": "device-action-dock",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  },
+  {
+   "id": "repair",
+   "present": true,
+   "rect": [
+    569,
+    624,
+    78,
+    40
+   ],
+   "viewportOverflow": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "clipAncestors": [],
+   "parentBoxOverflow": {
+    "parent": "device-action-dock",
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "inParentBox": true,
+   "contained": true
+  }
+ ],
+ "targets": [
+  {
+   "target": "action-return",
+   "text": "返回地图（Esc）",
+   "fontSize": 16,
+   "lineHeight": "26px",
+   "fontWeight": "400",
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "lines": [
+    {
+     "lineBox": [
+      1094.484,
+      101,
+      123.031,
+      26
+     ],
+     "inkBox": [
+      1095.46,
+      106.768,
+      110.8,
+      14.944
+     ],
+     "advance": 123.024,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "dev-alert-title",
+   "text": "热损坏 · 需要热修",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "lines": [
+    {
+     "lineBox": [
+      110,
+      244,
+      130.656,
+      24
+     ],
+     "inkBox": [
+      110.56,
+      248.864,
+      129.376,
+      14.848
+     ],
+     "advance": 130.656,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "dev-repair-label",
+   "text": "热修",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "lines": [
+    {
+     "lineBox": [
+      110,
+      273,
+      32,
+      24
+     ],
+     "inkBox": [
+      110.56,
+      277.864,
+      30.72,
+      14.848
+     ],
+     "advance": 32,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "dev-repair-amount",
+   "text": "120",
+   "fontSize": 18,
+   "lineHeight": "28px",
+   "fontWeight": "400",
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "lines": [
+    {
+     "lineBox": [
+      168,
+      270.5,
+      28.828,
+      28
+     ],
+     "inkBox": [
+      168.792,
+      277.896,
+      27.126,
+      13.356
+     ],
+     "advance": 28.818,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "dev-repair-rest",
+   "text": "/ 10 秒；修完暂停；维修不降温。",
+   "fontSize": 16,
+   "lineHeight": "24px",
+   "fontWeight": "400",
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "lines": [
+    {
+     "lineBox": [
+      200.828,
+      273,
+      242.688,
+      24
+     ],
+     "inkBox": [
+      201.42,
+      277.8,
+      232.16,
+      14.944
+     ],
+     "advance": 242.672,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "action-locate",
+   "text": "地图定位",
+   "fontSize": 16,
+   "lineHeight": "26px",
+   "fontWeight": "400",
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "lines": [
+    {
+     "lineBox": [
+      107,
+      631,
+      64,
+      26
+     ],
+     "inkBox": [
+      107.576,
+      636.784,
+      62.768,
+      14.848
+     ],
+     "advance": 64,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "action-move",
+   "text": "移动",
+   "fontSize": 16,
+   "lineHeight": "26px",
+   "fontWeight": "400",
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "lines": [
+    {
+     "lineBox": [
+      207,
+      631,
+      32,
+      26
+     ],
+     "inkBox": [
+      207.512,
+      636.864,
+      30.368,
+      14.768
+     ],
+     "advance": 32,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "action-upgrade",
+   "text": "逐座升级",
+   "fontSize": 16,
+   "lineHeight": "26px",
+   "fontWeight": "400",
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "lines": [
+    {
+     "lineBox": [
+      277,
+      631,
+      64,
+      26
+     ],
+     "inkBox": [
+      277.864,
+      636.736,
+      62.528,
+      14.896
+     ],
+     "advance": 64,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "upgrade-reason",
+   "text": "科技未解锁：单座一级改良",
+   "fontSize": 14,
+   "lineHeight": "20px",
+   "fontWeight": "400",
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "lines": [
+    {
+     "lineBox": [
+      385,
+      634,
+      168,
+      20
+     ],
+     "inkBox": [
+      385.49,
+      637.394,
+      166.936,
+      13.118
+     ],
+     "advance": 168,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  },
+  {
+   "target": "action-repair",
+   "text": "热修…",
+   "fontSize": 16,
+   "lineHeight": "26px",
+   "fontWeight": "400",
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "lines": [
+    {
+     "lineBox": [
+      584,
+      631,
+      48,
+      26
+     ],
+     "inkBox": [
+      584.56,
+      636.864,
+      45.744,
+      14.848
+     ],
+     "advance": 48,
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkVisible": true
+    }
+   ]
+  }
+ ],
+ "overlaps": [],
+ "failures": {
+  "keyNotContained": [],
+  "inkPartiallyClipped": [],
+  "inkOutsideLineBox": [],
+  "inkOutsideParent": [],
+  "inkPastAdvance": [],
+  "neighbourInkOverlaps": 0,
+  "occludedText": [],
+  "horizontalScrollOverflow": []
+ },
+ "reported": {
+  "inkFullyHidden": [
+   {
+    "text": "#4 输电塔",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 37.10000133514404
+    }
+   },
+   {
+    "text": "1×2",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 35.5
+    }
+   },
+   {
+    "text": "已建",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 36.95600128173828
+    }
+   },
+   {
+    "text": "#5 降压变电站",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 95.14800071716309
+    }
+   },
+   {
+    "text": "2×2",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 93.5
+    }
+   },
+   {
+    "text": "已建",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 94.95600128173828
+    }
+   },
+   {
+    "text": "#6 配电站",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 153.03600120544434
+    }
+   },
+   {
+    "text": "1×3",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 151.72400093078613
+    }
+   },
+   {
+    "text": "已建",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 152.95600128173828
+    }
+   },
+   {
+    "text": "#7 居民供电接入站",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 211.16400146484375
+    }
+   },
+   {
+    "text": "1×1",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 209.5
+    }
+   },
+   {
+    "text": "已建",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 210.95600128173828
+    }
+   },
+   {
+    "text": "#8 研究室",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 269.1160011291504
+    }
+   },
+   {
+    "text": "1×1",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 267.5
+    }
+   },
+   {
+    "text": "已建",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 268.9560012817383
+    }
+   },
+   {
+    "text": "剩余寿命",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 20.72800064086914
+    }
+   },
+   {
+    "text": "0 秒",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 20.552000045776367
+    }
+   },
+   {
+    "text": "升级资格",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 66.6800012588501
+    }
+   },
+   {
+    "text": "科技未解锁：单座一级改良",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 66.72800064086914
+    }
+   },
+   {
+    "text": "恢复发电",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 121.64800071716309
+    }
+   },
+   {
+    "text": "出售…",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 121.66400146484375
+    }
+   },
+   {
+    "text": "热修完成后保持暂停；维修不降低热量。",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 160.63500022888184
+    }
+   },
+   {
+    "text": "操作前按真实状态核对条件；不自动恢复发电。",
+    "dataInk": true,
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 191.63500022888184
+    }
+   }
+  ],
+  "inkOutsideParentContentBox": [],
+  "canvasDomAdvanceMismatchOver1px": [],
+  "multiLineElements": [],
+  "textNodes": 80,
+  "dataInkTextNodes": 79,
+  "nonDataInkTextNodes": 1,
+  "notMeasurable": {
+   "inputPlaceholders": []
+  }
+ },
+ "ink": [
+  {
+   "idx": 0,
+   "dataInk": true,
+   "element": "span",
+   "text": "能源工厂",
+   "target": null,
+   "rect": [
+    54,
+    14.5,
+    72,
+    25
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 18,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "brand",
+   "parentInnerBox": [
+    16,
+    15.5,
+    160,
+    38
+   ],
+   "parentContentBox": [
+    16,
+    15.5,
+    160,
+    38
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "能源工厂",
+     "lineBox": [
+      54,
+      15,
+      72,
+      24
+     ],
+     "inkBox": [
+      54.882,
+      18.794,
+      69.714,
+      16.542
+     ],
+     "advance": 72,
+     "rangeWidth": 72,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      54.882,
+      18.794,
+      69.714,
+      16.542
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 1,
+   "dataInk": false,
+   "element": "small",
+   "text": "经营与建设",
+   "target": null,
+   "rect": [
+    54,
+    39.5,
+    72,
+    14
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 9,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "14px",
+   "whiteSpace": "normal",
+   "color": "rgb(172, 192, 200)",
+   "lineCount": 1,
+   "parent": "SMALL",
+   "parentInnerBox": [
+    54,
+    39.5,
+    72,
+    14
+   ],
+   "parentContentBox": [
+    54,
+    39.5,
+    72,
+    14
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "经营与建设",
+     "lineBox": [
+      54,
+      39,
+      45,
+      14
+     ],
+     "inkBox": [
+      54.423,
+      42.111,
+      44.289,
+      8.316
+     ],
+     "advance": 45,
+     "rangeWidth": 45,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      54.423,
+      42.111,
+      44.289,
+      8.316
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 2,
+   "dataInk": true,
+   "element": "span",
+   "text": "第 1 天 · 06:00",
+   "target": null,
+   "rect": [
+    223,
+    22.5,
+    96.563,
+    24
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 14,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "time",
+   "parentInnerBox": [
+    189,
+    16.5,
+    186,
+    36
+   ],
+   "parentContentBox": [
+    199,
+    16.5,
+    166,
+    36
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "第 1 天 · 06:00",
+     "lineBox": [
+      223,
+      22.5,
+      96.563,
+      24
+     ],
+     "inkBox": [
+      223.756,
+      27.964,
+      95.102,
+      12.978
+     ],
+     "advance": 96.558,
+     "rangeWidth": 96.563,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      223.756,
+      27.964,
+      95.102,
+      12.978
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 3,
+   "dataInk": true,
+   "element": "span",
+   "text": "早高峰",
+   "target": null,
+   "rect": [
+    325.563,
+    24.5,
+    33,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 11,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "time",
+   "parentInnerBox": [
+    189,
+    16.5,
+    186,
+    36
+   ],
+   "parentContentBox": [
+    199,
+    16.5,
+    166,
+    36
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "早高峰",
+     "lineBox": [
+      325.563,
+      24.5,
+      33,
+      20
+     ],
+     "inkBox": [
+      326.211,
+      29.447,
+      31.922,
+      10.164
+     ],
+     "advance": 33,
+     "rangeWidth": 33,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      326.211,
+      29.447,
+      31.922,
+      10.164
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 4,
+   "dataInk": true,
+   "element": "span",
+   "text": "980",
+   "target": null,
+   "rect": [
+    421,
+    22.5,
+    32.406,
+    24
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 18,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "wallet",
+   "parentInnerBox": [
+    389,
+    16.5,
+    82,
+    36
+   ],
+   "parentContentBox": [
+    399,
+    16.5,
+    62,
+    36
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "980",
+     "lineBox": [
+      421,
+      22,
+      32.406,
+      24
+     ],
+     "inkBox": [
+      421.918,
+      27.396,
+      30.582,
+      13.356
+     ],
+     "advance": 32.4,
+     "rangeWidth": 32.406,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      421.918,
+      27.396,
+      30.582,
+      13.356
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 5,
+   "dataInk": true,
+   "element": "span",
+   "text": "0",
+   "target": null,
+   "rect": [
+    519,
+    22.5,
+    8.406,
+    24
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 14,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "rp",
+   "parentInnerBox": [
+    485,
+    16.5,
+    100,
+    36
+   ],
+   "parentContentBox": [
+    495,
+    16.5,
+    80,
+    36
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "0",
+     "lineBox": [
+      519,
+      22.5,
+      8.406,
+      24
+     ],
+     "inkBox": [
+      519.7,
+      29.308,
+      7,
+      10.388
+     ],
+     "advance": 8.4,
+     "rangeWidth": 8.406,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      519.7,
+      29.308,
+      7,
+      10.388
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 6,
+   "dataInk": true,
+   "element": "span",
+   "text": "研究点",
+   "target": null,
+   "rect": [
+    533.406,
+    24.5,
+    36,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 12,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "rp",
+   "parentInnerBox": [
+    485,
+    16.5,
+    100,
+    36
+   ],
+   "parentContentBox": [
+    495,
+    16.5,
+    80,
+    36
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "研究点",
+     "lineBox": [
+      533.406,
+      24,
+      36,
+      20
+     ],
+     "inkBox": [
+      533.814,
+      28.648,
+      35.016,
+      11.076
+     ],
+     "advance": 36,
+     "rangeWidth": 36,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      533.814,
+      28.648,
+      35.016,
+      11.076
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 7,
+   "dataInk": true,
+   "element": "span",
+   "text": "已保存",
+   "target": null,
+   "rect": [
+    1126,
+    24.5,
+    36,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 12,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "top",
+   "parentInnerBox": [
+    0,
+    0,
+    1280,
+    69
+   ],
+   "parentContentBox": [
+    0,
+    0,
+    1280,
+    69
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "已保存",
+     "lineBox": [
+      1126,
+      24,
+      36,
+      20
+     ],
+     "inkBox": [
+      1127.14,
+      28.624,
+      34.284,
+      11.1
+     ],
+     "advance": 36,
+     "rangeWidth": 36,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1127.14,
+      28.624,
+      34.284,
+      11.1
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 8,
+   "dataInk": true,
+   "element": "span",
+   "text": "建造",
+   "target": null,
+   "rect": [
+    23.5,
+    113.5,
+    24,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 12,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "navitem ",
+   "parentInnerBox": [
+    5,
+    78,
+    61,
+    64
+   ],
+   "parentContentBox": [
+    5,
+    78,
+    61,
+    64
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "建造",
+     "lineBox": [
+      23.5,
+      113,
+      24,
+      20
+     ],
+     "inkBox": [
+      24.196,
+      117.672,
+      22.8,
+      11.076
+     ],
+     "advance": 24,
+     "rangeWidth": 24,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      24.196,
+      117.672,
+      22.8,
+      11.076
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 9,
+   "dataInk": true,
+   "element": "span",
+   "text": "区域",
+   "target": null,
+   "rect": [
+    23.5,
+    185.5,
+    24,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 12,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "navitem ",
+   "parentInnerBox": [
+    5,
+    150,
+    61,
+    64
+   ],
+   "parentContentBox": [
+    5,
+    150,
+    61,
+    64
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "区域",
+     "lineBox": [
+      23.5,
+      185,
+      24,
+      20
+     ],
+     "inkBox": [
+      24.916,
+      189.708,
+      22.14,
+      10.968
+     ],
+     "advance": 24,
+     "rangeWidth": 24,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      24.916,
+      189.708,
+      22.14,
+      10.968
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 10,
+   "dataInk": true,
+   "element": "span",
+   "text": "运营",
+   "target": null,
+   "rect": [
+    23.5,
+    257.5,
+    24,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 12,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "navitem ",
+   "parentInnerBox": [
+    5,
+    222,
+    61,
+    64
+   ],
+   "parentContentBox": [
+    5,
+    222,
+    61,
+    64
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "运营",
+     "lineBox": [
+      23.5,
+      257,
+      24,
+      20
+     ],
+     "inkBox": [
+      24.232,
+      261.72,
+      22.428,
+      11.004
+     ],
+     "advance": 24,
+     "rangeWidth": 24,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      24.232,
+      261.72,
+      22.428,
+      11.004
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 11,
+   "dataInk": true,
+   "element": "span",
+   "text": "研究",
+   "target": null,
+   "rect": [
+    23.5,
+    329.5,
+    24,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 12,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "navitem ",
+   "parentInnerBox": [
+    5,
+    294,
+    61,
+    64
+   ],
+   "parentContentBox": [
+    5,
+    294,
+    61,
+    64
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "研究",
+     "lineBox": [
+      23.5,
+      329,
+      24,
+      20
+     ],
+     "inkBox": [
+      23.908,
+      333.648,
+      22.908,
+      11.064
+     ],
+     "advance": 24,
+     "rangeWidth": 24,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      23.908,
+      333.648,
+      22.908,
+      11.064
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 12,
+   "dataInk": true,
+   "element": "span",
+   "text": "设备",
+   "target": null,
+   "rect": [
+    24.5,
+    401.5,
+    24,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 12,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "normal",
+   "color": "rgb(239, 189, 118)",
+   "lineCount": 1,
+   "parent": "navitem active",
+   "parentInnerBox": [
+    7,
+    366,
+    59,
+    64
+   ],
+   "parentContentBox": [
+    7,
+    366,
+    59,
+    64
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "设备",
+     "lineBox": [
+      24.5,
+      401,
+      24,
+      20
+     ],
+     "inkBox": [
+      25.04,
+      405.552,
+      22.932,
+      11.184
+     ],
+     "advance": 24,
+     "rangeWidth": 24,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      25.04,
+      405.552,
+      22.932,
+      11.184
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 13,
+   "dataInk": true,
+   "element": "span",
+   "text": "教程",
+   "target": null,
+   "rect": [
+    23.5,
+    574,
+    24,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 12,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "nav",
+   "parentInnerBox": [
+    0,
+    70,
+    71,
+    602
+   ],
+   "parentContentBox": [
+    0,
+    78,
+    71,
+    594
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "教程",
+     "lineBox": [
+      23.5,
+      573.5,
+      24,
+      20
+     ],
+     "inkBox": [
+      23.944,
+      578.184,
+      22.992,
+      10.98
+     ],
+     "advance": 24,
+     "rangeWidth": 24,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      23.944,
+      578.184,
+      22.992,
+      10.98
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 14,
+   "dataInk": true,
+   "element": "span",
+   "text": "设置",
+   "target": null,
+   "rect": [
+    23.5,
+    642,
+    24,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 12,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "nav",
+   "parentInnerBox": [
+    0,
+    70,
+    71,
+    602
+   ],
+   "parentContentBox": [
+    0,
+    78,
+    71,
+    594
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "设置",
+     "lineBox": [
+      23.5,
+      641.5,
+      24,
+      20
+     ],
+     "inkBox": [
+      24.04,
+      646.424,
+      22.836,
+      10.812
+     ],
+     "advance": 24,
+     "rangeWidth": 24,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      24.04,
+      646.424,
+      22.836,
+      10.812
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 15,
+   "dataInk": true,
+   "element": "span",
+   "text": "供电链完整",
+   "target": null,
+   "rect": [
+    14,
+    686.5,
+    60,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 12,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "normal",
+   "color": "rgb(164, 223, 181)",
+   "lineCount": 1,
+   "parent": "status",
+   "parentInnerBox": [
+    0,
+    673,
+    1280,
+    47
+   ],
+   "parentContentBox": [
+    14,
+    673,
+    1252,
+    47
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "供电链完整",
+     "lineBox": [
+      14,
+      686,
+      60,
+      20
+     ],
+     "inkBox": [
+      14.372,
+      690.6,
+      58.992,
+      11.16
+     ],
+     "advance": 60,
+     "rangeWidth": 60,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      14.372,
+      690.6,
+      58.992,
+      11.16
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 16,
+   "dataInk": true,
+   "element": "span",
+   "text": "主题：白天 · 演示布局",
+   "target": null,
+   "rect": [
+    92,
+    686.5,
+    122,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 12,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "normal",
+   "color": "rgb(159, 184, 194)",
+   "lineCount": 1,
+   "parent": "status",
+   "parentInnerBox": [
+    0,
+    673,
+    1280,
+    47
+   ],
+   "parentContentBox": [
+    14,
+    673,
+    1252,
+    47
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "主题：白天 · 演示布局",
+     "lineBox": [
+      92,
+      686,
+      122,
+      20
+     ],
+     "inkBox": [
+      92.684,
+      690.612,
+      120.156,
+      11.124
+     ],
+     "advance": 121.992,
+     "rangeWidth": 122,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      92.684,
+      690.612,
+      120.156,
+      11.124
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 17,
+   "dataInk": true,
+   "element": "span",
+   "text": "鼠标悬停查看 · M 移动 · R 旋转 · Esc 返回",
+   "target": null,
+   "rect": [
+    232,
+    686.5,
+    236.938,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 12,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "normal",
+   "color": "rgb(159, 184, 194)",
+   "lineCount": 1,
+   "parent": "status",
+   "parentInnerBox": [
+    0,
+    673,
+    1280,
+    47
+   ],
+   "parentContentBox": [
+    14,
+    673,
+    1252,
+    47
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "鼠标悬停查看 · M 移动 · R 旋转 · Esc 返回",
+     "lineBox": [
+      232,
+      686,
+      236.938,
+      20
+     ],
+     "inkBox": [
+      232.972,
+      690.624,
+      234.768,
+      11.1
+     ],
+     "advance": 236.928,
+     "rangeWidth": 236.938,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      232.972,
+      690.624,
+      234.768,
+      11.1
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 18,
+   "dataInk": true,
+   "element": "span",
+   "text": "教程　帮助　通知历史",
+   "target": null,
+   "rect": [
+    1146,
+    686.5,
+    120,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 12,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "normal",
+   "color": "rgb(159, 184, 194)",
+   "lineCount": 1,
+   "parent": "status",
+   "parentInnerBox": [
+    0,
+    673,
+    1280,
+    47
+   ],
+   "parentContentBox": [
+    14,
+    673,
+    1252,
+    47
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "教程　帮助　通知历史",
+     "lineBox": [
+      1146,
+      686,
+      120,
+      20
+     ],
+     "inkBox": [
+      1146.444,
+      690.66,
+      118.992,
+      11.148
+     ],
+     "advance": 120,
+     "rangeWidth": 120,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1146.444,
+      690.66,
+      118.992,
+      11.148
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 19,
+   "dataInk": true,
+   "element": "span",
+   "text": "设备 · 告警",
+   "target": null,
+   "rect": [
+    93,
+    90,
+    139.484,
+    38
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 27,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "39px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "page-title",
+   "parentInnerBox": [
+    93,
+    90,
+    938,
+    39
+   ],
+   "parentContentBox": [
+    93,
+    90,
+    938,
+    39
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "设备 · 告警",
+     "lineBox": [
+      93,
+      89.5,
+      139.484,
+      39
+     ],
+     "inkBox": [
+      94.215,
+      96.617,
+      136.728,
+      25.299
+     ],
+     "advance": 139.482,
+     "rangeWidth": 139.484,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      94.215,
+      96.617,
+      136.728,
+      25.299
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 20,
+   "dataInk": true,
+   "element": "span",
+   "text": "F01 平原试验站 · 信息与操作",
+   "target": null,
+   "rect": [
+    93,
+    133,
+    209.234,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "normal",
+   "color": "rgb(158, 184, 195)",
+   "lineCount": 1,
+   "parent": "subtitle",
+   "parentInnerBox": [
+    93,
+    131,
+    938,
+    26
+   ],
+   "parentContentBox": [
+    93,
+    131,
+    938,
+    26
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "F01 平原试验站 · 信息与操作",
+     "lineBox": [
+      93,
+      131,
+      209.234,
+      26
+     ],
+     "inkBox": [
+      94.152,
+      136.784,
+      207.232,
+      14.848
+     ],
+     "advance": 209.232,
+     "rangeWidth": 209.234,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      94.152,
+      136.784,
+      207.232,
+      14.848
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 21,
+   "dataInk": true,
+   "element": "span",
+   "text": "返回地图（Esc）",
+   "target": "action-return",
+   "rect": [
+    1094.484,
+    101,
+    123.031,
+    26
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(36, 28, 18)",
+   "lineCount": 1,
+   "parent": "return",
+   "parentInnerBox": [
+    1062,
+    95,
+    188,
+    38
+   ],
+   "parentContentBox": [
+    1070,
+    95,
+    172,
+    38
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "返回地图（Esc）",
+     "lineBox": [
+      1094.484,
+      101,
+      123.031,
+      26
+     ],
+     "inkBox": [
+      1095.46,
+      106.768,
+      110.8,
+      14.944
+     ],
+     "advance": 123.024,
+     "rangeWidth": 123.031,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1095.46,
+      106.768,
+      110.8,
+      14.944
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 22,
+   "dataInk": true,
+   "element": "span",
+   "text": "区域",
+   "target": null,
+   "rect": [
+    119.5,
+    187,
+    32,
+    24
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(216, 230, 233)",
+   "lineCount": 1,
+   "parent": "BUTTON",
+   "parentInnerBox": [
+    94,
+    180,
+    83,
+    38
+   ],
+   "parentContentBox": [
+    110,
+    180,
+    51,
+    38
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "区域",
+     "lineBox": [
+      119.5,
+      187,
+      32,
+      24
+     ],
+     "inkBox": [
+      121.388,
+      191.944,
+      29.52,
+      14.624
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      121.388,
+      191.944,
+      29.52,
+      14.624
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 23,
+   "dataInk": true,
+   "element": "span",
+   "text": "运营",
+   "target": null,
+   "rect": [
+    212.5,
+    187,
+    32,
+    24
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(216, 230, 233)",
+   "lineCount": 1,
+   "parent": "BUTTON",
+   "parentInnerBox": [
+    187,
+    180,
+    83,
+    38
+   ],
+   "parentContentBox": [
+    203,
+    180,
+    51,
+    38
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "运营",
+     "lineBox": [
+      212.5,
+      187,
+      32,
+      24
+     ],
+     "inkBox": [
+      213.476,
+      191.96,
+      29.904,
+      14.672
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      213.476,
+      191.96,
+      29.904,
+      14.672
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 24,
+   "dataInk": true,
+   "element": "span",
+   "text": "研究",
+   "target": null,
+   "rect": [
+    305.5,
+    187,
+    32,
+    24
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(216, 230, 233)",
+   "lineCount": 1,
+   "parent": "BUTTON",
+   "parentInnerBox": [
+    280,
+    180,
+    83,
+    38
+   ],
+   "parentContentBox": [
+    296,
+    180,
+    51,
+    38
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "研究",
+     "lineBox": [
+      305.5,
+      187,
+      32,
+      24
+     ],
+     "inkBox": [
+      306.044,
+      191.864,
+      30.544,
+      14.752
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      306.044,
+      191.864,
+      30.544,
+      14.752
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 25,
+   "dataInk": true,
+   "element": "span",
+   "text": "设备",
+   "target": null,
+   "rect": [
+    398.5,
+    187,
+    32,
+    24
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(216, 230, 233)",
+   "lineCount": 1,
+   "parent": "chosen",
+   "parentInnerBox": [
+    373,
+    180,
+    83,
+    38
+   ],
+   "parentContentBox": [
+    389,
+    180,
+    51,
+    38
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "设备",
+     "lineBox": [
+      398.5,
+      187,
+      32,
+      24
+     ],
+     "inkBox": [
+      399.22,
+      191.736,
+      30.576,
+      14.912
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      399.22,
+      191.736,
+      30.576,
+      14.912
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 26,
+   "dataInk": true,
+   "element": "span",
+   "text": "热损坏 · 需要热修",
+   "target": "dev-alert-title",
+   "rect": [
+    110,
+    245,
+    130.656,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "normal",
+   "color": "rgb(239, 181, 166)",
+   "lineCount": 1,
+   "parent": "DIV",
+   "parentInnerBox": [
+    110,
+    244,
+    131,
+    24
+   ],
+   "parentContentBox": [
+    110,
+    244,
+    131,
+    24
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "热损坏 · 需要热修",
+     "lineBox": [
+      110,
+      244,
+      130.656,
+      24
+     ],
+     "inkBox": [
+      110.56,
+      248.864,
+      129.376,
+      14.848
+     ],
+     "advance": 130.656,
+     "rangeWidth": 130.656,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      110.56,
+      248.864,
+      129.376,
+      14.848
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 27,
+   "dataInk": true,
+   "element": "span",
+   "text": "热修",
+   "target": "dev-repair-label",
+   "rect": [
+    110,
+    273,
+    32,
+    24
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "normal",
+   "color": "rgb(239, 181, 166)",
+   "lineCount": 1,
+   "parent": "alert-repair-line",
+   "parentInnerBox": [
+    110,
+    271,
+    334,
+    28
+   ],
+   "parentContentBox": [
+    110,
+    271,
+    334,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "热修",
+     "lineBox": [
+      110,
+      273,
+      32,
+      24
+     ],
+     "inkBox": [
+      110.56,
+      277.864,
+      30.72,
+      14.848
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      110.56,
+      277.864,
+      30.72,
+      14.848
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 28,
+   "dataInk": true,
+   "element": "span",
+   "text": "120",
+   "target": "dev-repair-amount",
+   "rect": [
+    168,
+    271,
+    28.828,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 18,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(239, 181, 166)",
+   "lineCount": 1,
+   "parent": "alert-repair-line",
+   "parentInnerBox": [
+    110,
+    271,
+    334,
+    28
+   ],
+   "parentContentBox": [
+    110,
+    271,
+    334,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "120",
+     "lineBox": [
+      168,
+      270.5,
+      28.828,
+      28
+     ],
+     "inkBox": [
+      168.792,
+      277.896,
+      27.126,
+      13.356
+     ],
+     "advance": 28.818,
+     "rangeWidth": 28.828,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      168.792,
+      277.896,
+      27.126,
+      13.356
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 29,
+   "dataInk": true,
+   "element": "span",
+   "text": "/ 10 秒；修完暂停；维修不降温。",
+   "target": "dev-repair-rest",
+   "rect": [
+    200.828,
+    273,
+    242.688,
+    24
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "24px",
+   "whiteSpace": "normal",
+   "color": "rgb(239, 181, 166)",
+   "lineCount": 1,
+   "parent": "alert-repair-line",
+   "parentInnerBox": [
+    110,
+    271,
+    334,
+    28
+   ],
+   "parentContentBox": [
+    110,
+    271,
+    334,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "/ 10 秒；修完暂停；维修不降温。",
+     "lineBox": [
+      200.828,
+      273,
+      242.688,
+      24
+     ],
+     "inkBox": [
+      201.42,
+      277.8,
+      232.16,
+      14.944
+     ],
+     "advance": 242.672,
+     "rangeWidth": 242.688,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      201.42,
+      277.8,
+      232.16,
+      14.944
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 30,
+   "dataInk": true,
+   "element": "span",
+   "text": "全部22类",
+   "target": null,
+   "rect": [
+    102,
+    331.5,
+    63,
+    23
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 15,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "23px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(216, 230, 233)",
+   "lineCount": 1,
+   "parent": "BUTTON",
+   "parentInnerBox": [
+    94,
+    328,
+    79,
+    30
+   ],
+   "parentContentBox": [
+    102,
+    328,
+    63,
+    30
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "全部22类",
+     "lineBox": [
+      102,
+      331.5,
+      63,
+      23
+     ],
+     "inkBox": [
+      102.54,
+      336.155,
+      61.62,
+      13.845
+     ],
+     "advance": 63,
+     "rangeWidth": 63,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      102.54,
+      336.155,
+      61.62,
+      13.845
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 31,
+   "dataInk": true,
+   "element": "span",
+   "text": "风险设备",
+   "target": null,
+   "rect": [
+    188,
+    331.5,
+    60,
+    23
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 15,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "23px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(216, 230, 233)",
+   "lineCount": 1,
+   "parent": "BUTTON",
+   "parentInnerBox": [
+    180,
+    328,
+    76,
+    30
+   ],
+   "parentContentBox": [
+    188,
+    328,
+    60,
+    30
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "风险设备",
+     "lineBox": [
+      188,
+      331.5,
+      60,
+      23
+     ],
+     "inkBox": [
+      188.735,
+      336.065,
+      58.605,
+      13.98
+     ],
+     "advance": 60,
+     "rangeWidth": 60,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      188.735,
+      336.065,
+      58.605,
+      13.98
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 32,
+   "dataInk": true,
+   "element": "span",
+   "text": "清除筛选",
+   "target": null,
+   "rect": [
+    271,
+    331.5,
+    60,
+    23
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 15,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "23px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(216, 230, 233)",
+   "lineCount": 1,
+   "parent": "BUTTON",
+   "parentInnerBox": [
+    263,
+    328,
+    76,
+    30
+   ],
+   "parentContentBox": [
+    271,
+    328,
+    60,
+    30
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "清除筛选",
+     "lineBox": [
+      271,
+      331.5,
+      60,
+      23
+     ],
+     "inkBox": [
+      271.855,
+      336.14,
+      58.5,
+      13.92
+     ],
+     "advance": 60,
+     "rangeWidth": 60,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      271.855,
+      336.14,
+      58.5,
+      13.92
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 33,
+   "dataInk": true,
+   "element": "span",
+   "text": "1–8 / 8台",
+   "target": null,
+   "rect": [
+    354,
+    331.5,
+    68.875,
+    23
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 15,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "23px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(216, 230, 233)",
+   "lineCount": 1,
+   "parent": "BUTTON",
+   "parentInnerBox": [
+    346,
+    328,
+    85,
+    30
+   ],
+   "parentContentBox": [
+    354,
+    328,
+    69,
+    30
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "1–8 / 8台",
+     "lineBox": [
+      354,
+      331.5,
+      68.875,
+      23
+     ],
+     "inkBox": [
+      354.66,
+      336.2,
+      67.38,
+      13.815
+     ],
+     "advance": 68.865,
+     "rangeWidth": 68.875,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      354.66,
+      336.2,
+      67.38,
+      13.815
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 34,
+   "dataInk": true,
+   "element": "span",
+   "text": "设备",
+   "target": null,
+   "rect": [
+    105,
+    382,
+    32,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "thead",
+   "parentInnerBox": [
+    93,
+    375,
+    622,
+    42
+   ],
+   "parentContentBox": [
+    105,
+    375,
+    598,
+    42
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "设备",
+     "lineBox": [
+      105,
+      382,
+      32,
+      28
+     ],
+     "inkBox": [
+      105.72,
+      388.736,
+      30.576,
+      14.912
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      105.72,
+      388.736,
+      30.576,
+      14.912
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 35,
+   "dataInk": true,
+   "element": "span",
+   "text": "占地",
+   "target": null,
+   "rect": [
+    610.875,
+    382,
+    32,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "thead",
+   "parentInnerBox": [
+    93,
+    375,
+    622,
+    42
+   ],
+   "parentContentBox": [
+    105,
+    375,
+    598,
+    42
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "占地",
+     "lineBox": [
+      610.875,
+      382,
+      32,
+      28
+     ],
+     "inkBox": [
+      613.387,
+      388.928,
+      28.832,
+      14.672
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      613.387,
+      388.928,
+      28.832,
+      14.672
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 36,
+   "dataInk": true,
+   "element": "span",
+   "text": "状态",
+   "target": null,
+   "rect": [
+    670.875,
+    382,
+    32,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "thead",
+   "parentInnerBox": [
+    93,
+    375,
+    622,
+    42
+   ],
+   "parentContentBox": [
+    105,
+    375,
+    598,
+    42
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "状态",
+     "lineBox": [
+      670.875,
+      382,
+      32,
+      28
+     ],
+     "inkBox": [
+      671.547,
+      388.784,
+      30.608,
+      14.784
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      671.547,
+      388.784,
+      30.608,
+      14.784
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 37,
+   "dataInk": true,
+   "element": "span",
+   "text": "#1 风力发电机",
+   "target": null,
+   "rect": [
+    145,
+    434.5,
+    101.359,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "device-row chosen",
+   "parentInnerBox": [
+    93,
+    417,
+    622,
+    57
+   ],
+   "parentContentBox": [
+    105,
+    417,
+    598,
+    57
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "#1 风力发电机",
+     "lineBox": [
+      145,
+      431.5,
+      101.359,
+      28
+     ],
+     "inkBox": [
+      145.432,
+      438.316,
+      100.304,
+      14.848
+     ],
+     "advance": 101.344,
+     "rangeWidth": 101.359,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      145.432,
+      438.316,
+      100.304,
+      14.848
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 38,
+   "dataInk": true,
+   "element": "span",
+   "text": "1×1",
+   "target": null,
+   "rect": [
+    544.875,
+    431.5,
+    48,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    544.875,
+    431.5,
+    48,
+    28
+   ],
+   "parentContentBox": [
+    544.875,
+    431.5,
+    48,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "1×1",
+     "lineBox": [
+      544.875,
+      431.5,
+      22.516,
+      28
+     ],
+     "inkBox": [
+      545.579,
+      440.076,
+      20.096,
+      11.424
+     ],
+     "advance": 22.512,
+     "rangeWidth": 22.516,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      545.579,
+      440.076,
+      20.096,
+      11.424
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 39,
+   "dataInk": true,
+   "element": "span",
+   "text": "热损坏",
+   "target": null,
+   "rect": [
+    622.875,
+    431.5,
+    80,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    622.875,
+    431.5,
+    80,
+    28
+   ],
+   "parentContentBox": [
+    622.875,
+    431.5,
+    80,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "热损坏",
+     "lineBox": [
+      622.875,
+      431.5,
+      48,
+      28
+     ],
+     "inkBox": [
+      623.435,
+      438.364,
+      46.832,
+      14.832
+     ],
+     "advance": 48,
+     "rangeWidth": 48,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      623.435,
+      438.364,
+      46.832,
+      14.832
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 40,
+   "dataInk": true,
+   "element": "span",
+   "text": "#2 散热风扇",
+   "target": null,
+   "rect": [
+    145,
+    492.5,
+    88.531,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "device-row ",
+   "parentInnerBox": [
+    93,
+    475,
+    622,
+    57
+   ],
+   "parentContentBox": [
+    105,
+    475,
+    598,
+    57
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "#2 散热风扇",
+     "lineBox": [
+      145,
+      489.5,
+      88.531,
+      28
+     ],
+     "inkBox": [
+      145.432,
+      496.316,
+      86.24,
+      14.88
+     ],
+     "advance": 88.528,
+     "rangeWidth": 88.531,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      145.432,
+      496.316,
+      86.24,
+      14.88
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 41,
+   "dataInk": true,
+   "element": "span",
+   "text": "1×1",
+   "target": null,
+   "rect": [
+    544.875,
+    489.5,
+    48,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    544.875,
+    489.5,
+    48,
+    28
+   ],
+   "parentContentBox": [
+    544.875,
+    489.5,
+    48,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "1×1",
+     "lineBox": [
+      544.875,
+      489.5,
+      22.516,
+      28
+     ],
+     "inkBox": [
+      545.579,
+      498.076,
+      20.096,
+      11.424
+     ],
+     "advance": 22.512,
+     "rangeWidth": 22.516,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      545.579,
+      498.076,
+      20.096,
+      11.424
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 42,
+   "dataInk": true,
+   "element": "span",
+   "text": "已建",
+   "target": null,
+   "rect": [
+    622.875,
+    489.5,
+    80,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    622.875,
+    489.5,
+    80,
+    28
+   ],
+   "parentContentBox": [
+    622.875,
+    489.5,
+    80,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "已建",
+     "lineBox": [
+      622.875,
+      489.5,
+      32,
+      28
+     ],
+     "inkBox": [
+      624.395,
+      496.396,
+      29.712,
+      14.56
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      624.395,
+      496.396,
+      29.712,
+      14.56
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 43,
+   "dataInk": true,
+   "element": "span",
+   "text": "#3 升压站",
+   "target": null,
+   "rect": [
+    145,
+    550.5,
+    72.531,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "device-row ",
+   "parentInnerBox": [
+    93,
+    533,
+    622,
+    57
+   ],
+   "parentContentBox": [
+    105,
+    533,
+    598,
+    57
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "#3 升压站",
+     "lineBox": [
+      145,
+      547.5,
+      72.531,
+      28
+     ],
+     "inkBox": [
+      145.432,
+      554.412,
+      71.264,
+      14.736
+     ],
+     "advance": 72.528,
+     "rangeWidth": 72.531,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      145.432,
+      554.412,
+      71.264,
+      14.736
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 44,
+   "dataInk": true,
+   "element": "span",
+   "text": "2×2",
+   "target": null,
+   "rect": [
+    544.875,
+    547.5,
+    48,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    544.875,
+    547.5,
+    48,
+    28
+   ],
+   "parentContentBox": [
+    544.875,
+    547.5,
+    48,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "2×2",
+     "lineBox": [
+      544.875,
+      547.5,
+      28.891,
+      28
+     ],
+     "inkBox": [
+      545.867,
+      555.852,
+      26.896,
+      11.648
+     ],
+     "advance": 28.88,
+     "rangeWidth": 28.891,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      545.867,
+      555.852,
+      26.896,
+      11.648
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 45,
+   "dataInk": true,
+   "element": "span",
+   "text": "已建",
+   "target": null,
+   "rect": [
+    622.875,
+    547.5,
+    80,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    622.875,
+    547.5,
+    80,
+    28
+   ],
+   "parentContentBox": [
+    622.875,
+    547.5,
+    80,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "已建",
+     "lineBox": [
+      622.875,
+      547.5,
+      32,
+      28
+     ],
+     "inkBox": [
+      624.395,
+      554.396,
+      29.712,
+      14.56
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      624.395,
+      554.396,
+      29.712,
+      14.56
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 46,
+   "dataInk": true,
+   "element": "span",
+   "text": "#4 输电塔",
+   "target": null,
+   "rect": [
+    145,
+    608.5,
+    72.531,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "device-row ",
+   "parentInnerBox": [
+    93,
+    591,
+    622,
+    57
+   ],
+   "parentContentBox": [
+    105,
+    591,
+    598,
+    57
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "#4 输电塔",
+     "lineBox": [
+      145,
+      605.5,
+      72.531,
+      28
+     ],
+     "inkBox": [
+      145.432,
+      612.38,
+      71.536,
+      14.72
+     ],
+     "advance": 72.528,
+     "rangeWidth": 72.531,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 37.10000133514404
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      145.432,
+      612.38,
+      71.536,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 37.10000133514404
+     }
+    }
+   ]
+  },
+  {
+   "idx": 47,
+   "dataInk": true,
+   "element": "span",
+   "text": "1×2",
+   "target": null,
+   "rect": [
+    544.875,
+    605.5,
+    48,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    544.875,
+    605.5,
+    48,
+    28
+   ],
+   "parentContentBox": [
+    544.875,
+    605.5,
+    48,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "1×2",
+     "lineBox": [
+      544.875,
+      605.5,
+      25.703,
+      28
+     ],
+     "inkBox": [
+      545.579,
+      613.852,
+      24,
+      11.648
+     ],
+     "advance": 25.696,
+     "rangeWidth": 25.703,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 35.5
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      545.579,
+      613.852,
+      24,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 35.5
+     }
+    }
+   ]
+  },
+  {
+   "idx": 48,
+   "dataInk": true,
+   "element": "span",
+   "text": "已建",
+   "target": null,
+   "rect": [
+    622.875,
+    605.5,
+    80,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    622.875,
+    605.5,
+    80,
+    28
+   ],
+   "parentContentBox": [
+    622.875,
+    605.5,
+    80,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "已建",
+     "lineBox": [
+      622.875,
+      605.5,
+      32,
+      28
+     ],
+     "inkBox": [
+      624.395,
+      612.396,
+      29.712,
+      14.56
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 36.95600128173828
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      624.395,
+      612.396,
+      29.712,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 36.95600128173828
+     }
+    }
+   ]
+  },
+  {
+   "idx": 49,
+   "dataInk": true,
+   "element": "span",
+   "text": "#5 降压变电站",
+   "target": null,
+   "rect": [
+    145,
+    666.5,
+    104.531,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "device-row ",
+   "parentInnerBox": [
+    93,
+    649,
+    622,
+    57
+   ],
+   "parentContentBox": [
+    105,
+    649,
+    598,
+    57
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "#5 降压变电站",
+     "lineBox": [
+      145,
+      663.5,
+      104.531,
+      28
+     ],
+     "inkBox": [
+      145.432,
+      670.236,
+      103.264,
+      14.912
+     ],
+     "advance": 104.528,
+     "rangeWidth": 104.531,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 95.14800071716309
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      145.432,
+      670.236,
+      103.264,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 95.14800071716309
+     }
+    }
+   ]
+  },
+  {
+   "idx": 50,
+   "dataInk": true,
+   "element": "span",
+   "text": "2×2",
+   "target": null,
+   "rect": [
+    544.875,
+    663.5,
+    48,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    544.875,
+    663.5,
+    48,
+    28
+   ],
+   "parentContentBox": [
+    544.875,
+    663.5,
+    48,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "2×2",
+     "lineBox": [
+      544.875,
+      663.5,
+      28.891,
+      28
+     ],
+     "inkBox": [
+      545.867,
+      671.852,
+      26.896,
+      11.648
+     ],
+     "advance": 28.88,
+     "rangeWidth": 28.891,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 93.5
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      545.867,
+      671.852,
+      26.896,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 93.5
+     }
+    }
+   ]
+  },
+  {
+   "idx": 51,
+   "dataInk": true,
+   "element": "span",
+   "text": "已建",
+   "target": null,
+   "rect": [
+    622.875,
+    663.5,
+    80,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    622.875,
+    663.5,
+    80,
+    28
+   ],
+   "parentContentBox": [
+    622.875,
+    663.5,
+    80,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "已建",
+     "lineBox": [
+      622.875,
+      663.5,
+      32,
+      28
+     ],
+     "inkBox": [
+      624.395,
+      670.396,
+      29.712,
+      14.56
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 94.95600128173828
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      624.395,
+      670.396,
+      29.712,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 94.95600128173828
+     }
+    }
+   ]
+  },
+  {
+   "idx": 52,
+   "dataInk": true,
+   "element": "span",
+   "text": "#6 配电站",
+   "target": null,
+   "rect": [
+    145,
+    724.5,
+    72.531,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "device-row ",
+   "parentInnerBox": [
+    93,
+    707,
+    622,
+    57
+   ],
+   "parentContentBox": [
+    105,
+    707,
+    598,
+    57
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "#6 配电站",
+     "lineBox": [
+      145,
+      721.5,
+      72.531,
+      28
+     ],
+     "inkBox": [
+      145.432,
+      728.412,
+      71.264,
+      14.624
+     ],
+     "advance": 72.528,
+     "rangeWidth": 72.531,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 153.03600120544434
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 23.036001205444336
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      145.432,
+      728.412,
+      71.264,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 153.03600120544434
+     }
+    }
+   ]
+  },
+  {
+   "idx": 53,
+   "dataInk": true,
+   "element": "span",
+   "text": "1×3",
+   "target": null,
+   "rect": [
+    544.875,
+    721.5,
+    48,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    544.875,
+    721.5,
+    48,
+    28
+   ],
+   "parentContentBox": [
+    544.875,
+    721.5,
+    48,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "1×3",
+     "lineBox": [
+      544.875,
+      721.5,
+      25.703,
+      28
+     ],
+     "inkBox": [
+      545.579,
+      729.852,
+      24.192,
+      11.872
+     ],
+     "advance": 25.696,
+     "rangeWidth": 25.703,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 151.72400093078613
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 21.724000930786133
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      545.579,
+      729.852,
+      24.192,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 151.72400093078613
+     }
+    }
+   ]
+  },
+  {
+   "idx": 54,
+   "dataInk": true,
+   "element": "span",
+   "text": "已建",
+   "target": null,
+   "rect": [
+    622.875,
+    721.5,
+    80,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    622.875,
+    721.5,
+    80,
+    28
+   ],
+   "parentContentBox": [
+    622.875,
+    721.5,
+    80,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "已建",
+     "lineBox": [
+      622.875,
+      721.5,
+      32,
+      28
+     ],
+     "inkBox": [
+      624.395,
+      728.396,
+      29.712,
+      14.56
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 152.95600128173828
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 22.95600128173828
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      624.395,
+      728.396,
+      29.712,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 152.95600128173828
+     }
+    }
+   ]
+  },
+  {
+   "idx": 55,
+   "dataInk": true,
+   "element": "span",
+   "text": "#7 居民供电接入站",
+   "target": null,
+   "rect": [
+    145,
+    782.5,
+    135.688,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "device-row ",
+   "parentInnerBox": [
+    93,
+    765,
+    622,
+    57
+   ],
+   "parentContentBox": [
+    105,
+    765,
+    598,
+    57
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "#7 居民供电接入站",
+     "lineBox": [
+      145,
+      779.5,
+      135.688,
+      28
+     ],
+     "inkBox": [
+      145.432,
+      786.3,
+      134.416,
+      14.864
+     ],
+     "advance": 135.68,
+     "rangeWidth": 135.688,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 211.16400146484375
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 81.16400146484375
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      145.432,
+      786.3,
+      134.416,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 211.16400146484375
+     }
+    }
+   ]
+  },
+  {
+   "idx": 56,
+   "dataInk": true,
+   "element": "span",
+   "text": "1×1",
+   "target": null,
+   "rect": [
+    544.875,
+    779.5,
+    48,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    544.875,
+    779.5,
+    48,
+    28
+   ],
+   "parentContentBox": [
+    544.875,
+    779.5,
+    48,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "1×1",
+     "lineBox": [
+      544.875,
+      779.5,
+      22.516,
+      28
+     ],
+     "inkBox": [
+      545.579,
+      788.076,
+      20.096,
+      11.424
+     ],
+     "advance": 22.512,
+     "rangeWidth": 22.516,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 209.5
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 79.5
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      545.579,
+      788.076,
+      20.096,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 209.5
+     }
+    }
+   ]
+  },
+  {
+   "idx": 57,
+   "dataInk": true,
+   "element": "span",
+   "text": "已建",
+   "target": null,
+   "rect": [
+    622.875,
+    779.5,
+    80,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    622.875,
+    779.5,
+    80,
+    28
+   ],
+   "parentContentBox": [
+    622.875,
+    779.5,
+    80,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "已建",
+     "lineBox": [
+      622.875,
+      779.5,
+      32,
+      28
+     ],
+     "inkBox": [
+      624.395,
+      786.396,
+      29.712,
+      14.56
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 210.95600128173828
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 80.95600128173828
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      624.395,
+      786.396,
+      29.712,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 210.95600128173828
+     }
+    }
+   ]
+  },
+  {
+   "idx": 58,
+   "dataInk": true,
+   "element": "span",
+   "text": "#8 研究室",
+   "target": null,
+   "rect": [
+    145,
+    840.5,
+    72.531,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "device-row ",
+   "parentInnerBox": [
+    93,
+    823,
+    622,
+    57
+   ],
+   "parentContentBox": [
+    105,
+    823,
+    598,
+    57
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "#8 研究室",
+     "lineBox": [
+      145,
+      837.5,
+      72.531,
+      28
+     ],
+     "inkBox": [
+      145.432,
+      844.284,
+      71.04,
+      14.832
+     ],
+     "advance": 72.528,
+     "rangeWidth": 72.531,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 269.1160011291504
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 139.1160011291504
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      145.432,
+      844.284,
+      71.04,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 269.1160011291504
+     }
+    }
+   ]
+  },
+  {
+   "idx": 59,
+   "dataInk": true,
+   "element": "span",
+   "text": "1×1",
+   "target": null,
+   "rect": [
+    544.875,
+    837.5,
+    48,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    544.875,
+    837.5,
+    48,
+    28
+   ],
+   "parentContentBox": [
+    544.875,
+    837.5,
+    48,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "1×1",
+     "lineBox": [
+      544.875,
+      837.5,
+      22.516,
+      28
+     ],
+     "inkBox": [
+      545.579,
+      846.076,
+      20.096,
+      11.424
+     ],
+     "advance": 22.512,
+     "rangeWidth": 22.516,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 267.5
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 137.5
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      545.579,
+      846.076,
+      20.096,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 267.5
+     }
+    }
+   ]
+  },
+  {
+   "idx": 60,
+   "dataInk": true,
+   "element": "span",
+   "text": "已建",
+   "target": null,
+   "rect": [
+    622.875,
+    837.5,
+    80,
+    28
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "SPAN",
+   "parentInnerBox": [
+    622.875,
+    837.5,
+    80,
+    28
+   ],
+   "parentContentBox": [
+    622.875,
+    837.5,
+    80,
+    28
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "已建",
+     "lineBox": [
+      622.875,
+      837.5,
+      32,
+      28
+     ],
+     "inkBox": [
+      624.395,
+      844.396,
+      29.712,
+      14.56
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 268.9560012817383
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 138.95600128173828
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      624.395,
+      844.396,
+      29.712,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 268.9560012817383
+     }
+    }
+   ]
+  },
+  {
+   "idx": 61,
+   "dataInk": true,
+   "element": "span",
+   "text": "设备编号 1 · 风力发电机",
+   "target": null,
+   "rect": [
+    745.875,
+    391,
+    174.406,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "28px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "detail-name",
+   "parentInnerBox": [
+    745.875,
+    388,
+    469,
+    32
+   ],
+   "parentContentBox": [
+    745.875,
+    388,
+    469,
+    32
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "设备编号 1 · 风力发电机",
+     "lineBox": [
+      745.875,
+      388,
+      174.406,
+      28
+     ],
+     "inkBox": [
+      746.595,
+      394.736,
+      173.072,
+      14.928
+     ],
+     "advance": 174.4,
+     "rangeWidth": 174.406,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      746.595,
+      394.736,
+      173.072,
+      14.928
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 62,
+   "dataInk": true,
+   "element": "span",
+   "text": "占地 1×1",
+   "target": null,
+   "rect": [
+    809.875,
+    438,
+    78.547,
+    34
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 21,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "34px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "detail-art",
+   "parentInnerBox": [
+    745.875,
+    420,
+    469,
+    70
+   ],
+   "parentContentBox": [
+    745.875,
+    420,
+    469,
+    70
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "占地 1×1",
+     "lineBox": [
+      809.875,
+      437.5,
+      78.547,
+      34
+     ],
+     "inkBox": [
+      813.172,
+      444.843,
+      72.996,
+      19.257
+     ],
+     "advance": 78.54,
+     "rangeWidth": 78.547,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      813.172,
+      444.843,
+      72.996,
+      19.257
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 63,
+   "dataInk": true,
+   "element": "span",
+   "text": "等级",
+   "target": null,
+   "rect": [
+    745.875,
+    498,
+    32,
+    29
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "detailrow",
+   "parentInnerBox": [
+    745.875,
+    490,
+    469,
+    45
+   ],
+   "parentContentBox": [
+    745.875,
+    498,
+    469,
+    29
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "等级",
+     "lineBox": [
+      745.875,
+      498,
+      32,
+      26
+     ],
+     "inkBox": [
+      746.755,
+      503.832,
+      30.512,
+      14.784
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      746.755,
+      503.832,
+      30.512,
+      14.784
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 64,
+   "dataInk": true,
+   "element": "span",
+   "text": "等级 0",
+   "target": null,
+   "rect": [
+    1168.063,
+    500,
+    46.938,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "detailrow",
+   "parentInnerBox": [
+    745.875,
+    490,
+    469,
+    45
+   ],
+   "parentContentBox": [
+    745.875,
+    498,
+    469,
+    29
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "等级 0",
+     "lineBox": [
+      1168.063,
+      498,
+      46.938,
+      26
+     ],
+     "inkBox": [
+      1168.942,
+      503.832,
+      45.248,
+      14.784
+     ],
+     "advance": 46.928,
+     "rangeWidth": 46.938,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1168.942,
+      503.832,
+      45.248,
+      14.784
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 65,
+   "dataInk": true,
+   "element": "span",
+   "text": "热量",
+   "target": null,
+   "rect": [
+    745.875,
+    544,
+    32,
+    29
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "detailrow",
+   "parentInnerBox": [
+    745.875,
+    536,
+    469,
+    45
+   ],
+   "parentContentBox": [
+    745.875,
+    544,
+    469,
+    29
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "热量",
+     "lineBox": [
+      745.875,
+      544,
+      32,
+      26
+     ],
+     "inkBox": [
+      746.435,
+      549.864,
+      30.608,
+      14.832
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      746.435,
+      549.864,
+      30.608,
+      14.832
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 66,
+   "dataInk": true,
+   "element": "span",
+   "text": "120 热量（超温）",
+   "target": null,
+   "rect": [
+    1088.047,
+    546,
+    126.953,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "detailrow",
+   "parentInnerBox": [
+    745.875,
+    536,
+    469,
+    45
+   ],
+   "parentContentBox": [
+    745.875,
+    544,
+    469,
+    29
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "120 热量（超温）",
+     "lineBox": [
+      1088.047,
+      544,
+      126.953,
+      26
+     ],
+     "inkBox": [
+      1088.751,
+      549.768,
+      114.992,
+      14.944
+     ],
+     "advance": 126.944,
+     "rangeWidth": 126.953,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      1088.751,
+      549.768,
+      114.992,
+      14.944
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 67,
+   "dataInk": true,
+   "element": "span",
+   "text": "剩余寿命",
+   "target": null,
+   "rect": [
+    745.875,
+    590,
+    64,
+    29
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "detailrow",
+   "parentInnerBox": [
+    745.875,
+    582,
+    469,
+    45
+   ],
+   "parentContentBox": [
+    745.875,
+    590,
+    469,
+    29
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "剩余寿命",
+     "lineBox": [
+      745.875,
+      590,
+      64,
+      26
+     ],
+     "inkBox": [
+      746.643,
+      595.896,
+      62.528,
+      14.832
+     ],
+     "advance": 64,
+     "rangeWidth": 64,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 20.72800064086914
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      746.643,
+      595.896,
+      62.528,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 20.72800064086914
+     }
+    }
+   ]
+  },
+  {
+   "idx": 68,
+   "dataInk": true,
+   "element": "span",
+   "text": "0 秒",
+   "target": null,
+   "rect": [
+    1184.063,
+    592,
+    30.938,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "detailrow",
+   "parentInnerBox": [
+    745.875,
+    582,
+    469,
+    45
+   ],
+   "parentContentBox": [
+    745.875,
+    590,
+    469,
+    29
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "0 秒",
+     "lineBox": [
+      1184.063,
+      590,
+      30.938,
+      26
+     ],
+     "inkBox": [
+      1184.863,
+      595.96,
+      29.552,
+      14.592
+     ],
+     "advance": 30.928,
+     "rangeWidth": 30.938,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 20.552000045776367
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      1184.863,
+      595.96,
+      29.552,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 20.552000045776367
+     }
+    }
+   ]
+  },
+  {
+   "idx": 69,
+   "dataInk": true,
+   "element": "span",
+   "text": "升级资格",
+   "target": null,
+   "rect": [
+    745.875,
+    636,
+    64,
+    29
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "detailrow",
+   "parentInnerBox": [
+    745.875,
+    628,
+    469,
+    45
+   ],
+   "parentContentBox": [
+    745.875,
+    636,
+    469,
+    29
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "升级资格",
+     "lineBox": [
+      745.875,
+      636,
+      64,
+      26
+     ],
+     "inkBox": [
+      746.755,
+      641.88,
+      62.496,
+      14.8
+     ],
+     "advance": 64,
+     "rangeWidth": 64,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 66.6800012588501
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      746.755,
+      641.88,
+      62.496,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 66.6800012588501
+     }
+    }
+   ]
+  },
+  {
+   "idx": 70,
+   "dataInk": true,
+   "element": "span",
+   "text": "科技未解锁：单座一级改良",
+   "target": null,
+   "rect": [
+    1023,
+    638,
+    192,
+    22
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "detailrow",
+   "parentInnerBox": [
+    745.875,
+    628,
+    469,
+    45
+   ],
+   "parentContentBox": [
+    745.875,
+    636,
+    469,
+    29
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "科技未解锁：单座一级改良",
+     "lineBox": [
+      1023,
+      636,
+      192,
+      26
+     ],
+     "inkBox": [
+      1023.56,
+      641.736,
+      190.784,
+      14.992
+     ],
+     "advance": 192,
+     "rangeWidth": 192,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 66.72800064086914
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      1023.56,
+      641.736,
+      190.784,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 66.72800064086914
+     }
+    }
+   ]
+  },
+  {
+   "idx": 71,
+   "dataInk": true,
+   "element": "span",
+   "text": "恢复发电",
+   "target": null,
+   "rect": [
+    754.875,
+    691,
+    64,
+    26
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(216, 230, 233)",
+   "lineCount": 1,
+   "parent": "BUTTON",
+   "parentInnerBox": [
+    746.875,
+    685,
+    80,
+    38
+   ],
+   "parentContentBox": [
+    754.875,
+    685,
+    64,
+    38
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "恢复发电",
+     "lineBox": [
+      754.875,
+      691,
+      64,
+      26
+     ],
+     "inkBox": [
+      755.531,
+      696.784,
+      62.672,
+      14.864
+     ],
+     "advance": 64,
+     "rangeWidth": 64,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 121.64800071716309
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      755.531,
+      696.784,
+      62.672,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 121.64800071716309
+     }
+    }
+   ]
+  },
+  {
+   "idx": 72,
+   "dataInk": true,
+   "element": "span",
+   "text": "出售…",
+   "target": null,
+   "rect": [
+    844.875,
+    691,
+    48,
+    26
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(216, 230, 233)",
+   "lineCount": 1,
+   "parent": "BUTTON",
+   "parentInnerBox": [
+    836.875,
+    685,
+    64,
+    38
+   ],
+   "parentContentBox": [
+    844.875,
+    685,
+    48,
+    38
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "出售…",
+     "lineBox": [
+      844.875,
+      691,
+      48,
+      26
+     ],
+     "inkBox": [
+      846.603,
+      696.832,
+      44.576,
+      14.832
+     ],
+     "advance": 48,
+     "rangeWidth": 48,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 121.66400146484375
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      846.603,
+      696.832,
+      44.576,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 121.66400146484375
+     }
+    }
+   ]
+  },
+  {
+   "idx": 73,
+   "dataInk": true,
+   "element": "span",
+   "text": "热修完成后保持暂停；维修不降低热量。",
+   "target": null,
+   "rect": [
+    745.875,
+    733,
+    270,
+    21
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 15,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "23px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "P",
+   "parentInnerBox": [
+    745.875,
+    732,
+    469,
+    23
+   ],
+   "parentContentBox": [
+    745.875,
+    732,
+    469,
+    23
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "热修完成后保持暂停；维修不降低热量。",
+     "lineBox": [
+      745.875,
+      732,
+      270,
+      23
+     ],
+     "inkBox": [
+      746.4,
+      736.625,
+      260.175,
+      14.01
+     ],
+     "advance": 270,
+     "rangeWidth": 270,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 160.63500022888184
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 30.635000228881836
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      746.4,
+      736.625,
+      260.175,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 160.63500022888184
+     }
+    }
+   ]
+  },
+  {
+   "idx": 74,
+   "dataInk": true,
+   "element": "span",
+   "text": "操作前按真实状态核对条件；不自动恢复发电。",
+   "target": null,
+   "rect": [
+    745.875,
+    764,
+    315,
+    21
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 15,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "23px",
+   "whiteSpace": "normal",
+   "color": "rgb(222, 234, 237)",
+   "lineCount": 1,
+   "parent": "P",
+   "parentInnerBox": [
+    745.875,
+    763,
+    469,
+    23
+   ],
+   "parentContentBox": [
+    745.875,
+    763,
+    469,
+    23
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "操作前按真实状态核对条件；不自动恢复发电。",
+     "lineBox": [
+      745.875,
+      763,
+      315,
+      23
+     ],
+     "inkBox": [
+      746.565,
+      767.58,
+      305.01,
+      14.055
+     ],
+     "advance": 315,
+     "rangeWidth": 315,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [
+      {
+       "id": "device-scroll",
+       "scrollable": true,
+       "overflow": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 191.63500022888184
+       }
+      }
+     ],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 61.635000228881836
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": false,
+     "visInk": [
+      746.565,
+      767.58,
+      305.01,
+      0
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": true,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 191.63500022888184
+     }
+    }
+   ]
+  },
+  {
+   "idx": 75,
+   "dataInk": true,
+   "element": "span",
+   "text": "地图定位",
+   "target": "action-locate",
+   "rect": [
+    107,
+    631,
+    64,
+    26
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(216, 230, 233)",
+   "lineCount": 1,
+   "parent": "locate",
+   "parentInnerBox": [
+    94,
+    625,
+    90,
+    38
+   ],
+   "parentContentBox": [
+    102,
+    625,
+    74,
+    38
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "地图定位",
+     "lineBox": [
+      107,
+      631,
+      64,
+      26
+     ],
+     "inkBox": [
+      107.576,
+      636.784,
+      62.768,
+      14.848
+     ],
+     "advance": 64,
+     "rangeWidth": 64,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      107.576,
+      636.784,
+      62.768,
+      14.848
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 76,
+   "dataInk": true,
+   "element": "span",
+   "text": "移动",
+   "target": "action-move",
+   "rect": [
+    207,
+    631,
+    32,
+    26
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(216, 230, 233)",
+   "lineCount": 1,
+   "parent": "move",
+   "parentInnerBox": [
+    194,
+    625,
+    58,
+    38
+   ],
+   "parentContentBox": [
+    202,
+    625,
+    42,
+    38
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "移动",
+     "lineBox": [
+      207,
+      631,
+      32,
+      26
+     ],
+     "inkBox": [
+      207.512,
+      636.864,
+      30.368,
+      14.768
+     ],
+     "advance": 32,
+     "rangeWidth": 32,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      207.512,
+      636.864,
+      30.368,
+      14.768
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 77,
+   "dataInk": true,
+   "element": "span",
+   "text": "逐座升级",
+   "target": "action-upgrade",
+   "rect": [
+    277,
+    631,
+    64,
+    26
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(129, 151, 157)",
+   "lineCount": 1,
+   "parent": "upgrade",
+   "parentInnerBox": [
+    262,
+    625,
+    94,
+    38
+   ],
+   "parentContentBox": [
+    270,
+    625,
+    78,
+    38
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "逐座升级",
+     "lineBox": [
+      277,
+      631,
+      64,
+      26
+     ],
+     "inkBox": [
+      277.864,
+      636.736,
+      62.528,
+      14.896
+     ],
+     "advance": 64,
+     "rangeWidth": 64,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      277.864,
+      636.736,
+      62.528,
+      14.896
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 78,
+   "dataInk": true,
+   "element": "span",
+   "text": "科技未解锁：单座一级改良",
+   "target": "upgrade-reason",
+   "rect": [
+    385,
+    634,
+    168,
+    20
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 14,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "20px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(196, 178, 142)",
+   "lineCount": 1,
+   "parent": "upgrade-reason",
+   "parentInnerBox": [
+    363,
+    624,
+    190,
+    40
+   ],
+   "parentContentBox": [
+    363,
+    624,
+    190,
+    40
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "科技未解锁：单座一级改良",
+     "lineBox": [
+      385,
+      634,
+      168,
+      20
+     ],
+     "inkBox": [
+      385.49,
+      637.394,
+      166.936,
+      13.118
+     ],
+     "advance": 168,
+     "rangeWidth": 168,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      385.49,
+      637.394,
+      166.936,
+      13.118
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  },
+  {
+   "idx": 79,
+   "dataInk": true,
+   "element": "span",
+   "text": "热修…",
+   "target": "action-repair",
+   "rect": [
+    584,
+    631,
+    48,
+    26
+   ],
+   "fontFamily": "DesignRegular, \"PingFang SC\", sans-serif",
+   "fontSize": 16,
+   "fontWeight": "400",
+   "fontSynthesis": "none",
+   "lineHeight": "26px",
+   "whiteSpace": "nowrap",
+   "color": "rgb(36, 28, 18)",
+   "lineCount": 1,
+   "parent": "repair",
+   "parentInnerBox": [
+    570,
+    625,
+    76,
+    38
+   ],
+   "parentContentBox": [
+    578,
+    625,
+    60,
+    38
+   ],
+   "lines": [
+    {
+     "line": 0,
+     "text": "热修…",
+     "lineBox": [
+      584,
+      631,
+      48,
+      26
+     ],
+     "inkBox": [
+      584.56,
+      636.864,
+      45.744,
+      14.848
+     ],
+     "advance": 48,
+     "rangeWidth": 48,
+     "inkVsLine": {
+      "top": 0,
+      "bottom": 0
+     },
+     "inkVsAdvance": {
+      "left": 0,
+      "right": 0
+     },
+     "inkVsParent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsParentContent": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkVsClip": [],
+     "viewportOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     },
+     "inkInLine": true,
+     "inkInParent": true,
+     "inkInParentContent": true,
+     "inkVisible": true,
+     "visInk": [
+      584.56,
+      636.864,
+      45.744,
+      14.848
+     ],
+     "partiallyClipped": false,
+     "partialAxis": [],
+     "fullyHidden": false,
+     "clipOverflow": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+     }
+    }
+   ]
+  }
+ ],
+ "scrolls": [
+  {
+   "id": "device-scroll",
+   "rect": [
+    93,
+    375,
+    1158,
+    215
+   ],
+   "clientHeight": 215,
+   "scrollHeight": 506,
+   "clientWidth": 1143,
+   "scrollWidth": 1143,
+   "scrollTop": 0,
+   "horizontalOverflow": false,
+   "scrollbarWidth": 15,
+   "scrollbarColor": "rgb(124, 149, 158) rgb(23, 43, 52)"
+  }
+ ],
+ "images": 25,
+ "missingImages": [],
+ "deviceScale": 1,
+ "viewport": [
+  1280,
+  720
+ ],
+ "fontsReady": "loaded",
+ "fontFaces": [
+  {
+   "family": "DesignRegular",
+   "weight": "400",
+   "status": "loaded"
+  }
+ ],
+ "platformFonts": {
+  "nodes": 80,
+  "faceGlyphTally": {
+   "PingFangSC-Regular": 436
+  },
+  "targets": [
+   {
+    "idx": 21,
+    "text": "返回地图（Esc）",
+    "dataInk": true,
+    "target": "action-return",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 9
+     }
+    ]
+   },
+   {
+    "idx": 26,
+    "text": "热损坏 · 需要热修",
+    "dataInk": true,
+    "target": "dev-alert-title",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 10
+     }
+    ]
+   },
+   {
+    "idx": 27,
+    "text": "热修",
+    "dataInk": true,
+    "target": "dev-repair-label",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 28,
+    "text": "120",
+    "dataInk": true,
+    "target": "dev-repair-amount",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 29,
+    "text": "/ 10 秒；修完暂停；维修不降温。",
+    "dataInk": true,
+    "target": "dev-repair-rest",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 18
+     }
+    ]
+   },
+   {
+    "idx": 75,
+    "text": "地图定位",
+    "dataInk": true,
+    "target": "action-locate",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 4
+     }
+    ]
+   },
+   {
+    "idx": 76,
+    "text": "移动",
+    "dataInk": true,
+    "target": "action-move",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 77,
+    "text": "逐座升级",
+    "dataInk": true,
+    "target": "action-upgrade",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 4
+     }
+    ]
+   },
+   {
+    "idx": 78,
+    "text": "科技未解锁：单座一级改良",
+    "dataInk": true,
+    "target": "upgrade-reason",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 12
+     }
+    ]
+   },
+   {
+    "idx": 79,
+    "text": "热修…",
+    "dataInk": true,
+    "target": "action-repair",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   }
+  ],
+  "all": [
+   {
+    "idx": 0,
+    "text": "能源工厂",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 4
+     }
+    ]
+   },
+   {
+    "idx": 1,
+    "text": "经营与建设",
+    "dataInk": false,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 5
+     }
+    ]
+   },
+   {
+    "idx": 2,
+    "text": "第 1 天 · 06:00",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 13
+     }
+    ]
+   },
+   {
+    "idx": 3,
+    "text": "早高峰",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 4,
+    "text": "980",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 5,
+    "text": "0",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 1
+     }
+    ]
+   },
+   {
+    "idx": 6,
+    "text": "研究点",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 7,
+    "text": "已保存",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 8,
+    "text": "建造",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 9,
+    "text": "区域",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 10,
+    "text": "运营",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 11,
+    "text": "研究",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 12,
+    "text": "设备",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 13,
+    "text": "教程",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 14,
+    "text": "设置",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 15,
+    "text": "供电链完整",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 5
+     }
+    ]
+   },
+   {
+    "idx": 16,
+    "text": "主题：白天 · 演示布局",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 12
+     }
+    ]
+   },
+   {
+    "idx": 17,
+    "text": "鼠标悬停查看 · M 移动 · R 旋转 · Esc 返回",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 29
+     }
+    ]
+   },
+   {
+    "idx": 18,
+    "text": "教程　帮助　通知历史",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 10
+     }
+    ]
+   },
+   {
+    "idx": 19,
+    "text": "设备 · 告警",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 7
+     }
+    ]
+   },
+   {
+    "idx": 20,
+    "text": "F01 平原试验站 · 信息与操作",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 17
+     }
+    ]
+   },
+   {
+    "idx": 21,
+    "text": "返回地图（Esc）",
+    "dataInk": true,
+    "target": "action-return",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 9
+     }
+    ]
+   },
+   {
+    "idx": 22,
+    "text": "区域",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 23,
+    "text": "运营",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 24,
+    "text": "研究",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 25,
+    "text": "设备",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 26,
+    "text": "热损坏 · 需要热修",
+    "dataInk": true,
+    "target": "dev-alert-title",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 10
+     }
+    ]
+   },
+   {
+    "idx": 27,
+    "text": "热修",
+    "dataInk": true,
+    "target": "dev-repair-label",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 28,
+    "text": "120",
+    "dataInk": true,
+    "target": "dev-repair-amount",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 29,
+    "text": "/ 10 秒；修完暂停；维修不降温。",
+    "dataInk": true,
+    "target": "dev-repair-rest",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 18
+     }
+    ]
+   },
+   {
+    "idx": 30,
+    "text": "全部22类",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 5
+     }
+    ]
+   },
+   {
+    "idx": 31,
+    "text": "风险设备",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 4
+     }
+    ]
+   },
+   {
+    "idx": 32,
+    "text": "清除筛选",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 4
+     }
+    ]
+   },
+   {
+    "idx": 33,
+    "text": "1–8 / 8台",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 8
+     }
+    ]
+   },
+   {
+    "idx": 34,
+    "text": "设备",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 35,
+    "text": "占地",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 36,
+    "text": "状态",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 37,
+    "text": "#1 风力发电机",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 8
+     }
+    ]
+   },
+   {
+    "idx": 38,
+    "text": "1×1",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 39,
+    "text": "热损坏",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 40,
+    "text": "#2 散热风扇",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 7
+     }
+    ]
+   },
+   {
+    "idx": 41,
+    "text": "1×1",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 42,
+    "text": "已建",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 43,
+    "text": "#3 升压站",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 6
+     }
+    ]
+   },
+   {
+    "idx": 44,
+    "text": "2×2",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 45,
+    "text": "已建",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 46,
+    "text": "#4 输电塔",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 6
+     }
+    ]
+   },
+   {
+    "idx": 47,
+    "text": "1×2",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 48,
+    "text": "已建",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 49,
+    "text": "#5 降压变电站",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 8
+     }
+    ]
+   },
+   {
+    "idx": 50,
+    "text": "2×2",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 51,
+    "text": "已建",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 52,
+    "text": "#6 配电站",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 6
+     }
+    ]
+   },
+   {
+    "idx": 53,
+    "text": "1×3",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 54,
+    "text": "已建",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 55,
+    "text": "#7 居民供电接入站",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 10
+     }
+    ]
+   },
+   {
+    "idx": 56,
+    "text": "1×1",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 57,
+    "text": "已建",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 58,
+    "text": "#8 研究室",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 6
+     }
+    ]
+   },
+   {
+    "idx": 59,
+    "text": "1×1",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 60,
+    "text": "已建",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 61,
+    "text": "设备编号 1 · 风力发电机",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 14
+     }
+    ]
+   },
+   {
+    "idx": 62,
+    "text": "占地 1×1",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 6
+     }
+    ]
+   },
+   {
+    "idx": 63,
+    "text": "等级",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 64,
+    "text": "等级 0",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 4
+     }
+    ]
+   },
+   {
+    "idx": 65,
+    "text": "热量",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 66,
+    "text": "120 热量（超温）",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 10
+     }
+    ]
+   },
+   {
+    "idx": 67,
+    "text": "剩余寿命",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 4
+     }
+    ]
+   },
+   {
+    "idx": 68,
+    "text": "0 秒",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 69,
+    "text": "升级资格",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 4
+     }
+    ]
+   },
+   {
+    "idx": 70,
+    "text": "科技未解锁：单座一级改良",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 12
+     }
+    ]
+   },
+   {
+    "idx": 71,
+    "text": "恢复发电",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 4
+     }
+    ]
+   },
+   {
+    "idx": 72,
+    "text": "出售…",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   },
+   {
+    "idx": 73,
+    "text": "热修完成后保持暂停；维修不降低热量。",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 18
+     }
+    ]
+   },
+   {
+    "idx": 74,
+    "text": "操作前按真实状态核对条件；不自动恢复发电。",
+    "dataInk": true,
+    "target": null,
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 21
+     }
+    ]
+   },
+   {
+    "idx": 75,
+    "text": "地图定位",
+    "dataInk": true,
+    "target": "action-locate",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 4
+     }
+    ]
+   },
+   {
+    "idx": 76,
+    "text": "移动",
+    "dataInk": true,
+    "target": "action-move",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 2
+     }
+    ]
+   },
+   {
+    "idx": 77,
+    "text": "逐座升级",
+    "dataInk": true,
+    "target": "action-upgrade",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 4
+     }
+    ]
+   },
+   {
+    "idx": 78,
+    "text": "科技未解锁：单座一级改良",
+    "dataInk": true,
+    "target": "upgrade-reason",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 12
+     }
+    ]
+   },
+   {
+    "idx": 79,
+    "text": "热修…",
+    "dataInk": true,
+    "target": "action-repair",
+    "fonts": [
+     {
+      "familyName": "PingFang SC",
+      "postScriptName": "PingFangSC-Regular",
+      "isCustomFont": false,
+      "glyphCount": 3
+     }
+    ]
+   }
+  ],
+  "nonPingFangRegular": []
+ },
+ "scrollbarPaint": [
+  {
+   "id": "device-scroll",
+   "scrollbarWidth": 15,
+   "thumbLenApprox": 91.4,
+   "thumb": [
+    1242.5,
+    407
+   ],
+   "track": [
+    1242.5,
+    584
+   ],
+   "thumbRGB": [
+    124,
+    149,
+    158
+   ],
+   "trackRGB": [
+    23,
+    43,
+    52
+   ],
+   "distinct": true
+  }
+ ],
+ "scrollEvidence": {
+  "method": "b08: all text nodes, line rects inside scroll client box",
+  "scrollMax": 291,
+  "clientHeight": 215,
+  "step": 151,
+  "frames": [
+   {
+    "png": "runs/run2-all22/pages/DEV-ALERT-1280-125-day/scroll-0-top0.png",
+    "scrollTop": 0,
+    "sha256": "5d68cdb3dd2807ccd917e453f8572e70de0942e691272d46721042ea20244164",
+    "fullyVisibleTexts": [
+     "0:设备",
+     "1:占地",
+     "2:状态",
+     "3:#1 风力发电机",
+     "4:1×1",
+     "5:热损坏",
+     "6:#2 散热风扇",
+     "7:1×1",
+     "8:已建",
+     "9:#3 升压站",
+     "10:2×2",
+     "11:已建",
+     "27:设备编号 1 · 风力发电机",
+     "28:占地 1×1",
+     "29:等级",
+     "30:等级 0",
+     "31:热量",
+     "32:120 热量（超温）"
+    ]
+   },
+   {
+    "png": "runs/run2-all22/pages/DEV-ALERT-1280-125-day/scroll-1-top151.png",
+    "scrollTop": 151,
+    "sha256": "c5e864770e3a95a97578be92910c92f20d5267901fc039efd15daf9847bb4dd6",
+    "fullyVisibleTexts": [
+     "9:#3 升压站",
+     "10:2×2",
+     "11:已建",
+     "12:#4 输电塔",
+     "13:1×2",
+     "14:已建",
+     "15:#5 降压变电站",
+     "16:2×2",
+     "17:已建",
+     "31:热量",
+     "32:120 热量（超温）",
+     "33:剩余寿命",
+     "34:0 秒",
+     "35:升级资格",
+     "36:科技未解锁：单座一级改良",
+     "37:恢复发电",
+     "38:出售…"
+    ]
+   },
+   {
+    "png": "runs/run2-all22/pages/DEV-ALERT-1280-125-day/scroll-2-top291.png",
+    "scrollTop": 291,
+    "sha256": "4000e8ab9a03c9975c418523a92545ea3ab30876c3ce2f878e4d4277d25138d1",
+    "fullyVisibleTexts": [
+     "15:#5 降压变电站",
+     "16:2×2",
+     "17:已建",
+     "18:#6 配电站",
+     "19:1×3",
+     "20:已建",
+     "21:#7 居民供电接入站",
+     "22:1×1",
+     "23:已建",
+     "24:#8 研究室",
+     "25:1×1",
+     "26:已建",
+     "37:恢复发电",
+     "38:出售…",
+     "39:热修完成后保持暂停；维修不降低热量。",
+     "40:操作前按真实状态核对条件；不自动恢复发电。"
+    ]
+   }
+  ],
+  "totalTextsInScroll": 41,
+  "firstScreenFullyVisible": [
+   "0:设备",
+   "1:占地",
+   "2:状态",
+   "3:#1 风力发电机",
+   "4:1×1",
+   "5:热损坏",
+   "6:#2 散热风扇",
+   "7:1×1",
+   "8:已建",
+   "9:#3 升压站",
+   "10:2×2",
+   "11:已建",
+   "27:设备编号 1 · 风力发电机",
+   "28:占地 1×1",
+   "29:等级",
+   "30:等级 0",
+   "31:热量",
+   "32:120 热量（超温）"
+  ],
+  "firstScreenCount": 18,
+  "neverFullyVisibleInAnyFrame": []
+ },
+ "id": "DEV-ALERT-1280-125-day",
+ "condition": {
+  "page": "DEV",
+  "ui": 125,
+  "theme": "day"
+ },
+ "renderedAt": "2026-11-08T14:41:59.577Z",
+ "browser": "153.0.8010.12",
+ "sourceHashes": {
+  "scene.html": "bbde711e121f8711d48f7f658a495a56bc288d8e07040e5513efa67254fd6403",
+  "scene.js": "04a68fa345477a8ec19f6dfd6e2b049d27c4735a1684e4d97ca2d6d7df6db17f",
+  "scene.css": "cefd4ed3aae436e91a075a471ca5e0e5af1347ab13de87531e4d864055c1661c",
+  "inputs.json": "2430850f06070eaf04b2c3a38fdf710a435328d922f9283e0cab6aba1fa0c0c9",
+  "prepare.py": "7cc77a6c99e1ae3dd53101b5157493cd3552e2ce4e0308c8f5328e09532faccf",
+  "render.mjs": "6e3a13ddb91ec38741f01589d80c87dab3d51db256aa2c4dec04c4573d6894ed"
+ },
+ "errorsAll": [
+  "console:Unsafe attempt to load URL file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-08-claude-revision/scene.html?page=DEV&ui=125&theme=day from frame with URL file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-08-claude-revision/scene.html?page=DEV&ui=125&theme=day. 'file:' URLs are treated as unique security origins.\n"
+ ],
+ "knownNoise": [
+  "console:Unsafe attempt to load URL file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-08-claude-revision/scene.html?page=DEV&ui=125&theme=day from frame with URL file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-08-claude-revision/scene.html?page=DEV&ui=125&theme=day. 'file:' URLs are treated as unique security origins.\n"
+ ],
+ "errors": [],
+ "elapsedMs": 249,
+ "pngSHA256": "5d68cdb3dd2807ccd917e453f8572e70de0942e691272d46721042ea20244164"
+}

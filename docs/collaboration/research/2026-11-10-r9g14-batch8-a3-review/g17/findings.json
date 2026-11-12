@@ -1,0 +1,77 @@
+{
+  "group": "g17",
+  "candidate": "suite-r3r9g14b8-r2（HEAD 62537c908c4c00e57a8f8ede9c49d34880c18b10，用户未批准）",
+  "standard": "A3 第 1 节逐页对照；断行按 decisions/2026-11-08-r9g14-followups-offscreen-render.md §12（汉字间断行不计）",
+  "images_viewed": 24,
+  "items": [
+    {
+      "item": "W1 去掉防拆词词表",
+      "verdict": "resolved",
+      "evidence": [
+        "suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/RES-DETAIL-1920x1080-125-day.png",
+        "suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/RES-LOCKED-1920x1080-125-day.png",
+        "suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-AGG-1280x720-100-day.png"
+      ],
+      "reason": "本组可见：“没有倒/计时”“再显/示完成”“损/失”“热/修”等均为汉字间断行（§12 允许），对应行首行均排满、无行尾空白；数字+单位（120 研究点、360 研究点、10 秒、100 热量、150 热量、24 电量/秒、600 秒）与 T1-00/T1-02/T2-00 均未拆；无行首禁则标点或“×”“→”。"
+    },
+    {
+      "item": "W2 行尾空白",
+      "verdict": "resolved",
+      "evidence": [
+        "suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R0-1280x720-100-day.png",
+        "suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R0-1920x1080-100-day.png"
+      ],
+      "reason": "本组可见的 W2 文案改动只有风险说明“热量超过 100 后”（ZH-G1-R0/R1 警示框）：第七批 1280@100 为“…超过 / 100 热量后”（首行约 1 字余白），现为“热量超 / 过 100 后”，首行排满；1920@100 断为“100 / 后，”，不违反四条。本组无 SET-*/STATE-BANKRUPT/REG-*/草稿说明页。该改动偏离产品原文，实现者已列需设计决定（D8 §6 第 4 条）。"
+    },
+    {"item": "W3 帮助页文案", "verdict": "not-in-group", "evidence": [], "reason": "本组无帮助页。"},
+    {
+      "item": "B2 滚动区首屏整行",
+      "verdict": "resolved",
+      "evidence": [
+        "suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-AGG-1280x720-100-day.png",
+        "suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-AGG-1280x720-100-night.png"
+      ],
+      "reason": "ZH-AGG 1280@100 右栏首屏末行为完整的“供电路径”标题，节点卡整块隐藏，不再有半露文字行（第七批：节点行只露顶部约 8 px）。卡片只露上半边框、无底边框（minor，实现者已列需设计决定 D8 §6 第 2 条），不判为未修。"
+    },
+    {"item": "B2b 教程浮窗", "verdict": "not-in-group", "evidence": [], "reason": "本组无 12SLOT-locate / 12SLOT-tutorial。"}
+  ],
+  "batch7_known": [
+    {"id": "C2-R9g14B7-ZH-AGG-RIGHT-SCROLL-HALF-ROW", "pages": "ZH-AGG 1280@100 day/night", "status": "resolved"},
+    {"id": "C2-R9g14B7-ZH-AGG-WARN-WORD-SPLIT（“损/失”）", "pages": "ZH-AGG 1280@100 day/night", "status": "not-counted-under-§12"},
+    {"id": "ZH-AGG 警示框下方空白（第七批 diff）", "pages": "ZH-AGG 1280@100 day/night", "status": "not-resolved"},
+    {"id": "C2-R9g14B6-g13-03（“倒/计时”）", "pages": "RES-DETAIL 1920@125 day/night", "status": "not-counted-under-§12", "note": "现为“没有倒/计时。”，汉字间断行；第七批记的首行约 1 字行尾空白已不在"},
+    {"id": "C2-R9g14B6-g13-04（“显/示”）", "pages": "RES-LOCKED 1920@125 day/night", "status": "not-counted-under-§12", "note": "现为“再显/示完成。”，汉字间断行；首行行尾空白已不在"},
+    {"id": "ZH-G1-R0/R1 1920@100 “热/修”拆分", "pages": "ZH-G1-R0、ZH-G1-R1 1920@100 day/night", "status": "not-counted-under-§12"},
+    {"id": "C2-R9g14B7-SYS-PROGRESS-EMPTY-ICON-OVERLAP", "pages": "SYS-PROGRESS 1920@125 night（本组 6 变体均可见）", "status": "not-resolved", "note": "不在第八批范围（g19）"},
+    {"id": "页面级旧差异：FLOW-RECOVERY 地图上下深色空带（1920@125）、RES-DETAIL/RES-LOCKED 的 BACKCHIP/DETAIL-SPLIT/DETAIL-COPY/CARD-WEIGHT/EFFECTS-COPY、SYS-PROGRESS 标题/列表/按钮组等", "status": "not-resolved", "note": "均不在第八批范围"}
+  ],
+  "new_issues": [
+    {
+      "id": "C2-R9g14B8-SYS-PROGRESS-DONE-1920-150-NIGHT-NO-DIALOG",
+      "page": "SYS-PROGRESS-DONE",
+      "variant": "1920x1080 / 150 / night",
+      "observation": "截图只显示主界面，没有“本地进度已保存”弹窗（成就/教程卡、A01–A06 列表、按钮全缺）",
+      "design_basis": "pages-r3/SYS-PROGRESS-DONE/mockup-1920-100-day.png（无同变体设计图）",
+      "severity": "blocker",
+      "caused_by_batch8": "否（确认：已读第七批同位置图，同样无弹窗）；第七批该行无复验记录，补记。原因可能是截图时刻弹窗未打开（推断，未验证）"
+    },
+    {
+      "id": "C2-R9g14B8-ZH-AGG-PATH-CARD-OPEN-FRAME",
+      "page": "ZH-AGG",
+      "variant": "1280x720 / 100 / day、night",
+      "observation": "右栏“供电路径”卡节点整块隐藏后，卡片只显示标题和上半边框，左右竖边框在滚动区底边截断、无底边框（约 y540–578）",
+      "design_basis": "无设计图",
+      "severity": "minor",
+      "caused_by_batch8": "是（确认：本批整行规则所致）；实现者已列需设计决定（D8 §6 第 2 条）"
+    },
+    {
+      "id": "C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE",
+      "page": "ZH-G1-R0、ZH-G1-R1",
+      "variant": "1280@100 与 1920@100，day/night（共 8 张）",
+      "observation": "超温风险警示框高度大于文字，文字下方约 2 行高空白（与 ZH-AGG 第七批记的“警示框下方空白”同类）",
+      "design_basis": "无设计图",
+      "severity": "minor",
+      "caused_by_batch8": "否（确认：ZH-G1-R0 1280@100 day 第七批同位置图同样存在；其余推断）"
+    }
+  ]
+}

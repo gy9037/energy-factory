@@ -1,0 +1,42 @@
+{
+  "page": "LAY-08",
+  "design_read": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/LAY-08/mockup-1920-100-day.png（无同变体设计图）"],
+  "rows": [
+    {
+      "window": "1920x1080",
+      "scale": 125,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/LAY-08-1920x1080-125-night.png",
+      "sha256_from_list": "3ce19ba075f85c46b547afd15da72b79bcfd89ac053e7d2663e55d0a7d87b660（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup-1920-100-day.png。仍在：页面级差异——设计为主界面（地图+收入与供电右栏）上的删除图纸确认框，实际为“布局草稿”编辑器全屏背景（左建造列表/差额表、中草稿地图、右草稿供电路径/预测产出/草稿最新预览）；确认框正文文案与设计不同（“删除“演示布局”？删除后不能恢复。/只删除图纸文件，不改变游戏和草稿。” vs 设计“删除选中的本地图纸。/当前游戏布局不变；删除后图纸不可恢复。”）；确认框正文与按钮区间距较设计紧。差额表首屏 5 整行（标题 2 行 + 采购支出/净支出/余额 992 金币 → 预计 992 金币），末行整行，无半行，其下约 1 行空白（已列需设计决定）。右栏“草稿最新预览”卡底“撤销新增”为灰字完整显示，与 before 相同。目视与 before 无可辨差异（已读 before 核对，差异推断为地图动画小块）。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "差额表首屏末行“余额 992 金币 → 预计 992 金币”整行；右栏说明三行完整；无半行；与 before 一致，无回退"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "“未/应用”“Enter 选/中”为汉字间断行，按 §12 不计；无文字消失、截断或布局跳动"},
+        {"item": "X1–X6 / R1 / R2 / B2b", "verdict": "not-applicable", "note": "本页无扩建弹窗、无 FLOW-CANCEL-REPAIR/教程浮窗"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080",
+      "scale": 150,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/LAY-08-1920x1080-150-night.png",
+      "sha256_from_list": "0cbb9f34ee26047b69d75dd2a1686e121fdf462715a1372e5380d890170cdf64（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup-1920-100-day.png。仍在：页面级差异（同上：布局草稿背景、确认框文案不同）；确认框左右较宽，右缘压住背景右栏左缘（“草稿最新预览”“计划”“当前余额”“草稿共 8 台设备”“单击…”等行首字被遮，背景遮罩）。差额表首屏 4 整行（标题 2 行 + 采购支出·出售回收 / 净支出 0 金币），余额行整行隐藏，其下约 1 行空白（已列需设计决定，minor）。右栏说明“…移动格光标、/Enter 选中；…中键或 Space+左键/平移，滚轮缩放”，Enter、Space+左键 未拆，无行尾空白。与上一轮描述一致；未读 before。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "差额表首屏末行“净支出 0 金币”整行，无半行；右栏草稿最新预览卡内各行整行"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "“继续；/未应用）”行首为汉字，无禁则标点行首；无文字消失、截断或布局跳动"},
+        {"item": "X1–X6 / R1 / R2 / B2b", "verdict": "not-applicable", "note": "本页无扩建弹窗、无 FLOW-CANCEL-REPAIR/教程浮窗"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

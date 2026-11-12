@@ -1,0 +1,41 @@
+{
+ "group": "g22",
+ "pages": ["ZH-G1BADGE-R1", "ZH-G1BADGE-R2", "ZH-G1BADGE-R3", "ZH-G1BADGE-SELECTED-R0", "ZH-T06-short"],
+ "note": "本组 5 页均无设计图、均无本批指定项（连带）。所有结论为静态目视，sha256 未由本人重算。",
+ "a_items": [
+  {"item": "A1", "status": "not-in-group", "reason": "本组无帮助页；顺带观察：本组 11 张玩家可见文字无“RP”（顶栏/概况为“研究点”）。"},
+  {"item": "A2", "status": "not-in-group", "reason": "无 H11"},
+  {"item": "A3", "status": "not-in-group", "reason": "无帮助页底栏"},
+  {"item": "A4", "status": "not-in-group", "reason": "无 H05/帮助正文"},
+  {"item": "A5", "status": "not-in-group", "reason": "无 H03/H10/H11/H12/H14；顺带观察：ZH-G1BADGE-SELECTED-R0 超温警示框写“高于 100 热量”，无“100 H”。"},
+  {"item": "B1", "status": "not-in-group（连带未见回退）", "paths": ["…/suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png", "…/ZH-T06-1280x720-150-short.png"], "reason": "本组无 B1 上报处。SELECTED-R0 超温警示框三行正文（含“100 热量”“10 秒寿命”）未拆、无行首标点；T06 弹窗正文各为单行，无拆词。"},
+  {"item": "B2", "status": "not-in-group（连带：右栏详情首屏整行在 SELECTED-R0 未生效，not-resolved，非回退）", "paths": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png", "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-night.png"], "reason": "报告称整行规则已接入 selection_panel 右栏详情；但本页右栏首屏末端“供电路径”芯片行仍只露上沿（半行），与第六批相同。B2 指定页 FLOW-CANCEL-REPAIR 不在本组，故不对 B2 本身下结论，仅记录该连带处未覆盖。"},
+  {"item": "B3", "status": "not-in-group（连带 resolved 观感）", "paths": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png"], "reason": "悬浮标签“风机底座 · 1×1”末字不贴边，较第六批图右内距略增（目视约 +1–2 px）。指定页 LAY-01 不在本组。"},
+  {"item": "C1", "status": "not-in-group（顺带观察，不强判）", "paths": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-R1-1920x1080-100-night.png"], "reason": "1920@100 经营概况数值（8 台 / 售电优先 / 0 研究点）目视比左侧标签略粗，与 Medium 观感一致；本组无 125/150% 同页可比，无法目视精确判定字重。"}
+ ],
+ "batch6_issues": [],
+ "batch6_issues_note": "本组 11 行 batch6_issues 全为空，无需逐条处理。",
+ "new_diffs": [
+  {
+   "id": "C2-R9g14B7-G22-01",
+   "page": "ZH-G1BADGE-SELECTED-R0",
+   "variants": ["1280x720@100 day", "1280x720@100 night"],
+   "phenomenon": "右栏详情滚动区首屏底部“供电路径”卡的节点芯片行（发电/升压/输电）被视口底边切开，只露上沿约 6 px（半行可见），紧贴其下的“热修…（120 · 10 秒）”按钮行。",
+   "design_basis": "无设计图；依据 A3 第 1 节第 4 条（无裁切）与 R9d4 首屏整行规则（任务 B2 所述）。",
+   "severity": "major",
+   "caused_by_batch7": "否。确认（day：第六批同位置图同样存在）；night 为推断。属本批 B2 整行规则在右栏详情接入后仍未覆盖的情形（推断：规则按文字行计算，未把芯片行作为整行单元）。",
+   "regression": false
+  },
+  {
+   "id": "C2-R9g14B7-G22-02",
+   "page": "ZH-T06-short",
+   "variants": ["1280x720@100/125/150", "1920x1080@100/125/150"],
+   "phenomenon": "底部状态栏消息框内“world-1.json：规则或内容版本不符，原文件已保留”字形下沿贴近或压到消息框底边（125/150 最明显）；100% 下该消息字号明显大于同栏“主题：白天 · 自动跟经营时间”，且大于 125% 时字号（缩放关系反常）。",
+   "design_basis": "无设计图；依据 A3 第 1 节第 3、4 条（字号层级、贴边）。",
+   "severity": "minor",
+   "caused_by_batch7": "否。确认（1280@150 对照第六批同位置图同样存在）；其余变体推断。第七批本页 hash 变化的可见原因仅为弹窗备份目录名中的运行时间戳。",
+   "regression": false
+  }
+ ],
+ "regressions_found": []
+}

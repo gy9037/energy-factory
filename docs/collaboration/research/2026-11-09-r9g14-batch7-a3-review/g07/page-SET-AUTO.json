@@ -1,0 +1,36 @@
+{
+  "page": "SET-AUTO",
+  "design_used": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/SET-AUTO/mockup.png（1280/100/day，与被验变体同）"
+  ],
+  "old_diff_source": "batch5_page_json / batch4_page_json 均为 null，无页面级旧差异清单；差异按设计图直接记录",
+  "batch7_items": ["连带（无本页指定项）"],
+  "rows": [
+    {
+      "window": "1280x720",
+      "scale": 100,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/SET-AUTO-1280x720-100-day.png",
+      "sha256_from_list": "389b5ac3fd5852d25a802e630da8d7fc0f9020877e889285cba6879a6b106eb4（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "标题栏：设计为设置图标 + 加粗“设置 · 仅本次会话”+ 右侧“Esc 返回”，标题区高约 70 px 且有分隔线；实际为圆角描边胶囊框内“− 设置 · 仅本次会话”，标题字号小、无设置图标，‘Esc 返回’贴右边框（布局/样式差异，旧问题仍在）",
+        "弹窗：设计无左侧橙色竖条；实际左缘有一条黄色竖线；弹窗上下边距与设计不同（设计 y≈25–695，实际 y≈53–665）",
+        "小节标题（界面缩放/主题/语言）设计为加粗白字，实际为常规字重；说明文字字号比设计小",
+        "按钮组：设计按钮等宽（100%/125%/150% 各约 90 px；白天/夜晚各约 90 px），实际按钮按文字宽度收缩、圆角更大、字号更大，排列紧密",
+        "多出设计没有的状态行“当前界面：100%（来源：启动参数）· 当前主题：…（经营时间）。”（多余区块）",
+        "提示框：设计第二行字号较小、框高较高并有下方留白；实际两行同字号，框更矮",
+        "“减弱动态、窗口模式、快捷键配置：当前版本尚未接入。”设计为小字、位于滚动区底部（被底栏遮挡一半为设计原样），实际为大字完整显示",
+        "底栏：设计有分隔线、“恢复默认（本会话）”与橙色实心“关闭”按钮，高约 50 px；实际按钮贴弹窗底边，‘关闭’为描边非实心橙色",
+        "仍在：以上各项与第六批 before 图视觉一致，属本批未修的旧页面级差异（batch5/batch4 页面 JSON 为 null，未能对 id）"
+      ],
+      "batch7_items": [
+        {"item": "连带（断行保护/WORD_SMART）", "status": "no visible change", "note": "与第六批 before 图目视逐行一致；“主题自动/（经营时间）。”换行位置未变，“（”在行首属允许的开括号；未见新的拆词、行首标点、行尾空白或溢出。hash 变化目视不可辨（推断为不可见连接符或栅格细节）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    }
+  ]
+}

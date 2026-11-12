@@ -1,0 +1,25 @@
+{
+  "group": "r11",
+  "pages": ["H11", "LAY-02", "LAY-04"],
+  "findings": [
+    {
+      "id": "C2-R9g14B6-R11-01",
+      "page": "LAY-04",
+      "variants": ["1920x1080@150 day", "1920x1080@150 night"],
+      "phenomenon": "左栏“差额表”滚动区最后可见行“余额 992 金币 → 预计 992 金币”下半被“详情/载入/删除”按钮行遮住（半行截断）；第五批同位置该行完整可见、按钮上方留空。区域可滚动，信息可通过滚动/“详情”获得。同一底层面板在 LAY-02 1920@150 也可见同样半行，但被二次确认模态遮罩覆盖，未单独计入。",
+      "severity": "minor",
+      "category": "截断（滚动区边界半行）",
+      "before_compared": true,
+      "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b5/jobs/r3s4-shot-1920-day/screens/LAY-04-1920x1080-150-day.png",
+      "font_caused": "推断（行高 +1~2px 使滚动区各行下移约 4–5px，边界由行间移到行中；night 未读旧图，按 day 推断）",
+      "severity_note": "按检查口径“被裁掉半行”可归 major；此处为可滚动区域的自然裁切边界，其他变体旧图本来就有半行落在边界，关键信息未丢失，故本人记 minor，交统筹合并核定。"
+    }
+  ],
+  "observations_not_counted": [
+    {"page": "H11/LAY-02/LAY-04", "item": "全角“·”“×”变宽，分隔符串（顶栏、底栏、计划清单、地图角标、右栏计划行）明显变松，未溢出；建造卡第二行半宽“·”与其他处全宽“·”不一致。实现者 report.md §5 第 1、2 项已列为需设计决定。", "font_caused": "确认（实现者度量 + 本人新旧图对照）"},
+    {"page": "H11/LAY-02/LAY-04", "item": "字重层次：Medium 标题与 Regular 正文可分辨但差别小，层次主要靠字号/颜色；旧字体拉丁数字为 SemiBold，金额原本自带加粗感，现与正文同重，金额不再突出。未达到“完全分不出层次、影响读取”。", "font_caused": "确认"},
+    {"page": "LAY-04 / LAY-02", "item": "1920@150 右栏“Ente / r 选中”英文拆词：第五批旧图已存在，非换字体引起。", "font_caused": "否（已对照）"},
+    {"page": "H11", "item": "1920@125/150 右侧面板左缘裁切：第五批旧图已存在，页面级既有差异。", "font_caused": "否（已对照）"},
+    {"page": "LAY-02", "item": "1280@125/150 二次确认清单需滚动：1280@125 旧图已有滚动条；1280@150 未对照，推断既有。", "font_caused": "否（125 已对照）/推断否（150）"}
+  ]
+}

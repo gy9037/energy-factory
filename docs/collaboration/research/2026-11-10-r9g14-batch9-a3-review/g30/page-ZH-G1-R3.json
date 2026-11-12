@@ -1,0 +1,40 @@
+{
+  "page": "ZH-G1-R3",
+  "design": "无设计图（todo.json design_dir 为 null，未查找）",
+  "rows": [
+    {
+      "window": "1280x720",
+      "scale": 100,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R3-1280x720-100-night.png",
+      "sha256_from_list": "f81b24f9b86bce776a45f5fcfb91c4c0146e8af638794f445d4fd04fd884a0c4（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，无法按 A3 第 1 节与效果图比对，故不判 PASS。仍在：无设计图。目视与 before 无可辨差异（已读 before_path 逐区对照：顶栏、左导航、地图标题与工具条、地图选框“风机底座 · 1×1”、新手教程入门条、右栏“风力发电机”底座占地/设备参数/警示框/供电路径/底部三按钮、状态栏均相同；hash 差异推断来自地图动画小块，未能目视定位）。警示框断点“热量超/过 100 后”“寿命耗尽会/发生”均在汉字间（§12 不计）。右栏无滚动截断，供电路径 6 节点“✓正常”完整。",
+      "batch9_items": [
+        {
+          "item": "整行规则不回退（墨迹带）",
+          "verdict": "resolved",
+          "note": "本图右栏可见区内容全部完整（警示框 4 行、供电路径两行节点、底部按钮），无只露上半/下半的文字行；与 before 相同，未出现新的半行或重新出现的行。"
+        },
+        {
+          "item": "断行 §12.2 四条；其他连带变化",
+          "verdict": "resolved",
+          "note": "无禁则标点行首、无数字与单位分开（“100 后”“10 秒”“600 秒”“24 电量/秒”同行）、无拉丁/数字串拆分、无非段末行行尾 ≥2 字宽空白；无文字消失、截断或布局跳动。"
+        },
+        {
+          "item": "X1–X6、R1、R2、B2b",
+          "verdict": "not-applicable",
+          "note": "本图无扩建弹窗、非 FLOW-CANCEL-REPAIR、非 FIRSTRUN-tutorial、无教程浮窗。"
+        }
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "prev_review_followup": [
+        "仍在：无设计图（PARTIAL 原因）",
+        "W1/W2（第八批 resolved）：警示框断点仍在汉字间，未回退"
+      ],
+      "before_read": true,
+      "viewed": true
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "page": "12SLOT-draft-selected",
+  "design": "无设计图（todo.json design_dir=null）。按任务表 B2 与 A3 第 1 节判定；无效果图可对照第 1–3 条，故最好结果为 PARTIAL；有裁切/遮挡记 FAIL。",
+  "page_level_old_diffs": "batch5_page_json / batch4_page_json 均为 null，无页面级旧差异口径。",
+  "batch7_items": ["B2"],
+  "rows": [
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-150-day-draft-selected.png",
+      "sha256_from_list": "2c186a6d81bbd03d356e9e5ad3e9a5ddb1b87087707946be4eef7cf3cf96d519（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无设计图。差额表首屏两行“差额表（当前预览，实际经营/继续；未应用）”完整，其下即“详情/载入/删除”按钮行，无半行被遮（B2 在本变体成立；与第六批目视相同，本变体第六批即无此问题）。左上建造列表第 3 张卡标题“太阳能电站”下半被“结束建造（Esc）”上方列表底边裁去，文字行被切开（A3 第 1 节第 4 条；建造列表不在 B2 接入范围，与第六批相同，既有）。地图悬浮标签“工业供电接入站底座 · 3×2”右内距较第六批略增（B3 通用改动，末字“2”不贴边）。模态顶部与底部仍可见底层主界面顶栏/状态栏残影（既有，推断）。",
+      "batch7_items": [
+        {"item": "B2 差额表首屏末行", "status": "resolved（本变体两行完整、无半行；第六批此变体已无该问题）"},
+        {"item": "连带 B3 标签内距", "status": "resolved/未见回退（“3×2”末字留出右内距）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-g03-004：草稿建造列表首屏末卡标题“太阳能电站”被半裁（既有，第六批同；非本批引起，已对照确认）"
+      ],
+      "before_read": true,
+      "before_compared": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/matrix-shot/screens/1280x720-150-day-draft-selected.png",
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1280x720-150-night-draft-selected.png",
+      "sha256_from_list": "4059ac5d93151d918c8030e52a8a16bcc2b3d600476ef2d5ad8e74ad582e7f18（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无设计图。与 1280@150 day 同布局，夜间配色：差额表两行完整无半行；“太阳能电站”卡标题下半被裁（同 C2-R9g14B7-g03-004，推断既有，本变体未对照 before）。",
+      "batch7_items": [
+        {"item": "B2 差额表首屏末行", "status": "resolved（两行完整、无半行）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-g03-004（同上；推断既有）"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-150-day-draft-selected.png",
+      "sha256_from_list": "398a9479e71ad53c55fa590636aeaa96da02c83cb3f80390f7b56aafad5c3426（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无设计图。B2 未修：左下差额表首屏末行“余额 980 金币 → 预计 980 金币”下半仍被“详情/载入/删除”按钮行遮住（字形下部不可见），与第六批同位置图目视完全一致——这正是任务表 B2 点名的“12SLOT-draft-selected 1920@150”。右栏操作说明“…R 旋转；方向键移 / 动格锚；…”把“移动”拆到两行（拆词，B1 同类；“Enter”已不拆）；第六批同样存在。其余：建造列表 5 卡 + 结束建造按钮完整；预测产出/草稿最新预览完整。",
+      "batch7_items": [
+        {"item": "B2 差额表首屏末行", "status": "not-resolved（末行仍被按钮行半遮，与第六批相同）"},
+        {"item": "B1 同类拆词（连带）", "status": "not-resolved：“方向键移/动格锚”拆词仍在（不在 B1 上报清单中，记新差异）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-g03-005：差额表首屏末行被按钮行半遮（B2 点名处未修；与第六批相同，已对照确认）",
+        "C2-R9g14B7-g03-003：右栏操作说明“方向键移/动格锚”拆词（既有，第六批同；本批词表未覆盖“移动”）"
+      ],
+      "before_read": true,
+      "before_compared": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/matrix-shot/screens/1920x1080-150-day-draft-selected.png",
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-150-night-draft-selected.png",
+      "sha256_from_list": "ae803bd0eeef9685a94400710b4ea8d59a7008578e149d89d08bbdadf70243ec（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无设计图。与 1920@150 day 同几何，夜间配色：差额表末行“余额 980 金币 → 预计 980 金币”下半被按钮行遮住；右栏“方向键移/动格锚”拆词。本变体未对照 before（按 day 推断与第六批相同）。",
+      "batch7_items": [
+        {"item": "B2 差额表首屏末行", "status": "not-resolved"},
+        {"item": "B1 同类拆词（连带）", "status": "not-resolved（“移/动”）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-g03-005（同上）",
+        "C2-R9g14B7-g03-003（同上）"
+      ],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

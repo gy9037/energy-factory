@@ -1,0 +1,33 @@
+{
+  "subject": "R9d8 batch-12 (R9d8-b12-20261110-v1)",
+  "reviewer": "independent static reviewer r5 (not d5c6701c / e30c64fc / c697d04b / r4)",
+  "method": "Read/Glob/Grep/Write only; no commands, no rendering, no hash recompute",
+  "status": "in-progress",
+  "png_reads": 0,
+  "inherited_from_e30c64fc": {
+    "source": "research/2026-11-10-r9d8-batch12-independent-review-r2/review.json",
+    "adopted_items": ["1.EXP-m", "1.EXP-k-color (R9d8-B12-R01)", "1.diff-json", "1.byteIdentical-3-pages", "1.V11-R04-R08", "1.selftest"],
+    "spot_checks_by_r5": [
+      {"claim": "product expansion_dialog.gd:60 REASON_RED #ff8a7a, :344 body_fs + 2", "result": "match (Grep :60, :200, :344)"},
+      {"claim": "B12 render-manifest.json:95-97/:164-166/:232-234 byteIdentical true sha f4f11e14/8de68791/aa9063fd", "result": "match (Grep); other 6 EXP-04 pages byteIdentical false at :310/:385/:460/:535/:610/:685"}
+    ],
+    "redo": "none"
+  },
+  "inherited_from_c697d04b": {
+    "source": "research/2026-11-10-r9d8-batch12-independent-review-r3/review.json",
+    "adopted_items": ["B12 EXP-04 1280@100/125/150 PASS-candidate", "B11 EXP-04 1280@100 reference comparison", "R01 note: deviation originates in coordinator prompt.txt:37; designer followed it; still user-confirmation item"],
+    "r5_confirmation": "r5 independently read decisions :134 ('颜色沿用候选 #efb5a6 为推断，随实现复验') and B12/prompt.txt:37 ('颜色按产品现状 #ff8a7a')"
+  },
+  "inherited_from_r4": {
+    "source": "research/2026-11-10-r9d8-batch12-independent-review-r4/review.json",
+    "adopted_items": ["B12 EXP-04 1920@100/125/150 PASS-candidate"],
+    "open_note_from_r4": "table labels look slightly heavier than body by eye; EXP-j 400 weight to be confirmed from measurements (r5 to check)"
+  },
+  "items": {
+    "1.EXP-j-weight": {"verdict": "consistent", "evidence": "B12 pages/EXP-04-1920-100-day/measurements.json:1254-1257 土地包 fontSize 16 fontWeight 400 SHSCN; B11 same page measurements.json:1242-1245 also 400 -> EXP-j was already in B11 and is unchanged (consistent with diff json showing only status/reason changes). Heavier look noted by r4 and r5 is bright #deeaed on dark, not weight.", "mark": "verified (measurements)"},
+    "1.images": {
+      "P9/r3s1-shot-1280-day/EXP-04-1280x720-100-day.png (product, unapproved)": {"verdict": "PASS-candidate (design-product consistency)", "reason": "product matches B12 1280@100 on the batch-12 items: status line '金币不足，暂不能购买' bold and one step above body (EXP-m body+2 Medium); red '无法购买： / · 金币不足，还差 [coin]92' (#ff8a7a-like, EXP-b2/k); table labels light regular (EXP-j); footnote/caption/Esc 返回 small (1280 12/14 kept). Modal ~x120..1160, y80..640, consistent. Difference = background: product shows real top bar/nav/right column/status bar dimmed under mask; B12 mockup has plain dark backdrop (R08 note, not a design-semantics change). Product screenshot is from unapproved batch-9 version; used only as current-state reference.", "mark": "verified (visual); png_reads=2"},
+      "B11/EXP-04-1920-100-day (comparison)": {"verdict": "reference", "reason": "B11: status line '金币不足，暂不能购买' same size as body rows; reason block pale salmon (#efb5a6-like) with coin icon; table labels 土地包/新增格数/总价/科技条件 appear bold (heavier than body), footnote/caption/Esc 返回 small (12/14 class). Modal geometry y~180..900, large empty area below caption (inherited). Versus r4's B12 1920@100 description, the expected diffs are status line size, reason colour, and secondary text size (d2). Whether B12 table labels moved to 400 (EXP-j) is checked against measurements next.", "mark": "verified (visual); png_reads=1"}
+    }
+  }
+}

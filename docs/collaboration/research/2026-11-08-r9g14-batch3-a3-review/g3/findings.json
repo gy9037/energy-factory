@@ -1,0 +1,51 @@
+{
+  "group": "g3",
+  "pages": ["FLOW-ACTIVATE", "FLOW-REPAIR"],
+  "rows_total": 24,
+  "note": "目视静态复验；无像素/取色工具；sha256 照 todo.json 抄写，未由本人重算。结论均为本人对图片的观察（已查看），涉及代码行为的部分只引用 D3/report.md 声明（未核源码）。",
+  "a_batch3_items": [
+    {"item": 1, "id": "C2-R9g14B2-DEV-EMPTY-BODY-MONEY-TEXT", "verdict": "not-in-group"},
+    {"item": 2, "id": "C2-R9g14B2-H05-150-LEVEL-WRAP", "verdict": "not-in-group"},
+    {"item": 3, "id": "C2-R9g14B2-RES-DETAIL-NOTE-SIZE", "verdict": "not-in-group"},
+    {"item": 4, "id": "C2-R9g14B2-ACTIVATE-BTN-ICON-HALO / REPAIR-CONFIRM-COIN-BACKING",
+     "verdict": "partial",
+     "evidence_paths": [
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b3/jobs/r3s4-shot-1920-day/screens/FLOW-ACTIVATE-1920x1080-100-day.png",
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b3/jobs/r3s4-shot-1920-day/screens/FLOW-ACTIVATE-1920x1080-150-day.png",
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b3/jobs/r3s4-shot-1280-day/screens/FLOW-ACTIVATE-1280x720-150-day.png",
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b3/jobs/r3s4-shot-1920-day/screens/FLOW-REPAIR-1920x1080-100-day.png",
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b3/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-1280x720-150-day.png"
+     ],
+     "reason": "已落实部分（24/24 目视）：启用确认、热修确认两个金色按钮内的深色圆盘/深色外圈已消失，未见超出金币直径的晕边或阴影；金币尺寸与正文金币相当；金币与数字间距、垂直对齐、整组在按钮内居中在 100/125/150、day/night 下都正常，无裁切、无折行；背景选中面板暗色“热修…”按钮的金币与正文一致、无阴影。未完全满足部分：(1) “在金色底上可辨”只是勉强满足——金币直接落在琥珀底上，颜色接近，100% 下（尤其 1920@100，约 11px）只能勉强辨认，看起来像浅色“©”，与正文深底上明显的琥珀金币外观并不一致；D3 所称的轻阴影目视不可分辨，没有起到提高可辨度的作用（推断）。(2) 禁用态 COIN_DISABLED 在本组 24 张中没有出现（两页按钮都是可用态），未能目视核对，只有 D3 声明的断言。(3) 与设计图对比：FLOW-REPAIR 设计按钮内金币小而偏灰，产品金币仍与正文同大（D3 已列为需设计决定）；FLOW-ACTIVATE 设计按钮为不可用态且不带金额，无直接对照。统筹若认为“勉强可辨”已满足要求，且禁用态另有证据，可改判 resolved。"},
+    {"item": 5, "id": "C2-R9g14B2-DEV-DETAIL-PANEL-CONTENT（内部代号部分）", "verdict": "not-in-group",
+     "side_note": "附带观察：FLOW-REPAIR 弹窗正文仍有“#1 G1 风力发电机”和“120 H”（热修确认正文，不是设备完整详情卡，不属第 5 项范围；属 V2/g2 旧差异 (c)）。"},
+    {"item": 6, "id": "第二批第 4 项补证（RES-LOCKED）", "verdict": "not-in-group"}
+  ],
+  "b_new_diffs": [
+    {"id": "C2-R9g14B3-GOLD-BTN-COIN-LOW-CONTRAST",
+     "page": "FLOW-ACTIVATE、FLOW-REPAIR",
+     "variants": "24/24，100% 最明显（1920@100、1280@100）",
+     "phenomenon": "去掉深色圆盘后，金色按钮内的金币直接画在琥珀底上，颜色相近，对比弱；100% 下只能勉强辨认，外观比正文金币浅、存在感弱。",
+     "design_basis": "FLOW-REPAIR mockup.png / mockup-1920-100-day.png 按钮内金币小而偏灰但清晰可读；任务第 4 项要求“在金色底上保证可辨，可用细描边或轻阴影”。",
+     "severity": "minor",
+     "caused_by_batch3": "是（第 4 项改动的直接结果；第二批是深色圆盘过重，本批是对比偏弱，属于同一问题的另一侧）"},
+    {"id": "C2-R9g14B3-REPAIR-1280-150-BG-PATH-TITLE-OVERLAP",
+     "page": "FLOW-REPAIR",
+     "variants": "1280x720@150 day/night（2 张）",
+     "phenomenon": "背景右栏“供电路径”卡标题的下半部分被“热修…（[图标] 120 · 10 秒）”按钮行压住，处于弹窗遮罩下。",
+     "design_basis": "设计背景无选中面板，无对照；按 A3 第 1 节第 4 条“无遮挡”。",
+     "severity": "minor",
+     "caused_by_batch3": "推断否（本批未声明改动 selection_panel 布局；V2/g2 未记录此处，是否第二批已有未核对）"}
+  ],
+  "still_present_old_diffs": [
+    "FLOW-ACTIVATE 旧差异 (1)-(7)（V2/g3 page-FLOW-ACTIVATE.json common_page_level_diffs）：12/12",
+    "FLOW-REPAIR 旧差异 (c)(d)，1920@100/125 另有 (e)（V2/g2 page-FLOW-REPAIR.json）：12/12",
+    "C2-R9g14S-STATUSBAR-THEME-MISSING-125-150：1280@125/150 共 8 张",
+    "C2-R9g14-REG-LOCKED-1920-ORPHAN-PERIOD：FLOW-ACTIVATE 1920@100 day/night",
+    "C2-R9g14S-REG-LOCKED-AFTER-ORPHAN-PERIOD：FLOW-ACTIVATE 1920@150 day/night（推断，句号被弹窗遮住，未直接看到）"
+  ],
+  "no_longer_seen": [
+    "C2-R9g14B2-ACTIVATE-BTN-ICON-HALO 的深色圆盘部分",
+    "C2-R9g14B2-REPAIR-CONFIRM-COIN-BACKING 的深色圆盘部分"
+  ]
+}

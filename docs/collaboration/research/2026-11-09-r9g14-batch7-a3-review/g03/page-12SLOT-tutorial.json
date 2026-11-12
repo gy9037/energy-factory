@@ -1,0 +1,38 @@
+{
+  "page": "12SLOT-tutorial",
+  "design": "无设计图（todo.json design_dir=null）。无效果图可对照 A3 第 1 节第 1–3 条：无缺陷记 PARTIAL；见到裁切/遮挡记 FAIL。",
+  "page_level_old_diffs": "batch5_page_json / batch4_page_json 均为 null，无页面级旧差异口径。",
+  "batch7_items": "连带（无本页指定项）",
+  "rows": [
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-100-night-tutorial.png",
+      "sha256_from_list": "122a384d2ad5d5aac9fbfa1751ecc8191ba8e8870a4464cd16519c7983665aa1（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。教程浮窗首屏：引导状态 4 行、说明行、TUT-08 复看、H14 已阅读行与“阅读…”按钮、内容导览 F01–F06 各一行、首屏末为 5 个“定位：区域页 · Fxx”按钮行——末行按钮完整，紧贴视口底边但未被切；“导览已阅”“研究点/科研点”“金币”等未拆，数字+单位（“492 金币”“41 格”“60000 金币”）不拆。浮窗在地图区内。无拆词/行首标点。",
+      "batch7_items": [
+        {"item": "连带（断行保护/WORD_SMART/整行规则）", "status": "未见回退"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-150-night-tutorial.png",
+      "sha256_from_list": "0136ee53af979fda1cfb6ca39f3ffd8e3a90c432098ec62fbdf0fcadafa9ae81（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无设计图。浮窗内容首屏完整（首行“引导：开启”完整，末行定位按钮完整），无拆词/行首标点。但浮窗右缘越过地图压住右栏左缘，右栏“当前收入/累计收入/等待首次结算/供电路径/经营概况/设备/经营策略/研究点”首字被遮（与 12SLOT-locate 1920@150 同，C2-R9g14B7-g03-007）。本变体未对照 before；locate 1920@150 已对照确认该遮挡在第六批即存在，推断此处亦既有，非本批引起。",
+      "batch7_items": [
+        {"item": "连带", "status": "未见回退（推断）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-g03-007（浮窗压住右栏左缘；推断既有）"
+      ],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

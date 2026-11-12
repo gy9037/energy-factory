@@ -1,0 +1,57 @@
+{
+  "group": "r08",
+  "note": "只记录换字体带来的问题；不判定页面整体 PASS/FAIL。counted_as_font_issue=false 的条目为观察（需设计决定项），不计入 font-issue 行数。",
+  "findings": [
+    {
+      "id": "C2-R9g14B6-r08-01",
+      "page": "FLOW-CANCEL-REPAIR",
+      "variants": ["1920x1080@150 day", "1920x1080@150 night"],
+      "phenomenon": "右栏详情滚动区底部，供电路径第二行节点（接入/配电/降压）下方的“✓正常”被滚动视口裁掉约半行。上方状态行（超温/维修中/本设备已暂停/维修进度）行高变大使内容整体下移约 8px；第五批同变体中“✓ 正常”完整可见、仅节点底边被裁。区域有滚动条，可滚动查看；处于模态遮罩下。",
+      "severity": "minor（按“被裁掉半行”口径可升 major，交统筹核定）",
+      "before_compared": "是（仅 day：suite-r3r9g14b5 FLOW-CANCEL-REPAIR-1920x1080-150-day.png）",
+      "font_caused": "确认为相对第五批的回退（day）；行高变大为原因属推断，night 依 day 推断",
+      "counted_as_font_issue": true
+    },
+    {
+      "id": "C2-R9g14B6-r08-02",
+      "page": "FLOW-CANCEL-REPAIR",
+      "variants": ["1920x1080@100 day", "1920x1080@100 night"],
+      "phenomenon": "右栏超温说明框换行把“寿命”拆开：“…每秒额外损失 10 秒寿 / 命；暂停后若仍超温…”。",
+      "severity": "minor",
+      "before_compared": "否（本页 before 读取额度已用于 1280@100 day 与 1920@150 day）",
+      "font_caused": "推断",
+      "counted_as_font_issue": true
+    },
+    {
+      "id": "C2-R9g14B6-r08-03",
+      "page": "FLOW-CANCEL-REPAIR",
+      "variants": ["1920x1080@125 day", "1920x1080@125 night"],
+      "phenomenon": "右栏超温说明框换行把数字与单位拆开：“…每秒额外损失 10 / 秒寿命；…”。",
+      "severity": "minor",
+      "before_compared": "否（同上）",
+      "font_caused": "推断",
+      "counted_as_font_issue": true
+    },
+    {
+      "id": "C2-R9g14B6-r08-04",
+      "page": "DEV-EMPTY / FLOW-CANCEL-REPAIR / FLOW-END（全部 36 张）",
+      "variants": ["全部"],
+      "phenomenon": "全角“·”“×”变宽：页标题“设备 · 空态”“结束本轮 · 明确清除与保留”、顶栏“第 1 天 · 06:00”、状态栏快捷键提示、“已购 8×8 · 64 格”、“1×1”等间距明显变松，标题处最显眼；未见溢出、截断或错位。",
+      "severity": "minor（观察，需设计决定，实现者 report.md §5-1 已报告）",
+      "before_compared": "是（DEV-EMPTY 1280@125 day、FLOW-CANCEL-REPAIR 1280@100 day、1920@150 day、FLOW-END 1280@150 day）",
+      "font_caused": "确认",
+      "counted_as_font_issue": false
+    },
+    {
+      "id": "C2-R9g14B6-r08-05",
+      "page": "FLOW-CANCEL-REPAIR / FLOW-END",
+      "variants": ["全部可见省略号的变体"],
+      "phenomenon": "“设备详情…”“布局…”“取消维修…”中的“…”由第五批的基线三点变为思源 CN 居中三点（视觉似“···”）。符合中文排版字形，读取无碍。",
+      "severity": "minor（观察）",
+      "before_compared": "是（FLOW-CANCEL-REPAIR 1280@100 day、1920@150 day）",
+      "font_caused": "确认",
+      "counted_as_font_issue": false
+    }
+  ],
+  "improvement_noted": "FLOW-END 1280@150：第五批“…已付费启用的场 / 地、”拆词，第六批“场地、”不再拆开（对照 before 确认）。"
+}

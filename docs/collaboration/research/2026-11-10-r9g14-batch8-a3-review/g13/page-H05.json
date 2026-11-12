@@ -1,0 +1,193 @@
+{
+  "page": "H05",
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H05/mockup.png（1280/100/day；1280 其余变体无同变体设计图）",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H05/mockup-1920-100-day.png（1920 其余变体无同变体设计图）"
+  ],
+  "before_read": "未读 before_path（batch7_review 记录足以判断）",
+  "common_diff": "仍在：HELP-DIALOG-STRUCTURE（标题栏多副标题“只读：…”；设计正文下灰字“当前状态：未确认已阅读”改为底部图标 + 长句，另有灰字“需要先在地图或设备页选中一台设备，才能定位到它。”；底栏只有“返回来源页面 / 标记已阅读”两按钮，设计为三按钮含“定位相关入口”）；H05-COPY-VS-MOCKUP：第 1 段“每座设备需单独付费升级，等级 0→等级 1→等级 2 需要两次、每次都付费：升到等级 1 是基价×0.8，升到等级 2 是基价×1.6，向上取整。”——“需要两次”已恢复设计原文（W3），“，向上取整。”仍对设计“（向上取整）。”（W3 保留，实现者列需设计决定）；L0/L1/L2→等级 n 为已批准替换。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H05-1280x720-100-day.png",
+      "sha256_from_list": "51f0df23311abcaa086bda8d4f7686cdf834647a3953164f37cbf8b15d8c81dd（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "对照 mockup.png。见 common_diff。正文：第 1 段“…每座设备需单独付费升级， / 等级 0→等级 1→等级 2 需要两次、…向上取整。”，首行末“，”后空白目视约 1.5 字（<2 字，未做像素测量）；第 2 段“…要先修好才 / 能升级。升级费…”——第七批记的“才 / 能”拆开仍在，但按 §12 不计。无行首“→”。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "无行首禁则标点/×/→；“T1-01”“T4-01”未拆；“等级 1”“等级 2”数字与前词同行；“×0.8”“×1.6”完整；行尾空白 <2 字"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "“需要两次”已恢复设计原文；“，向上取整”“每座设备需单独付费升级”保留第七批写法"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "否",
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H05-1280x720-125-day.png",
+      "sha256_from_list": "0a07451a8f3da7c4ce18a8fda841b1fa5f15ede56071834d8ff86291765758bb（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（以 mockup.png 为参照）。仍在：HELP-DIALOG-STRUCTURE（紧凑布局、段间距几乎为 0）、H05-COPY-VS-MOCKUP、STATUSBAR-THEME-MISSING-125-150、两按钮。正文：第 1 段首行“…每座设备需单独付费升级，等级 0→” / “等级 1→等级 2 需要两次、…向上取整。”——“→”在行尾，不在行首；首行已排到接近右界（目视末字约 x≈1185，右界约 1192）。已不在：C2-R9g14B7-H05-1280-125-FIRST-LINE-TAIL-GAP（第七批首行末约 3–4 字空白）。第 2 段“…先修好才能升级。 / 升级费不计入出售退款。”无问题。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "首行行尾空白已消失；无行首“→”；无其他问题"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "“需要两次”恢复；“，向上取整”保留"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "否",
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H05-1280x720-150-day.png",
+      "sha256_from_list": "4c251fd1d0400a65ed196c3ac8b97475574f5563219a3b59d00a8f99bec58b6c（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（以 mockup.png 为参照）。仍在：HELP-DIALOG-STRUCTURE、H05-COPY-VS-MOCKUP、STATUSBAR-THEME-MISSING-125-150、两按钮。正文：第 1 段“…每座设备需单独付费升 / 级，等级 0→等级 1→等级 2 需要两次、…基价×1.6，向上取 / 整。”——“升 / 级”“取 / 整”为汉字间断行（§12 不计）；次行行首为“级”字而非逗号；段末单字“整。”（W3 恢复“需要两次”后的结果，实现者 §6-5 已列；§12 不计，观察）。第 2 段“…先修好 / 才能升级。…”。第 2 行末“向上取”后空白目视约 1–1.5 字（<2 字）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "无行首禁则标点/→；数字与“等级”同行；无 ≥2 字行尾空白"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "“需要两次”恢复（带来段末单字“整。”，§12 不计）；“，向上取整”保留"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "observations": ["段末单字“整。”（§12 不计；由 W3 恢复设计原文引起，确认；实现者 §6-5 已列；实现者称该现象出现在 920/18 宽度，与本图 1280@150 一致）"],
+      "before_read": "否",
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H05-1280x720-100-night.png",
+      "sha256_from_list": "a039ea30fccd0e9e4b4204b6f0c73847a9e9b979193d373126f845133097024a（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（以 mockup.png 为参照）。弹窗与 1280@100 day 逐行相同，背景夜间，状态栏“主题：夜晚 · 启动参数”。差异同 day；“才 / 能”按 §12 不计。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "同 day"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "否",
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H05-1280x720-125-night.png",
+      "sha256_from_list": "0a07451a8f3da7c4ce18a8fda841b1fa5f15ede56071834d8ff86291765758bb（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1280@125 day 同 hash，照抄其结果；另仍在 C2-R9g14S-NIGHT-BYTE-IDENTICAL。已不在：C2-R9g14B7-H05-1280-125-FIRST-LINE-TAIL-GAP。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "同 1280@125 day"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 1280@125 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "否",
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H05-1280x720-125-day.png"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H05-1280x720-150-night.png",
+      "sha256_from_list": "4c251fd1d0400a65ed196c3ac8b97475574f5563219a3b59d00a8f99bec58b6c（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1280@150 day 同 hash，照抄其结果；另仍在 C2-R9g14S-NIGHT-BYTE-IDENTICAL。C2-R9g14B7-H05-1280-150-SHENGJI-SPLIT“升 / 级”仍在但按 §12 不计。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "同 1280@150 day"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 1280@150 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "observations": ["段末单字“整。”（同 day，§12 不计）"],
+      "before_read": "否",
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H05-1280x720-150-day.png"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H05-1920x1080-100-day.png",
+      "sha256_from_list": "5b56a2f4875d09372dc24fb0820eff0c2a449428ab4aba69977ef6ec39c73b31（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "对照 mockup-1920-100-day.png。仍在：HELP-DIALOG-STRUCTURE、H05-COPY-VS-MOCKUP；弹窗比设计窄、矮（目视约 x 440–1478 对设计 340–1578）；两按钮对设计三按钮。正文换行同 1280@100：首行止于“…需单独付费升级，”，行尾空白目视约 1.5 字（<2 字）；次行“等级 0→…向上取整。”无行首“→”。第 2 段“…先修好才 / 能升级。”——“才 / 能”仍在，按 §12 不计。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "四条均无问题"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "“需要两次”恢复；“，向上取整”保留"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "否",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H05-1920x1080-125-day.png",
+      "sha256_from_list": "9e4a7486e55444f4b520f09e96dd69fb3473b48223920347f77afb13b413b10f（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（以 mockup-1920-100-day.png 为参照）。仍在：HELP-DIALOG-STRUCTURE、H05-COPY-VS-MOCKUP、两按钮。首行止于“…升级，”，次行“等级 0→…向上取整。”，无行首箭头、行尾空白 <2 字。第 2 段“…先修好才 / 能升级”——“才 / 能”按 §12 不计。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "四条均无问题"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同上"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "否",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H05-1920x1080-150-day.png",
+      "sha256_from_list": "eeab7e2dcc6ca234845f2d64ad7f4661eb4b72e445ec23625901f2abf7438656（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（以 mockup-1920-100-day.png 为参照）。仍在：HELP-DIALOG-STRUCTURE、H05-COPY-VS-MOCKUP、两按钮；弹窗较宽，盖住右栏左部（右栏标题被遮，第七批未记，推断既有，非本批改动）。首行止于“…升级，”，次行“等级 0→…向上取整。”。第 2 段“…先修好才 / 能升级”按 §12 不计。无 ≥2 字行尾空白。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "四条均无问题"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同上"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "否",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H05-1920x1080-100-night.png",
+      "sha256_from_list": "72a4ced34d941d2f586d73390fb11e19b65bf44be657b17e394974c1f18a990f（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（以 mockup-1920-100-day.png 为参照）。弹窗与 1920@100 day 逐行相同，背景夜间。差异同 day。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "同 day"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "否",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H05-1920x1080-125-night.png",
+      "sha256_from_list": "30c0921a9e555d649a912eac12b6a82925399dcfd3161656e1defa7323a74503（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图。弹窗与 1920@125 day 逐行相同，背景夜间。差异同 day。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "同 day"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "否",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H05-1920x1080-150-night.png",
+      "sha256_from_list": "c99f1d137f158bed3ebe4e094f8cac51e42027b29657c909fad8a99ae335dc1c（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图。弹窗与 1920@150 day 逐行相同，背景夜间。差异同 day。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "同 day"},
+        {"item": "W3 文案恢复", "verdict": "partial", "note": "同 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "否",
+      "viewed": "yes"
+    }
+  ]
+}

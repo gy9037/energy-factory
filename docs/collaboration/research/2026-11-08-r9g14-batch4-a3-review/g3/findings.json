@@ -1,0 +1,74 @@
+{
+  "group": "g3",
+  "pages": ["FLOW-ACTIVATE", "FLOW-REPAIR", "FLOW-REPAIR-DISABLED"],
+  "rows_total": 36,
+  "note": "目视静态复验；无像素/取色工具；sha256 照 todo.json 抄写，未由本人重算。涉及代码行为的部分只引用 D4/report.md 声明（未核源码）。36 个 hash 互不相同，没有 same-hash 行。",
+  "a_batch4_items": [
+    {"item": 1, "id": "C2-R9g14B3-DEV-EMPTY-AMOUNT-BOLD", "verdict": "not-in-group",
+     "side_note": "附带观察：本组确认框正文中的数字（2,000、120、980 等）仍比中文显得粗，D4 已说明确认框 info 不是 follow_label，属全局 600 字重的需设计决定，不在第 1 项范围。"},
+    {"item": 2, "id": "C2-R9g14B3-GOLD-BTN-COIN-LOW-CONTRAST", "verdict": "resolved",
+     "evidence_paths": [
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b4/jobs/r3s4-shot-1920-day/screens/FLOW-ACTIVATE-1920x1080-100-day.png",
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b4/jobs/r3s4-shot-1280-day/screens/FLOW-ACTIVATE-1280x720-100-day.png",
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b4/jobs/r3s4-shot-1920-day/screens/FLOW-REPAIR-1920x1080-100-day.png",
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b4/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-1280x720-150-day.png"
+     ],
+     "reason": "24/24 目视（FLOW-ACTIVATE、FLOW-REPAIR 的 100/125/150 × day/night × 1280/1920）：金色按钮内金币外侧有一圈深棕色细描边，在琥珀底上清楚可辨，100% 下（含 1920@100）也能直接认出金币，比第三批明显改善。没有深色实心圆盘；描边目视只是细环，外径只比金币略大。限制：(1) 无像素工具，“外径 ≤ 金币直径 +2px”没有由本人实测，只有 D4 的断言；(2) 阴影目视不可单独分辨；(3) 与正文金币的协调：尺寸、造型一致，但按钮内是“琥珀底上的描边金币”，正文是“深底上的实心琥珀金币”，读感不同，本人认为可接受（推断），是否算协调留给设计；(4) FLOW-REPAIR 设计图中按钮内金币更小、偏灰，产品仍与正文同大，属已列需设计决定，不在本项范围。本项判定只针对“可辨、无圆盘”的要求，不代表页面通过。"},
+    {"item": 3, "id": "C2-R9g14B3-H05-LEVEL-CHAIN-RAGGED", "verdict": "not-in-group"},
+    {"item": "4(a)", "id": "残余内部代号：研究解锁清单", "verdict": "not-in-group"},
+    {"item": "4(b)", "id": "残余内部代号：热修确认正文", "verdict": "resolved",
+     "evidence_paths": [
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b4/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-1280x720-150-day.png",
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b4/jobs/r3s4-shot-1920-day/screens/FLOW-REPAIR-1920x1080-100-day.png",
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b4/jobs/r3s4-shot-1920-day/screens/FLOW-REPAIR-DISABLED-1920x1080-150-day.png"
+     ],
+     "reason": "FLOW-REPAIR 12/12、FLOW-REPAIR-DISABLED 12/12：第 1 行“设备：#1 风力发电机（等级 0）”，无 G1；第 5 行“当前温度 120 热量；维修不降温；热修后暂停”，无“ H”。弹窗内未见其他 kind 代号。附带：“温度”配“热量”单位的措辞是否统一留给设计；该行本身在设计 3 行正文中不存在（旧差异 (c) 仍在）。取消维修确认（D4 第 4 节第 5 条）不在本组截图中，未核对。"},
+    {"item": 5, "id": "禁用态补证（FLOW-REPAIR-DISABLED）", "verdict": "partial",
+     "evidence_paths": [
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b4/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-150-day.png",
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b4/jobs/r3s4-shot-1920-day/screens/FLOW-REPAIR-DISABLED-1920x1080-100-day.png",
+       "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b4/jobs/r3s4-shot-1920-night/screens/FLOW-REPAIR-DISABLED-1920x1080-150-night.png"
+     ],
+     "reason": "已满足（12/12 目视）：截图场景存在；金色主按钮呈明确的禁用外观（暗铜底、浅米色字），与可用态区别清楚，视觉语言接近 FLOW-ACTIVATE 设计图中的不可用按钮（推断）；按钮内金币变淡、低饱和；没有深色圆盘。未完全满足/不能确认：(1) 本页无设计图，禁用态外观无法与效果图对照；(2) 金币目视是灰琥珀色，不是中性灰，是否等于 COIN_DISABLED 只能引用 D4 的断言，无法目视确认色值；(3) 1920@100 下按钮内金币很淡，只能勉强认出；(4) 这是测试置禁用的演示态，产品中不存在该状态（D4 声明），是否需要真实禁用态属业务/设计决定；(5) 禁用按钮文字没有设计不可用态的“（不可用）”标注。统筹若接受演示态作为补证、且认为禁用金币变淡可接受，可改判 resolved。"}
+  ],
+  "b_new_diffs": [
+    {"id": "C2-R9g14B4-REPAIR-DISABLED-COIN-FAINT-100",
+     "page": "FLOW-REPAIR-DISABLED",
+     "variants": "1920x1080@100 day/night（2 张）；1280@100 稍好，125/150 可辨",
+     "phenomenon": "禁用态确认按钮内的金币在暗铜底上很淡，只能勉强认出是金币；看不到描边（随禁用态变淡）。",
+     "design_basis": "无本页设计图；参照任务表第 5 项“金币为灰色（COIN_DISABLED）”和 A3 第 1 节第 3 条（禁用态与设计同一语言）。FLOW-ACTIVATE 设计不可用按钮不带金币，无直接对照。",
+     "severity": "minor",
+     "caused_by_batch4": "是（本批新增演示场景首次显示该状态；禁用金币配色本身 D4 称未改）"},
+    {"id": "C2-R9g14B4-REPAIR-DISABLED-NO-UNAVAILABLE-LABEL",
+     "page": "FLOW-REPAIR-DISABLED",
+     "variants": "12/12",
+     "phenomenon": "禁用的金色主按钮文字仍为“确认热修 · [金币] 120”，没有设计中不可用态按钮的“（不可用）”标注；只能靠颜色区分禁用。",
+     "design_basis": "FLOW-ACTIVATE mockup.png / mockup-1920-100-day.png 的金色主按钮不可用态写作“确认启用（不可用）”。",
+     "severity": "minor",
+     "caused_by_batch4": "由本批新增演示场景暴露；按钮文字逻辑推断不是本批改动引起。产品中是否存在该状态属需设计/业务决定。"},
+    {"id": "C2-R9g14B4-REPAIR-DISABLED-BG-WARN-LEFT-CLIP",
+     "page": "FLOW-REPAIR-DISABLED",
+     "variants": "1920x1080@100/125/150 day/night（6 张）；1280 三档该提示条在右栏滚动区外，看不到",
+     "phenomenon": "背景右栏红色提示条“不能维修：金币不足，还差 [金币] 70”左缘有一个只露出局部的小符号，推断是提示图标被提示条左边界裁切（在弹窗遮罩下，未放大核对）。",
+     "design_basis": "无本页设计图；按 A3 第 1 节第 4 条“无裁切”。",
+     "severity": "minor",
+     "caused_by_batch4": "推断否（本批未声明改动提示条；由新增场景首次露出）"}
+  ],
+  "observations_not_logged_as_new": [
+    "FLOW-REPAIR 1280@100/125 与 FLOW-REPAIR-DISABLED 1280 三档：背景右栏供电路径卡被底部按钮行截断，推断是右栏滚动区底边裁切；1280@150 的标题被压住已记为 C2-R9g14B3-REPAIR-1280-150-BG-PATH-TITLE-OVERLAP。是否把 100/125 也算同一问题由统筹决定。",
+    "FLOW-REPAIR 1920@125：本人目测弹窗宽约 855，与设计约 850 接近，未见 V3 记录的 (e)；1920@100 的 (e) 仍在。"
+  ],
+  "still_present_old_diffs": [
+    "FLOW-ACTIVATE 旧差异 (1)-(7)（V3/g3 沿用 V2/g3）：12/12",
+    "FLOW-REPAIR 旧差异 (c)(d)：12/12（(c) 中 G1/H 已去掉，其余仍在）；(e)：1920@100 day/night",
+    "FLOW-REPAIR-DISABLED 参照 FLOW-REPAIR 设计：(c)(d) 12/12，(e) 1920@100",
+    "C2-R9g14S-STATUSBAR-THEME-MISSING-125-150：三页 1280@125/150 共 12 张",
+    "C2-R9g14-REG-LOCKED-1920-ORPHAN-PERIOD：FLOW-ACTIVATE 1920@100 day/night",
+    "C2-R9g14S-REG-LOCKED-AFTER-ORPHAN-PERIOD：FLOW-ACTIVATE 1920@150 day/night（推断，句号被弹窗遮住）",
+    "C2-R9g14B3-REPAIR-1280-150-BG-PATH-TITLE-OVERLAP：FLOW-REPAIR 1280@150 day/night"
+  ],
+  "no_longer_seen": [
+    "C2-R9g14B3-GOLD-BTN-COIN-LOW-CONTRAST（可用态金色按钮金币对比弱）",
+    "FLOW-REPAIR 热修确认正文中的“G1”和“ H”"
+  ]
+}

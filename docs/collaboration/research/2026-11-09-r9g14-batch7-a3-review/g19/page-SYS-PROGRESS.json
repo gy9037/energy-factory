@@ -1,0 +1,35 @@
+{
+ "page": "SYS-PROGRESS",
+ "batch7_items": ["连带（无本页指定项）"],
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/SYS-PROGRESS/mockup-1920-100-day.png（1920@125 night 无同变体设计图，用它对照）"
+ ],
+ "old_diff_source": "todo.json 中 batch5_page_json / batch4_page_json 均为 null；以下“仍在”为本人对照设计图所见、第六批同位置图（已读）同样存在的差异",
+ "page_level_diffs_seen": [
+  "仍在：弹窗标题“通知历史 · 成就与教程进度”+铃铛图标，设计为“成就与教程进度”+问号图标",
+  "仍在：设计的 A01–A06 六行“未完成”列表与底部“可在教程中复看，也可从帮助 H14 查看版本与内容说明。”不存在；产品为“成就（已保存 0／6）：· 暂无 / 教程（已保存完成 0／8）：· 暂无”文本",
+  "仍在：说明句文案不同（产品“只列出已保存的完成记录；查看历史不会重新弹出提示，也不改变游戏。”，设计“本地进度尚未完成；成就与教程不发放金币或科研点。”）",
+  "仍在：底部按钮只有“关闭”，设计为“查看通知历史”+“知道了”",
+  "仍在：统计卡标题“本地成就（已保存）/经营教程（已保存完成）”、数值“0 / 6”字号字重小于设计（设计为粗体大号）",
+  "仍在：成就段“暂无”前出现一个空状态（收纳盒）图标，压在“· 暂无”的圆点和“暂”字上——图文重叠",
+  "仍在：底层右栏收入卡状态与设计不同；地图视口上下深色空带"
+ ],
+ "rows": [
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/SYS-PROGRESS-1920x1080-125-night.png",
+   "sha256_from_list": "954e9c88f7c3405b5185b4f6ab1ba2de888158d91d012a28be694211c2720968（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。仍在：标题/图标、缺 A01–A06 列表与 H14 提示句、说明文案、按钮组、统计卡字重字号；空状态图标与“· 暂无”重叠（major，遮挡）。与第六批同位置图目视无差别。",
+   "batch7_items": [
+    {"item": "连带", "status": "no-visible-change", "note": "文本未见拆词/行首标点；“0／6”“0／8”未拆；与 before 目视一致，无回退。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-SYS-PROGRESS-EMPTY-ICON-OVERLAP", "desc": "成就段空状态图标压在“· 暂无”圆点与“暂”字上（图文重叠）；第六批同位置图同样存在，本行 batch6_issues 未登记，此处补记", "severity": "major", "caused_by_batch7": "否（确认：第六批同位置图已存在）"}
+   ],
+   "before_read": true,
+   "viewed": true
+  }
+ ]
+}

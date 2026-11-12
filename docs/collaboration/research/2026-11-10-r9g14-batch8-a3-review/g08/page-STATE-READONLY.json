@@ -1,0 +1,75 @@
+{
+  "page": "STATE-READONLY",
+  "batch8_items_listed": ["W1/W2 断行（§12.2 四条）"],
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-READONLY/mockup.png（1280/100/day；本页 3 张均以此对照，night 与 150 无同变体设计图）"
+  ],
+  "note": "结论为目视（已验证=本人实际看图；像素尺寸为目测估计，未测量）。sha256 均抄自 todo.json，未由本人重算。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/STATE-READONLY-1280x720-100-day.png",
+      "sha256_from_list": "8405498707407045d49830958a11c55538198844327d0e5dc074ea0ba2e609da（未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "batch7_review 为 null（第七批该位置无记录），以下为本人对照 mockup.png（同变体 1280/100/day）",
+        "只读横幅文案与设计不同：设计“另一窗口正在使用这份存档 / …关闭另一窗口后可接管。”，实际“另一窗口可能正在使用这份存档 / …若是上次异常退出留下的锁，确认其他窗口已关闭后可接管。”；“接管此存档…”按钮在横幅最右、字号偏大，设计紧跟正文右侧",
+        "收入卡为三行“当前收入 — /秒 · 累计收入·近60秒 0.00 · 等待首次结算·尚无收入记录”，设计为“售电收入 待结算 / 首次经营结算后更新”",
+        "底部状态栏中部为大号带框只读提示“另一个窗口可能正在使用此存档（写锁已存在），本次只读”，字号明显大于状态栏其他文字；设计此处为“鼠标悬停查看 · M 移动 · R 旋转 · Esc 返回”小字；状态栏主题标签为“自动跟经营时间”，设计“演示布局”",
+        "“布局…”按钮为可用样式，设计为禁用灰态；场地标题右侧多出“75%”读数",
+        "地图为产品 v3 地貌，与设计插画整图差异属允许的艺术差异"
+      ],
+      "batch8_items": [
+        {"item": "W1/W2 断行", "judgement": "resolved", "note": "横幅正文单行、收入卡/经营概况/状态栏均无 §12.2 问题；本页无可见的 W2 目标文案"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/STATE-READONLY-1280x720-100-night.png",
+      "sha256_from_list": "f3420fd52e57c3ddaf4d9987574dd00d504f64436ea2cad222715237b76e2769（未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：只读横幅标题/正文文案与设计不同，“接管此存档…”按钮在横幅最右",
+        "仍在：收入卡三行“当前收入/累计收入·近60秒/等待首次结算”，设计“售电收入 待结算”两行",
+        "仍在：底部状态栏中部大号带框只读提示，字号大于状态栏其他文字；文字下沿贴近提示框下边（目视，较第七批描述的“压边框”程度难以区分）；设计为操作提示小字",
+        "仍在：“布局…”按钮为可用样式，设计为禁用灰态",
+        "仍在：经营概况标题与行距与设计略有差异（minor）",
+        "地图夜景地貌与设计白天插画差异属允许的艺术/主题差异（无同变体设计图，按 1280/100/day 比结构）"
+      ],
+      "batch8_items": [
+        {"item": "W1/W2 断行", "judgement": "resolved", "note": "横幅正文单行，无行首禁则/数字单位拆分/拉丁拆分/≥2 字行尾空白"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/STATE-READONLY-1280x720-150-night.png",
+      "sha256_from_list": "c378e55d2d0d79f5df48f3724d57e815fd27644badc4f072d7b4ba3f1834e30c（未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：只读横幅文案与设计不同，正文折为两行“…确认其他窗口已 / 关闭后可接管。”（汉字间断行，按 §12 不计；首行排满，无行尾空白）",
+        "仍在：收入卡三行，与设计“售电收入 待结算”不同；“等待首次结算”行上方有较大空隙",
+        "仍在：底部状态栏只读提示为带框长条，文字下沿贴近屏幕底边与提示框下边框；设计为操作提示小字",
+        "仍在：“已购 8×8 · 64 格 · 外围为永久地貌”在场地标题下方（设计在地图左下角徽标）",
+        "仍在：“布局…”按钮为可用样式，设计为禁用灰态",
+        "仍在：经营概况卡底部留有大块空白，右栏底部按钮与卡片间距与设计不同",
+        "与第七批同位置图（before_path）目视对比无可辨差异，hash 变化原因不可见（推断为亚像素/编码级差异）",
+        "无同变体设计图，以 1280/100/day mockup 对照结构"
+      ],
+      "batch8_items": [
+        {"item": "W1/W2 断行", "judgement": "resolved", "note": "横幅两行为汉字间断行（允许），无 §12.2 问题"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/STATE-READONLY-1280x720-150-night.png",
+      "viewed": "已 Read"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+ "page": "A1-build",
+ "design": "无设计图（todo.json design_dir=null）；按任务表与 A3 第 1 节判定。因无效果图可比，第 1–3 条（布局/元素/样式与设计一致）无法确认，无新问题的行记 PARTIAL，不记 PASS。",
+ "batch7_items": "连带（无本页指定项）",
+ "old_page_diffs": "batch5_page_json / batch4_page_json 均为 null，无页面级旧差异口径。",
+ "page_observations": [
+  "地图浮标“风机底座 · 1×1”：六个变体右侧末字“1”与标签右缘有可见内距，未贴边。1280@100 对照第六批：标签右缘约 +2 px（775→777 左右），与 B3 实现声明一致（B3 本身属 LAY-01，本页仅连带观察）。",
+  "右栏风险说明（无相邻散热）长文本：本批断行变化可见（对照 1920@125 第六批）：第六批“超过 100 / 热量后”（数字与单位拆开）、“会发生热 / 损坏”；第七批改为“超过 / 100 热量后”、“会发 / 生热损坏”。即数字+单位已连上，但首行“超过”后行尾空白约 2.5 字，且“发生”被拆开。",
+  "左栏建造列表末张卡被滚动区下沿截去一部分（1280@100 降压变电站、1280@125/150 第 6 张、1920@125 太阳能电站、1920@150 太阳能阵列），有“滚动查看全部建筑”提示；第六批同样存在（第六批复验记为滚动列表截取）。本批 B2 整行规则未接入该列表（实现者声明只接入差额表/右栏详情/帮助目录）；记为既有现象，不计本批回退。",
+  "顶栏“0 研究点”、底栏状态行、地图状态胶囊（125/150）、供电路径卡均完整，无溢出/遮挡；未见玩家可见 RP/内部代号。"
+ ],
+ "before_reads": [
+  "suite-r3r9g14b6-r2/.../a1-1280x720@100-build.png",
+  "suite-r3r9g14b6-r2/.../a1-1920x1080@125-build.png"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1280x720@100-build.png",
+   "sha256_from_list": "0a07b4acc2d44c64aebfbf4f963d8660264424207ae41a2e86342592a33eb7d8（未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图，无法确认与效果图一致。与第六批对照仅见浮标标签右缘略加宽，其余像素布局目视相同。风险说明 4 行：“…超过 / 100 热量后，…寿命耗尽 / 会发生热损坏…”，行尾无明显 ≥2 字空白、无拆词。列表末卡被截为既有现象。",
+   "batch7_items": [{"item": "连带（B1 断行保护/B3 标签内距）", "status": "无回退；浮标右内距略增"}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1280x720@125-build.png",
+   "sha256_from_list": "3ddd3458d95a96eef0ab49d1981cbdec2af057c0c2c18d642e37eafb6aebc256（未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图，无法确认与效果图一致。风险说明为短版两行+“查看风险详情”，在框内；参数表右对齐数值完整；浮标右侧有内距。未见换行/溢出问题。",
+   "batch7_items": [{"item": "连带", "status": "未见回退"}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1280x720@150-build.png",
+   "sha256_from_list": "99bfe696ff09b3490ca312fe6d6289a7a3838ba765aae34ccf20d9dbf211d6b2（未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图，无法确认与效果图一致。短版风险说明两行在框内；供电路径两行卡完整；地图状态胶囊完整；列表末卡“升压站”被截为既有滚动截取。未见本批引起的问题。",
+   "batch7_items": [{"item": "连带", "status": "未见回退"}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1920x1080@100-build.png",
+   "sha256_from_list": "fa2dd28127876733f62450a65e0db3f470467d92368ad8613af59fe8bf5e9e15（未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。右栏风险说明三行：“…超过 100 热量 / 后，每秒额外损失 10 秒寿命；寿命耗尽会发生热损坏，热 / 修更贵，修后暂停。”——“热修”被拆开（拆词）。其余（列表、参数、供电路径、浮标）完整。",
+   "batch7_items": [{"item": "连带（B1 断行保护）", "status": "风险说明仍有拆词“热/修”"}],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-A1BUILD-WARN-SPLIT", "desc": "风险说明“热/修更贵”拆词", "severity": "minor", "caused_by_batch7": "未确认（本变体未对照第六批图；第六批复验该行未记此项）"}
+   ],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1920x1080@125-build.png",
+   "sha256_from_list": "ac949676c71c4e5bd0f12289454537fd6b749a8a4a1a282d68875f25c426909e（未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。右栏风险说明三行：“没有相邻散热设施：运行时热量只升不降。超过 / 100 热量后，每秒额外损失 10 秒寿命；寿命耗尽会发 / 生热损坏，热修更贵，修后暂停。”首行“超过”后至框右内缘约 2.5 字空白；“发生”被拆开。对照第六批同位置：第六批为“超过 100 / 热量后 … 会发生热 / 损坏”（数字与单位拆开、“热损坏”拆开），本批数字+单位已连上，但带来首行行尾空白与新的拆词位置。",
+   "batch7_items": [{"item": "连带（B1 断行保护）", "status": "partial：数字与单位已连，出现 ≥2 字行尾空白与“发/生”拆词"}],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-A1BUILD-WARN-TAILGAP", "desc": "风险说明首行“超过”后行尾空白约 2.5 字", "severity": "minor", "caused_by_batch7": "确认（与第六批同位置对照，断行由本批改变）"},
+    {"id": "C2-R9g14B7-A1BUILD-WARN-SPLIT", "desc": "风险说明“会发/生热损坏”拆词", "severity": "minor", "caused_by_batch7": "确认拆词位置由本批改变（第六批为“热/损坏”拆开，属既有拆词转移）"}
+   ],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1920x1080@150-build.png",
+   "sha256_from_list": "04ba23acb5fd27a7a3816c09eba81387fec5c9ef0f4528a738fc2e1070ba1aa8（未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。右栏风险说明与 1920@125 同样断行：“…超过 / 100 热量后，…寿命耗尽会发 / 生热损坏，热修更贵，修后暂停。”首行“超过”后约 2–2.5 字空白；“发/生”拆开。说明框下部留有较大空白（框高大于文字）。其余元素完整。",
+   "batch7_items": [{"item": "连带（B1 断行保护）", "status": "partial：数字与单位已连，出现行尾空白与“发/生”拆词"}],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-A1BUILD-WARN-TAILGAP", "desc": "风险说明首行“超过”后行尾空白约 2–2.5 字", "severity": "minor", "caused_by_batch7": "推断（与 1920@125 同机制；本变体未对照第六批图）"},
+    {"id": "C2-R9g14B7-A1BUILD-WARN-SPLIT", "desc": "风险说明“会发/生热损坏”拆词", "severity": "minor", "caused_by_batch7": "推断（同上）"}
+   ],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

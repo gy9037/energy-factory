@@ -1,0 +1,78 @@
+{
+ "page": "A-INCOME-PENDING",
+ "batch8_items": ["W1/W2 断行（§12.2 四条）"],
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3-income/A-INCOME-PENDING/mockup.png（1280/100/day）",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3-income/A-INCOME-PENDING/mockup-1920-100-day.png"
+ ],
+ "common_page_diffs_vs_design": [
+  "地图区额外显示“新手教程”横幅（标题 + 两行说明 + 跳过 / 查看入门教程按钮），设计无此区块，占去地图下部（多出区块）",
+  "地图缩放标签“75%”/“适配视口 · 79%”设计无；地图为 v3 地貌（无湖、河、房屋），属艺术差异，按允许差异仅记录",
+  "1280@125/150 “已购 8×8 · 64 格 · 外围为永久地貌”移到场地标题下方，设计在地图左下角标签（1280@100 night 与 1920 仍在左下角）",
+  "底栏状态行为“主题：白天 · 自动跟经营时间”/“主题：夜晚 · 启动参数”或缺主题段（1280@125/150 day），设计为“主题：白天 · 演示布局 · 首次结算前”",
+  "1280@125/150 当前收入卡“等待首次结算 · 尚无收入记录”与上一行之间有约一行空隙；经营概况卡底部空出约 2 行高空白，设计无",
+  "1920@100 右栏当前收入卡字号与层级和设计不同（“当前收入”“累计收入”在产品中为大号正文，设计为小号说明）；供电路径节点卡字号偏小（推断为既有）"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/A-INCOME-PENDING-1280x720-125-day.png",
+   "sha256_from_list": "dada08e5b10c129e389e96b9de2b7d21158feba36a5b5a8d04318611416e815a（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["无同变体设计图，按 mockup.png（1280/100/day）判", "仍在：common_page_diffs_vs_design 全部各项（第七批 common_diffs_vs_design 记的页面级差异仍在）", "仍在：经营概况数值目视加粗（Medium，按 §11.3 已定）", "与第七批同位置图目视无可见差别（hash 变化推断来自不可见的栅格/控件差异）"],
+   "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见正文（教程说明两行、收入卡、概况、底栏）均单行，无行首禁则标点、无数字与单位分离（“8 台”“0 研究点”“近60秒”同行）、无拉丁/数字串拆开、无 ≥2 字行尾空白；本页无需断行的多行正文，判为本页无断行问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/A-INCOME-PENDING-1280x720-125-day.png（核对是否回退：目视无变化）",
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/A-INCOME-PENDING-1280x720-150-day.png",
+   "sha256_from_list": "4f49cd0c5b0934579aada9b0a5faeda42fd08b3da9678d301cc3f1f66f61918e（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["无同变体设计图，按 mockup.png（1280/100/day）判", "common_page_diffs_vs_design 全部各项（第七批无本行记录）", "150% 下教程横幅与右栏卡片几乎与 125% 同尺寸（缩放层级不明显，推断为既有）"],
+   "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "同 125 day，可见文字均单行，无四条问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": null,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/A-INCOME-PENDING-1280x720-100-night.png",
+   "sha256_from_list": "b103abb532ec65c0f0941d89db4f59f79e5584d76ddc3a7d56b805731a2dd544（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["无同变体设计图（night），按 mockup.png（1280/100/day）判，夜间配色差异不计", "common_page_diffs_vs_design 中：教程横幅多出、缩放标签、底栏“主题：夜晚 · 启动参数”与设计不同；场地标签在左下角与设计一致；经营概况卡底部空白较 125/150 小"],
+   "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见文字均单行，无四条问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": null,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/A-INCOME-PENDING-1920x1080-100-day.png",
+   "sha256_from_list": "3cbe654f8251a24895334d544c2fdfb746dc692c31dc2c7af859a114dfe6424e（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["同变体设计图 mockup-1920-100-day.png", "教程横幅多出（地图底部 ~115px）、“适配视口 · 79%”标签、底栏“主题：白天 · 自动跟经营时间”与设计“演示布局 · 首次结算前”不同", "当前收入卡“当前收入/累计收入/等待首次结算”字号大于设计（设计为小字说明层级）", "顶栏“0 研究点”数字与单位同字号同色，设计为数字加粗 + 单位灰小字（推断为既有）"],
+   "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见文字均单行，无四条问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": null,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/A-INCOME-PENDING-1920x1080-125-night.png",
+   "sha256_from_list": "785afc4a70a48b8eb1c836fa978526e14cf57afbd85bb92f62006fc62f28c653（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["无同变体设计图，按 mockup-1920-100-day.png 判，夜间配色差异不计", "同 1920@100 day 页面级差异（教程横幅、缩放标签、底栏主题段“夜晚 · 启动参数”、收入卡层级）"],
+   "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见文字均单行，无四条问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": null,
+   "viewed": true
+  }
+ ]
+}

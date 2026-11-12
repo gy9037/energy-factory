@@ -1,0 +1,83 @@
+{
+  "page": "SET-AUTO",
+  "batch8_items": ["W1/W2 断行（§12.2 四条）"],
+  "design_files_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/SET-AUTO/mockup.png（1280/100/day）",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/SET-AUTO/mockup-1920-100-day.png"
+  ],
+  "page_level_note": "全部 6 张与设计不一致的页面级差异仍在（batch7 在 1280@100 记：标题栏无设置图标、为描边胶囊框/字号小；弹窗左缘多出黄色竖条；小节标题非加粗；按钮按文字收缩、未等宽；多出设计没有的状态行‘当前界面…’；提示框版式不同；‘减弱动态…’字号与位置不同；底栏无分隔线、‘关闭’非实心橙色）。本人目视 6 张均仍在；另 1280@125/150 不显示‘不读取电脑凌晨来决定新档画面；手动主题不改变经营时段。’说明行（第七批 before 1280@125 同样缺，非本批引起）。状态行本身不在设计图中（D8 report §2 W2 表已注明为产品自有行）。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/SET-AUTO-1280x720-100-day.png",
+      "sha256_from_list": "0cb8e2c2bf46602930f27736f8b68bf38e4cea86ffe1076bcbce8590108b4c4e（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "对照 mockup.png：仍在：batch7 记的全部页面级差异（标题栏胶囊框/无图标、左缘黄竖条、小节标题字重、按钮未等宽、多出状态行、提示框版式、‘减弱动态…’字号位置、底栏按钮样式）。状态行现为‘当前界面：100%（来源：启动参数）· 当前主题：自动 · 跟经营时间（生效：白天；来源：本会话设置）· 默认：界面 100%、主题自动 / （经营时间）’，句末‘。’已删除；第一行排到右边缘，无行尾空白；第二行以开括号‘（’起头（开括号不属行首禁则）。",
+      "batch8_items": [{"item": "W2（设置状态行行尾空白）", "verdict": "resolved", "note": "第一行行尾无 ≥2 字空白；无行首禁则标点；‘100%’未拆"}, {"item": "W1", "verdict": "resolved", "note": "其余可见文字无 §12 问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/SET-AUTO-1280x720-125-day.png",
+      "sha256_from_list": "d27a6aa73d299b1dbe067481e58f572d347008f2aa17775ff76d53c011e310cf（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup.png：页面级差异同 100%（另标题栏为无图标纯文字、缺‘不读取电脑凌晨…’说明行）。状态行‘……默认：界面 100%、主 / 题自动（经营时间）’；与第七批 before 对比，唯一可见变化是第二行末尾‘。’已删除。按 §12 不计：‘主/题’汉字间断行。",
+      "batch8_items": [{"item": "W2", "verdict": "resolved", "note": "第一行排满，无 ≥2 字行尾空白"}, {"item": "W1", "verdict": "resolved", "note": "无行首禁则、数字单位/拉丁串未拆"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/SET-AUTO-1280x720-125-day.png（为判断缺说明行是否回退；before 同样缺，非回退）",
+      "viewed": "read"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/SET-AUTO-1280x720-150-day.png",
+      "sha256_from_list": "da75319e54212f37d75308e94d485accf6c081bb6dd49f1416beb23b09cb7918（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup.png：页面级差异同 100%（缺‘不读取电脑凌晨…’说明行，推断与 125% 同为旧状态）。状态行‘……默认：界面 100%、主题自 / 动（经营时间）’，句末无‘。’。按 §12 不计：‘自/动’。",
+      "batch8_items": [{"item": "W2", "verdict": "resolved", "note": "第一行排满，无 ≥2 字行尾空白"}, {"item": "W1", "verdict": "resolved", "note": "无 §12 问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/SET-AUTO-1920x1080-100-day.png",
+      "sha256_from_list": "4045d942c278f10946ff0451ca405896be6b8b4856cab9778a96edac6292ecd7（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "对照 mockup-1920-100-day.png：标题栏为胶囊框、无设置图标；左缘黄竖条；小节标题非加粗；按钮未等宽；多出状态行；提示框更矮、两行同字号；底栏无分隔线、‘关闭’非实心。状态行‘……默认：界面 100%、主题自动 / （经营时间）’，第一行排满，无句末‘。’。",
+      "batch8_items": [{"item": "W2", "verdict": "resolved", "note": "第一行无 ≥2 字行尾空白"}, {"item": "W1", "verdict": "resolved", "note": "无 §12 问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/SET-AUTO-1920x1080-125-day.png",
+      "sha256_from_list": "c1c621127063d3cd1381e5b4a4d037e127636aad669d0246a24c0c82a029f8a8（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup-1920-100-day.png：页面级差异同 1920@100（标题栏为纯文字无图标）。状态行‘……默认：界面 100%、主 / 题自动（经营时间）’。按 §12 不计：‘主/题’。",
+      "batch8_items": [{"item": "W2", "verdict": "resolved", "note": "第一行排满"}, {"item": "W1", "verdict": "resolved", "note": "无 §12 问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/SET-AUTO-1920x1080-150-day.png",
+      "sha256_from_list": "f48926d52dfe28cc28739299297ab1519094558b0f37e76494244e1887c16867（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup-1920-100-day.png：页面级差异同 1920@100。状态行‘……默认：界面 100%、主题自 / 动（经营时间）’。按 §12 不计：‘自/动’。",
+      "batch8_items": [{"item": "W2", "verdict": "resolved", "note": "第一行排满"}, {"item": "W1", "verdict": "resolved", "note": "无 §12 问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    }
+  ]
+}

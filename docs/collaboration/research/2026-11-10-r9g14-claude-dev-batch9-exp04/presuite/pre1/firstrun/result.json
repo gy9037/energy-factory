@@ -1,0 +1,271 @@
+{
+  "checks": 44,
+  "elapsed_ms": 1246,
+  "failures": 0,
+  "results": [
+    {
+      "case": "FR-00",
+      "detail": "",
+      "name": "absolute scratch",
+      "ok": true
+    },
+    {
+      "case": "FR-00",
+      "detail": "",
+      "name": "bounded job",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "1.0.0-content world blocks the boot (mismatch, files kept)",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "blocked screen shown with the mismatch message",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "blocked screen: retry is for save faults only, the new-run entry is offered",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "blocked screen: no map, no world",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "old save on disk before the action is the 1.0.0 mismatch",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "a confirmation asks first (secondary confirmation)",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "the confirmation names the backup folder (not the full personal path) and that nothing is deleted",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "cancel leaves everything alone",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "after the archive the game enters a fresh world",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "the notice states the backup path and that nothing was deleted",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "exactly one new backup directory was created",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "backup keeps the old world file byte-for-byte",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "backup keeps the unrelated file byte-for-byte",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "backup carries no stale writer lock (it was released before the rename)",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "the original save directory was recreated with a new generation",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "the new world is the current content version and enterable",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "a fresh world: no devices, new round",
+      "ok": true
+    },
+    {
+      "case": "FR-blocked-new-run",
+      "detail": "",
+      "name": "the map is back (blocked screen gone)",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-card",
+      "detail": "",
+      "name": "first save: the entry card is shown on the first screen",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-card",
+      "detail": "",
+      "name": "card title 新手教程 (R9c / R9d3 §2)",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-card",
+      "detail": "",
+      "name": "card body is the one-line goal, not the old long prompt",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-card",
+      "detail": "",
+      "name": "card buttons are 查看入门教程 / 跳过, with the note",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-card",
+      "detail": "",
+      "name": "card and its buttons inside the window, texts not clipped",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-card",
+      "detail": "",
+      "name": "the card is a strip docked under the map; no goal card on the main screen",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-card",
+      "detail": "",
+      "name": "开始引导: resume_step(TUT-01) saved once",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-card",
+      "detail": "",
+      "name": "开始引导 actually opens the tutorial panel (进入 TUT-01)",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-card",
+      "detail": "",
+      "name": "the panel shows TUT-01 as the current recommendation",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-card",
+      "detail": "",
+      "name": "panel status says guided",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-card",
+      "detail": "",
+      "name": "card closed after starting",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-card",
+      "detail": "",
+      "name": "building is not locked while guided (session accepts builds)",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-card",
+      "detail": "",
+      "name": "after closing the panel the built device is there",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-skip",
+      "detail": "",
+      "name": "跳过: closed for the session, nothing saved, no lock on building",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-skip",
+      "detail": "",
+      "name": "skip states 本次不再提示",
+      "ok": true
+    },
+    {
+      "case": "FR-tutorial-skip",
+      "detail": "",
+      "name": "building still works after skipping",
+      "ok": true
+    },
+    {
+      "case": "FR-fog-light",
+      "detail": "",
+      "name": "fog alpha is light now (was 0.85)",
+      "ok": true
+    },
+    {
+      "case": "FR-fog-light",
+      "detail": "",
+      "name": "fog colour is a light neutral (warm gray-blue), never a saturated blue",
+      "ok": true
+    },
+    {
+      "case": "FR-fog-light",
+      "detail": "",
+      "name": "per-cell peak layer alpha stays a light veil",
+      "ok": true
+    },
+    {
+      "case": "FR-fog-light",
+      "detail": "",
+      "name": "fog covers exactly the unpurchased cells",
+      "ok": true
+    },
+    {
+      "case": "FR-fog-light",
+      "detail": "",
+      "name": "no fog on any owned / initial-land cell",
+      "ok": true
+    },
+    {
+      "case": "FR-fog-light",
+      "detail": "",
+      "name": "F01 initial land is the 8×8 central mask",
+      "ok": true
+    },
+    {
+      "case": "FR-fog-light",
+      "detail": "",
+      "name": "initial 8×8: zero fogged cells",
+      "ok": true
+    },
+    {
+      "case": "FR-fog-light",
+      "detail": "",
+      "name": "both expansions still fogged",
+      "ok": true
+    }
+  ]
+}

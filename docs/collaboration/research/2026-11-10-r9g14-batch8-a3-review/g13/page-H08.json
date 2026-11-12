@@ -1,0 +1,39 @@
+{
+  "page": "H08",
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H08/mockup.png（1280/100/day；本页两行均为 1280@125，无同变体设计图，以此为参照）"
+  ],
+  "before_read": "未读 before_path",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H08-1280x720-125-day.png",
+      "sha256_from_list": "5483dc00e4800cf7e69c67293a7dd545930ec2036809da75c3f6a5ba61747d13（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（标题栏“帮助 Esc 返回”无副标题、弹窗约 56–1224 比设计宽；设计正文下灰字“当前状态：未确认已阅读”改为底部图标 + 长句；定位按钮文案“定位：运营页 · F01 实时流向”对设计“定位相关入口”）；仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150；段落之间几乎无段距（设计有段距）。正文：第 1 段“…晚高峰；日 / 照、三类客户…”（与设计 1280 断点相同）；第 2 段“…中较小的那个。多建接入站只 / 能接住更多需求，…收入＝各类实际交付×当期价格。”——第七批已修好的“只能”整词，本批去词表后重新出现“只 / 能”断开，按 §12 汉字间断行不计；第 3 段一行“经营时间：60 经营秒是一经营小时，一个经营日是 1440 经营秒（24 分钟），和你电脑的本地时间无关。”。各行贴近右界，无 ≥2 字行尾空白；“×”均不在行首；“60 经营秒”“1440 经营秒”“24 分钟”数字单位同行。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "四条均无问题；“只 / 能”为汉字间断行，§12 不计"},
+        {"item": "W3 文案恢复", "verdict": "not-in-group", "note": "H08 不在 D8 W3 表中，本页文案未见变化（目视与第七批 diff 描述一致）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "否",
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H08-1280x720-125-night.png",
+      "sha256_from_list": "5483dc00e4800cf7e69c67293a7dd545930ec2036809da75c3f6a5ba61747d13（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1280@125 day 同 hash，照抄其结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL（夜间截图为白天）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "同 day"},
+        {"item": "W3 文案恢复", "verdict": "not-in-group", "note": "同 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "否",
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H08-1280x720-125-day.png"
+    }
+  ]
+}

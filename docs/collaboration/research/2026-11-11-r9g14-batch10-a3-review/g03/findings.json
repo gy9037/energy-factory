@@ -1,0 +1,73 @@
+{
+ "group": "g03",
+ "note": "本组结果由统筹与其他组合并核定；单独分账，不并入任何旧分账；所有发布门槛不受影响。本人不代批准、不宣称视觉通过。sha256 均取自 todo.json，未由本人重算。",
+ "items": [
+  {
+   "id": "A1",
+   "verdict": "resolved",
+   "paths": [
+    "…/suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-150-day-draft-selected.png",
+    "…/suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-150-night-draft-selected.png",
+    "…/suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1920x1080-150-day-draft-selected.png",
+    "…/suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1920x1080-150-night-draft-selected.png"
+   ],
+   "reason": "四张图差额列表内均不再出现“差额表（当前预览，实际经营继续；未应用）”标题句。1280@150 day/night 首屏 2 整行“采购支出 0 金币 · 出售回收 0 / 金币”，无半行，首条金额看不到属已知 R03。1920@150 day/night 首屏 5 整行数据（before 4 行中 2 行为标题句），不少于 before，“余额…”行现可见，无半行。本组无 1280@100/125 差额表图。"
+  },
+  {
+   "id": "B1",
+   "verdict": "resolved",
+   "scope_note": "组内未见违规：可见的右栏供电路径卡（12SLOT-draft-selected 四张、12SLOT-help 1920@100、A-06 1280@150、A-07 1920@125）均整卡可见，两排及箭头完整；无只露上边框的卡、无假下边框。重点位置 FLOW-CANCEL-REPAIR 不在本组。建造列表末卡（12SLOT-draft-selected 1280@150“太阳能电站”标题只露上半；BUILD-LOCKED 1280@150“升压站”、1280@100“降压变电站”卡底被裁、副行只露上半）属任务表“不在本批”，与 before 相同，未见顺带改善也未回退。",
+   "paths": [
+    "…/matrix-shot/screens/1280x720-150-day-draft-selected.png",
+    "…/r3s1-shot-1280-day/screens/BUILD-LOCKED-1280x720-150-day.png",
+    "…/r3s1-shot-1280-night/screens/BUILD-LOCKED-1280x720-100-night.png"
+   ]
+  },
+  {
+   "id": "C1",
+   "verdict": "not-in-group",
+   "reason": "本组 12SLOT-help 只有 1920@100 night 一张，不在 C1 检查档（1280@125/150）；该图无教程浮窗，与 before（已读）目视无可辨差异，即 1920 档位置未变。"
+  },
+  {
+   "id": "D2",
+   "verdict": "not-in-group",
+   "reason": "本组 12SLOT-help 图显示 H14，不是 H02。"
+  },
+  {
+   "id": "whole_line_rule",
+   "verdict": "resolved",
+   "reason": "16 张图滚动区首屏均未见新增半行；BUILD-LOCKED 1280@100 night 建造列表末卡副行只露上半为既有（与 before 相同，不在本批）；12SLOT-draft-selected 1280@150“太阳能电站”标题只露上半为既有（C2-R9g14B7-g03-004，不在本批）。未见回退。",
+   "paths": ["…/r3s1-shot-1280-night/screens/BUILD-LOCKED-1280x720-100-night.png", "…/matrix-shot/screens/1280x720-150-day-draft-selected.png"]
+  }
+ ],
+ "prev_known": [
+  {"page": "12SLOT-draft-selected", "variant": "1280@150 day/night", "issue": "建造列表“太阳能电站”卡标题只露上半（C2-R9g14B7-g03-004）", "verdict": "not-resolved", "note": "任务表“不在本批”"},
+  {"page": "12SLOT-draft-selected", "variant": "1280@150 day", "issue": "模态顶/底露出底层顶栏、状态栏残影", "verdict": "not-resolved", "note": "既有"},
+  {"page": "12SLOT-draft-selected", "variant": "1280@150 day/night", "issue": "差额表首屏只有标题句一整行 + 约 30px 空白", "verdict": "resolved", "note": "A1"},
+  {"page": "12SLOT-draft-selected", "variant": "1920@150 day/night", "issue": "差额表 4 行含标题句、“余额…”整行隐藏、约 25px 空白", "verdict": "resolved", "note": "A1；现 5 整行数据"},
+  {"page": "12SLOT-draft-selected", "variant": "1920@150 day/night", "issue": "“方向键移 / 动格锚”汉字间断行", "verdict": "not-counted", "note": "§12 不计"},
+  {"page": "12SLOT-help", "variant": "1920@100 night", "issue": "H14 本地进度段；底栏一行等高", "verdict": "not-resolved", "note": "既有，与 before 相同"},
+  {"page": "12SLOT-help", "variant": "1920@100 night", "issue": "“不 / 代表”断开", "verdict": "not-counted", "note": "§12 汉字间断行不计"},
+  {"page": "12SLOT-help", "variant": "1920@100 night", "issue": "s02“导览已阅”拆行", "verdict": "resolved", "note": "仍保持完整"},
+  {"page": "A-06", "variant": "1280@150 day", "issue": "无旧结论（batch7_review=null）", "verdict": "not-counted"},
+  {"page": "A-07", "variant": "1280@125 day / 1920@125 night", "issue": "居中模态 vs 设计右上小卡、收入卡结构、发电停机、时间/金币、通知胶囊、地图美术、75% 标签；1280“已购…”副行位置", "verdict": "not-resolved"},
+  {"page": "A-07", "variant": "1280@125 day / 1920@125 night", "issue": "模态正文末行到分隔线约 40px 空白（minor）", "verdict": "not-resolved"},
+  {"page": "A-11", "variant": "全部 6 张", "issue": "common_diffs_vs_design（横幅文案、金币、红卡正文、状态值、无 G1 标签、未置灰、75%、地貌）", "verdict": "not-resolved"},
+  {"page": "A-11", "variant": "1280@125/150", "issue": "“已购…”在场地标题下方副行（设计为地图左下徽章）", "verdict": "not-resolved"},
+  {"page": "A-11", "variant": "1280@125 day", "issue": "状态栏无“主题：…”段", "verdict": "not-resolved", "note": "1280@150 day/night 同"},
+  {"page": "A-11", "variant": "1280@125 day", "issue": "红卡末行孤字“看。”；“图 / 纸”汉字间断行", "verdict": "not-counted", "note": "§12 / E2 未实现"},
+  {"page": "A-11", "variant": "1280@150 night", "issue": "设计“新一轮”卡只露一行，产品完整两行", "verdict": "not-counted", "note": "产品更完整，不计回退"},
+  {"page": "BUILD-LOCKED", "variant": "1280@150 day", "issue": "右栏头部结构、T2-00 名称与连字符、无“可建造”、末卡“升压站”下缘被裁、“已购…”位置、教程横幅、75%、底栏无主题段", "verdict": "not-resolved", "note": "末卡被裁属不在本批"},
+  {"page": "BUILD-LOCKED", "variant": "1280@100 night", "issue": "P1–P7；末卡“降压变电站”副行只露上半（观察）", "verdict": "not-resolved", "note": "与 before 相同"}
+ ],
+ "new_issues": [
+  {
+   "id": "C2-R9g14B10-g03-001",
+   "page": "12SLOT-draft-selected",
+   "variant": "1280x720@150 day / night",
+   "description": "A1 移除标题句后，差额列表首屏首行为“采购支出 0 金币 · 出售回收 0”，次行行首为“金币”：数字“0”与单位“金币”分在两行（D10 §6-3 已列需设计决定/既有）。",
+   "severity": "minor",
+   "caused_by_batch10": "推断（A1 使该数据行进入首屏后可见；换行本身为既有，已列需设计决定）"
+  }
+ ]
+}

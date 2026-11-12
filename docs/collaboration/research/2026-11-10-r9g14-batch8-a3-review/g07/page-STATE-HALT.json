@@ -1,0 +1,82 @@
+{
+ "page": "STATE-HALT",
+ "design_read": [
+  "research/2026-10-30-ui-design-pack/pages-r3/STATE-HALT/mockup.png（1280/100/day）",
+  "research/2026-10-30-ui-design-pack/pages-r3/STATE-HALT/mockup-1920-100-day.png（1920/100/day）"
+ ],
+ "design_note": "无 night 与 125/150 同变体设计图；1280 对照 mockup.png，1920 对照 mockup-1920-100-day.png，注明“无同变体设计图”（1280@100 day 除外）。",
+ "before_read_page": "读 1 张：suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/STATE-HALT-1280x720-100-day.png。与本批同位置图目视无差别（hash 不同，推断为栅格级差异），据此把下列 common diff 判为“仍在”（其余变体为推断）。",
+ "common_diff_all_rows": [
+  "仍在 P1：横幅正文为“保存故障：写入失败（注入）。地图停在保存失败之前的状态，时间暂停；所有操作已暂停，请重试保存。”，设计为“本次操作尚未保存，重试成功前保持暂停。”；含玩家可见内部用语“（注入）”",
+  "仍在 P2：“重试保存”按钮在横幅最右端且为大号按钮，设计紧跟正文右侧",
+  "仍在 P3：收入卡为“当前收入 1.20/秒 + 累计收入·近60秒 12.00 + 已记录 10 秒·售电 24 电量/秒”，设计为“售电收入 待结算 / 首次经营结算后更新”",
+  "仍在 P4：地图工具栏多“75%”（1920@150 亦为 75%）；“已购 8×8…”信息位置与设计不同（125/150 在标题下）",
+  "仍在 P5：底栏中部出现通知条“未改为科研优先：保存故障中，所有操作已暂停，请先重试保存”，覆盖设计的操作提示“鼠标悬停查看 · M 移动 · R 旋转 · Esc 返回”；1920@150 与 1280@125 通知条文字底部贴近/略压框底（推断，旧）",
+  "仍在 P6：供电路径箭头细弱，节点标题非粗体；卡片标题字重常规（设计粗体）"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/STATE-HALT-1280x720-100-day.png",
+   "sha256_from_list": "4727753f4eb76e6bff1fbb0994f4faa45d1acaccd4cf66c58bf56d4a8695e057（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：P1–P6（对照 mockup.png，同变体）", "横幅正文单行，无断行问题"],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无§12 问题；与第七批同位置图目视一致，无回退"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "读 suite-r3r9g14b7-r2/.../STATE-HALT-1280x720-100-day.png（目视无差别）",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/STATE-HALT-1280x720-125-day.png",
+   "sha256_from_list": "11a70d41da0bb635e42842abe45c5f981704886ac2429fca0ce494ee674b983f（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：P1–P6（无同变体设计图，对照 mockup.png）", "横幅正文单行，止于“请重试保存。”，无断行问题"],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无§12 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/STATE-HALT-1280x720-150-day.png",
+   "sha256_from_list": "74e34667c3b2f2143dd544776beaed17103d923adda2055f296a817aaea2692b（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": [
+    "仍在：P1–P6（无同变体设计图，对照 mockup.png）",
+    "按 §12 不计：横幅正文“…所有操作已暂停，请重 / 试保存。”（C2-R9g14B7-G08-01，“重/试”为汉字间断行；末行“试保存。”为段末行，不计行尾）；首行紧贴“重试保存”按钮左侧，无行尾空白"
+   ],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无§12 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/STATE-HALT-1920x1080-150-day.png",
+   "sha256_from_list": "e8cdde4f852beb930bacbf0f42537ae3db9e2ddd027e6fe6dc0fb1048658c3d5（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：P1–P6（无同变体设计图，对照 mockup-1920-100-day.png）", "横幅正文单行，无断行问题"],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无§12 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读（batch7_review 为 null）",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/STATE-HALT-1920x1080-150-night.png",
+   "sha256_from_list": "618518dab4f6e914a9e668cb19c6988664df6d2d1036662a968456185e69e0aa（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：P1–P6（无 night 设计图，按 mockup-1920-100-day.png 结构对照）", "横幅正文单行，无断行问题"],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无§12 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读（batch7_review 为 null）",
+   "viewed": "Read 本图"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "page": "A-11",
+ "batch7_items": ["连带（无本页指定项）"],
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/A-11/mockup-1280-125-day.png",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/A-11/mockup-1920-125-day.png"
+ ],
+ "design_note": "另读了 mockup-1280-150-night.png（本页第 3 张设计图读取，超出每页 2 张的建议上限，如实记录）；1920@100-night、1920@125-night 未读同变体设计图，按 1920@125-day 设计图结构判定（布局/文案不随主题变化）。",
+ "before_read_paths": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1280-day/screens/A-11-1280x720-125-day.png",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1920-night/screens/A-11-1920x1080-100-night.png"
+ ],
+ "page_level_old_diffs_source": "todo.json batch5_page_json / batch4_page_json 均为 null；以下“仍在”为本人对照设计图所见的页面级差异。",
+ "common_diffs_vs_design": [
+  "仍在：横幅标题“本轮已结束”/说明“设备与场地仍可查看；重开前请核对保留项。”，设计为“本轮已破产”/“设备与场地保持可查看；开始新一轮前会说明清除与保留项。”",
+  "仍在：红色卡说明为“本轮已破产，经营停止；设备与场地保持可查看。”，设计为“已使用本轮救助；全部收入为 0，无法支付最低维修费。”（fixture 状态不同：本轮救助“未使用”vs 设计“已使用”）",
+  "仍在：本轮状态行“发电设备状态 / 本轮已停止”，设计为“发电机 / 寿命耗尽”；收入“— /秒”无金币图标，设计为“© 0/秒”",
+  "仍在：地图无“G1 · 寿命耗尽”设备标签（设计有）",
+  "仍在：地图工具条多出缩放百分比（75% / 适配视口 · 79%），设计无；“布局…”为可用态，设计为禁用态",
+  "仍在：底部状态栏主题说明文案与设计不同（设计“主题：白天 · 演示布局”）",
+  "地形底图/河流村庄为 v3 地貌资源与设计整图的艺术差异（允许差异，不计）"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/A-11-1280x720-125-day.png",
+   "sha256_from_list": "43fa6a023ea81d765a957aba316f079a67925883a1257816ace71950f8ed97d7（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "同变体设计图 mockup-1280-125-day.png。页面级差异见 common_diffs_vs_design（全部仍在）；另：1280 下“已购 8×8 · 64 格 · 外围为永久地貌”放在场地标题下方副行，设计为地图左下角徽章（仍在）。与第六批同位置目视无可见变化（hash 不同，推断为栅格级差异）。",
+   "batch7_items": [{"item": "连带（通用断行保护/整行/标签内距）", "status": "无可见变化；未见回退，也未改善下述既有断行"}],
+   "batch6_issues_status": [],
+   "new_issues": [
+    "红色卡说明末行孤字“看。”（“…保持可查/看。”），拆开“查看”——第六批同图已存在（已验证，对照 before），非本批引起；第六批未记录",
+    "“新一轮”说明“…成就与图/纸保留。”拆开“图纸”——第六批同图已存在（已验证），非本批引起；设计 1280 为“成就/与图纸保留。”"
+   ],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/A-11-1280x720-150-night.png",
+   "sha256_from_list": "6471da94b2d5f49c23d92ab2e72b779549b3a682b64a0ef4c0136afbe078d81c（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "同变体设计图 mockup-1280-150-night.png。页面级差异见 common_diffs_vs_design（全部仍在）；“已购…”副行位置同上（仍在）；设计 1280@150 “新一轮”卡首屏只露一行（被按钮行裁），产品完整显示两行（产品更完整，记录差异不计回退）。",
+   "batch7_items": [{"item": "连带（通用断行保护/整行/标签内距）", "status": "未见回退；右栏断行“设备与场地保持/可查看。”“成就/与图纸保留。”无孤字、无拆词"}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/A-11-1920x1080-125-day.png",
+   "sha256_from_list": "4e4d0230a94bbb254029b02d3e5ce9e2c6c433449a556d063c6f18ea4d4c0a88（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "同变体设计图 mockup-1920-125-day.png。页面级差异见 common_diffs_vs_design（全部仍在）；状态栏“主题：白天 · 自动跟经营时间”vs 设计“主题：白天 · 演示布局”。",
+   "batch7_items": [{"item": "连带（通用断行保护/整行/标签内距）", "status": "未见回退；“保持可/查看。”“成就与/图纸保留。”断点可接受（后者与设计一致）"}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/A-11-1920x1080-100-night.png",
+   "sha256_from_list": "afe13aab2c917833f47f9056ae40aed5a9085ba2e75ccbccded6c62553c6e98b（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图读取（未读 mockup-1920-100-night.png），按 mockup-1920-125-day.png 结构判。页面级差异见 common_diffs_vs_design（全部仍在）。与第六批同位置目视无可见变化。",
+   "batch7_items": [{"item": "连带（通用断行保护/整行/标签内距）", "status": "无可见变化；未见回退，也未改善下述既有断行"}],
+   "batch6_issues_status": [],
+   "new_issues": [
+    "红色卡说明末行孤字“看。”（“…保持可查/看。”）——第六批同图已存在（已验证，对照 before），非本批引起",
+    "“新一轮”说明“…成就与图/纸保留。”拆开“图纸”——第六批同图已存在（已验证），非本批引起；设计为“成就与/图纸保留。”"
+   ],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/A-11-1920x1080-125-night.png",
+   "sha256_from_list": "3fc0dba7ca75cff1ebe7ab27f49aa7864128009d1b395a74b208c646b99873e4（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图读取，按 mockup-1920-125-day.png 结构判。页面级差异见 common_diffs_vs_design（全部仍在）；状态栏“主题：夜晚 · 启动参数”。",
+   "batch7_items": [{"item": "连带（通用断行保护/整行/标签内距）", "status": "未见回退；断行与 1920@125 day 相同"}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

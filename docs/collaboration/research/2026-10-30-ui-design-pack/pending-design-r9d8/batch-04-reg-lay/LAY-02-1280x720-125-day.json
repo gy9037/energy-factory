@@ -1,0 +1,101 @@
+{
+  "version": "R9d8-contracts-20261105-v1",
+  "createdAt": "2026-11-05T07:30:34.651854+00:00",
+  "status": "review",
+  "kind": "existing-contract-coverage-inventory",
+  "a3Index": 146,
+  "page": "LAY-02",
+  "window": [
+    1280,
+    720
+  ],
+  "uiScale": 125,
+  "theme": "day",
+  "existingExactPNG": false,
+  "wholePageReferenceComplete": false,
+  "independentContractAcceptance": "pending",
+  "a3ResultUnchanged": "PARTIAL",
+  "auditSnapshotResult": "not-verified",
+  "a3Evidence": {
+    "path": "research/2026-10-30-ui-design-pack/acceptance-final-evidence/a3a/r9g6/main-192.json",
+    "sha256": "0c1564330f41c79968853cdcc2444f1d00b425ae4ef0379cdae84061e6ac5955",
+    "index": 146,
+    "actualImageSHA256": "68639a2f8ac78472ced719dc31de8f31443fe278912fecdb9b5fa03531c292b8",
+    "geometryUsedForDesign": false,
+    "imageViewed": false
+  },
+  "productRuntimeVerifiedByThisTask": false,
+  "userVisualApprovedTerrain": false,
+  "userVisualApprovedG1": false,
+  "sources": [
+    {
+      "source": "R9d2",
+      "path": "research/2026-10-30-ui-design-pack/r9-design-addendum.md",
+      "sha256": "c9f238846572512fe29d655074be938aee6944864587845e26c4f182ef03ceb3",
+      "section": "§3 LAY-02 labels",
+      "line": 56
+    },
+    {
+      "source": "R9d4",
+      "path": "research/2026-10-30-ui-design-pack/r9-design-a3-response.md",
+      "sha256": "d9d72c51f7df7b91185d430b121e9836ac4dcec004002a9135cb5b20461c2fa9",
+      "section": "§7 Chinese mapping",
+      "line": 194
+    },
+    {
+      "source": "AUTHORING",
+      "path": "research/2026-10-30-ui-design-pack/_authoring/data.json",
+      "sha256": "76a06d5d67ff18e0a9584f2ebdc41877b55a55b61a4bc1f6def0b7067eb596a1",
+      "section": "LAY-02",
+      "line": null
+    },
+    {
+      "source": "R9d5",
+      "path": "research/2026-10-30-ui-design-pack/r9d5-decision-evidence.md",
+      "sha256": "df604dead830b1f6f5ea9fe5a83c556843be756785c61441d969d0e401cfb86b",
+      "section": "§5 r0 mapping",
+      "line": 127
+    }
+  ],
+  "parents": [
+    {
+      "page": "LAY-02",
+      "variant": "LAY-02--1280-100-day",
+      "path": "research/2026-10-30-ui-design-pack/pages-r3/LAY-02/mockup.png",
+      "sha256": "9a1424175269fda547617522f60c8fa5f69f98cccdb7b2dac8fbef29e755617b",
+      "size": [
+        1280,
+        720
+      ],
+      "scale": 100,
+      "theme": "day",
+      "role": "existing exact100day only; never same-condition reference for other variants",
+      "wholeTargetReference": false
+    }
+  ],
+  "componentRules": {
+    "frozenTitle": "本次报价（打开确认时冻结；实际经营继续）",
+    "money": "报价时余额 {X} → 应用后预计余额 {Y}",
+    "counts": "本次报价计划：保留 {K} · 新增 {B} · 出售 {S}",
+    "background": "草稿最新预览 · 未应用",
+    "liveStock": "执行前实时预览（当前值，实际经营继续）",
+    "retentionOptional": "本次确认保留打开时的报价；确认前会重新核对，变化需要重新确认，不会自动应用。",
+    "geometry": "Only replace natural existing labels/rows; no additional card/table/clock. Long quote body scrolls, 返回草稿/确认应用 stay fixed. No approved six-condition precise modal rectangle in cited contract.",
+    "symbols": {
+      "B": "采购支出",
+      "R": "出售回收",
+      "G1": "风力发电机",
+      "C1": "散热风扇",
+      "r0": "朝向 0°（原始朝向）；其他为朝向 {rot×90}°，顺时针，按R9d5§5；不指地理北",
+      "L": "等级 {n}"
+    },
+    "data": "Frozen quote source not replaced by realtime world. No new TTL, economics, inventory/atomic commit changes. Same-quote inconsistent counts remain needs-fix, not solved by relabel."
+  },
+  "uncovered": [
+    "10 missing variants: LAY-02 precise six-condition modal and row geometry not covered by optional-label contract",
+    "No fictional balances/numbers assigned; actual quote values and source time must be proved by implementation",
+    "Large amount and long quote typography/focus/scroll fit need design/native evidence, no change in approved sizes",
+    "No new matching whole-page PNG or whole-page PASS"
+  ],
+  "acceptanceBoundary": "非设计者先审合同与继承适用性；统筹限定复核后供原A3使用。不得据本合同将PARTIAL/FAIL改PASS；布局、元素、样式、无裁切、中文语义、首屏动作六轴精确标准不变。"
+}

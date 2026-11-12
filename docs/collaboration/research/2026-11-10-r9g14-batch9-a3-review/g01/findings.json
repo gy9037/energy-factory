@@ -1,0 +1,69 @@
+{
+ "group": "g01",
+ "rows_total": 33,
+ "rows_viewed": 33,
+ "counts": {"PASS": 0, "PARTIAL": 29, "FAIL": 4, "not-viewed": 0},
+ "note": "本组 9 页 design_dir 均为 null，无设计图可对照，按 A3 §1 只能记 PARTIAL 或 FAIL；4 张 FAIL 均为 1280@150 教程浮窗整窗居中压右栏/顶栏（既有，已列需设计决定）。",
+ "items": [
+  {"id": "X1", "verdict": "not-in-group", "paths": [], "reason": "本组无 EXP 页/扩建弹窗图"},
+  {"id": "X2", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗图"},
+  {"id": "X3", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗图"},
+  {"id": "X4", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗图"},
+  {"id": "X5", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗图"},
+  {"id": "X6", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗图"},
+  {"id": "R1", "verdict": "not-in-group", "paths": [], "reason": "本组无 FLOW-CANCEL-REPAIR 图"},
+  {
+   "id": "R2",
+   "verdict": "resolved",
+   "paths": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/firstrun-shot/screens/firstrun-1280x720-tutorial.png"],
+   "reason": "FIRSTRUN-tutorial 1280@100：浮窗上沿约 y 114，在地图工具条下方；地图标题“F01 平原试验站”与工具条 56%/−/场地总览/+/布局… 完整可见，无残边；浮窗约 x 78–937，不压右栏（≈950）；浮窗底缘约 672，内容（TUT-01–08、跳过全部引导/关闭）未被裁。"
+  },
+  {
+   "id": "B2b",
+   "verdict": "resolved",
+   "paths": [
+    "…/matrix-shot/screens/1280x720-100-day-locate.png", "…/1280x720-100-night-locate.png",
+    "…/1920x1080-150-day-locate.png", "…/1920x1080-150-night-locate.png",
+    "…/1280x720-100-day-tutorial.png", "…/1280x720-100-night-tutorial.png",
+    "…/1920x1080-150-day-tutorial.png", "…/1920x1080-150-night-tutorial.png"
+   ],
+   "reason": "12SLOT-locate / 12SLOT-tutorial 共 18 张：教程浮窗首行均完整，未被标题栏裁去；1920@150 浮窗右缘≈1355 < 右栏≈1495，1280@100 浮窗右缘≈937 < 右栏≈950，均不压右栏。1280@100 两页浮窗另随 R2 规则下移到工具条下方，地图标题露出（正向变化）。1280@150 仍压右栏属已列需设计决定，不计回退。（路径前缀同 todo.json …/suite-r3r9g14b9/jobs/matrix-shot/screens/）"
+  },
+  {
+   "id": "整行规则",
+   "verdict": "resolved",
+   "paths": ["本组 33 张全部（见各 page-*.json）"],
+   "reason": "逐张看滚动区（教程复看、右栏详情、建造列表）首屏首行与末行：未见只露上半/下半的文字行。教程复看中原被整行隐藏的行（如 1280@100/1280@150/1920@100 的定位按钮行、1280@150 的 F06）在本批仍为整行隐藏，未因墨迹带规则重新出现半行；本组未观察到“原隐藏行重新出现”。A1-build 建造列表末卡被截为卡片级截断（既有），非文字行半露，不计入。"
+  }
+ ],
+ "prev_known": [
+  {"page": "A1-build", "variants": "1280@100, 1280@125", "issue": "建造列表末卡被列表底边截去下半/只露上边缘（既有）", "verdict": "not-resolved", "note": "非本批范围"},
+  {"page": "A1-fit", "variants": "1920@150（另见 A1-default 1920@100）", "issue": "收入卡“当前收入”标签字号大于同行数值，层次不一（观察）", "verdict": "not-resolved", "note": "非本批范围"},
+  {"page": "FIRSTRUN-tutorial", "variants": "1280@100", "issue": "C2-R9g14B8-FIRSTRUN-TUT-TITLE-SLIVER 浮窗压地图标题只露残边", "verdict": "resolved", "note": "标题与工具条完整可见"},
+  {"page": "FIRSTRUN-tutorial", "variants": "1280@100", "issue": "说明行“引导只给建议…”左缘比其他行突出（既有）", "verdict": "not-resolved", "note": "非本批范围"},
+  {"page": "12SLOT-locate", "variants": "1280@100 day", "issue": "浮窗上缘压住地图标题“F01 平原试验站”行", "verdict": "resolved", "note": "浮窗下移到工具条下方（R2 连带）"},
+  {"page": "12SLOT-locate / 12SLOT-tutorial", "variants": "1280@150 day/night（4 张）", "issue": "浮窗整窗居中压右栏与顶栏（major）", "verdict": "not-counted", "note": "已列需设计决定（D8 §6 / D9 report §6）"},
+  {"page": "12SLOT-locate / 12SLOT-tutorial", "variants": "1920@125 day/night", "issue": "浮窗标题无“— 教程”折叠条样式（minor 既有）", "verdict": "not-resolved", "note": "非本批范围"},
+  {"page": "12SLOT-tutorial", "variants": "1280@100 day/night、1280@150 day/night、1920@100 night", "issue": "定位按钮行（及 1280@150 的 F06）整行隐藏后下方约一行空白（minor）", "verdict": "not-counted", "note": "已列需设计决定（差额表/滚动区高度类，D8 §6 第 1 条）"},
+  {"page": "12SLOT-entry", "variants": "1280@125 day", "issue": "工具条“75%”顶对齐略高于按钮中线（轻微既有）", "verdict": "not-resolved", "note": "非本批范围"},
+  {"page": "12SLOT-settings", "variants": "1280@100 night、1920@100 day", "issue": "第八批已修的行尾约 5 字空白", "verdict": "resolved", "note": "保持已修，行尾 <1 字"}
+ ],
+ "new_issues": [
+  {
+   "id": "C2-R9g14B9-12SLOT-ENTRY-1920-150-TUTCARD-SMALL",
+   "page": "12SLOT-entry",
+   "variant": "1920x1080@150 day",
+   "description": "新手教程卡正文（约 15px）明显小于同屏右栏正文（约 20px），与其他区块字级不一（观察，未读 before，推断既有）",
+   "severity": "minor",
+   "caused_by_batch9": "否（推断：本批未改教程卡；未读 before 核对）"
+  },
+  {
+   "id": "C2-R9g14B9-12SLOT-SETTINGS-TITLE-BAR-TIGHT",
+   "page": "12SLOT-settings",
+   "variant": "1280x720@100 night、1920x1080@100 day",
+   "description": "“设置 · 仅本次会话”标题文字下沿贴近标题条下边框，垂直未居中（观察，未读 before，推断既有）",
+   "severity": "minor",
+   "caused_by_batch9": "否（推断：本批未改设置浮窗标题条）"
+  }
+ ]
+}

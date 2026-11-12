@@ -1,0 +1,26 @@
+{
+  "page": "ZH-G1-R0",
+  "design_used": "无设计图（todo.json design_dir 为 null）",
+  "before_read": [],
+  "rows": [
+    {
+      "window": "1920x1080",
+      "scale": 100,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R0-1920x1080-100-night.png",
+      "sha256_from_list": "3717ee51725972ec0564b87127f2030d9b4aa61863f46161ca795092a15cf4ad（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，不能判 PASS。右栏：底座占地、设备参数（24 电量/秒、0 热量、600 秒）、警示框三行、供电路径两排六节点完整，右栏首屏无半露文字行；底部按钮“移动 / 暂停发电 / 升级”完整。按 §12 不计：警示框行 2/3“热/修”汉字间断行。仍在：警示框文字下方约 2 行高空白（约 y415–450，C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE）。before 未读：画面未见文字消失、截断、布局跳动，与 prev_review 描述一致。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏滚动区内容全部放得下，无半行"},
+        {"item": "断行 §12.2 四条", "verdict": "resolved", "note": "“100”“10 秒”未拆；行 2 首字“后，”非禁则标点开头；“热/修”汉字间；非段末行无 ≥2 字行尾空白"},
+        {"item": "其他连带变化", "verdict": "resolved", "note": "未见文字消失、截断、布局跳动（未读 before）"},
+        {"item": "X1–X6、R1、R2、B2b", "verdict": "not-applicable", "note": "本页不涉及"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

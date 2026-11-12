@@ -1,0 +1,59 @@
+{
+  "group": "r02",
+  "pages": ["A-02", "A-03", "A-08"],
+  "scope_note": "只看换字体带来的问题；不判定页面整体 PASS/FAIL。",
+  "findings": [],
+  "findings_note": "本组 36 张未发现可确认或推断为换字体引起的缺字、溢出/截断、换行变化、符号挤占或数字不齐问题，因此 findings 为空。以下 observations 不是 font-issue，供统筹合并时参考。",
+  "observations": [
+    {
+      "id": "C2-R9g14B6-r02-OBS-01",
+      "page": "A-02 / A-03 / A-08",
+      "variants": "全部 36 张",
+      "phenomenon": "全角“·”“×”明显变宽（如“360 · 1×1 · 可建造”“已购 8×8 · 64 格 · 外围为永久地貌”“已建设 · 运行中”“累计收入 · 近60秒”、底栏快捷键提示），整体更松；未见挤占、溢出或对不齐。",
+      "severity_if_counted": "minor（属实现者已报告的需设计决定项，本组只记录效果）",
+      "before_compared": true,
+      "font_caused": "确认（旧图 A-02 1280@150 day、A-08 1280@100/150 day 中同位置“·”“×”窄）"
+    },
+    {
+      "id": "C2-R9g14B6-r02-OBS-02",
+      "page": "A-02 / A-03 / A-08",
+      "variants": "尤其 1920x1080@100（day/night）",
+      "phenomenon": "Medium 标题/金额与 Regular 正文可分辨但差别小；1920@100 下主要靠字号与颜色区分。A-08 对照旧图：旧 SemiBold 拉丁数字更黑，新图层次弱于旧图，但未到影响读取。",
+      "severity_if_counted": "minor（观察，不记 font-issue）",
+      "before_compared": true,
+      "font_caused": "确认（字重由 SemiBold/系统字体改为思源 Medium/Regular）"
+    },
+    {
+      "id": "C2-R9g14B6-r02-OBS-03",
+      "page": "A-08",
+      "variants": "1280x720@100 day（对照）；推断其余档同理",
+      "phenomenon": "只读横幅与地图标题行整体下移约 4px（行高增加），无内容被挤出可见区。",
+      "severity_if_counted": "minor（观察）",
+      "before_compared": true,
+      "font_caused": "推断（与实现者报告的行高 +1~2px 一致）"
+    }
+  ],
+  "pre_existing_not_font": [
+    {
+      "page": "A-02",
+      "variants": "1280x720@125/150 day/night",
+      "phenomenon": "风险卡“查看风险详情”链接外框左缘压在首字“查”上。",
+      "before_compared": "是（A-02 1280@150 day 旧图同样存在）",
+      "font_caused": "否（既有）"
+    },
+    {
+      "page": "A-08",
+      "variants": "1280x720@150 day/night",
+      "phenomenon": "只读横幅正文折行处拆开“已|关闭”。",
+      "before_compared": "是（A-08 1280@150 day 旧图同样拆在此处）",
+      "font_caused": "否（既有）"
+    },
+    {
+      "page": "A-08",
+      "variants": "全部档，1280@125/150、1920@150 较明显",
+      "phenomenon": "底栏只读提示条文字字号大于提示条框，字身贴近/压到圆角边框。",
+      "before_compared": "是（A-08 1280@100、1280@150 day 旧图同样形态）；其余档为推断",
+      "font_caused": "否（既有，部分档推断）"
+    }
+  ]
+}

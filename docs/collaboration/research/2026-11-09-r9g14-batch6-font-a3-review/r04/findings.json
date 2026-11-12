@@ -1,0 +1,53 @@
+{
+  "group": "r04",
+  "pages": ["BUILD-INVALID", "BUILD-LOCKED", "BUILD-MOVE"],
+  "note": "本组 36 张均判 font-ok，没有判为 font-issue 的问题，findings 为空。以下 observations 是需设计决定/既有问题的记录，不计入 font-issue，不改变任何判定；由统筹与其他组合并核定。",
+  "findings": [],
+  "observations": [
+    {
+      "id": "C2-R9g14B6-r04-OBS-01",
+      "page": "BUILD-INVALID, BUILD-LOCKED, BUILD-MOVE",
+      "variants": "全部 36 张",
+      "phenomenon": "全角“·”两侧留白约一字宽，分隔显得松（场地副标题“已购 8×8 · 64 格 · 外围为永久地貌”、地图浮签、顶栏日期、右栏“S1 储能电池柜 · 300 · 1×1”“T2-00 · 未满足”“移动 · 风力发电机（#1）”、底部状态栏）；未见溢出或截断。建造卡第二行使用 halt 半宽“·”，与其他位置宽度不一致。",
+      "severity": "minor（观察，未计 font-issue）",
+      "before_compared": true,
+      "font_caused": "确认（b5 中同位置“·”窄；实现者报告 §5 第 1、2 项已列为需设计决定）"
+    },
+    {
+      "id": "C2-R9g14B6-r04-OBS-02",
+      "page": "BUILD-INVALID, BUILD-LOCKED, BUILD-MOVE",
+      "variants": "全部 36 张",
+      "phenomenon": "“×”在“1×1”“8×8”“2×2”中为全角，数字与×之间偏松，仍可读；底座占地框内“1×1”未溢出。",
+      "severity": "minor（观察，未计 font-issue）",
+      "before_compared": true,
+      "font_caused": "确认（b5 为窄“×”）"
+    },
+    {
+      "id": "C2-R9g14B6-r04-OBS-03",
+      "page": "BUILD-INVALID",
+      "variants": "1920x1080 100/125/150 × day/night",
+      "phenomenon": "右栏红色错误条“与已有设备 #2 重叠”左端有一个被条框裁切的小标记，读不出字形。b5 1920@100 day 同样存在。该标记是否为“✗→×”前缀无法从截图判定。",
+      "severity": "minor（既有，未计 font-issue）",
+      "before_compared": true,
+      "font_caused": "否（b5 既有）；与“×”替换的关系待核"
+    },
+    {
+      "id": "C2-R9g14B6-r04-OBS-04",
+      "page": "BUILD-MOVE",
+      "variants": "1920x1080 125/150 × day/night（行首分号）；1280x720 100 × day/night（Esc/取消 拆行）",
+      "phenomenon": "右栏操作提示换行：1920@125/150 第三行以“；”开头；1280@100 “Esc”与“取消”分在两行。",
+      "severity": "minor（既有，未计 font-issue）",
+      "before_compared": true,
+      "font_caused": "否（b5 1920@125 day 与 1280@100 day 相同；1920@150 与 night 未读 b5，推断相同）"
+    },
+    {
+      "id": "C2-R9g14B6-r04-OBS-05",
+      "page": "BUILD-INVALID, BUILD-LOCKED, BUILD-MOVE",
+      "variants": "全部",
+      "phenomenon": "字重层次：标题/关键金额（Medium）与正文（Regular）可分辨，主要靠字号和颜色区分，同字号下 Medium 与 Regular 差别小（如 BUILD-LOCKED“全部条件”与行标签）。b5 警示框内“100 热量”“10 秒”等数字原为旧 SemiBold 拉丁字面而显粗，b6 与正文一致。未见完全分不出层次而影响读取的情况。",
+      "severity": "minor（观察，未计 font-issue）",
+      "before_compared": true,
+      "font_caused": "确认"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+ "page": "REG-DETAIL",
+ "batch7_items": ["B1"],
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/REG-DETAIL/mockup.png（1280/100/day；1280@125 两行无同变体设计图，用它对照）",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/REG-DETAIL/mockup-1920-100-day.png（1920/100/day；night 无同变体设计图，用它对照）"
+ ],
+ "old_diff_source": "todo.json 中 batch5_page_json / batch4_page_json 均为 null，无页面级旧差异文件；以下“仍在”为本人对照设计图所见、且第六批同位置图（已读两张）同样存在的差异",
+ "page_level_diffs_seen": [
+  "仍在：区域经营卡多出“实绩 [在线，t=9→10] 售电 24 电量 · 收入 1.2；有效”行，含“t=9→10”类调试/内部样式文字（设计无此行）",
+  "仍在：下一扩建值多出“E1 ·”前缀（设计为“增加 41 格”）",
+  "仍在：区域卡副行“经营中 · 已启用 · 可建 64 格”与设计“经营中 · 初始 64 格 · 免费”不同；地形卡正文比设计长（多“64 格永久地形不可建造，扩建也不会收费买它们”），1920 下成两行",
+  "仍在：行标签/数值、卡标题字重比设计轻（设计为加粗），字号层级与设计不同",
+  "仍在：图片区为 v3 地貌（开阔草甸 · 林丘环绕），设计为湖岸/河道插画（属允许的艺术差异，记录不判）",
+  "仍在（1280@125）：右栏出现滚动条；左栏“地形与建设空间”卡正文被页面底边裁去下半行（设计 1280/100 全部同屏完整）"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/REG-DETAIL-1280x720-125-day.png",
+   "sha256_from_list": "bc0e99ced905012726f9dcb170c4927b6251cc6ae05f040c7e12291fd6a99369（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup.png 1280/100/day）。仍在：实绩调试行（t=9→10）；E1 前缀；副行与地形正文文案不同；字重轻于设计；右栏滚动条；左栏地形卡正文第一行被视口底边裁去下半（约半行可见），第二行不可见。",
+   "batch7_items": [
+    {"item": "B1", "status": "partial", "note": "第六批该行末尾“。64”把“64 格”拆开、数字孤悬行尾；本批“64 格”整体移到下一行（可见行止于“（2 段）。”），数字+单位拆开已消除。但该卡正文仍被视口底边半遮，无法确认后续行是否有拆词。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/REG-DETAIL-1280x720-125-night.png",
+   "sha256_from_list": "0d0266f5f2206e45f6b3963307c9770e7f5cb5ac7fdaf824a3b5a2ae5c50d72b（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup.png 1280/100/day）。与 day 行布局、文字一致（仅主题色）：仍在实绩调试行、E1 前缀、文案差异、字重、右栏滚动条、左栏地形卡正文被底边裁去下半行。",
+   "batch7_items": [
+    {"item": "B1", "status": "partial", "note": "同 day：“64 格”不再拆开；卡正文仍被底边半遮。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/REG-DETAIL-1920x1080-100-day.png",
+   "sha256_from_list": "8a924e2986637b7bfdb40d02afcdb544dd02f782a75e459563861da208e8e2c5（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照 mockup-1920-100-day.png。仍在：实绩调试行（t=9→10）；E1 前缀；副行/地形正文文案不同且正文成两行；字重轻于设计。地形卡第二行只有“们。”两字（孤字）。",
+   "batch7_items": [
+    {"item": "B1", "status": "partial", "note": "第六批（已读 before）第二行只有孤立“。”（行首标点）；本批行首“。”已消除，但改为“买它/们。”断开，第二行孤字“们。”，词“它们”被拆开。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-REG-DETAIL-1920-ORPHAN", "desc": "地形与建设空间卡正文末行只有“们。”（孤字，且拆开“它们”）", "severity": "minor", "caused_by_batch7": "确认（before 为行首孤立“。”，本批 WORD_SMART 禁行首标点后把“们”带下行）"}
+   ],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/REG-DETAIL-1920x1080-100-night.png",
+   "sha256_from_list": "0efac233abbfe75a2f773ade3eae12b9000a85965534abb7778a201476525359（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。与 day 行一致：仍在实绩调试行、E1 前缀、文案与字重差异；地形卡第二行孤字“们。”。",
+   "batch7_items": [
+    {"item": "B1", "status": "partial", "note": "行首“。”消除（推断与 day 同，未读 night before），但第二行孤字“们。”。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-REG-DETAIL-1920-ORPHAN", "desc": "同 day：末行孤字“们。”", "severity": "minor", "caused_by_batch7": "推断（day 行已对照 before 确认）"}
+   ],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

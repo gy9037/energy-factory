@@ -1,0 +1,128 @@
+{
+  "phase": "R3-independent-targeted-review",
+  "at": "2026-10-31T07:17:30.730354+00:00",
+  "reviewer": "design_audit；未参与R3制作，仅只读审查",
+  "scope": [
+    "revision3.js/css、data.json页面说明、generation-r3来源记录",
+    "content1.0.1 buildings/fields/economy-time与formal/model/flow.gd对照",
+    "A-03、GUIDE-2/3、LAY-01/BROKEN五张PNG目视"
+  ],
+  "sources": {
+    "revision3.js": "cd8d0d4c159d02e98ec1fa1d9f4c7c0f82411b398499c24c6a41609f9f84750f",
+    "revision3.css": "52e923a0b7796ee42d28a60c924a2da5522aba610efc48ac28f2b0072b18d269",
+    "data.json": "ce0a6f274b23162f7ddb697a74bfe4f25021dc0dcb499d8da8771a252716d7d0",
+    "generation-r3.json": "d54d28d81a23618f903f01a709d68b8a17f8fe5ca6d3b814ceca2a73a05b0300"
+  },
+  "visual_samples": [
+    "pages-r3/A-03/mockup.png",
+    "pages-r3/GUIDE-2/mockup.png",
+    "pages-r3/GUIDE-3/mockup.png",
+    "pages-r3/LAY-01/mockup.png",
+    "pages-r3/LAY-BROKEN/mockup.png"
+  ],
+  "verified": [
+    "GUIDE-2显示8行8列64个合法位置，与F01 initial_rect[2,2,8,8]一致；勾点/选框/建筑均从GX/GY映射同一逻辑坐标",
+    "GUIDE-3基座框包住风机底座；建造列表与地图同属主UI，未退回独立教程画板",
+    "A-03选中风机保持高亮，其他设备淡化；中文、金币图标+数字、六功能节点有连续箭头",
+    "五张样本的主要按钮/预测行可读；A-03较早PNG供电路径下行处于滚动区，制作人正重排密度，不据此宣称最终全量无裁切",
+    "地图为连续湖岸与林丘，主图未使用暗雾；generation来源13张提案明确待掩码配准与分层，不冒充生产资产"
+  ],
+  "economy_checks": {
+    "sources": [
+      "src/formal/model/flow.gd:route",
+      "content/formal-f1-content-1.0.1/buildings.json",
+      "content/formal-f1-content-1.0.1/fields.json",
+      "content/formal-f1-content-1.0.1/economy-time.json"
+    ],
+    "baseline": {
+      "scenario": "demo健康L0、早高峰、售电优先",
+      "generation_E_s": 24,
+      "resident_service_E_s": 60,
+      "resident_market_E_s": 66,
+      "network_capacity_E_s": 80,
+      "sale_E_s": 24,
+      "income_C_s": 1.2,
+      "research_E_s": 0,
+      "verdict": "截图正确"
+    },
+    "broken": {
+      "generation_E_s": 24,
+      "sale_E_s": 0,
+      "income_C_s": 0,
+      "verdict": "缺N2时正确"
+    },
+    "surplus_counterexample": {
+      "scenario": "demo再加两台G1，健康L0售电优先",
+      "generation_E_s": 72,
+      "sale_E_s": 60,
+      "income_C_s": 3,
+      "research_E_s": 6,
+      "research_RP_s": 0.6,
+      "waste_E_s": 6,
+      "unsold_E_s": 12
+    }
+  },
+  "findings": [
+    {
+      "id": "R3-01",
+      "priority": "P2",
+      "status": "resolved-source-and-targeted-sample",
+      "file": "_authoring/revision3.js",
+      "function": "forecast/forecastView",
+      "title": "预计结果未单列科研耗电，适用范围说明不足",
+      "evidence": "forecast只有power/sold/income/waste=power-sold；忽略R1科研消耗和RP。默认24/24/1.20正确，但加两台G1后未售电12里有6科研和6弃电，不能称12为浪费。现portal notes只写健康设备/早高峰，未明确L0初始解锁集合。",
+      "recommendation": "补科研用电/RP与真正弃电，或明确只展示售电优先L0初始目录估计，未售电量包含科研，不能拿此预测解释完整经营流向。",
+      "recheck": "forecast已分出research/rp/waste，LAY-01显示科研用电0/弃电0，限定初始已解锁零级健康/售电优先；72发电/60售电/科研6/弃电6/0.60RP符合限定范围flow.gd。"
+    },
+    {
+      "id": "R3-02",
+      "priority": "P1",
+      "status": "resolved-source-and-targeted-sample",
+      "file": "_authoring/revision3.css",
+      "selector": ".revision3.inspect-mode .asidefoot button",
+      "title": "A-03单行操作按钮超出画布",
+      "evidence": "已目视最终A-03/mockup.png，第三个“升级（不可用）”按钮右半裁切于1280px边缘，前两按钮各约120px导致总宽超330px右栏。",
+      "recommendation": "设置min-width:0、flex-basis:0或允许标签换行/缩短禁用说明，重新渲染并测按钮边界。",
+      "recheck": "A-03 1280新图的移动/暂停/升级三按钮均完整位于右栏；CSS min-width:0、flex:1 1 0覆盖旧最小宽度。A-02 1280/150确认/取消按钮也未越界。"
+    }
+  ],
+  "not_claimed": [
+    "未全量417图目视",
+    "未独立运行原型交互或浏览器几何测试",
+    "未验证13张地貌逐像素掩码配准和可移除资产生产",
+    "没有产品/内容/存档修改",
+    "A-01新投影尚待制作侧重渲染"
+  ],
+  "conclusion": "R3本轮两个审查发现与后续密度观察均完成相应源码/定点图像回检，可交用户集中审核。制作侧52项验证结果已读取，不冒称独立执行。未全量417图目视；地貌掩码配准与生产分层仍待后续。",
+  "recheck_at": "2026-10-31T07:48:47.002191+00:00",
+  "recheck_samples": {
+    "pages-r3/A-01/mockup-1920-150-day.png": "de848eafe1d573537338bd085a5003292ade8d91d07abec3d2ed7082e3fc6a62",
+    "pages-r3/A-03/mockup.png": "56994c70b26fc03070f7d56fab8ce1a1398d8e7e10b2bca0a155824be790040c",
+    "pages-r3/LAY-01/mockup.png": "df53286995b4c4f6cfbf2a7fe5dbec3f6bba758dffa49c4bfb9c0150296aa5da"
+  },
+  "producer_evidence_read": {
+    "file": "_authoring/verification-r3.json",
+    "checks": 52,
+    "failed": [],
+    "errors": [],
+    "ownership": "制作侧执行，独立审查仅读取报告；未冒称独立浏览器执行"
+  },
+  "last_recheck_at": "2026-10-31T07:51:33.479643+00:00",
+  "last_samples": {
+    "pages-r3/A-03/mockup.png": "75cf2a81be62890e45a30e610bceb839d07bd73bcfd79257466f4dc30c2433bd",
+    "pages-r3/A-02/mockup-1280-150-day.png": "ee6c7460450e82e77867e29f2c298146f6fecb39d4bd78e4b2b7af88d0960c3a"
+  },
+  "density_observation": "已完成最终定点回检：A-02 1280/150设备参数为三列短摘要，六个供电节点、连线、取消和确认放置按钮均完整可见；原需滚动观察已消除。本次只复看此图，不扩大到全量。",
+  "density_recheck": {
+    "at": "2026-10-31T07:54:47.176977+00:00",
+    "file": "pages-r3/A-02/mockup-1280-150-day.png",
+    "sha256": "82e64f794c02a082bfe553f82a0c0ed25a37e7a4d57051d7a44be4dbab18fd6f",
+    "result": "resolved"
+  },
+  "latest_source_hashes": {
+    "revision3.js": "c8845d145147b570f83c4a3cf935a09783cdf5e2a6bfd35cd35db26cf8820769",
+    "revision3.css": "6d31ff56069ec8322ace32d23c6a6ebbcd716510b2ea76bac6cfc79312172a7d",
+    "data.json": "8139f35264972b18d9cda58382452509017cbeb288b2c4ef69a3687fc7c73784",
+    "generation-r3.json": "d54d28d81a23618f903f01a709d68b8a17f8fe5ca6d3b814ceca2a73a05b0300"
+  }
+}

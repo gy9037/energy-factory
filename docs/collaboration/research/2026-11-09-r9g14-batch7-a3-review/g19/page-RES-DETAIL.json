@@ -1,0 +1,45 @@
+{
+ "page": "RES-DETAIL",
+ "batch7_items": ["B1"],
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/RES-DETAIL/mockup-1920-100-day.png（1920@125 day/night 均无同变体设计图，用它对照）"
+ ],
+ "old_diff_source": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-08-r9g14-batch4-a3-review/g2/page-RES-DETAIL.json 的 common_old_diffs（只读页面级字段）",
+ "page_level_diffs_seen": [
+  "仍在：C2-CL-RES-BACKCHIP（多出“‹ 全部科技”返回片）",
+  "仍在：C2-CL-RES-DETAIL-SPLIT（左卡约 111–991，设计 1920 约 98–1118；右卡高度随内容收缩，设计与左卡等高）",
+  "仍在：C2-CL-RES-DETAIL-COPY（“需要研究点”无空格、“T1-00（已完成）”、多出“未满足：研究点不足，还差 120 研究点”、“定位前置 T1-00”）",
+  "仍在：CARD-WEIGHT（标题、卡标题、行标签、数值、右卡正文为常规字重，设计加粗）",
+  "仍在（推断，沿用第四批记录口径）：day/night 两张画面除底栏主题文字外目视相同，背景未随夜晚主题变化（C2-R9g14S-NIGHT-BYTE-IDENTICAL 同源现象；本批两张 hash 不同）"
+ ],
+ "rows": [
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/RES-DETAIL-1920x1080-125-day.png",
+   "sha256_from_list": "84e6bed070a9928793f7064c46a7cf15fde50a2b3ec8b0eb81084187056910bf（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。仍在：BACKCHIP、DETAIL-SPLIT、DETAIL-COPY、CARD-WEIGHT。右卡说明两行“…并立即生效，没有/倒计时。”，“倒计时”整词在第二行，首行行尾空白约 1 字（<2 字）；设计断在“没/有倒计时”，断点不同（卡宽不同）。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "第四/六批记录的“没有倒/计时。”词中折行已不在；“倒计时”未拆，无行首标点，无新增大段行尾空白。（未读 before，依据第四批页面记录的旧现象与本图对比）"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/RES-DETAIL-1920x1080-125-night.png",
+   "sha256_from_list": "8fbefabef1ec3dddf2b697a9efe16d7c632988e0132f805b73f11c185da0bd7d（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。与 day 一致：BACKCHIP、DETAIL-SPLIT、DETAIL-COPY、CARD-WEIGHT 仍在；画面除底栏“主题：夜晚 · 启动参数”外与 day 目视相同。“没有/倒计时。”断行正常。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "同 day。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

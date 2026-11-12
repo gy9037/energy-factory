@@ -1,0 +1,86 @@
+{
+ "page": "SYS-PROGRESS-DONE",
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/SYS-PROGRESS-DONE/mockup.png（1280/100/day）",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/SYS-PROGRESS-DONE/mockup-1920-100-day.png（1920/100/day）"
+ ],
+ "candidate_read": [],
+ "page_level_diff": "设计为主界面上的“本地进度已保存”模态弹窗（问号图标、本地成就 1/6、经营教程 1/8、“首次售电与教程完成已记录。”、A01 已保存 / A02–A06 未完成、H14 说明句、“查看通知历史”“知道了”按钮），背景变暗；全部 5 张产品图均无该弹窗，只显示未变暗的主界面（地图+右栏）——页面主体缺失（blocker，既有；任务表“不在本批”只列 1920@150 night，其余组合同样缺失，按既有记录）。底层收入卡为“当前收入 1.20/秒”运行态（设计“售电收入 · 待结算”）；顶栏金币 992（设计 980）、时间 06:09（数值差允许）；铃铛有未读橙点（设计无）。",
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/SYS-PROGRESS-DONE-1280x720-100-day.png",
+   "sha256_from_list": "16fbc350bf8e7e31be6c8a2ba2f15a51f46ed1b699cd0612d93de6f6e66b1d4c（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照同变体 mockup.png。仍在：“本地进度已保存”弹窗缺失（blocker，既有，不在本批）。仍在：底层收入卡状态与设计不同（1.20/秒 运行态 vs 待结算）。另：铃铛有未读橙点（设计无）。右栏三卡完整，供电路径两排及↓箭头完整可见，无半行、无只露上边框。未读 before；与上一轮记述一致，目视未见本批相关变化（hash 变化推断为地图动画小块）。",
+   "batch10_items": [
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏卡均完整，未被裁"},
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏无被裁行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/SYS-PROGRESS-DONE-1920x1080-100-day.png",
+   "sha256_from_list": "9fe5d273cbaadfc3824c9ca10db68b9d83db85466d6ce70d4a797e6d2a4150ff（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照同变体 mockup-1920-100-day.png。prev_review 为第七批或更早且 batch7_review 为 null，无旧结论可比。“本地进度已保存”弹窗缺失，页面主体缺失（blocker，按既有记录；同页其他组合已记为既有，不在本批）；背景未变暗。底层收入卡为“当前收入 1.20/秒 / 累计收入 · 近60秒 12.00 / 已记录 10 秒 · 售电 24 电量/秒”（设计“售电收入 待结算 / 首次经营结算后更新”）；工具条多“适配视口 · 81%”；铃铛橙点（设计无）。右栏三卡完整，供电路径两排及↓箭头可见，无半行。未读 before。",
+   "batch10_items": [
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏卡完整"},
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无被裁行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/SYS-PROGRESS-DONE-1920x1080-150-day.png",
+   "sha256_from_list": "bf98c5c32db685c99beedd63ee446dfdd6cc56b8120febb7efc31e4417a45d25（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，对照 mockup-1920-100-day.png。prev_review 为第七批或更早且 batch7_review 为 null，无旧结论可比。弹窗缺失、页面主体缺失（blocker，按既有记录）；底层收入卡运行态与设计不同；铃铛橙点。右栏三卡完整，供电路径两排（发电/升压/输电 → ↓ → 降压/配电/接入）完整可见，无只露上边框；经营概况三行完整；无半行。未读 before。",
+   "batch10_items": [
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏供电路径卡完整（非 FCR 场景，未被裁）"},
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无被裁行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-night/screens/SYS-PROGRESS-DONE-1920x1080-125-night.png",
+   "sha256_from_list": "0603c2877413175d3ed8c3416898f3d62d75961ebe57faa9658a52322bec5234（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，对照 mockup-1920-100-day.png（上一轮对照 mockup.png）。仍在：弹窗缺失（blocker，既有）；仍在：底层收入卡状态不同；仍在：地图视口上下各一条深色空带（约 y133–150、y1012–1030）。右栏三卡完整，无半行。未读 before；与上一轮记述一致。",
+   "batch10_items": [
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏卡完整"},
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无被裁行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-night/screens/SYS-PROGRESS-DONE-1920x1080-150-night.png",
+   "sha256_from_list": "4692a88d67db959b13bc9b96e1d8e21a5e010947ae5f3d9a1000a0cbce4102cf（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，对照 mockup-1920-100-day.png（上一轮对照 mockup.png）。仍在：无“本地进度已保存”弹窗，页面主体缺失（C2-R9g14B8-SYS-PROGRESS-DONE-1920-150-NIGHT-NO-DIALOG，blocker，既有，不在本批）；仍在：顶栏铃铛未读橙点。右栏三卡完整，供电路径两排及↓箭头可见，无半行。未读 before。",
+   "batch10_items": [
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏卡完整"},
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无被裁行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

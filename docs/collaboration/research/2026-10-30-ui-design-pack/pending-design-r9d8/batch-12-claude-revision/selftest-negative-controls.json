@@ -1,0 +1,218 @@
+{
+ "at": "2026-11-10T05:23:35.796Z",
+ "browser": "153.0.8010.12",
+ "version": "R9d8-b12-20261110-v1",
+ "rule": "b09",
+ "passRule": "every entry of checks must be true (advance and exact line count are part of PASS); contentSizedFlexItem_noFalsePositive is a false-positive guard only",
+ "pass": true,
+ "sensitivityAllExpectationsMet": true,
+ "res": {
+  "checks": {
+   "keyNotContained_both": true,
+   "lineBox_行框过小": true,
+   "advance_italic_fff": true,
+   "overlap_甲乙": true,
+   "multiLine_exactly4_and_text_preserved": true,
+   "partial_horizontal": true,
+   "partial_vertical_scroll": true,
+   "occlusion": true,
+   "fontFallback_missingGlyph_U2717": true,
+   "fontFaces_loaded_SHSCN_400_600": true,
+   "font_control_text_uses_SourceHan": true,
+   "w6_fixture_600_uses_Medium": true,
+   "w6_negative_wrongFace_reported": true,
+   "loadedCheck_negative_missingFace_fails": true,
+   "parent_dataInk_逐座升级不可用": true,
+   "parent_nonDataInk_非标注文字溢出": true,
+   "fixedFlexItem_overflow": true,
+   "fixedItemWiderThanContainer": true,
+   "contentSizedFlexItem_overflowContainer": true,
+   "contentSizedFlexItem_noFalsePositive": true
+  },
+  "keyNotContained": [
+   "k-off",
+   "k-clip"
+  ],
+  "inkOutsideLineBox": [
+   "行框过小"
+  ],
+  "inkOutsideParent": [
+   {
+    "text": "逐座升级不可用",
+    "dataInk": true,
+    "parentChain": [
+     "b-narrow"
+    ]
+   },
+   {
+    "text": "行框过小",
+    "dataInk": true,
+    "parentChain": [
+     "box"
+    ]
+   },
+   {
+    "text": "部分裁剪水平测试",
+    "dataInk": true,
+    "parentChain": [
+     "box"
+    ]
+   },
+   {
+    "text": "纵向半截",
+    "dataInk": true,
+    "parentChain": [
+     "box scroll"
+    ]
+   },
+   {
+    "text": "非标注文字溢出",
+    "dataInk": false,
+    "parentChain": [
+     "BUTTON"
+    ]
+   },
+   {
+    "text": "固定宽弹性子项溢出",
+    "dataInk": true,
+    "parentChain": [
+     "DIV",
+     "box"
+    ]
+   },
+   {
+    "text": "固定子项宽于容器",
+    "dataInk": true,
+    "parentChain": [
+     "DIV",
+     "box"
+    ]
+   },
+   {
+    "text": "内容定宽溢出容器",
+    "dataInk": true,
+    "parentChain": [
+     "box"
+    ]
+   }
+  ],
+  "inkPastAdvance": [
+   "fff"
+  ],
+  "neighbourInkOverlaps": [
+   "重叠甲|重叠乙"
+  ],
+  "multiLine": [
+   {
+    "text": "多行文字测量逐行盒子示例",
+    "lines": [
+     "多行文",
+     "字测量",
+     "逐行盒",
+     "子示例"
+    ]
+   }
+  ],
+  "inkPartiallyClipped": [
+   {
+    "text": "部分裁剪水平测试",
+    "dataInk": true,
+    "axis": [
+     "horizontal"
+    ],
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 59.339996337890625,
+     "bottom": 0
+    }
+   },
+   {
+    "text": "纵向半截",
+    "dataInk": true,
+    "axis": [
+     "vertical"
+    ],
+    "clipOverflow": {
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 13.60000228881836
+    }
+   }
+  ],
+  "occludedText": [
+   {
+    "text": "重叠甲",
+    "at": [
+     39.3,
+     334.5
+    ],
+    "hit": "span"
+   },
+   {
+    "text": "被遮挡文字",
+    "at": [
+     649.6,
+     434.3
+    ],
+    "hit": "div.box"
+   }
+  ],
+  "fontFaceMismatch": [
+   {
+    "text": "✗",
+    "dataInk": true,
+    "fontWeight": "400",
+    "expected": "SourceHanSansCN-Regular",
+    "familyName": "Zapf Dingbats",
+    "postScriptName": "ZapfDingbatsITC",
+    "isCustomFont": false,
+    "glyphCount": 1
+   },
+   {
+    "text": "六百错面对照",
+    "dataInk": true,
+    "fontWeight": "600",
+    "expected": "SourceHanSansCN-Medium",
+    "familyName": "Source Han Sans CN",
+    "postScriptName": "SourceHanSansCN-Regular",
+    "isCustomFont": true,
+    "glyphCount": 6
+   }
+  ],
+  "fontsLoaded": [
+   {
+    "family": "SHSCN",
+    "weight": "400",
+    "status": "loaded"
+   },
+   {
+    "family": "SHSCN",
+    "weight": "600",
+    "status": "loaded"
+   },
+   {
+    "family": "SHSCNWRONG",
+    "weight": "600",
+    "status": "loaded"
+   },
+   {
+    "family": "SHSCNMISSING",
+    "weight": "600",
+    "status": "error"
+   },
+   {
+    "family": "SHSCNMISSING",
+    "weight": "400",
+    "status": "loaded"
+   }
+  ],
+  "glyphTallyByCssWeight": {
+   "400:SourceHanSansCN-Regular": 89,
+   "400:ZapfDingbatsITC": 1,
+   "600:SourceHanSansCN-Medium": 6,
+   "600:SourceHanSansCN-Regular": 6
+  }
+ }
+}

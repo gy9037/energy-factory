@@ -1,0 +1,153 @@
+{
+  "page": "FLOW-ACTIVATE",
+  "batch7_items": ["连带（无本页指定项）；背景为 REG-LOCKED 信息页，B1 中 REG-LOCKED“11/0”、孤立“。”的修法在本页背景可见"],
+  "design_used": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/FLOW-ACTIVATE/mockup.png（1280/100/day；本组 1280 两行均为 125%，无同变体设计图）",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/FLOW-ACTIVATE/mockup-1920-100-day.png（1920@100 day 同变体；其余 1920 行无同变体设计图）"
+  ],
+  "old_diff_source": "batch5_page_json（R/research/2026-11-09-r9g14-batch5-a3-review/g3/page-FLOW-ACTIVATE.json）common_page_level_diffs (1)-(7)，只读页面级字段与行级旧差异 id；batch4_page_json 未另读（第五批口径已沿用第四批）。",
+  "common_page_diffs": [
+    "仍在：(1) 背景为 REG-LOCKED 信息页“河湾工厂 · 启用条件”，设计为 A-01 地图",
+    "仍在：(2) 标题“场地启用确认 · F02 河湾工厂”常规字重带场地名，设计粗体无场地名",
+    "仍在：(3) 正文措辞不同（启用费/建议另留约…/启用只获得…），千分位，“1,020作为”数字与汉字无空隙",
+    "仍在：(4) 产品为可用态“确认启用 · [金币] 2,000”，设计为不可用态“确认启用（不可用）”",
+    "仍在：(5) “返回”带琥珀焦点描边",
+    "仍在：(6) 分隔线为内缩线，设计通栏",
+    "仍在：(7) 顶栏 06:09 / 5,012，设计 06:00 / 980"
+  ],
+  "rows": [
+    {
+      "window": "1280x720",
+      "scale": 125,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/FLOW-ACTIVATE-1280x720-125-day.png",
+      "sha256_from_list": "7c0876546cc58fb9b9c125f21e6b42cbd8d97ae520ecb40f17d12eb48d87d59a（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：旧差异 (1)-(7)",
+        "仍在：背景“地形与建设空间”卡正文首行在视口底部被截去下半（背景页面级，第六批同样存在）",
+        "仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150（本图状态栏无“主题”段，第六批同位置同样无）",
+        "本批可见变化：背景地形卡首行末由第六批“…（3 段）。11”变为“…（3 段）。”，“11/0”拆数字已消除（110 移至下一行）",
+        "无同变体设计图"
+      ],
+      "batch7_items": [
+        {"item": "B1（连带：REG-LOCKED 11/0 拆数字）", "status": "背景卡首行不再以“11”结尾，数字未拆", "verdict": "resolved"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720",
+      "scale": 125,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/FLOW-ACTIVATE-1280x720-125-night.png",
+      "sha256_from_list": "cd71ad2a612c81599525aa01d52ad402ed6b8028350d8892745e18b7c86876bf（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：旧差异 (1)-(7)；仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150（状态栏无“主题”段）",
+        "仍在：背景地形卡首行在视口底部被截去下半（背景页面级）",
+        "同 125 day：背景卡首行止于“（3 段）。”，无“11/0”",
+        "无同变体设计图"
+      ],
+      "batch7_items": [
+        {"item": "B1（连带：REG-LOCKED 11/0）", "status": "同 125 day", "verdict": "resolved"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080",
+      "scale": 100,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/FLOW-ACTIVATE-1920x1080-100-day.png",
+      "sha256_from_list": "cefb7602d396ac17fe013dcf1c83ab4d2962923b80fce6ce0ef652b0adfe15ee（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：旧差异 (1)-(7)",
+        "已不在：C2-R9g14-REG-LOCKED-1920-ORPHAN-PERIOD 的“句号单独成行”形态（第六批第二行只有“。”），现第二行为“们。”",
+        "仍在（改变形态）：背景地形卡末行只有一个字加句号“们。”，属孤字末行（minor）",
+        "对照 mockup-1920-100-day.png（同变体）"
+      ],
+      "batch7_items": [
+        {"item": "B1（连带：REG-LOCKED 孤立“。”）", "status": "孤立句号已消除（WORD_SMART 带前一字“们”下行），但末行仍为单字“们。”", "verdict": "partial"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080",
+      "scale": 150,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/FLOW-ACTIVATE-1920x1080-150-day.png",
+      "sha256_from_list": "0935c85a99c55f7cd3f55cbaebfdd8ec7fddaa2fd1cdffd5c9fd5205e0a48469（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：旧差异 (1)-(7)",
+        "已不在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150（本图状态栏可见“主题：白天 · 自动跟经营时间”）",
+        "背景地形卡“…（3 段）。110 格永久地形不可建造，扩建 / 也不会收费买它们。”两行，110 未拆、无孤字",
+        "背景右栏“启用之后”可见部分止于“…设备搬过”，其后被截在卡片右缘/折行处，是否“搬过 / 来。”拆开或孤立句号无法从本图确认（第五批推断 C2-R9g14S-REG-LOCKED-AFTER-ORPHAN-PERIOD，本人亦未直接看到）",
+        "仍在：弹窗压住背景右栏“启用资金”行（页面级）",
+        "无同变体设计图"
+      ],
+      "batch7_items": [
+        {"item": "B1（连带：REG-LOCKED 数字/孤字）", "status": "地形卡 110 同行、末行非孤字；启用之后末行看不到", "verdict": "resolved（可见部分）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080",
+      "scale": 100,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/FLOW-ACTIVATE-1920x1080-100-night.png",
+      "sha256_from_list": "4b3e0155e142ecb39fcde354e8318a8a2febfb27045a89c803766b195aa28e7b（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：旧差异 (1)-(7)",
+        "同 1920@100 day：孤立句号已不在，末行为单字“们。”（仍在改变形态的孤字末行）",
+        "无同变体设计图（以 1920/100/day 对照）"
+      ],
+      "batch7_items": [
+        {"item": "B1（连带：REG-LOCKED 孤立“。”）", "status": "同 1920@100 day", "verdict": "partial"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080",
+      "scale": 150,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/FLOW-ACTIVATE-1920x1080-150-night.png",
+      "sha256_from_list": "4616f7dd6664bd596ed6fa4c1958765b81e6b536bd33e9558d23afd50f709a3e（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：旧差异 (1)-(7)；状态栏可见“主题：夜晚 · 启动参数”",
+        "同 1920@150 day：地形卡 110 同行、末行非孤字；“启用之后”末行不可见",
+        "仍在：弹窗压住背景右栏“启用资金”行（页面级）",
+        "无同变体设计图"
+      ],
+      "batch7_items": [
+        {"item": "B1（连带：REG-LOCKED 数字/孤字）", "status": "同 1920@150 day", "verdict": "resolved（可见部分）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ],
+  "before_paths_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s4-shot-1280-day/screens/FLOW-ACTIVATE-1280x720-125-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s4-shot-1920-day/screens/FLOW-ACTIVATE-1920x1080-100-day.png"
+  ],
+  "note": "STATUSBAR-THEME-MISSING-125-150：1280@125 两行仍在；1920@150 两行状态栏可见“主题”段，该 id 在 1920@150 已不在（第五批原记录只列 1280 125/150）。弹窗本身（标题、3 行正文、按钮）与第六批目视一致，本批变化仅在背景 REG-LOCKED 正文断行。"
+}

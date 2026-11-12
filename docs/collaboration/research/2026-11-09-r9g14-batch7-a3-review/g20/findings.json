@@ -1,0 +1,30 @@
+{
+ "group": "g20",
+ "scope_pages": ["ZH-G1-R0", "ZH-G1-R1", "ZH-G1-R2", "ZH-G1-R3", "ZH-G1BADGE-AGG3-R0", "ZH-G1BADGE-EDGE-BOTTOM-R0", "ZH-G1BADGE-EDGE-LEFT-R0", "ZH-G1BADGE-EDGE-RIGHT-R0"],
+ "rows_total": 32,
+ "rows_viewed": 32,
+ "design_basis": "本组 8 页 todo.json design_dir 均为 null（无设计图），batch5/batch4 页面级旧差异均为 null。按 A3 第 1 节，无效果图可对照即不能判 PASS，故 32 行均记 PARTIAL（未见新增缺陷）；该口径请统筹合并时统一核定。",
+ "a_items": [
+  {"item": "A1", "status": "not-in-group", "reason": "帮助页专属；本组无帮助页。附带观察：本组 32 张图玩家可见文字均为“研究点”，未见“RP”。"},
+  {"item": "A2", "status": "not-in-group", "reason": "H11 专属。"},
+  {"item": "A3", "status": "not-in-group", "reason": "帮助底栏专属。"},
+  {"item": "A4", "status": "not-in-group", "reason": "帮助正文专属。"},
+  {"item": "A5", "status": "not-in-group", "reason": "H03/H10/H11/H12/H14 专属。"},
+  {"item": "B1", "status": "resolved（连带，仅本组可见范围）", "reason": "本组可见多行文本（ZH-G1-R0..R3 右栏警告框、教程条、状态栏）未见数字与单位拆开（“100 热量”“10 秒寿命”保持同行）或行首标点；未见因连接保护造成的新大段行尾空白/溢出。1920@100 警告框“热/修更贵”跨行拆“热修”，对照第六批同位置（ZH-G1-R0-1920x1080-100-day）同样存在，属词表外既有断行，非本批回退。本组不含 B1 上报的具体位置，B1 主体判定以其他组为准。", "paths": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-G1-R0-1280x720-100-day.png", "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-G1-R0-1920x1080-100-day.png"]},
+  {"item": "B2", "status": "not-in-group", "reason": "本组无差额表/帮助目录/右栏详情滚动区首屏；右栏内容均未出现滚动截断。"},
+  {"item": "B3", "status": "resolved（连带）", "reason": "B3 指定页 LAY-01 不在本组，但同一悬浮标签“风机底座 · 1×1”出现在 ZH-G1-R0..R3 全部 24 张中：与第六批同位置对照（R0 1280@100 day、1920@100 day），标签右边缘外扩约 2 px，末字“1”不再贴边。徽章数字标签“+2”在 4 个 BADGE 页均不贴边。“3座”（汉字结尾，不在 +2 px 规则内）在 AGG3 右内距仍紧且被精灵压住右侧，第六批同样存在。", "paths": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-G1-R0-1280x720-100-day.png", "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s5-zh/screens/ZH-G1-R0-1280x720-100-day.png", "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-AGG3-R0-1280x720-100-day.png"]},
+  {"item": "C1", "status": "观察（不强判）", "reason": "4 个 BADGE 页 1280@100 右栏经营概况数值（“8 台/11 台”“售电优先”“0 研究点”）目视为 Medium 粗细，与第六批同位置（AGG3、EDGE-BOTTOM day）一致；本组无 125/150% 同页可比，无法目视精确比较字重档。实现者称本来即 Medium、无产品改动。", "paths": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-AGG3-R0-1280x720-100-day.png"]}
+ ],
+ "batch6_issues": {
+  "count": 0,
+  "note": "本组 32 行 batch6_issues 均为空数组，无需逐条处理。"
+ },
+ "new_differences": [],
+ "existing_observations_not_new": [
+  {"page": "ZH-G1-R0..R3", "variant": "1920x1080@100 day/night", "observation": "右栏警告框“热/修更贵”拆“热修”", "severity": "minor", "caused_by_batch7": "否（第六批同位置同样存在，已对照 R0 1920 day）"},
+  {"page": "ZH-G1BADGE-AGG3-R0", "variant": "1280x720@100 day/night", "observation": "聚合徽章标签“3座”末字距右边缘很近，右侧被变电设施精灵部分压住", "severity": "minor", "caused_by_batch7": "否（第六批 day 同样存在）"},
+  {"page": "ZH-G1BADGE-EDGE-BOTTOM-R0", "variant": "1280x720@100 day/night", "observation": "场地标题下副行“已购 8×8 · 64 格 · 外围为永久地貌”字号大于标题“F01 平原试验站”，层级倒置", "severity": "minor", "caused_by_batch7": "否（第六批 day 同样存在）"},
+  {"page": "ZH-G1-R0..R3", "variant": "1280x720@150 day/night", "observation": "供电路径 输电→降压 竖向小箭头压在框边", "severity": "minor", "caused_by_batch7": "否（推断：形态与第六批一致，未逐张对照 150% before）"}
+ ],
+ "note": "上述既有观察无设计图依据，仅按 A3 第 1 节第 3/4 条记录；未加 C2-R9g14B7- 前缀，因为不是本批新差异。是否另立差异项由统筹决定。"
+}

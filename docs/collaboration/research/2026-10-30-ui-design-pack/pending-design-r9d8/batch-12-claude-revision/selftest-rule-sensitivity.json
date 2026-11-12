@@ -1,0 +1,127 @@
+{
+ "at": "2026-11-10T05:23:35.793Z",
+ "browser": "153.0.8010.12",
+ "version": "R9d8-b12-20261110-v1",
+ "rules": {
+  "b09": "b08 reference + enclosing containers while the reference is an unbounded flex/grid item (used for all pages)",
+  "b08": "skip borderless flex/grid item only when content-sized",
+  "b07": "skip every borderless flex/grid item",
+  "noskip": "never skip (naive baseline)"
+ },
+ "matrix": {
+  "b09": {
+   "parent_dataInk_逐座升级不可用": true,
+   "parent_nonDataInk_非标注文字溢出": true,
+   "fixedFlexItem_overflow": true,
+   "fixedItemWiderThanContainer": true,
+   "contentSizedFlexItem_overflowContainer": true,
+   "contentSizedFlexItem_noFalsePositive": true,
+   "otherGatingCountsUnchanged": {
+    "inkOutsideLineBox": 1,
+    "inkPastAdvance": 1,
+    "inkPartiallyClipped": 2,
+    "occludedText": 2,
+    "overlaps": 1
+   }
+  },
+  "b08": {
+   "parent_dataInk_逐座升级不可用": true,
+   "parent_nonDataInk_非标注文字溢出": true,
+   "fixedFlexItem_overflow": true,
+   "fixedItemWiderThanContainer": false,
+   "contentSizedFlexItem_overflowContainer": true,
+   "contentSizedFlexItem_noFalsePositive": true,
+   "otherGatingCountsUnchanged": {
+    "inkOutsideLineBox": 1,
+    "inkPastAdvance": 1,
+    "inkPartiallyClipped": 2,
+    "occludedText": 2,
+    "overlaps": 1
+   }
+  },
+  "b07": {
+   "parent_dataInk_逐座升级不可用": true,
+   "parent_nonDataInk_非标注文字溢出": true,
+   "fixedFlexItem_overflow": false,
+   "fixedItemWiderThanContainer": true,
+   "contentSizedFlexItem_overflowContainer": true,
+   "contentSizedFlexItem_noFalsePositive": true,
+   "otherGatingCountsUnchanged": {
+    "inkOutsideLineBox": 1,
+    "inkPastAdvance": 1,
+    "inkPartiallyClipped": 2,
+    "occludedText": 2,
+    "overlaps": 1
+   }
+  },
+  "noskip": {
+   "parent_dataInk_逐座升级不可用": false,
+   "parent_nonDataInk_非标注文字溢出": true,
+   "fixedFlexItem_overflow": true,
+   "fixedItemWiderThanContainer": false,
+   "contentSizedFlexItem_overflowContainer": false,
+   "contentSizedFlexItem_noFalsePositive": true,
+   "otherGatingCountsUnchanged": {
+    "inkOutsideLineBox": 1,
+    "inkPastAdvance": 1,
+    "inkPartiallyClipped": 2,
+    "occludedText": 2,
+    "overlaps": 1
+   }
+  }
+ },
+ "expected": {
+  "parent_dataInk_逐座升级不可用": {
+   "b09": true,
+   "b08": true,
+   "b07": true,
+   "noskip": false,
+   "note": "span inside a flex button is blockified and content-sized; a never-skip rule stops at the span (the original B6 bug class); discriminates noskip. (selftest1 expected noskip=true - designer expectation error, corrected in selftest2)"
+  },
+  "parent_nonDataInk_非标注文字溢出": {
+   "b09": true,
+   "b08": true,
+   "b07": true,
+   "noskip": true,
+   "note": "visual parent (button); not rule-dependent"
+  },
+  "fixedFlexItem_overflow": {
+   "b09": true,
+   "b08": true,
+   "b07": false,
+   "noskip": true,
+   "note": "B7 skipped every borderless flex item (R9d8-B07-R02); discriminates b07"
+  },
+  "fixedItemWiderThanContainer": {
+   "b09": true,
+   "b08": false,
+   "b07": true,
+   "noskip": false,
+   "note": "R9d8-B08-R01 blind spot: fixed child wider than its flex container, text inside the child; discriminates b08/noskip"
+  },
+  "contentSizedFlexItem_overflowContainer": {
+   "b09": true,
+   "b08": true,
+   "b07": true,
+   "noskip": false,
+   "note": "R9d8-B08-R04: the content-sized skip clause is what makes this fire (a rule that never skips misses it); discriminates noskip"
+  },
+  "contentSizedFlexItem_noFalsePositive": {
+   "b09": true,
+   "b08": true,
+   "b07": true,
+   "noskip": true,
+   "note": "false-positive guard only; true under every rule, NOT evidence that rules differ"
+  }
+ },
+ "matrixMatches": {
+  "parent_dataInk_逐座升级不可用": true,
+  "parent_nonDataInk_非标注文字溢出": true,
+  "fixedFlexItem_overflow": true,
+  "fixedItemWiderThanContainer": true,
+  "contentSizedFlexItem_overflowContainer": true,
+  "contentSizedFlexItem_noFalsePositive": true
+ },
+ "allExpectationsMet": true,
+ "nonParentDetectorCountsIdenticalAcrossRules": true
+}

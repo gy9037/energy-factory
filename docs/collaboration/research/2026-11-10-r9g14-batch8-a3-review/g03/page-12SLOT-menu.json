@@ -1,0 +1,70 @@
+{
+  "page": "12SLOT-menu",
+  "design": "无设计图（todo.json design_dir 为 null）。按 A3 第 1 节无法确认与效果图一致；无可见缺陷判 PARTIAL，有截断/遮挡判 FAIL。",
+  "batch8_items_checked": ["W1/W2 断行（§12.2 四条）"],
+  "befores_read": ["suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-150-night-menu.png"],
+  "note": "建造列表滚动区不在本批 B2 接入范围（D8 report §5 明列“建造列表首屏末卡被裁（12SLOT-menu…g03-001/-004）”未接入整行规则），其末卡被裁记为既有，不算本批未修。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-125-night-menu.png",
+      "sha256_from_list": "bcf22ef446bcf970c8968557dc05c5786b7117b399292025ec6915b21f72f64c（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。建造面板：标题“建造 22 类”、页签 全部/发电/散热/电网、5 张卡（风力发电机、散热风扇、居民供电接入站、研究室、升压站）完整，第 6 张卡只露顶边（y≈594，无文字被切），“滚动查看全部建筑”“结束建造（Esc）”完整；地图、右栏、底部新手教程条完整。正文单行，无断行问题。第七批复验：仍在：第 6 张卡只露顶边（无文字被切，建造列表不在本批 B2 范围）；仍在：卡片次行只显示“价格 · 尺寸”无“可建造”（既有响应式，推断）；仍在：副标题小字层级正常；仍在：无拆词/溢出。另“75%”略高于右侧按钮中线（同 12SLOT-entry 1280@125，既有，推断）。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "无可见断行问题"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-150-night-menu.png",
+      "sha256_from_list": "308e02a7845838ec6977fc70c165352f4626a2c1d6aadf54b4407899a8e4d1e9（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无设计图。建造列表 4 张卡完整，第 5 张“升压站”卡下沿被视口底（y≈600）切去，卡底边框与下内边距不可见，次行“120 · 2×2”文字基本可见但紧贴切边；“滚动查看全部建筑”“结束建造（Esc）”完整。地图、右栏（收入与供电、供电路径 6 节点、经营概况）、底部新手教程条、底栏完整。正文单行，无断行问题。建造列表末卡被裁为既有问题（g03-001/-004，D8 §5 明列未接入整行规则），非本批引起（推断，未读本变体 before）。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "无可见断行问题"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [
+        "major（既有，推断，非本批）：建造列表第 5 张卡被视口底切去下沿（g03-001/-004 同类，不在本批 B2 范围）"
+      ],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-100-day-menu.png",
+      "sha256_from_list": "69794a2d1da093cd6479dc54fb8ceebe66acf9531a17d65f9f6ee40c38ff1c08（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。建造列表 8 张可建造卡（次行“价格 · 尺寸 · 可建造”）+“未解锁 · 14”分组 3 张卡（太阳能阵列“需 T3-00”、太阳能电站“3,600 · 3×2 · 需 T4-00”、燃煤发电厂“1,400 · 2×2 · 3格 · 需 T2-00”）完整，下一张卡只露约 10px 顶边（无文字被切）。地图、右栏、底部新手教程条、底栏完整。正文单行，无断行问题。第七批复验：仍在：下一张卡只露顶边（无文字被切）；仍在：C2-R9g14B7-g03-002 副标题“已购 8×8 · 64 格 · 外围为永久地貌”字号大于标题“F01 平原试验站”（既有，推断）；仍在：无拆词/溢出。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "无可见断行问题"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-150-night-menu.png",
+      "sha256_from_list": "a60fa02b04b96b5dd41f2672db7a96e622025c67e3fa74348015024c9b27187d（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无设计图。建造列表 8 张可建造卡完整，“未解锁 · 14”下第一张“太阳能阵列”卡只露上部：标题“太阳能阵列”可见、图标被切一半、次行（价格/尺寸/需科技）被视口底切去不可见。副标题“已购 8×8 · 64 格 · 外围为永久地貌”字号大于标题“F01 平原试验站”（同 C2-R9g14B7-g03-002）。右栏、底部新手教程条、底栏完整；正文单行，无断行问题。已读 before 对照：与第七批目视相同，上述两处均为既有，非本批引起（确认）。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "无可见断行问题"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [
+        "major（既有，确认与第七批相同，非本批）：建造列表末卡“太阳能阵列”被视口底截去次行与半个图标（建造列表不在本批 B2 范围）",
+        "minor（既有，C2-R9g14B7-g03-002）：副标题字号大于标题"
+      ],
+      "before_read": "suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-150-night-menu.png",
+      "viewed": "yes"
+    }
+  ]
+}

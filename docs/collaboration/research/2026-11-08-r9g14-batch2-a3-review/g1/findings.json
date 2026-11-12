@@ -1,0 +1,82 @@
+{
+  "scope": "R9g14 第二批（commit 357a0c29，feature/ui-r9g14-batch2）A3 静态复验 g1 组：A-02、A-03、RES-DETAIL、H02、H05，共 60 行（O/g1/todo.json）",
+  "path_prefix": "S = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b2/jobs/",
+  "coverage": {"rows": 60, "actually_read": 54, "same_hash": 6, "not_viewed": 0, "note": "A-02 的 1920 night 三张同变体设计图未读（见 page-A-02.json）；H02/H05/RES-DETAIL 只用了 1280/100/day 与 1920/100/day 两张设计图，本人无法列目录确认是否存在其他同变体设计图。"},
+
+  "a_batch_items": [
+    {"item": 1, "id": "C2-A03-LEVEL-TEXT / RES-DETAIL 文案", "verdict": "partial",
+     "images": ["S/r3s4-shot-1280-day/screens/RES-DETAIL-1280x720-100-day.png", "S/r3s4-shot-1920-day/screens/RES-DETAIL-1920x1080-100-day.png", "RES-DETAIL 其余 10 行（8 张实读 + 2 same-hash）"],
+     "reason": "12/12 研究说明正文与设计逐字一致（'等级科技只取得逐座升级资格，不批量升级，不改变占地。满足条件后一次扣 研究点 并立即生效，没有倒计时。'），'逐座等级上限 L1'和'重复点击不会重复扣'已消失；灰字'研究成功后必须保存成功，再显示完成。'在正文下方单独一行，灰色，与设计同位置、同色系。未判 resolved：灰字字号明显小于正文（1280@100 约 12px 对约 14px），设计中灰字与正文同字号（C2-R9g14B2-RES-DETAIL-NOTE-SIZE）。其他科技（非 T1-01/T4-01）的灰字结构不在截图中，未核对（实现者 §4-4 需设计决定）。"},
+    {"item": 2, "id": "等级 key/value 行（只核对）", "verdict": "not-in-group",
+     "images": [],
+     "reason": "g1 五页截图中没有任何'等级'key/value 行：A-03 为 G1 发电设备，参数卡只有额定出力/热量/剩余寿命；A-02 为建造态。无图可核。"},
+    {"item": 3, "id": "DEV-EMPTY 标题", "verdict": "not-in-group", "images": [], "reason": "DEV-EMPTY 属 g2。"},
+    {"item": 4, "id": "研究 · 锁定判定（只核对）", "verdict": "not-in-group",
+     "images": ["RES-DETAIL 12 行"],
+     "reason": "本组只有 RES-DETAIL：12/12 页标题'研究 · 详情'，与设计一致、未被误改。RES-LOCKED 不在本组，判定口径无法在本组核对，故记 not-in-group。"},
+    {"item": 5, "id": "其余'N 金币'统一为金币图标+数值", "verdict": "partial",
+     "images": ["S/r3s1-shot-1280-day/screens/A-02-1280x720-100-day.png", "S/r3s1-shot-1920-day/screens/A-02-1920x1080-100-day.png", "A-02 其余 10 张", "A-03 12 张"],
+     "reason": "本组可见的金额位置：A-02 右栏价格'[图标] 360'（12/12）为图标+数值，图标造型与卡片、顶栏一致，尺寸约等于字高，基线对齐，未见回归。A-03 面板内没有任何金额（设计亦无）。本批点名的 problems 行'金币不足，还差 N 金币'、热修按钮、REG/OPS 位置在本组截图中都不出现，无法核对。判 partial（而非 resolved）的原因：A-02 价格虽为图标+数值，但颜色为琥珀、字号接近正文，设计为小号灰字（C2-R9g14B2-A02-PRICE-SUB-STYLE，推断既有，非本批引入）；且本组只能覆盖第 5 项的一小部分位置。若统筹认为价格样式不属本项，图标部分在本组可视为已落实。"},
+    {"item": 6, "id": "残留 L0/L1/L2 改为'等级 n'", "verdict": "resolved",
+     "images": ["S/r3s4-shot-1280-day/screens/H02-1280x720-100-day.png", "S/r3s4-shot-1280-day/screens/H05-1280x720-100-day.png", "H02/H05 各 12 行", "A-02、A-03、RES-DETAIL 各 12 行"],
+     "reason": "60/60 行中未见任何玩家可见的 L0/L1/L2：H02 为'购买（新建为等级 0）'，H05 为'升到等级 1/等级 2/等级 0→等级 1→等级 2/新建的设备总是等级 0'，写法统一为'等级'+空格+数字；RES-DETAIL 'L1'已消失；A-02/A-03 无等级文字。限定：(1) H02/H05 两张设计图本身仍写 L0/L1/L2，产品与设计图逐字不同，这是本批决定与旧设计图的冲突，需设计确认（C2-R9g14B2-H02-COPY-VS-MOCKUP、C2-R9g14B2-H05-COPY-VS-MOCKUP）；(2) H05 1280@150 '等/级 0'在词中折行（C2-R9g14B2-H05-150-LEVEL-WRAP，排版）；(3) formal_main.gd 的'等级 0 · 把光标移到地图上预览'、TUT-03、MAX_LEVEL 不在本组截图中，未目视。"},
+    {"item": 7, "id": "A-03 副标题", "verdict": "partial",
+     "images": ["S/r3s1-shot-1280-day/screens/A-03-1280x720-100-day.png", "S/r3s1-shot-1920-day/screens/A-03-1920x1080-100-day.png", "A-03 其余 10 张", "对照旧图 P/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14/jobs/r3s1-shot-1280-day/screens/A-03-1280x720-100-day.png"],
+     "reason": "12/12 副标题为'已建设 · 运行中'，不含等级，灰色，与 12 张同变体设计图文字、颜色一致；与第一批旧图（琥珀'已建设 · 等级 0 · 运行中'）对照确认改动生效。判 partial：(1) 副标题字号约 14px（1280@100），设计约 11px，几乎与标题同大（C2-R9g14B2-A03-SUBTITLE-SIZE；旧图同样偏大，属既有差异，但这一行仍不等于设计图）；(2) 已按图核实实现者 §4-1：G1 面板内看不到任何等级（参数卡三项、副标题无等级），设计图面板内也没有等级，所以图面与设计一致，但任务表'等级仍在正文/参数中显示'对发电设备不成立，需设计决定，本人不代判。"},
+    {"item": 8, "id": "DEV-LIST 行尾", "verdict": "not-in-group", "images": [], "reason": "DEV-LIST 属 g2。"},
+    {"item": 9, "id": "REG-LOCKED 卡启用费", "verdict": "not-in-group", "images": [], "reason": "REG-LOCKED 属 g3。"},
+    {"item": 10, "id": "OPS-LIST 标题", "verdict": "not-in-group", "images": [], "reason": "OPS 页属 g3。"},
+    {"item": 11, "id": "C2-R9g14S-ACTIVATE-BTN-ICON-CONTRAST", "verdict": "not-in-group",
+     "images": [],
+     "reason": "本组截图中没有 PriceButton（A-02 的'确认放置'按钮无金额）。FLOW-ACTIVATE 属 g3。"}
+  ],
+
+  "b_new_differences": [
+    {"id": "C2-R9g14B2-RES-DETAIL-NOTE-SIZE", "page": "RES-DETAIL", "variants": "全部 12 行（10 张实读）",
+     "observed": "灰字'研究成功后必须保存成功，再显示完成。'字号明显小于正文（1280@100 约 12px 对正文约 14px；1920@100 约 12–13px 对约 16px）。",
+     "design_basis": "pages-r3/RES-DETAIL/mockup.png 与 mockup-1920-100-day.png：灰字与正文同字号，只是颜色变灰。",
+     "severity": "minor", "nature": "本批新增元素的样式差异", "image": "S/r3s4-shot-1280-day/screens/RES-DETAIL-1280x720-100-day.png"},
+    {"id": "C2-R9g14B2-A03-SUBTITLE-SIZE", "page": "A-03", "variants": "全部 12 张",
+     "observed": "副标题'已建设 · 运行中'约 14px（1280@100）/约 16px（1920@100），接近'风力发电机'标题字号。",
+     "design_basis": "pages-r3/A-03 全部 12 张设计图：副标题约 11–12px，明显小于标题。",
+     "severity": "minor", "nature": "既有差异（第一批旧图字号相同），本批改文字/颜色后仍在；V1 未单列", "image": "S/r3s1-shot-1280-day/screens/A-03-1280x720-100-day.png"},
+    {"id": "C2-R9g14B2-H02-COPY-VS-MOCKUP", "page": "H02", "variants": "全部 12 行",
+     "observed": "产品'在合法位置购买（新建为等级 0），R 旋转'。",
+     "design_basis": "pages-r3/H02/mockup.png、mockup-1920-100-day.png 写'在合法位置购买 L0，R 旋转'。",
+     "severity": "minor", "nature": "需设计确认：本批决定第 6 项与旧设计图冲突，非实现错误；建议设计图同步更新", "image": "S/r3s4-shot-1280-day/screens/H02-1280x720-100-day.png"},
+    {"id": "C2-R9g14B2-H05-COPY-VS-MOCKUP", "page": "H05", "variants": "全部 12 行",
+     "observed": "产品为'等级 1 / 等级 2 / 等级 0→等级 1→等级 2 / 等级 0'。",
+     "design_basis": "pages-r3/H05 两张设计图写'L1 / L2 / L0→L1→L2 / L0'。",
+     "severity": "minor", "nature": "需设计确认（同上）", "image": "S/r3s4-shot-1280-day/screens/H05-1280x720-100-day.png"},
+    {"id": "C2-R9g14B2-H05-150-LEVEL-WRAP", "page": "H05", "variants": "1280@150 day/night（同 hash）",
+     "observed": "第一段'每座设备单独付费升级，等 / 级 0→等级 1…'，'等级'二字被拆到两行。",
+     "design_basis": "设计图中 L0 为单个词不拆；本批把 L0 改为'等级 0'后词变长，出现词中折行。",
+     "severity": "minor", "nature": "本批改动引起的排版问题", "image": "S/r3s4-shot-1280-day/screens/H05-1280x720-150-day.png"},
+    {"id": "C2-R9g14B2-HELP-DIALOG-STRUCTURE", "page": "H02、H05", "variants": "全部 24 行",
+     "observed": "帮助弹窗：标题旁多'只读：查看和定位不会改动游戏'；页脚缺'定位相关入口'按钮；状态区改为图标+长句并多'需要先在地图或设备页选中一台设备…'行，推到弹窗底部；正文数字/英文局部加粗；标题/目录常规字重；1920@100 弹窗更窄更矮、遮罩偏浅；1280@125/150 弹窗近全屏且段距消失。",
+     "design_basis": "pages-r3/H02、H05 的 mockup.png 与 mockup-1920-100-day.png。",
+     "severity": "major", "nature": "页面级差异，非本批范围；H 页此前不在第一批复验，V1 无记录，是否已有旧 id 由统筹核对（推断为既有）", "image": "S/r3s4-shot-1920-day/screens/H02-1920x1080-100-day.png"},
+    {"id": "C2-R9g14B2-A02-PRICE-SUB-STYLE", "page": "A-02", "variants": "全部 12 张",
+     "observed": "右栏标题下价格'[图标] 360'为琥珀金色、字号接近正文。",
+     "design_basis": "pages-r3/A-02 全部设计图：'● 360'为小号灰字。",
+     "severity": "minor", "nature": "推断既有（实现者 §1-7 称 build 模式仍为金色价格），非本批引入", "image": "S/r3s1-shot-1280-day/screens/A-02-1280x720-100-day.png"},
+    {"id": "C2-R9g14B2-A02-CARD-THOUSANDS", "page": "A-02", "variants": "1920 全部 6 张（未解锁卡可见处）",
+     "observed": "未解锁卡价格'3,600 · 3×2 · 需 T4-00'、'1,400 · 2×2 · 3格 · 需 T2-00'带千分位。",
+     "design_basis": "pages-r3/A-02/mockup-1920-100-day.png 等：'3600 · 3×2 · 未解锁'、'1400 · 2×2 · 3格 · 未解锁'，无千分位（'需 T3-00'对'未解锁'已由 V1 记录）。",
+     "severity": "minor", "nature": "推断既有，非本批范围", "image": "S/r3s1-shot-1920-day/screens/A-02-1920x1080-100-day.png"}
+  ],
+
+  "old_differences_still_present": [
+    "RES-DETAIL：C2-CL-RES-BACKCHIP、C2-CL-RES-DETAIL-SPLIT、C2-CL-RES-DETAIL-COPY（未满足行/T1-00（已完成）/定位前置 T1-00）、CARD-WEIGHT（12/12）",
+    "A-03：按钮'暂停发电/升级'、'设备详情…'链接、缩放文字、底栏主题文案、32 项几何（125/150 顶栏）、COVER125/150、地貌/G1、CARD-WEIGHT（12/12）",
+    "A-02：V1 记录的 a–g 全部仍在（12/12），含'查看风险详情'焦点描边压字（1280@125/150）",
+    "H02 1920@150：第三段末孤立句号（任务表已列为不在本批的'1920@150 孤立句号'）"
+  ],
+
+  "regression_checks": {
+    "coin_icon_size_baseline": "A-02 右栏价格、左栏卡片、顶栏金币图标尺寸和基线目视一致，未见回归。",
+    "level_level_duplication": "60 行中未见'等级 等级'。",
+    "a03_subtitle_color_night": "A-03 night 6 张副标题同为灰色，与 day 一致，未见主题错色。"
+  },
+  "limits": "静态截图目视；sha256 未重算；未运行引擎/GUI；字号为目视估计（±1–2px）。本文件不代表批准、不签任何门槛、不宣称视觉通过。"
+}

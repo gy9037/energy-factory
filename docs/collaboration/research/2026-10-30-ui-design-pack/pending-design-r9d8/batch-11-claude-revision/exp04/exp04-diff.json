@@ -1,0 +1,359 @@
+{
+ "version": "R9d8-b11-20261109-v1",
+ "status": "review-candidate",
+ "page": "EXP-04 扩建 · 资金不足",
+ "note": "产品截图只用来列差异，不作为设计来源。候选的文案、尺寸和色值来自 R9d4 §4/§5、R9d2 §2、用户决定和内容合同；与产品一致的地方，是因为产品实现的是同一规则。规则/数据项只列依据，不由设计认定。",
+ "images": {
+  "design1280": "research/2026-10-30-ui-design-pack/pages-r3/EXP-04/mockup.png",
+  "design1920": "research/2026-10-30-ui-design-pack/pages-r3/EXP-04/mockup-1920-100-day.png",
+  "product": [
+   "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-100-day.png",
+   "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-125-day.png",
+   "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-150-day.png",
+   "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-100-day.png",
+   "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-125-day.png",
+   "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-150-day.png"
+  ],
+  "candidate": [
+   "exp04/candidate-1280-100-day.png",
+   "exp04/candidate-1280-125-day.png",
+   "exp04/candidate-1280-150-day.png",
+   "exp04/candidate-1920-100-day.png",
+   "exp04/candidate-1920-125-day.png",
+   "exp04/candidate-1920-150-day.png"
+  ],
+  "sheets": [
+   "exp04/sheet-1280-100-day.png",
+   "exp04/sheet-1920-100-day.png",
+   "exp04/sheet-125-150-day.png"
+  ]
+ },
+ "directionLegend": {
+  "改设计向产品靠": "产品反映真实内容合同、规则或已批决定，改设计稿",
+  "改产品向设计靠": "设计更合理且不涉及规则语义，改产品",
+  "需用户决定": "两边都合理或涉及取舍，候选按推荐一侧画"
+ },
+ "v5eItemsStillPresentInP7": {
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": true,
+  "e": true,
+  "f": true,
+  "g": true,
+  "h": true
+ },
+ "v5eCheckedBy": "本批逐张读 P7 day 六张与 PR3 两张（1280/100、1920/100）；night 未看（不需要）",
+ "items": [
+  {
+   "id": "EXP-a",
+   "source": "V5E (a)",
+   "topic": "标题文字与字重",
+   "original": "“扩建 · 资金不足”，旧字体粗体",
+   "product": "“扩建 E1 · 资金不足”；源码标题字体 R3.bold = 思源 Medium（第六批起）；截图观感比原图轻",
+   "stillPresentInP7": true,
+   "direction": "改设计向产品靠",
+   "reason": "标题带包号来自产品真实状态标题格式，并由测试锁定；EXP-01/02 用同一格式，读者能直接对上表中的“土地包 E1”。字重：页/模态标题是 600 角色，用户决定 600 由 Medium 承担，产品已用 Medium；原图的粗体来自旧字体，不是更合理的设计。",
+   "evidence": [
+    "product/energy-factory-art-p2-r2/src/formal/ui/expansion_dialog.gd:480-481（title 格式“扩建 %s · %s”）",
+    "product/energy-factory-art-p2-r2/tests/formal/ui_r3_s1_runner.gd:1750-1752（EXP-04 期望标题“扩建 E1 · 资金不足”）",
+    "product/energy-factory-art-p2-r2/src/formal/ui/expansion_dialog.gd:322（R3.bold）",
+    "product/energy-factory-art-p2-r2/src/formal/ui/r3_style.gd:239-245（bold = Medium）",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:123（页/模态标题 600）",
+    "R/decisions/2026-11-08-r9g14-followups-offscreen-render.md §10.2"
+   ],
+   "mark": "已验证（源码与规则行）；“截图观感轻”为推断",
+   "candidate": "“扩建 E1 · 资金不足”，18/22/24，600 = Medium"
+  },
+  {
+   "id": "EXP-b",
+   "source": "V5E (b)",
+   "topic": "右栏说明结构（状态行、费用公式、余额行、红色原因）",
+   "original": "3 行：新增 41 格，需 492。/ 余额 400，还差 92。/ 未执行购买，土地保持未购。",
+   "product": "状态行“金币不足，暂不能购买”；“费用：[金币]492 = 41 格 × [金币]12”；“当前余额 [金币]400，还差 [金币]92；未执行购买，土地保持未购”；红色“无法购买：/ · 金币不足，还差 92 金币”",
+   "stillPresentInP7": true,
+   "direction": "改设计向产品靠",
+   "reason": "产品结构就是 R9d4 §5 右列顺序：状态摘要一行、两行金额/余额摘要、缺钱原因在原位最多加两行；EXP-04 必须显示真实余额、费用和差额。费用公式的数字来自内容合同（41 格 × 12 = 492），设计不改金额或公式，只照写。",
+   "evidence": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:169（右列自顶向下：状态摘要 28/30/32、两行金额/余额、额外原因最多两行）",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:177（EXP-04 必须可见真实余额、费用、差额）",
+    "product/energy-factory-art-p2-r2/content/formal-f1-content-1.0.1/fields.json:43-49（F01-E1：41 格、unit_C 12、cost_C 492、technology_requires T1-01）",
+    "product/energy-factory-art-p2-r2/src/formal/ui/expansion_dialog.gd:460-461、:473-478、:483-484、:494-497",
+    "product/energy-factory-art-p2-r2/src/formal/ui/money_label.gd:86-87（“当前金币”显示为“当前余额”）",
+    "product/energy-factory-art-p2-r2/src/formal/ui/reasons.gd:46-47"
+   ],
+   "mark": "已验证",
+   "candidate": "同产品结构；行框 24/26/28，状态行 28/30/32"
+  },
+  {
+   "id": "EXP-b2",
+   "source": "本批新增",
+   "topic": "只缺钱时，红色原因与余额行重复“还差 92”",
+   "original": "无红色原因块",
+   "product": "余额行和红色原因行都写“还差 92”",
+   "stillPresentInP7": true,
+   "direction": "需用户决定",
+   "reason": "取舍：保留时，与 EXP-01 / 双条件状态的“无法购买：”列表写法一致，缺什么一眼可见；去掉时，右栏少两行、信息不重复。R9d4.md:169 只写“最多增加两行”，是允许而不是要求，规则不能直接定。推荐保留：状态分支少，双条件状态必须列两项原因（R9d4.md:178），统一写法更稳。候选按保留画。",
+   "evidence": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:169",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:178",
+    "product/energy-factory-art-p2-r2/src/formal/ui/expansion_dialog.gd:494-497"
+   ],
+   "mark": "待用户决定",
+   "candidate": "保留（推荐一侧）"
+  },
+  {
+   "id": "EXP-c",
+   "source": "V5E (c)",
+   "topic": "表第 4 行：科技条件",
+   "original": "“科技 T1-01 · 尚未满足”",
+   "product": "“科技条件 · 已研究（单座一级改良）”",
+   "stillPresentInP7": true,
+   "direction": "改设计向产品靠",
+   "reason": "这是规则与真实数据项，设计不自行认定，只列依据：R9d4 §5 把 EXP-04 定义为“资金不足且科技已满足”，科技与资金同时不足是另一个状态，需另补 fixture；表标签规定为“科技条件”，并要求显示实际中文科技名。产品 EXP-04 fixture 已研究 T1-01，内容合同中 T1-01 名为“单座一级改良”。原图“尚未满足”与 EXP-04 的状态定义不符，更像双条件状态的写法。",
+   "evidence": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:177（EXP-04 资金不足且科技已满足）",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:178-180（双条件另补 fixture）",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:169（表标签 土地包/新增格数/总价/科技条件）",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:175（实际中文科技名）",
+    "product/energy-factory-art-p2-r2/tests/formal/ui_r3_s1_runner.gd:1736-1745（EXP-04 fixture：已研究 T1-01，400 金币）",
+    "product/energy-factory-art-p2-r2/content/formal-f1-content-1.0.1/technology.json:27-30（T1-01 单座一级改良）",
+    "product/energy-factory-art-p2-r2/content/formal-f1-content-1.0.1/fields.json:49",
+    "product/energy-factory-art-p2-r2/src/formal/ui/expansion_dialog.gd:487-491"
+   ],
+   "mark": "已验证（依据行）；规则本身不由设计认定",
+   "candidate": "“科技条件 / 已研究（单座一级改良）”"
+  },
+  {
+   "id": "EXP-d",
+   "source": "V5E (d)",
+   "topic": "底注文案",
+   "original": "“购买只去除本段迷雾；永久地形保持。”",
+   "product": "“购买并保存成功后，仅清除本次扩建范围内的可移除障碍，永久地形保留。”",
+   "stillPresentInP7": true,
+   "direction": "改设计向产品靠",
+   "reason": "产品用的是 R9d2 §2 已批准的纠错文案；R9d2 明确不恢复“迷雾”，也不要求回写旧 PNG 或 authoring。",
+   "evidence": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d2.md:31-39",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d2.md:52",
+    "product/energy-factory-art-p2-r2/src/formal/ui/expansion_dialog.gd:13-14、:234-235"
+   ],
+   "mark": "已验证",
+   "candidate": "R9d2.md:39 原句"
+  },
+  {
+   "id": "EXP-d2",
+   "source": "V5E 1920@100 行“底注字号明显小于设计” + 本批",
+   "topic": "1920 次要文字字号（底注、预览说明、Esc 返回）",
+   "original": "1920 图中底注约 14px",
+   "product": "1280 与 1920 都用 12/14/16（small_fs 不分窗口）；1920@100 正文 16，底注 12",
+   "stillPresentInP7": true,
+   "direction": "需用户决定",
+   "reason": "R9d4.md:128 只规定了 1920 的正文与卡标题，没写次要文字，规则不能直接定。取舍：保持 12/14/16，1920 弹窗信息密度更高，但小字与 16px 正文差 4px，比 1280（12 对 14）对比更大，1920@100 的底注偏小；改为 14/16/18（正文 −2），与 1280 的比例一致，只是行宽变宽，现有列宽 584–704 容得下（候选实测为一行）。推荐 14/16/18，候选按此画。",
+   "evidence": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:121",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:128",
+    "product/energy-factory-art-p2-r2/src/formal/ui/expansion_dialog.gd:299-300、:325-326、:349"
+   ],
+   "mark": "待用户决定；字号对比为推断",
+   "candidate": "1920：14/16/18；1280：12/14/16"
+  },
+  {
+   "id": "EXP-e",
+   "source": "V5E (e)",
+   "topic": "预览图与说明",
+   "original": "软性地表高亮示意 + 一行说明“F01 · E1 · 41 格；地图以软性地表高亮预览新增区域。”",
+   "product": "真实生产地貌 + 设备 + 金色 2px 轮廓（环形一块，内外边都描），两行说明",
+   "stillPresentInP7": true,
+   "direction": "改设计向产品靠",
+   "reason": "R9d4 §5 要求预览是真实当前场地的生产地貌层 + 真实设备/已购状态的完整画布，目标包用 2px 金线、填充 alpha ≤ 0.10 标出；说明两行，写场地、扩建范围和真实新增格数。原图示意不满足这些要求。",
+   "evidence": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:165",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:167",
+    "product/energy-factory-art-p2-r2/src/formal/ui/expansion_dialog.gd:70-93、:376-396",
+    "product/energy-factory-art-p2-r2/content/formal-f1-content-1.0.1/fields.json（F01 mask_rows，zone 1 = 41 格）"
+   ],
+   "mark": "已验证",
+   "candidate": "terrain-production-v3 F01 day 五层在原生 2000×1200 下合成后一次缩放 + 8 台演示设备 + mask zone 1 的 41 格外缘金线（alpha 0.08）；说明两行"
+  },
+  {
+   "id": "EXP-f",
+   "source": "V5E (f)",
+   "topic": "底部按钮（宽度、底色、字重、焦点）",
+   "original": "“确认购买（不可用）”约 150px，亮金底粗体；“返回”无焦点环",
+   "product": "确认按钮 240/264/288 宽，暗金 #665139 / 边 #81704F / 字 #C4B28E；“返回”有 2px #F4D99F 焦点环；字体按源码为 Medium",
+   "stillPresentInP7": true,
+   "direction": "改设计向产品靠",
+   "reason": "R9d4 §5 规定购买主按钮宽 240/264/288、返回 96/112/128，并要求不为追加“不可用”让按钮超宽；EXP-04 是“暗金禁用”；R9d4 §4 给出禁用主按钮和焦点环色值。“（不可用）”放在文字后，是第五批已采用、用户 §10.5 确认的写法。弹窗打开时焦点落在“返回”，焦点环反映真实默认状态。产品文字观感偏轻主要是禁用字色对比低（推断），字重本身已是 Medium。",
+   "evidence": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:171",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:177",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:146",
+    "product/energy-factory-art-p2-r2/src/formal/ui/r3_style.gd:145-161",
+    "product/energy-factory-art-p2-r2/src/formal/ui/price_button.gd:39-41、:119-139",
+    "product/energy-factory-art-p2-r2/src/formal/ui/expansion_dialog.gd:350-358、:439",
+    "R/decisions/2026-11-08-r9g14-followups-offscreen-render.md §10.5"
+   ],
+   "mark": "已验证（源码与规则）；观感原因为推断",
+   "candidate": "同规则：返回带焦点环；确认暗金禁用，文字 600 = Medium"
+  },
+  {
+   "id": "EXP-g",
+   "source": "V5E (g)",
+   "topic": "弹窗尺寸、1920 内容下方空白、1280@125/150 压住顶栏",
+   "original": "1280/100 约 1040×488；1920/100 约 1240×550",
+   "product": "六组合与 R9d4 §5 定值一致：1280 [120,80,1040,560] / [80,40,1120,640] / [40,24,1200,672]；1920 [340,180,1240,720] / [280,140,1360,800] / [220,100,1480,880]",
+   "stillPresentInP7": true,
+   "direction": "改设计向产品靠",
+   "reason": "产品尺寸就是 R9d4 §5 的定值，R9d4.md:7 也写明 EXP 按本稿覆盖旧图尺寸。1280@125/150 的弹窗上沿 y40 / y24 在顶栏（高 56）之内，分别压住 16 / 32px，但都在遮罩之下，属于模态正常覆盖，没有违反现行规则。1920 下方的空白也是定值的结果：可用高 540/604/668，内容高为左 407/441/487、右 316/344/372。尺寸建议：维持 R9d4 §5 定值。另一种“按内容收高、不压顶栏”的方案需要改已批定值，列为 EXP-g2 交用户。",
+   "evidence": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:7",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:152-163",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:15（顶栏 56、状态栏 32 / y688）",
+    "product/energy-factory-art-p2-r2/src/formal/ui/expansion_dialog.gd:48-53、:295-319",
+    "pages/EXP-04-*/measurements.json geometry.exp（usableH、leftContentH、rightContentH、topBarOverlap）"
+   ],
+   "mark": "已验证（尺寸与规则一致；内容高为本批实测）",
+   "candidate": "R9d4 §5 定值"
+  },
+  {
+   "id": "EXP-g2",
+   "source": "本批（g 的备选）",
+   "topic": "是否按内容收高，让 1280@125/150 不压顶栏、1920 少空白",
+   "original": "—",
+   "product": "R9d4 §5 定值",
+   "stillPresentInP7": true,
+   "direction": "需用户决定",
+   "reason": "按本批实测内容高推算：最小弹窗高 = 头 + 48 + max(左, 右) + 尾，1280 为 527 / 571 / 615。顶栏下沿（56）到状态栏上沿（688）共 632px，因此“不压顶栏”的备选可以是 1280@125 [80,72,1120,600]（可用 404，右栏 344、左栏 375）、1280@150 [40,60,1200,624]（可用 412，左栏 403，只余 9px）。取舍：备选不压顶栏，但 150% 几乎没有余量，长科技名或双条件原因时要在正文中滚动（R9d4.md:169 允许）；而且要改已批定值，并同步 EXP-01/02（共用布局，R9d4.md:154）。推荐维持 R9d4 定值，不改。候选按定值画。",
+   "evidence": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:154",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:158-163",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:169",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:15"
+   ],
+   "mark": "待用户决定；数值为本批推算（推断），未渲染备选",
+   "candidate": "未采用（推荐维持定值）"
+  },
+  {
+   "id": "EXP-h",
+   "source": "V5E (h)",
+   "topic": "背景",
+   "original": "收入卡为“售电收入 · 待结算”旧写法，无教程条",
+   "product": "收入卡“当前收入 —/秒、累计 0.00”（A-INCOME-PENDING），左下有新手教程条",
+   "stillPresentInP7": true,
+   "direction": "改设计向产品靠",
+   "reason": "R9d4.md:180 要求背景按真实调用现场，不为效果图补假背景。产品的 EXP-04 fixture 是首轮演示世界，收入卡用后来已有设计的 A-INCOME-PENDING 写法；教程条是否出现取决于教程进度，不是弹窗设计项。",
+   "evidence": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:180",
+    "product/energy-factory-art-p2-r2/tests/formal/ui_r3_s1_runner.gd:1736-1745",
+    "本设计体系 pending()（scene.js，A-INCOME-PENDING，b06 起）"
+   ],
+   "mark": "已验证（规则）；“首轮世界带教程条”为推断（按截图）",
+   "candidate": "1280@100：A-INCOME-PENDING + 教程条；1280@125/150：A-01 高缩放外壳；钱包 400。1920：本体系没有 1920 主界面设计，遮罩下留空，不补假背景"
+  },
+  {
+   "id": "EXP-i",
+   "source": "本批新增",
+   "topic": "“Esc 返回”字号与颜色",
+   "original": "约 14px，接近正文亮色",
+   "product": "次要字号 12/14/16，muted 色",
+   "stillPresentInP7": true,
+   "direction": "改设计向产品靠",
+   "reason": "R9d4.md:171 只规定位置；“Esc 返回”是提示，属于次要说明角色（R9d4.md:121）。1920 字号随 EXP-d2。",
+   "evidence": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:121",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:171",
+    "product/energy-factory-art-p2-r2/src/formal/ui/expansion_dialog.gd:325"
+   ],
+   "mark": "推断（角色归属）",
+   "candidate": "次要字号，#a2bcc6"
+  },
+  {
+   "id": "EXP-j",
+   "source": "本批新增",
+   "topic": "表格标签颜色",
+   "original": "标签为正文亮色",
+   "product": "标签为 muted #9aa8b2，值为亮色 Medium",
+   "stillPresentInP7": true,
+   "direction": "改产品向设计靠",
+   "reason": "R9d4.md:120 把“正文/数据标签”列为正文角色（400），没有规定弱化色；本设计体系的其他数据行（经营概况、采购卡）标签都用正文色。值已经靠 Medium 与右对齐区分，不需要再把标签压暗。低优先级。",
+   "evidence": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:120",
+    "product/energy-factory-art-p2-r2/src/formal/ui/expansion_dialog.gd:340-341"
+   ],
+   "mark": "推断",
+   "candidate": "标签 #deeaed（400），值 #e8edf0（600）"
+  },
+  {
+   "id": "EXP-k",
+   "source": "本批新增",
+   "topic": "红色原因行的金额写法与颜色",
+   "original": "无此行",
+   "product": "“· 金币不足，还差 92 金币”：纯文字“金币”，没有图标（Problems 是普通 Label，不是 MoneyLabel）；颜色 #ff8a7a",
+   "stillPresentInP7": true,
+   "direction": "改产品向设计靠",
+   "reason": "R9d4.md:150 要求 EXP 金额用金币图标 + 真实数值，并说明 EXP 一并适用；同一弹窗的余额行已经是图标写法，原因行用文字“金币”不一致。只改显示（图标 + 92），不改原因语义或数值。颜色：R9d4 §4 没有给原因文字 token，候选沿用本体系已有的告警文字色 #efb5a6（低优先级，推断）。",
+   "evidence": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:150",
+    "product/energy-factory-art-p2-r2/src/formal/ui/expansion_dialog.gd:185-189、:494-497",
+    "product/energy-factory-art-p2-r2/src/formal/ui/reasons.gd:46-47"
+   ],
+   "mark": "已验证（规则与源码）；颜色为推断",
+   "candidate": "“· 金币不足，还差 [金币]92”，#efb5a6"
+  },
+  {
+   "id": "EXP-m",
+   "source": "本批新增",
+   "topic": "状态行字号",
+   "original": "无状态行",
+   "product": "正文 + 2（1280：16/18/20；1920：18/20/22），Medium",
+   "stillPresentInP7": true,
+   "direction": "改产品向设计靠",
+   "reason": "R9d4 §4 没有“正文 + 2”这一角色；状态摘要是右列小标题，最接近已定义的卡标题角色（600；1280 为 14/18/20，1920@100 为 16）。用已定义角色可以让字级体系闭合。差别只在 1280@100（16 → 14）和 1920（18/20/22 → 16/18/20）。低优先级。",
+   "evidence": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:122",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:128",
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:169",
+    "product/energy-factory-art-p2-r2/src/formal/ui/expansion_dialog.gd:331-334"
+   ],
+   "mark": "推断",
+   "candidate": "卡标题角色 600"
+  },
+  {
+   "id": "EXP-n",
+   "source": "本批新增（信息）",
+   "topic": "125/150 状态栏缺“主题”段",
+   "original": "—",
+   "product": "1280@125/150 状态栏没有“主题：…”段",
+   "stillPresentInP7": true,
+   "direction": "改设计向产品靠",
+   "reason": "这是已登记的 C2-R9g14S-STATUSBAR-THEME-MISSING-125-150，不属于 EXP-04 页面设计，本批不处理，只记录。按三选一归类为“设计向产品靠”，即候选背景不额外处理这一项。",
+   "evidence": [
+    "R/research/2026-11-09-r9g14-batch5-a3-review/g3/page-EXP-04.json（1280/125、150 行）"
+   ],
+   "mark": "只记录",
+   "candidate": "背景 A-01 高缩放外壳原样"
+  },
+  {
+   "id": "EXP-o",
+   "source": "本批新增（信息）",
+   "topic": "产品测试注释与实现不一致",
+   "original": "—",
+   "product": "ui_r3_s1_runner.gd:1749 注释写“no （不可用） suffix”，price_button.gd:39-41 实际绘制“（不可用）”",
+   "stillPresentInP7": true,
+   "direction": "改设计向产品靠",
+   "reason": "实现符合用户 §10.5；注释过时，只影响产品可读性，不是设计项。记录给产品下一批。",
+   "evidence": [
+    "product/energy-factory-art-p2-r2/tests/formal/ui_r3_s1_runner.gd:1749",
+    "product/energy-factory-art-p2-r2/src/formal/ui/price_button.gd:39-41"
+   ],
+   "mark": "已验证",
+   "candidate": "—"
+  }
+ ],
+ "userDecisions": [
+  "EXP-b2",
+  "EXP-d2",
+  "EXP-g2"
+ ]
+}

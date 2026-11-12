@@ -1,0 +1,9 @@
+你上一次的运行因接口错误（API Error 499）中途断开，不是你的问题。你仍是本组唯一执行者，规则与最初的任务说明完全相同（只用 Read/Write/Edit，只写 O，不用 Bash）。
+
+继续方法：
+1. 用 Read 看 O/todo.json 和 O 下已有的 page-*.json，列出哪些页已落盘。
+2. 已落盘的页不要重做，也不要重读其中的图；只处理没有 page-*.json 的页，以及已落盘但有 not-viewed 行的页。
+3. 每完成一页立即写 page-<PAGE>.json。
+4. 全部完成后写 O/findings.json 和 O/summary.md（按原任务说明的格式，summary 中注明本组经过一次断线续跑）。
+
+完成后停止。

@@ -1,0 +1,96 @@
+{
+ "at": "2026-11-08T14:10:00+0800",
+ "by": "OpenCode coordinator (claude-opus-5-5); not an executor or reviewer of this batch",
+ "task": "tasks/UI-IMPL-R3-R9g14-BATCH2-A3-REVIEW.md",
+ "target_commit": "357a0c295184ccf988d08601b6d60370c1a64232",
+ "groups": {
+  "g1": {
+   "session": "c43cc722-c63c-4602-83fa-4534db57a04b",
+   "exit": 0,
+   "cost_usd": 4.97,
+   "rows": 60,
+   "unique_hash_reads": 54,
+   "same_hash_refs": 6,
+   "result": {
+    "FAIL": 60
+   }
+  },
+  "g2": {
+   "session": "91e4ee4d-8841-4021-b72b-cc8f41f6c98a",
+   "exit": 0,
+   "cost_usd": 4.19,
+   "rows": 72,
+   "unique_hash_reads": 70,
+   "same_hash_refs": 2,
+   "result": {
+    "FAIL": 72
+   }
+  },
+  "g3": {
+   "session": "d887b2b0-a45c-41f5-a723-5e1c5f475f51",
+   "exit": 0,
+   "cost_usd": 6.32,
+   "rows": 72,
+   "unique_hash_reads": 66,
+   "same_hash_refs": 6,
+   "result": {
+    "FAIL": 72
+   }
+  }
+ },
+ "verification": {
+  "model_all": "claude-opus-5-5",
+  "rows_vs_todo": "204/204 matched after path normalization (job/screens/file), 0 missing/extra/dup",
+  "sha_mismatch": 0,
+  "viewed_true_without_read": 0,
+  "same_hash_invalid": 0,
+  "writes_outside_group_dir": 0,
+  "bash_attempts": "g1 1 次、g2 1 次 Bash 调用（只是 ls），都被 dontAsk 拒绝，没有执行",
+  "g2_errors": "6 次读取不存在的同变体设计图，属正常回退"
+ },
+ "total": {
+  "PASS": 0,
+  "FAIL": 204,
+  "PARTIAL": 0,
+  "not_viewed": 0
+ },
+ "items": {
+  "1_RES_DETAIL_COPY": "partial（文案一致；灰字字号小于设计 RES-DETAIL-NOTE-SIZE）",
+  "2_LEVEL_KV": "resolved",
+  "3_DEV_EMPTY_TITLE": "resolved",
+  "4_RES_LOCKED": "not-verified（三组都没有 RES-LOCKED 截图；代码未改，只靠 headless 断言）",
+  "5_COIN_ICONS": "partial（DEV-EMPTY 正文“360 金币”漏改；负数形式无图可核）",
+  "6_L_RESIDUE": "resolved（H02/H05 设计图仍写 L0，与决定冲突；H05 1280@150 时“等级”被拆到两行，由本批引起）",
+  "7_A03_SUBTITLE": "partial（文字和颜色正确；字号偏大，属既有问题）",
+  "8_DEV_LIST": "resolved",
+  "9_REG_LOCKED_CARD": "resolved（前缀与设计图一致）",
+  "10_OPS_TITLES": "resolved",
+  "11_BTN_ICON": "partial（深色圆盘晕边，热修确认按钮受同样影响）"
+ },
+ "new_diffs_count": {
+  "g1": 8,
+  "g2": 10,
+  "g3": 3
+ },
+ "caused_by_batch2": [
+  "C2-R9g14B2-H05-150-LEVEL-WRAP",
+  "C2-R9g14B2-RES-DETAIL-NOTE-SIZE",
+  "C2-R9g14B2-ACTIVATE-BTN-ICON-HALO",
+  "C2-R9g14B2-REPAIR-CONFIRM-COIN-BACKING",
+  "C2-R9g14B2-DEV-EMPTY-BODY-MONEY-TEXT(漏改)"
+ ],
+ "major_preexisting_or_unknown": [
+  "C2-R9g14B2-DEV-DETAIL-PANEL-CONTENT（完整详情卡露出内部代号 G1/C3/旋转0/t=10）",
+  "C2-R9g14B2-UPGRADE-BTN-UNAVAILABLE-LABEL",
+  "C2-R9g14B2-UPGRADE-BODY-COPY",
+  "C2-R9g14B2-DEV-EMPTY-EXTRA-FILTER-BAR",
+  "C2-R9g14B2-HELP-DIALOG-STRUCTURE"
+ ],
+ "coordinator_spot_check": {
+  "DEV-DETAIL-1920x1080-100-day": "确认完整详情卡露出内部代号",
+  "H05-1280x720-150-day": "确认“等/级 0”被拆到两行"
+ },
+ "ledger": "单独分账；不并入 580 图（337 FAIL/243 PARTIAL）、旧 538 FAIL 或第一批 180 图",
+ "gates": "所有发布门槛保留；无 push/PR/merge；用户未批准 SHA 357a0c29",
+ "verdict": "accept-limited：复验过程和证据完整，可以接收；第二批工程项 6 项 resolved、4 项 partial、1 项 not-verified，不是视觉 PASS"
+}

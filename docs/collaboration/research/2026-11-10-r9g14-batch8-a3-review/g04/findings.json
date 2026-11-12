@@ -1,0 +1,80 @@
+{
+  "group": "g04",
+  "pages": ["12SLOT-draft-selected", "A-02", "A-10"],
+  "images_viewed": 20,
+  "items": [
+    {
+      "item": "W1",
+      "verdict": "resolved",
+      "paths": [
+        ".../suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/A-02-1920x1080-100-day.png",
+        ".../suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/A-10-1280x720-150-day.png",
+        ".../suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-150-day-draft-selected.png"
+      ],
+      "reason": "本组 20 张可见正文均未见行首禁则标点或“×”“→”、数字与单位分开、拉丁词/数字串被拆；剩余拆分均为汉字间断行（“热/修”“热/损坏”“重/试”“移/动”“超/过”），按 §12 不计。"
+    },
+    {
+      "item": "W2",
+      "verdict": "resolved",
+      "paths": [
+        ".../suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/A-02-1920x1080-125-day.png",
+        ".../suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/A-02-1920x1080-150-day.png",
+        ".../suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/A-02-1920x1080-125-night.png",
+        ".../suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/A-02-1920x1080-150-night.png"
+      ],
+      "reason": "A-02 风险说明改为“热量超过 100 后”，1920@125/150 首行“超过”后约 2–2.5 em 行尾空白已消除，四个变体首行均满宽。其余本组正文无 ≥2 字非段末行尾空白（A-02 1280@125/150 短警告框首行后空白为两句显式换行，按段末不计，推断）。"
+    },
+    {
+      "item": "W3",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "本组无帮助页。"
+    },
+    {
+      "item": "B2",
+      "verdict": "resolved",
+      "paths": [
+        ".../suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-150-day-draft-selected.png",
+        ".../suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-150-night-draft-selected.png",
+        ".../suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-150-day-draft-selected.png",
+        ".../suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-150-night-draft-selected.png"
+      ],
+      "reason": "12SLOT-draft-selected 1920@150（任务表点名）差额表末行“余额 980 金币 → 预计 980 金币”不再半遮，整行隐藏，首屏 4 整行。1280@150 首屏只剩 1 整行，下方约 1 行空白——实现者 §6-1 已列需设计决定，记 minor；另注：第七批该变体两行均可见，现少一行可见内容。"
+    },
+    {
+      "item": "B2b",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "本组无 12SLOT-locate / 12SLOT-tutorial。"
+    }
+  ],
+  "batch7_known": [
+    {"id": "C2-R9g14B7-g03-004", "summary": "草稿建造列表首屏末卡“太阳能电站”标题被半裁（1280@150 day/night）", "status": "not-resolved", "note": "仍在；建造列表不在 B2 接入范围，实现者 §5 已列。"},
+    {"id": "C2-R9g14B7-g03-005 / C2-R9g14B6-DRAFT-DIFF-CLIP", "summary": "1920@150 差额表首屏末行被按钮行半遮（day/night）", "status": "resolved", "note": "末行整行隐藏，无半行。"},
+    {"id": "C2-R9g14B7-g03-003", "summary": "右栏操作说明“方向键移/动格锚”拆词（1920@150 day/night）", "status": "not-counted-under-§12", "note": "仍断在“移/动”之间，属汉字间断行。"},
+    {"id": "C2-R9g14B7-A02-WARN-HEATFIX-SPLIT", "summary": "A-02 1920@100 day/night 警告框“热/修”拆开", "status": "not-counted-under-§12", "note": "仍断在“热/修”，汉字间断行。"},
+    {"id": "C2-R9g14B7-A02-WARN-WRAP-1920-125-150", "summary": "A-02 1920@125/150 day/night 警告框“发/生”拆词 + 首行 ≥2 em 行尾空白", "status": "resolved", "note": "行尾空白已消除（resolved）；“发/生”已不在，现为“热/损坏”汉字间断行（按 §12 不计）。"},
+    {"id": "A-02 1280@100 警告框“超过 / 100 热量后…寿命耗尽 / 会发生热损坏”（第七批 diff 记述）", "summary": "旧断行", "status": "resolved", "note": "文案改为“热量超过 100 后”，现“热量超 / 过 100 后…寿命耗尽会 / 发生热损坏”，汉字间断行，无数字单位分离、无行尾空白。"},
+    {"id": "C2-R9g14B7-A10-BANNER-RETRY-SPLIT-1280-150", "summary": "A-10 1280@150 day/night 横幅“重/试”拆开", "status": "not-counted-under-§12", "note": "仍在，汉字间断行。"},
+    {"id": "A-02 页面级差异（警告框、参数样式、地图副行与缩放、悬停标签、底栏 C6/主题、价格副行、卡片字重、“滚动查看全部建筑”、焦点描边压“查看风险详情”等）", "summary": "第七批 diff 记述", "status": "not-resolved", "note": "全部仍在，非本批范围。"},
+    {"id": "A-10 页面级差异（横幅文案、收入卡、底栏胶囊、导航未灰显、布局未禁用、缩放、⊗ 图标、分隔线）", "summary": "第七批 diff 记述", "status": "not-resolved", "note": "全部仍在；任务表“A-10 页面级差异”不在本批。"},
+    {"id": "12SLOT-draft-selected 模态顶/底可见底层主界面残影", "summary": "第七批 diff 记述（推断既有）", "status": "not-resolved", "note": "1280@150 仍可见顶/底残影。"}
+  ],
+  "new_issues": [
+    {
+      "id": "C2-R9g14B8-g04-001",
+      "page": "12SLOT-draft-selected",
+      "variants": ["1280x720@150 day", "1280x720@150 night"],
+      "phenomenon": "差额表首屏由第七批两行（“差额表（当前预览，实际经营 / 继续；未应用）”）变为只显示一整行“差额表（当前预览，实际经营”，第二行整行隐藏，下方到“详情/载入/删除”之间约 1 行（目测约 30px）空白；可见差额信息减少，句子在“营”处断开需滚动才可读完。",
+      "design_basis": "无设计图；对照第七批同位置图（已读 day）与实现者 D8 report §2 B2、§6-1（1280@150 差额表 64px 只容一整行，空白 29px）。",
+      "severity": "minor",
+      "caused_by_batch8": "确认（day 对照 before 已读；night 推断同）",
+      "note": "实现者已列需设计决定（§6-1），不判为本批未修。"
+    }
+  ],
+  "notes": [
+    "A-02 1280@125 day 与第七批同位置图目视无差异，hash 变化原因不明（推断为不可见像素差）；A-10 各图与 A-02 其余短警告框变体未读 before，目视未见回退。",
+    "sha256 均取自 todo.json，未由本人重算。",
+    "未使用 Bash、引擎、GUI 或网络；只写 g04 目录。"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "page": "FLOW-REPAIR-DISABLED",
+  "design_read": [],
+  "design_note": "design_dir 为 null：无设计图。结论按无设计图可对照处理：不能判 PASS（第 1 节要求与效果图一致），沿用 prev 的 FAIL 口径并记录可见问题",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-100-day.png",
+      "sha256_from_list": "779432b6c2dfddea06dce6c01ebc393624f014861250ecdcb1031274d035936d（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无设计图",
+        "仍在：(c)(d)（第八批复验组代号，本人未读定义；可见的与 FLOW-REPAIR 同类页面级差异——弹窗 8 行、标题带“（#1）”、右栏为设备详情、地图底部入门条——均在）",
+        "仍在：供电路径卡只露“供电路径”标题，节点行整行隐藏，卡无底边，其下至“移动/恢复发电/升级”按钮行约 50 px 空白（第八批已消除的按钮行截断未回来）",
+        "弹窗末行“当前余额 [金币] 50，不足（还差 [金币] 70）”与禁用按钮“确认热修 · [金币] 120（不可用）”完整，无 §12.2 问题；背景超温提示大部分被弹窗遮挡，可见部分无 §12.2 问题"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行文字"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；与 prev 描述一致（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [
+        "minor（已列需设计决定，D8 §6 第 1、2 条）：右栏“供电路径”卡只露标题，卡无底边，其下至按钮行约 50 px 空白"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-REPAIR-DISABLED-1280x720-100-night.png",
+      "sha256_from_list": "f17f4ae27c396d32d9b360a0cf65aff4b0b424b337daccde41d2218e93cf3406（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无设计图",
+        "仍在：同 1280@100 day，地图变暗，状态栏“主题：夜晚 · 启动参数”；(c)(d)",
+        "仍在：开口卡片 + 约 50 px 空白（第八批已消除的截断未回来）"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行文字"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [
+        "minor（已列需设计决定）：同 1280@100 day（开口卡片 + 约 50 px 空白）"
+      ],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

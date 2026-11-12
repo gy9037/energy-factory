@@ -1,0 +1,256 @@
+{
+ "method": "windowed (non-headless) Godot 4.7.2 on this Mac, 1280x720 @100 %. probe/perf_probe.gd boots the real FormalMain on a fresh verification dir (ft03 'layout' save). spawn_to_first_draw = process spawn (python time.time) -> first RenderingServer.frame_post_draw after mount; init_to_first_draw = probe _initialize -> same frame; help = open_help() -> next drawn frame. 3 runs per runtime, interleaved. Measurement only, nothing optimised.",
+ "sets": {
+  "A_1111": {
+   "when": "2026-11-09 11:11:16-11:11:32, window 1",
+   "raw": "perf-raw.json",
+   "raw_sha256": "3e876c6e4aef91a99ee9bacce2dcf87f641e564f78204ac3a1e96340b3d69182",
+   "baseline": {
+    "runtime": "/tmp/r9g14b6-base = git archive 7beec04d",
+    "summary": {
+     "spawn_to_first_draw_ms": {
+      "values": [
+       2059.8,
+       1935.3,
+       1911.6
+      ],
+      "median": 1935.3
+     },
+     "init_to_first_draw_ms": {
+      "values": [
+       584.002,
+       527.487,
+       499.902
+      ],
+      "median": 527.487
+     },
+     "H02_first": {
+      "open_to_drawn_ms": [
+       39.363,
+       41.141,
+       41.217
+      ],
+      "median": 41.141,
+      "max_of_next10_frame_ms": [
+       18.97,
+       15.01,
+       14.62
+      ]
+     },
+     "H02_second": {
+      "open_to_drawn_ms": [
+       31.385,
+       28.909,
+       31.18
+      ],
+      "median": 31.18,
+      "max_of_next10_frame_ms": [
+       13.51,
+       14.15,
+       14.57
+      ]
+     },
+     "H05_first": {
+      "open_to_drawn_ms": [
+       13.016,
+       7.726,
+       7.706
+      ],
+      "median": 7.726,
+      "max_of_next10_frame_ms": [
+       14.18,
+       14.33,
+       13.99
+      ]
+     }
+    }
+   },
+   "new": {
+    "runtime": "/tmp/r9g14b6-rt = 77731a32 working state (font via project gui/theme/custom_font, loaded at engine start)",
+    "summary": {
+     "spawn_to_first_draw_ms": {
+      "values": [
+       1840.1,
+       1790.1,
+       1777.9
+      ],
+      "median": 1790.1
+     },
+     "init_to_first_draw_ms": {
+      "values": [
+       379.378,
+       359.102,
+       357.74
+      ],
+      "median": 359.102
+     },
+     "H02_first": {
+      "open_to_drawn_ms": [
+       24.199,
+       23.058,
+       27.029
+      ],
+      "median": 24.199,
+      "max_of_next10_frame_ms": [
+       14.99,
+       15.11,
+       14.85
+      ]
+     },
+     "H02_second": {
+      "open_to_drawn_ms": [
+       14.982,
+       15.503,
+       15.529
+      ],
+      "median": 15.503,
+      "max_of_next10_frame_ms": [
+       14.23,
+       14.84,
+       14.33
+      ]
+     },
+     "H05_first": {
+      "open_to_drawn_ms": [
+       6.698,
+       7.687,
+       15.393
+      ],
+      "median": 7.687,
+      "max_of_next10_frame_ms": [
+       13.33,
+       14.03,
+       13.88
+      ]
+     }
+    }
+   }
+  },
+  "B_1159_final": {
+   "when": "2026-11-09 11:59:00-11:59:19, window 2",
+   "raw": "perf-raw-final.json",
+   "raw_sha256": "cab034f4825616a9983a8855d50241c0dff5b5b22dd6d45d199687d6b50b179b",
+   "baseline": {
+    "runtime": "/tmp/r9g14b6-base = git archive 7beec04d",
+    "summary": {
+     "spawn_to_first_draw_ms": {
+      "values": [
+       3143.3,
+       2111.9,
+       2059.8
+      ],
+      "median": 2111.9
+     },
+     "init_to_first_draw_ms": {
+      "values": [
+       650.941,
+       567.347,
+       555.679
+      ],
+      "median": 567.347
+     },
+     "H02_first": {
+      "open_to_drawn_ms": [
+       39.733,
+       43.079,
+       38.745
+      ],
+      "median": 39.733,
+      "max_of_next10_frame_ms": [
+       27.25,
+       14.53,
+       14.82
+      ]
+     },
+     "H02_second": {
+      "open_to_drawn_ms": [
+       30.998,
+       30.57,
+       31.754
+      ],
+      "median": 30.998,
+      "max_of_next10_frame_ms": [
+       14.69,
+       14.51,
+       14.68
+      ]
+     },
+     "H05_first": {
+      "open_to_drawn_ms": [
+       14.162,
+       13.88,
+       6.484
+      ],
+      "median": 13.88,
+      "max_of_next10_frame_ms": [
+       14.35,
+       14.56,
+       14.89
+      ]
+     }
+    }
+   },
+   "new": {
+    "runtime": "/tmp/r9g14b6-rt2 = d14d6696 (final mechanism: R3.install_fonts in FormalMain._init; font load now inside init_to_first_draw)",
+    "summary": {
+     "spawn_to_first_draw_ms": {
+      "values": [
+       2142.9,
+       1944.1,
+       1879.2
+      ],
+      "median": 1944.1
+     },
+     "init_to_first_draw_ms": {
+      "values": [
+       474.394,
+       423.43,
+       410.397
+      ],
+      "median": 423.43
+     },
+     "H02_first": {
+      "open_to_drawn_ms": [
+       25.874,
+       25.067,
+       24.084
+      ],
+      "median": 25.067,
+      "max_of_next10_frame_ms": [
+       14.75,
+       14.71,
+       23.59
+      ]
+     },
+     "H02_second": {
+      "open_to_drawn_ms": [
+       14.623,
+       14.44,
+       14.376
+      ],
+      "median": 14.44,
+      "max_of_next10_frame_ms": [
+       14.54,
+       14.68,
+       14.82
+      ]
+     },
+     "H05_first": {
+      "open_to_drawn_ms": [
+       14.529,
+       6.696,
+       6.66
+      ],
+      "median": 6.696,
+      "max_of_next10_frame_ms": [
+       14.33,
+       14.25,
+       14.23
+      ]
+     }
+    }
+   }
+  }
+ },
+ "conclusion": "No font-load or first-CJK-display stall observed. In both sets the new build is not slower than baseline in any measured item (spawn->first frame, init->first frame, first/second H02 open, first H05 open, max frame after opening). The 13-14 s performance FAIL gate is a different measurement, unchanged and not measured here."
+}

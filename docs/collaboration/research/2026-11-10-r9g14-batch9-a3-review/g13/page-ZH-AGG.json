@@ -1,0 +1,47 @@
+{
+  "page": "ZH-AGG",
+  "design_used": "无设计图（todo.json design_dir 为 null）",
+  "before_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-AGG-1280x720-100-day.png"
+  ],
+  "rows": [
+    {
+      "window": "1280x720",
+      "scale": 100,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-AGG-1280x720-100-day.png",
+      "sha256_from_list": "4c7656435e59a0a99d24c8260e89c4df47c39b5d2b67e194277169ea74576fd9（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，不能判 PASS。与 before（第八批同位置）逐区目视比较：顶栏、地图、入门条、右栏、底栏均无可辨差异（hash 差异推断为渲染/动画像素）。仍在：右栏滚动区首屏末行为“供电路径”卡标题，完整；节点卡整块隐藏，卡片只露上边框与左右竖边（约 y540–578），无底边框（C2-R9g14B8-ZH-AGG-PATH-CARD-OPEN-FRAME，已列需设计决定 D8 §6“整块隐藏后卡片只露上边框”）。仍在：警示框文字下方约 2 行高空白（约 y400–432）。已不在：第七批右栏供电路径节点行被热修按钮行半遮（第八批已不在，本批仍不在）。按 §12 不计：警示框“损/失 10 秒寿命”汉字间断行。墨迹带规则下“供电路径”卡节点行仍被整块隐藏，未重新露出半行。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏滚动区首屏末行“供电路径”标题完整，无半露文字行；节点行未以半行重现；与 before 目视相同"},
+        {"item": "断行 §12.2 四条", "verdict": "resolved", "note": "警示框“损/失”汉字间；“100 热量”“10 秒”“24 电量/秒”“150 热量”“120”未拆；无行首禁则标点；非段末行无 ≥2 字行尾空白"},
+        {"item": "其他连带变化", "verdict": "resolved", "note": "目视与 before 无可辨差异"},
+        {"item": "X1–X6、R1、R2、B2b", "verdict": "not-applicable", "note": "本页无扩建弹窗、维修进度行、教程浮窗"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720",
+      "scale": 100,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-AGG-1280x720-100-night.png",
+      "sha256_from_list": "8c1ac96e32d5c45ee64a76b3e79d8c403831135480b935f23ed2bfd349d813c2（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，不能判 PASS。与本批 day 同构（地图夜间配色，面板相同）。before 未读（night）；与本批 day 及 day-before 对照推断无变化。仍在：“供电路径”卡节点整块隐藏、只露上边框与左右竖边（C2-R9g14B8-ZH-AGG-PATH-CARD-OPEN-FRAME，已列需设计决定）。仍在：警示框下方约 2 行高空白。已不在：第七批节点行半遮。按 §12 不计：警示框“损/失”。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "同 day：右栏首屏末行“供电路径”标题完整，无半行"},
+        {"item": "断行 §12.2 四条", "verdict": "resolved", "note": "同 day"},
+        {"item": "其他连带变化", "verdict": "resolved", "note": "未见文字消失、截断、布局跳动（未读 night before，与本批 day 相同）"},
+        {"item": "X1–X6、R1、R2、B2b", "verdict": "not-applicable", "note": "本页不涉及"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

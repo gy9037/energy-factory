@@ -1,0 +1,42 @@
+{
+  "page": "LAY-04",
+  "design_used": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/LAY-04/mockup-1920-100-day.png（无同变体设计图，1920@125/150 night 均以此为参照；只读 1 张设计图）",
+  "rows": [
+    {
+      "window": "1920x1080",
+      "scale": 125,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/LAY-04-1920x1080-125-night.png",
+      "sha256_from_list": "10392eccc0f3c323b7b9b6de5a9d4d576778c4bb451f79ec942632f266aed79d（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：页面结构差异——设计图为主界面（顶栏、左导航、地图、右栏“收入与供电”）上叠“图纸保存成功”弹窗（说明两行 + “返回草稿”按钮）；产品为全屏“布局草稿”界面，保存结果只在底栏通知“图纸已保存：“演示布局”（第 1 代）；游戏未改变；布局教学已记录”中出现，无弹窗。仍在（第八批已不在的项未回退）：差额表首屏末行“余额 992 金币 → 预计 992 金币”整行显示，无半行。目视与 before 无可辨差异（已读 before；hash 不同推断为地图动画小块，未验证）。“未/应用）”为汉字间断行，按 §12 不计。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "差额表首屏末行“余额 992 金币 → 预计 992 金币”整行可见，无上半/下半行；右栏“草稿最新预览”卡末行“撤销新增”完整；与 before 一致，无回退"},
+        {"item": "断行 §12.2 四条 / 其他连带变化", "verdict": "resolved", "note": "无四类断行问题；无文字消失、截断、布局跳动"},
+        {"item": "X1–X6、R1、R2、B2b", "verdict": "not-applicable", "note": "本页无扩建弹窗、FLOW-CANCEL-REPAIR、教程浮窗"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080",
+      "scale": 150,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/LAY-04-1920x1080-150-night.png",
+      "sha256_from_list": "316006cb7c3c5bccb8bf452c76e0a2cddf33db244f321c8759234d3203297ae1（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：页面结构差异（同 1920@125 night：设计为主界面 + “图纸保存成功”弹窗，产品为全屏布局草稿 + 底栏通知）。仍在（第八批已不在的项未回退）：差额表首屏末行“净支出 0 金币”整行显示，下一行“余额…”整行隐藏，无半行。目视与 before 无可辨差异（已读 before；hash 不同推断为地图动画小块，未验证）。“Enter”未被拆开；“…移动格光标、”的“、”在行尾，不在行首。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "差额表首屏末行“净支出 0 金币”整行可见，其下约 25px 空白至按钮，无半行；右栏卡片末行“撤销新增”完整；与 before 一致"},
+        {"item": "断行 §12.2 四条 / 其他连带变化", "verdict": "resolved", "note": "无四类断行问题；无文字消失、截断、布局跳动"},
+        {"item": "X1–X6、R1、R2、B2b", "verdict": "not-applicable", "note": "本页无扩建弹窗、FLOW-CANCEL-REPAIR、教程浮窗"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "group": "g17",
+  "pages": ["H14", "LAY-01", "LAY-02"],
+  "rows_total": 32,
+  "note": "静态目视复验，sha256 取自 todo.json，未由本人重算。本组结果由统筹与其他组合并核定；不代批准、不签门槛、不宣称视觉通过。",
+  "a_items": {
+    "A1": {
+      "status": "resolved（H14 范围内）",
+      "evidence": "H14 全部 12 张：正文、标题、按钮、提示中未见“RP”；“科研点”“研究点”写法正常。H04/H11 不在本组。",
+      "paths": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H14-1280x720-100-day.png"]
+    },
+    "A2": {"status": "not-in-group", "evidence": "H11 不在本组。"},
+    "A3": {
+      "status": "partial",
+      "evidence": "H14 全部 12 张：定位按钮不再竖向堆叠，底栏一行四个等高按钮（返回来源页面 / 定位：研究页 · T1-00 / 定位：区域页 · F01 / 标记已阅读），底栏高度与设计接近；所有变体均为完整文字，未出现去“定位：”前缀或省略号。1280@150：目录 H01–H14 全部可见、当前选中 H14 可见、无半行、无滚动条。判 partial 而非 resolved 的原因：设计为三按钮（单个“定位相关入口”），产品为两个具体定位按钮，形式与设计不一致（实现者称需设计决定）。",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H14-1280x720-150-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H14/mockup.png"
+      ]
+    },
+    "A4": {
+      "status": "resolved（H14 范围内的排版要求）；文案偏离设计原文另记",
+      "evidence": "H14 各变体行尾空白均 <2 字（最大约 1.5 字，1920@100“判定完成”）；无两端对齐拉松、无孤字。实现者在 H14 的文案微调（“明确阅读确认”→“明确的阅读确认”，“只表示“导览已阅””→“只表示导览已阅”去引号）在图上可见，与设计原文不同，需设计决定，不判为本批回退。H05/H02/H10 不在本组。",
+      "paths": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H14-1920x1080-100-day.png"]
+    },
+    "A5": {
+      "status": "仍在（实现者称需设计决定）",
+      "evidence": "H14 全部 12 张仍有设计没有的“本地进度（已保存）： 成就 0／6 · 教程完成 0／8 · 已阅读帮助 0／14。”段，“）：”后有可见空隙。H14“已知限制…持久化尚未接入”与设计原文一致。H03/H10/H11/H12 不在本组。",
+      "paths": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H14-1280x720-100-day.png"]
+    },
+    "B1": {
+      "status": "partial",
+      "evidence": "H14：第五批记的“导览已 / 阅”（1280@150、1920@150）已不在；但“教 / 程”在 1280@150（day/night 同 hash）仍拆开（“教程”不在词表）。LAY-01/LAY-02 不是 B1 指定页，但所见差额表“继 / 续”“未 / 应用”、右栏“移 / 动”“种 / 类”等普通词拆开，与第六批相同（非本批回退）。",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H14-1280x720-150-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H14-1920x1080-150-day.png"
+      ]
+    },
+    "B2": {
+      "status": "not-resolved（就本组所见的差额表组件；B2 未列为本组页面的指定项）",
+      "evidence": "LAY-01 的差额表与 LAY-04 是同一组件，实现者也说 LAY-01 1280@100 差额表末行被切已在 588075d7 修好。但最终截图中 LAY-01 1280@100 day/night、1920@100/125/150 day/night 共 8 张，首屏末行仍被“详情/载入/删除”按钮行半遮或切去下缘；1280@125/150 共 4 张末行完整。已对照第六批 LAY-01 1280@100 day：半行在第六批就有，本批没有改善。LAY-02 背景层同样可见。这与实现者“屏上每个整行规则滚动区首屏末行完整”的断言结论不符，以图为准。12SLOT-draft、LAY-04、12SLOT-help、FLOW-CANCEL-REPAIR 不在本组。",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/LAY-01-1280x720-100-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s4-shot-1280-day/screens/LAY-01-1280x720-100-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-01-1920x1080-125-day.png"
+      ]
+    },
+    "B3": {
+      "status": "partial",
+      "evidence": "LAY-01 day 6 张：“风机底座 · 1×1”末字与框右缘约 4–6px，不再贴边，与左内距相近（对照第六批 1280@100 day，框宽约 +2px），判 resolved。night 6 张：内距相同，但标签底色半透明，下层网格 ✓ 圆圈从末字处透出并与“1”重叠，看起来仍拥挤。另外，150% 下标签字号没有跟着放大。设计图没有这个悬浮标签。",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/LAY-01-1280x720-100-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/LAY-01-1280x720-100-night.png"
+      ]
+    },
+    "C1": {
+      "status": "not-in-group（无本组指定）；附观察",
+      "evidence": "H14 背景右栏“经营概况”数值（8 台 / 售电优先 / 0 研究点）在 1280@100 与 1280@125/150、1920 各档目视字重相近，但与标签的字重差别很小，分不出 Medium 与 Regular，不判。"
+    }
+  },
+  "batch6_issues": {
+    "count": 0,
+    "note": "本组 32 行 batch6_issues 都是空数组，不需要逐条处理。"
+  },
+  "page_level_old_diffs": {
+    "H14": {
+      "C2-R9g14B2-HELP-DIALOG-STRUCTURE": "仍在",
+      "C2-R9g14S-STATUSBAR-THEME-MISSING-125-150": "仍在（1280@125/150）",
+      "C2-R9g14S-NIGHT-BYTE-IDENTICAL": "仍在（1280@125/150 day/night 同 hash）",
+      "C2-R9g14B5-H14-FOOTER-STACKED-LOCATE": "已不在（堆叠消除；按钮形式差异转为需设计决定）",
+      "C2-R9g14B5-H14-EXTRA-PROGRESS-LINE": "仍在（实现者称需设计决定）"
+    },
+    "LAY-01": "没有第五/四批页面级字段。本人观察：页面结构与设计整体不同（全屏覆盖式草稿界面 vs 设计常规页），本批未涉及。",
+    "LAY-02": "没有第五/四批页面级字段。本人观察：确认框内容与设计差别很大（18 行明细 vs 设计 2 行），背景为 LAY-01 覆盖层，本批未涉及。"
+  },
+  "new_differences": [
+    {
+      "id": "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE",
+      "page": "LAY-01（LAY-02 背景层同样可见）",
+      "variants": "LAY-01 1280@100 day/night、1920@100/125/150 day/night（8 张）；LAY-02 全部 8 张背景层",
+      "phenomenon": "差额表首屏末行被下方“详情/载入/删除”按钮行半遮或切去下缘（如 1280@100 只露“采购支出 0 金币 · 出售回收 0 金币”上半；1920@125 只露“退款按执行时寿命结算；当前预览，实际经”上半）。",
+      "design_basis": "设计 LAY-01 没有这个差额表，按 A3 第 1 节第 4 条（无裁切/遮挡）和 R9d4 首屏整行规则判。",
+      "severity": "major",
+      "caused_by_batch7": "否（已确认：第六批 LAY-01 1280@100 day 同样存在）；本批 B2 修复没有在这些变体上生效（目视确认，原因未知）"
+    },
+    {
+      "id": "C2-R9g14B7-LAY01-NIGHT-TAG-CHECK-SHOWTHROUGH",
+      "page": "LAY-01",
+      "variants": "1280/1920 × 100/125/150 × night（6 张）",
+      "phenomenon": "悬浮标签“风机底座 · 1×1”的底色半透明，下层网格 ✓ 圆圈从末字“1”处透出并与之重叠，末端看起来拥挤。",
+      "design_basis": "设计没有这个标签；按 A3 第 1 节第 4 条（无遮挡）判。",
+      "severity": "minor",
+      "caused_by_batch7": "推断否（框宽只加了 2px；透出来自标签底色和下层图标，第六批 night 未对照）"
+    },
+    {
+      "id": "C2-R9g14B7-H14-1280-150-JIAOCHENG-SPLIT",
+      "page": "H14",
+      "variants": "1280@150 day/night（同 hash）",
+      "phenomenon": "第一段“成就和教 / 程只记录”，“教程”跨行拆开。",
+      "design_basis": "设计 mockup.png 在“成就和教程只记录在”处没有拆开；B1 不拆词要求。",
+      "severity": "minor",
+      "caused_by_batch7": "否（第五批 g2 page-H14 已记“教 / 程”1280@150；本批没修）"
+    },
+    {
+      "id": "C2-R9g14B7-LAY01-WORD-SPLIT",
+      "page": "LAY-01 / LAY-02 背景",
+      "variants": "1280@100/125 “继 / 续”；1920@100/125 “未 / 应用”（1920@100 还有“继 / 续”）；1920@150 右栏“方向键移 / 动格锚”；LAY-02 1920@100 右栏“左侧选种 / 类放置”",
+      "phenomenon": "差额表标题和右栏操作提示中普通词跨行拆开（词表外）。",
+      "design_basis": "设计无这些文本；按 B1 拆词要求判。",
+      "severity": "minor",
+      "caused_by_batch7": "推断否（LAY-01 1280@100 与第六批目视相同）"
+    },
+    {
+      "id": "C2-R9g14B7-LAY01-BUILD-LIST-HALF-CARD-1280-150",
+      "page": "LAY-01",
+      "variants": "1280@150 day/night（1280@125 只露顶边）",
+      "phenomenon": "左栏建造列表首屏末张卡“太阳能电站”被截去下半。",
+      "design_basis": "设计左栏为完整卡片列表；A3 第 1 节第 4 条。",
+      "severity": "minor",
+      "caused_by_batch7": "推断否（建造列表不在整行规则接入范围）"
+    }
+  ]
+}

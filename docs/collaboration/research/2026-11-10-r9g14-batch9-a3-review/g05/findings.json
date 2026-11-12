@@ -1,0 +1,42 @@
+{
+ "group": "g05",
+ "pages": ["STATE-HALT", "STATE-STALE-LOCK", "T-06", "T-08", "A-02", "A-03", "A-08"],
+ "rows_total": 36,
+ "rows_viewed_true": 35,
+ "rows_same_hash": 1,
+ "rows_not_viewed": 0,
+ "result_counts": {"PASS": 0, "PARTIAL": 0, "FAIL": 36, "not-viewed": 0},
+ "items": [
+  {"id": "X1", "verdict": "not-in-group", "paths": [], "reason": "本组无 EXP 页，无扩建弹窗"},
+  {"id": "X2", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗"},
+  {"id": "X3", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗"},
+  {"id": "X4", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗"},
+  {"id": "X5", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗红色原因行"},
+  {"id": "X6", "verdict": "not-in-group", "paths": [], "reason": "本组无扩建弹窗表格"},
+  {"id": "R1", "verdict": "not-in-group", "paths": [], "reason": "本组无 FLOW-CANCEL-REPAIR"},
+  {"id": "R2", "verdict": "not-in-group", "paths": [], "reason": "本组无 FIRSTRUN-tutorial"},
+  {"id": "B2b", "verdict": "not-in-group", "paths": [], "reason": "本组无 12SLOT-locate / 12SLOT-tutorial"},
+  {"id": "整行规则", "verdict": "resolved", "paths": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/A-02-1280x720-150-night.png"
+   ],
+   "reason": "本组 36 张中唯一含可滚动文字区且首屏被裁的是 A-02 1280@150 night 左栏建造列表：末张卡“升压站 / 120 · 2×2”两行文字完整，仅卡片下边框被裁（非文字行），与 before 目视一致，无半行。其余 35 张右栏/横幅/弹窗均无被裁文字行，未见只露上半或下半的文字行；也未见第八批被隐藏、本批重新出现的行。本组只能说明“未回退”，样本中无墨迹带规则的正面作用实例。"}
+ ],
+ "prev_known": [
+  {"source_rows": "STATE-HALT 1280x720 100/125/150 day", "issue": "P1–P6 设计差异（上一轮编号）", "verdict": "not-resolved", "note": "本人所见 D1–D6 仍在；未读上一轮 P1–P6 明细，推断同类"},
+  {"source_rows": "STATE-HALT 1280x720 150 day", "issue": "C2-R9g14B7-G08-01 横幅“请重 / 试保存。”断行", "verdict": "not-counted", "note": "按 §12 汉字间断行不计；仍存在"},
+  {"source_rows": "STATE-HALT 1920x1080 125 night", "issue": "C2-R9g14B7-G08-02 顶栏“0研究点”缺空格", "verdict": "not-resolved", "note": "本图目视似有窄空格，但不能确认，保守记未解决；未读 before 比对；待统筹或他组核定"},
+  {"source_rows": "STATE-HALT 1920x1080 125 night", "issue": "C2-R9g14B7-G08-03 经营概况标题与“设备”行间距过紧", "verdict": "not-resolved", "note": "仍在；1920@125 day 同样存在"},
+  {"source_rows": "STATE-STALE-LOCK 1280x720 125 night", "issue": "common_diffs_vs_design；“已购…”移到地图标题下；状态栏无“主题”段", "verdict": "not-resolved", "note": "仍在"},
+  {"source_rows": "STATE-STALE-LOCK 1920x1080 150 day", "issue": "common_diffs_vs_design；主题“自动跟经营时间”≠“演示布局”", "verdict": "not-resolved", "note": "仍在"},
+  {"source_rows": "T-06 全部 12 行", "issue": "R1–R7 设计差异（上一轮编号）", "verdict": "not-resolved", "note": "本人所见 T1–T6 仍在；本批变化推断只在备份目录时间戳"},
+  {"source_rows": "T-06 1920x1080 100 day / 100 night", "issue": "弹窗字号层级明显小于设计", "verdict": "not-resolved", "note": "仍在"},
+  {"source_rows": "T-06 1280 125/150 day/night", "issue": "状态栏无“主题”标签，提示框贴左缘，文字贴框下边", "verdict": "not-resolved", "note": "仍在"},
+  {"source_rows": "T-08 1280 100 day/night、1920 125/150 night", "issue": "标题“存档占用”≠“残留锁”；多出只读横幅/接管按钮；分隔线内缩；“保持只读”焦点描边；收入卡写法；顶栏“只读”；底栏只读消息条；主题段", "verdict": "not-resolved", "note": "全部仍在"},
+  {"source_rows": "A-02 1280x720 150 night", "issue": "三行 key/value 参数、短警告框、“查看风险详情”焦点描边压字、“绿勾表示可建位置”、卡片副行缺“可建造”、底栏无主题段、地图副行与 75%、悬停标签", "verdict": "not-resolved", "note": "全部仍在（本轮对照同变体设计图）"},
+  {"source_rows": "A-03 1280x720 100 night", "issue": "同 1280/100/day 一类差异；夜间地貌艺术差异", "verdict": "not-resolved", "note": "仍在：“设备详情…”链接、590 秒、“暂停发电”/“升级”、主题段等"}
+ ],
+ "new_issues": [],
+ "new_issues_note": "本组 36 张未发现可归因于第九批的新差异（无截断、溢出、遮挡、文字消失或布局跳动）。逐页 diff 中新记的设计差异（如 A-08 横幅文案与设计不同、A-08 与 STATE-STALE-LOCK 共用同一画面、125% 收入卡二三行间空隙）均推断为既有，before 可见处目视一致，未单列为 C2-R9g14B9- 新差异；如统筹认为需要单列，建议 caused_by_batch9 记“否”。",
+ "need_design_decision_seen": [],
+ "independence": "本组执行者未参与 R9g14 任何实现或此前复验，未参与 R9d8 设计/审查/字体锁定。本结果不代批准、不签门槛、不宣称视觉通过。"
+}

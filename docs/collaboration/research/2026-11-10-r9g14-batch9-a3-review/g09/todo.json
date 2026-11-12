@@ -1,0 +1,235 @@
+{
+ "source": "research/2026-11-10-r9g14-claude-dev-batch9-exp04/screenshots.json（第九批 suite-r3r9g14b9）对 research/2026-11-09-r9g14-claude-dev-batch8-wrap/screenshots.json（第八批 suite-r3r9g14b8-r2）按位置 hash 不同",
+ "pages": [
+  {
+   "page": "ZH-G1BADGE-SELECTED-R0",
+   "images": 2,
+   "batch9_items": [
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": null,
+   "design_files": []
+  },
+  {
+   "page": "ZH-T06-short",
+   "images": 6,
+   "batch9_items": [
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": null,
+   "design_files": []
+  }
+ ],
+ "rows": [
+  {
+   "page": "ZH-G1BADGE-SELECTED-R0",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png",
+   "sha256": "378d9cbcecc1eefa0de44a231efff0c49cda69dc529b1d72c6a026897a11972d",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "PARTIAL",
+    "diff": "无设计图。已不在：第七批 C2-R9g14B7-G22-01（右栏“供电路径”芯片行首屏只露上沿的半行）——本图右栏详情滚动区首屏末端为“供电路径”卡标题（完整一行，y≈564），其下发电/升压/输电节点卡整块不显示，未见任何被切开的文字或芯片；滚动区底边（y≈578）与“热修…（120 · 10 秒）”按钮行之间无文字残片。现象：“供电路径”卡只露标题与卡片上半边框（左右竖边及上圆角，下边框不在首屏），属实现者已列需设计决定（D8 report §6 第 2 条），记 minor。右侧滚动条可见。超温警示框三行“超温（高于 100 热量）：继续发电，每秒额外损/失 10 秒寿命；暂停后若仍超温，仍会扣除寿命。/只有相邻散热设施能降温。”——“损/失”汉字间断行（§12 不计），“100 热量”“10 秒寿命”完整，行首无禁则标点，行1/行2 行尾无 ≥2 字空白；框下约 40 px 空白（仍在，第六/七批同，非本批）。“24 电量/秒”“150 热量”“0 秒”完整；状态行“热损坏 / 超温 / 本设备已暂停”完整；悬浮标签“风机底座 · 1×1”与“+2”徽章完整不贴边。无玩家可见 RP/内部值。",
+    "batch8_items": [
+     {
+      "item": "B2",
+      "verdict": "resolved",
+      "note": "首屏末行“供电路径”标题完整，芯片行整块隐藏，不再半行；卡片只露上边框为实现者已列需设计决定（minor）"
+     },
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "警示框按 §12.2 四条无问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": [
+     {
+      "id": "C2-R9g14B8-G18-01",
+      "severity": "minor",
+      "desc": "右栏首屏末端“供电路径”卡只露标题与上半边框（下边框和节点卡整块隐藏），卡片看起来被截断；实现者已列需设计决定（D8 §6 第 2 条），不判为本批未修",
+      "caused_by_batch8": "是（确认：本批 B2 整行规则的结果）"
+     }
+    ]
+   }
+  },
+  {
+   "page": "ZH-G1BADGE-SELECTED-R0",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-night.png",
+   "sha256": "5e7b8d5c0ec19e02b127de1cbd007c106d99072336015bdfb67c8b36b5a3e94f",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "PARTIAL",
+    "diff": "无设计图。与 day 同构。已不在：C2-R9g14B7-G22-01 半行芯片。右栏首屏末端“供电路径”标题完整，节点卡整块隐藏，卡片只露上半边框（minor，实现者已列需设计决定）。警示框断点与 day 相同（“损/失”§12 不计），框下约 40 px 空白仍在（既有）。风机黄色选框、“风机底座 · 1×1”“+2”完整；底栏“主题：夜晚 · 启动参数”完整。无内部值。",
+    "batch8_items": [
+     {
+      "item": "B2",
+      "verdict": "resolved",
+      "note": "同 day"
+     },
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "同 day"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": [
+     {
+      "id": "C2-R9g14B8-G18-01",
+      "severity": "minor",
+      "desc": "同 day：“供电路径”卡只露标题与上半边框",
+      "caused_by_batch8": "是（确认）"
+     }
+    ]
+   }
+  },
+  {
+   "page": "ZH-T06-short",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "n/a (variant long/short)",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-T06-1280x720-100-short.png",
+   "sha256": "9d6926606007063caee8bfd2dd084a5489340d30702df05f53d424731bef803f",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-T06-1280x720-100-short.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "PARTIAL",
+    "diff": "无设计图。弹窗标题、Esc 返回、正文四行、“返回 / 备份旧档并开新局”按钮完整；正文四行无行首禁则标点、“1.0.1”与备份目录名未拆。仍在：C2-R9g14B7-G22-02 底栏状态消息“world-1.json：规则或内容版本不符，原文件已保留”字号明显大于同栏“主题：白天 · 自动跟经营时间”，字形下沿贴消息框底边。弹窗下方背景卡片“查看帮助/新开一局（保留旧档）”被弹窗部分盖住（模态遮罩下的底层，既有）。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "正文无 §12.2 问题（显式换行，无自动折行）"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "ZH-T06-short",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "n/a (variant long/short)",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-T06-1280x720-125-short.png",
+   "sha256": "96ce1cfafd18bbc71e07860273c5f43ff1a5354e19fe3c060c7c4af8448a1655",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-T06-1280x720-125-short.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "PARTIAL",
+    "diff": "无设计图。弹窗完整，正文四行无 §12.2 问题。仍在：C2-R9g14B7-G22-02 状态栏消息字形下沿压到消息框底边（贴边/略压）；底栏左侧不显示主题文字（1280@150 同样；已读第七批同位置图，第七批也不显示，非本批回退；第七批复验未记，属既有现象，交统筹判断是否为设计要求）。与第七批图对照：可见差别只有备份目录名时间戳（180404 → 223019），确认 hash 变化来自时间戳。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "同 1280@100"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "ZH-T06-short",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "n/a (variant long/short)",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-T06-1280x720-150-short.png",
+   "sha256": "8bbfa093dc669d08517984f14d144e5be4287fb5451dce8ceaf0a9c9730e6503",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-T06-1280x720-150-short.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "PARTIAL",
+    "diff": "无设计图。弹窗完整（正文第三行最长，未折行），无 §12.2 问题。仍在：C2-R9g14B7-G22-02 状态栏消息下沿压消息框底边。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "同上"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "ZH-T06-short",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "n/a (variant long/short)",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-T06-1920x1080-100-short.png",
+   "sha256": "95bd069325ab2ba199e263836557a33a40938c55d959884f10b09a4783f12b98",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-T06-1920x1080-100-short.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "PARTIAL",
+    "diff": "无设计图。弹窗完整，无 §12.2 问题。仍在：C2-R9g14B7-G22-02 状态栏消息字号明显大于同栏“主题：白天 · 自动跟经营时间”，下沿贴近框底。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "同上"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "ZH-T06-short",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "n/a (variant long/short)",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-T06-1920x1080-125-short.png",
+   "sha256": "c8a680035499cbc313194bbbb10e655c995920f0ffc0018a168d851cb4b32d58",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-T06-1920x1080-125-short.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "PARTIAL",
+    "diff": "无设计图。弹窗完整，无 §12.2 问题。仍在：C2-R9g14B7-G22-02 状态栏消息字号偏大、下沿贴近框底。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "同上"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "ZH-T06-short",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "n/a (variant long/short)",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-T06-1920x1080-150-short.png",
+   "sha256": "690786c6e99120d5783dd64c59064469ef847941d2f8cdd46943ad071c3a17a0",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-T06-1920x1080-150-short.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "PARTIAL",
+    "diff": "无设计图。弹窗完整，无 §12.2 问题。仍在：C2-R9g14B7-G22-02 状态栏消息下沿压消息框底边。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "同上"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  }
+ ]
+}

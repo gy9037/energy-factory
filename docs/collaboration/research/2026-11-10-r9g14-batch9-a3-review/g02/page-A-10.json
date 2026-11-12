@@ -1,0 +1,58 @@
+{
+  "page": "A-10",
+  "design": "设计目录 pages-r3/A-10；只读 mockup-1280-125-day.png（同变体）。1920 night 三张有同变体设计图但未读（为控制上下文），按 mockup-1280-125-day.png 结构判，注明“未读同变体设计图”。",
+  "before_read_list": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/A-10-1280x720-125-day.png"
+  ],
+  "page_note": "A-10 在任务表“不在本批”，本批只查整行规则与连带变化。页面级差异（与设计不一致）：横幅正文设计为“本次操作尚未保存，重试成功前保持暂停。”，产品为“保存故障：写入失败（注入）。地图停在保存失败之前的状态，时间暂停；所有操作已暂停，请重试保存。”（含“（注入）”），重试按钮在横幅右端（设计紧随文字）；收入卡设计“售电收入 · 待结算 / 首次经营结算后更新”，产品“当前收入 1.20/秒 · 累计收入 · 近60秒 12.00 · 已记录 10 秒 · 售电 24 电量/秒”；状态栏产品为通知胶囊“未改为科研优先：保存故障中，所有操作已暂停，请先重试保存”，设计为“主题：白天 · 演示布局 · 鼠标悬停查看 · M 移动 · R 旋转 · Esc 返回”；设计中“建造”导航灰显、“布局…”禁用、“扩建土地”变暗，产品“建造”未灰显、“布局…”未禁用（扩建土地已变暗）；产品有缩放标签；顶栏“⊗ 保存失败”图标；地图美术不同。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/A-10-1280x720-125-day.png",
+      "sha256_from_list": "0e3356ba5b826a87903352a3e951e24b6125a2ec692b91e463251b815b086d1d（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup-1280-125-day.png。仍在：横幅文案含“（注入）”且与设计不同、重试按钮在右端；仍在：收入卡结构与设计不同；仍在：底栏胶囊替代主题段，文字下缘贴近胶囊边框；仍在：“建造”导航未灰显、“布局…”未禁用；仍在：地图副行与 75%；仍在：顶栏 ⊗ 图标；仍在：经营概况无分隔线（设计有）。另见：收入卡“累计收入”行与“已记录 10 秒”行之间约 25px 空白（before 同样存在，非本批，minor 观察）。读 before（第八批同位置）对照：目视与 before 无可辨差异。横幅单行，无断行问题。",
+      "batch9_items": {"整行规则不回退": "not-applicable（无整行滚动区首屏末行）", "断行与连带变化": "resolved（目视与 before 无可辨差异）"},
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/A-10-1920x1080-100-night.png",
+      "sha256_from_list": "522b4413cf4d59e250c59d38770d82b25c50695f96bdd049c8a5295bb583c141（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "未读同变体设计图 mockup-1920-100-night.png（控制上下文），按 mockup-1280-125-day.png 结构判。仍在：横幅文案、收入卡结构、底栏胶囊、建造导航未灰显、“布局…”未禁用、“适配视口 · 79%”标签、顶栏 ⊗ 图标；夜间艺术差异；底栏“主题：夜晚 · 启动参数”。另：底栏胶囊文字字号明显大于同栏“主题：夜晚 · 启动参数”（层级不一，minor 观察，推断既有）。横幅单行，无断行问题。未读 before；未见文字消失、截断或布局跳动。",
+      "batch9_items": {"整行规则不回退": "not-applicable", "断行与连带变化": "resolved"},
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/A-10-1920x1080-125-night.png",
+      "sha256_from_list": "07527949210a59636141e03dc75ae1e2eb579b7e4bed03f1837ad8e15a915e6a（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "未读同变体设计图，按 mockup-1280-125-day.png 结构判。prev 为 batch7-or-earlier 且无结论。页面级差异同 page_note（横幅文案含“（注入）”、收入卡结构、底栏胶囊、建造未灰显、“布局…”未禁用、75% 标签、⊗ 图标、夜间艺术）；底栏“主题：夜晚 · 启动参数”。未读 before；未见文字消失、截断或布局跳动。",
+      "batch9_items": {"整行规则不回退": "not-applicable", "断行与连带变化": "resolved"},
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/A-10-1920x1080-150-night.png",
+      "sha256_from_list": "618518dab4f6e914a9e668cb19c6988664df6d2d1036662a968456185e69e0aa（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "未读同变体设计图，按 mockup-1280-125-day.png 结构判。prev 为 batch7-or-earlier 且无结论。页面级差异同 page_note；另：底栏胶囊文字较大，下缘几乎贴到胶囊下边框（minor 观察，推断既有，同 1280@125 已知“文字下缘贴近胶囊边框”）。未读 before；未见文字消失、截断或布局跳动。",
+      "batch9_items": {"整行规则不回退": "not-applicable", "断行与连带变化": "resolved"},
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

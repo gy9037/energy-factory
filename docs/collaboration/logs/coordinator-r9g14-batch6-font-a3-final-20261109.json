@@ -1,0 +1,59 @@
+{
+ "at": "2026-11-09T14:30+0800",
+ "by": "OpenCode coordinator (claude-opus-5-5); limited final check; not executor, not blind third party",
+ "scope": "R9g14 batch6 font A3: font-only check of 1147 shots (font-ok / font-issue); page-level PASS/FAIL not re-judged",
+ "sessions": "g01–g14 (12 of 14 interrupted by API 499; resumed once, mostly 499 again) + makeup r01–r12 (all exit 0)",
+ "cost_usd_approx": 56.24,
+ "coverage": "1147/1147 actually Read or backed same-hash; 0 unbacked; 0 conflicts",
+ "result": {
+  "font-ok": 1052,
+  "font-issue": 95,
+  "blocker": 0,
+  "major": 0
+ },
+ "no_missing_glyphs": true,
+ "no_button_card_overflow": true,
+ "issue_classes": {
+  "word/number split or line-start punct/operator (font width)": [
+   "H01 接入站",
+   "H04 119/RP",
+   "H08 只能",
+   "H10 ×行首",
+   "H13 Enter确/认",
+   "H14/12SLOT-help 导览已/阅",
+   "T-07 售/电",
+   "12SLOT-settings 时/间",
+   "12SLOT-draft Ente/r",
+   "FLOW-REPAIR/CANCEL-REPAIR 寿/命",
+   "RES-DETAIL 倒计时",
+   "RES-LOCKED 显示",
+   "REG-LOCKED 110 (inferred)",
+   "SET-DAY/SET-NIGHT/REG-DETAIL 行首。",
+   "STATE-BANKRUPT 行首；(maybe pre-existing)"
+  ],
+  "scroll-area last line half clipped (line height +1–2px)": [
+   "12SLOT-draft 差额表",
+   "12SLOT-draft-selected 1920@150",
+   "LAY-04",
+   "12SLOT-help 目录顶半行",
+   "FLOW-CANCEL-REPAIR 1920@150 ✓正常"
+  ],
+  "tight label (fullwidth ·×)": [
+   "LAY-01 hover label 风机底座 · 1×1"
+  ]
+ },
+ "severity_ruling": "coordinator keeps all minor (content reachable/complete); scroll clipping and word splits to be fixed in batch 7",
+ "weight": "Medium vs Regular distinguishable everywhere; weak at 1280@100 13–15px; mixed CJK/Latin weight now consistent",
+ "process_notes": [
+  "g04/r04/r06/r11 used trivial Bash (echo skip / true) despite prompt; no effect",
+  "<synthetic> model entries are 499 error records",
+  "first resume script passed empty session id (no work done), fixed"
+ ],
+ "coordinator_spot_check": [
+  "H10 1280@100 day (× line start confirmed)",
+  "draft-selected 1920@150 day (last line half covered confirmed)",
+  "FLOW-REPAIR 1280@100 day (modal; consistent)"
+ ],
+ "ledger": "separate; not merged into 580/538/180/204/108/132/216",
+ "gates": "all unchanged; HEAD 74df50d6 local, not user-approved"
+}

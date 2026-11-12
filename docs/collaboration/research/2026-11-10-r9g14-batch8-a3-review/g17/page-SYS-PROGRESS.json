@@ -1,0 +1,80 @@
+{
+  "page": "SYS-PROGRESS",
+  "design_read": ["pages-r3/SYS-PROGRESS/mockup-1920-100-day.png"],
+  "design_note": "只读 1920/100/day 设计图；其余 5 变体无同变体设计图，对照 mockup-1920-100-day.png。",
+  "common_diff": "弹窗与设计不一致：标题“通知历史 · 成就与教程进度”+铃铛图标（设计“成就与教程进度”+问号图标）；统计卡标签带“（已保存）/（已保存完成）”、数值字重弱于设计；说明句为“只列出已保存的完成记录；查看历史不会重新弹出提示，也不改变游戏。”（设计“本地进度尚未完成；成就与教程不发放金币或科研点。”）；缺 A01–A06 列表与“可在教程中复看，也可从帮助 H14 查看版本与内容说明。”提示句，改为“成就（已保存 0／6）：/· 暂无”“教程（已保存完成 0／8）：/· 暂无”；按钮组只有“关闭”（设计“查看通知历史”+“知道了”）；右栏收入卡三行与设计“售电收入 · 待结算”不同。成就段空状态图标压在“· 暂无”圆点与“暂”字上（g19 已列，不在本批）。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/SYS-PROGRESS-1280x720-100-night.png",
+      "sha256_from_list": "21904d97e2fe917cf06417eefd540d75810ceeaf91747ea780a23df62ba15ac8（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。见 common_diff：标题/图标、说明文案、缺 A01–A06 列表与 H14 提示句、按钮组、统计卡字重；空状态图标与“· 暂无”重叠（major，既有，不在本批）。batch7_review 为 null。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "弹窗正文各行单行，无行首禁则标点/数字单位分离/拉丁数字串拆开/行尾 ≥2 字空白；“0／6）：”等冒号在行尾非行首。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/SYS-PROGRESS-1920x1080-100-day.png",
+      "sha256_from_list": "12b25678dbe3e08e3ee264f8526c1d58f623f19e1b83039dcb62597fa5bc2ff1（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图。见 common_diff；弹窗尺寸位置也不同（产品约 580–1340×324–755，设计 535–1385×231–848）；地图视口多“适配视口 · 81%”。空状态图标与“· 暂无”重叠（既有，不在本批）。batch7_review 为 null。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无四条断行问题。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/SYS-PROGRESS-1920x1080-150-day.png",
+      "sha256_from_list": "d970b17a3684945487732a24ae7b743a5a9f7a67c4c145f4ced9c2195909d54a（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。见 common_diff；空状态图标与“· 暂无”重叠（既有）。batch7_review 为 null。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无四条断行问题。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/SYS-PROGRESS-1920x1080-100-night.png",
+      "sha256_from_list": "97968a9453d02edeca9fa97d779766ef22e736900547dddfd66e4f9a33e1e4dd（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。与 1920@100 day 同构，见 common_diff；空状态图标重叠（既有）。batch7_review 为 null。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无四条断行问题。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/SYS-PROGRESS-1920x1080-125-night.png",
+      "sha256_from_list": "18ba8596ea57915b39205f15d4b9eebcabb4b6c890577ac48e559d36e71d6c5c（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。仍在：标题/图标、缺 A01–A06 列表与 H14 提示句、说明文案、按钮组、统计卡字重字号；仍在：空状态图标与“· 暂无”重叠（C2-R9g14B7-SYS-PROGRESS-EMPTY-ICON-OVERLAP，major，不在本批范围）。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无四条断行问题。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/SYS-PROGRESS-1920x1080-150-night.png",
+      "sha256_from_list": "9264774fb5039a680414913ebd898f472b88ebe882d1b0917fdf8643060b6aee（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。与 1920@150 day 同构，见 common_diff；空状态图标重叠（既有）。batch7_review 为 null。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无四条断行问题。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    }
+  ]
+}

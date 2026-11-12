@@ -1,0 +1,49 @@
+{
+ "group": "g05",
+ "pages": ["A-11", "A-INCOME-PENDING", "BUILD-LOCKED"],
+ "a_items": [
+  {"item": "A1", "status": "not-in-group", "reason": "本组无帮助页。附带观察：本组 9 张图玩家可见文字未见“RP”（顶栏/经营概况均为“研究点”）。"},
+  {"item": "A2", "status": "not-in-group", "reason": "本组无 H11。"},
+  {"item": "A3", "status": "not-in-group", "reason": "本组无帮助底栏。"},
+  {"item": "A4", "status": "not-in-group", "reason": "本组无 H05/帮助正文。"},
+  {"item": "A5", "status": "not-in-group", "reason": "本组无 H03/H10/H11/H12/H14。"},
+  {"item": "B1", "status": "not-in-group", "reason": "本组页面不在 B1 上报清单内；作为连带检查：本组未见新的拆词/行首标点回退。A-11 右栏在 1280@125 day 与 1920@100 night 仍有孤字“看。”与“图/纸”拆词，第六批同位置已存在（已验证），见 C2-R9g14B7-G05-01/02。", "paths": [
+   "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/A-11-1280x720-125-day.png",
+   "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/A-11-1920x1080-100-night.png"]},
+  {"item": "B2", "status": "not-in-group", "reason": "本组无指定滚动区。BUILD-LOCKED 建造列表首屏末尾露出下一卡片顶边细条，设计亦露半张卡，第六批相同，不计。"},
+  {"item": "B3", "status": "not-in-group", "reason": "本组无 LAY-01 悬浮标签；本组地图无设备悬浮标签可见。"},
+  {"item": "C1", "status": "not-in-group", "reason": "本组 A-INCOME-PENDING 有经营概况，但只有 125/150% 变体，没有 100% 变体，无法判 C1；观察：1280@125、1920@150 下数值目视为加粗（Medium）。", "paths": [
+   "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/A-INCOME-PENDING-1280x720-125-day.png"]}
+ ],
+ "batch6_issues": [],
+ "batch6_issues_note": "本组 9 行的 batch6_issues 均为空数组，无需逐条处理。",
+ "new_diffs": [
+  {
+   "id": "C2-R9g14B7-G05-01",
+   "page": "A-11",
+   "variants": ["1280x720@125 day", "1920x1080@100 night"],
+   "phenomenon": "右栏红色卡说明“本轮已破产，经营停止；设备与场地保持可查/看。”末行孤字“看。”并拆开“查看”。",
+   "design_basis": "A-11 设计图该卡文案不同（“已使用本轮救助；全部收入为 0，无法支付最低维修费。”），无孤字；按任务 A4/B1 口径孤字与拆词为不允许。",
+   "severity": "minor",
+   "caused_by_batch7": "否（已验证：第六批同位置 before 图相同）；第六批未记录此问题，本次首次记录"
+  },
+  {
+   "id": "C2-R9g14B7-G05-02",
+   "page": "A-11",
+   "variants": ["1280x720@125 day", "1920x1080@100 night"],
+   "phenomenon": "“新一轮”卡说明“…科技、研究点、成就与图/纸保留。”拆开“图纸”。",
+   "design_basis": "设计 1280@125 day 为“成就/与图纸保留。”、1920@125 day 为“成就与/图纸保留。”，均不拆“图纸”。",
+   "severity": "minor",
+   "caused_by_batch7": "否（已验证：第六批同位置 before 图相同）；第六批未记录"
+  },
+  {
+   "id": "C2-R9g14B7-G05-03",
+   "page": "A-INCOME-PENDING",
+   "variants": ["全部 3 行"],
+   "phenomenon": "todo.json 将本页 design_dir 记为 null，但设计图存在于 pages-r3-income/A-INCOME-PENDING/mockup.png（A3 第 1 节前言第 10 行规定该页用 pages-r3-income）；对照后页面结构差异（多出新手教程引导卡、缩放比例、供电路径箭头样式、收入卡层级）仍在。",
+   "design_basis": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3-income/A-INCOME-PENDING/mockup.png",
+   "severity": "major（多出区块/布局差异；口径问题供统筹核对）",
+   "caused_by_batch7": "否（已验证 1920@150 day 与第六批相同）"
+  }
+ ]
+}

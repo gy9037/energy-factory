@@ -1,0 +1,41 @@
+{
+  "page": "ZH-G1BADGE-SELECTED-R0",
+  "design": "无设计图（todo.json design_dir 为 null）",
+  "before_read_note": "读了 1 张 before：suite-r3r9g14b8-r2/.../ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png",
+  "rows": [
+    {
+      "window": "1280x720",
+      "scale": 100,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png",
+      "sha256_from_list": "378d9cbcecc1eefa0de44a231efff0c49cda69dc529b1d72c6a026897a11972d（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，无法判 PASS。目视与 before 无可辨差异（右栏、地图、悬浮标签、底栏、教程入门条逐区比对一致；hash 差异推断来自地图动画小块，未验证）。仍在：右栏首屏末端“供电路径”卡只露标题与上半边框（左右竖边与上圆角），节点卡整块不显示（C2-R9g14B8-G18-01，已列需设计决定 D8 §6 第 2 条 / D9 §6，minor）。已不在：C2-R9g14B7-G22-01 半行芯片（本批仍不在，墨迹带规则未让芯片行以半行重新出现）。仍在：超温警示框下方约 40 px 空白（既有，非本批）。警示框三行“超温（高于 100 热量）：继续发电，每秒额外损/失 10 秒寿命；暂停后若仍超温，仍会扣除寿命。/只有相邻散热设施能降温。”断点与第八批相同，“损/失”汉字间断行（§12 不计）。“24 电量/秒”“150 热量”“0 秒”完整；状态行“热损坏 / 超温 / 本设备已暂停”完整；“风机底座 · 1×1”“+2”完整；“热修…（[金币] 120 · 10 秒）”按钮与移动/恢复发电/升级完整。无玩家可见内部值。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏详情滚动区首屏末行“供电路径”标题完整（y≈564），其下无半行文字或芯片残片；滚动条可见；与第八批相同，无重新出现的半行"},
+        {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无行首禁则标点、无数字单位分离、无拉丁/数字串拆分、非段末行无 ≥2 字行尾空白；无文字消失、截断或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720",
+      "scale": 100,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-night.png",
+      "sha256_from_list": "5e7b8d5c0ec19e02b127de1cbd007c106d99072336015bdfb67c8b36b5a3e94f（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，无法判 PASS。与 day 同构，布局、文字、断点与 day 一致（未读 night before；与 day 结论及第八批 night 描述一致，推断目视无可辨差异）。仍在：“供电路径”卡只露标题与上半边框（C2-R9g14B8-G18-01，已列需设计决定，minor）。已不在：C2-R9g14B7-G22-01 半行芯片。仍在：警示框下约 40 px 空白（既有）。风机黄色选框、“风机底座 · 1×1”“+2”完整；底栏“主题：夜晚 · 启动参数”完整。无内部值。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "同 day：首屏末行“供电路径”标题完整，无半行"},
+        {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "同 day，无问题"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

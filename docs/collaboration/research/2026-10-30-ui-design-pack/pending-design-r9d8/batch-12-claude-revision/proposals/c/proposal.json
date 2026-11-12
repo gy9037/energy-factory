@@ -1,0 +1,237 @@
+{
+ "status": "review-candidate（设计者不自批；需用户/PM 决定）",
+ "version": "R9d8-b12-20261110-v1",
+ "pathsRelativeTo": "R = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle（示意图路径相对 O）",
+ "id": "c",
+ "topic": "1280@125/150 教程浮窗位置",
+ "current": {
+  "product": "第八批规则：浮窗宽放得进导航栏与右栏之间就在其间居中，否则整窗居中（D8 §2 B2b）。1280@125 盒 [156,45]–[1123.5,675]，盖住地图标题右半；1280@150 盒 [75,24]–[1203.8,696]，覆盖整条工具条并压住右栏（D9 §6）。浮窗非模态，无遮罩",
+  "screenshots": [
+   "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1280x720-125-day-tutorial.png",
+   "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1280x720-150-day-tutorial.png",
+   "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1280x720-100-day-tutorial.png（100% 已在两栏之间，对照）"
+  ],
+  "originalDesign": "research/2026-10-30-ui-design-pack/pages-r3/TUT-02/mockup.png：原 TUT 稿是 1280@100 中心模态（约 [120,24,1040,672]，有遮罩，右栏在遮罩下）；该稿 data.json 记为“设计仍待审核”"
+ },
+ "feasibility": "可放区（地图列内、工具条下、状态栏上，各留 8）：1280@125 = [72,116,864,564]，1280@150 = [72,116,856,564]（R9d4.md:15、:21-22 推出）。正文按 R9d4.md:120 的 16/24、18/28 不缩字，正文宽 816/808，约 50/44 个汉字一行；右栏宽 336/344 时只有 15–16 字一行。",
+ "options": [
+  {
+   "id": "C0",
+   "name": "接受现状（整窗居中）",
+   "pros": [
+    "不改"
+   ],
+   "cons": [
+    "非模态面板盖住右栏 52.5%/77.9%、工具条 89.5%/98.7%（示意实测），150% 还压住顶栏 32px、状态栏 8px"
+   ],
+   "measured": {
+    "125": {
+     "panel": [
+      156,
+      45,
+      968,
+      630
+     ],
+     "rightColumnCoveredPct": 52.5,
+     "toolbarCoveredPct": 89.5,
+     "topBarOverlap": 11,
+     "statusBarOverlap": 0,
+     "bodyFont": 16,
+     "cjkCharsPerLine": 57,
+     "chapterRowsHiddenWhole": 0,
+     "modalMask": false
+    },
+    "150": {
+     "panel": [
+      75,
+      24,
+      1129,
+      672
+     ],
+     "rightColumnCoveredPct": 77.9,
+     "toolbarCoveredPct": 98.7,
+     "topBarOverlap": 32,
+     "statusBarOverlap": 8,
+     "bodyFont": 18,
+     "cjkCharsPerLine": 59,
+     "chapterRowsHiddenWhole": 1,
+     "modalMask": false
+    }
+   },
+   "mockups": [
+    "proposals/c/c0-A-01-1280-125-day-tutorial.png",
+    "proposals/c/c0-A-01-1280-150-day-tutorial.png"
+   ]
+  },
+  {
+   "id": "C1",
+   "name": "地图列内（推荐）",
+   "rule": "浮窗可放区 = 左导航右缘 +8 至 右栏左缘 −8、地图工具条下缘 +8 至 状态栏上缘 −8；宽 = min(现宽, 可放区宽)，高 = min(内容高, 可放区高)；不缩字号，超出部分在正文滚动，章节/行按整行规则；100% 与 1920 现行位置不变（它们已在两栏之间）",
+   "pros": [
+    "右栏（收入、供电路径、概况）和工具条全部可见，教程提到的对象可对照看",
+    "与第八批 100%/1920 的“两栏之间”规则同一口径，只是宽度改为随可放区收窄",
+    "不压顶栏/状态栏，不改字号"
+   ],
+   "cons": [
+    "每行字数少（125% 50 字、150% 44 字），长行与定位按钮行会多折一行，滚动更多",
+    "首启状态入门条（y572–688）与浮窗同时可见时会被盖住一部分（D9 §6 已记，现状同样存在）"
+   ],
+   "measured": {
+    "125": {
+     "panel": [
+      72,
+      116,
+      864,
+      564
+     ],
+     "rightColumnCoveredPct": 0,
+     "toolbarCoveredPct": 0,
+     "topBarOverlap": 0,
+     "statusBarOverlap": 0,
+     "bodyFont": 16,
+     "cjkCharsPerLine": 50,
+     "chapterRowsHiddenWhole": 1,
+     "modalMask": false
+    },
+    "150": {
+     "panel": [
+      72,
+      116,
+      856,
+      564
+     ],
+     "rightColumnCoveredPct": 0,
+     "toolbarCoveredPct": 0,
+     "topBarOverlap": 0,
+     "statusBarOverlap": 0,
+     "bodyFont": 18,
+     "cjkCharsPerLine": 44,
+     "chapterRowsHiddenWhole": 2,
+     "modalMask": false
+    }
+   },
+   "mockups": [
+    "proposals/c/c1-A-01-1280-125-day-tutorial.png",
+    "proposals/c/c1-A-01-1280-150-day-tutorial.png"
+   ]
+  },
+  {
+   "id": "C2",
+   "name": "按模态处理（加遮罩，尺寸用 R9d4 §5 EXP 定值）",
+   "rule": "125/150 打开教程时加 #030C12B8 遮罩，面板 [80,40,1120,640] / [40,24,1200,672]",
+   "pros": [
+    "与原 TUT 设计稿的中心模态一致",
+    "覆盖右栏属于模态正常覆盖，与 EXP-g（§13.3）同一口径"
+   ],
+   "cons": [
+    "把非模态面板改成模态是行为变化（打开时不能操作地图），超出单纯排版；第八批对 g03-007 的处理方向是“不压右栏”",
+    "150% 仍压顶栏 32px、状态栏 8px（在遮罩下）"
+   ],
+   "measured": {
+    "125": {
+     "panel": [
+      80,
+      40,
+      1120,
+      640
+     ],
+     "rightColumnCoveredPct": 75.2,
+     "toolbarCoveredPct": 98.2,
+     "topBarOverlap": 16,
+     "statusBarOverlap": 0,
+     "bodyFont": 16,
+     "cjkCharsPerLine": 66,
+     "chapterRowsHiddenWhole": 0,
+     "modalMask": true
+    },
+    "150": {
+     "panel": [
+      40,
+      24,
+      1200,
+      672
+     ],
+     "rightColumnCoveredPct": 88.4,
+     "toolbarCoveredPct": 100,
+     "topBarOverlap": 32,
+     "statusBarOverlap": 8,
+     "bodyFont": 18,
+     "cjkCharsPerLine": 63,
+     "chapterRowsHiddenWhole": 1,
+     "modalMask": true
+    }
+   },
+   "mockups": [
+    "proposals/c/c2-A-01-1280-125-day-tutorial.png",
+    "proposals/c/c2-A-01-1280-150-day-tutorial.png"
+   ]
+  },
+  {
+   "id": "C3",
+   "name": "停靠右栏内",
+   "rule": "面板放进右栏 [右栏x+8,64,右栏w−16,616]，打开时替换右栏内容",
+   "pros": [
+    "地图完全可见"
+   ],
+   "cons": [
+    "正文一行只有 15–16 个汉字，章节说明折成 3–4 行，150% 首屏只放下 4 章",
+    "打开时右栏收入/路径被替换，失去对照",
+    "右栏宽是给卡片定的，不是给阅读长文定的"
+   ],
+   "measured": {
+    "125": {
+     "panel": [
+      952,
+      64,
+      320,
+      616
+     ],
+     "rightColumnCoveredPct": 92.8,
+     "toolbarCoveredPct": 0,
+     "topBarOverlap": 0,
+     "statusBarOverlap": 0,
+     "bodyFont": 16,
+     "cjkCharsPerLine": 16,
+     "chapterRowsHiddenWhole": 3,
+     "modalMask": false
+    },
+    "150": {
+     "panel": [
+      944,
+      64,
+      328,
+      616
+     ],
+     "rightColumnCoveredPct": 92.9,
+     "toolbarCoveredPct": 0,
+     "topBarOverlap": 0,
+     "statusBarOverlap": 0,
+     "bodyFont": 18,
+     "cjkCharsPerLine": 15,
+     "chapterRowsHiddenWhole": 4,
+     "modalMask": false
+    }
+   },
+   "mockups": [
+    "proposals/c/c3-A-01-1280-125-day-tutorial.png",
+    "proposals/c/c3-A-01-1280-150-day-tutorial.png"
+   ]
+  }
+ ],
+ "basis": [
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:15（顶栏 56、左导航 64、状态栏 32 于 y688、地图工具条 52）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:17-22（A-01/A-05 125/150 右栏与地图列 x/w）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:120（正文 16/24、18/28，不缩字）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d.md:32（不降低设置字号来塞内容）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:154（模态遮罩 #030C12B8）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:158-163（EXP 六组合定值）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d3.md:88（教程入口条：不能盖右栏）",
+  "research/2026-11-09-r9g14-claude-dev-batch8-wrap/report.md:50（B2b g03-007：浮窗两栏之间居中，放不下仍整窗居中）",
+  "research/2026-11-09-r9g14-claude-dev-batch8-wrap/report.md:188（§6-3）",
+  "research/2026-11-10-r9g14-claude-dev-batch9-exp04/report.md:85（§6 浮窗盒子坐标）"
+ ],
+ "recommendation": "C1",
+ "why": "可放区宽 864/856 足够放下不缩字的正文（44–50 字一行），这是唯一同时不压右栏、不压工具条、不改交互语义的做法，并沿用第八批已在 100%/1920 生效的规则口径。C2 若被采纳，需要 PM 先确认教程改为模态。",
+ "note": "示意在本体系 A-01 高缩放外壳（scene.html?page=MAIN）上叠一个示意教程面板；面板内容取自 _authoring/data.json 的 TUT-01–08 正文，标题“教程”，只为表达位置与可读宽度，不是教程页设计稿。C0 的矩形取自 D9 §6 的产品坐标（只画矩形，未描摹产品外观）。",
+ "mark": "位置与覆盖率为本批实测（Chromium 示意）；Godot 中折行与滚动量待产品实测"
+}

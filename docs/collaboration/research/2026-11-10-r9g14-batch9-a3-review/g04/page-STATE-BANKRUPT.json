@@ -1,0 +1,139 @@
+{
+  "page": "STATE-BANKRUPT",
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-BANKRUPT/mockup.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-BANKRUPT/mockup-1920-100-day.png"
+  ],
+  "before_read": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/STATE-BANKRUPT-1280x720-125-day.png"],
+  "page_note": "common_diff_all_rows（本人所见）：横幅标题‘本轮已结束’与正文‘设备与场地仍可查看；重开前请核对保留项。’（设计‘本轮已破产 / …开始新一轮前会说明清除与保留项。’），横幅按钮位置居中偏右；告警卡正文‘本轮已破产，经营停止，本轮救助已使用；设备与场地保持可查看。’（设计‘已使用本轮救助；全部收入为 0，无法支付最低维修费。’）；本轮状态为‘金币 980 / 收入 — /秒 / 发电设备状态 本轮已停止’（设计‘金币 0 / 收入 0/秒 / 发电机 寿命耗尽’）；地图无‘G1 · 寿命耗尽’标签、底图不同；工具条多出缩放百分比；‘布局…’未置灰；本轮状态卡、新一轮卡下方有多余留白。本页无滚动区被裁，右栏内容在首屏完整。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/STATE-BANKRUPT-1280x720-125-day.png",
+      "sha256_from_list": "ff9838fa3ca8472a39be56ec8850a8ae1c273b387fe89bdc4b825a5c22b613d6（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：common_diff_all_rows 全部（无同变体设计图，对照 mockup.png）。告警卡‘…本轮救助已使用；设 / 备与场地保持可查看。’、新一轮‘…成就与图 / 纸保留。’——汉字间断行，§12 允许。已读 before：目视与 before 无可辨差异。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无滚动区裁切，无半行"},
+        {"item": "断行 §12.2", "verdict": "resolved", "note": "无 §12 问题"},
+        {"item": "其他连带变化", "verdict": "resolved", "note": "目视与 before 无可辨差异"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/STATE-BANKRUPT-1280x720-150-day.png",
+      "sha256_from_list": "d81bff657de3037af9e77ae6b7b2dd2b90e0644d88b000ddd8ad140036736864（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：common_diff_all_rows 全部（无同变体设计图，对照 mockup.png）。按 §12 不计：告警卡‘…本轮救助已使 / 用；设备与场地保持可查看。’（第二行以‘用’开头，无行首标点；首行行尾约 1 字余量，<2 字）；新一轮‘…成就 / 与图纸保留。’。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无滚动区裁切，无半行"},
+        {"item": "断行 §12.2", "verdict": "resolved", "note": "无 §12 问题"},
+        {"item": "其他连带变化", "verdict": "resolved", "note": "未见文字消失、截断或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/STATE-BANKRUPT-1280x720-100-night.png",
+      "sha256_from_list": "b30c45c564863eaea8fbea62a5d3333c4e8b950831bec22f337eb0762fabc912（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：common_diff_all_rows 全部（无 night 设计图，按 mockup.png 结构对照）。断行‘设备与场 / 地保持可查看。’‘成就与图纸 / 保留。’，§12 允许。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无滚动区裁切，无半行"},
+        {"item": "断行 §12.2", "verdict": "resolved", "note": "无 §12 问题"},
+        {"item": "其他连带变化", "verdict": "resolved", "note": "未见文字消失、截断或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/STATE-BANKRUPT-1280x720-125-night.png",
+      "sha256_from_list": "5bfe9ac5fb34efb7638d7b7262fc6d78e10b3e88515e8f9bdfd04e404c25511d（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：common_diff_all_rows 全部（无 night 设计图）。断行同 1280@125 day（‘设 / 备’‘图 / 纸’），§12 允许。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无滚动区裁切，无半行"},
+        {"item": "断行 §12.2", "verdict": "resolved", "note": "无 §12 问题"},
+        {"item": "其他连带变化", "verdict": "resolved", "note": "未见文字消失、截断或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-100-day.png",
+      "sha256_from_list": "e7c5116e71cb73ebc06e115e5e6301c7a513ab092541851c8f46b43a3fed0e52（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：common_diff_all_rows 全部（对照 mockup-1920-100-day.png，同变体）。按 §12 不计：新一轮‘…成就与图 / 纸保留。’；告警卡‘…本轮救助已使用；设 / 备与场地保持可查看。’（汉字间断行，无行首标点）。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无滚动区裁切，无半行"},
+        {"item": "断行 §12.2", "verdict": "resolved", "note": "无 §12 问题"},
+        {"item": "其他连带变化", "verdict": "resolved", "note": "未见文字消失、截断或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-125-day.png",
+      "sha256_from_list": "c3cd570cc71d979580c28fcabd33c3d4e5359203887f4062479a953002ba57da（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：common_diff_all_rows 全部（无同变体设计图，对照 mockup-1920-100-day.png）。已不在（与上一轮一致）：告警卡拆分与行尾空白——现首行‘本轮已破产，经营停止，本轮救助已使用；’以‘；’结尾，第二行‘设备与场地保持可查看。’。新一轮‘…成就与 / 图纸保留。’与设计断点一致。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无滚动区裁切，无半行"},
+        {"item": "断行 §12.2", "verdict": "resolved", "note": "无行尾空白、无行首标点"},
+        {"item": "其他连带变化", "verdict": "resolved", "note": "未见文字消失、截断或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-150-day.png",
+      "sha256_from_list": "cb2cc43a13c7605950af19a657c0fe034ee65fe378f59112788e66a4103e3189（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：common_diff_all_rows 全部（无同变体设计图，对照 mockup-1920-100-day.png）。按 §12 不计：告警卡‘…本轮救助已使 / 用；设备与场地保持可查看。’（首行止于约 x 1857，距内边约 1.6 字，<2 字）；新一轮‘…成就 / 与图纸保留。’。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无滚动区裁切，无半行"},
+        {"item": "断行 §12.2", "verdict": "resolved", "note": "无 §12 问题"},
+        {"item": "其他连带变化", "verdict": "resolved", "note": "未见文字消失、截断或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/STATE-BANKRUPT-1920x1080-100-night.png",
+      "sha256_from_list": "7d20a4a14e2f9581ccd9a08588a8b12b40c57c9029a189b9f89bf41d4445e445（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：common_diff_all_rows 全部（无 night 设计图，按 mockup-1920-100-day.png 结构对照）。断行同 1920@100 day（‘设 / 备’‘图 / 纸’），§12 允许。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无滚动区裁切，无半行"},
+        {"item": "断行 §12.2", "verdict": "resolved", "note": "无 §12 问题"},
+        {"item": "其他连带变化", "verdict": "resolved", "note": "未见文字消失、截断或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

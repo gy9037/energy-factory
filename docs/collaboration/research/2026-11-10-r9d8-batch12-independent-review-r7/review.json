@@ -1,0 +1,45 @@
+{
+  "subject": "R9d8 batch-12 (R9d8-b12-20261110-v1)",
+  "reviewer": "independent static reviewer r7",
+  "method": "Read/Glob/Grep/Write only; no commands, no rendering, no hash recompute",
+  "status": "in-progress",
+  "png_reads": 0,
+  "inherited": {
+    "items": [
+      {"item": "1.EXP-m (body+2 Medium, expansion_dialog.gd:343-344)", "source": "r2"},
+      {"item": "1.EXP-k-color / R9d8-B12-R01", "source": "r2, strengthened r3/r4/r5 (deviation from coordinator prompt.txt:37)", "r7_update": "RESOLVED by user: decisions :145-150 section 15 (2026-11-10T19:52) confirms #ff8a7a and says R01 '视为用户已决'. Designer not ultra vires; item no longer a pending user decision."},
+      {"item": "1.diff-json (keyRectChanged {} on 6 pages; only status line size + reason colour)", "source": "r2"},
+      {"item": "1.byteIdentical 3 comparison pages (recorded sha match B11)", "source": "r2, spot-checked r3/r5"},
+      {"item": "1.V11 R04-R08", "source": "r2"},
+      {"item": "1.selftest 20/20 same names as B11, selftest.html hash identical; render.mjs residual diff not verified", "source": "r2"},
+      {"item": "1.images B12 EXP-04 1280@100/125/150 PASS-candidate; B11 1280@100 reference", "source": "r3"},
+      {"item": "1.images B12 EXP-04 1920@100/125/150 PASS-candidate", "source": "r4"},
+      {"item": "1.EXP-j weight 400 (measurements) ; B11 1920@100 reference; P9 1280@100 PASS-candidate", "source": "r5"}
+    ],
+    "r7_spot_check": {"claim": "expansion_dialog.gd:60 REASON_RED #ff8a7a, :344 body_fs + 2", "result": "match (Grep :60, :194 comment, :344)"},
+    "redo": "none",
+    "not_read": "P9 1920@100 product screenshot (r6 interrupted mid-read; not re-read per instruction)"
+  },
+  "fact_conflict": {
+    "id": "R9d8-B12-R02",
+    "text": "Task prompt says P9 (suite-r3r9g14b9) '未获用户批准'; decisions :145-149 section 15 records user approval of batch-9 SHA a500c270 at 2026-11-10T19:52 as baseline (no push/PR/merge, A3 still failing, gates unchanged). P9 should be treated as approved baseline current state. Does not change review verdicts.",
+    "mark": "verified (text)"
+  },
+  "items": {
+    "2a": {
+      "rules_checked": "R9d4.md:128 verified: 'LAY专用：正文13/16/18 ... 行框以上述24/26/28为准' -> 150% LAY body 18 / line box 28; 2x28=56 fits 64 with padding 4+4 (arithmetic holds, blank 0)",
+      "A1_shows_amount": "NO. proposal.json:37 firstEntryAmountVisible false; cons :24 states it honestly. A1 fixes 'only 1 line + 29px blank' but does NOT give first-screen amount; the user's D8 §6-1 issue text is '1280@150 首屏无金额' (decisions :143). So A1 answers a reframed problem; acceptable only if user agrees that right-column '采购与余额' (R9d4.md:102) satisfies 'see amount'.",
+      "mockup_a1": {"png": "proposals/a/a1-keep64-LAY-01-1280-150-day-U3.png", "verdict": "needs-decision", "reason": "clearly shows 2 whole lines of template text, no amount, 结束放置/详情 intact, right column 采购与余额 amounts visible. Image itself carries no '示意/非整页设计稿' label (only proposal.json:129 note). Mockup renders 16/26 (current design) not the proposed LAY 150% 18/28, so the A1 rule text and the picture differ; designer discloses in note :129."},
+      "current_state_check": {"png": "P9 matrix-shot/screens/1280x720-150-day-draft.png", "verdict": "matches proposal current.product", "reason": "list area under 差额/图纸 tabs shows only one line '差额表（当前预览，实际经营' (also truncated at right edge), ~30px empty below, no amount; right column '草稿最新预览·未应用' shows 当前余额/采购支出/…/应用后预计余额 amounts. Header already says '草稿预览·未应用·不扣款·经营继续', supporting designer's 'duplicate title sentence' point."},
+      "recommendation_opinion": "Agree A1 is closest to approved rules (keeps 64 fixed value R9d.md:28/R9d4.md:108) and is the minimal product change; but the user-facing choice must state plainly that under A1 the first-screen list still shows no amount (amount only in right column / 详情). If user's intent is 'amount in list on first screen', A2 is the correct choice (requires an approved-value exception). Fair pros/cons; no rule semantics altered.",
+      "issue": "R9d8-B12-R03",
+      "mark": "verified (json, rule line, visual); product cause of 32px row box = inference (designer marks it so)"
+    },
+    "2b": {
+      "mockup_E2": {"png": "proposals/b/b-E2-schematic.png", "verdict": "PASS-candidate (as schematic)", "reason": "three panels B0/B1/B2 side by side with red clip line; B0 shows orphan down-arrow under 输电 and card open to clip; B1 hides the arrow, card body ends just below first node row, open bottom; B2 hides whole card leaving 120px blank. Footer label '局部示意（1920@150 右栏宽 440、正文 20/28）；红线 = 滚动区真实裁剪边；不是整页设计稿' present. Placeholder text '示意文字行' makes it non-misleading."},
+      "B1_implementability": "Mostly assertable ('卡头矩形 ⊆ 可见区 或 整卡不可见'; arrow shows/hides with following row). Residual ambiguities product must resolve: (i) 卡头 height is not given numerically (border+top padding+title box per R9d4.md:51 'title y8/h28' -> implied 36px, should be stated); (ii) rule (4) open-bottom card body = background/border drawn to last visible unit's bottom — in Godot this means a custom-drawn StyleBox without bottom border, not the stock panel; viewing 'open bottom' while scrolling is not specified; (iii) rule wording '从首屏隐藏' covers first screen only — behaviour at other scroll offsets (top-edge clipping when scrolled) not stated; (iv) horizontal arrows inside a row vs vertical arrows between rows — (3) lumps both as 'belongs to following row', which for horizontal arrows within one row is ambiguous. Not blocking for a design decision, but PM should fix (i)-(iv) in the implementation spec.",
+      "issue": "R9d8-B12-R04",
+      "mark": "verified (json, visual); implementability = inference"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "group": "g06",
+  "scope": "BUILD-LOCKED 4、BUILD-PLACE 1、STATE-OFFLINE 4、T-07 5、SET-NIGHT 2、FLOW-CANCEL-REPAIR 8、FLOW-END 6、FLOW-REPAIR 4、FLOW-REPAIR-DISABLED 2，共 36 张（全部本人 Read，无 hash 相同行）",
+  "items": [
+    {"id": "X1", "verdict": "not-in-group", "reason": "本组无 EXP 页 / 扩建弹窗"},
+    {"id": "X2", "verdict": "not-in-group", "reason": "本组无扩建弹窗"},
+    {"id": "X3", "verdict": "not-in-group", "reason": "本组无扩建弹窗"},
+    {"id": "X4", "verdict": "not-in-group", "reason": "本组无扩建弹窗"},
+    {"id": "X5", "verdict": "not-in-group", "reason": "本组无扩建弹窗"},
+    {"id": "X6", "verdict": "not-in-group", "reason": "本组无扩建弹窗"},
+    {
+      "id": "R1",
+      "verdict": "resolved",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/FLOW-CANCEL-REPAIR-1280x720-150-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-CANCEL-REPAIR-1280x720-150-night.png"
+      ],
+      "before_read": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/FLOW-CANCEL-REPAIR-1280x720-150-day.png",
+      "reason": "day 与 night 右栏首屏“维修进度 0% · 剩 10 秒”（含进度条）均在 y≈580 整行完整可见，字形上下缘无裁切，下方紧接“取消维修…”按钮，上方“本设备已暂停”完整；对照第八批 day before 确认当时该行整行隐藏、留约 45 px 空白。night 的第八批状态以 prev 记录为据（未读 night before）"
+    },
+    {"id": "R2", "verdict": "not-in-group", "reason": "本组无 FIRSTRUN-tutorial"},
+    {"id": "B2b", "verdict": "not-in-group", "reason": "本组无 12SLOT-locate / 12SLOT-tutorial"},
+    {
+      "id": "整行规则",
+      "verdict": "resolved",
+      "paths": [
+        "FLOW-CANCEL-REPAIR 全部 8 张、FLOW-END 6 张、FLOW-REPAIR 4 张、FLOW-REPAIR-DISABLED 2 张（右栏详情 / 收入卡滚动区）；BUILD-LOCKED、BUILD-PLACE、STATE-OFFLINE、T-07、SET-NIGHT 无右栏滚动截断"
+      ],
+      "reason": "本组 36 张中未见任何只露上半或下半的文字行。第八批整行隐藏后形成的开口卡片（只露上边框 / 只露标题 / 第一排节点 + 孤立“↓”）全部保持原样，墨迹带规则没有使其以半行形式重新出现；唯一重新出现的完整行是 FLOW-CANCEL-REPAIR 1280@150 的维修进度行（预期，见 R1）。已读 3 张 before（FCR 1280@150 day、FCR 1280@100 day、FLOW-END 1280@125 day）及 BUILD-LOCKED 1280@100 night before：除 R1 行外目视无可辨差异"
+    }
+  ],
+  "prev_known": [
+    {"page": "BUILD-PLACE", "variant": "1920/125/day", "issue": "D1、D2、D3、D4、D5、D7（第八批复验组代号）", "status": "not-resolved", "note": "代号定义未读；本人独立列出的页面级差异均仍在"},
+    {"page": "BUILD-PLACE", "variant": "1920/125/day", "issue": "左列末卡“太阳能电站”第二行下缘被列表视口裁去少许", "status": "not-resolved"},
+    {"page": "BUILD-PLACE", "variant": "1920/125/day", "issue": "警告框下半空白（3 行文字、框高约 4.5 行）", "status": "not-resolved"},
+    {"page": "BUILD-PLACE", "variant": "1920/125/day", "issue": "警告框首行行尾空白约 1.5 字", "status": "not-counted", "note": "<2 字，不达 §12 第 4 条"},
+    {"page": "STATE-OFFLINE", "variant": "1920/150/night", "issue": "Q1–Q5（第七批复验组代号）", "status": "not-resolved", "note": "代号定义未读；本人所列页面级差异均在"},
+    {"page": "STATE-OFFLINE", "variant": "1920/150/night", "issue": "地图顶部窄深色带", "status": "not-resolved"},
+    {"page": "STATE-OFFLINE", "variant": "1920/150/night", "issue": "C2-R9g14B7-G08-05 状态栏提示文字竖向内距不足", "status": "not-resolved", "note": "1920/150/day 同类可见"},
+    {"page": "STATE-OFFLINE", "variant": "1920/150/night", "issue": "顶栏“0 研究点”有空格", "status": "not-resolved"},
+    {"page": "T-07", "variant": "1920/125/day、1920/150/day、1920/150/night", "issue": "D1、D2、D3、D5", "status": "not-resolved", "note": "代号定义未读；本人所列 P1–P4 均在"},
+    {"page": "T-07", "variant": "1920/125/day、1920/150/day、1920/150/night", "issue": "SEP-TAIL", "status": "resolved", "note": "第八批已消除，本批未回来；“当 / 前”汉字间断行按 §12 不计"},
+    {"page": "SET-NIGHT", "variant": "1920/125/night、1920/150/night", "issue": "s_codes_note ①②③④⑤⑦（第七批 S1–S5、S7）", "status": "not-resolved", "note": "代号定义未读；本人所列 P1–P5 均在"},
+    {"page": "SET-NIGHT", "variant": "1920/125/night、1920/150/night", "issue": "状态说明首行 4–6 字行尾空白", "status": "resolved", "note": "第八批已消除，本批未回来"},
+    {"page": "FLOW-CANCEL-REPAIR", "variant": "全部 8 张", "issue": "页面级 (1)(2)(3)(4)", "status": "not-resolved", "note": "代号定义未读；本人所列 P1–P4（含弹窗“G1”“120 H”，不在本批）均在"},
+    {"page": "FLOW-CANCEL-REPAIR", "variant": "1280/100/day、1280/100/night、1280/125/day、1280/125/night", "issue": "右栏首屏末尾只露下一张卡上边框", "status": "not-counted", "note": "仍在；minor，已列需设计决定（D8 §6 第 2 条），不计为本批未修"},
+    {"page": "FLOW-CANCEL-REPAIR", "variant": "1280/150/day、1280/150/night", "issue": "C2-R9g14B8-FCR-1280-150-PROGRESS-HIDDEN", "status": "resolved", "note": "维修进度行整行可见（R1）"},
+    {"page": "FLOW-CANCEL-REPAIR", "variant": "1920/150/day、1920/150/night", "issue": "供电路径卡只显示第一排与孤立“↓”，无下边框，下方约 50 px 空白", "status": "not-counted", "note": "仍在；minor，已列需设计决定（D8 §6 第 1、2 条）"},
+    {"page": "FLOW-END", "variant": "全部 6 张", "issue": "页面级 (1)(2)(3)", "status": "not-resolved", "note": "代号定义未读；本人所列 P1–P3 均在"},
+    {"page": "FLOW-END", "variant": "1280/125/day、1280/125/night", "issue": "STATUSBAR-THEME-MISSING-125-150", "status": "not-resolved"},
+    {"page": "FLOW-END", "variant": "1280/125/day", "issue": "经营概况卡“研究点”行下方卡内留白", "status": "not-resolved", "note": "无半行；与 before 相同"},
+    {"page": "FLOW-END", "variant": "1920/100/night", "issue": "缩放标签“适配视口 · 81%”（设计无）", "status": "not-resolved"},
+    {"page": "FLOW-REPAIR", "variant": "全部 4 张", "issue": "页面级 (c)(d)", "status": "not-resolved", "note": "代号定义未读；本人所列 P1–P3 均在"},
+    {"page": "FLOW-REPAIR", "variant": "全部 4 张", "issue": "供电路径卡只露标题 / 上边框（开口卡片）", "status": "not-counted", "note": "仍在；minor，已列需设计决定（D8 §6 第 2 条）"},
+    {"page": "FLOW-REPAIR", "variant": "1280/150/day、1280/150/night", "issue": "弹窗压到右栏左半；状态栏无“主题：…”段", "status": "not-resolved"},
+    {"page": "FLOW-REPAIR-DISABLED", "variant": "1280/100/day、1280/100/night", "issue": "(c)(d)", "status": "not-resolved", "note": "代号定义未读"},
+    {"page": "FLOW-REPAIR-DISABLED", "variant": "1280/100/day、1280/100/night", "issue": "供电路径卡只露标题、无底边、其下约 50 px 空白", "status": "not-counted", "note": "仍在；minor，已列需设计决定（D8 §6 第 1、2 条）"}
+  ],
+  "new_issues": [],
+  "new_issues_note": "本组 36 张未发现第九批引起的新差异（无新截断、溢出、遮挡、半行或断行问题）。无旧结论（batch7_review=null）的 9 张（BUILD-LOCKED 4、STATE-OFFLINE 3、T-07 2）已按设计图独立列出页面级差异，记入各 page-*.json，不作为本批新差异"
+}

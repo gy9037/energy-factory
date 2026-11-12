@@ -1,0 +1,958 @@
+{
+ "source": "research/2026-11-09-r9g14-claude-dev-batch8-wrap/screenshots.json",
+ "pages": [
+  {
+   "page": "H10",
+   "images": 12,
+   "batch8_items": [
+    "W1/W2 断行（§12.2 四条）",
+    "W3 文案恢复"
+   ],
+   "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H10",
+   "design_files": [
+    "mockup-1920-100-day.png",
+    "mockup.png"
+   ]
+  },
+  {
+   "page": "H13",
+   "images": 12,
+   "batch8_items": [
+    "W1/W2 断行（§12.2 四条）",
+    "W3 文案恢复"
+   ],
+   "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H13",
+   "design_files": [
+    "mockup-1920-100-day.png",
+    "mockup.png"
+   ]
+  },
+  {
+   "page": "LAY-01",
+   "images": 12,
+   "batch8_items": [
+    "W1/W2 断行（§12.2 四条）",
+    "B2 滚动区首屏整行"
+   ],
+   "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/LAY-01",
+   "design_files": [
+    "mockup-1920-100-day.png",
+    "mockup.png"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "page": "H10",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-100-day.png",
+   "sha256": "11291c261dd10e5f486570be19bd70dd32ecfe01d9c1cefed3ffc2dbc01d1c38",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-100-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "同变体设计图 mockup.png。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（副标题、底部 ? 提示、定位按钮文案）；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。文案与设计不同（A4 微调两处）。断行：“…×10%×剩余 / 寿命／寿命上限…”（词界）、“…出售储 / 能会丢弃…”（“储 / 能”拆词）。",
+     "new_issues": [
+      {
+       "severity": "minor",
+       "desc": "“出售储 / 能”拆词：第六批同类断点为“出 / 售储能”，本批“出售”加入保护后断点后移到“储 / 能”（推断，由本批文案/连接保护改动引起；1920@100 已对照 before 确认）。"
+      }
+     ]
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-r10-02",
+      "original_summary": "第 1 段公式在“建造价 / ×10%×剩余寿命…”处断开，行首“×”",
+      "status": "resolved",
+      "phenomenon": "第 1 行止于“…实际建造价×10%×剩余”，第 2 行以“寿命／寿命上限重新计算…”开头；无行首“×”，“建造价×10%×”在同一行。断点在“剩余|寿命”之间（词间）。"
+     },
+     {
+      "id": "C2-R9g14B6-r10-03",
+      "original_summary": "第 1 段“…不退。出 / 售储能会丢弃…”把“出售”拆开",
+      "status": "changed",
+      "phenomenon": "“出售”不再拆开，但同位置出现新拆词：第 2 行末“…升级费和维修费不退。出售储”、第 3 行首“能会丢弃成交时的实际库存。”，“储能”被拆开。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "H10",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-125-day.png",
+   "sha256": "83232e1ef1c6cddf4e29c728be607132a7db842afb42ac10c6d6cad9aa56cd1e",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-125-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（标题栏无副标题、弹窗加宽、底部 ? 提示、定位按钮文案）；仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。段落间几乎无段距。断行：“…成交时的实 / 际库存。”（第五批记为既有，与设计 1280 断点相同）、“…出售、升 / 级、土地…”（“升 / 级”拆词）。",
+     "new_issues": [
+      {
+       "severity": "minor",
+       "desc": "“升 / 级”拆词（第五批同变体记为“土 / 地”，本批“分别列出”文案微调使断点移动，推断由本批引起）；“实 / 际库存”既有（设计同断点）。"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "page": "H10",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-150-day.png",
+   "sha256": "6746bd7a55ef0569ebd89ac0f3d9313ed08113ce508ad8848c316f86c1b57833",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-150-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE（灰字行底边约 y=622，距底栏分隔线约 9px，未被遮挡）。已不在：C2-R9g14B5-H10-150-TAIL-GAP（首行“…×10%×剩余”贴右边，次行“寿命／…出售”到边、第三行“储能会丢弃…”）。“出 / 售储能”“出 / 售、升级”拆词（第五批记）已不在。",
+     "new_issues": []
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-r10-02",
+      "original_summary": "第 2 行以“×10%×剩余寿命…”开头，公式与“建造价”分开",
+      "status": "resolved",
+      "phenomenon": "第 1 行止于“…建造价×10%×剩余”，第 2 行“寿命／寿命上限…”；无行首“×”。"
+     },
+     {
+      "id": "C2-R9g14B6-r10-03",
+      "original_summary": "第 2 段“…购买、出 / 售、升级…”把“出售”拆开",
+      "status": "resolved",
+      "phenomenon": "第 2 段第 1 行止于“…维修、购买、”，第 2 行以“出售、升级、土地…”开头，“出售”完整。第 1 段“…出售 / 储能会丢弃…”断在词间，未见新拆词。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "H10",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H10-1280x720-100-night.png",
+   "sha256": "26b3128836e31ed614fb7c19cbe5aaa431f3157dd3aa06f14a7f9bc7534da3cb",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H10-1280x720-100-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图（night），以 mockup.png 为参照。与 1280@100 day 布局、断行相同（夜间地图，底栏“主题：夜晚 · 启动参数”）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE；“储 / 能”拆词。",
+     "new_issues": [
+      {
+       "severity": "minor",
+       "desc": "同 1280@100 day：“出售储 / 能”拆词（推断由本批引起）。"
+      }
+     ]
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-r10-02",
+      "original_summary": "同 1280@100 day：“×10%×”行首/公式拆开",
+      "status": "resolved",
+      "phenomenon": "排版与 day 相同：“建造价×10%×剩余 / 寿命…”，无行首“×”。"
+     },
+     {
+      "id": "C2-R9g14B6-r10-03",
+      "original_summary": "同 1280@100 day：“出 / 售储能”拆词",
+      "status": "changed",
+      "phenomenon": "同 day：“出售”完整，新拆词“出售储 / 能会丢弃…”。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "H10",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H10-1280x720-125-night.png",
+   "sha256": "83232e1ef1c6cddf4e29c728be607132a7db842afb42ac10c6d6cad9aa56cd1e",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H10-1280x720-125-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "与 1280@125 day 同 hash，照抄结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL。",
+     "new_issues": [
+      {
+       "severity": "minor",
+       "desc": "同 1280@125 day：“升 / 级”拆词（推断由本批引起）。"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "page": "H10",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H10-1280x720-150-night.png",
+   "sha256": "6746bd7a55ef0569ebd89ac0f3d9313ed08113ce508ad8848c316f86c1b57833",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H10-1280x720-150-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "与 1280@150 day 同 hash，照抄结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL。",
+     "new_issues": []
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-r10-02",
+      "original_summary": "同 1280@150 day（同 hash）",
+      "status": "resolved",
+      "phenomenon": "同 day（sha256 71731e7e…10ef 相同）。"
+     },
+     {
+      "id": "C2-R9g14B6-r10-03",
+      "original_summary": "同 1280@150 day（同 hash）",
+      "status": "resolved",
+      "phenomenon": "同 day（sha256 相同）。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "H10",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-100-day.png",
+   "sha256": "245970d8f446fd1b6a75ea30adc09850c5c496f76947b55d2fba5fe90c6bc957",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-100-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "同变体设计图 mockup-1920-100-day.png。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗约 441–1479，设计约 341–1579；副标题；底部 ? 提示；定位按钮文案）；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。弹窗较窄，断行与设计不同（设计两段各 2 行，产品 3/2 行）。对照第六批 before：before 第 2 行以“×10%×剩余寿命”开头（× 行首）、首行末“该台实际建造价”后留约 4 字空白、第 2 行末“出 / 售储能”拆；after 首行“…建造价×10%×剩余”到边、× 不在行首、“出售”完整，但第 2 行末“出售储 / 能会丢弃”拆。",
+     "new_issues": [
+      {
+       "severity": "minor",
+       "desc": "“出售储 / 能”拆词：before 为“出 / 售储能”，本批保护“出售”后断点后移到“储 / 能”（确认：对照 before，由本批改动引起的断点迁移）。"
+      }
+     ]
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-r10-02",
+      "original_summary": "“建造价 / ×10%×剩余寿命…”行首“×”",
+      "status": "resolved",
+      "phenomenon": "“…建造价×10%×剩余 / 寿命／寿命上限…”，无行首“×”。"
+     },
+     {
+      "id": "C2-R9g14B6-r10-03",
+      "original_summary": "“出 / 售储能”拆词",
+      "status": "changed",
+      "phenomenon": "“出售”完整；新拆词：第 2 行末“…不退。出售储”、第 3 行首“能会丢弃成交时的实际库存。”。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "H10",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-125-day.png",
+   "sha256": "48af2e1fa1301fe12e1621123f47f03680a5ec97f053589f0b0af732d1cea400",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-125-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗约 376–1544、副标题、底部 ? 提示、定位按钮文案）；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。“出售储 / 能”拆词。",
+     "new_issues": [
+      {
+       "severity": "minor",
+       "desc": "“出售储 / 能”拆词（推断由本批引起，同 1920@100）。"
+      }
+     ]
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-r10-02",
+      "original_summary": "同 1920@100",
+      "status": "resolved",
+      "phenomenon": "“…建造价×10%×剩余 / 寿命…”，无行首“×”。"
+     },
+     {
+      "id": "C2-R9g14B6-r10-03",
+      "original_summary": "同 1920@100",
+      "status": "changed",
+      "phenomenon": "新拆词“出售储 / 能会丢弃…”。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "H10",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-150-day.png",
+   "sha256": "15fe1d4128986eeff639bd7fe81d52a9cf3a3f518931562865aff12180279015",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-150-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗约 278–1641 等）；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。已不在：C2-R9g14B5-H10-150-TAIL-GAP（首行“…×10%×剩余”距右边约 1 字）。“出售储 / 能”拆词。",
+     "new_issues": [
+      {
+       "severity": "minor",
+       "desc": "“出售储 / 能”拆词（推断由本批引起）。"
+      }
+     ]
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-r10-02",
+      "original_summary": "同 1920@100",
+      "status": "resolved",
+      "phenomenon": "“…建造价×10%×剩余 / 寿命…”，无行首“×”。"
+     },
+     {
+      "id": "C2-R9g14B6-r10-03",
+      "original_summary": "同 1920@100",
+      "status": "changed",
+      "phenomenon": "新拆词“出售储 / 能会丢弃…”。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "H10",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H10-1920x1080-100-night.png",
+   "sha256": "1424781866f55619bc1dd117fd051dbe86b76a0794b191e7a92c46d94a328ba8",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H10-1920x1080-100-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图（night），以 mockup-1920-100-day.png 为参照。与 1920@100 day 布局、断行相同（夜间地图）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE；“储 / 能”拆词。",
+     "new_issues": [
+      {
+       "severity": "minor",
+       "desc": "“出售储 / 能”拆词（推断由本批引起）。"
+      }
+     ]
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-r10-02",
+      "original_summary": "同 1920@100 day",
+      "status": "resolved",
+      "phenomenon": "同 day：无行首“×”。"
+     },
+     {
+      "id": "C2-R9g14B6-r10-03",
+      "original_summary": "同 1920@100 day",
+      "status": "changed",
+      "phenomenon": "同 day：新拆词“出售储 / 能”。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "H10",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H10-1920x1080-125-night.png",
+   "sha256": "2542822156859e42e976ba202cdc86476d29597e948c550e08b9458dfe20bd4c",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H10-1920x1080-125-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "与 1920@125 day 布局、断行相同（夜间地图）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE；“储 / 能”拆词。",
+     "new_issues": [
+      {
+       "severity": "minor",
+       "desc": "“出售储 / 能”拆词（推断由本批引起）。"
+      }
+     ]
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-r10-02",
+      "original_summary": "同 1920@125 day",
+      "status": "resolved",
+      "phenomenon": "同 day：无行首“×”。"
+     },
+     {
+      "id": "C2-R9g14B6-r10-03",
+      "original_summary": "同 1920@125 day",
+      "status": "changed",
+      "phenomenon": "同 day：新拆词“出售储 / 能”。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "H10",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H10-1920x1080-150-night.png",
+   "sha256": "1eb1fd4f44b55827397719fd11c2d841c3be4f2e4fc03b386d10e45a95a6ed3b",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H10-1920x1080-150-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "与 1920@150 day 布局、断行相同（夜间地图）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE；已不在：C2-R9g14B5-H10-150-TAIL-GAP；“储 / 能”拆词。",
+     "new_issues": [
+      {
+       "severity": "minor",
+       "desc": "“出售储 / 能”拆词（推断由本批引起）。"
+      }
+     ]
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-r10-02",
+      "original_summary": "同 1920@150 day",
+      "status": "resolved",
+      "phenomenon": "同 day：无行首“×”。"
+     },
+     {
+      "id": "C2-R9g14B6-r10-03",
+      "original_summary": "同 1920@150 day",
+      "status": "changed",
+      "phenomenon": "同 day：新拆词“出售储 / 能”。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "H13",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H13-1280x720-100-day.png",
+   "sha256": "6e070cf34ea048c2d1b88f6d661d870cbee53e6fbf3d6c0838f450fac8b90639",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H13-1280x720-100-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "设计 mockup.png 同变体。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；底栏两个定位按钮 vs 设计“定位相关入口”（需设计决定）；“按 R 旋转”文案（需设计决定）。第三段“再用左键拖 / 动”拆词（设计 1280 该段断在“拖动；滚 / 轮”）。",
+     "new_issues": [
+      {
+       "issue": "拆词“拖 / 动”（第三段第 1→2 行）",
+       "severity": "minor",
+       "caused_by_batch7": "否（推断；第五批已记“拖 / 动”）"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "page": "H13",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H13-1280x720-125-day.png",
+   "sha256": "7b61cc90293d80a4d36c4d9f25567766f4001926af9b7cac2aa1ea5b87fc441a",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H13-1280x720-125-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE、C2-R9g14S-STATUSBAR-THEME-MISSING-125-150；底栏两个定位按钮（需设计决定）；段间距近 0（第五批已记）。未见拆词；第五批“Enter 确认，”行尾空白已不明显。",
+     "new_issues": []
+    }
+   }
+  },
+  {
+   "page": "H13",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H13-1280x720-150-day.png",
+   "sha256": "d1f3192f9970b2a763f76a09a33422d95bc4100a842a588e34d24a2292c26996",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H13-1280x720-150-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE、C2-R9g14S-STATUSBAR-THEME-MISSING-125-150；底栏两个定位按钮（需设计决定）；段间距近 0。“按 R 旋转，”行尾约 1.5 字空白（未达 2 字）。目录 H01–H14 完整，H13 选中可见，无滚动条。",
+     "new_issues": []
+    }
+   }
+  },
+  {
+   "page": "H13",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H13-1280x720-100-night.png",
+   "sha256": "5c68ca3743e1a7ad2f4007b7129476b77efc25a99745e2b62a6eddfa8bcd2324",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H13-1280x720-100-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "同 1280@100 day（夜间地图）；无同变体设计图（夜间）。仍在：同 day；“拖 / 动”拆词。",
+     "new_issues": [
+      {
+       "issue": "拆词“拖 / 动”",
+       "severity": "minor",
+       "caused_by_batch7": "否（推断）"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "page": "H13",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H13-1280x720-125-night.png",
+   "sha256": "7b61cc90293d80a4d36c4d9f25567766f4001926af9b7cac2aa1ea5b87fc441a",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H13-1280x720-125-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "与 1280@125 day 同 hash，照抄结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL。",
+     "new_issues": []
+    }
+   }
+  },
+  {
+   "page": "H13",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H13-1280x720-150-night.png",
+   "sha256": "d1f3192f9970b2a763f76a09a33422d95bc4100a842a588e34d24a2292c26996",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H13-1280x720-150-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "与 1280@150 day 同 hash，照抄结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL。",
+     "new_issues": []
+    }
+   }
+  },
+  {
+   "page": "H13",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H13-1920x1080-100-day.png",
+   "sha256": "3ebf685121195a15e4576b5951c3c42b8c5763dd09f02f6ca1ae31ebf69602a3",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H13-1920x1080-100-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "设计 mockup-1920-100-day.png 同变体。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗约 1040 宽 vs 设计约 1240 宽）；底栏两个定位按钮（需设计决定）；“按 R 旋转”（需设计决定）。“左键拖 / 动”拆词（设计 1920 断在“为中 / 心”，亦为字间断）。",
+     "new_issues": [
+      {
+       "issue": "拆词“拖 / 动”",
+       "severity": "minor",
+       "caused_by_batch7": "否（推断）"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "page": "H13",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H13-1920x1080-125-day.png",
+   "sha256": "5645d9afb48274554d142e01a045bfd4749352fc3999dafe7b678fb2d55dd0e1",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H13-1920x1080-125-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；底栏两个定位按钮（需设计决定）。“拖 / 动”拆词。",
+     "new_issues": [
+      {
+       "issue": "拆词“拖 / 动”",
+       "severity": "minor",
+       "caused_by_batch7": "否（推断）"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "page": "H13",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H13-1920x1080-150-day.png",
+   "sha256": "b4fa219f38b7c0fbee77ba4b457f1b38be64623ee70fb146341a4e8c3d3651a5",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H13-1920x1080-150-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；底栏两个定位按钮（需设计决定）。“拖 / 动”“减 / 弱”拆词（第五批已记“减 / 弱”）。",
+     "new_issues": [
+      {
+       "issue": "拆词“拖 / 动”“减 / 弱”",
+       "severity": "minor",
+       "caused_by_batch7": "否（推断）"
+      }
+     ]
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-G11-01",
+      "summary": "移动段拆词“Enter 确 / 认”",
+      "status": "resolved",
+      "observation": "已验证（目视）：移动段第 1 行末“…按 R 旋转，Enter”，第 2 行首“确认，Esc 或右键取消。”，“确认”整词，与第五批断点一致；第 1 行末贴近右界，无明显行尾空白。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "H13",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H13-1920x1080-100-night.png",
+   "sha256": "62f10cce39ad23f878db6b684810c7c8676e02b964ef0502bbd26713c28fe6e6",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H13-1920x1080-100-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "同 1920@100 day（夜间地图）；无同变体设计图（夜间）。仍在：同 day；“拖 / 动”。",
+     "new_issues": [
+      {
+       "issue": "拆词“拖 / 动”",
+       "severity": "minor",
+       "caused_by_batch7": "否（推断）"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "page": "H13",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H13-1920x1080-125-night.png",
+   "sha256": "877d5ab9d122b5cc8429734b41b732bdafe2f4d5aaf179a5783d4f24672a8af3",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H13-1920x1080-125-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "同 1920@125 day（夜间地图）。仍在：同 day；“拖 / 动”。",
+     "new_issues": [
+      {
+       "issue": "拆词“拖 / 动”",
+       "severity": "minor",
+       "caused_by_batch7": "否（推断）"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "page": "H13",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H13-1920x1080-150-night.png",
+   "sha256": "4cce945d4ce648d6bb307bbe668271c1c9bf4a8bb8da6c7eedc6f4bf8a90d89f",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H13-1920x1080-150-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "同 1920@150 day（夜间地图）。仍在：同 day；“拖 / 动”“减 / 弱”。",
+     "new_issues": [
+      {
+       "issue": "拆词“拖 / 动”“减 / 弱”",
+       "severity": "minor",
+       "caused_by_batch7": "否（推断）"
+      }
+     ]
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-G11-01",
+      "summary": "同 day，“Enter 确 / 认”拆词",
+      "status": "resolved",
+      "observation": "已验证（目视）：同 day，“…Enter / 确认，Esc…”。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "LAY-01",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/LAY-01-1280x720-100-day.png",
+   "sha256": "7817e4c9dfb4e7250cae6cb64e06c81bf3ff473f9043c166734cf3aef039c05b",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/LAY-01-1280x720-100-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "设计：mockup.png（同变体）。仍在：页面结构差异（见 page_level_diffs_observed）。差额表首屏：第 3 行“采购支出 0 金币 · 出售回收 0 金币”只露上半，下半被“详情/载入/删除”按钮行遮住；“实际经营继 / 续”拆词。已对照 before_path（第六批同位置）：两图几乎一致，仅标签框右侧略宽（约 +2px）；差额表半行在第六批已存在，本批未改善。",
+     "new_issues": [
+      "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）：差额表首屏末行被按钮行半遮。",
+      "C2-R9g14B7-LAY01-WORD-SPLIT（minor）：差额表标题“继 / 续”拆词。"
+     ]
+    }
+   }
+  },
+  {
+   "page": "LAY-01",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/LAY-01-1280x720-125-day.png",
+   "sha256": "d98c70c4f161e75ea24c3ad7c4c04ec9144e5040fd046648ed9e6542ae864a53",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/LAY-01-1280x720-125-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup.png 为参照。仍在：页面结构差异。差额表首屏显示两整行后即为按钮行，未见半行；“实际经营继 / 续”拆词。左栏建造列表第 4 张卡只露顶边（列表滚动区，非 B2 指定区域）。",
+     "new_issues": [
+      "C2-R9g14B7-LAY01-WORD-SPLIT（minor）：“继 / 续”。"
+     ]
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-G11-03",
+      "summary": "悬浮标签“风机底座 · 1×1”末字贴右缘、无右留白",
+      "status": "changed",
+      "observation": "目视（分辨率受限）：标签范围约 x 688→796（第六批约 688→794）；末字“1”约在 x≈786–790，其上叠有一个圆形勾选标记轮廓，末字与标记重叠，第六批同位置无此标记可见。原‘贴边’现象减弱，新现象为网格标记与末字叠压（推断）。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "LAY-01",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/LAY-01-1280x720-150-day.png",
+   "sha256": "eb7dd415df929f1e2c6423f212d7d78a4647bb3af9eeff73c4fff120cc64d0e1",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/LAY-01-1280x720-150-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup.png 为参照。仍在：页面结构差异。差额表“实际经营 / 继续；未应用）”两行完整，末行底部紧贴按钮行但未被遮。左栏第 3 张卡“太阳能电站”被“结束建造”区截去下半（建造列表滚动区，非 B2 指定区域）。悬浮标签字号未随缩放放大（相对 150% 界面显得很小，与其他文字层级不一致）。",
+     "new_issues": [
+      "C2-R9g14B7-LAY01-BUILD-LIST-HALF-CARD-1280-150（minor，非本批引起，推断）：建造列表首屏末张卡被截半。"
+     ]
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-G11-03",
+      "summary": "悬浮标签“风机底座 · 1×1”末字贴右缘",
+      "status": "changed",
+      "observation": "目视（分辨率受限）：第七批“1×1”末字后到标签右缘有数像素间隙（第六批末字紧贴右缘），但紧贴末字右侧出现圆形勾选标记轮廓（x≈797），第六批该处被标签盖住不可见。原贴边减轻，新现象为标记与标签末端相邻/叠压（推断）。"
+     },
+     {
+      "id": "C2-R9g14B6-G11-04",
+      "summary": "中栏标题提示为短文案“可规划 · 应用时核对条件”，信息变少",
+      "status": "not-resolved",
+      "observation": "已验证（目视）：第七批中栏标题仍为“风力发电机 ✓可规划 · 应用时核对条件”，与第六批 before 相同；1280@125 为长文案“✓可规划；应用时核对资金、科技与土地。”。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "LAY-01",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/LAY-01-1280x720-100-night.png",
+   "sha256": "f4021fa0ba126fabc49210c98f05fe0a9423009c11b9ad8791b6877489f22bbe",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/LAY-01-1280x720-100-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体（night）设计图，以 mockup.png 为参照。同 1280@100 day（夜间地图）：结构差异、差额表末行半遮、“继 / 续”。夜间下悬浮标签“1×1”末字后可见下层网格 ✓ 圆圈透出（标签底色半透明），末字区域显得拥挤。",
+     "new_issues": [
+      "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）",
+      "C2-R9g14B7-LAY01-WORD-SPLIT（minor）",
+      "C2-R9g14B7-LAY01-NIGHT-TAG-CHECK-SHOWTHROUGH（minor）：夜间标签末端透出下层 ✓ 圆圈。"
+     ]
+    }
+   }
+  },
+  {
+   "page": "LAY-01",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/LAY-01-1280x720-125-night.png",
+   "sha256": "4d7513a6840832e82bb36453697ccaf4b03ccebfb5d574487ed0201eff5986bf",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/LAY-01-1280x720-125-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup.png 为参照。同 1280@125 day（夜间地图）。标签“1×1”末字处透出下层 ✓ 圆圈。",
+     "new_issues": [
+      "C2-R9g14B7-LAY01-WORD-SPLIT（minor）",
+      "C2-R9g14B7-LAY01-NIGHT-TAG-CHECK-SHOWTHROUGH（minor）"
+     ]
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-G11-03",
+      "summary": "同 day，末字贴右缘",
+      "status": "changed",
+      "observation": "目视（分辨率受限）：同 1280@125 day，末字“1”处可见圆形标记轮廓与之叠压（推断）。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "LAY-01",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/LAY-01-1280x720-150-night.png",
+   "sha256": "735c18a31148e317153a9ee5c191738b3c2a020aaf37c431a2b3d7390d0965e0",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/LAY-01-1280x720-150-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup.png 为参照。同 1280@150 day（夜间地图）。标签“1×1”末字处透出下层 ✓ 圆圈。",
+     "new_issues": [
+      "C2-R9g14B7-LAY01-BUILD-LIST-HALF-CARD-1280-150（minor）",
+      "C2-R9g14B7-LAY01-NIGHT-TAG-CHECK-SHOWTHROUGH（minor）"
+     ]
+    },
+    "supplement": [
+     {
+      "id": "C2-R9g14B6-G11-03",
+      "summary": "同 day，末字贴右缘",
+      "status": "changed",
+      "observation": "目视（分辨率受限）：同 1280@150 day，末字后有小间隙，但紧邻处出现圆形标记轮廓（“1×1◌”）。"
+     },
+     {
+      "id": "C2-R9g14B6-G11-04",
+      "summary": "同 day，中栏标题为短文案",
+      "status": "not-resolved",
+      "observation": "已验证（目视）：仍为“✓可规划 · 应用时核对条件”。"
+     }
+    ]
+   }
+  },
+  {
+   "page": "LAY-01",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/LAY-01-1920x1080-100-day.png",
+   "sha256": "baf2a8fbeeeee30718c0b6cb629484b9cce346d36252b8ade5546e95ae050380",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-01-1920x1080-100-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "设计：mockup-1920-100-day.png（同变体）。仍在：页面结构差异（全屏覆盖、无三张数卡、右栏内容不同、设计右栏“检查并应用…”在侧栏内而产品在底部）。差额表：“退款按执行时寿命结算；当前预览，实际经营继”之后的“续”只露上缘，被按钮行遮住；“未 / 应用）”“继 / 续”拆词。",
+     "new_issues": [
+      "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）",
+      "C2-R9g14B7-LAY01-WORD-SPLIT（minor）：“未 / 应用”“继 / 续”。"
+     ]
+    }
+   }
+  },
+  {
+   "page": "LAY-01",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/LAY-01-1920x1080-125-day.png",
+   "sha256": "1a01eef756e53c61c01eda6c142cabd0093382fba03d4e7cb1937249ec96398e",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-01-1920x1080-125-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：页面结构差异。差额表末行“退款按执行时寿命结算；当前预览，实际经”下半被按钮行遮住；“未 / 应用）”拆词。",
+     "new_issues": [
+      "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）",
+      "C2-R9g14B7-LAY01-WORD-SPLIT（minor）：“未 / 应用”。"
+     ]
+    }
+   }
+  },
+  {
+   "page": "LAY-01",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/LAY-01-1920x1080-150-day.png",
+   "sha256": "0511e6a44e8a7af7c9e1bf2e66ff608b3f356af873e2be5e762e433fc156372c",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-01-1920x1080-150-day.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：页面结构差异。差额表末行“余额 992 金币 → 预计 992 金币”下缘被按钮行切去；右栏操作提示“方向键移 / 动格锚”拆词；悬浮标签字号未随 150% 放大。",
+     "new_issues": [
+      "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）",
+      "C2-R9g14B7-LAY01-WORD-SPLIT（minor）：右栏“移 / 动”。"
+     ]
+    }
+   }
+  },
+  {
+   "page": "LAY-01",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/LAY-01-1920x1080-100-night.png",
+   "sha256": "ef86110ccbb2ef69625aebacf9dd1e55a6e95ba8e771e1694b4857538717b1ec",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/LAY-01-1920x1080-100-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体（night）设计图，以 mockup-1920-100-day.png 为参照。同 1920@100 day（夜间地图）：结构差异、差额表末行“续”半遮、“未 / 应用”“继 / 续”。标签“1×1”末字处透出下层 ✓ 圆圈。",
+     "new_issues": [
+      "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）",
+      "C2-R9g14B7-LAY01-WORD-SPLIT（minor）",
+      "C2-R9g14B7-LAY01-NIGHT-TAG-CHECK-SHOWTHROUGH（minor）"
+     ]
+    }
+   }
+  },
+  {
+   "page": "LAY-01",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/LAY-01-1920x1080-125-night.png",
+   "sha256": "44dec894e1f2f74d6d347eb43dbbb5001e2411cfb1c353399cba9dfb9c6b71e2",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/LAY-01-1920x1080-125-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。同 1920@125 day（夜间地图）：差额表末行半遮、“未 / 应用”。标签末字处透出 ✓ 圆圈。",
+     "new_issues": [
+      "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）",
+      "C2-R9g14B7-LAY01-WORD-SPLIT（minor）",
+      "C2-R9g14B7-LAY01-NIGHT-TAG-CHECK-SHOWTHROUGH（minor）"
+     ]
+    }
+   }
+  },
+  {
+   "page": "LAY-01",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/LAY-01-1920x1080-150-night.png",
+   "sha256": "e120d16647d732c47e57e8fd8dcfdabaaeedcf693255113374ea679bfea10e82",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/LAY-01-1920x1080-150-night.png",
+   "batch7_review": {
+    "main": {
+     "result": "FAIL",
+     "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。同 1920@150 day（夜间地图）：差额表末行下缘被切、右栏“移 / 动”拆词。标签末字处透出 ✓ 圆圈。",
+     "new_issues": [
+      "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（major）",
+      "C2-R9g14B7-LAY01-WORD-SPLIT（minor）",
+      "C2-R9g14B7-LAY01-NIGHT-TAG-CHECK-SHOWTHROUGH（minor）"
+     ]
+    }
+   }
+  }
+ ]
+}

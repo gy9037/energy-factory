@@ -1,0 +1,1357 @@
+{
+  "checks": 225,
+  "elapsed_ms": 11759,
+  "failures": 0,
+  "results": [
+    {
+      "case": "T1b-00",
+      "detail": "",
+      "name": "absolute scratch",
+      "ok": true
+    },
+    {
+      "case": "T1b-00",
+      "detail": "",
+      "name": "bounded job",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-dialog-recovery",
+      "detail": "",
+      "name": "two layers: the recovery card on top",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-dialog-recovery",
+      "detail": "",
+      "name": "Esc 1: only the card closes, the dialog stays",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-dialog-recovery",
+      "detail": "",
+      "name": "Esc 1: focus back on the dialog control it covered",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-dialog-recovery",
+      "detail": "",
+      "name": "Esc 1: world / selection / map input / save unchanged",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-dialog-recovery",
+      "detail": "",
+      "name": "Esc 2: the dialog closes",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-dialog-recovery",
+      "detail": "",
+      "name": "Esc 2: focus back on the map",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-dialog-recovery",
+      "detail": "",
+      "name": "Esc 2: selection kept (no neighbour), world unchanged",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-history-recovery",
+      "detail": "",
+      "name": "the card opened over the history is drawn above it",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-history-recovery",
+      "detail": "",
+      "name": "Esc 1: only the card closes",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-history-recovery",
+      "detail": "",
+      "name": "Esc 1: focus back in the history",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-history-recovery",
+      "detail": "",
+      "name": "Esc 2: the history closes, focus on the map",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-history-recovery",
+      "detail": "",
+      "name": "history + card: world / selection unchanged",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-confirm-recovery",
+      "detail": "",
+      "name": "confirmation over a card: the confirmation is the top",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-confirm-recovery",
+      "detail": "",
+      "name": "Esc 1: only the confirmation closes (nothing confirmed)",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-confirm-recovery",
+      "detail": "",
+      "name": "Esc 1: focus on the card",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-confirm-recovery",
+      "detail": "",
+      "name": "Esc 2: the card closes, focus on the map",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-confirm-recovery",
+      "detail": "",
+      "name": "confirmation + card: world unchanged",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-layout-recovery",
+      "detail": "",
+      "name": "layout + card, Esc: only the card closes, the layout stays",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-layout-recovery",
+      "detail": "",
+      "name": "focus back on the layout draft map (unchanged target)",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-layout-recovery",
+      "detail": "",
+      "name": "layout + card: world unchanged",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-single",
+      "detail": "",
+      "name": "single dialog: open, one Esc closes it, focus on the map",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-single",
+      "detail": "",
+      "name": "single dialog: selection / world / map input unchanged",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-single",
+      "detail": "",
+      "name": "single history: open, one Esc closes it, focus on the map",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-single",
+      "detail": "",
+      "name": "single history: selection / world / map input unchanged",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-single",
+      "detail": "",
+      "name": "single confirm: open, one Esc closes it, focus on the map",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-single",
+      "detail": "",
+      "name": "single confirm: selection / world / map input unchanged",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-single",
+      "detail": "",
+      "name": "single recovery: open, one Esc closes it, focus on the map",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-single",
+      "detail": "",
+      "name": "single recovery: selection / world / map input unchanged",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-esc-index",
+      "detail": "",
+      "name": "recovery card drawn above the history and the tutorial panel",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-esc-index",
+      "detail": "",
+      "name": "confirmation over a card: the confirmation is the top layer and the last child",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-esc-index",
+      "detail": "",
+      "name": "confirmation index above recovery / history / tutorial / dialog / layout / information",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-esc-index",
+      "detail": "",
+      "name": "Esc closes the drawn top (the confirmation), the card stays",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-new",
+      "detail": "",
+      "name": "new save: ready, guided off, nothing completed, no recommendation (R2)",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-new",
+      "detail": "",
+      "name": "the entry card is shown on F01 with 开始引导 / 跳过",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-new",
+      "detail": "",
+      "name": "card inside the window, text not clipped",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-new",
+      "detail": "",
+      "name": "card buttons take no focus (map / modal keys stay theirs)",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-new",
+      "detail": "",
+      "name": "status-bar entry (R3 S1b: flat link 教程, was 教程…)",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-new",
+      "detail": "",
+      "name": "showing the card writes nothing: guided off in memory and on disk, no generation",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-new",
+      "detail": "",
+      "name": "开始引导: resume_step(TUT-01) saved once (memory = disk)",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-new",
+      "detail": "",
+      "name": "开始引导: isolation (world without seq / tutorial, observations, forecast key, cash)",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-new",
+      "detail": "",
+      "name": "开始引导: card closed, entry names the step, stated result, no toast",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-new",
+      "detail": "",
+      "name": "开始引导: the tutorial panel opens on TUT-01",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-new",
+      "detail": "",
+      "name": "new PID: the same choice, no card",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-skip",
+      "detail": "",
+      "name": "the card is the short effect-image style",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-skip",
+      "detail": "",
+      "name": "跳过: skip_all on a new save is NO_CHANGE: nothing saved, guided stays off",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-skip",
+      "detail": "",
+      "name": "跳过: card closed with a stated result (T1b-fix: 本次不再提示, not never again)",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-skip",
+      "detail": "",
+      "name": "跳过: stays closed this session",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-skip",
+      "detail": "",
+      "name": "跳过 is not persisted (no field for it): the next start offers the card again",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-natural",
+      "detail": "",
+      "name": "bootstrap built, nothing sold yet: card shown",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-natural",
+      "detail": "",
+      "name": "first real sale: TUT-01 completed by its truth, card closed, nothing else written",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-natural",
+      "detail": "",
+      "name": "saved: guided / resume / skipped as before (no history written by the card)",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-recovering",
+      "detail": "",
+      "name": "never shown while recovering",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-recovering",
+      "detail": "",
+      "name": "ready with the result card on top",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-recovering",
+      "detail": "",
+      "name": "a click on the card under the result card does nothing",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-recovering",
+      "detail": "",
+      "name": "after the result card: the card is there",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-modal",
+      "detail": "",
+      "name": "under dialog: a click on 开始引导 does nothing",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-modal",
+      "detail": "",
+      "name": "after dialog: card still offered, map not moved by it",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-modal",
+      "detail": "",
+      "name": "under recovery: a click on 开始引导 does nothing",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-modal",
+      "detail": "",
+      "name": "after recovery: card still offered, map not moved by it",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-modal",
+      "detail": "",
+      "name": "under confirm: a click on 开始引导 does nothing",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-modal",
+      "detail": "",
+      "name": "after confirm: card still offered, map not moved by it",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-modal",
+      "detail": "",
+      "name": "under layout: a click on 开始引导 does nothing",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-modal",
+      "detail": "",
+      "name": "after layout: card still offered, map not moved by it",
+      "ok": true
+    },
+    {
+      "case": "T1b-entry-modal",
+      "detail": "",
+      "name": "control: the same click without a modal starts the guide",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-entry-f01",
+      "detail": "",
+      "name": "new save on F01: card shown",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-entry-f01",
+      "detail": "",
+      "name": "another field (F02): no card",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-entry-f01",
+      "detail": "",
+      "name": "back on F01: shown again, nothing written",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-entry-legacy",
+      "detail": "",
+      "name": "legacy save: view legacy, nothing recorded, no card (an old save is not a new player)",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-entry-legacy",
+      "detail": "",
+      "name": "the panel says it is an old save",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-entry-legacy",
+      "detail": "",
+      "name": "showing nothing wrote nothing",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-entry-legacy",
+      "detail": "",
+      "name": "after a tick: v1 in memory (legacy false), the card still off this session",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-entry-legacy",
+      "detail": "",
+      "name": "still off after the save converts it",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-entry-legacy",
+      "detail": "",
+      "name": "recorded: a new PID on the converted save reads it as untouched v1 (card shown)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-view",
+      "detail": "",
+      "name": "fixture valid",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-view",
+      "detail": "",
+      "name": "open: visible, the top layer, focus on 关闭",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-view",
+      "detail": "",
+      "name": "the panel shows tutorial_view exactly",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-view",
+      "detail": "",
+      "name": "status shows 引导：开启",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-view",
+      "detail": "",
+      "name": "status shows 当前推荐：TUT-02 热与维护",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-view",
+      "detail": "",
+      "name": "status shows 已完成 1／8 · 已跳过 1 · 已阅读帮助 1／14",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-view",
+      "detail": "",
+      "name": "status shows 教程进度已保存",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-view",
+      "detail": "",
+      "name": "rows: completed / recommended (R4) / not done / skipped",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-view",
+      "detail": "",
+      "name": "gates = the contract action table, T1a reasons",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-view",
+      "detail": "",
+      "name": "entry names the recommendation, no card (guided)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-view",
+      "detail": "",
+      "name": "opening wrote nothing",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-not-wired",
+      "detail": "",
+      "name": "T2: no row or enabled 从这里开始 tooltip says not wired (TUT-01..08)",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-not-wired",
+      "detail": "",
+      "name": "said without opening the review",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-review",
+      "detail": "",
+      "name": "review TUT-01: its goal and help titles (H01 read, H02 not)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-review",
+      "detail": "",
+      "name": "help titles shown with their state",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-review",
+      "detail": "",
+      "name": "help rows: only the title and 阅读… (no direct 标记已阅读)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-review",
+      "detail": "",
+      "name": "阅读… opens the body; its 标记已阅读: H01 NO_CHANGE (read), H02 open",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-review",
+      "detail": "",
+      "name": "Esc closed only help (the review stays)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-review",
+      "detail": "",
+      "name": "review TUT-05 (not reached): no goal, no help",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-review",
+      "detail": "",
+      "name": "review TUT-04 (skipped, reached): its goal only (T2: no not-wired note)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-review",
+      "detail": "",
+      "name": "end review: closed, focus 关闭",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-review",
+      "detail": "",
+      "name": "review is read-only: world bytes / seq / choice unchanged",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-05) (a later step): button enabled",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-05) (a later step): view",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-05) (a later step): one save, memory = disk",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-05) (a later step): isolation (only seq / tutorial)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-05) (a later step): t / anchor / coins / RP / field_rev / devices / fields / qk / forecast_key / observations / cash",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-05) (a later step): result text (notice and panel)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-05) (a later step): no toast, nothing raised",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-05) (a later step): the panel shows the Session's view",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "disk = memory",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "row shows it current, its resume now NO_CHANGE",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_step(TUT-05) (the current one): button enabled",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_step(TUT-05) (the current one): view",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_step(TUT-05) (the current one): one save, memory = disk",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_step(TUT-05) (the current one): isolation (only seq / tutorial)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_step(TUT-05) (the current one): t / anchor / coins / RP / field_rev / devices / fields / qk / forecast_key / observations / cash",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_step(TUT-05) (the current one): result text (notice and panel)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_step(TUT-05) (the current one): no toast, nothing raised",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_step(TUT-05) (the current one): the panel shows the Session's view",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "阅读… of H02: the body is open over the panel",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "seen_help(H02) from the review (in the help body): button enabled",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "seen_help(H02) from the review (in the help body): view",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "seen_help(H02) from the review (in the help body): one save, memory = disk",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "seen_help(H02) from the review (in the help body): isolation (only seq / tutorial)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "seen_help(H02) from the review (in the help body): t / anchor / coins / RP / field_rev / devices / fields / qk / forecast_key / observations / cash",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "seen_help(H02) from the review (in the help body): result text (notice and panel)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "seen_help(H02) from the review (in the help body): no toast, nothing raised",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "seen_help(H02) from the review (in the help body): the panel shows the Session's view",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "Esc closes help; the panel shows H02 read",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_all: button enabled",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_all: view",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_all: one save, memory = disk",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_all: isolation (only seq / tutorial)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_all: t / anchor / coins / RP / field_rev / devices / fields / qk / forecast_key / observations / cash",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_all: result text (notice and panel)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_all: no toast, nothing raised",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "skip_all: the panel shows the Session's view",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "after skip_all: skip_all NO_CHANGE, no card (history kept)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "review after skip_all does not restart the guide",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-02) turns it on again (explicit): button enabled",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-02) turns it on again (explicit): view",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-02) turns it on again (explicit): one save, memory = disk",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-02) turns it on again (explicit): isolation (only seq / tutorial)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-02) turns it on again (explicit): t / anchor / coins / RP / field_rev / devices / fields / qk / forecast_key / observations / cash",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-02) turns it on again (explicit): result text (notice and panel)",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-02) turns it on again (explicit): no toast, nothing raised",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "resume_step(TUT-02) turns it on again (explicit): the panel shows the Session's view",
+      "ok": true
+    },
+    {
+      "case": "T1b-panel-actions",
+      "detail": "",
+      "name": "new PID: the same choice",
+      "ok": true
+    },
+    {
+      "case": "T1b-keys",
+      "detail": "",
+      "name": "Tab ×40 stays inside the panel",
+      "ok": true
+    },
+    {
+      "case": "T1b-keys",
+      "detail": "",
+      "name": "Tab reaches 关闭, review and step buttons",
+      "ok": true
+    },
+    {
+      "case": "T1b-keys",
+      "detail": "",
+      "name": "disabled 跳过全部引导 (guided off) is not in the ring",
+      "ok": true
+    },
+    {
+      "case": "T1b-keys",
+      "detail": "",
+      "name": "Shift+Tab stays inside",
+      "ok": true
+    },
+    {
+      "case": "T1b-keys",
+      "detail": "",
+      "name": "Shift+Tab stays inside",
+      "ok": true
+    },
+    {
+      "case": "T1b-keys",
+      "detail": "",
+      "name": "Shift+Tab stays inside",
+      "ok": true
+    },
+    {
+      "case": "T1b-keys",
+      "detail": "",
+      "name": "Shift+Tab stays inside",
+      "ok": true
+    },
+    {
+      "case": "T1b-keys",
+      "detail": "",
+      "name": "Shift+Tab stays inside",
+      "ok": true
+    },
+    {
+      "case": "T1b-keys",
+      "detail": "",
+      "name": "focus visible: owner shown inside the window",
+      "ok": true
+    },
+    {
+      "case": "T1b-keys",
+      "detail": "",
+      "name": "arrows / M / R inside the panel leave the map alone",
+      "ok": true
+    },
+    {
+      "case": "T1b-keys",
+      "detail": "",
+      "name": "Enter on 从这里开始 (TUT-03): submitted once and saved",
+      "ok": true
+    },
+    {
+      "case": "T1b-keys",
+      "detail": "",
+      "name": "the submit moved no map state (selection / input / cursor / zoom); the card collapsed",
+      "ok": true
+    },
+    {
+      "case": "T1b-keys",
+      "detail": "",
+      "name": "Esc closes, focus back on the map, map / world untouched",
+      "ok": true
+    },
+    {
+      "case": "T1b-keys",
+      "detail": "",
+      "name": "关闭 returns the focus to the source page entry",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-tutorial-recovery",
+      "detail": "",
+      "name": "a card over the panel: drawn above, the top layer",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-tutorial-recovery",
+      "detail": "",
+      "name": "Esc 1: only the card closes; focus back on the panel control",
+      "ok": true
+    },
+    {
+      "case": "T1b-esc-tutorial-recovery",
+      "detail": "",
+      "name": "Esc 2: the panel closes, focus on the map",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "the map Tab ring is unchanged (ft07ui / ft08): five nodes, the status-bar entry not in it",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "the entry tells the shortcut",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "T on the map: the panel opens on top, focus on 关闭",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "T: the selection / input / cursor / zoom / world unchanged",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "T inside the panel: nothing more (still open, focus kept)",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "Esc: closed, focus back on the map, map unchanged",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "T on a page entry opens the panel",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "Esc returns the focus to that page entry",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "ctrl+T: no panel",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "alt+T: no panel",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "meta+T: no panel",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "shift+T: no panel",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "T under the expansion dialog: no panel, the dialog stays the top",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "T while building: no panel, build mode kept",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-key-entry",
+      "detail": "",
+      "name": "after all: world unchanged, no save (building drops the selection by itself)",
+      "ok": true
+    },
+    {
+      "case": "T1b-queue",
+      "detail": "",
+      "name": "during a tick job: queued, not saved, card closed while it waits",
+      "ok": true
+    },
+    {
+      "case": "T1b-queue",
+      "detail": "",
+      "name": "queued notice in tutorial words",
+      "ok": true
+    },
+    {
+      "case": "T1b-queue",
+      "detail": "",
+      "name": "no resubmit while it waits",
+      "ok": true
+    },
+    {
+      "case": "T1b-queue",
+      "detail": "",
+      "name": "panel: actions blocked while it waits",
+      "ok": true
+    },
+    {
+      "case": "T1b-queue",
+      "detail": "",
+      "name": "after the job: run once, tutorial wording (P2-③)",
+      "ok": true
+    },
+    {
+      "case": "T1b-queue",
+      "detail": "",
+      "name": "saved once; actions free again",
+      "ok": true
+    },
+    {
+      "case": "T1b-queue",
+      "detail": "",
+      "name": "held from another caller",
+      "ok": true
+    },
+    {
+      "case": "T1b-queue",
+      "detail": "",
+      "name": "its result in tutorial words",
+      "ok": true
+    },
+    {
+      "case": "T1b-fault",
+      "detail": "",
+      "name": "failed save: stated as not saved, retry",
+      "ok": true
+    },
+    {
+      "case": "T1b-fault",
+      "detail": "",
+      "name": "HALTED, view pending, old choice shown",
+      "ok": true
+    },
+    {
+      "case": "T1b-fault",
+      "detail": "",
+      "name": "panel says pending",
+      "ok": true
+    },
+    {
+      "case": "T1b-fault",
+      "detail": "",
+      "name": "every action blocked with the HALTED reason",
+      "ok": true
+    },
+    {
+      "case": "T1b-fault",
+      "detail": "",
+      "name": "review still works while HALTED",
+      "ok": true
+    },
+    {
+      "case": "T1b-fault",
+      "detail": "",
+      "name": "no card while HALTED",
+      "ok": true
+    },
+    {
+      "case": "T1b-fault",
+      "detail": "",
+      "name": "10 failing retries: nothing switches",
+      "ok": true
+    },
+    {
+      "case": "T1b-fault",
+      "detail": "",
+      "name": "retry succeeds once: switched, saved, actions free",
+      "ok": true
+    },
+    {
+      "case": "T1b-words",
+      "detail": "",
+      "name": "NO_TRUSTED_WORLD in tutorial words (P2-④); others as before",
+      "ok": true
+    },
+    {
+      "case": "T1b-words",
+      "detail": "",
+      "name": "unavailable view: status in tutorial words",
+      "ok": true
+    },
+    {
+      "case": "T1b-words",
+      "detail": "",
+      "name": "unavailable view: every action and review disabled",
+      "ok": true
+    },
+    {
+      "case": "T1b-toast",
+      "detail": "",
+      "name": "unsaved memory: row 已完成（待保存）, storage unsaved, no toast, not in history",
+      "ok": true
+    },
+    {
+      "case": "T1b-toast",
+      "detail": "",
+      "name": "saved while the panel is open (T1b-fix): row 已完成, history has it, no toast behind the panel",
+      "ok": true
+    },
+    {
+      "case": "T1b-toast",
+      "detail": "",
+      "name": "panel closed: the K4f toast names TUT-01 once",
+      "ok": true
+    },
+    {
+      "case": "T1b-toast",
+      "detail": "",
+      "name": "a panel action: toast neither overwritten nor repeated; its result on the notice line",
+      "ok": true
+    },
+    {
+      "case": "T1b-toast",
+      "detail": "",
+      "name": "later saves: no repeat",
+      "ok": true
+    },
+    {
+      "case": "T1b-toast",
+      "detail": "",
+      "name": "history lists TUT-01 once, no toast replay",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-toast-history",
+      "detail": "",
+      "name": "saved while the history is open: no toast behind it",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-toast-history",
+      "detail": "",
+      "name": "history closed: the toast names TUT-01 once",
+      "ok": true
+    },
+    {
+      "case": "T1b-fix-toast-history",
+      "detail": "",
+      "name": "later saves: no repeat",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1280x720-100",
+      "detail": "",
+      "name": "t1b-1280x720-100: entry card inside the window, text not clipped, both buttons inside",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1280x720-100",
+      "detail": "",
+      "name": "fixture valid",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1280x720-100",
+      "detail": "",
+      "name": "t1b-1280x720-100-panel-review: panel box inside the window",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1280x720-100",
+      "detail": "",
+      "name": "t1b-1280x720-100-panel-review: no clipped panel text",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1280x720-100",
+      "detail": "",
+      "name": "t1b-1280x720-100-panel-review: 跳过全部引导 / 关闭 inside the window",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1280x720-100",
+      "detail": "",
+      "name": "t1b-1280x720-100-panel-review: the review is in view inside the panel",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1280x720-100",
+      "detail": "",
+      "name": "t1b-1280x720-100-panel-review: focus owner visible inside the window",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1280x720-150",
+      "detail": "",
+      "name": "t1b-1280x720-150: entry card inside the window, text not clipped, both buttons inside",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1280x720-150",
+      "detail": "",
+      "name": "fixture valid",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1280x720-150",
+      "detail": "",
+      "name": "t1b-1280x720-150-panel-review: panel box inside the window",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1280x720-150",
+      "detail": "",
+      "name": "t1b-1280x720-150-panel-review: no clipped panel text",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1280x720-150",
+      "detail": "",
+      "name": "t1b-1280x720-150-panel-review: 跳过全部引导 / 关闭 inside the window",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1280x720-150",
+      "detail": "",
+      "name": "t1b-1280x720-150-panel-review: the review is in view inside the panel",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1280x720-150",
+      "detail": "",
+      "name": "t1b-1280x720-150-panel-review: focus owner visible inside the window",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1920x1080-150",
+      "detail": "",
+      "name": "t1b-1920x1080-150: entry card inside the window, text not clipped, both buttons inside",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1920x1080-150",
+      "detail": "",
+      "name": "fixture valid",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1920x1080-150",
+      "detail": "",
+      "name": "t1b-1920x1080-150-panel-review: panel box inside the window",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1920x1080-150",
+      "detail": "",
+      "name": "t1b-1920x1080-150-panel-review: no clipped panel text",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1920x1080-150",
+      "detail": "",
+      "name": "t1b-1920x1080-150-panel-review: 跳过全部引导 / 关闭 inside the window",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1920x1080-150",
+      "detail": "",
+      "name": "t1b-1920x1080-150-panel-review: the review is in view inside the panel",
+      "ok": true
+    },
+    {
+      "case": "T1b-geom-t1b-1920x1080-150",
+      "detail": "",
+      "name": "t1b-1920x1080-150-panel-review: focus owner visible inside the window",
+      "ok": true
+    }
+  ]
+}

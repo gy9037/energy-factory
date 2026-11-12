@@ -1,0 +1,17 @@
+{
+  "page": "FLOW-ACTIVATE",
+  "design_refs_viewed": ["R/research/2026-10-30-ui-design-pack/pages-r3/FLOW-ACTIVATE/mockup-1920-100-day.png"],
+  "design_refs_not_viewed": ["pages-r3/FLOW-ACTIVATE/mockup.png（1280）：本页 5 张全为 1920，未读 1280 设计图"],
+  "path_prefix": "P = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14/jobs/",
+  "method": "5 张都无同变体设计图（设计只有 1920/100/day），1920/100/night 与设计同尺寸同缩放、主题不同。按第一次复验口径：本批合同（确认按钮金额改为图标+数值）符合，但仍有与缩放/主题无关的页面级旧差异，判 FAIL。",
+  "shared_page_level_diffs": "5 张都看到：(a) 本批：确认按钮为'确认启用 · [金币图标] 2,000'，文字深色，按钮内'前缀+图标+数额'整组水平居中、垂直居中，未见截断或偏出；正文金额'启用费 [图标] 2,000''建议另留约 [图标] 1,020'为图标形式，与按钮统一。设计基准按钮是不可用态'确认启用（不可用）'，无金额，按原 finding 口径不强套禁用态，只核金额表达。(b) 仍在（旧差异，与 V 记录相同）：背景是 REG 区域详情页而非设计的 F01 地图；标题多'· F02 河湾工厂'且非粗体（设计粗体）；正文改写为三行'启用费…；初始土地 64 格。/建议另留约 [图标] 1,020作为基础链及维护储备（提示，不增加资金门槛）/启用只获得初始土地…'，设计为'F02 河湾工厂 · 启用费 [图标] 2000。/需要研究 T2-00…/当前 [图标] 980，还差 [图标] 1020；科技未解锁。'；'1,020作为'之间无空格；千分位'2,000'与设计'2000'不同；正文与按钮间分隔线有左右内边距、不贯穿弹窗（设计贯穿）；'返回'按钮带白色焦点描边（设计无）；Esc 返回字号更小。(c) night 两套 UI 外框、弹窗、文字颜色与 day 目视相同，只有背景地形图变暗；背景 REG 页 MoneyLabel（启用资金/当前资金/卡片启用费）在 night 中图标为琥珀色、数值为与其它值同色的浅灰，与 day 一致，未见颜色异常。",
+  "rows": [
+    {"window": "1920x1080", "scale": 125, "theme": "day", "path": "P/r3s4-shot-1920-day/screens/FLOW-ACTIVATE-1920x1080-125-day.png", "sha256_from_list": "0a1cf08007420719ac34bf3bfe62be55cc02a5fec3566db810b90a75eb976e11", "sha256_note": "未由本人重算", "result": "FAIL", "diff": "仍在：(b) 全部旧差异。弹窗约 x573–1428、y423–680，背景右栏'当前资金'行被弹窗压住一半（背景，非弹窗内容）。", "batch_items_seen": "按钮'确认启用 · [图标] 2,000'符合金额表达合同；居中、文字颜色未见问题。背景 REG 启用资金/当前资金/卡片启用费为图标+右对齐。", "viewed": true},
+    {"window": "1920x1080", "scale": 150, "theme": "day", "path": "P/r3s4-shot-1920-day/screens/FLOW-ACTIVATE-1920x1080-150-day.png", "sha256_from_list": "c22a8c8078441151b3224f474174fd5c0033a11883e10e115b0abcdb24419555", "sha256_note": "未由本人重算", "result": "FAIL", "diff": "仍在：(b) 全部旧差异。弹窗约 x507–1504、y411–693。", "batch_items_seen": "按钮金额图标符合；居中未见问题。", "viewed": true},
+    {"window": "1920x1080", "scale": 100, "theme": "night", "path": "P/r3s4-shot-1920-night/screens/FLOW-ACTIVATE-1920x1080-100-night.png", "sha256_from_list": "48c75640a3e9e5bcc4609cc5a4318627e4ae7cb06d481d1a2eaf53605a61a014", "sha256_note": "未由本人重算", "result": "FAIL", "diff": "仍在：(b) 全部旧差异。弹窗约 x616–1376（宽约 760，设计约 848）、y430–670，与 V 记录的 1920/100/day 一致。背景'地形与建设空间'说明末尾句号单独落到下一行（同 C2-R9g14-REG-LOCKED-1920-ORPHAN-PERIOD，背景内容）。", "batch_items_seen": "按钮金额图标符合；night 下 MoneyLabel 颜色与 day 一致。", "viewed": true},
+    {"window": "1920x1080", "scale": 125, "theme": "night", "path": "P/r3s4-shot-1920-night/screens/FLOW-ACTIVATE-1920x1080-125-night.png", "sha256_from_list": "c9786c2c74d96ebc669b0b5f52de71f40d84fed5b104b1bb3c90ed0b0e6763f4", "sha256_note": "未由本人重算", "result": "FAIL", "diff": "仍在：(b) 全部旧差异。除背景地形变暗外与 1920/125/day 目视相同。", "batch_items_seen": "同 1920/125/day。", "viewed": true},
+    {"window": "1920x1080", "scale": 150, "theme": "night", "path": "P/r3s4-shot-1920-night/screens/FLOW-ACTIVATE-1920x1080-150-night.png", "sha256_from_list": "ae0747219c1a0ca4d75969003578b9f44a733fea1b75bc61a918c07c03e65e52", "sha256_note": "未由本人重算", "result": "FAIL", "diff": "仍在：(b) 全部旧差异。除背景地形变暗外与 1920/150/day 目视相同。", "batch_items_seen": "同 1920/150/day。", "viewed": true}
+  ],
+  "counts": {"PASS": 0, "FAIL": 5, "PARTIAL": 0, "not-viewed": 0},
+  "observation_button_icon": "按钮内金币图标明显小于正文图标，且为灰褐描边圆、在琥珀底上对比低，正文图标为琥珀实心。V 称 FLOW-REPAIR 设计按钮内图标同样小而偏灰；本人未读 FLOW-REPAIR 设计图，未独立核对，记为 C2-R9g14S-ACTIVATE-BTN-ICON-CONTRAST（需对照确认）。"
+}

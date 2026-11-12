@@ -1,0 +1,56 @@
+{
+  "page": "STATE-BANKRUPT",
+  "design_read": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-BANKRUPT/mockup-1920-100-day.png"],
+  "design_note": "1280@125 无同变体设计图（mockup.png 本人未读，结构对照用 mockup-1920-100-day.png 与 prev_review）；1920@100 night 无夜间设计图，按 1920-100-day 结构对照。",
+  "common_diff_vs_design": "仍在（与设计图对比，本人目视）：横幅文案“本轮已结束 / 设备与场地仍可查看；重开前请核对保留项。”≠设计“本轮已破产 / 设备与场地保持可查看；开始新一轮前会说明清除与保留项。”，横幅字号小于设计；顶栏金币 980 vs 设计 0；告警卡正文“本轮已破产，经营停止，本轮救助已使用；设备与场地保持可查看。”≠设计“已使用本轮救助；全部收入为 0，无法支付最低维修费。”；本轮状态“收入 — /秒”vs 设计“[金币] 0/秒”，“发电设备状态 本轮已停止”vs 设计“发电机 寿命耗尽”，状态卡行间无分隔线且卡底留空；地图无“G1 · 寿命耗尽”标签、底图不同（无河流/村庄）；工具条有“适配视口 · 79%”，设计无；状态栏“主题：白天 · 自动跟经营时间”vs 设计“演示布局”。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1280-day/screens/STATE-BANKRUPT-1280x720-125-day.png",
+      "sha256_from_list": "5a8f18b48c495520882b30009fa666fbff7486980d8c091c86dd91727191d83f（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：common_diff_vs_design 全部（无同变体设计图，按 1920-100-day 结构与 prev_review 对照）；1280@125 下横幅副行字号接近正文，但文案仍与设计不同；新一轮卡底部大片空白（卡高至约 y=628，正文止于 y=520）。已读 before：目视与 before 无可辨差异（hash 变化原因未能目视识别，推断为渲染细微像素差）。",
+      "batch10_items": {
+        "A1": "not-applicable", "B1": "not-applicable（右栏为固定卡片，无被裁卡；未见只露上边框）", "C1": "not-applicable", "D2": "not-applicable",
+        "whole_line": "resolved（未见半行文字；右栏无滚动截断）"
+      },
+      "wrap_issues": [],
+      "wrap_note": "告警卡“设/备”、新一轮“图/纸”为汉字间断行，§12 允许，不计。",
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-100-day.png",
+      "sha256_from_list": "b542a3e32f1aa7fbba4d4d78acd864c5838c7855ae15bbe1ac830abc49dede5d（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "对照 mockup-1920-100-day.png（同变体）：仍在 common_diff_vs_design 全部。与 prev_review 描述一致（未读 before），目视未见文字消失、截断或布局跳动。",
+      "batch10_items": {
+        "A1": "not-applicable", "B1": "not-applicable（未见只露上边框的卡）", "C1": "not-applicable", "D2": "not-applicable",
+        "whole_line": "resolved（未见半行）"
+      },
+      "wrap_issues": [],
+      "wrap_note": "“设/备”“图/纸”汉字间断行，§12 允许。",
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1920-night/screens/STATE-BANKRUPT-1920x1080-100-night.png",
+      "sha256_from_list": "4198f370eefe68c9e86396490ad724f1231b994c707268f54d4b6870ca685a2b（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无夜间设计图，按 mockup-1920-100-day.png 结构对照：仍在 common_diff_vs_design 全部（状态栏为“主题：夜晚 · 启动参数”）。与 prev_review 一致（未读 before）。",
+      "batch10_items": {
+        "A1": "not-applicable", "B1": "not-applicable", "C1": "not-applicable", "D2": "not-applicable",
+        "whole_line": "resolved（未见半行）"
+      },
+      "wrap_issues": [],
+      "wrap_note": "“设/备”“图/纸”汉字间断行，§12 允许。",
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "page": "12SLOT-locate",
+  "design": "无设计图（design_dir null），最高 PARTIAL",
+  "candidate_read": false,
+  "candidate_note": "未读 batch-12 C1 示意图（产品实测位置已足以按任务表 C1 规则判定；示意可放区与产品不同，不记差异）",
+  "before_read_list": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1280x720-125-day-locate.png"],
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-125-day-locate.png",
+      "sha256_from_list": "e4181c59606bc57b813bcd3030a6c9a73b42370fee493dc7765bf0b41b4f911d（未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。C1 改变已见：before（读过）浮窗约 x 158–1122、y 46–672，压住地图标题“F01 平原试…”右半、工具条、右栏左半（收入与供电/供电路径大部分只露右缘）及顶栏下沿；after 浮窗约 x 72–936、y 116–680，位于左导航（≈64）与右栏（≈944）之间、地图工具条下方、状态栏（≈688）上方，右栏三卡与按钮、工具条、地图标题“F01 平原试验站 / 已购 8×8 · 64 格…”、顶栏、状态栏全部完整露出。正文字号与 before 目测一致（约 18px），未缩字；浮窗非模态，无遮罩（背后右栏文字亮度与 before 同）。正文滚动视口首屏：首行“F05 海岸工业区：未启用；需 T4-00（未研究），启用费 24000 金币”整行完整（因盒子收窄定位按钮换成 4+2 两行，滚动位置随之不同，F03/F04 在视口上方），末行 TUT-08 行整行完整，无半行；TUT-08 下至“跳过全部引导/关闭”约 45px 空白（与 before 相当）。观察（既有）：1280@125 浮窗标题为纯文字“教程”，无 1280@150 的“— 教程”标题条（同第八/九批 1920@125 记录，minor 非本批）。数字/单位、T4-00、F05 未拆。",
+      "batch10_items": {
+        "A1": "not-applicable", "B1": "not-applicable（浮窗内无卡片被裁；右栏供电路径卡完整）", "C1": "resolved（在地图列内，不压右栏/工具条/顶栏/状态栏；字号不缩；首屏无半行；地图标题无残边；非模态）", "D2": "not-applicable", "whole_line": "resolved"
+      },
+      "wrap_issues": [], "new_issues": [], "before_read": true, "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-125-night-locate.png",
+      "sha256_from_list": "fe08fb6a5022331c52c02c5f7d6a3e18ec4fc6d54bf35e32ec4fd3b20e2aa359（未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。与 1280@125 day 逐项相同（夜色）：浮窗约 x 72–936、y 116–680，不压右栏/工具条/顶栏/状态栏/地图标题；首行 F05 完整、F06、定位按钮 4+2 两行、结束复看、TUT-01–08 完整，无半行；非模态。prev_review 为 null。未读 before（day 变体已读 before 对照，推断 night before 同为居中压右栏）。观察（既有 minor）：标题为纯文字“教程”。",
+      "batch10_items": {
+        "A1": "not-applicable", "B1": "not-applicable", "C1": "resolved", "D2": "not-applicable", "whole_line": "resolved"
+      },
+      "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-150-day-locate.png",
+      "sha256_from_list": "8b1f2d6263b5059584e177359fbe852a7d449f555bb205ae8181c671363dfebf（未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。已不在：浮窗整窗居中压右栏与顶栏（第九批 FAIL 主因）——after 浮窗约 x 72–928、y 116–680，右栏（≈936 起）三卡与按钮、顶栏、工具条、地图标题“F01 平原试验站”、状态栏完整露出。“— 教程”标题条完整，无残边。正文字号目测与第九批描述一致（TUT 行约 21px），未缩字；非模态无遮罩。正文视口首屏首行为“定位：区域页 · F05 / F06”按钮行（整行完整），F05 文字行与 F01–F04 定位按钮在视口上方（盒子收窄后的滚动位置，locate 状态）；末行 TUT-08 整行完整，无半行。仍在（minor，已列需设计决定/既有）：视口底（≈572）至底部按钮约 65px 空白。未读 before（prev_review 已有 before 描述）。",
+      "batch10_items": {
+        "A1": "not-applicable", "B1": "not-applicable", "C1": "resolved", "D2": "not-applicable", "whole_line": "resolved"
+      },
+      "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-150-night-locate.png",
+      "sha256_from_list": "7c2cc7c5c5c34f03f886bbf426f7924fb87a9fdd67d101368d9fc06beae289ca（未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。与 1280@150 day 逐项相同（夜色）。已不在：浮窗整窗居中压右栏与顶栏。浮窗约 x 72–928、y 116–680，在地图列内；首屏首行定位按钮 F05/F06 行完整，末行 TUT-08 完整，无半行；仍在（minor 既有）：TUT-08 下约 65px 空白。未读 before。",
+      "batch10_items": {
+        "A1": "not-applicable", "B1": "not-applicable", "C1": "resolved", "D2": "not-applicable", "whole_line": "resolved"
+      },
+      "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1920x1080-125-day-locate.png",
+      "sha256_from_list": "ff934fbafaeb0c69560dd56030dcf54b5927599367a8c4fb8e8178fb5dfd4dbe（未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。浮窗约 x 478–1441、y 228–852，与第九批复验描述（x 478–1441）一致，位置未变（C1 要求 1920 维持）；不压右栏（≈1522 起）。首行“F03 林间台地：…启用费 6000 金币”完整，F04–F06、定位按钮 5+1 两行、结束复看、TUT-01–08、底部按钮完整，无半行。仍在（minor 既有非本批）：浮窗标题为纯文字“教程”，无“— 教程”标题条。未读 before；目视无文字消失或布局跳动（hash 变化推断为地图/渲染小差异）。",
+      "batch10_items": {
+        "A1": "not-applicable", "B1": "not-applicable", "C1": "resolved（1920 位置与第九批相同）", "D2": "not-applicable", "whole_line": "resolved"
+      },
+      "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+    }
+  ]
+}

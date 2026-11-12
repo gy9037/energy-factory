@@ -1,0 +1,39 @@
+{
+ "group": "g27",
+ "page": "LAY-08",
+ "items": [
+  {"id": "X1", "verdict": "not-in-group", "reason": "本组无扩建弹窗"},
+  {"id": "X2", "verdict": "not-in-group", "reason": "本组无扩建弹窗"},
+  {"id": "X3", "verdict": "not-in-group", "reason": "本组无扩建弹窗"},
+  {"id": "X4", "verdict": "not-in-group", "reason": "本组无扩建弹窗"},
+  {"id": "X5", "verdict": "not-in-group", "reason": "本组无扩建弹窗"},
+  {"id": "X6", "verdict": "not-in-group", "reason": "本组无扩建弹窗"},
+  {"id": "R1", "verdict": "not-in-group", "reason": "本组无 FLOW-CANCEL-REPAIR"},
+  {"id": "R2", "verdict": "not-in-group", "reason": "本组无 FIRSTRUN-tutorial"},
+  {"id": "B2b", "verdict": "not-in-group", "reason": "本组无 12SLOT-locate/tutorial"},
+  {
+   "id": "整行规则",
+   "verdict": "resolved",
+   "paths": [
+    "…/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/LAY-08-1280x720-125-day.png",
+    "…/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/LAY-08-1280x720-150-day.png",
+    "…/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/LAY-08-1280x720-125-night.png",
+    "…/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/LAY-08-1280x720-150-night.png",
+    "…/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/LAY-08-1920x1080-125-day.png",
+    "…/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/LAY-08-1920x1080-150-day.png"
+   ],
+   "reason": "6 张的差额表与右栏草稿预览卡首屏末行均为整行，无半行；与第八批布局一致（1280@125 day、1280@150 day 已读 before 对照，目视无可辨差异）。墨迹带规则未让第八批隐藏的行重新出现（1280@150 差额表第 2 行、1920@150 余额行仍隐藏），也未出现半行。"
+  }
+ ],
+ "prev_known": [
+  {"variant": "1280x720@125 day/night", "issue": "页面级差异 ①–④", "status": "not-resolved"},
+  {"variant": "1280x720@150 day/night", "issue": "页面级差异 ①–④", "status": "not-resolved"},
+  {"variant": "1280x720@150 day/night", "issue": "差额表首屏只 1 行、下方约 1 行空白", "status": "not-counted", "note": "仍在；minor，已列需设计决定（差额表区域高度），不判本批未修"},
+  {"variant": "1280x720@150 day/night", "issue": "建造列表第 3 卡只露上部", "status": "not-counted", "note": "仍在；不在本批"},
+  {"variant": "1920x1080@125 day", "issue": "页面级差异 ①–④", "status": "not-resolved"},
+  {"variant": "1920x1080@125 day", "issue": "建造列表第 7 卡只露上边框；差额表后约 1 行空白", "status": "not-counted", "note": "仍在；已列需设计决定"},
+  {"variant": "1920x1080@150 day", "issue": "页面级差异 ①–⑤（模态右缘压右栏首字）", "status": "not-resolved"},
+  {"variant": "1920x1080@150 day", "issue": "差额表余额行整行隐藏、下方约 1 行空白", "status": "not-counted", "note": "仍在；minor，已列需设计决定"}
+ ],
+ "new_issues": []
+}

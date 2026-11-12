@@ -1,0 +1,100 @@
+{
+ "status": "review",
+ "finished_at": "2026-11-09T12:01:56+0800",
+ "executor": "Claude CLI claude-opus-5-5",
+ "session": "f82cfeb4-f73b-4521-8cb7-26f6436ce000",
+ "repo": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2",
+ "branch": "feature/ui-r9g14-batch6-font",
+ "base": "7beec04d9ac4f5015a390cca98b2065194e8ecdf",
+ "commits": [
+  "77731a3241725e941f51e8e0999e0ec1e5579acf",
+  "1f29095252489c7d20f4d188b8e8d8b55389b644",
+  "d14d6696bbfe50c4cd4c2c08391dbb6211f5f882",
+  "74df50d62698684740a24228083df0a1f861d6bb"
+ ],
+ "head": "74df50d62698684740a24228083df0a1f861d6bb",
+ "suite_head": "d14d6696bbfe50c4cd4c2c08391dbb6211f5f882",
+ "push_pr_merge": "none",
+ "suite": {
+  "name": "suite-r3r9g14b6-r2",
+  "final": true,
+  "checks": 72315,
+  "failures": 0,
+  "jobs": 28,
+  "final_integrity": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/final-integrity.json",
+  "final_integrity_sha256": "4c22dba3234f5ab23cdc00b0a42f95227f2d5f63807a36d7cdfc7fdd348919f0",
+  "source_unchanged": true,
+  "earlier_failed_attempt": {
+   "name": "suite-r3r9g14b6",
+   "final": false,
+   "reason": "import job error gate: project custom_font read before import (fixed in d14d6696)",
+   "final_integrity_sha256": "e34c10b89e125c9efc3246757d5e08754f9887df3d77fa27e02f00e2d59661c9"
+  }
+ },
+ "artifacts": {
+  "acceptance.json": {
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-09-r9g14-claude-dev-batch6-font/acceptance.json",
+   "sha256": "014a1cefc05cbcdac868bd3779e2233995d75d98edf65ab2481fd745641030a3"
+  },
+  "report.md": {
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-09-r9g14-claude-dev-batch6-font/report.md",
+   "sha256": "7c3dc763736a3a41b2572970b792064139ed99deaf8cb722e5cb29145863865c"
+  },
+  "screenshots.json": {
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-09-r9g14-claude-dev-batch6-font/screenshots.json",
+   "sha256": "41256c31acab56694f7e900121daa2d91a3fbea00459a58a5d92750fab278db2"
+  },
+  "perf.json": {
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-09-r9g14-claude-dev-batch6-font/perf.json",
+   "sha256": "fd96c0dbeeca3db270e232568bfa1c876c525be93216d28c3be92facb5cce7e8"
+  },
+  "perf-raw.json": {
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-09-r9g14-claude-dev-batch6-font/perf-raw.json",
+   "sha256": "3e876c6e4aef91a99ee9bacce2dcf87f641e564f78204ac3a1e96340b3d69182"
+  },
+  "perf-raw-final.json": {
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-09-r9g14-claude-dev-batch6-font/perf-raw-final.json",
+   "sha256": "cab034f4825616a9983a8855d50241c0dff5b5b22dd6d45d199687d6b50b179b"
+  },
+  "suite-stdout.log": {
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-09-r9g14-claude-dev-batch6-font/suite-stdout.log",
+   "sha256": "dcfa10d0ce2aeec2cb2054f2b7b1bc6a320bf5a09159aba194fa2556bd80b19f"
+  },
+  "suite-r2-stdout.log": {
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-09-r9g14-claude-dev-batch6-font/suite-r2-stdout.log",
+   "sha256": "5a8029b71da14895d6772a5e8914ad8fe66d1bdf1b2d2d0c44ef2054bc46932f"
+  },
+  "gui-window.txt": {
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-09-r9g14-claude-dev-batch6-font/gui-window.txt",
+   "sha256": "0181bf86f4a8354855a69ef8c4d098a01278a02012afddbe54349450629326d9"
+  }
+ },
+ "screenshots_rows": 1147,
+ "gui": {
+  "window1": [
+   "2026-11-09T11:02:31+0800",
+   "2026-11-09T11:11:45+0800"
+  ],
+  "window2": [
+   "2026-11-09T11:25:36+0800",
+   "2026-11-09T11:59:31+0800"
+  ],
+  "relay": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/tasks/GUI-RELAY-R9G6-A3-20261104.md"
+ },
+ "self_acceptance": false,
+ "visual_pass_claimed": false,
+ "needs_design": [
+  "full-width · / × width (only build-card line uses halt)",
+  "build-card · narrower than elsewhere",
+  "REG-LIST 1920@100 rows +3px (222->225)",
+  "line boxes +1-2px generally",
+  "H05 first-line tail 2.06-2.27 em",
+  "Medium vs Regular contrast at 13-15px"
+ ],
+ "not_done": [
+  "Windows real-machine rendering",
+  "actual export and package size",
+  "in-game third-party credits/licence entry",
+  "ft10_ui_s3 / ft08_d1 / ft08_pub_d runners"
+ ]
+}

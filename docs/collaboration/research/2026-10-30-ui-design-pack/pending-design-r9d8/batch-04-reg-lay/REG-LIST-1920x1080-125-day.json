@@ -1,0 +1,117 @@
+{
+  "version": "R9d8-contracts-20261105-v1",
+  "createdAt": "2026-11-05T07:30:34.596332+00:00",
+  "status": "review",
+  "kind": "existing-contract-coverage-inventory",
+  "a3Index": 128,
+  "page": "REG-LIST",
+  "window": [
+    1920,
+    1080
+  ],
+  "uiScale": 125,
+  "theme": "day",
+  "existingExactPNG": false,
+  "wholePageReferenceComplete": false,
+  "independentContractAcceptance": "pending",
+  "a3ResultUnchanged": "PARTIAL",
+  "auditSnapshotResult": "not-verified",
+  "a3Evidence": {
+    "path": "research/2026-10-30-ui-design-pack/acceptance-final-evidence/a3a/r9g6/main-192.json",
+    "sha256": "0c1564330f41c79968853cdcc2444f1d00b425ae4ef0379cdae84061e6ac5955",
+    "index": 128,
+    "actualImageSHA256": "c4b37b6960cfd13487f63646ca231ae67a7f9e2c7a13ad9be8c1401a825f0e0d",
+    "geometryUsedForDesign": false,
+    "imageViewed": false
+  },
+  "productRuntimeVerifiedByThisTask": false,
+  "userVisualApprovedTerrain": false,
+  "userVisualApprovedG1": false,
+  "sources": [
+    {
+      "source": "R9d3",
+      "path": "research/2026-10-30-ui-design-pack/r9-design-precheck-response.md",
+      "sha256": "99dfb0e64fd51edffdcb3e47af94f67a680671e4aef6f8e179bcecb5fef267c2",
+      "section": "§3 REG-LIST",
+      "line": 90
+    },
+    {
+      "source": "R9d4",
+      "path": "research/2026-10-30-ui-design-pack/r9-design-a3-response.md",
+      "sha256": "d9d72c51f7df7b91185d430b121e9836ac4dcec004002a9135cb5b20461c2fa9",
+      "section": "§4 caption/font tokens",
+      "line": 114
+    },
+    {
+      "source": "DECISION_1102",
+      "path": "decisions/2026-11-02-r9-f01-copy-and-1280-fields.md",
+      "sha256": "6c412cac28e2e3c6d9a915a2d9524414c4ad6d4948d3e5c0aeaea2b482bee475",
+      "section": "F01 caption",
+      "line": null
+    }
+  ],
+  "parents": [
+    {
+      "page": "REG-LIST",
+      "variant": "REG-LIST--1920-100-day",
+      "path": "research/2026-10-30-ui-design-pack/pages-r3/REG-LIST/mockup-1920-100-day.png",
+      "sha256": "b188a98aec752f76cec8d9adc9b80e7e9085f0a66ff2ec30e332e3d61b5f0031",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 100,
+      "theme": "day",
+      "role": "existing exact100day only; never same-condition reference for other variants",
+      "wholeTargetReference": false
+    }
+  ],
+  "componentRules": {
+    "captions": {
+      "F01": "开阔草甸 · 林丘环绕",
+      "F02": "河道水域 · 岩峡崖壁",
+      "F03": "岩峡崖壁 · 林地",
+      "F04": "岩峡崖壁",
+      "F05": "河道水域 · 岩峡崖壁",
+      "F06": "河道水域 · 岩峡崖壁"
+    },
+    "contentBoundary": "F01 caption user-approved; other captions map existing content terrain types under R9d3, not inferred from new art. No mask/content changes.",
+    "baseGeometry": {
+      "at100Only": true,
+      "left": 98,
+      "right": 1894,
+      "columns": 3,
+      "gap": 14,
+      "cardWidth": 589.3333333333334,
+      "rowY": [
+        222,
+        566
+      ],
+      "cardMinHeight": 330,
+      "pictureHeight": 260,
+      "copyMinHeight": 68,
+      "return": {
+        "right": 1894,
+        "y": null,
+        "height": null
+      }
+    },
+    "card": {
+      "radius": 10,
+      "border": 1,
+      "borderColor": "#35515C",
+      "fill": "#162831",
+      "buttonRight": 12,
+      "buttonWidth": 74,
+      "buttonHeight": 29,
+      "caption": "R9d4 gradient; exact theme art not day overlay"
+    },
+    "highScale": "Keep three columns and fixed return/header; natural row growth and body-only scroll, no font shrink; exact high-scale header/row heights not locked."
+  },
+  "uncovered": [
+    "10 missing same-condition full-page variants remain; six existing caption strings do not constitute precise high-scale layout",
+    "High-scale card/header/return exact row geometry and long-text fit require static design treatment; no product tracing",
+    "Night field-image selection/current terrain candidate pixels not established by100day parent; final art approval open"
+  ],
+  "acceptanceBoundary": "非设计者先审合同与继承适用性；统筹限定复核后供原A3使用。不得据本合同将PARTIAL/FAIL改PASS；布局、元素、样式、无裁切、中文语义、首屏动作六轴精确标准不变。"
+}

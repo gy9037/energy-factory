@@ -1,0 +1,77 @@
+{
+ "source": "research/2026-11-10-r9g14-claude-dev-batch9-exp04/screenshots.json（第九批 suite-r3r9g14b9）对 research/2026-11-09-r9g14-claude-dev-batch8-wrap/screenshots.json（第八批 suite-r3r9g14b8-r2）按位置 hash 不同",
+ "reassigned_from": "g14–g16 因 API 499 中断未完成的行",
+ "pages": [
+  {
+   "page": "LAY-04",
+   "images": 8,
+   "batch9_items": [
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/LAY-04",
+   "design_files": [
+    "mockup-1920-100-day.png",
+    "mockup.png"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "page": "LAY-04",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/LAY-04-1920x1080-125-night.png",
+   "sha256": "10392eccc0f3c323b7b9b6de5a9d4d576778c4bb451f79ec942632f266aed79d",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/LAY-04-1920x1080-125-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。与 1920@125 day 相同（夜间地图）。仍在：页面结构差异。已不在：末行“退款…实际经”下半被遮（现末行“余额 992 金币 → 预计 992 金币”整行）。“未/应用”按 §12 不计。",
+    "batch8_items": [
+     {
+      "item": "B2",
+      "verdict": "resolved",
+      "note": "同 1920@125 day"
+     },
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "无四类断行问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "LAY-04",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/LAY-04-1920x1080-150-night.png",
+   "sha256": "316006cb7c3c5bccb8bf452c76e0a2cddf33db244f321c8759234d3203297ae1",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/LAY-04-1920x1080-150-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。与 1920@150 day 相同（夜间地图）。仍在：页面结构差异。已不在：末行“余额 992 金币 → 预计 992 金币”下半被遮（C2-R9g14B6-R11-01；现末行“净支出 0 金币”整行）。Enter 不拆。",
+    "batch8_items": [
+     {
+      "item": "B2",
+      "verdict": "resolved",
+      "note": "同 1920@150 day"
+     },
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "无四类断行问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  }
+ ]
+}

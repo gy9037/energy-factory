@@ -1,0 +1,99 @@
+{
+  "page": "STATE-OFFLINE",
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-OFFLINE/mockup-1920-100-day.png"
+  ],
+  "page_level_diffs": {
+    "P1": "设计在地图右上角有“离线报告可查看”浮卡（标题 + “结果已计入存档，无需领取。首次指导保留在下方。” + “查看离线报告”按钮）；实现无此浮卡，改为状态栏中部的通知条“离线经营结果已保存：有效 30 秒，维修完成 0 次，热坏 0 台；可查看“离线结果””，状态栏右侧多“离线结果”入口",
+    "P2": "右栏首卡：设计为“售电收入 [金币] 待结算 / 首次经营结算后更新”；实现为“当前收入 [金币] 1.20/秒 · 累计收入 · 近60秒 0.00 · 已记录 0 秒 · 售电 24 电量/秒”三行",
+    "P3": "地图工具条多缩放标签（100% 为“适配视口 · 81%”，150% 为“75%”）",
+    "P4": "地图地貌为山地/森林版（设计为湖泊河流与村庄版，艺术差异）；顶栏研究点“0 研究点”同字号（设计数值加粗、单位小字）",
+    "P5": "状态栏“主题：白天 · 自动跟经营时间 / 夜晚 · 启动参数”（设计“主题：白天 · 演示布局”，fixture 身份差异，不单独计）"
+  },
+  "rows": [
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/STATE-OFFLINE-1920x1080-100-day.png",
+      "sha256_from_list": "1145ac19a45aba4ae63dd7e0215d48196d2e366d8e870fdfa98d56af0f07d70b（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "对照 mockup-1920-100-day.png（同变体）",
+        "页面级 P1–P4 在",
+        "右栏三卡完整，无半行；经营概况卡下方至按钮区为卡外空白（设计同样留空）",
+        "prev_review 无旧结论（batch7_review=null）"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏三卡全部完整显示，无滚动截断"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "状态栏通知单行，无四条断行问题；未见文字消失或截断（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/STATE-OFFLINE-1920x1080-150-day.png",
+      "sha256_from_list": "a99090dddfcabc94b29d4fb750b728f8bd86d8e1352f1ef0d8a21b2c58ea3543（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，按 mockup-1920-100-day.png 比",
+        "页面级 P1–P4 在",
+        "地图上缘与工具条之间有一条窄深色带（约 y 148–155）",
+        "状态栏通知条文字上下几乎贴提示框边线（竖向内距很小），与 prev 对 150 night 的记载同类",
+        "右栏三卡完整，无半行",
+        "prev_review 无旧结论（batch7_review=null）"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏三卡全部完整，无滚动截断"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；未见文字消失或截断（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/STATE-OFFLINE-1920x1080-100-night.png",
+      "sha256_from_list": "0f07c58b2147f282064794701928a810499dbee3b69361550b48462d1c62802d（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图（night），按 mockup-1920-100-day.png 比",
+        "页面级 P1–P5 在；与 1920/100/day 布局相同，地图为夜间暗色",
+        "右栏三卡完整，无半行",
+        "prev_review 无旧结论（batch7_review=null）"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏无滚动截断"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；未见文字消失或截断（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/STATE-OFFLINE-1920x1080-150-night.png",
+      "sha256_from_list": "cccb5a8ddb4397ba46abd3239afb31842420f82669ace17916be1b829f6a5daf（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，按 mockup-1920-100-day.png 比",
+        "仍在：Q1–Q5（第七批复验组代号，本人未读定义；本人所列页面级 P1–P5 均在，无一消失，按 prev 照记）",
+        "仍在：地图顶部窄深色带（约 y 148–155）",
+        "仍在：状态栏通知文字上下几乎贴提示框边线，竖向内距不足（C2-R9g14B7-G08-05）",
+        "仍在：顶栏“0 研究点”（有空格）",
+        "右栏三卡完整，无半行"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏无滚动截断"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；未见文字消失或截断（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

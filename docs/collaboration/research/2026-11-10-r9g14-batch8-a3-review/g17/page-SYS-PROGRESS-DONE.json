@@ -1,0 +1,21 @@
+{
+  "page": "SYS-PROGRESS-DONE",
+  "design_read": ["pages-r3/SYS-PROGRESS-DONE/mockup-1920-100-day.png"],
+  "design_note": "1920@150 night 无同变体设计图，对照 mockup-1920-100-day.png。",
+  "rows": [
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/SYS-PROGRESS-DONE-1920x1080-150-night.png",
+      "sha256_from_list": "4692a88d67db959b13bc9b96e1d8e21a5e010947ae5f3d9a1000a0cbce4102cf（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。设计为主界面上的“本地进度已保存”弹窗（本地成就 1/6、经营教程 1/8 卡；“首次售电与教程完成已记录。”；A01 已保存、A02–A06 未完成列表；H14 提示句；“查看通知历史”“知道了”按钮）。本图只显示主界面（地图、右栏收入与供电），无任何进度弹窗，页面主体内容整块缺失（blocker 级页面差异）；顶栏铃铛有未读橙点。已读第七批同位置图（before_path）：同样无弹窗，画面目视相同——非本批引起，属既有差异。batch7_review 为 null（第七批该位置无记录）。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "可见文字（右栏、底栏、地图角标）均单行，无四条断行问题；但设计要求的弹窗正文不在画面中，无法检查其断行。"}],
+      "wrap_issues": [],
+      "new_issues": [
+        {"id": "C2-R9g14B8-SYS-PROGRESS-DONE-1920-150-NIGHT-NO-DIALOG", "desc": "截图中没有“本地进度已保存”弹窗，只有主界面；设计页面主体缺失", "severity": "blocker", "caused_by_batch8": "否（确认：第七批同位置图同样无弹窗）；第七批该行无复验记录，此处补记。可能是截图时刻弹窗未打开或已关闭（推断，未验证）"}
+      ],
+      "before_read": "已读：suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/SYS-PROGRESS-DONE-1920x1080-150-night.png（判断是否回退）",
+      "viewed": "yes"
+    }
+  ]
+}

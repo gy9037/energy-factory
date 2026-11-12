@@ -1,0 +1,39 @@
+{
+  "page": "A-01",
+  "design": "设计图取自 todo.json 的 design_dir：research/2026-10-30-ui-design-pack/pages-r3/A-01/，同变体 mockup-1280-125-day.png、mockup-1280-125-night.png（各读一次）。注：A3 任务文件第 1 节前的“设计权威”行写 A-01 用 pages-r3-income；本组按 todo.json 指定目录判定，未另读 pages-r3-income，请统筹核定口径。",
+  "page_level_old_diffs": "batch5_page_json / batch4_page_json 均为 null，todo 未提供页面级旧差异口径；下列页面级差异为本人对照设计图所见。",
+  "batch7_items": "连带（无本页指定项）",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/A-01-1280x720-125-day.png",
+      "sha256_from_list": "6055d2b7f960d104dfb1e7374d716e7b694717b3443a2fed3b20bcd140054eef（取自 todo.json，未由本人重算）",
+      "design_compared": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/A-01/mockup-1280-125-day.png",
+      "result": "FAIL",
+      "diff": "对照同变体设计图，页面级差异（均非本批改动引起，推断既有）：① 收入卡结构不同——设计为“售电收入 ⓒ 待结算 / 首次经营结算后更新”两行，产品为“当前收入 ⓒ1.20/秒、累计收入 · 近60秒 ⓒ12.00、已记录 10 秒 · 售电 24 电量/秒”三行（运行状态不同可解释数值，但行结构/标签与设计不同）；② “已购 8×8 · 64 格 · 外围为永久地貌”在设计为地图左下浮签，产品放在地图标题下作副标题；③ 地图工具条多出“75%”缩放比例文字，且该文字顶对齐、高于按钮中线；④ 底栏缺“主题：白天 · 演示布局”段（设计有）；⑤ 顶栏字号与胶囊比设计大，“已保存”前多图标；⑥ 供电路径节点文字比设计大一级、箭头为小三角而非设计的长箭头；⑦ 经营概况卡下方大块留空，底部按钮比设计低约 20px；⑧ 设计中经营概况数值为明显加粗，产品目视为略粗/接近常规，层级弱于设计（C1 相关观察，不强判字重）。地貌美术差异属允许差异。无拆词、行首标点、裁切、溢出；无玩家可见 RP。",
+      "batch7_items": [
+        {"item": "连带（断行保护/WORD_SMART/整行规则/标签内距）", "status": "未见回退"},
+        {"item": "C1（参考观察，非本页指定）", "status": "经营概况数值目视未达设计稿的加粗程度；无法目视确认是否 Medium，不强判"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/A-01-1280x720-125-night.png",
+      "sha256_from_list": "a2768bde32b318bb0c07611248bb84415c39fb593299c64084ba7ba244c5ad29（取自 todo.json，未由本人重算）",
+      "design_compared": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/A-01/mockup-1280-125-night.png",
+      "result": "FAIL",
+      "diff": "与 day 行相同的页面级差异①–⑧；夜间设计底栏为“主题：手动夜晚 · 演示布局”，产品底栏缺主题段。夜间配色与设计同一设计语言。无拆词、裁切、溢出；无玩家可见 RP。",
+      "batch7_items": [
+        {"item": "连带", "status": "未见回退"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

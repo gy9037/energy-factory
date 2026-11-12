@@ -1,0 +1,286 @@
+{
+ "source": "research/2026-11-10-r9g14-claude-dev-batch9-exp04/screenshots.json（第九批 suite-r3r9g14b9）对 research/2026-11-09-r9g14-claude-dev-batch8-wrap/screenshots.json（第八批 suite-r3r9g14b8-r2）按位置 hash 不同",
+ "reassigned_from": "g07/g08 因 API 499 中断未完成的页面",
+ "pages": [
+  {
+   "page": "FLOW-RECOVERY",
+   "images": 6,
+   "batch9_items": [
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/FLOW-RECOVERY",
+   "design_files": [
+    "mockup-1920-100-day.png",
+    "mockup.png"
+   ]
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "images": 6,
+   "batch9_items": [
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/FLOW-UPGRADE",
+   "design_files": [
+    "mockup-1920-100-day.png",
+    "mockup.png"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "page": "FLOW-RECOVERY",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-RECOVERY-1280x720-150-night.png",
+   "sha256": "9e7a50b3f40899432de71fe1c46a2eeb3129b213714c77dd26ed30e0c2575f99",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/FLOW-RECOVERY-1280x720-150-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。弹窗结构与设计不一致：设计标题“离线结果 · 已计入存档”+ 两行说明 + 2×3 指标卡（有效时长/截断时长/金币变化/研究点 变化/维修 / 救助/热损坏），产品为“离线经营结果（已计入存档）”标题 + 5 行纯文字清单，无指标卡；设计弹窗正文无“以上结果已经结算并保存…”句。底栏状态行为产品通知条而非设计操作提示。batch7_review 为 null（第七批该位置无记录）。",
+    "batch8_items": [
+     {
+      "item": "W1/W2 断行",
+      "verdict": "resolved",
+      "note": "弹窗 5 行文字、底栏通知均各占一行，无行首禁则标点、无数字/单位分离、无拉丁/数字串拆开、无非段末行行尾空白。右栏被弹窗覆盖，可见部分无断行问题。"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-RECOVERY",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-RECOVERY-1920x1080-100-day.png",
+   "sha256": "02c17e880659885d83aa45d88aa63ed27fbf5dd9ea693f03fbd75fbd418b023c",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/FLOW-RECOVERY-1920x1080-100-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "同变体设计图。弹窗：标题文案（“离线经营结果（已计入存档）”vs 设计“离线结果 · 已计入存档”）、缺 2×3 指标卡改为纯文字清单、弹窗尺寸与位置不同（产品约 580–1340×393–686，设计 535–1385×278–800）；右栏收入卡为“当前收入/累计收入/已记录…”三行，设计为“售电收入 · 待结算 / 首次经营结算后更新”；顶栏数值字重层级与设计不同；地图视口左上多“适配视口 · 81%”；底栏为通知条而非设计操作提示。batch7_review 为 null。",
+    "batch8_items": [
+     {
+      "item": "W1/W2 断行",
+      "verdict": "resolved",
+      "note": "弹窗正文、右栏、底栏均单行，无四条断行问题。"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-RECOVERY",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-RECOVERY-1920x1080-125-day.png",
+   "sha256": "66573dc91c790a9dab0e43482acd0ddea8e73da5d14ac119f11c9ab9ce44e554",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/FLOW-RECOVERY-1920x1080-125-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "FLOW-RECOVERY",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/FLOW-RECOVERY-1920x1080-100-night.png",
+   "sha256": "224a12fcc9feceae45a3ee795eb4df98990fb3dbfc0c62e7773d9cece7387f36",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/FLOW-RECOVERY-1920x1080-100-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": {
+     "main": {
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。仍在：弹窗内容结构（文本列表代替 3×2 统计卡）、标题文案、尺寸、底栏长提示条与“离线结果”入口、底层收入卡状态。与第六批同位置图目视无差别。",
+      "new_issues": []
+     }
+    }
+   }
+  },
+  {
+   "page": "FLOW-RECOVERY",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/FLOW-RECOVERY-1920x1080-125-night.png",
+   "sha256": "070a97b931afb60b1f4bf35706205c07f0c24f13cd059224b98666fd7ccba9e6",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/FLOW-RECOVERY-1920x1080-125-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。仍在：弹窗标题/纯文字清单/缺指标卡等同 1920@100 各项；仍在：地图视口上下深色空带（约 y133–150、y1012–1030）。",
+    "batch8_items": [
+     {
+      "item": "W1/W2 断行",
+      "verdict": "resolved",
+      "note": "弹窗正文 5 行、右栏、底栏均单行，无四条断行问题。"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-RECOVERY",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/FLOW-RECOVERY-1920x1080-150-night.png",
+   "sha256": "aa2d65ba669c20e8a667b35938c7e4d0aa9e6d70a39810ec3c99d39acadc45ce",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/FLOW-RECOVERY-1920x1080-150-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-125-night.png",
+   "sha256": "bb91f04ce45ff2c8479ec539d3fdc0c6a271c5dfd680b76a02813872cf9db17e",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-125-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图。同 1280@125 day，地图变暗。仍在：D1–D4（P1–P4；STATUSBAR-THEME-MISSING-125-150）。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "无四类断行问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-150-night.png",
+   "sha256": "a808528568b5e30f149914b759d76997747759dc57177d8c1cd5ade414406f6e",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-150-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图。弹窗约 140–1138，正文 4 行单行完整，最长行右侧余约 70 px。仍在：D1–D4（P1–P4；STATUSBAR-THEME-MISSING-125-150）；仍在：背景标签被弹窗遮挡。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "无四类断行问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-100-day.png",
+   "sha256": "e62963127c25e8706864ac00df33ac568d3282926a9dce9931252137d24cf80a",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-100-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "对照 mockup-1920-100-day.png：仍在：P1–P5（D1–D3：正文 4 行文案不同、右栏为设备详情、底部按钮不同、地图标签）。标签“风机底座 · 1×1”完整，末字与右框有内距。对照第七批同位置旧图：目视无可见变化。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "无四类断行问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-125-day.png",
+   "sha256": "4f46933d24fed147721ac123f8f8df079749a94b4966cdc8cedc7cac986ab238",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-125-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图（以 mockup-1920-100-day.png 为参照）。仍在：P1–P4（D1–D3）。正文 4 行单行完整。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "无四类断行问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-150-day.png",
+   "sha256": "cfb5bea14671beb9d10cad8f5b2a3c18738536550c6f4c3a77e3bff25d04774d",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-150-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图。仍在：P1–P4（D1–D3）。标签“风机底座 · 1×1”与弹窗左缘相邻但未被遮挡。正文 4 行单行完整。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "无四类断行问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/FLOW-UPGRADE-1920x1080-100-night.png",
+   "sha256": "5061f53efa793508cab3a03242a2bf92a7be2d85bc992bcd0dcc298d43999477",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/FLOW-UPGRADE-1920x1080-100-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图。同 1920@100 day，地图变暗、底栏“主题：夜晚 · 启动参数”。仍在：P1–P5。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "无四类断行问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  }
+ ]
+}

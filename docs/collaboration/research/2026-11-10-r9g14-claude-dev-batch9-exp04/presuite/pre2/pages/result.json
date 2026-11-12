@@ -1,0 +1,332 @@
+{
+ "runner": "tests/formal/ft07_ui_runner.gd",
+ "checks": 52,
+ "failures": 0,
+ "elapsed_ms": 3525,
+ "engine": "4.7.2-stable (official)",
+ "input": "synthetic InputEvent via SubViewport.push_input; injected clock for the 350 ms hold; pinned session clocks (not real mouse, R-18)",
+ "metrics": {
+  "natural_f02_ticks": 1287
+ },
+ "results": [
+  {
+   "id": "FT08 Stage B pages",
+   "name": "layout preset save written (ft08-pages)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "four-page shell opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "six actual region cards",
+   "ok": true,
+   "detail": "got=6 want=6"
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "all 16 nodes retained",
+   "ok": true,
+   "detail": "got=16 want=16"
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "stable field key",
+   "ok": true,
+   "detail": "got=page/region/F02 want=page/region/F02"
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "navigation not a command",
+   "ok": true,
+   "detail": "got={ \"achievements\": { \"earned\": [], \"v\": 1 }, \"bankrupt\": 0, \"catalog_sha256\": \"7245c4103f372e83cc11cd8e302e5779a760ea0842acaf3ccec8a9d836716580\", \"catchup\": <null>, \"coins_uC\": \"980000000\", \"content\": \"formal-f1-content-1.0.1\", \"devices\": [{ \"id\": 1, \"kind\": \"G1\", \"field\": \"F01\", \"x\": 2, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 360, \"gen_on\": true, \"heat_mH\": 0, \"life_ms\": 600000, \"status\": \"ok\", \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 2, \"kind\": \"C1\", \"field\": \"F01\", \"x\": 3, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 50, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 3, \"kind\": \"N1\", \"field\": \"F01\", \"x\": 4, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 120, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 4, \"kind\": \"N2\", \"field\": \"F01\", \"x\": 6, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 80, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 5, \"kind\": \"N3\", \"field\": \"F01\", \"x\": 7, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 120, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 6, \"kind\": \"N4\", \"field\": \"F01\", \"x\": 4, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 80, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 7, \"kind\": \"U1\", \"field\": \"F01\", \"x\": 6, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 70, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 8, \"kind\": \"R1\", \"field\": \"F01\", \"x\": 7, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 140, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }], \"fields\": [{ \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": true, \"expansions_bought\": [], \"field_rev\": 8, \"id\": \"F01\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F02\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F03\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F04\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F05\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F06\", \"paused\": false, \"priority\": \"sale\" }], \"first_aid_used\": 0, \"format\": \"energy-factory-formal-f1\", \"last_report\": <null>, \"layout_txn_log\": [], \"next_device_id\": 9, \"next_job\": 1, \"researched\": [\"T1-00\"], \"round_index\": 1, \"rp_uRP\": \"0\", \"rules\": \"formal-f1-rules-1\", \"schema\": 1, \"seq\": 1, \"t\": 0, \"tutorial\": { \"completed\": [], \"facts\": { \"auto_enabled\": false, \"blueprint_fields\": 0, \"charge_seen\": false, \"discharge_seen\": false, \"expanded_used\": false, \"land_marks\": [], \"layout_flow\": [{ \"apply_ref\": <null>, \"field\": \"F01\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F02\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F03\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F04\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F05\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F06\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }], \"layout_sale_fields\": 0, \"phase_mask\": 0, \"rp_seen\": false, \"stock_changed\": false, \"upgrade_seen\": false }, \"guided\": false, \"resume_id\": <null>, \"seen_help\": [], \"skipped\": [], \"v\": 1 }, \"wall_consumed_ms\": 1794285824632 } want={ \"achievements\": { \"earned\": [], \"v\": 1 }, \"bankrupt\": 0, \"catalog_sha256\": \"7245c4103f372e83cc11cd8e302e5779a760ea0842acaf3ccec8a9d836716580\", \"catchup\": <null>, \"coins_uC\": \"980000000\", \"content\": \"formal-f1-content-1.0.1\", \"devices\": [{ \"id\": 1, \"kind\": \"G1\", \"field\": \"F01\", \"x\": 2, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 360, \"gen_on\": true, \"heat_mH\": 0, \"life_ms\": 600000, \"status\": \"ok\", \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 2, \"kind\": \"C1\", \"field\": \"F01\", \"x\": 3, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 50, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 3, \"kind\": \"N1\", \"field\": \"F01\", \"x\": 4, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 120, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 4, \"kind\": \"N2\", \"field\": \"F01\", \"x\": 6, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 80, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 5, \"kind\": \"N3\", \"field\": \"F01\", \"x\": 7, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 120, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 6, \"kind\": \"N4\", \"field\": \"F01\", \"x\": 4, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 80, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 7, \"kind\": \"U1\", \"field\": \"F01\", \"x\": 6, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 70, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 8, \"kind\": \"R1\", \"field\": \"F01\", \"x\": 7, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 140, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }], \"fields\": [{ \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": true, \"expansions_bought\": [], \"field_rev\": 8, \"id\": \"F01\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F02\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F03\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F04\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F05\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F06\", \"paused\": false, \"priority\": \"sale\" }], \"first_aid_used\": 0, \"format\": \"energy-factory-formal-f1\", \"last_report\": <null>, \"layout_txn_log\": [], \"next_device_id\": 9, \"next_job\": 1, \"researched\": [\"T1-00\"], \"round_index\": 1, \"rp_uRP\": \"0\", \"rules\": \"formal-f1-rules-1\", \"schema\": 1, \"seq\": 1, \"t\": 0, \"tutorial\": { \"completed\": [], \"facts\": { \"auto_enabled\": false, \"blueprint_fields\": 0, \"charge_seen\": false, \"discharge_seen\": false, \"expanded_used\": false, \"land_marks\": [], \"layout_flow\": [{ \"apply_ref\": <null>, \"field\": \"F01\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F02\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F03\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F04\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F05\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F06\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }], \"layout_sale_fields\": 0, \"phase_mask\": 0, \"rp_seen\": false, \"stock_changed\": false, \"upgrade_seen\": false }, \"guided\": false, \"resume_id\": <null>, \"seen_help\": [], \"skipped\": [], \"v\": 1 }, \"wall_consumed_ms\": 1794285824632 }"
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "research confirmation exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "Esc only closes top confirm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "cancel pays nothing",
+   "ok": true,
+   "detail": "got={ \"achievements\": { \"earned\": [], \"v\": 1 }, \"bankrupt\": 0, \"catalog_sha256\": \"7245c4103f372e83cc11cd8e302e5779a760ea0842acaf3ccec8a9d836716580\", \"catchup\": <null>, \"coins_uC\": \"980000000\", \"content\": \"formal-f1-content-1.0.1\", \"devices\": [{ \"id\": 1, \"kind\": \"G1\", \"field\": \"F01\", \"x\": 2, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 360, \"gen_on\": true, \"heat_mH\": 0, \"life_ms\": 600000, \"status\": \"ok\", \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 2, \"kind\": \"C1\", \"field\": \"F01\", \"x\": 3, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 50, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 3, \"kind\": \"N1\", \"field\": \"F01\", \"x\": 4, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 120, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 4, \"kind\": \"N2\", \"field\": \"F01\", \"x\": 6, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 80, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 5, \"kind\": \"N3\", \"field\": \"F01\", \"x\": 7, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 120, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 6, \"kind\": \"N4\", \"field\": \"F01\", \"x\": 4, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 80, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 7, \"kind\": \"U1\", \"field\": \"F01\", \"x\": 6, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 70, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 8, \"kind\": \"R1\", \"field\": \"F01\", \"x\": 7, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 140, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }], \"fields\": [{ \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": true, \"expansions_bought\": [], \"field_rev\": 8, \"id\": \"F01\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F02\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F03\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F04\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F05\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F06\", \"paused\": false, \"priority\": \"sale\" }], \"first_aid_used\": 0, \"format\": \"energy-factory-formal-f1\", \"last_report\": <null>, \"layout_txn_log\": [], \"next_device_id\": 9, \"next_job\": 1, \"researched\": [\"T1-00\"], \"round_index\": 1, \"rp_uRP\": \"0\", \"rules\": \"formal-f1-rules-1\", \"schema\": 1, \"seq\": 1, \"t\": 0, \"tutorial\": { \"completed\": [], \"facts\": { \"auto_enabled\": false, \"blueprint_fields\": 0, \"charge_seen\": false, \"discharge_seen\": false, \"expanded_used\": false, \"land_marks\": [], \"layout_flow\": [{ \"apply_ref\": <null>, \"field\": \"F01\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F02\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F03\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F04\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F05\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F06\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }], \"layout_sale_fields\": 0, \"phase_mask\": 0, \"rp_seen\": false, \"stock_changed\": false, \"upgrade_seen\": false }, \"guided\": false, \"resume_id\": <null>, \"seen_help\": [], \"skipped\": [], \"v\": 1 }, \"wall_consumed_ms\": 1794285824632 } want={ \"achievements\": { \"earned\": [], \"v\": 1 }, \"bankrupt\": 0, \"catalog_sha256\": \"7245c4103f372e83cc11cd8e302e5779a760ea0842acaf3ccec8a9d836716580\", \"catchup\": <null>, \"coins_uC\": \"980000000\", \"content\": \"formal-f1-content-1.0.1\", \"devices\": [{ \"id\": 1, \"kind\": \"G1\", \"field\": \"F01\", \"x\": 2, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 360, \"gen_on\": true, \"heat_mH\": 0, \"life_ms\": 600000, \"status\": \"ok\", \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 2, \"kind\": \"C1\", \"field\": \"F01\", \"x\": 3, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 50, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 3, \"kind\": \"N1\", \"field\": \"F01\", \"x\": 4, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 120, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 4, \"kind\": \"N2\", \"field\": \"F01\", \"x\": 6, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 80, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 5, \"kind\": \"N3\", \"field\": \"F01\", \"x\": 7, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 120, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 6, \"kind\": \"N4\", \"field\": \"F01\", \"x\": 4, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 80, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 7, \"kind\": \"U1\", \"field\": \"F01\", \"x\": 6, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 70, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 8, \"kind\": \"R1\", \"field\": \"F01\", \"x\": 7, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 140, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }], \"fields\": [{ \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": true, \"expansions_bought\": [], \"field_rev\": 8, \"id\": \"F01\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F02\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F03\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F04\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F05\", \"paused\": false, \"priority\": \"sale\" }, { \"ach\": { \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [], \"round_index\": 1, \"sale_uC\": \"0\", \"v\": 1 }, \"auto_maint\": false, \"enabled\": false, \"expansions_bought\": [], \"field_rev\": 0, \"id\": \"F06\", \"paused\": false, \"priority\": \"sale\" }], \"first_aid_used\": 0, \"format\": \"energy-factory-formal-f1\", \"last_report\": <null>, \"layout_txn_log\": [], \"next_device_id\": 9, \"next_job\": 1, \"researched\": [\"T1-00\"], \"round_index\": 1, \"rp_uRP\": \"0\", \"rules\": \"formal-f1-rules-1\", \"schema\": 1, \"seq\": 1, \"t\": 0, \"tutorial\": { \"completed\": [], \"facts\": { \"auto_enabled\": false, \"blueprint_fields\": 0, \"charge_seen\": false, \"discharge_seen\": false, \"expanded_used\": false, \"land_marks\": [], \"layout_flow\": [{ \"apply_ref\": <null>, \"field\": \"F01\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F02\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F03\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F04\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F05\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }, { \"apply_ref\": <null>, \"field\": \"F06\", \"round_index\": 1, \"save_ref\": <null>, \"stage\": \"idle\" }], \"layout_sale_fields\": 0, \"phase_mask\": 0, \"rp_seen\": false, \"stock_changed\": false, \"upgrade_seen\": false }, \"guided\": false, \"resume_id\": <null>, \"seen_help\": [], \"skipped\": [], \"v\": 1 }, \"wall_consumed_ms\": 1794285824632 }"
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "prerequisite focus stable node",
+   "ok": true,
+   "detail": "got=Research_T1-00:<Button#194716375123> want=Research_T1-00:<Button#194716375123>"
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "unqualified cannot open enable confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "recovering research disabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "recovering read view available",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "halted research disabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "halted read view available",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "readonly research disabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "readonly read view available",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "bankrupt research disabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "bankrupt read view available",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "card enters map",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "Back reachable (1280, 720)/100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "body scroll available (1280, 720)/100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "Back reachable (1280, 720)/125",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "body scroll available (1280, 720)/125",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "Back reachable (1280, 720)/150",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "body scroll available (1280, 720)/150",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "Back reachable (1920, 1080)/100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "body scroll available (1920, 1080)/100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "Back reachable (1920, 1080)/125",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "body scroll available (1920, 1080)/125",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "Back reachable (1920, 1080)/150",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 Stage B pages",
+   "name": "body scroll available (1920, 1080)/150",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural build G1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural build C1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural build N1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural build N2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural build N3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural build N4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural build U1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural build R1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural research priority",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural earned research T1-01",
+   "ok": true,
+   "detail": "{ \"format\": \"energy-factory-formal-f1\", \"schema\": 1, \"rules\": \"formal-f1-rules-1\", \"content\": \"formal-f1-content-1.0.1\", \"catalog_sha256\": \"7245c4103f372e83cc11cd8e302e5779a760ea0842acaf3ccec8a9d836716580\", \"seq\": 24, \"t\": 200, \"round_index\": 1, \"wall_consumed_ms\": 1794286026965, \"catchup\": <null>, \"last_report\": <null>, \"next_job\": 1, \"coins_uC\": \"1156400000\", \"rp_uRP\": \"0\", \"researched\": [\"T1-00\", \"T1-01\"], \"achievements\": { \"v\": 1, \"earned\": [\"A01\", \"A05\"] }, \"tutorial\": { \"v\": 1, \"completed\": [\"TUT-01\"], \"skipped\": [], \"seen_help\": [], \"guided\": false, \"resume_id\": <null>, \"facts\": { \"rp_seen\": true, \"upgrade_seen\": false, \"auto_enabled\": false, \"stock_changed\": false, \"charge_seen\": false, \"discharge_seen\": false, \"phase_mask\": 6, \"land_marks\": [], \"expanded_used\": false, \"blueprint_fields\": 0, \"layout_sale_fields\": 0, \"layout_flow\": [{ \"field\": \"F01\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F02\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F03\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F04\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F05\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F06\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }] } }, \"first_aid_used\": 0, \"bankrupt\": 0, \"next_device_id\": 9, \"fields\": [{ \"id\": \"F01\", \"enabled\": true, \"expansions_bought\": [], \"paused\": false, \"priority\": \"research\", \"auto_maint\": false, \"field_rev\": 8, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"1000000\", \"a02_sold\": true, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 200, \"a05_streak\": 60, \"a06\": [] } }, { \"id\": \"F02\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }, { \"id\": \"F03\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }, { \"id\": \"F04\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }, { \"id\": \"F05\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }, { \"id\": \"F06\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }], \"devices\": [{ \"id\": 1, \"kind\": \"G1\", \"field\": \"F01\", \"x\": 2, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 360, \"gen_on\": true, \"heat_mH\": 0, \"life_ms\": 400000, \"status\": \"ok\", \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 2, \"kind\": \"C1\", \"field\": \"F01\", \"x\": 3, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 50, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 3, \"kind\": \"N1\", \"field\": \"F01\", \"x\": 4, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 120, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 4, \"kind\": \"N2\", \"field\": \"F01\", \"x\": 6, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 80, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 5, \"kind\": \"N3\", \"field\": \"F01\", \"x\": 7, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 120, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 6, \"kind\": \"N4\", \"field\": \"F01\", \"x\": 4, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 80, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 7, \"kind\": \"U1\", \"field\": \"F01\", \"x\": 6, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 70, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 8, \"kind\": \"R1\", \"field\": \"F01\", \"x\": 7, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 140, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }], \"layout_txn_log\": [] }"
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural earned research T1-02",
+   "ok": true,
+   "detail": "{ \"format\": \"energy-factory-formal-f1\", \"schema\": 1, \"rules\": \"formal-f1-rules-1\", \"content\": \"formal-f1-content-1.0.1\", \"catalog_sha256\": \"7245c4103f372e83cc11cd8e302e5779a760ea0842acaf3ccec8a9d836716580\", \"seq\": 45, \"t\": 500, \"round_index\": 1, \"wall_consumed_ms\": 1794286326965, \"catchup\": <null>, \"last_report\": <null>, \"next_job\": 1, \"coins_uC\": \"1347200000\", \"rp_uRP\": \"0\", \"researched\": [\"T1-00\", \"T1-01\", \"T1-02\"], \"achievements\": { \"v\": 1, \"earned\": [\"A01\", \"A04\", \"A05\"] }, \"tutorial\": { \"v\": 1, \"completed\": [\"TUT-01\"], \"skipped\": [], \"seen_help\": [], \"guided\": false, \"resume_id\": <null>, \"facts\": { \"rp_seen\": true, \"upgrade_seen\": false, \"auto_enabled\": false, \"stock_changed\": false, \"charge_seen\": false, \"discharge_seen\": false, \"phase_mask\": 14, \"land_marks\": [], \"expanded_used\": false, \"blueprint_fields\": 0, \"layout_sale_fields\": 0, \"layout_flow\": [{ \"field\": \"F01\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F02\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F03\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F04\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F05\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F06\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }] } }, \"first_aid_used\": 0, \"bankrupt\": 0, \"next_device_id\": 9, \"fields\": [{ \"id\": \"F01\", \"enabled\": true, \"expansions_bought\": [], \"paused\": false, \"priority\": \"research\", \"auto_maint\": false, \"field_rev\": 8, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"1000000\", \"a02_sold\": true, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 300, \"a05_streak\": 60, \"a06\": [] } }, { \"id\": \"F02\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }, { \"id\": \"F03\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }, { \"id\": \"F04\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }, { \"id\": \"F05\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }, { \"id\": \"F06\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }], \"devices\": [{ \"id\": 1, \"kind\": \"G1\", \"field\": \"F01\", \"x\": 2, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 360, \"gen_on\": true, \"heat_mH\": 0, \"life_ms\": 100000, \"status\": \"ok\", \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 2, \"kind\": \"C1\", \"field\": \"F01\", \"x\": 3, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 50, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 3, \"kind\": \"N1\", \"field\": \"F01\", \"x\": 4, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 120, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 4, \"kind\": \"N2\", \"field\": \"F01\", \"x\": 6, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 80, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 5, \"kind\": \"N3\", \"field\": \"F01\", \"x\": 7, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 120, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 6, \"kind\": \"N4\", \"field\": \"F01\", \"x\": 4, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 80, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 7, \"kind\": \"U1\", \"field\": \"F01\", \"x\": 6, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 70, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 8, \"kind\": \"R1\", \"field\": \"F01\", \"x\": 7, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 140, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }], \"layout_txn_log\": [] }"
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural paid normal repair",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural earned research T2-00",
+   "ok": true,
+   "detail": "{ \"format\": \"energy-factory-formal-f1\", \"schema\": 1, \"rules\": \"formal-f1-rules-1\", \"content\": \"formal-f1-content-1.0.1\", \"catalog_sha256\": \"7245c4103f372e83cc11cd8e302e5779a760ea0842acaf3ccec8a9d836716580\", \"seq\": 88, \"t\": 1105, \"round_index\": 1, \"wall_consumed_ms\": 1794286931965, \"catchup\": <null>, \"last_report\": <null>, \"next_job\": 1, \"coins_uC\": \"1934000000\", \"rp_uRP\": \"0\", \"researched\": [\"T1-00\", \"T1-01\", \"T1-02\", \"T2-00\"], \"achievements\": { \"v\": 1, \"earned\": [\"A01\", \"A04\", \"A05\", \"A06\"] }, \"tutorial\": { \"v\": 1, \"completed\": [\"TUT-01\", \"TUT-02\"], \"skipped\": [], \"seen_help\": [], \"guided\": false, \"resume_id\": <null>, \"facts\": { \"rp_seen\": true, \"upgrade_seen\": false, \"auto_enabled\": false, \"stock_changed\": false, \"charge_seen\": false, \"discharge_seen\": false, \"phase_mask\": 63, \"land_marks\": [], \"expanded_used\": false, \"blueprint_fields\": 0, \"layout_sale_fields\": 0, \"layout_flow\": [{ \"field\": \"F01\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F02\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F03\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F04\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F05\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }, { \"field\": \"F06\", \"round_index\": 1, \"stage\": \"idle\", \"save_ref\": <null>, \"apply_ref\": <null> }] } }, \"first_aid_used\": 0, \"bankrupt\": 0, \"next_device_id\": 9, \"fields\": [{ \"id\": \"F01\", \"enabled\": true, \"expansions_bought\": [], \"paused\": false, \"priority\": \"research\", \"auto_maint\": false, \"field_rev\": 8, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"1000000\", \"a02_sold\": true, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 300, \"a05_streak\": 60, \"a06\": [] } }, { \"id\": \"F02\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }, { \"id\": \"F03\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }, { \"id\": \"F04\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }, { \"id\": \"F05\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }, { \"id\": \"F06\", \"enabled\": false, \"expansions_bought\": [], \"paused\": false, \"priority\": \"sale\", \"auto_maint\": false, \"field_rev\": 0, \"ach\": { \"v\": 1, \"round_index\": 1, \"sale_uC\": \"0\", \"a02_sold\": false, \"a03_pending\": false, \"a03_t\": <null>, \"a04_streak\": 0, \"a05_streak\": 0, \"a06\": [] } }], \"devices\": [{ \"id\": 1, \"kind\": \"G1\", \"field\": \"F01\", \"x\": 2, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 360, \"gen_on\": true, \"heat_mH\": 0, \"life_ms\": 100000, \"status\": \"ok\", \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 2, \"kind\": \"C1\", \"field\": \"F01\", \"x\": 3, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 50, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 3, \"kind\": \"N1\", \"field\": \"F01\", \"x\": 4, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 120, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 4, \"kind\": \"N2\", \"field\": \"F01\", \"x\": 6, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 80, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 5, \"kind\": \"N3\", \"field\": \"F01\", \"x\": 7, \"y\": 2, \"rot\": 0, \"level\": 0, \"paid_C\": 120, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 6, \"kind\": \"N4\", \"field\": \"F01\", \"x\": 4, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 80, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 7, \"kind\": \"U1\", \"field\": \"F01\", \"x\": 6, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 70, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }, { \"id\": 8, \"kind\": \"R1\", \"field\": \"F01\", \"x\": 7, \"y\": 5, \"rot\": 0, \"level\": 0, \"paid_C\": 140, \"gen_on\": <null>, \"heat_mH\": <null>, \"life_ms\": <null>, \"status\": <null>, \"expired_t\": <null>, \"repair\": <null>, \"carry_heat\": <null>, \"carry_life\": <null>, \"stock_mE\": <null> }], \"layout_txn_log\": [] }"
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural paid normal repair",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural 2000C reached",
+   "ok": true,
+   "detail": "1287"
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural F02 eligible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural F02 activates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural F02 enabled after reopen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "FT08 natural F01 to F02",
+   "name": "natural once-only fee persisted",
+   "ok": true,
+   "detail": "got=510000 want=510000"
+  },
+  {
+   "id": "observer final gate",
+   "name": "all mounts bound, complete and healthy",
+   "ok": true,
+   "detail": "{ \"ok\": true, \"required_mounts\": 1, \"registered\": 1, \"archived\": 1, \"failures\": [] }"
+  }
+ ],
+ "observer_final_gate": {
+  "ok": true,
+  "required_mounts": 1,
+  "registered": 1,
+  "archived": 1,
+  "failures": []
+ }
+}

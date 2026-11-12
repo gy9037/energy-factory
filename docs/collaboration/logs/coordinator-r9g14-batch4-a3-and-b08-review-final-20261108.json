@@ -1,0 +1,71 @@
+{
+ "at": "2026-11-08T23:55+0800",
+ "by": "OpenCode coordinator (claude-opus-5-5); limited final check; not executor, not blind third party",
+ "batch4_a3": {
+  "sessions": {
+   "g1": "ce1ef464-0f2e-472d-ae3e-399c2dec0b05",
+   "g2": "9042f7b8-552e-4845-a9c3-14a8b249a913",
+   "g3": "6425b502-1723-4c4c-83fd-7b1e23df138c"
+  },
+  "cost_usd": [
+   3.09,
+   2.62,
+   2.35
+  ],
+  "model_in_stream": "claude-opus-5-5",
+  "writes_outside": [],
+  "bash_calls": {
+   "g1": "1 (echo skip, no effect)",
+   "g2": 0,
+   "g3": 0
+  },
+  "pages_viewed": "132/132 actually Read or backed same-hash; 0 viewed-not-read",
+  "result": "0 PASS / 132 FAIL (page-level old diffs remain)",
+  "items": {
+   "1 money weight": "resolved (g1); side effects: none on bold key values",
+   "2 gold-btn coin": "resolved (g3; +2px cap not measured)",
+   "3 H05 wrap": "partial (g2): trailing gap gone; justified lines loose/uneven; H02@150 orphan changed form",
+   "4a RES codes": "resolved (code removal only)",
+   "4b repair codes/H": "resolved",
+   "5 disabled evidence": "partial (g3): demo state, no design, coin faint @1920/100, no （不可用） label"
+  },
+  "new_diffs": [
+   "C2-R9g14B4-HELP-JUSTIFY-LOOSE-LINE (caused)",
+   "C2-R9g14B4-H02-150-ORPHAN-HANG (caused, replaces B3 ORPHAN-QI)",
+   "C2-R9g14B4-H02-1920-150-GOUMAI-SPLIT (unknown)",
+   "C2-R9g14B4-REPAIR-DISABLED-COIN-FAINT-100",
+   "C2-R9g14B4-REPAIR-DISABLED-NO-UNAVAILABLE-LABEL",
+   "C2-R9g14B4-REPAIR-DISABLED-BG-WARN-LEFT-CLIP",
+   "C2-R9g14B4-A03-DAY-SELECT-BOX-FAINT (not caused, inferred)"
+  ],
+  "coordinator_spot_check": [
+   "H05 1920@100 day",
+   "FLOW-REPAIR-DISABLED 1920@100 day",
+   "DEV-EMPTY 1280@100 day"
+  ],
+  "spot_check_consistent": true,
+  "ledger": "separate; not merged into 580 / 538 FAIL / batch1 180 / batch2 204 / batch3 108"
+ },
+ "batch08_review": {
+  "session": "24eca1bc-c878-4256-a320-49c57b4dbd34",
+  "cost_usd": 2.51,
+  "model_in_stream": "claude-opus-5-5",
+  "writes_outside": [],
+  "bash": "1 (echo skip)",
+  "png_reads": 38,
+  "verdict": "accept-candidate-for-coordinator; 26 PASS-candidate / 0 FAIL; carried 6 hash-checked",
+  "new_issues": [
+   "R9d8-B08-R01 R02 fix trades blind spot (low)",
+   "R02 path node inset 6 vs 8 asymmetry (low)",
+   "R03 context line refs wrong (low)",
+   "R04 noFalsePositive control non-discriminating (info)"
+  ],
+  "needs_decision": [
+   "path state word 正常 vs R9d4.md:51 健康",
+   "1px card-border convention + inset asymmetry",
+   "long-name/large-amount fixture in later batch"
+  ],
+  "coordinator": "limited accept of review conclusion; design candidate NOT approved for product integration"
+ },
+ "gates": "all unchanged (32 geometry FAIL, perf, native, Windows, English, first-play, notarization, user SHA approval)"
+}

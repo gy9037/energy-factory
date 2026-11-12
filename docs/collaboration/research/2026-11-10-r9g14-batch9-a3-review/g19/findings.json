@@ -1,0 +1,38 @@
+{
+  "group": "g19",
+  "pages": ["LAY-07"],
+  "rows_total": 6,
+  "items": [
+    {"id": "X1", "verdict": "not-in-group", "reason": "本组无扩建弹窗图"},
+    {"id": "X2", "verdict": "not-in-group", "reason": "本组无扩建弹窗图"},
+    {"id": "X3", "verdict": "not-in-group", "reason": "本组无扩建弹窗图"},
+    {"id": "X4", "verdict": "not-in-group", "reason": "本组无扩建弹窗图"},
+    {"id": "X5", "verdict": "not-in-group", "reason": "本组无扩建弹窗图"},
+    {"id": "X6", "verdict": "not-in-group", "reason": "本组无扩建弹窗图"},
+    {"id": "R1", "verdict": "not-in-group", "reason": "本组无 FLOW-CANCEL-REPAIR 图"},
+    {"id": "R2", "verdict": "not-in-group", "reason": "本组无 FIRSTRUN-tutorial 图"},
+    {"id": "B2b", "verdict": "not-in-group", "reason": "本组无 12SLOT-locate / 12SLOT-tutorial 图"},
+    {
+      "id": "整行规则",
+      "verdict": "resolved",
+      "images": [
+        "…/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/LAY-07-1280x720-125-day.png",
+        "…/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/LAY-07-1280x720-150-day.png",
+        "…/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/LAY-07-1280x720-125-night.png",
+        "…/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/LAY-07-1280x720-150-night.png",
+        "…/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/LAY-07-1920x1080-125-day.png",
+        "…/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/LAY-07-1920x1080-150-day.png"
+      ],
+      "reason": "6 张中背景差额表与右栏预览区首屏末行均为整行，未见半行（不回退）。墨迹带规则在本页未使任何此前被隐藏的行重新出现：可见行数与上一轮描述相同（1280@125 2 行、1280@150 1 行 + 空白、1920@125 至“余额…”、1920@150 至“净收入…”）。1280@125/150 day 两张已读 before，目视无可辨差异（hash 差异来源未能目视确定，推断为地图动画等小块渲染差异，未验证）。"
+    }
+  ],
+  "prev_known": [
+    {"source_row": "1280@125 day/night", "issue": "页面级差异 ①–④；模态压背景建造列表右缘与右栏左缘（背景遮罩）", "status": "not-resolved", "note": "仍在；不属本批范围"},
+    {"source_row": "1280@150 day/night", "issue": "页面级差异 ①–④", "status": "not-resolved", "note": "仍在；不属本批范围"},
+    {"source_row": "1280@150 day/night", "issue": "C2-R9g14B8-LAY04-1280-150-DIFF-ONE-LINE：差额表首屏只 1 行 + 约 1 行空白", "status": "not-resolved", "note": "仍在；已列需设计决定（差额表区域高度，D8 §6 / §14），minor，不判为本批未修"},
+    {"source_row": "1920@125 day、1920@150 day", "issue": "页面级差异 ①–⑤（1920@150 模态右缘压右栏各行首字）", "status": "not-resolved", "note": "仍在；不属本批范围"},
+    {"source_row": "1920@125 day、1920@150 day", "issue": "差额表末行下约 1 行空白", "status": "not-resolved", "note": "仍在；已列需设计决定，minor"},
+    {"source_row": "1920@125/150 day", "issue": "右栏说明汉字间断行（Enter 选/中 等）", "status": "not-counted", "note": "§12 汉字间断行不计"}
+  ],
+  "new_issues": []
+}

@@ -1,0 +1,79 @@
+{
+  "page": "12SLOT-draft-selected",
+  "design": "无设计图（todo.json design_dir 为 null）；按产品自身一致性、第七批复验结论与本批 B2/W1/W2 要求判。",
+  "batch8_items": ["W1/W2 断行（§12.2 四条）", "B2 滚动区首屏整行"],
+  "rows": [
+    {
+      "window": "1280x720",
+      "scale": 150,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-150-day-draft-selected.png",
+      "sha256_from_list": "fa87eac17c95e95ade3ff00a82c202ebf9cd2e04de3686ead58ba294aaa80e61（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无设计图。仍在：左上建造列表第 3 张卡标题“太阳能电站”只露上半，被列表底边裁开（C2-R9g14B7-g03-004，建造列表不在 B2 接入范围，实现者 §5 已列）。仍在：模态顶/底可见底层主界面顶栏、状态栏残影（推断既有）。变化（与第七批 before 对照，已读）：差额表首屏由两行“差额表（当前预览，实际经营 / 继续；未应用）”变为只显示一整行“差额表（当前预览，实际经营”，第二行被整行隐藏，其下到“详情/载入/删除”按钮行之间约 1 行（目测 ~30px）空白；首屏无半行。即本变体首屏可见差额信息减少一行（第七批该行目视完整）。",
+      "batch8_items": [
+        {"item": "B2", "verdict": "resolved", "note": "首屏无半行；末行整行隐藏后留约 1 行空白——实现者 §6 第 1 条已列需设计决定（1280@150 差额表空白 29px），按口径判 minor，不判本批未修。另记：第七批此变体两行均可见，现只剩一行。"},
+        {"item": "W1/W2", "verdict": "resolved", "note": "可见正文、差额首行、右栏、底部状态行无禁则标点行首、无数字单位拆开、无拉丁拆词、无 ≥2 字行尾空白（差额行被视口右缘截至“营”后为滚动区可滚内容，不属断行）。"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [
+        "minor：差额表首屏只剩 1 整行（第七批为 2 行完整），下方约 1 行空白（实现者已列需设计决定，§6-1）"
+      ],
+      "before_read": "1280x720-150-day-draft-selected.png（第七批）",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720",
+      "scale": 150,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-150-night-draft-selected.png",
+      "sha256_from_list": "08d94436fb00b0e10f910e986ee187056eaa9f6b5b905782b93ea8a466710253（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无设计图。与 1280@150 day 同几何、夜间配色。仍在：“太阳能电站”卡标题下半被列表底边裁去（C2-R9g14B7-g03-004）。差额表首屏只显示一整行“差额表（当前预览，实际经营”，下方约 1 行空白，无半行（推断与 day 同为第七批两行→第八批一行；本变体未读 before）。",
+      "batch8_items": [
+        {"item": "B2", "verdict": "resolved", "note": "同 day；空白为实现者已列需设计决定（§6-1），minor。"},
+        {"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 四条问题。"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [
+        "minor：差额表首屏只剩 1 整行，下方约 1 行空白（同 day；实现者已列需设计决定，§6-1）"
+      ],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080",
+      "scale": 150,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-150-day-draft-selected.png",
+      "sha256_from_list": "edef64b9747bf9e42bafbf26e0ab9e3329efba21cc05386f1df0a0ac5640ce80（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。已不在：差额表首屏末行“余额 980 金币 → 预计 980 金币”被按钮行半遮——现首屏为 4 整行“差额表（当前预览，实际经营继续；/ 未应用）/ 采购支出 0 金币 · 出售回收 0 金币 / 净支出 0 金币”，“余额…”行整行隐藏，下方到“详情/载入/删除”按钮约 1 行内空白，无半行（B2 点名处）。按 §12 不计：右栏操作说明“方向键移 / 动格锚”为汉字间断行。其余：建造列表 5 卡 + 结束建造完整；预测产出/草稿最新预览完整；“左键或 Enter 放置（模式保持）；R 旋转；方向键移”行满宽，无行尾空白。无设计图可对照，故不判 PASS，记 PARTIAL（无可见缺陷，但缺设计依据；底层残影等既有项见第七批）。",
+      "batch8_items": [
+        {"item": "B2", "verdict": "resolved", "note": "首屏末行整行隐藏，不再露上半；下方空白 <1 行（实现者 §6-1 已列需设计决定）。"},
+        {"item": "W1/W2", "verdict": "resolved", "note": "“移/动”汉字间断行按 §12 不计；无 §12.2 四条问题。"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读（第七批 diff 与 supplement 已描述半行，现象已消失，无需对照）",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080",
+      "scale": 150,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-150-night-draft-selected.png",
+      "sha256_from_list": "004c2dc4ba45e27e6437b6d10fe54111780bd5da3117f46a8feadd6cfe18002d（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。与 1920@150 day 同几何、夜间配色。已不在：差额表末行半遮（现 4 整行，“余额…”整行隐藏）。按 §12 不计：右栏“方向键移 / 动格锚”。无设计图，记 PARTIAL。",
+      "batch8_items": [
+        {"item": "B2", "verdict": "resolved", "note": "同 day。"},
+        {"item": "W1/W2", "verdict": "resolved", "note": "同 day。"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+ "group": "g15",
+ "pages": ["LAY-08", "SYS-PROGRESS", "SYS-PROGRESS-DONE"],
+ "items": [
+  {
+   "id": "A1",
+   "verdict": "resolved",
+   "paths": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/LAY-08-1280x720-150-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/LAY-08-1920x1080-125-day.png"
+   ],
+   "reason": "LAY-08 全部 12 张：差额列表内不再有“差额表（当前预览，实际经营继续；未应用）”标题句。1280@150（day/night）首屏 2 整行“采购支出 0 金币 · 出售回收 0”/“金币”、无半行，首条金额只露“0”且单位拆行、“净支出”不在首屏——属已知结果 R03 与已列需设计决定的“0 金币”拆行。1280@100/125 为 2 整行数据（before 为标题 2 行，行数不少）；1920@100/125/150 为 6/6/5 行，较 before（1920@125 已读 before：3 数据行；1920@150 上轮记 2 数据行）增加。全部无半行。"
+  },
+  {
+   "id": "B1",
+   "verdict": "not-in-group",
+   "paths": [],
+   "reason": "本组 18 张中可见的卡片滚动区（LAY-08 右栏草稿供电路径、SYS-PROGRESS(-DONE) 右栏供电路径）均完整显示两排及↓箭头，未被裁，未出现只露上边框或假下边框；B1 的重点复核页（FLOW-CANCEL-REPAIR）不在本组。建造列表末卡被裁（LAY-08 1280@150 第 3 卡露上部和半截“太阳”、1920@125 第 7 卡只露上边框）与 before 相同，属“不在本批”，B1 未顺带改善。"
+  },
+  {
+   "id": "C1",
+   "verdict": "not-in-group",
+   "paths": [],
+   "reason": "本组无教程浮窗页。"
+  },
+  {
+   "id": "D2",
+   "verdict": "not-in-group",
+   "paths": [],
+   "reason": "本组无 H02 帮助页。"
+  },
+  {
+   "id": "整行规则",
+   "verdict": "resolved",
+   "paths": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/LAY-08-1280x720-150-day.png"
+   ],
+   "reason": "本组滚动区（差额列表、右栏）首屏末行均为整行，未见只露上/下半的文字行，未回退。截图均为滚动 0 位置，到底时首行未覆盖。"
+  }
+ ],
+ "prev_known": [
+  {"page": "LAY-08", "variant": "全部 12 张", "issue": "页面级差异 ①–④（布局草稿背景、确认框文案、尺寸/位置、样式）", "verdict": "not-resolved"},
+  {"page": "LAY-08", "variant": "1920@150 day/night", "issue": "⑤ 确认框右缘压住背景右栏左缘，行首字被遮", "verdict": "not-resolved"},
+  {"page": "LAY-08", "variant": "1280@150 day/night", "issue": "差额只 1 整行标题句，其下约 1 行空白（已列需设计决定）", "verdict": "resolved"},
+  {"page": "LAY-08", "variant": "1920@125/150 day/night", "issue": "差额末行后约 1 行空白 / 1920@150 余额行整行不显示（已列需设计决定）", "verdict": "resolved"},
+  {"page": "LAY-08", "variant": "1280@150 day/night", "issue": "左侧建造列表第 3 卡只露上部（不在本批）", "verdict": "not-resolved"},
+  {"page": "LAY-08", "variant": "1920@125 day/night", "issue": "左侧建造列表第 7 卡只露上边框（不在本批/需设计决定）", "verdict": "not-resolved"},
+  {"page": "LAY-08", "variant": "1280@100、1920@100 day/night", "issue": "上轮已不在项（差额第 3 行半行、末行被按钮遮）", "verdict": "resolved"},
+  {"page": "SYS-PROGRESS", "variant": "1280@100 day", "issue": "common_diff（标题/图标、说明文案、缺 A01–A06 与 H14 句、按钮组、卡片字重、收入卡状态）", "verdict": "not-resolved"},
+  {"page": "SYS-PROGRESS", "variant": "1280@100 day", "issue": "空状态图标与“· 暂无”重叠（既有，不在本批）", "verdict": "not-resolved"},
+  {"page": "SYS-PROGRESS-DONE", "variant": "1280@100 day、1920@125 night、1920@150 night", "issue": "“本地进度已保存”弹窗缺失（blocker，既有，不在本批）", "verdict": "not-resolved"},
+  {"page": "SYS-PROGRESS-DONE", "variant": "1280@100 day、1920@125 night", "issue": "底层收入卡状态与设计不同", "verdict": "not-resolved"},
+  {"page": "SYS-PROGRESS-DONE", "variant": "1920@125 night", "issue": "地图视口上下各一条深色空带（约 y133–150、y1012–1030）", "verdict": "not-resolved"},
+  {"page": "SYS-PROGRESS-DONE", "variant": "1920@150 night", "issue": "顶栏铃铛未读橙点", "verdict": "not-resolved"},
+  {"page": "SYS-PROGRESS-DONE", "variant": "1920@100 day、1920@150 day", "issue": "prev_review 为第七批或更早，batch7_review 为 null，无旧结论", "verdict": "not-counted"}
+ ],
+ "new_issues": [
+  {
+   "id": "C2-R9g14B10-SYS-PROGRESS-DONE-1920-DAY-NO-DIALOG",
+   "page": "SYS-PROGRESS-DONE",
+   "variant": "1920x1080 @100 day、@150 day",
+   "description": "“本地进度已保存”弹窗缺失，页面主体缺失，只显示未变暗的主界面；底层收入卡运行态、铃铛橙点与设计不同。本复验链中这两张此前无可用旧结论（batch7_review 为 null），故单独登记；与同页其他组合已记的既有 blocker（含 C2-R9g14B8-SYS-PROGRESS-DONE-1920-150-NIGHT-NO-DIALOG）同类，推断为既有，非本批引入。",
+   "severity": "blocker",
+   "caused_by_batch10": "否"
+  }
+ ],
+ "wrap_issues_summary": [
+  "LAY-08 1280@150 day/night：差额“…出售回收 0”/“金币”数字与单位拆行（已列需设计决定/既有，D10 第 6 节第 3 项，minor）"
+ ]
+}

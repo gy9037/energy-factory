@@ -1,0 +1,41 @@
+{
+ "source": "research/2026-11-10-r9g14-claude-dev-batch9-exp04/screenshots.json（第九批 suite-r3r9g14b9）对 research/2026-11-09-r9g14-claude-dev-batch8-wrap/screenshots.json（第八批 suite-r3r9g14b8-r2）按位置 hash 不同",
+ "reassigned_from": "g25/g28 因 API 499 中断（同一页两次断开），每组只 1 张",
+ "pages": [
+  {
+   "page": "ZH-G1-R3",
+   "images": 4,
+   "batch9_items": [
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": null,
+   "design_files": []
+  }
+ ],
+ "rows": [
+  {
+   "page": "ZH-G1-R3",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R3-1920x1080-100-day.png",
+   "sha256": "0e1644f5258eebaf7a6d88bb99e7ae6bec888d75623553f6afbfd982f908a6ab",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R3-1920x1080-100-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "PARTIAL",
+    "diff": "无设计图。警示框三行：行1 末“热量超过 100”、行2 起“后，…10 秒寿命；…，热”、行3“修更贵，修后暂停。”。“100”整串未拆、“10 秒”未拆、行首无禁则标点、行尾无空白。按 §12 不计：“热/修”汉字间断行（第七批记为既有）。供电路径完整；警示框下约 40 px 空白（既有）。未见新问题。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "§12.2 四条无问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "subject": "R9d8 batch-12 (R9d8-b12-20261110-v1)",
+  "reviewer": "independent static reviewer r3 (not e30c64fc / d5c6701c)",
+  "method": "Read/Glob/Grep only; no commands, no rendering",
+  "status": "in-progress",
+  "png_reads": 0,
+  "inherited_from_e30c64fc": {
+    "source": "research/2026-11-10-r9d8-batch12-independent-review-r2/review.json",
+    "adopted_items": ["1.EXP-m", "1.EXP-k-color (R9d8-B12-R01)", "1.diff-json", "1.byteIdentical-3-pages", "1.V11-R04-R08", "1.selftest"],
+    "spot_checks": [
+      {"claim": "expansion_dialog.gd:343 R3.bold, :344 body_fs + 2, :60 REASON_RED #ff8a7a", "result": "match (Grep: :60, :200, :343, :344)"},
+      {"claim": "B12 render-manifest :95-97/:164-166/:232-234 byteIdentical true with sha f4f11e14/8de68791/aa9063fd, same sha in B11 manifest :70/:139/:207", "result": "match (Grep both manifests); the other 6 EXP-04 pages byteIdentical false as expected"}
+    ],
+    "redo": "none required by spot-check; :346 min-height claim not re-checked (accepted as inherited, low risk)",
+    "note_on_R01": "Agreed and strengthened: decision §13.5 (:134) literally says '颜色沿用候选 #efb5a6 为推断，随实现复验'; prompt.txt:37 (coordinator) instructed #ff8a7a. Deviation originates in coordinator prompt; designer followed it. Not designer overreach, but the user-signed text names #efb5a6, so it must be a user confirmation item."
+  },
+  "items": {
+    "1.images": {
+      "B12/EXP-04-1280-100-day": {"verdict": "PASS-candidate", "reason": "status line '金币不足，暂不能购买' visibly one size above body (16 vs 14), bold; reason block '无法购买： / · 金币不足，还差 [coin]92' red #ff8a7a-like with coin icon; table labels light; no clipping/overlap/fallback glyph seen; Esc 返回 present; modal geometry same as B11", "mark": "verified (visual)"},
+      "B12/EXP-04-1280-150-day": {"verdict": "PASS-candidate", "reason": "status line (20) above body (18), bold; reason block red with coin; modal top ~y24 overlaps top bar and bottom ~y696 overlaps status bar by a few px, both under mask, accepted by §13.3; no clipping/overlap within modal; table and footer intact", "mark": "verified (visual); 8px figure from report, not re-measured"},
+      "B12/EXP-04-1280-125-day": {"verdict": "PASS-candidate", "reason": "status line same size as B11 (card-title role == body+2 at 125, per report) and above body; reason block red with coin; modal overlaps top bar ~16px under mask, bottom ~y680 clear of status bar; no defects seen", "mark": "verified (visual)"},
+      "B11/EXP-04-1280-100-day (comparison)": {"verdict": "reference", "reason": "only visible differences vs B12: status line smaller (14, same size as body), reason block paler (#efb5a6). Layout, preview, table, footer, buttons identical by eye. Consistent with exp04-b11-b12-diff.json", "mark": "verified (visual)"}
+    }
+  }
+}

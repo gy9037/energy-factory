@@ -1,0 +1,131 @@
+{
+ "status": "review-candidate（设计者不自批；需用户/PM 决定）",
+ "version": "R9d8-b12-20261110-v1",
+ "pathsRelativeTo": "R = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle（示意图路径相对 O）",
+ "id": "a",
+ "topic": "差额表区域高度（1280@150 首屏只 1 行、无金额，下方空 29px）",
+ "current": {
+  "product": "P9 matrix-shot 1280x720-150-day-draft：列表 64px 内首行是标题句“差额表（当前预览，实际经营继续；未应用）”（layout_dialog.gd:247），按产品 1280@150 行盒 32px 只放下 1 整行，下方空 29px（D8 §2 B2、§6-1）",
+  "design": "本体系 LAY-01 1280@150（B10 pages/LAY-01-1280-150-day-U3，scene.js:102）列表 64 内两行 16/26，无标题句",
+  "screenshot": "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1280x720-150-day-draft.png"
+ },
+ "keyFinding": "按已批行框，64px 列表（上下内距 4）可放 2 整行：R9d4.md:128 LAY 行框 150% 为 28（2×28=56），本体系现稿 26（2×26=52）。产品只剩 1 行的直接原因是（1）行盒 32 而非 LAY 角色 28；（2）首行被一句与页头/页签重复的标题句占去（页头已写“草稿预览 · 未应用 · 经营继续”）。[推断：由规则行与截图得出，产品字号未在本批实测]",
+ "options": [
+  {
+   "id": "A1",
+   "name": "维持 64（R9d §1.2 定值），产品改为按 LAY 角色排行、标题句移出列表",
+   "detail": "列表行用 R9d4.md:128 LAY 正文 150% 18、行框 ≤28；“差额表（当前预览…）”不再作为列表第一行（页签“差额”+页头已表达；如需保留，放进“详情”层标题）。首屏 2 整行，下方空白 ≤8px",
+   "pros": [
+    "不改已批几何（R9d.md:28、R9d4.md:108），左栏建筑区不动",
+    "与本体系现稿一致",
+    "金额汇总始终在右栏“采购与余额”可见（R9d4.md:102），完整差额在“详情”层（R9d.md:63）"
+   ],
+   "cons": [
+    "单条差额按 R9d4.md:209 模板在 288 宽下约 3 行，首屏仍看不到第一条的金额",
+    "要动产品的列表字号/行盒和标题句位置"
+   ],
+   "measured": {
+    "listRect": [
+     13,
+     517,
+     286,
+     64
+    ],
+    "visibleWholeLines": 2,
+    "blankBelowLastLine": 4,
+    "entryLinesAtThisWidth": 3,
+    "firstEntryAmountVisible": false,
+    "buildScrollH": 280,
+    "fullBuildCardsVisible": 2
+   },
+   "mockup": "proposals/a/a1-keep64-LAY-01-1280-150-day-U3.png"
+  },
+  {
+   "id": "A2",
+   "name": "只在 1280@150 把列表加高到 92（3 行），建筑列表 280→252",
+   "detail": "左下区 [12,456,288,156]：页签 32 + 列表 92 + 操作行 32；建筑区 [12,76,288,372]，建筑滚动列表 252。左栏总高不变（R9d.md:43）",
+   "pros": [
+    "一条 3 行的差额（含金额）首屏完整可见",
+    "建筑区仍有 2 张完整卡（R9d.md:45 要求），第 3 张露出名称行"
+   ],
+   "cons": [
+    "改已批 R9d §1.2 / R9d4.md:108 的 64 定值，只为 1280@150 一个组合开例外",
+    "建筑列表少 28px",
+    "若差额条目超过 3 行仍看不到金额"
+   ],
+   "measured": {
+    "listRect": [
+     13,
+     489,
+     286,
+     92
+    ],
+    "visibleWholeLines": 3,
+    "blankBelowLastLine": 6,
+    "entryLinesAtThisWidth": 3,
+    "firstEntryAmountVisible": true,
+    "buildScrollH": 252,
+    "fullBuildCardsVisible": 2,
+    "endPlaceRect": [
+     21,
+     411,
+     270,
+     32
+    ]
+   },
+   "mockup": "proposals/a/a2-list92-LAY-01-1280-150-day-U3.png"
+  },
+  {
+   "id": "A3",
+   "name": "1280@150 列表加高到 120（4 行），建筑列表 280→224",
+   "detail": "左下区 [12,428,288,184]；建筑区 [12,76,288,344]",
+   "pros": [
+    "首屏可见 1 条完整差额 + 下一条首行"
+   ],
+   "cons": [
+    "同 A2 要改定值，且建筑列表少 56px",
+    "第 3 张建筑卡只露约 10px 上边（与 b 项同类的“露边”问题），见示意图",
+    "收益相对 A2 很小"
+   ],
+   "measured": {
+    "listRect": [
+     13,
+     461,
+     286,
+     120
+    ],
+    "visibleWholeLines": 4,
+    "blankBelowLastLine": 8,
+    "entryLinesAtThisWidth": 3,
+    "firstEntryAmountVisible": true,
+    "buildScrollH": 224,
+    "fullBuildCardsVisible": 2,
+    "endPlaceRect": [
+     21,
+     383,
+     270,
+     32
+    ]
+   },
+   "mockup": "proposals/a/a3-list120-LAY-01-1280-150-day-U3.png"
+  }
+ ],
+ "basis": [
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d.md:28（左栏差额/图纸页签区 [12,484,240,128]）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d.md:43（左栏两区总高沿表保持；建筑列表 1280 为 280）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d.md:45（1280@150 至少两张完整建筑卡）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d.md:63（列表 64/160；完整差额在详情层滚动）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:102（采购与余额卡金额五行常驻）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:108（左下区 1280 页签 y484/h32、列表 y516/h64、操作行 y580/h32）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:128（LAY 专用正文 13/16/18，行框 24/26/28）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:209（差额行模板）",
+  "decisions/2026-11-08-r9g14-followups-offscreen-render.md:75（§7(b)5 整行规则保留，首屏空带接受）",
+  "research/2026-11-09-r9g14-claude-dev-batch8-wrap/report.md:44（1280@150 64px 只容一整行 32px，空白 29px）",
+  "research/2026-11-09-r9g14-claude-dev-batch8-wrap/report.md:186（§6-1）",
+  "product/energy-factory-art-p2-r2/src/formal/ui/layout_dialog.gd:247（列表标题句，只读）"
+ ],
+ "recommendation": "A1",
+ "why": "64 的已批定值本来能放 2 整行；空带和“只 1 行”来自产品行盒与重复标题句，不是区域太矮。改几何（A2/A3）要为单一组合破例并压缩建筑列表；而金额汇总已在右栏常驻、完整差额在详情层，首屏不必露出单条金额。若用户坚持首屏看到第一条差额的金额，再选 A2。",
+ "note": "示意图在本体系 LAY-01-1280-150-day-U3 页上只改左栏两区的高度和列表内容（DOM 编辑），列表内容用 R9d4.md:209 模板占位符（{id}/{level}/{真实位置}/{金额}），不是真实数据；列表行沿用本体系现稿 16/26；滚动条未画。",
+ "mark": "几何为本批实测（Chromium）；产品行盒/字号成因为推断"
+}

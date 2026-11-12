@@ -1,0 +1,24 @@
+{
+  "page": "ZH-G1-R3",
+  "design": "无设计图（design_dir 为 null）",
+  "before_read": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R3-1920x1080-100-day.png"],
+  "rows": [
+    {
+      "window": "1920x1080",
+      "scale": 100,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R3-1920x1080-100-day.png",
+      "sha256_from_list": "0e1644f5258eebaf7a6d88bb99e7ae6bec888d75623553f6afbfd982f908a6ab（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，无法按 A3 第 1 节确认与效果图一致，故不判 PASS。目视与 before 无可辨差异（已读 before；推断 hash 差异来自地图动画小块，如风机叶片，未验证）。仍在：警示框三行“…热量超过 100 / 后，每秒额外损失 10 秒寿命；寿命耗尽会发生热损坏，热 / 修更贵，修后暂停。”，“100”“10 秒”未拆、行首无禁则标点、非段末行行尾无空白；按 §12 不计：“热/修”汉字间断行。仍在：警示框文字下约 40 px 空白（既有，minor）。供电路径六节点完整。右栏无半行、无文字消失。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏详情首屏各行（底座占地、设备参数、警示框、供电路径）均完整，无只露上/下半的行；与 before 相同"},
+        {"item": "断行 §12.2 四条；其他连带变化", "verdict": "resolved", "note": "四条均无问题；未见文字消失、截断或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    }
+  ]
+}

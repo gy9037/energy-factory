@@ -1,0 +1,69 @@
+{
+  "page": "ZH-G1-R1",
+  "design_read": [],
+  "design_note": "无设计图（design_dir 为 null），无法对照判一致，最高只能 PARTIAL。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R1-1280x720-100-day.png",
+      "sha256_from_list": "4eed36bec0fc9ba08ac0d951654db56b1fe5a7340ee913f94304964f0331c423（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。画面与 ZH-G1-R0 1280@100 day 目视基本相同（hash 不同）。警示框为 W2 新文案“…热量超 / 过 100 后，每秒额外损失 10 秒寿命；寿命耗尽会 / 发生热损坏，热修更贵，修后暂停。”，汉字间断行按 §12 不计，首行排满；警示框下方约 2 行高空白（同 R0，推断既有）。未见裁切/遮挡/溢出/内部值。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无四条断行问题。"}],
+      "wrap_issues": [],
+      "new_issues": [
+        {"id": "C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE", "desc": "同 ZH-G1-R0：警示框文字下方约 2 行高空白", "severity": "minor", "caused_by_batch8": "否（推断：R0 同变体已确认第七批既有；本页旧图未读）"}
+      ],
+      "batch7_known": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R1-1280x720-100-night.png",
+      "sha256_from_list": "af38b598e12205c74dee4392317892460b9f1108b484b5f067facc113e563d96（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。与 1280 day 同构（夜间地图配色）；警示框断行同 day，按 §12 不计；警示框下方空白（推断既有）。未见新问题。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "同 day。"}],
+      "wrap_issues": [],
+      "new_issues": [
+        {"id": "C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE", "desc": "同上", "severity": "minor", "caused_by_batch8": "否（推断）"}
+      ],
+      "batch7_known": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R1-1920x1080-100-day.png",
+      "sha256_from_list": "6aae7b3e5c9035658e79b37551b0222649359a888b97c067efee9c5911ddbc17（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。与 ZH-G1-R0 1920@100 day 目视相同：警示框“热量超过 100 / 后，…热 / 修更贵，修后暂停。”，“热/修”按 §12 不计（第七批记的既有拆分）；首行以“100”收尾、次行以“后，”起，均不违反四条；警示框下方约 2 行高空白（推断既有）。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无四条断行问题。"}],
+      "wrap_issues": [],
+      "new_issues": [
+        {"id": "C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE", "desc": "同上（1920 约 y415–450）", "severity": "minor", "caused_by_batch8": "否（推断）"}
+      ],
+      "batch7_known": [
+        {"id": "“热/修”拆分（第七批 diff）", "status": "not-counted-under-§12"}
+      ],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R1-1920x1080-100-night.png",
+      "sha256_from_list": "973f0b30dfbb1eb77865c7dc89633f39897e4d4c6e6b91f1ab9831525b560437（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。与 1920 day 同构（夜间配色，选中风机有黄色框高亮）；未见新问题；“热/修”按 §12 不计。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "同 1920 day。"}],
+      "wrap_issues": [],
+      "new_issues": [
+        {"id": "C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE", "desc": "同上", "severity": "minor", "caused_by_batch8": "否（推断）"}
+      ],
+      "batch7_known": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    }
+  ]
+}

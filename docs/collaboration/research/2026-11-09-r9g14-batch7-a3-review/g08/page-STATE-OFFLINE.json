@@ -1,0 +1,82 @@
+{
+  "page": "STATE-OFFLINE",
+  "batch7_items_for_page": ["连带（无本页指定项）"],
+  "design_images_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-OFFLINE/mockup.png (1280/100/day; 无同变体设计图，用于 1280@125 day、1280@100 night)",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-OFFLINE/mockup-1920-100-day.png (1920/100/day; 无同变体设计图，用于 1920@125 day、1920@150 night)"
+  ],
+  "page_level_old_diffs_source": "todo.json batch5_page_json / batch4_page_json 均为 null；以下页面级差异为本人对照设计图所见。",
+  "page_level_diffs_observed": [
+    "Q1 缺失设计要求的地图右上浮卡“离线报告可查看 / 结果已计入存档，无需领取。/ 首次指导保留在下方。/ [查看离线报告]”（组件缺失，major）。产品改为底部状态栏长条提示“离线经营结果已保存：有效 30 秒，维修完成 0 次，热坏 0 台；可查看“离线结果””，并在底栏右侧多出“离线结果”入口。",
+    "Q2 右栏收入卡结构与设计不同（设计“售电收入 / © 待结算 / 首次经营结算后更新”；产品三行“当前收入 1.20/秒、累计收入·近60秒 0.00、已记录 0 秒·售电 24 电量/秒”）。",
+    "Q3 地图头部多“75%”缩放读数；1280@125 下“已购 8×8·64 格…”放在标题下而非地图左下浮签。",
+    "Q4 底部状态栏内容与设计不同（设计“主题：白天·演示布局  鼠标悬停查看·M 移动·R 旋转·Esc 返回”）；状态栏提示文字字号明显大于栏内其他文字。",
+    "Q5 供电路径箭头为小三角/短线，弱于设计箭头。",
+    "Q6 地貌美术与设计整图差异（允许的艺术差异，仅记录）。"
+  ],
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/STATE-OFFLINE-1280x720-125-day.png",
+      "sha256_from_list": "dc8e578aa9ae6108c307fcde5d0a43989ffef0222f347b4dd0330674a3b07768（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：Q1 缺离线报告浮卡（major）；Q2 收入卡结构；Q3 75%/已购位置；Q4 状态栏内容；Q5 箭头弱。对照 mockup.png（无同变体）。",
+      "batch7_items": [
+        {"item": "连带（B1/B2/B3）", "judgement": "no visible regression", "note": "状态栏提示单行完整，未截断；右栏无溢出。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/STATE-OFFLINE-1280x720-100-night.png",
+      "sha256_from_list": "8f0d493a8a97cee2285cf288d482d6536157affb46879282d92fe081bb53eec7（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：Q1–Q5。已购浮签在地图左下（与设计一致）。状态栏提示文字字号明显大于“主题：夜晚·启动参数”等同栏文字。对照 mockup.png（1280/100/day，无同变体；主题不同）。",
+      "batch7_items": [
+        {"item": "连带（B1/B2/B3、C1）", "judgement": "no visible regression", "note": "经营概况数值在 100% 下目视为较粗字重，与标签区分可辨（C1 观察，非本组指定项）。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/STATE-OFFLINE-1920x1080-125-day.png",
+      "sha256_from_list": "872ac02b09531fe31068a0a8adf08aaef5b22532d5c263894e630e80a774e2c9（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：Q1–Q5。顶栏“0研究点”数字与单位间无空格（设计“0 研究点”）；地图视口上下各有一条深色空带（地图头部下方约 y133–150、底部约 y1013–1030），设计地图贴满。经营概况标题与“设备”行间距过紧。对照 mockup-1920-100-day.png（无同变体）。",
+      "batch7_items": [
+        {"item": "连带（B1/B2/B3）", "judgement": "no visible regression", "note": "已对照第六批同位置图，目视无可辨差异。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"id": "C2-R9g14B7-G08-02", "desc": "1920@125 顶栏研究点芯片“0研究点”缺空格（同 STATE-HALT）", "severity": "minor", "caused_by_batch7": "否（已验证：第六批同位置图相同）"},
+        {"id": "C2-R9g14B7-G08-04", "desc": "1920@125/150 地图视口上下出现深色空带，地图未贴满画布区域", "severity": "minor", "caused_by_batch7": "否（已验证 1920@125 day：第六批同位置图相同）"},
+        {"id": "C2-R9g14B7-G08-03", "desc": "经营概况标题与首行间距过紧（同 STATE-HALT）", "severity": "minor", "caused_by_batch7": "否（已验证）"}
+      ],
+      "before_read": true,
+      "before_note": "对照 suite-r3r9g14b6-r2 STATE-OFFLINE-1920x1080-125-day.png：目视无可辨差异。",
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/STATE-OFFLINE-1920x1080-150-night.png",
+      "sha256_from_list": "38a941cf8aba349cb84d7d24b24a18a50f06480300bc6d5dd0e67c6f0506adf6（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：Q1–Q5。地图顶部有窄深色带。状态栏提示字形上下几乎贴到提示框边线（内距很小）。顶栏本变体为“0 研究点”（有空格）。对照 mockup-1920-100-day.png（无同变体）。",
+      "batch7_items": [
+        {"item": "连带（B1/B2/B3）", "judgement": "no visible regression", "note": "未读本变体 before；无断行/截断类新问题。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"id": "C2-R9g14B7-G08-05", "desc": "1920@150 状态栏提示文字上下几乎贴提示框边线，竖向内距不足", "severity": "minor", "caused_by_batch7": "推断：否（同类状态栏在 1920@125 第六批图中已同样偏紧；本变体 before 未读）"}
+      ],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

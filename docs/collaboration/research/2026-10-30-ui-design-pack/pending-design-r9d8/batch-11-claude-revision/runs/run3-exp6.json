@@ -1,0 +1,540 @@
+{
+ "version": "R9d8-b11-20261109-v1",
+ "status": "review-candidate",
+ "run": "run3-exp6",
+ "mode": "exp6",
+ "engineRun": false,
+ "visibleGUI": false,
+ "renderer": "Playwright headless Chromium (chromium.launch({headless:true, ignoreDefaultArgs:[\"--hide-scrollbars\"]}))",
+ "browserVersion": "153.0.8010.12",
+ "deviceScaleFactor": 1,
+ "font": {
+  "family": "SHSCN (CSS @font-face alias, scene.css)",
+  "typeface": "Source Han Sans CN / 思源黑体 CN 2.005R",
+  "faces": [
+   {
+    "cssWeight": 400,
+    "roles": "body and every 400 role",
+    "postscript": "SourceHanSansCN-Regular",
+    "usWeightClass": 400,
+    "file": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-11-claude-revision/fonts/SourceHanSansCN-Regular.otf",
+    "sha256": "e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4"
+   },
+   {
+    "cssWeight": 600,
+    "roles": "every 600 role (decision §10.2: Medium carries 600)",
+    "postscript": "SourceHanSansCN-Medium",
+    "usWeightClass": 500,
+    "file": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-11-claude-revision/fonts/SourceHanSansCN-Medium.otf",
+    "sha256": "a94e558a2fe972bee4f46bce0843abff37063fd68c33f1e7d9058f6f09432b01"
+   }
+  ],
+  "license": {
+   "file": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-11-claude-revision/fonts/LICENSE.txt",
+   "sha256": "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2",
+   "name": "SIL OFL 1.1"
+  },
+  "fontLock": "research/2026-11-09-font-lock-source-han-sans/fonts-manifest.json",
+  "fontSynthesis": "none",
+  "pingFangUsed": false
+ },
+ "inputHashes": {
+  "scene.html": "581f6a91198f332f2dbe83f0d2acae01f76da3d8f9b9ab66d9d0a20026ef6177",
+  "scene.js": "827510b03a4d56a31f91eba9aab6a2efa8841ac821d44aa4567ee5d46498c595",
+  "scene.css": "86525965208eb2999f1ad6dce2cdac727bb175b326567bcd6a666185ea5f334a",
+  "inputs.json": "8061a3efb0205b9ad60258190b86349cac8bd67d649502ea5ce60c3c585eee4d",
+  "prepare.py": "0bfe4f88507f6e48202319ff5d2ddff86259cad26831710b4060562336d2675d",
+  "render.mjs": "ad21b39e3e66fdcb0973877265c39d5c41d75b2e622258a61b72c12b23d94ea5",
+  "fonts/SourceHanSansCN-Regular.otf": "e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4",
+  "fonts/SourceHanSansCN-Medium.otf": "a94e558a2fe972bee4f46bce0843abff37063fd68c33f1e7d9058f6f09432b01"
+ },
+ "generatedAt": "2026-11-09T11:55:16.938Z",
+ "entries": [
+  {
+   "id": "EXP-04-1280-100-day",
+   "condition": {
+    "page": "EXP",
+    "ui": 100,
+    "theme": "day",
+    "w": 1280
+   },
+   "viewport": [
+    1280,
+    720
+   ],
+   "png": "pages/EXP-04-1280-100-day/mockup.png",
+   "runPng": "runs/run3-exp6/pages/EXP-04-1280-100-day/mockup.png",
+   "sha256": "637788ba2c3a3cbc32085b34f570b81d1fc7cc9bc145b632b16632a4da2014d5",
+   "measurements": "pages/EXP-04-1280-100-day/measurements.json",
+   "measurementsSHA256": "9075e7e5e809d8574adf7e7b803048c303b72ef89b9c24ab5aad21cb832f45fc",
+   "extraPngs": [],
+   "errors": 0,
+   "knownNoise": 1,
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "modalOnlyKeyNotContained": 0,
+    "modalOnlyInkOutsideParent": 0,
+    "modalOnlyInkPartiallyClipped": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": {
+     "occludedText": 55,
+     "neighbourInkOverlaps": 3
+    },
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 83,
+    "dataInkTextNodes": 82,
+    "nonDataInkTextNodes": 1,
+    "notMeasurable": {
+     "inputPlaceholders": []
+    },
+    "scrollbarPaint": [],
+    "faceGlyphTally": {
+     "SourceHanSansCN-Regular": 386,
+     "SourceHanSansCN-Medium": 97
+    },
+    "glyphTallyByCssWeight": {
+     "400:SourceHanSansCN-Regular": 386,
+     "600:SourceHanSansCN-Medium": 97
+    },
+    "fontLoad": {
+     "faces": [
+      {
+       "family": "SHSCN",
+       "weight": "400",
+       "style": "normal",
+       "status": "loaded"
+      },
+      {
+       "family": "SHSCN",
+       "weight": "600",
+       "style": "normal",
+       "status": "loaded"
+      }
+     ],
+     "check400": true,
+     "check600": true
+    }
+   }
+  },
+  {
+   "id": "EXP-04-1280-125-day",
+   "condition": {
+    "page": "EXP",
+    "ui": 125,
+    "theme": "day",
+    "w": 1280
+   },
+   "viewport": [
+    1280,
+    720
+   ],
+   "png": "pages/EXP-04-1280-125-day/mockup.png",
+   "runPng": "runs/run3-exp6/pages/EXP-04-1280-125-day/mockup.png",
+   "sha256": "d05f31f7c1c6b084cdf6db0ae83ec42748fc99e1fe087e5e80d7b255aa053f35",
+   "measurements": "pages/EXP-04-1280-125-day/measurements.json",
+   "measurementsSHA256": "e735404cc607ff54c460876268024bcce5057f78c793394accb8b397de993b14",
+   "extraPngs": [],
+   "errors": 0,
+   "knownNoise": 1,
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "modalOnlyKeyNotContained": 0,
+    "modalOnlyInkOutsideParent": 0,
+    "modalOnlyInkPartiallyClipped": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": {
+     "occludedText": 55,
+     "neighbourInkOverlaps": 9
+    },
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 83,
+    "dataInkTextNodes": 82,
+    "nonDataInkTextNodes": 1,
+    "notMeasurable": {
+     "inputPlaceholders": []
+    },
+    "scrollbarPaint": [],
+    "faceGlyphTally": {
+     "SourceHanSansCN-Regular": 386,
+     "SourceHanSansCN-Medium": 97
+    },
+    "glyphTallyByCssWeight": {
+     "400:SourceHanSansCN-Regular": 386,
+     "600:SourceHanSansCN-Medium": 97
+    },
+    "fontLoad": {
+     "faces": [
+      {
+       "family": "SHSCN",
+       "weight": "400",
+       "style": "normal",
+       "status": "loaded"
+      },
+      {
+       "family": "SHSCN",
+       "weight": "600",
+       "style": "normal",
+       "status": "loaded"
+      }
+     ],
+     "check400": true,
+     "check600": true
+    }
+   }
+  },
+  {
+   "id": "EXP-04-1280-150-day",
+   "condition": {
+    "page": "EXP",
+    "ui": 150,
+    "theme": "day",
+    "w": 1280
+   },
+   "viewport": [
+    1280,
+    720
+   ],
+   "png": "pages/EXP-04-1280-150-day/mockup.png",
+   "runPng": "runs/run3-exp6/pages/EXP-04-1280-150-day/mockup.png",
+   "sha256": "098e8c3c6388ff48ba79e0025fe849c498d268fd1d0a3962f7232920560f2f59",
+   "measurements": "pages/EXP-04-1280-150-day/measurements.json",
+   "measurementsSHA256": "9672073ed9447524c372a0777b120120b2a0996db428cea8648d02e47ab455d4",
+   "extraPngs": [],
+   "errors": 0,
+   "knownNoise": 1,
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "modalOnlyKeyNotContained": 0,
+    "modalOnlyInkOutsideParent": 0,
+    "modalOnlyInkPartiallyClipped": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": {
+     "occludedText": 55,
+     "neighbourInkOverlaps": 8
+    },
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 83,
+    "dataInkTextNodes": 82,
+    "nonDataInkTextNodes": 1,
+    "notMeasurable": {
+     "inputPlaceholders": []
+    },
+    "scrollbarPaint": [],
+    "faceGlyphTally": {
+     "SourceHanSansCN-Regular": 386,
+     "SourceHanSansCN-Medium": 97
+    },
+    "glyphTallyByCssWeight": {
+     "400:SourceHanSansCN-Regular": 386,
+     "600:SourceHanSansCN-Medium": 97
+    },
+    "fontLoad": {
+     "faces": [
+      {
+       "family": "SHSCN",
+       "weight": "400",
+       "style": "normal",
+       "status": "loaded"
+      },
+      {
+       "family": "SHSCN",
+       "weight": "600",
+       "style": "normal",
+       "status": "loaded"
+      }
+     ],
+     "check400": true,
+     "check600": true
+    }
+   }
+  },
+  {
+   "id": "EXP-04-1920-100-day",
+   "condition": {
+    "page": "EXP",
+    "ui": 100,
+    "theme": "day",
+    "w": 1920
+   },
+   "viewport": [
+    1920,
+    1080
+   ],
+   "png": "pages/EXP-04-1920-100-day/mockup.png",
+   "runPng": "runs/run3-exp6/pages/EXP-04-1920-100-day/mockup.png",
+   "sha256": "305b1c330138a213634db6d243fa3a96f23e38439382825106a3a964a74576dc",
+   "measurements": "pages/EXP-04-1920-100-day/measurements.json",
+   "measurementsSHA256": "a8212c531e7b6864c2d9997408c902d992758c94ba98bb87765e51e6631c46e0",
+   "extraPngs": [],
+   "errors": 0,
+   "knownNoise": 1,
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "modalOnlyKeyNotContained": 0,
+    "modalOnlyInkOutsideParent": 0,
+    "modalOnlyInkPartiallyClipped": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": {
+     "occludedText": 0,
+     "neighbourInkOverlaps": 0
+    },
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 28,
+    "dataInkTextNodes": 28,
+    "nonDataInkTextNodes": 0,
+    "notMeasurable": {
+     "inputPlaceholders": []
+    },
+    "scrollbarPaint": [],
+    "faceGlyphTally": {
+     "SourceHanSansCN-Medium": 51,
+     "SourceHanSansCN-Regular": 176
+    },
+    "glyphTallyByCssWeight": {
+     "600:SourceHanSansCN-Medium": 51,
+     "400:SourceHanSansCN-Regular": 176
+    },
+    "fontLoad": {
+     "faces": [
+      {
+       "family": "SHSCN",
+       "weight": "400",
+       "style": "normal",
+       "status": "loaded"
+      },
+      {
+       "family": "SHSCN",
+       "weight": "600",
+       "style": "normal",
+       "status": "loaded"
+      }
+     ],
+     "check400": true,
+     "check600": true
+    }
+   }
+  },
+  {
+   "id": "EXP-04-1920-125-day",
+   "condition": {
+    "page": "EXP",
+    "ui": 125,
+    "theme": "day",
+    "w": 1920
+   },
+   "viewport": [
+    1920,
+    1080
+   ],
+   "png": "pages/EXP-04-1920-125-day/mockup.png",
+   "runPng": "runs/run3-exp6/pages/EXP-04-1920-125-day/mockup.png",
+   "sha256": "c92965a8b2316f79f2584e6aa2dd5de4a0d823e2c4e6f9325e60f31a83c679ca",
+   "measurements": "pages/EXP-04-1920-125-day/measurements.json",
+   "measurementsSHA256": "a807a47f2dba56d3285fba67acdbaa6fd061fcc5c0fcc44ae35a859de3ee59fb",
+   "extraPngs": [],
+   "errors": 0,
+   "knownNoise": 1,
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "modalOnlyKeyNotContained": 0,
+    "modalOnlyInkOutsideParent": 0,
+    "modalOnlyInkPartiallyClipped": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": {
+     "occludedText": 0,
+     "neighbourInkOverlaps": 0
+    },
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 28,
+    "dataInkTextNodes": 28,
+    "nonDataInkTextNodes": 0,
+    "notMeasurable": {
+     "inputPlaceholders": []
+    },
+    "scrollbarPaint": [],
+    "faceGlyphTally": {
+     "SourceHanSansCN-Medium": 51,
+     "SourceHanSansCN-Regular": 176
+    },
+    "glyphTallyByCssWeight": {
+     "600:SourceHanSansCN-Medium": 51,
+     "400:SourceHanSansCN-Regular": 176
+    },
+    "fontLoad": {
+     "faces": [
+      {
+       "family": "SHSCN",
+       "weight": "400",
+       "style": "normal",
+       "status": "loaded"
+      },
+      {
+       "family": "SHSCN",
+       "weight": "600",
+       "style": "normal",
+       "status": "loaded"
+      }
+     ],
+     "check400": true,
+     "check600": true
+    }
+   }
+  },
+  {
+   "id": "EXP-04-1920-150-day",
+   "condition": {
+    "page": "EXP",
+    "ui": 150,
+    "theme": "day",
+    "w": 1920
+   },
+   "viewport": [
+    1920,
+    1080
+   ],
+   "png": "pages/EXP-04-1920-150-day/mockup.png",
+   "runPng": "runs/run3-exp6/pages/EXP-04-1920-150-day/mockup.png",
+   "sha256": "0d4f204d0d8376549bf4af6f1514896171568a522cd94d48bd147fb65c9b9a70",
+   "measurements": "pages/EXP-04-1920-150-day/measurements.json",
+   "measurementsSHA256": "6f199d19fa8ff78eff9888e37236f8fa3b8f9e04a387dfab9319c1525b3035b7",
+   "extraPngs": [],
+   "errors": 0,
+   "knownNoise": 1,
+   "gating": {
+    "keyNotContained": 0,
+    "inkPartiallyClipped": 0,
+    "inkOutsideLineBox": 0,
+    "inkOutsideParent": 0,
+    "inkPastAdvance": 0,
+    "neighbourInkOverlaps": 0,
+    "occludedText": 0,
+    "modalOnlyKeyNotContained": 0,
+    "modalOnlyInkOutsideParent": 0,
+    "modalOnlyInkPartiallyClipped": 0,
+    "horizontalScrollOverflow": 0,
+    "missingImages": 0,
+    "fontFaceMismatchGlyphRuns": 0,
+    "sourceHanFacesNotLoaded": 0,
+    "neverFullyVisibleInAnyFrame": 0
+   },
+   "gatingPass": true,
+   "reported": {
+    "backgroundUnderMask": {
+     "occludedText": 0,
+     "neighbourInkOverlaps": 0
+    },
+    "inkFullyHidden": 0,
+    "inkOutsideParentContentBox": 0,
+    "canvasDomAdvanceMismatchOver1px": 0,
+    "textNodes": 28,
+    "dataInkTextNodes": 28,
+    "nonDataInkTextNodes": 0,
+    "notMeasurable": {
+     "inputPlaceholders": []
+    },
+    "scrollbarPaint": [],
+    "faceGlyphTally": {
+     "SourceHanSansCN-Medium": 51,
+     "SourceHanSansCN-Regular": 176
+    },
+    "glyphTallyByCssWeight": {
+     "600:SourceHanSansCN-Medium": 51,
+     "400:SourceHanSansCN-Regular": 176
+    },
+    "fontLoad": {
+     "faces": [
+      {
+       "family": "SHSCN",
+       "weight": "400",
+       "style": "normal",
+       "status": "loaded"
+      },
+      {
+       "family": "SHSCN",
+       "weight": "600",
+       "style": "normal",
+       "status": "loaded"
+      }
+     ],
+     "check400": true,
+     "check600": true
+    }
+   }
+  }
+ ]
+}

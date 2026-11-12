@@ -1,0 +1,259 @@
+{
+  "page": "EXP-04",
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/EXP-04/mockup.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/EXP-04/mockup-1920-100-day.png"
+  ],
+  "candidate_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-11-claude-revision/exp04/candidate-1280-100-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-11-claude-revision/exp04/candidate-1920-100-day.png"
+  ],
+  "before_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-100-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-150-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-100-day.png"
+  ],
+  "page_note": "prev_review 全部为 batch7-or-earlier 且 batch7_review=null，无旧结论可对照。与原设计图（pages-r3/EXP-04）的共同差异 common_diff：(a) 标题‘扩建 E1 · 资金不足’（设计‘扩建 · 资金不足’）；(b) 右侧摘要为‘金币不足，暂不能购买 / 费用：[币]492 = 41 格 × [币]12 / 当前余额 [币]400，还差 [币]92；未执行购买，土地保持未购’（设计为三句‘新增 41 格，需 492。/ 余额 400，还差 92。/ 未执行购买，土地保持未购。’）；(c) 预览为像素风地图 + 金色轮廓（设计为插画 + 软性高亮）；(d) 预览说明两行‘F01 平原试验站 · 扩建 E1 · 新增 41 格（金色轮廓）/ 新增轮廓：共 1 块，41 格（B2–L11 范围内）’（设计一行）；(e) 科技行‘科技条件 / 已研究（单座一级改良）’（设计‘科技 T1-01 / 尚未满足’）；(f) 底注文案不同；(g) 底部按钮更宽、‘返回’带金色焦点框；(h) 弹窗背后左下露出‘新手教程’入门条。按 §13 不计：红色原因块‘无法购买： / · 金币不足，还差 [币] 92’（§13.1 保留）；状态行‘正文 + 2、Medium’（§13.4）；弹窗尺寸及其下方大块空白、125/150 压顶栏、1280@150 压状态栏（§13.3 维持 R9d4 定值）；表格标签亮色、原因行金币图标、1920 次要字号（§13.2/§13.5）。与 batch-11 候选（未获批准，只作对照）相比，结构与文字基本一致，仅原因行颜色为 #ff8a7a 一类原红（候选为偏浅的 #efb5a6 类），本批报告写明沿用原色。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-100-day.png",
+      "sha256_from_list": "bc338729e76e09d3b496e12f414edfa57bdf9719e71ce708567103219fc363ca（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "对照 mockup.png：common_diff (a)–(h) 全部存在。按 §13 不计：原因块、状态行、弹窗尺寸、亮色标签、金币图标。已读 before：原因行由‘· 金币不足，还差 92 金币’变为‘· 金币不足，还差 [币] 92’；‘Esc 返回’、预览说明、底注字号与 before 目视相同（1280 不变，符合 X2）；弹窗外框、标题、状态行位置与 before 相同。目视疑似：原因行‘还差’二字处像有一道细横线（100% 小字号下‘差’字横笔密集所致的可能性大），缩略分辨率下无法确认，未计为问题，见 summary 待确认观察。",
+      "batch9_items": [
+        {"item": "X1 原因块保留", "verdict": "resolved", "note": "‘无法购买：’与‘· 金币不足，还差 [币] 92’两行仍在，红色"},
+        {"item": "X2 次要文字（1280 应不变）", "verdict": "resolved", "note": "与 before 目视同字号；说明两行、底注一行、无裁切"},
+        {"item": "X3 弹窗尺寸", "verdict": "resolved", "note": "外框 ≈[120,80,1160,640] 与 before 相同"},
+        {"item": "X4 状态行", "verdict": "resolved", "note": "‘金币不足，暂不能购买’字号字重与 before 相同"},
+        {"item": "X5 原因行金币图标+数值", "verdict": "resolved", "note": "图标与 92 同行、垂直居中对齐，数值后无‘金币’二字；颜色与 before 同一红色"},
+        {"item": "X6 表格标签亮色", "verdict": "resolved", "note": "标签目视接近正文白，较 before 的灰标签亮；值仍为加重亮色（未取色）"},
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "弹窗遮挡下右栏无可判断的滚动区末行"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-125-day.png",
+      "sha256_from_list": "e751227c6589a08a3e517857ae0405500f336687b04d8e781ed190cd15a857ef（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup.png：common_diff (a)–(g) 存在（入门条被弹窗挡住，仅左缘可见一点）。按 §13 不计：弹窗压顶栏（外框上沿 y≈40）、下方空白、原因块、状态行。",
+      "batch9_items": [
+        {"item": "X1", "verdict": "resolved", "note": "原因块在"},
+        {"item": "X2（1280 不变）", "verdict": "resolved", "note": "Esc 返回、说明两行、底注一行，无裁切（未读 before，按同窗口 100/150 推断字号未变）"},
+        {"item": "X3", "verdict": "resolved", "note": "外框 ≈[80,40,1200,680]，为 R9d4 125% 定值形态（未读 before）"},
+        {"item": "X4", "verdict": "resolved", "note": "状态行仍为加大 Medium"},
+        {"item": "X5", "verdict": "resolved", "note": "‘· 金币不足，还差 [币] 92’同行对齐，无‘金币’尾字"},
+        {"item": "X6", "verdict": "resolved", "note": "标签亮色"},
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无可判断滚动区"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-150-day.png",
+      "sha256_from_list": "09b3f0e9caa0ede27ec508630a39d2c8333c3b3ba727e8088ebf2551f6425aba（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup.png：common_diff (a)–(g) 存在。按 §13 不计：弹窗压顶栏、下沿压状态栏约 8px、下方空白。已读 before：外框、标题、状态行、‘Esc 返回’、说明、底注位置字号与 before 相同；原因行改为金币图标 + 92；表格标签由灰变亮（‘土地包’等对比 before 明显变亮）。",
+      "batch9_items": [
+        {"item": "X1", "verdict": "resolved", "note": "原因块在"},
+        {"item": "X2（1280 不变）", "verdict": "resolved", "note": "与 before 相同"},
+        {"item": "X3", "verdict": "resolved", "note": "外框 ≈[40,24,1240,696] 与 before 相同"},
+        {"item": "X4", "verdict": "resolved", "note": "与 before 相同"},
+        {"item": "X5", "verdict": "resolved", "note": "图标与 92 同行对齐；红色同 before"},
+        {"item": "X6", "verdict": "resolved", "note": "标签较 before 明显变亮"},
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无可判断滚动区"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-04-1280x720-100-night.png",
+      "sha256_from_list": "450a61a7b76fa041f2c2b2fc3fa809a4692746e90e730a4bd213b6d6c83a04a3（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无夜间设计图，对照 mockup.png：common_diff (a)–(h) 存在。按 §13 不计：同 1280@100 day。目视疑似：‘还差’处细横线，同 day，未确认。",
+      "batch9_items": [
+        {"item": "X1", "verdict": "resolved", "note": "原因块在"},
+        {"item": "X2（1280 不变）", "verdict": "resolved", "note": "与同缩放 day 一致"},
+        {"item": "X3", "verdict": "resolved", "note": "外框与 day 相同"},
+        {"item": "X4", "verdict": "resolved", "note": "状态行未变"},
+        {"item": "X5", "verdict": "resolved", "note": "图标与 92 同行对齐"},
+        {"item": "X6", "verdict": "resolved", "note": "标签亮色"},
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无可判断滚动区"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-04-1280x720-125-night.png",
+      "sha256_from_list": "b5e7bba51193fae4e8951e045d9395fbf751e886d0c6b91c22403ef7422b055e（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图：common_diff (a)–(g) 存在。按 §13 不计：同 1280@125 day。",
+      "batch9_items": [
+        {"item": "X1", "verdict": "resolved", "note": "原因块在"},
+        {"item": "X2（1280 不变）", "verdict": "resolved", "note": "与 day 一致"},
+        {"item": "X3", "verdict": "resolved", "note": "外框与 day 相同"},
+        {"item": "X4", "verdict": "resolved", "note": "未变"},
+        {"item": "X5", "verdict": "resolved", "note": "图标与 92 同行对齐"},
+        {"item": "X6", "verdict": "resolved", "note": "标签亮色"},
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无可判断滚动区"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-04-1280x720-150-night.png",
+      "sha256_from_list": "dd952c7f5a13f19aec2370ad1f8f1c946963a5667e15f965f912a782962248d4（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图：common_diff (a)–(g) 存在。按 §13 不计：同 1280@150 day（压状态栏约 8px）。",
+      "batch9_items": [
+        {"item": "X1", "verdict": "resolved", "note": "原因块在"},
+        {"item": "X2（1280 不变）", "verdict": "resolved", "note": "与 day 一致"},
+        {"item": "X3", "verdict": "resolved", "note": "外框与 day 相同"},
+        {"item": "X4", "verdict": "resolved", "note": "未变"},
+        {"item": "X5", "verdict": "resolved", "note": "图标与 92 同行对齐"},
+        {"item": "X6", "verdict": "resolved", "note": "标签亮色"},
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无可判断滚动区"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-100-day.png",
+      "sha256_from_list": "c863b04bd39af60e40af76312f096cdd3d5595fc28541b923bc40860e2c19141（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "对照 mockup-1920-100-day.png（同变体）：common_diff (a)–(h) 存在；设计弹窗 ≈[340,265,1580,815]，实际 ≈[340,180,1580,900]。按 §13 不计：弹窗尺寸与下方约 150px 空白（R9d4 定值）、原因块、状态行、亮色标签、金币图标、1920 次要字号。已读 before：‘Esc 返回’起点由 x≈1510 移到 ≈1502（字变大）、预览说明与底注字号变大且仍分别两行/一行；原因行由‘还差 92 金币’改为‘还差 [币] 92’；标签由灰变亮。",
+      "batch9_items": [
+        {"item": "X1", "verdict": "resolved", "note": "原因块在"},
+        {"item": "X2 1920 次要文字放大", "verdict": "resolved", "note": "三处均比 before（=1280 档）大一档；无裁切，说明两行、底注一行"},
+        {"item": "X3", "verdict": "resolved", "note": "外框与 before 相同"},
+        {"item": "X4", "verdict": "resolved", "note": "状态行与 before 相同"},
+        {"item": "X5", "verdict": "resolved", "note": "图标与 92 同行、对齐；无‘金币’尾字；红色同 before"},
+        {"item": "X6", "verdict": "resolved", "note": "标签较 before 变亮"},
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无可判断滚动区"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-125-day.png",
+      "sha256_from_list": "0917bcf32996fdcdd5907d5c4f39bba57abfe9310cc13313268072d3c9c58a54（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup-1920-100-day.png：common_diff (a)–(h) 存在。按 §13 不计：弹窗尺寸与下方空白等。",
+      "batch9_items": [
+        {"item": "X1", "verdict": "resolved", "note": "原因块在"},
+        {"item": "X2", "verdict": "resolved", "note": "‘Esc 返回’、说明、底注目视大于 1280@125 同一文字；无裁切，说明两行、底注一行（未读 before）"},
+        {"item": "X3", "verdict": "resolved", "note": "外框 ≈[280,140,1640,940]（未读 before）"},
+        {"item": "X4", "verdict": "resolved", "note": "未见变化"},
+        {"item": "X5", "verdict": "resolved", "note": "图标与 92 同行对齐"},
+        {"item": "X6", "verdict": "resolved", "note": "标签亮色"},
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无可判断滚动区"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-150-day.png",
+      "sha256_from_list": "a8fbe42e344f7174b6375a876472ea9cd5b7b2b20307c7cfff999db8601e09a0（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup-1920-100-day.png：common_diff (a)–(h) 存在（地图标题被弹窗盖住右半，属弹窗遮挡背景，正常）。按 §13 不计：弹窗尺寸与下方空白等。",
+      "batch9_items": [
+        {"item": "X1", "verdict": "resolved", "note": "原因块在"},
+        {"item": "X2", "verdict": "resolved", "note": "三处目视大于 1280@150 同一文字；无裁切，说明两行、底注一行（未读 before）"},
+        {"item": "X3", "verdict": "resolved", "note": "外框 ≈[220,100,1700,980]（未读 before）"},
+        {"item": "X4", "verdict": "resolved", "note": "未见变化"},
+        {"item": "X5", "verdict": "resolved", "note": "图标与 92 同行对齐"},
+        {"item": "X6", "verdict": "resolved", "note": "标签亮色"},
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无可判断滚动区"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-04-1920x1080-100-night.png",
+      "sha256_from_list": "b61b277dbdb9822da891d650fbbcb00f431935b367819eb8bfbcbee03f71baeb（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无夜间设计图，对照 mockup-1920-100-day.png：common_diff (a)–(h) 存在。按 §13 不计：同 1920@100 day。",
+      "batch9_items": [
+        {"item": "X1", "verdict": "resolved", "note": "原因块在"},
+        {"item": "X2", "verdict": "resolved", "note": "与 1920@100 day 一致"},
+        {"item": "X3", "verdict": "resolved", "note": "外框同 day"},
+        {"item": "X4", "verdict": "resolved", "note": "未变"},
+        {"item": "X5", "verdict": "resolved", "note": "图标与 92 同行对齐"},
+        {"item": "X6", "verdict": "resolved", "note": "标签亮色"},
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无可判断滚动区"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-04-1920x1080-125-night.png",
+      "sha256_from_list": "5b3e834d89f45e031657ef65fcfb043a583f9216a1a0d5bedea5e7d32f9b42d2（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图：common_diff (a)–(h) 存在。按 §13 不计：同 1920@125 day。",
+      "batch9_items": [
+        {"item": "X1", "verdict": "resolved", "note": "原因块在"},
+        {"item": "X2", "verdict": "resolved", "note": "与 1920@125 day 一致"},
+        {"item": "X3", "verdict": "resolved", "note": "外框同 day"},
+        {"item": "X4", "verdict": "resolved", "note": "未变"},
+        {"item": "X5", "verdict": "resolved", "note": "图标与 92 同行对齐"},
+        {"item": "X6", "verdict": "resolved", "note": "标签亮色"},
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无可判断滚动区"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-04-1920x1080-150-night.png",
+      "sha256_from_list": "da9cfbba39550784ad87988b1b8d1e544e075687a1cb182982a5028bb5536258（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图：common_diff (a)–(h) 存在。按 §13 不计：同 1920@150 day。",
+      "batch9_items": [
+        {"item": "X1", "verdict": "resolved", "note": "原因块在"},
+        {"item": "X2", "verdict": "resolved", "note": "与 1920@150 day 一致"},
+        {"item": "X3", "verdict": "resolved", "note": "外框同 day"},
+        {"item": "X4", "verdict": "resolved", "note": "未变"},
+        {"item": "X5", "verdict": "resolved", "note": "图标与 92 同行对齐"},
+        {"item": "X6", "verdict": "resolved", "note": "标签亮色"},
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无可判断滚动区"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

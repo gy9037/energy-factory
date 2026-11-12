@@ -1,0 +1,49 @@
+{
+  "group": "g10",
+  "pages": ["H02"],
+  "items": [
+    {
+      "id": "D2",
+      "verdict": "resolved",
+      "paths": ["H02 全部 12 行（见 page-H02.json）"],
+      "reason": "12 行（10 个不同 hash）第 3 段均为“同场移动和旋转免费，并保留编号、等级、热量、寿命和维修状态。格子坐标的列依次是 A–Z、AA–AJ，行从 1 起。”单行完整；无行首禁则标点/×/→、无数字与单位拆开、无拉丁词或数字串拆分、无非段末行行尾 ≥2 字空白。"
+    },
+    {
+      "id": "A1",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "H02 帮助弹窗无差额表。"
+    },
+    {
+      "id": "B1",
+      "verdict": "not-in-group",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/H02-1920x1080-150-day.png"
+      ],
+      "reason": "H02 弹窗内无卡片滚动区；todo 列出 B1 但本页不可判。附带观察：背景右栏供电路径卡在 1920 各档完整或被模态弹窗正常覆盖，未见只露上边框或假下边框；1280 各档被弹窗覆盖。"
+    },
+    {
+      "id": "C1",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "H02 无教程浮窗。"
+    },
+    {
+      "id": "整行规则",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "H02 正文短、各档均无滚动区；未见只露上半/下半的文字行，无回退迹象。"
+    }
+  ],
+  "prev_known": [
+    {"issue": "HELP-DIALOG-STRUCTURE（只读说明、描边选中、? 说明行、定位入口改灰字提示、紧凑段距等）", "verdict": "not-resolved", "note": "12 行均仍在"},
+    {"issue": "H02-COPY-VS-MOCKUP（第 3 段“A–Z 和 AA–AJ”文案偏离设计）", "verdict": "resolved", "note": "本批 D2 已改为“列依次是 A–Z、AA–AJ”；与设计稿其余文案差异若存在，仍属需设计决定，本组未重读设计图核对"},
+    {"issue": "C2-R9g14S-STATUSBAR-THEME-MISSING-125-150（1280@125/150 状态栏无“主题：…”）", "verdict": "not-resolved", "note": "1280@125、1280@150 仍在；1920 各档状态栏有主题"},
+    {"issue": "C2-R9g14S-NIGHT-BYTE-IDENTICAL（1280@125/150 夜间与日间字节相同）", "verdict": "not-resolved", "note": "todo.json hash 显示 1280@125/150 night 与 day 仍相同"},
+    {"issue": "1920@100 弹窗较设计窄（约 440–1480 对 340–1580）", "verdict": "not-resolved", "note": "目视仍约 440–1480；本会话未重读设计图"},
+    {"issue": "第五批 C2-R9g14B5-H02-150-TAIL-GAP", "verdict": "resolved", "note": "此前已不在，本批仍不在（第 3 段单行）"},
+    {"issue": "1280@150 第 1 段“缺口 / 格”拆词（第五批记、推断既有）", "verdict": "not-counted", "note": "汉字间断行，按用户第 12 节允许"},
+    {"issue": "底栏约 64px（设计约 66px）", "verdict": "not-counted", "note": "未重读设计图，不作新判定；目视无变化"}
+  ],
+  "new_issues": []
+}

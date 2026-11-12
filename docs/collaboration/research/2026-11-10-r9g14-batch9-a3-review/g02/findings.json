@@ -1,0 +1,52 @@
+{
+  "group": "g02",
+  "scope_pages": ["12SLOT-draft", "12SLOT-draft-selected", "12SLOT-menu", "A-07", "A-10", "A-11", "A-INCOME-PENDING"],
+  "rows_total": 34,
+  "rows_viewed": 34,
+  "counts": {"PASS": 0, "PARTIAL": 10, "FAIL": 24, "not-viewed": 0},
+  "note": "本组 34 张均已由本人 Read；sha256 取自 todo.json，未由本人重算。before 共读 5 张（12SLOT-draft 1280@150 day、A-07 1920@100 night、A-10 1280@125 day、A-11 1280@125 day、A-INCOME-PENDING 1280@125 day；12SLOT-draft-selected、12SLOT-menu 未读），均目视与第九批无可辨差异。本组不含 EXP 页、FLOW-CANCEL-REPAIR、FIRSTRUN-tutorial、12SLOT-locate/tutorial，故 X1–X6、R1、R2、B2b 均 not-in-group。",
+  "items": [
+    {"id": "X1", "verdict": "not-in-group", "paths": [], "reason": "本组无 EXP 页扩建弹窗。"},
+    {"id": "X2", "verdict": "not-in-group", "paths": [], "reason": "本组无 EXP 页扩建弹窗。"},
+    {"id": "X3", "verdict": "not-in-group", "paths": [], "reason": "本组无 EXP 页扩建弹窗。"},
+    {"id": "X4", "verdict": "not-in-group", "paths": [], "reason": "本组无 EXP 页扩建弹窗。"},
+    {"id": "X5", "verdict": "not-in-group", "paths": [], "reason": "本组无 EXP 页扩建弹窗。"},
+    {"id": "X6", "verdict": "not-in-group", "paths": [], "reason": "本组无 EXP 页扩建弹窗。"},
+    {"id": "R1", "verdict": "not-in-group", "paths": [], "reason": "本组无 FLOW-CANCEL-REPAIR。"},
+    {"id": "R2", "verdict": "not-in-group", "paths": [], "reason": "本组无 FIRSTRUN-tutorial。"},
+    {"id": "B2b", "verdict": "not-in-group", "paths": [], "reason": "本组无 12SLOT-locate / 12SLOT-tutorial。"},
+    {
+      "id": "整行规则",
+      "verdict": "resolved",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1280x720-125-day-draft.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1280x720-150-day-draft.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1920x1080-125-day-draft.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1920x1080-150-day-draft.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1280x720-150-day-draft-selected.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1920x1080-150-day-draft-selected.png"
+      ],
+      "reason": "本组含整行滚动区的只有 12SLOT-draft / draft-selected 的差额表（12 张，day/night 各半）。逐张看首屏末行：均为完整行，无只露上半/下半的文字行；墨迹带规则在这些变体中没有让第八批被隐藏的行重新出现（1280@150 仍只一行“差额表（当前预览，实际经营”，1920@125 末行“余额…→预计…”，1920@150 末行“净支出 0 金币”），与第八批 prev_review 及所读 before 一致，判不回退。到底时首行状态本组截图未覆盖（均为首屏），未验证。其余页无整行滚动区首屏末行可检（not-applicable）。"
+    }
+  ],
+  "prev_known": [
+    {"page": "12SLOT-draft", "variant": "1280@125 day/night", "issue": "差额表两整行，末行与按钮行几乎无空白，无半行；按 §12 不计“继/续”", "verdict": "not-counted（非缺陷，状态保持）"},
+    {"page": "12SLOT-draft", "variant": "1280@125 day", "issue": "建造列表“结束建造”上方露第 4 张卡上边框（观察）", "verdict": "not-resolved（仍在；已列需设计决定“整块隐藏后卡片只露上边框”）"},
+    {"page": "12SLOT-draft", "variant": "1280@150 day/night", "issue": "差额表只显示一整行，下方约 29–30px 空白（minor，已列需设计决定）", "verdict": "not-resolved（仍在；已列需设计决定，不判本批未修）"},
+    {"page": "12SLOT-draft", "variant": "1280@150 day/night", "issue": "建造列表第 3 卡“太阳能电站”只露上半（观察）", "verdict": "not-resolved（仍在）"},
+    {"page": "12SLOT-draft", "variant": "1920@125 day/night", "issue": "差额表末行隐藏后留白约 20px（minor，已列需设计决定）", "verdict": "not-resolved（仍在；已列需设计决定）"},
+    {"page": "12SLOT-draft", "variant": "1920@150 day/night", "issue": "差额表末行隐藏后留白约 25px（minor，已列需设计决定）", "verdict": "not-resolved（仍在；已列需设计决定）"},
+    {"page": "12SLOT-draft-selected", "variant": "1280@150 day/night", "issue": "建造列表第 3 卡“太阳能电站”标题下半被裁（C2-R9g14B7-g03-004）", "verdict": "not-resolved（仍在，不在本批范围）"},
+    {"page": "12SLOT-draft-selected", "variant": "1280@150 day", "issue": "模态顶/底露底层主界面顶栏、状态栏残影", "verdict": "not-resolved（仍在，既有）"},
+    {"page": "12SLOT-draft-selected", "variant": "1280@150 day/night", "issue": "差额表首屏只剩 1 整行，下方约 1 行空白（已列需设计决定 §6-1）", "verdict": "not-resolved（仍在；已列需设计决定）"},
+    {"page": "12SLOT-draft-selected", "variant": "1920@150 day/night", "issue": "差额表“余额…”整行隐藏、下方空白 <1 行（已列需设计决定）", "verdict": "not-resolved（仍在；已列需设计决定）"},
+    {"page": "12SLOT-menu", "variant": "1920@150 night", "issue": "建造列表末卡“太阳能阵列”被视口底截去次行与半个图标（major，既有）", "verdict": "not-resolved（仍在，不在本批范围）"},
+    {"page": "12SLOT-menu", "variant": "1920@150 night", "issue": "副标题字号大于标题（C2-R9g14B7-g03-002，minor 既有）", "verdict": "not-resolved（仍在）"},
+    {"page": "A-10", "variant": "1280@125 day、1920@100 night", "issue": "横幅文案含“（注入）”、收入卡结构、底栏胶囊（文字贴近边框）、建造未灰显、“布局…”未禁用、缩放标签、⊗ 图标、经营概况无分隔线等页面级差异", "verdict": "not-resolved（仍在；A-10 在本批“不在本批”）"},
+    {"page": "A-11", "variant": "1280@125 day（第七批记）", "issue": "红色卡末行孤字“看。”、“成就与图/纸保留。”拆开“图纸”", "verdict": "not-counted（按 §12：段末单字与汉字间断行不计；现象仍在）"},
+    {"page": "A-11", "variant": "1280@125 day、1920@100/125 day、1920@100/125/150 night", "issue": "common_diffs_vs_design 页面级差异；状态栏主题段与设计不同；1280 场地徽章位置", "verdict": "not-resolved（仍在）"},
+    {"page": "A-INCOME-PENDING", "variant": "1280@125/150 day、1280@100 night、1920@100 day、1920@150 night", "issue": "common_page_diffs_vs_design（教程横幅多出、缩放标签、状态栏主题段、收入卡字号层级、“0 研究点”层级等）；经营概况数值 Medium（§11.3 已定）；150% 缩放层级不明显", "verdict": "not-resolved（仍在；经营概况 Medium 按已定口径 not-counted）"}
+  ],
+  "new_issues": [],
+  "new_issues_note": "本组未发现由第九批引起的新差异。观察到但判为既有（非本批）的项已写入各页 diff，不另编号：A-07/A-10 1920 状态栏通知胶囊字号大于同栏其他文字；A-10 1280@125 与 A-INCOME-PENDING 1280@125 收入卡第 2、3 行之间约 25px 空白（before 相同）；A-11 1280@125 状态栏无主题段（before 相同）。"
+}

@@ -1,0 +1,51 @@
+{
+ "page": "ZH-AGG",
+ "batch7_items": ["连带（无本页指定项）"],
+ "design_read": ["无设计图（design_dir 为 null），按任务表与 A3 第 1 节判定"],
+ "old_diff_source": "todo.json 中 batch5_page_json / batch4_page_json 均为 null；以下“仍在”为本人所见、第六批同位置图（已读 day）同样存在的问题",
+ "page_level_diffs_seen": [
+  "仍在：右栏滚动区首屏末行“供电路径”卡的链路节点行（发电/升压/输电）只露出顶部约 8 px，被“热修…”按钮行半遮（A3 第 1 节第 4 条：裁切/遮挡）",
+  "仍在：超温警示框正文“每秒额外损/失 10 秒寿命”把“损失”拆在两行（拆词）",
+  "仍在：超温警示框正文下方约 40 px 空白（框高固定，内容不满），层次弱"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-AGG-1280x720-100-day.png",
+   "sha256_from_list": "667b0fbba9138dd0e845c910a0d0f25525af09543a2dc34b83864c2647f69e05（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。仍在：右栏供电路径节点行被热修按钮行半遮；警示框“损/失”拆词；警示框下方空白。与第六批同位置图对比：唯一可见变化是地图悬浮标签“风机底座 · 1×1”右边框外移约 2–3 px，末字“1”与右边框之间留出与左侧相近的内距。",
+   "batch7_items": [
+    {"item": "连带：B3 标签右内距（通用改动）", "status": "resolved", "note": "“风机底座 · 1×1”末字不再贴边（对照 before：框右缘约 481→484 px），与“2座”标签观感一致。"},
+    {"item": "连带：B1 断行保护", "status": "not-resolved", "note": "警示框“损/失”拆词仍在（“损失”不在 CJK_WORDS 词表；本页非 B1 指定页，记录观察）；“100 热量”“10 秒”“24 电量/秒”“150 热量”“0 秒”数字与单位未拆。"},
+    {"item": "连带：B2 整行规则", "status": "not-resolved", "note": "右栏详情滚动区首屏末行（供电路径节点行）仍被按钮行半遮；实现者称 selection_panel.gd:159 右栏详情已接入整行规则，但本图中未见生效（推断：整行规则按“行/卡”计算，节点行所在卡跨越视口底边）。本页非 B2 指定页，记录观察。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-ZH-AGG-RIGHT-SCROLL-HALF-ROW", "desc": "右栏详情首屏末行（供电路径节点行）被“热修…”按钮行半遮，仅露顶部约 8 px；第六批已存在，本行 batch6_issues 未登记，此处补记", "severity": "major", "caused_by_batch7": "否（确认：第六批同位置图相同）；本批 B2 通用整行规则未覆盖到此处"},
+    {"id": "C2-R9g14B7-ZH-AGG-WARN-WORD-SPLIT", "desc": "超温警示框“每秒额外损/失 10 秒寿命”拆开“损失”", "severity": "minor", "caused_by_batch7": "否（确认：第六批同位置图相同）"}
+   ],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-AGG-1280x720-100-night.png",
+   "sha256_from_list": "1ca40dd9f8bdaebd6b40e25356e7963273ae1e0eac0790364548056acd0b1614（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。与 day 一致（主题色不同）：右栏供电路径节点行被按钮行半遮；警示框“损/失”拆词；警示框下方空白；“风机底座 · 1×1”标签右内距正常。",
+   "batch7_items": [
+    {"item": "连带：B3 标签右内距（通用改动）", "status": "resolved", "note": "末字不贴边（未读 night before，按 day 对照推断）。"},
+    {"item": "连带：B1 断行保护", "status": "not-resolved", "note": "同 day：“损/失”拆词仍在。"},
+    {"item": "连带：B2 整行规则", "status": "not-resolved", "note": "同 day：节点行被半遮。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-ZH-AGG-RIGHT-SCROLL-HALF-ROW", "desc": "同 day", "severity": "major", "caused_by_batch7": "否（推断，day 已确认）"},
+    {"id": "C2-R9g14B7-ZH-AGG-WARN-WORD-SPLIT", "desc": "同 day", "severity": "minor", "caused_by_batch7": "否（推断，day 已确认）"}
+   ],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

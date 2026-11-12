@@ -1,0 +1,46 @@
+{
+  "page": "A-07",
+  "design": "设计目录 pages-r3/A-07；读 mockup-1280-125-day.png（同变体）、mockup-1920-100-night.png（同变体）；1920@125 night 有同变体设计图 mockup-1920-125-night.png，但每页设计图上限 2 张，未读，按 mockup-1920-100-night.png 结构判。",
+  "before_read_list": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/A-07-1920x1080-100-night.png"
+  ],
+  "page_note": "三张 prev_review 均为 batch7-or-earlier 且 batch7_review 为 null，无已知旧结论可逐条对照。页面级差异（与设计不一致）：设计为地图右上角小卡“离线报告可查看 / 结果已计入存档，无需领取。/ 首次指导保留在下方。/ 查看离线报告”，产品为居中模态“离线经营结果（已计入存档）”含 5 行明细与“知道了”按钮；设计收入卡“售电收入 · 待结算 / 首次经营结算后更新”，产品为“当前收入 1.32/秒 · 累计收入 · 近60秒 0.00 · 已记录 0 秒 · 售电 24 电量/秒”；产品供电路径“发电 !停机”红色、状态栏“发电停机”，设计全部“✓ 正常”“供电链完整”；产品顶栏时间“15:59 下午”、金币 1,577，设计“06:00 早高峰”、980；产品状态栏通知胶囊“离线经营结果已保存：…可查看“离线结果””，设计无；地图美术与设计不同（设计有湖泊、河流、房屋）。本页无整行滚动区首屏末行可检。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/A-07-1280x720-125-day.png",
+      "sha256_from_list": "346b5bac6c4408c8cd2f71582ce067b5ffd85b72aaf15317861ed3ffde7728b9（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup-1280-125-day.png。页面级差异见 page_note（居中模态 vs 设计右上小卡、收入卡结构、发电停机、时间/金币、状态栏通知胶囊、地图美术）；另：1280 下“已购 8×8 · 64 格 · 外围为永久地貌”在场地标题下方副行，设计为地图左下角徽章；产品显示“75%”缩放标签，设计无。模态正文 5 行单行完整，最后一行到分隔线之间约 40px 空白（minor 留白）。无已知旧结论（prev batch7_review 为 null）；未读 before。",
+      "batch9_items": {"整行规则不回退": "not-applicable（无整行滚动区首屏末行）", "断行与连带变化": "resolved（模态正文、状态栏均单行，无四条问题；无文字消失/截断/跳动）"},
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/A-07-1920x1080-100-night.png",
+      "sha256_from_list": "28cd54328af3731b57cdc1b19fa2b673aedaf5c853a618ce4d8bad13b8222cdb（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup-1920-100-night.png。页面级差异见 page_note；另：“适配视口 · 81%”标签设计无；状态栏“主题：夜晚 · 启动参数”≠设计“主题：手动夜晚 · 演示布局”；状态栏通知胶囊文字字号明显大于同栏“主题：夜晚 · 启动参数”等文字（层级不一，minor，推断既有）。读 before（第八批同位置）对照：目视与 before 无可辨差异。",
+      "batch9_items": {"整行规则不回退": "not-applicable", "断行与连带变化": "resolved（目视与 before 无可辨差异）"},
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/A-07-1920x1080-125-night.png",
+      "sha256_from_list": "4221d1fbe9de6360f37be4b240af7edcb8e8505bac0a53912a33eb70fc995681（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "未读同变体设计图（上限），按 mockup-1920-100-night.png 结构判。页面级差异见 page_note；“75%”缩放标签；状态栏“主题：夜晚 · 启动参数”。模态正文 5 行完整、按钮完整。未读 before；未见文字消失、截断或布局跳动。",
+      "batch9_items": {"整行规则不回退": "not-applicable", "断行与连带变化": "resolved"},
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

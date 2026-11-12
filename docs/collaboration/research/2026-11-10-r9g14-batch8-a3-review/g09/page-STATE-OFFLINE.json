@@ -1,0 +1,58 @@
+{
+  "page": "STATE-OFFLINE",
+  "design_read": ["pages-r3/STATE-OFFLINE/mockup-1920-100-day.png（无同变体设计图，三行均按此结构比对；mockup.png 未读）"],
+  "batch8_items_for_page": ["W1/W2 断行（§12.2 四条）"],
+  "q_codes_note": "第七批 Q1–Q5 编号定义不在 todo.json；本人所见对应差异：①缺设计地图右上角“离线报告可查看 / 结果已计入存档，无需领取。/ 首次指导保留在下方。/ [查看离线报告]”提示卡；②改为底部状态栏带框长条“离线经营结果已保存：有效 30 秒，维修完成 0 次，热坏 0 台；可查看“离线结果””，且其字号大于同栏其他文字；③状态栏右侧多出“离线结果”入口；④收入卡为“当前收入 1.20/秒 · 累计收入 · 近60秒 0.00 · 已记录 0 秒 · 售电 24 电量/秒”，设计“售电收入 待结算 / 首次经营结算后更新”；⑤地图头部缩放徽标“75%”、顶栏“已保存”带图标、铃铛带未读点（设计无）。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/STATE-OFFLINE-1280x720-100-night.png",
+      "sha256_from_list": "e79e87931e4120363c017109067a0d847082488903cc53807f5ee0fa87906df0（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图（主题也不同），按 mockup-1920-100-day.png 结构比",
+        "仍在：q_codes_note ①–⑤（第七批 Q1–Q5）",
+        "仍在：状态栏离线提示字号明显大于“主题：夜晚 · 启动参数”等同栏文字",
+        "已购浮签在地图左下（与设计一致）"
+      ],
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "收入卡“已记录 0 秒 · 售电 24 电量/秒”、状态栏提示“有效 30 秒”“0 次”“0 台”均数字单位同行；无行首禁则；无行尾空白问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/STATE-OFFLINE-1920x1080-125-day.png",
+      "sha256_from_list": "209c2ad8f5c2bd92deb3951c498c066c623465ad02d68a01d0e383b4df6650e7（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，按 mockup-1920-100-day.png 比",
+        "仍在：q_codes_note ①–⑤（第七批 Q1–Q5）",
+        "仍在（C2-R9g14B7-G08-02）：顶栏研究点芯片“0研究点”，“0”与“研究点”之间目测只有约 2px 间隙，未见设计“0 研究点”的明显空格（目测，未放大确认）",
+        "仍在（C2-R9g14B7-G08-04）：地图视口上下各一条深色空带（约 y133–150、y1013–1030，目测），设计地图贴满",
+        "仍在（C2-R9g14B7-G08-03）：经营概况标题与“设备”行间距偏紧"
+      ],
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见正文无四条断行问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/STATE-OFFLINE-1920x1080-125-night.png",
+      "sha256_from_list": "805ab9b6e55b4fc65b2e8039d27e0121a862acb4c9462881fcd6843c60610757（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无第七批复验结论；无同变体设计图，按 mockup-1920-100-day.png 结构比",
+        "q_codes_note ①–⑤ 同样可见；顶栏“0研究点”间距同 day；地图上下深色空带同 day；经营概况标题与首行间距偏紧"
+      ],
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见正文无四条断行问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    }
+  ]
+}

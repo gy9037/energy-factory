@@ -1,0 +1,52 @@
+{
+ "group": "g05",
+ "pages": ["A-INCOME-PENDING", "BUILD-INVALID", "BUILD-LOCKED"],
+ "rows_total": 14,
+ "rows_viewed": 14,
+ "counts": {"PASS": 0, "FAIL": 14, "PARTIAL": 0, "not-viewed": 0},
+ "items": [
+  {
+   "item": "W1/W2",
+   "verdict": "resolved",
+   "scope_note": "仅就本组 14 张图而言；其他组页面（SET-*、12SLOT-settings、STATE-BANKRUPT、REG-*、LAY-*、12SLOT-draft 等）不在本组",
+   "evidence": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/BUILD-INVALID-1920x1080-125-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/BUILD-INVALID-1920x1080-150-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/BUILD-INVALID-1920x1080-100-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/BUILD-INVALID-1280x720-100-day.png"
+   ],
+   "reason": "BUILD-INVALID 散热警告框（A-02 类风险说明，新文案“热量超过 100 后”）在 1280@100、1920@100/125/150 day/night 8 张中：行首无禁则标点/×/→；“100 后”“10 秒”未拆；无拉丁/数字串拆；非段末行行尾无 ≥2 字空白（第七批 1920@125/150 “超过”后 2–3 字空白已不在）。A-INCOME-PENDING 与 BUILD-LOCKED 可见文字均为单行，按四条无问题。文案改动“超过 100 热量后”→“热量超过 100 后”偏离产品原文，实现者已列 D8 §6 第 4 条需设计决定，本人不判定是否接受。"
+  },
+  {"item": "W3", "verdict": "not-in-group", "evidence": [], "reason": "帮助页 H01–H14 不在本组"},
+  {"item": "B2", "verdict": "not-in-group", "evidence": [], "reason": "本组页面无 B2 列出的整行滚动区（差额表、右栏详情列出变体、帮助目录）。本组可见的建造列表末卡裁切（BUILD-INVALID 1280@100/1920@100/125/150、BUILD-LOCKED 1280@150）属 D8 §5 明列未接入整行规则的滚动区，不作为 B2 未修"},
+  {"item": "B2b", "verdict": "not-in-group", "evidence": [], "reason": "12SLOT-locate / 12SLOT-tutorial 不在本组"}
+ ],
+ "batch7_known": [
+  {"id": "C2-R9g14B7-G10-01", "desc": "散热警告框“寿命耗尽会发 / 生热损坏”拆开“发生”", "verdict": "not-counted-under-§12", "note": "现断为“发生热/损坏”（1920@125/150）、“热/修更贵”（1920@100）、“寿命耗尽/会发生”（1280@100），均为汉字间断行"},
+  {"id": "C2-R9g14B7-G10-02", "desc": "散热警告框首行“…只升不降。超过”后行尾空白约 2–3 字宽", "verdict": "resolved", "note": "1920@125/150 day/night 首行现为“…只升不降。热量超过”，行尾贴近框右缘，无 ≥2 字空白"},
+  {"id": "BUILD-INVALID 150 左栏末卡“太阳能阵列”仅露上半", "verdict": "not-resolved", "note": "仍在（1920@150 day/night）；建造列表不在第八批范围（D8 §5）"},
+  {"id": "BUILD-INVALID 150 散热警告框文字仍为小字号", "verdict": "not-resolved", "note": "仍在（1920@150 day/night），推断为既有"},
+  {"id": "A-INCOME-PENDING 1280@125 day common_diffs_vs_design 与经营概况数值加粗", "verdict": "not-resolved", "note": "页面级差异全部仍在；数值加粗属 §11.3 已定，不作缺陷"},
+  {"id": "BUILD-INVALID common_page_diffs（125/150 day/night）", "verdict": "not-resolved", "note": "页面级差异仍在，本批不在范围"}
+ ],
+ "new_issues": [
+  {
+   "id": "C2-R9g14B8-G05-01",
+   "page": "BUILD-INVALID",
+   "variants": ["1920x1080@100/125/150 day", "1920x1080@100/125/150 night"],
+   "phenomenon": "右栏供电路径卡下方红色错误条“与已有设备 #2 重叠”左端的图标被错误条左边框裁去，只露一小段（看似“:”）；错误条本身也是设计中没有的区块",
+   "design_basis": "pages-r3/BUILD-INVALID/mockup-1920-100-day.png 右栏无此错误条",
+   "severity": "minor",
+   "caused_by_batch8": "推断否：本批未改此控件（D8 §9 文件清单与 §2 未涉及），第七批复验未单独记录；未读第七批 1920 同位置图核对，归因待其他组或统筹核对"
+  },
+  {
+   "id": "C2-R9g14B8-G05-02",
+   "page": "BUILD-INVALID",
+   "variants": ["1280x720@100 day/night", "1920x1080@100/125/150 day/night"],
+   "phenomenon": "散热警告框文字只占 3 行，框内下方约 1.5–2.5 行高空白（150% 最明显）",
+   "design_basis": "设计无此警告框（多出区块）；空白属留白问题",
+   "severity": "minor",
+   "caused_by_batch8": "确认否：第七批 1280@100 day 同位置图框高与空白相同（本人对照），本批只改了框内断行"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+  "accepted": true,
+  "accepted_at": "2026-11-09T09:43:35+08:00",
+  "executor": "Claude (claude-opus-5-5), session 13e28f11-55ee-471f-9dd5-059d3b874e8b (per launch.json session_requested; not independently verified from inside the session)",
+  "files_read": [
+    "R/decisions/2026-11-08-r9g14-followups-offscreen-render.md",
+    "R/research/2026-10-12-P5-commercial-font-options.md",
+    "P/COPYRIGHT.md",
+    "P/docs/verification/P5-resources.md",
+    "P/src/formal/ui/money_label.gd",
+    "P/src/formal/ui/r3_style.gd",
+    "R/AGENTS.md (system-provided)",
+    "P/AGENTS.md (system-provided)"
+  ],
+  "scope_accepted": [
+    "Lock Source Han Sans simplified-Chinese static OTF (Regular/Medium/Bold) from adobe-fonts/source-han-sans fixed release tag only",
+    "Record URL, tag, commit, sha256, bytes, internal names/versions; keep files unmodified",
+    "Character coverage check of player-visible text in P/src/formal and P/content (read-only) via script in O and headless Chromium",
+    "Specimen PNG (PingFang SC vs Source Han Sans R/M/B at 14/16/18/20px) as design material only",
+    "Draft resource entry in O only; report.md, fonts-manifest.json, done.json (status review)"
+  ],
+  "out_of_scope": [
+    "Any write outside O; any change to P; git; running Godot or the game; visible browser; killing processes",
+    "Downloading from any source other than the adobe-fonts/source-han-sans GitHub release; system fonts copy/download",
+    "Self-acceptance"
+  ]
+}

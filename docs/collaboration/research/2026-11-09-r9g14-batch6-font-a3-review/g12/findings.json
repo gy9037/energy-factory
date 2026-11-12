@@ -1,0 +1,23 @@
+{
+  "group": "g12",
+  "note": "只记录换字体带来的问题；未判定页面整体 PASS/FAIL；结果由统筹与其他组合并核定。",
+  "findings": [
+    {
+      "id": "C2-R9g14B6-REG-DETAIL-01",
+      "page": "REG-DETAIL",
+      "variants": ["1920x1080@100 day", "1920x1080@100 night"],
+      "phenomenon": "“地形与建设空间”卡正文“开阔草甸 · 林丘环绕。初始可建 64 格；扩建按顺序逐块开放（2 段）。64 格永久地形不可建造，扩建也不会收费买它们。”末尾句号“。”单独折到第二行行首，形成行首标点/孤立标点，卡片多出一行。第五批同位置为单行。",
+      "severity": "minor",
+      "before_compared": true,
+      "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b5/jobs/r3s4-shot-1920-day/screens/REG-DETAIL-1920x1080-100-day.png",
+      "caused_by_font": "确认（day 对照 before 确认行宽增加——全角“·”与字宽变化——导致折行；night 未单独对照，同文案同宽，推断相同）",
+      "info_lost": false
+    }
+  ],
+  "observations_not_findings": [
+    "全组“·”分隔符全角后普遍变松（LAY-08、OPS-*、REG-*），未见溢出或重叠；属实现者已报需设计决定项 5-1。",
+    "LAY-08 的“1×1”“2×2”中“×”为全角，略松；本组不可见建造预览“× ”前缀。",
+    "LAY-08 1920@150 左下差额滚动表末行由完整可见变为视口下缘半行，属行高 +1~2px 后滚动位置变化，可滚动查看（对照 1920@150 day before）。",
+    "OPS-LOCKED 12 张截图与 OPS-LIST 对应变体 hash 相同，画面为“运营 · 列表”；页面状态问题不属本轮字体范围，仅供统筹参考。"
+  ]
+}

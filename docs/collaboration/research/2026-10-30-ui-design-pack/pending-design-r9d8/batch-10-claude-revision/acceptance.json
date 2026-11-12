@@ -1,0 +1,36 @@
+{
+  "accepted": true,
+  "accepted_at": "2026-11-09T02:26:38Z",
+  "version": "R9d8-b10-20261109-v1",
+  "role": "R9d8 continuation design executor (batch-10 font revision), new Claude session; not product implementer/reviewer/coordinator",
+  "session": "4e785d1f-6653-4eeb-ba3f-d1295c3262d6 (launch.json session_requested; not independently verified in-session)",
+  "filesRead": [
+    "B9/report.md",
+    "B9/CHANGES.md",
+    "B9/done.json",
+    "B9/launch.json",
+    "B9/pslog.sh",
+    "V9/summary.md",
+    "V9/review.json",
+    "FL/report.md",
+    "FL/fonts-manifest.json",
+    "R/decisions/2026-11-08-r9g14-followups-offscreen-render.md §8-§10"
+  ],
+  "acceptedScope": [
+    "copy B9 design source to O, record B9 hashes and recheck at end, CHANGES.md",
+    "replace font with Source Han Sans CN Regular(400 roles)/Medium(600 roles) via local @font-face from O/fonts (sha256 checked vs FL manifest), font-synthesis:none, no PingFang; prove usage per page",
+    "✗ -> × if present",
+    "re-render all pages (--all, route, fixture-long, FILTERSCROLL compare pages); selftest first",
+    "font-width impact list vs B9 measurements; fix per existing rules or list needs-design-decision",
+    "600-role (Medium) hierarchy judgement with screenshot locations (no final approval)",
+    "keep B9 card border convention (R9d8-B09-R01 closed by user §10.4)"
+  ],
+  "keptLimitations": [
+    "1920 DEV font size (R9d4.md:128)",
+    "32 geometry FAIL",
+    "C2-DEV-SHARED-ACTION",
+    "C2-OPS-MONEY-VISIBILITY",
+    "Godot glyph output may differ from Chromium"
+  ],
+  "boundaries": "headless Chromium via Playwright only; writes only in O; no tmp, git, network, npm install, GUI, Godot, process kill; no COVER expansion, no economy/copy semantics change; review-candidate only"
+}

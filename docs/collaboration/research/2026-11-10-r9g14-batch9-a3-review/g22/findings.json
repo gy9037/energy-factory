@@ -1,0 +1,42 @@
+{
+  "group": "g22",
+  "pages": ["LAY-08", "LAY-02"],
+  "rows_total": 6,
+  "items": [
+    {"id": "X1", "verdict": "not-in-group", "paths": [], "reason": "本组 LAY-08/LAY-02 无扩建弹窗"},
+    {"id": "X2", "verdict": "not-in-group", "paths": [], "reason": "同上"},
+    {"id": "X3", "verdict": "not-in-group", "paths": [], "reason": "同上"},
+    {"id": "X4", "verdict": "not-in-group", "paths": [], "reason": "同上"},
+    {"id": "X5", "verdict": "not-in-group", "paths": [], "reason": "同上"},
+    {"id": "X6", "verdict": "not-in-group", "paths": [], "reason": "同上"},
+    {"id": "R1", "verdict": "not-in-group", "paths": [], "reason": "本组无 FLOW-CANCEL-REPAIR"},
+    {"id": "R2", "verdict": "not-in-group", "paths": [], "reason": "本组无 FIRSTRUN-tutorial"},
+    {"id": "B2b", "verdict": "not-in-group", "paths": [], "reason": "本组无 12SLOT-locate/tutorial"},
+    {
+      "id": "整行规则",
+      "verdict": "resolved",
+      "paths": [
+        "…/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/LAY-08-1920x1080-125-night.png",
+        "…/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/LAY-08-1920x1080-150-night.png",
+        "…/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/LAY-02-1920x1080-125-day.png",
+        "…/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/LAY-02-1920x1080-150-day.png",
+        "…/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/LAY-02-1920x1080-125-night.png",
+        "…/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/LAY-02-1920x1080-150-night.png"
+      ],
+      "reason": "6 张中差额表首屏末行均为整行（125：余额…→预计…；150：净支出/净收入），右栏草稿最新预览与说明各行整行，未见半行；首屏行数与上一轮（第八批）描述一致，未出现新行或行被隐藏。LAY-08 1920@125 night 读 before 核对，目视无可辨差异（推断 hash 差异来自地图动画小块，未经像素比对验证）。"
+    }
+  ],
+  "prev_known": [
+    {"page": "LAY-08", "variant": "1920@125 night", "issue": "页面级差异 ①–④（布局草稿背景、确认框文案等）", "status": "not-resolved"},
+    {"page": "LAY-08", "variant": "1920@150 night", "issue": "页面级差异 ①–⑤，模态压右栏首字", "status": "not-resolved"},
+    {"page": "LAY-08", "variant": "1920@150 night", "issue": "差额表余额行整行隐藏、下方约 1 行空白（已列需设计决定）", "status": "not-counted"},
+    {"page": "LAY-02", "variant": "1920@125 day/night", "issue": "页面级结构差异", "status": "not-resolved"},
+    {"page": "LAY-02", "variant": "1920@125 day", "issue": "确认框风险行下约 3 行空白", "status": "not-resolved"},
+    {"page": "LAY-02", "variant": "1920@125 day/night", "issue": "差额表“退款…”行整行隐藏、其下约 1 行空白（已列需设计决定）", "status": "not-counted"},
+    {"page": "LAY-02", "variant": "1920@150 day/night", "issue": "页面级结构差异；确认框右缘压背景右栏左缘", "status": "not-resolved"},
+    {"page": "LAY-02", "variant": "1920@150 day/night", "issue": "风险行下约 2–3 行空白", "status": "not-resolved"},
+    {"page": "LAY-02", "variant": "1920@150 day/night", "issue": "差额表“余额…”行整行隐藏、其下约 1 行空白（已列需设计决定）", "status": "not-counted"},
+    {"page": "LAY-02/LAY-08", "variant": "全部", "issue": "上一轮已不在的差额表半行", "status": "resolved"}
+  ],
+  "new_issues": []
+}

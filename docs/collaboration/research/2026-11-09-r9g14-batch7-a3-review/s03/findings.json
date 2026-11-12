@@ -1,0 +1,65 @@
+{
+ "group": "s03",
+ "scope": "第六批 A3 font-issue 问题在第七批（suite-r3r9g14b7-r2）对应截图上的逐条复查；SET-NIGHT、FLOW-CANCEL-REPAIR、FLOW-REPAIR、H04、H10、LAY-04，共 31 行截图",
+ "not_scope": "不判页面整体 PASS/FAIL；不并入任何旧分账；不影响发布门槛",
+ "counts": {
+  "issue_entries_total": 41,
+  "resolved": 12,
+  "not-resolved": 4,
+  "changed": 25,
+  "observations_not_counted": {"total": 2, "not-resolved": 2, "note": "H04 1280@125 day/night“另一 / 方”断行，第六批原记为观察、不单独计问题"}
+ },
+ "images": {"rows": 31, "read": 29, "same_hash_rows": 2, "before_images_read": 1, "unchanged_since_batch6_rows": 0},
+ "findings": [
+  {"id": "s03-SET-NIGHT-1280x720-100-night-1", "page": "SET-NIGHT", "variant": "1280x720@100 night", "status": "changed", "phenomenon": "孤立“。”消失（第 2 行“（经营时间）。”）；第 1 行“…主题自动”后留约 6 字宽行尾空白"},
+  {"id": "s03-SET-NIGHT-1280x720-125-night-1", "page": "SET-NIGHT", "variant": "1280x720@125 night", "status": "changed", "phenomenon": "“经营时 / 间”拆词消失；第 1 行末留约 4 字宽行尾空白（已对照 before：第六批同行排到右缘）"},
+  {"id": "s03-SET-NIGHT-1920x1080-100-night-1", "page": "SET-NIGHT", "variant": "1920x1080@100 night", "status": "changed", "phenomenon": "孤立“。”消失；第 1 行末留约 6–7 字宽行尾空白"},
+  {"id": "s03-SET-NIGHT-1920x1080-125-night-1", "page": "SET-NIGHT", "variant": "1920x1080@125 night", "status": "changed", "phenomenon": "拆词消失；第 1 行末留约 4 字宽行尾空白"},
+  {"id": "s03-SET-NIGHT-1920x1080-150-night-1", "page": "SET-NIGHT", "variant": "1920x1080@150 night", "status": "changed", "phenomenon": "行首“）。”消失；第 1 行末留约 5 字宽行尾空白"},
+
+  {"id": "s03-FLOW-CANCEL-REPAIR-1920x1080-100-day-1", "page": "FLOW-CANCEL-REPAIR", "variant": "1920x1080@100 day", "status": "changed", "phenomenon": "“寿 / 命”消失；同框新拆词“只有相邻散热设 / 施能降温。”"},
+  {"id": "s03-FLOW-CANCEL-REPAIR-1920x1080-125-day-1", "page": "FLOW-CANCEL-REPAIR", "variant": "1920x1080@125 day", "status": "changed", "phenomenon": "“10 / 秒”消失；同框新拆词“只有相 / 邻散热设施”"},
+  {"id": "s03-FLOW-CANCEL-REPAIR-1920x1080-150-day-1", "page": "FLOW-CANCEL-REPAIR", "variant": "1920x1080@150 day", "status": "not-resolved", "phenomenon": "供电路径第二行“✓ 正常”仍只露上半，被滚动视口截断（另见观察：说明框“相 / 邻”拆词，未计入）"},
+  {"id": "s03-FLOW-CANCEL-REPAIR-1920x1080-100-night-1", "page": "FLOW-CANCEL-REPAIR", "variant": "1920x1080@100 night", "status": "changed", "phenomenon": "同 day：新拆词“设 / 施”"},
+  {"id": "s03-FLOW-CANCEL-REPAIR-1920x1080-125-night-1", "page": "FLOW-CANCEL-REPAIR", "variant": "1920x1080@125 night", "status": "changed", "phenomenon": "同 day：新拆词“相 / 邻”"},
+  {"id": "s03-FLOW-CANCEL-REPAIR-1920x1080-150-night-1", "page": "FLOW-CANCEL-REPAIR", "variant": "1920x1080@150 night", "status": "not-resolved", "phenomenon": "同 day：“✓ 正常”被裁半行"},
+
+  {"id": "C2-R9g14B6-r09-01", "page": "FLOW-REPAIR", "variant": "1920x1080@100 day", "status": "changed", "phenomenon": "“寿 / 命”消失；同框新拆词“设 / 施”"},
+  {"id": "C2-R9g14B6-r09-01", "page": "FLOW-REPAIR", "variant": "1920x1080@100 night", "status": "changed", "phenomenon": "同 day"},
+
+  {"id": "C2-R9g14B6-r10-01", "page": "H04", "variant": "1280x720@125 day", "status": "changed", "phenomenon": "“119 研究点”同行；同段新拆词“重 / 复点击”"},
+  {"id": "C2-R9g14B6-r10-01", "page": "H04", "variant": "1280x720@125 night", "status": "changed", "phenomenon": "同 day（同 hash）"},
+  {"id": "C2-R9g14B6-r10-04", "page": "H04", "variant": "1920x1080@125 day", "status": "changed", "phenomenon": "“倒计时”完整；同段新拆词“只表 / 示”"},
+  {"id": "C2-R9g14B6-r10-04", "page": "H04", "variant": "1920x1080@150 day", "status": "changed", "phenomenon": "同上"},
+  {"id": "C2-R9g14B6-r10-04", "page": "H04", "variant": "1920x1080@125 night", "status": "changed", "phenomenon": "同上"},
+  {"id": "C2-R9g14B6-r10-04", "page": "H04", "variant": "1920x1080@150 night", "status": "changed", "phenomenon": "同上"},
+
+  {"id": "C2-R9g14B6-r10-02", "page": "H10", "variant": "1280x720@100 day", "status": "resolved", "phenomenon": "“建造价×10%×剩余 / 寿命…”，无行首“×”"},
+  {"id": "C2-R9g14B6-r10-03", "page": "H10", "variant": "1280x720@100 day", "status": "changed", "phenomenon": "“出售”完整；新拆词“出售储 / 能会丢弃”"},
+  {"id": "C2-R9g14B6-r10-02", "page": "H10", "variant": "1280x720@150 day", "status": "resolved", "phenomenon": "无行首“×”"},
+  {"id": "C2-R9g14B6-r10-03", "page": "H10", "variant": "1280x720@150 day", "status": "resolved", "phenomenon": "第 2 段“购买、 / 出售、”，未拆；第 1 段“出售 / 储能”词间断行"},
+  {"id": "C2-R9g14B6-r10-02", "page": "H10", "variant": "1280x720@100 night", "status": "resolved", "phenomenon": "同 day"},
+  {"id": "C2-R9g14B6-r10-03", "page": "H10", "variant": "1280x720@100 night", "status": "changed", "phenomenon": "同 day：“储 / 能”"},
+  {"id": "C2-R9g14B6-r10-02", "page": "H10", "variant": "1280x720@150 night", "status": "resolved", "phenomenon": "同 1280@150 day（同 hash）"},
+  {"id": "C2-R9g14B6-r10-03", "page": "H10", "variant": "1280x720@150 night", "status": "resolved", "phenomenon": "同 1280@150 day（同 hash）"},
+  {"id": "C2-R9g14B6-r10-02", "page": "H10", "variant": "1920x1080@100 day", "status": "resolved", "phenomenon": "无行首“×”"},
+  {"id": "C2-R9g14B6-r10-03", "page": "H10", "variant": "1920x1080@100 day", "status": "changed", "phenomenon": "新拆词“出售储 / 能”"},
+  {"id": "C2-R9g14B6-r10-02", "page": "H10", "variant": "1920x1080@125 day", "status": "resolved", "phenomenon": "无行首“×”"},
+  {"id": "C2-R9g14B6-r10-03", "page": "H10", "variant": "1920x1080@125 day", "status": "changed", "phenomenon": "新拆词“出售储 / 能”"},
+  {"id": "C2-R9g14B6-r10-02", "page": "H10", "variant": "1920x1080@150 day", "status": "resolved", "phenomenon": "无行首“×”"},
+  {"id": "C2-R9g14B6-r10-03", "page": "H10", "variant": "1920x1080@150 day", "status": "changed", "phenomenon": "新拆词“出售储 / 能”"},
+  {"id": "C2-R9g14B6-r10-02", "page": "H10", "variant": "1920x1080@100 night", "status": "resolved", "phenomenon": "无行首“×”"},
+  {"id": "C2-R9g14B6-r10-03", "page": "H10", "variant": "1920x1080@100 night", "status": "changed", "phenomenon": "新拆词“出售储 / 能”"},
+  {"id": "C2-R9g14B6-r10-02", "page": "H10", "variant": "1920x1080@125 night", "status": "resolved", "phenomenon": "无行首“×”"},
+  {"id": "C2-R9g14B6-r10-03", "page": "H10", "variant": "1920x1080@125 night", "status": "changed", "phenomenon": "新拆词“出售储 / 能”"},
+  {"id": "C2-R9g14B6-r10-02", "page": "H10", "variant": "1920x1080@150 night", "status": "resolved", "phenomenon": "无行首“×”"},
+  {"id": "C2-R9g14B6-r10-03", "page": "H10", "variant": "1920x1080@150 night", "status": "changed", "phenomenon": "新拆词“出售储 / 能”"},
+
+  {"id": "C2-R9g14B6-R11-01", "page": "LAY-04", "variant": "1920x1080@150 day", "status": "not-resolved", "phenomenon": "差额表末行“余额 992 金币 → 预计 992 金币”下半仍被按钮行遮住"},
+  {"id": "C2-R9g14B6-R11-01", "page": "LAY-04", "variant": "1920x1080@150 night", "status": "not-resolved", "phenomenon": "同 day"}
+ ],
+ "observations_not_counted": [
+  {"page": "H04", "variant": "1280x720@125 day / night", "status": "not-resolved", "phenomenon": "第 1 段“另一 / 方。”断行仍在（第六批原为观察）"},
+  {"page": "FLOW-CANCEL-REPAIR", "variant": "1920x1080@150 day / night", "phenomenon": "超温说明框“只有相 / 邻散热设施”拆词（第六批本变体未记）"}
+ ]
+}

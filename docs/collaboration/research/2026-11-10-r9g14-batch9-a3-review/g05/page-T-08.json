@@ -1,0 +1,78 @@
+{
+ "page": "T-08",
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/T-08/mockup.png（1280/100/day）"
+ ],
+ "before_read": [],
+ "common_diff_vs_design": [
+  "K1 对话框标题“存档占用 · 接管确认”，设计为“残留锁 · 接管确认”",
+  "K2 地图上方多出只读横幅“另一窗口可能正在使用这份存档 / 当前仅可查看地图和帮助…确认其他窗口已关闭后可接管。”+“接管此存档…”按钮（设计无）",
+  "K3 正文与按钮区、标题与正文分隔线内缩（设计贯通至边框）",
+  "K4 “保持只读”带黄色焦点描边（设计无）",
+  "K5 收入卡为“当前收入 —/秒 · 累计收入 近60秒 0.00 · 等待首次结算 · 尚无收入记录”，设计为“售电收入 待结算 / 首次经营结算后更新”",
+  "K6 顶栏“只读”替代“已保存”；底栏为只读消息条“另一个窗口可能正在使用此存档（写锁已存在），本次只读”（设计无）；状态栏主题段为“自动跟经营时间 / 启动参数”，设计“演示布局”",
+  "允许差异：地图为 v3 地貌"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/T-08-1280x720-100-day.png",
+   "sha256_from_list": "c5f0aecd37e0ae4e91626542c8aa1c1ba1dd515b0368cf06cff5fb0ca997896f（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：对话框标题“存档占用 · 接管确认”≠“残留锁 · 接管确认”", "仍在：多出只读横幅与“接管此存档…”按钮", "仍在：分隔线内缩", "仍在：“保持只读”黄色焦点描边", "仍在：收入卡写法≠“售电收入 待结算”", "仍在：顶栏“只读”；底栏只读消息条", "仍在：状态栏“主题：白天 · 自动跟经营时间”≠“演示布局”", "允许差异：地图为 v3 地貌", "目视未见文字消失、截断或布局跳动（未读 before）"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无滚动区半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "横幅两行、对话框三行（显式分段）、消息条均无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/T-08-1280x720-100-night.png",
+   "sha256_from_list": "f11b348b03da72c7981ef42cfce1c7393d648eb043e95e4873b049e8a49753d3（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["无同变体设计图，按 mockup.png（日间）结构比", "仍在：与 1280 day 同类差异 K1–K6（标题、只读横幅与接管按钮、分隔线内缩、焦点描边、收入卡写法、顶栏“只读”、底栏只读消息条）", "目视未见文字消失、截断或布局跳动（未读 before）"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "可见正文无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/T-08-1920x1080-100-night.png",
+   "sha256_from_list": "9a2121591639122e7ee73559b53a4f3409a19605eb7c654c1cd512671fb7b28d（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["prev_review 无具体结论（batch7_review 为 null）；无同变体设计图，本页只读 mockup.png 作结构比（未读 mockup-1920-100-day.png）", "K1–K6 可见；工具条为“适配视口 · 79%”", "弹窗字号层级在 1920 下偏小（推断，未对照 1920 设计图）", "目视未见文字消失、截断或布局跳动（未读 before）"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/T-08-1920x1080-125-night.png",
+   "sha256_from_list": "3102bb9eb2585a65b579c1154b0cc1cb07024079ce751ac41880f23cc2dfeb20（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["无同变体设计图，按 mockup.png 结构比", "仍在：同 1280——标题文案、多出只读横幅/接管按钮、分隔线内缩、焦点描边、收入卡写法、顶栏“只读”、底栏只读消息条均与设计不同", "目视未见文字消失、截断或布局跳动（未读 before）"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "横幅、对话框正文、收入卡、状态栏消息无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/T-08-1920x1080-150-night.png",
+   "sha256_from_list": "42c07830d196a1624cf021c2af89051798b8fe525433cb482cbebe0a79931b1e（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["无同变体设计图，按 mockup.png 结构比", "仍在：同 1280——标题文案、多出只读横幅/接管按钮、分隔线内缩、焦点描边、收入卡写法、顶栏“只读”、底栏只读消息条均与设计不同", "目视未见文字消失、截断或布局跳动（未读 before）"],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "可见正文无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  }
+ ]
+}
