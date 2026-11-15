@@ -925,7 +925,7 @@ func case_ui_t08() -> void:
 	eq("review TUT-08: goal + the 导览已阅 note; the tour shown", [p.review_text.text, p.tour_box.visible], [p.GOALS["TUT-08"] + "\n" + p.TOUR_NOTE, true])
 	for want in ["22 种设施", "16 个科技节点（已研究 1）", "6 个场地", "F01 平原试验站：已启用；下一扩建 F01-E1：需 T1-01（未研究），492 金币，新增 41 格",
 			"F02 河湾工厂：未启用；需 T2-00（未研究），启用费 2000 金币"]:
-		ok("tour shows " + want, want in p.tour_text.text, p.tour_text.text)
+		ok("tour shows " + want, want in preload("res://src/formal/ui/r3_style.gd").plain(p.tour_text.text), p.tour_text.text)
 	eq("one 定位 per field", p.tour_buttons.keys().filter(func(k): return p.tour_buttons[k].visible), ["F01", "F02", "F03", "F04", "F05", "F06"])
 	# PM T2 P3-5: the 定位 buttons sit at the end of the review scroll; scroll there and check they are
 	# on-screen (fully inside the scroll viewport and the window) and clickable, not just present.

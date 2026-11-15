@@ -195,6 +195,10 @@ signal expansion_clicked(eid: String)
 signal obstacles_cleared(eid: String)
 ## R9b: the initial composition (zoom / pan, camera_model, initial_fit_note) has just been (re)computed.
 signal framed
+## R9d §3: enabled by a host with an existing current-object toolbar slot (layout draft).
+signal toolbar_tag_changed
+var toolbar_tag_enabled := false
+var toolbar_tag := ""
 ## A3 fog draw state, for tests: {fogged: [{eid, cells, alpha}], chips: [{eid, text, box}],
 ## ghost_eids: [eid]} rebuilt on every draw.
 var fog_model: Dictionary = {}
@@ -790,14 +794,19 @@ func _draw_g1_frame(sf: Rect2, col: Color) -> void:
 ## R9d §3 label T for a G1 frame S on logical cell L: below S (4 px, centred), else right of L (8 px, centred on
 ## S), else left of L (8 px); each fully inside map_rect shrunk by 4 and clear (4 px) of every visible G1's
 ## upper bounds and of S. Returns the position, or null when all three fail (the caller then draws no floating
-## tag: the design's fallback is a toolbar current-object slot, which the product does not have — reported).
+## tag; a host with toolbar_tag_enabled receives that exact label in its existing current-object slot).
 func g1_tag_pos(font: Font, sf: Rect2, cell: Rect2, text: String) -> Variant:
 	var tsz := _tag_size(font, text)
 	var cy := sf.get_center().y - tsz.y * 0.5
 	var cands := [Vector2(sf.get_center().x - tsz.x * 0.5, sf.end.y + 4), Vector2(cell.end.x + 8, cy), Vector2(cell.position.x - 8 - tsz.x, cy)]
 	var safe := Rect2(map_rect()).grow(-4)
 	var keep: Array = [sf.grow(4)]
-	if preview_mark_rect().has_area():
+	if toolbar_tag_enabled:
+		# Every drawn circle, including edge-clamped neighbours, precedes the tag in the layer order.
+		for c in _mark_cells:
+			var mr := _mark_rect(c)
+			if mr.has_area(): keep.append(mr.grow(4))
+	elif preview_mark_rect().has_area():
 		keep.append(preview_mark_rect().grow(4))
 	for d in world.get("devices", []):
 		if d["kind"] == "G1" and d["field"] == fid:
@@ -1553,29 +1562,31 @@ func mark_radius() -> float:
 	return minf(MARK_R, minf(basis.cell_size().x, basis.cell_size().y) * 0.2) if basis.zoom_pct() < 75 else MARK_R
 
 
-## Rect of the preview anchor's ✓ circle (the label T and the badges keep 4 px clear of it), or Rect2().
+## Actual circle bounds shared by drawing and avoidance. This never changes the legal anchor set.
+func _mark_rect(c: Vector2i) -> Rect2:
+	var r := mark_radius()
+	var vis := _rect(c).intersection(Rect2(map_rect()).grow(-2.0)).grow(-r)
+	if vis.size.x < 0.0 or vis.size.y < 0.0:
+		return Rect2()
+	var p := mark_center(c).clamp(vis.position, vis.end)
+	return Rect2(p - Vector2.ONE * r, Vector2.ONE * 2 * r)
+
+
+## Rect of the drawn preview anchor's ✓ circle, including its edge clamp, or Rect2().
 func preview_mark_rect() -> Rect2:
 	if preview.is_empty() or basis == null:
 		return Rect2()
 	var c := Vector2i(preview["x"], preview["y"])
-	if not c in _mark_cells:
-		return Rect2()
-	var r := mark_radius()
-	return Rect2(mark_center(c) - Vector2.ONE * r, Vector2.ONE * 2 * r)
+	return _mark_rect(c) if c in _mark_cells else Rect2()
 
 
 func _draw_marks() -> void:
 	mark_model = []
 	var rad := mark_radius()
-	var mr := Rect2(map_rect())
 	for c in _mark_cells:
-		var p := mark_center(c)
-		# R9g (A3a P1-03): a ✓ is never cut by the map edge — inside the visible part of its own cell
-		# (inset by the radius + 1) or not drawn when too little of the cell shows; the legal set is unchanged.
-		var vis := _rect(c).intersection(mr.grow(-2.0)).grow(-rad)  # R9d4 §3: Q = cell ∩ V.inset(2)
-		if vis.size.x < 0.0 or vis.size.y < 0.0:
-			continue
-		p = p.clamp(vis.position, vis.end)
+		var bounds := _mark_rect(c)
+		if not bounds.has_area(): continue
+		var p := bounds.get_center()
 		# #173B31 at 86 % disc, 1.5 px #B7E6AC ring, 2 px #D3F6BC tick (R9d3 §4.3).
 		draw_circle(p, rad, Color(Color("#173B31"), 0.86))
 		draw_arc(p, rad - 0.75, 0, TAU, 32, Color("#B7E6AC"), 1.5, true)
@@ -1846,7 +1857,7 @@ func _draw() -> void:
 				selection_model["tag_box"] = Rect2(gp, tsz)
 			else:
 				selection_model["tag_box"] = Rect2()
-				selection_model["tag_fallback"] = "toolbar (not available: no current-object slot)"
+				selection_model["tag_fallback"] = selection_model["tag"]
 		else:
 			draw_rect(sb, C_PICK, false, maxf(2.0, 2.0 * ui_scale))
 			var tp := Vector2(sb.get_center().x - tsz.x * 0.5, sb.end.y + 4)
@@ -1897,12 +1908,19 @@ func _draw() -> void:
 			preview_frame = {"frame": psf, "cells": pc, "tag_box": Rect2(ptp, _tag_size(font, preview_tag)) if ptp != null else Rect2()}
 			if ptp != null:
 				_tag(font, ptp, preview_tag)
+			else:
+				preview_frame["tag_fallback"] = preview_tag
 		else:
 			preview_frame = {}
 			_under_tag(font, pb, preview_tag)
 	else:
 		preview_frame = {}
 		_draw_marks()
+	# Notify the host only when the chosen fallback changes; CONNECT_DEFERRED avoids layout during draw.
+	var next_tag: String = preview_frame.get("tag_fallback", "") if not preview.is_empty() else selection_model.get("tag_fallback", "")
+	if toolbar_tag_enabled and toolbar_tag != next_tag:
+		toolbar_tag = next_tag
+		toolbar_tag_changed.emit()
 	# Cell cursor on empty ground and while building/moving (a hovered building has its outline).
 	# R9a (R9d §3): no hover white cell / keyboard frame on a G1 target that already shows its base frame S.
 	var g1_target: Array = (preview_frame.get("cells", []) as Array) + ((selection_model.get("cells", []) as Array) if selection_model.get("kind", "") == "G1" else [])

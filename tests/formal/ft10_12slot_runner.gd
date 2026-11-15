@@ -581,8 +581,8 @@ func tour_case(tag: String, win: Vector2i, pct: int, theme_: String, take: bool)
 	await still_frames(2)
 	eq(tag + ": review TUT-08 shows the goal and the 导览已阅 note", p.review_text.text, p.GOALS["TUT-08"] + "\n" + p.TOUR_NOTE)
 	ok(tag + ": the real tour is shown (22 / 16 / 6)",
-		p.tour_box.visible and p.tour_text.text.contains("22 种设施") and p.tour_text.text.contains("16 个科技节点")
-		and p.tour_text.text.contains("6 个场地"))
+		p.tour_box.visible and R3Style.plain(p.tour_text.text).contains("22 种设施") and R3Style.plain(p.tour_text.text).contains("16 个科技节点")
+		and R3Style.plain(p.tour_text.text).contains("6 个场地"))
 	var sc = p.scroll
 	sc.scroll_vertical = 0
 	await still_frames(2)

@@ -467,7 +467,9 @@ func _open_history() -> void:
 	history.icon.visible = false  # the title carries the notifications icon
 	var art = preload("res://src/formal/ui/ui_art.gd")
 	art.label_icon(history.title, "notifications", ui_scale)
-	art.label_icon(history.info, "empty" if saved["achievements"].is_empty() and saved["tutorials"].is_empty() else "notifications", ui_scale)
+	# The body is a MoneyLabel: its rich text fills the label and does not use Label's icon margin.
+	# Keep the notification symbol in the title, not over a line in the multiline history body.
+	art.label_icon(history.info, "", ui_scale)
 
 
 ## P-2 (b): held commands that have now run, or were refused when ONLINE ended, oldest first. Each one's
@@ -1545,9 +1547,10 @@ func _build_ui() -> void:
 	notice_label = _label(sh, "")
 	notice_label.name = "Notice"
 	notice_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	notice_label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
-	# R3: the status bar keeps its spec height; a long notice shows two lines and the rest on hover.
-	notice_label.max_lines_visible = 2
+	notice_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	notice_label.clip_text = true
+	# The fixed status bar holds one whole line; the existing tooltip retains the full unchanged notice.
+	notice_label.max_lines_visible = 1
 	notice_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	notice_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	key_hint = _label(sh, KEY_HINT)
@@ -1916,7 +1919,7 @@ func _rail_font() -> Font:
 func _unhz_shell() -> void:
 	footer_sep.remove_theme_stylebox_override("separator")
 	footer_sep.remove_theme_constant_override("separation")
-	notice_label.max_lines_visible = 2
+	notice_label.max_lines_visible = 1
 	notice_label.remove_theme_font_size_override("font_size")
 	for b in [nav_build_btn, rail_tutorial_btn, rail_settings_btn] + information_buttons.values():
 		b.custom_minimum_size.y = 0

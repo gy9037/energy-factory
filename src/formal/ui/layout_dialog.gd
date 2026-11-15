@@ -172,7 +172,8 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	visible = false
 	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.55)
+	dim.name = "Backdrop"
+	dim.color = R3.C_BG  # Full-window modal: the locked 12px outer margin must not reveal status text.
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(dim)
@@ -249,12 +250,12 @@ func _ready() -> void:
 	# its own title “差额表（当前预览，未应用）”.
 	totals = Label.new()
 	totals.name = "DiffTotals"
-	totals.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	R3.cjk_wrap(totals)
 	dv.add_child(totals)
 	diff = Label.new()
 	diff.tooltip_text = ROTATION_TIP
 	diff.name = "DiffTable"
-	diff.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	R3.cjk_wrap(diff)
 	dv.add_child(diff)
 	var bpv := VBoxContainer.new()
 	bpv.name = "图纸"
@@ -515,6 +516,8 @@ func _ready() -> void:
 	dinput = MapInput.new(self)
 	dview.input = dinput
 	dview.legal_fn = _draft_legal
+	dview.toolbar_tag_enabled = true
+	dview.toolbar_tag_changed.connect(_refresh_lay01, CONNECT_DEFERRED)
 	center.resized.connect(_fit_caption)
 	mark_caption.resized.connect(_fit_caption)
 	resized.connect(_lay01_widths)
@@ -540,6 +543,7 @@ func set_ui_scale(s: float) -> void:
 	_lay01_widths()
 	dmenu.set_ui_scale(s)
 	_r3_skin(s)
+	if visible and m != null: _refresh_lay01()
 
 
 ## R9d §1 column table [left, right] by window class (1280 / 1920) and UI percent; the centre takes the rest.
@@ -1054,13 +1058,13 @@ func _refresh_side() -> void:
 	var block := _apply_block()
 	apply_btn.disabled = block != "" or applying
 	apply_btn.text = "检查并应用…" if held.is_empty() else "再次确认应用…"
-	totals.text = _totals_text(block)
+	totals.text = R3.cjk(_totals_text(block))
 	apply_msg.visible = false  # R9b: full text holder; the feedback line shows it
 	var dlines := result_lines.duplicate()
 	if not dlines.is_empty():
 		dlines.append("")
 	dlines.append_array(_diff_lines)
-	diff.text = "\n".join(dlines)
+	diff.text = R3.cjk("\n".join(dlines))
 	info.text = R3.cjk(_info_text())
 	notice_label.text = notice
 	_refresh_feedback()
@@ -1203,6 +1207,14 @@ func _refresh_lay01() -> void:
 			var room: float = center_head.size.x - center_title.get_combined_minimum_size().x - remove_btn.get_combined_minimum_size().x * float(remove_btn.visible) - 60.0
 			center_meta.text = both if font.get_string_size(both, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= room else dview.initial_fit_note
 		_captions = ["先选建筑，查看可规划位置。", "先选建筑", ""]
+	if dview.toolbar_tag != "":
+		center_title.text = dview.toolbar_tag
+		# This is the same map annotation moved to its specified fallback, not a new enlarged heading.
+		center_title.add_theme_font_override("font", dview.get_theme_default_font())
+		center_title.add_theme_font_size_override("font_size", dview.LABEL_FS)
+	else:
+		center_title.add_theme_font_override("font", R3.bold(get_theme_default_font()))
+		center_title.add_theme_font_size_override("font_size", roundi(14 * _ui_s))
 	center_meta.custom_minimum_size.x = ceilf(float(center_meta.call("display_width")))
 	var f := _forecast_now()
 	if f.is_empty():

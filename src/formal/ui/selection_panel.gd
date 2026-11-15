@@ -323,6 +323,7 @@ func _ready() -> void:
 	problems = MoneyLabel.new()  # R9g14b2: 还差 N 金币 as coin icon + N, in the red reason colour
 	problems.set("follow_label", true)
 	problems.set("body_text", true)  # R9g14b4
+	problems.set("respect_content_margins", true)  # keep red reason text clear of its notice accent / border
 	problems.name = "Problems"
 	problems.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	problems.add_theme_color_override("font_color", Color("#ff8a7a"))

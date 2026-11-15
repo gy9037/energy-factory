@@ -1,4 +1,6 @@
 extends SceneTree
+# Visible copy stays identical when wrapping uses NBSP / zero-width joiners.
+const DisplayCopy = preload("res://src/formal/ui/r3_style.gd")
 ## FT-07 S5–S8 headless UI runner (kickoff checklist §6.2 D01–D05, E01/E02, §3.1, §7.1, §8): the layout modal
 ## over the real formal main scene. D01: full-window modal, independent draft, the world keeps running,
 ## and a save fault (t unchanged), RECOVERING, READ_ONLY (second window) and BANKRUPT reach the modal
@@ -485,7 +487,7 @@ func locked_checks(tag: String, dir: String) -> void:
 	d._on_save(false)
 	eq("%s: save paths write no blueprint" % tag, bp_files(dir), files)
 	eq("%s: draft kept unchanged" % tag, rows(d.items), before)
-	ok("%s: apply closed, the reason names the next step" % tag, d.apply_btn.disabled and d.totals.text.contains("不能应用：" + NEXT[tag]), d.totals.text)
+	ok("%s: apply closed, the reason names the next step" % tag, d.apply_btn.disabled and DisplayCopy.plain(d.totals.text).contains("不能应用：" + NEXT[tag]), d.totals.text)
 	var issued: Array = m.session.layout_issued.keys()
 	d._on_apply()
 	ok("%s: the apply entry opens no confirmation and issues nothing" % tag, not d.ask.visible and m.session.layout_issued.keys() == issued, "")
@@ -829,9 +831,9 @@ func d03() -> void:
 	var d = dlg()
 	m.layout_btn.pressed.emit()
 	await frames(2)
-	ok("clean draft: table all keep, apply closed with the reason", d.apply_btn.disabled and d.diff.text.begins_with("合计：出售 0 · 移动 0 · 购买 0 · 保留 8")
-		and d.totals.text.contains("不能应用：草稿与当前布局相同，无需应用"), d.totals.text + " | " + d.diff.text.get_slice("\n", 0))
-	ok("totals: B / R / net, balance -> estimate and the dynamic-refund note", d.totals.text.begins_with("采购支出 0 金币 · 出售回收 0 金币\n净支出 0 金币\n余额 980 金币 → 预计 980 金币\n" + NOTE_DYN), d.totals.text)
+	ok("clean draft: table all keep, apply closed with the reason", d.apply_btn.disabled and DisplayCopy.plain(d.diff.text).begins_with("合计：出售 0 · 移动 0 · 购买 0 · 保留 8")
+		and DisplayCopy.plain(d.totals.text).contains("不能应用：草稿与当前布局相同，无需应用"), d.totals.text + " | " + d.diff.text.get_slice("\n", 0))
+	ok("totals: B / R / net, balance -> estimate and the dynamic-refund note", DisplayCopy.plain(d.totals.text).begins_with("采购支出 0 金币 · 出售回收 0 金币\n净支出 0 金币\n余额 980 金币 → 预计 980 金币\n" + NOTE_DYN), d.totals.text)
 	ok("no apply message yet: its line is hidden (no empty line in the fixed column)", d.apply_msg.text == "" and not d.apply_msg.visible, str(d.apply_msg.visible))
 	# Quoted again only on a world or draft change, never per refresh or frame.
 	var q0: int = d.quotes_made
@@ -851,11 +853,11 @@ func d03() -> void:
 	var have := coins_C()
 	ok("selling R1: R > 0, B = 0, negative net", q["ok"] and q["buy_C"] == 0 and refund > 0 and q["net_C"] == -refund, str([q.get("buy_C"), refund, q.get("net_C")]))
 	metrics["d03_refund_R1_C"] = refund
-	ok("totals: negative net as net income, balance -> estimate, the note", d.totals.text.begins_with("采购支出 0 金币 · 出售回收 %d 金币\n净收入 %d 金币\n余额 %d 金币 → 预计 %d 金币\n%s"
+	ok("totals: negative net as net income, balance -> estimate, the note", DisplayCopy.plain(d.totals.text).begins_with("采购支出 0 金币 · 出售回收 %d 金币\n净收入 %d 金币\n余额 %d 金币 → 预计 %d 金币\n%s"
 		% [refund, refund, have, have + refund, NOTE_DYN]), d.totals.text)
-	ok("table: counts, the sell line (real id, anchor, refund) and the research-stop risk", d.diff.text.begins_with("合计：出售 1 · 移动 0 · 购买 0 · 保留 7")
-		and d.diff.text.contains("出售 · 设备编号 8 · 研究室 · 等级 ") and d.diff.text.contains("位置 H6 · 朝向 0° · 出售回收 %d 金币" % refund) and d.diff.text.contains("风险：科研停止：研究设备 设备编号 8 全部移除"), d.diff.text)
-	ok("apply open for a real change in READY", not d.apply_btn.disabled and d.apply_btn.text == "检查并应用…" and not d.totals.text.contains("不能应用"), d.totals.text)
+	ok("table: counts, the sell line (real id, anchor, refund) and the research-stop risk", DisplayCopy.plain(d.diff.text).begins_with("合计：出售 1 · 移动 0 · 购买 0 · 保留 7")
+		and DisplayCopy.plain(d.diff.text).contains("出售 · 设备编号 8 · 研究室 · 等级 ") and DisplayCopy.plain(d.diff.text).contains("位置 H6 · 朝向 0° · 出售回收 %d 金币" % refund) and DisplayCopy.plain(d.diff.text).contains("风险：科研停止：研究设备 设备编号 8 全部移除"), d.diff.text)
+	ok("apply open for a real change in READY", not d.apply_btn.disabled and d.apply_btn.text == "检查并应用…" and not DisplayCopy.plain(d.totals.text).contains("不能应用"), d.totals.text)
 	# Step 1 freezes the summary; nothing is issued before Confirm.
 	d.apply_btn.pressed.emit()
 	ok("apply opens the confirmation; nothing issued yet", d.ask.visible and d.ask.title.text == "布局报价 · 二次确认（场地 F01）" and d.ask.ok_btn.text == "确认应用"
@@ -884,7 +886,7 @@ func d03() -> void:
 	ok("Confirm of the old summary: NEEDS_RECONFIRM, nothing applied or issued", not d.ask.visible and log_size() == 0 and snap() == after_move
 		and m.session.layout_issued.is_empty() and m.session.state == "ready", "log=%d" % log_size())
 	ok("the reason is shown with what changed, above the table", d.apply_msg.text.begins_with("布局、价格或风险已变化，未执行；请查看新报价后重新确认")
-		and d.diff.text.begins_with("与你确认的报价相比：") and d.diff.text.contains("现在：移动 · 设备编号 2 · 散热风扇") and d.diff.text.contains("原来：保留 · 设备编号 2 · 散热风扇"), d.apply_msg.text + " | " + d.diff.text)
+		and DisplayCopy.plain(d.diff.text).begins_with("与你确认的报价相比：") and DisplayCopy.plain(d.diff.text).contains("现在：移动 · 设备编号 2 · 散热风扇") and DisplayCopy.plain(d.diff.text).contains("原来：保留 · 设备编号 2 · 散热风扇"), d.apply_msg.text + " | " + d.diff.text)
 	ok("R1 still in the world; the draft is kept for a new confirmation", World.device(m.session.world, ID_R1).get("kind", "") == "R1" and d.dirty
 		and not rows(d.items).has("R1@7,5,0") and not d.apply_btn.disabled, "")
 	# A new confirmation carries the new key; a double Confirm applies once.
@@ -900,9 +902,9 @@ func d03() -> void:
 	ok("applied the confirmed key: R1 #8 sold, C1 #2 back at D3, saved", e["quote_key"] == qk2 and World.device(m.session.world, ID_R1).is_empty()
 		and World.device(m.session.world, ID_C1).get("x") == 3 and m.session.state == "ready" and m.session.message.begins_with("布局已应用，已保存"), m.session.message)
 	ok("apply message with the generation; the receipt above the table", d.apply_msg.text == "已应用到游戏并保存（第 %d 代）；回执见差额表上方" % m.session.last_saved_seq
-		and d.diff.text.begins_with("回执（t=%d，场地 F01）：出售 #8；移动 #2；净收入 %d 金币" % [e["t"], refund]), d.apply_msg.text + " | " + d.diff.text)
+		and DisplayCopy.plain(d.diff.text).begins_with("回执（t=%d，场地 F01）：出售 #8；移动 #2；净收入 %d 金币" % [e["t"], refund]), d.apply_msg.text + " | " + d.diff.text)
 	ok("draft re-initialised to the new layout, nothing left to apply", rows(d.items) == world_rows() and not d.dirty and d.apply_btn.disabled
-		and d.totals.text.contains("无需应用") and d.notice.begins_with("布局已应用到游戏"), str(rows(d.items)))
+		and DisplayCopy.plain(d.totals.text).contains("无需应用") and d.notice.begins_with("布局已应用到游戏"), str(rows(d.items)))
 	eq("no confirmation left issued", m.session.layout_issued.size(), 0)
 	d.close_btn.pressed.emit()
 	await process_frame
@@ -932,7 +934,7 @@ func d03_coins() -> void:
 	var have := coins_C()
 	var short: int = 3 * 360 - have
 	ok("setup: three new G1 in the draft cost more than the balance", rows(d.items).size() == 11 and short > 0 and d.quote["funding"].get("short_C") == short, str(d.quote.get("funding")))
-	ok("totals: B, positive net, the shortfall; apply stays open", d.totals.text.begins_with("采购支出 1080 金币 · 出售回收 0 金币\n净支出 1080 金币\n余额 %d 金币：金币不足，还差 %d 金币\n%s" % [have, short, NOTE_DYN])
+	ok("totals: B, positive net, the shortfall; apply stays open", DisplayCopy.plain(d.totals.text).begins_with("采购支出 1080 金币 · 出售回收 0 金币\n净支出 1080 金币\n余额 %d 金币：金币不足，还差 %d 金币\n%s" % [have, short, NOTE_DYN])
 		and not d.apply_btn.disabled, d.totals.text)
 	d.apply_btn.pressed.emit()
 	ok("the confirmation says it will not execute, will be kept and never runs by itself", d.ask.visible
@@ -994,14 +996,14 @@ func d03_coins() -> void:
 	ok("online income covers the shortfall (%d ticks)" % ticks, d.quote["funding"]["ok"] and m.session.state == "ready", str(d.quote["funding"]))
 	ok("funds arrived and 10 more ticks ran: nothing applied by itself, the confirmation still kept", not ran and log_size() == 0
 		and m.session.layout_issued.keys() == [n5] and d.apply_btn.text == "再次确认应用…", "")
-	ok("totals now show balance -> estimate", d.totals.text.contains("余额 %d 金币 → 预计 %d 金币" % [coins_C(), coins_C() - 1080]), d.totals.text)
+	ok("totals now show balance -> estimate", DisplayCopy.plain(d.totals.text).contains("余额 %d 金币 → 预计 %d 金币" % [coins_C(), coins_C() - 1080]), d.totals.text)
 	d.apply_btn.pressed.emit()
 	ok("the re-confirmation summary has the estimate and no shortfall warning", d.ask.visible and d.ask.info.text.contains("→ 应用后预计余额") and not d.ask.info.text.contains("金币不足"), d.ask.info.text)
 	d.ask.ok_btn.pressed.emit()
 	await process_frame
 	ok("explicit re-confirmation applies with the kept confirmation's nonce", log_size() == 1 and not log_entry(n5).is_empty() and d.held.is_empty()
 		and m.session.layout_issued.is_empty(), "log=%d" % log_size())
-	ok("three G1 built; the receipt is shown", d.diff.text.begins_with("回执（t=") and d.diff.text.contains("新建 #9、#10、#11") and d.apply_btn.text == "检查并应用…", d.diff.text.get_slice("\n", 0))
+	ok("three G1 built; the receipt is shown", DisplayCopy.plain(d.diff.text).begins_with("回执（t=") and DisplayCopy.plain(d.diff.text).contains("新建 #9、#10、#11") and d.apply_btn.text == "检查并应用…", d.diff.text.get_slice("\n", 0))
 	d.close_btn.pressed.emit()
 	await process_frame
 	done.append(cur)
@@ -1059,7 +1061,7 @@ func d04() -> void:
 	m.layout_btn.pressed.emit()
 	await frames(2)
 	ok("reopen: says the transaction waits for a retry, editing and apply locked", d.visible and d.apply_msg.text == "游戏未保存：上次的布局交易等待重试保存；关闭视图不会撤销它"
-		and d.apply_btn.disabled and d.totals.text.contains("不能应用：" + NEXT["HALTED pending"]) and d.close_btn.text == "关闭视图（待保存交易仍保留）"
+		and d.apply_btn.disabled and DisplayCopy.plain(d.totals.text).contains("不能应用：" + NEXT["HALTED pending"]) and d.close_btn.text == "关闭视图（待保存交易仍保留）"
 		and d.dmenu.button("C1").disabled, d.apply_msg.text)
 	d.retry_btn.pressed.emit()
 	await process_frame
@@ -1076,7 +1078,7 @@ func d04() -> void:
 		and World.device(m.session.world, ID_R1).is_empty(), str(m.session.layout_pending.keys()))
 	eq("a catch-up runs after the retry", m.session.state, "recovering")
 	var receipt := "回执（t=%d，场地 F01）：出售 #8" % e.get("t", -1)
-	ok("the receipt is shown during the catch-up", d.apply_msg.text == "重试成功：布局交易已应用并保存；回执见差额表上方" and d.diff.text.begins_with(receipt), d.apply_msg.text + " | " + d.diff.text.get_slice("\n", 0))
+	ok("the receipt is shown during the catch-up", d.apply_msg.text == "重试成功：布局交易已应用并保存；回执见差额表上方" and DisplayCopy.plain(d.diff.text).begins_with(receipt), d.apply_msg.text + " | " + d.diff.text.get_slice("\n", 0))
 	ok("draft re-initialised to the new layout", rows(d.items) == world_rows() and not rows(d.items).has("R1@7,5,0") and not d.dirty and d.pending_nonce == "", str(rows(d.items)))
 	m.session.budget_us = 1000000
 	for k in 60:
@@ -1084,7 +1086,7 @@ func d04() -> void:
 			break
 		await process_frame
 	ok("after the catch-up: READY, the receipt still shown, nothing pending", m.session.state == "ready" and d.visible
-		and d.apply_msg.text == "重试成功：布局交易已应用并保存；回执见差额表上方" and d.diff.text.begins_with(receipt) and d.close_btn.text == "关闭", "%s | %s" % [m.session.state, d.apply_msg.text])
+		and d.apply_msg.text == "重试成功：布局交易已应用并保存；回执见差额表上方" and DisplayCopy.plain(d.diff.text).begins_with(receipt) and d.close_btn.text == "关闭", "%s | %s" % [m.session.state, d.apply_msg.text])
 	eq("one transaction in the log", log_size(), 1)
 	if m.recovery_results.visible:
 		tap(KEY_ESCAPE)
@@ -1830,7 +1832,7 @@ func s8_new_round() -> void:
 	await frames(2)
 	ok("reopened modal: draft = the new round's layout; no old receipt, result or confirmation shown",
 		d.visible and rows(d.items) == world_rows() and not d.dirty and d.notice == "草稿已按当前场地布局初始化（预览，未应用）"
-		and d.result_lines.is_empty() and d.apply_msg.text == "" and d.held.is_empty() and not d.diff.text.contains("回执"),
+		and d.result_lines.is_empty() and d.apply_msg.text == "" and d.held.is_empty() and not DisplayCopy.plain(d.diff.text).contains("回执"),
 		"%s | %s" % [str(rows(d.items)), d.diff.text.get_slice("\n", 0)])
 	ok("the blueprint is still listed", d.bp_list.item_count == 1, str(d.bp_list.item_count))
 	if d.bp_list.item_count > 0:  # an empty list fails the check above without an engine index error
@@ -1936,7 +1938,7 @@ func fit() -> void:
 				d.h_select(slot)
 				d._remove_selected()
 			await frames(2)
-			ok("%s: setup: three sales with risks in the table" % tag, d.items.size() == 5 and d.diff.text.contains("风险：") and not d.apply_btn.disabled, d.diff.text)
+			ok("%s: setup: three sales with risks in the table" % tag, d.items.size() == 5 and DisplayCopy.plain(d.diff.text).contains("风险：") and not d.apply_btn.disabled, d.diff.text)
 			metrics["text_len_" + tag] = {"totals": d.totals.text.length(), "diff": d.diff.text.length()}
 			await fit_check(d, ws, tag + " READY three sales")
 			d.apply_btn.pressed.emit()
