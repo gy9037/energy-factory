@@ -1,6 +1,5 @@
 {
   "product_base": "a465e3821f379bdcde70cd33309fad60231fdbd9",
-  "handoff_base": "6b4449213c96a70ea4ecace0bf83b33023c551a3",
   "source_changes": [
     {
       "path": "src/formal/formal_main.gd",
@@ -63,5 +62,8 @@
       "candidate_sha256": "f889b30bd63efdb73ade5853a126a78066b1edd5ccaeaabe22f4829d0bcb2b9b"
     }
   ],
-  "scope": "checkpoint only; whole product needs-fix; no geometry/copy/performance candidates integrated"
+  "scope": "checkpoint only; whole product needs-fix; no geometry/copy/performance candidates integrated",
+  "initial_local_checkout_base": "6b4449213c96a70ea4ecace0bf83b33023c551a3",
+  "published_branch_base": "5cf960f752a11256924d1a622ed7f97a888e0417",
+  "note": "Initial local 6b44492 included unpushed screenshot/log history. Initial push returned HTTP408 and remote ref was confirmed absent. Identical source delta was cherry-picked onto actual remote essential handoff 5cf960f; original local branch retained."
 }
