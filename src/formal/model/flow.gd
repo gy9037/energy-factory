@@ -110,7 +110,24 @@ static func gather(eco, rates: Dictionary, fr: Dictionary, devs: Array, ph: int)
 ## income_uC, rp_uRP; requests c_up c_dist class_req sale_req research_req d_sum c_sum gas_cap.
 ## Per device (parallel to the request lists): gen_out, gas_out, cu_sold[class], r_use, r_rp,
 ## s_dis, s_ch. Without a complete grid nothing moves and P0 is all waste.
+# Bounded pure-input memoization; no world references or caller-owned output escapes.
+# Original route calculation remains below as route_uncached; Tick still calls check every tick.
+static var _route_cache: Dictionary = {}
+const ROUTE_CACHE_FIELDS := ["F01", "F02", "F03", "F04", "F05", "F06"]
+
 static func route(g: Dictionary) -> Dictionary:
+	var fid: String = g.get("field", "")
+	if not fid in ROUTE_CACHE_FIELDS:
+		return route_uncached(g)
+	if _route_cache.has(fid) and _route_cache[fid]["input"] == g:
+		return _route_cache[fid]["output"].duplicate(true)
+	var out: Dictionary = route_uncached(g)
+	if out.has("gas_out"):
+		_route_cache[fid] = {"input": g.duplicate(true), "output": out.duplicate(true)}
+	return out
+
+
+static func route_uncached(g: Dictionary) -> Dictionary:
 	var net: Array = g["net"]
 	var connected: bool = g["net_n"][0] > 0 and g["net_n"][1] > 0 and g["net_n"][2] > 0 and g["net_n"][3] > 0
 	var c_up: int = mini(net[0], mini(net[1], net[2]))

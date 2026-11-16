@@ -449,7 +449,9 @@ func _build_operations() -> void:
 	ops_path_note=Label.new(); ops_path_note.name="PathNote"; ops_path_note.autowrap_mode=TextServer.AUTOWRAP_ARBITRARY
 	ops_path.get_node("V").add_child(ops_path_note); _tag(ops_path_note,"body")
 	var market := _card(cols[0],"Market","经营时段")
-	for k in [["clock","经营时间"],["phase","时段"],["p0","居民电价"],["demand0","居民需求倍率"],["next","下一时段"],["p1","商业电价"],["p2","工业电价"],["sun","日照系数"]]:
+	# Keep current market facts in the first viewport even when an alert is present.
+	cols[0].move_child(market.get_parent(),0)
+	for k in [["clock","当前经营时间"],["phase","时段"],["p0","居民电价"],["demand0","居民需求倍率"],["next","下一时段"],["p1","商业电价"],["p2","工业电价"],["sun","日照系数"]]:
 		ops_rows[k[0]]=_row(market,k[1],k[0] in ["p0","p1","p2"])
 	market_text=_label(market,""); market_text.name="FixedMarket"; market_text.visible=false
 	var policy := _card(cols[1],"Policy","本场策略")
@@ -843,6 +845,19 @@ func change_field(f: String) -> void:
 
 func invalidate() -> void:
 	_dirty=true
+	_sync_operation_gates()
+
+
+## Gate commands immediately when entering or invalidating the page. Expensive
+## informational refresh still uses the existing 0.2 second cadence.
+func _sync_operation_gates() -> void:
+	if not _built or host==null or host.session.world.is_empty(): return
+	var s=host.session
+	var fr: Dictionary=World.field_rec(s.world,field_id)
+	var editable: bool=s.state=="ready" and fr.get("enabled",false)
+	for k in operation_buttons: operation_buttons[k].disabled=not editable
+	operation_buttons["auto_maint"].disabled=not editable or not "T2-01" in s.world["researched"]
+	round_button.disabled=not (s.state=="ready" or s.state=="bankrupt")
 
 
 func _process(dt: float) -> void:
@@ -1163,9 +1178,7 @@ func _refresh_operations() -> void:
 	operation_buttons["paused"].text="恢复本场发电" if fr["paused"] else "暂停本场发电"
 	operation_buttons["auto_maint"].text=("关闭自动维护" if fr["auto_maint"] else "开启自动维护") if auto_ok else "自动维护（不可用）"
 	round_button.text="开始新一轮…" if s.state=="bankrupt" else "结束本轮…"
-	round_button.disabled=not (s.state=="ready" or s.state=="bankrupt")
-	for k in operation_buttons: operation_buttons[k].disabled=s.state!="ready" or not fr["enabled"]
-	operation_buttons["auto_maint"].disabled=operation_buttons["auto_maint"].disabled or not auto_ok
+	_sync_operation_gates()
 	operation_buttons["auto_maint"].tooltip_text="需T2-01；只自动正常维修，不自动热修"
 	cash_rows["coins"].text=_coins(Dec.coins_floor_C(World.coins_uC(w)))
 	cash_rows["rp"].text="%s 研究点" % IncomeSummary.coins_int(Dec.parse(w["rp_uRP"])["v"]/1000000)

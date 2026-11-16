@@ -958,7 +958,7 @@ func _batch_run(deadline_us: int) -> bool:
 		if not _progress(before, _batch, {"kind": "tick", "report": r}):
 			return false
 		_batch_step = r
-		_obs_batch=observations.batch_add(_obs_batch,observations.capture_step(_batch,r,_obs_before,"recovery",false))
+		_obs_batch=observations.capture_recovery(_obs_batch,_batch,r,_obs_before)
 		_batch["wall_consumed_ms"] = int(_batch["wall_consumed_ms"]) + 1000
 		_count(_batch_rep, r)
 		if _batch["bankrupt"] == 1: break

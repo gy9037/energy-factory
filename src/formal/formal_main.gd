@@ -964,6 +964,8 @@ func _build_ui() -> void:
 	top_sub.name = "BrandSub"
 	operating_time = _label(th, "")
 	operating_time.name = "OperatingTime"
+	operating_time.tooltip_text = "当前经营时间；已结算实绩按各记录标注的时点显示。"
+	operating_time.mouse_filter = Control.MOUSE_FILTER_PASS
 	top_coins = _label(th, "")
 	top_coins.name = "Coins"
 	top_rp = _label(th, "")
@@ -2398,7 +2400,9 @@ func _refresh() -> void:
 		field_gen_btn.tooltip_text = "只暂停发电；储能交付、科研、散热与已付维修继续，残热仍会损耗"
 		var step: Dictionary = session.last_step
 		var perf := Feedback.field(step,fid) if step.get("t",-2)+1 == w["t"] else {}
-		operating_time.text = R3.clock_text(session.eco, step["t"] if not perf.is_empty() else w["t"])
+		# Current operating clock follows the published world, as do the OPS market rows.
+		# Settled performance retains its own labelled step/interval below.
+		operating_time.text = R3.clock_text(session.eco, w["t"])
 		operating_feedback.text = Feedback.summary(perf,step["t"]) if not perf.is_empty() else "本场实绩：暂无当前状态下的已结算秒，下一经营秒更新"
 		# UI-IMPL-R3 S1: coin icon + grouped number, no "C" suffix; RP as 研究点.
 		top_coins.text = IncomeSummary.coins_int(Dec.coins_floor_C(World.coins_uC(w)))

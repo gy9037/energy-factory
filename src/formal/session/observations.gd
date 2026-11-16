@@ -432,3 +432,83 @@ func cash_events(cursor=null,limit=32) -> Dictionary:
 	for i in range(end-1,start-1,-1): out["events"].append(events[i].duplicate(true))
 	if start>0: out["next_cursor"]=events[start]["cursor"]
 	return out
+
+
+## Recovery-only sparse accumulation; original capture_step/batch_add above remain the reference.
+func step_events(w:Dictionary,r:Dictionary)->Array:
+	var es: Array=[]
+	for f in r["fields"]:
+		var fid: String=f["in"]["field"]
+		es.append(_event("sale_income",fid,str(f["out"]["income_uC"])))
+		es.append(_event("research_gain",fid,str(f["out"]["rp_uRP"])))
+	var need := {}
+	for id in r["auto_repairs"]: need[id]=false
+	if r["first_aid"]!=0: need[r["aid_device"]]=true
+	for d in w["devices"]:
+		if not need.has(d["id"]): continue
+		var rep: Dictionary=d["repair"]
+		es.append(_event("aid_repair" if need[d["id"]] else "repair_"+rep["kind"],d["field"],Big.micro(rep["paid_C"],true),d["id"]))
+		if need[d["id"]]: es.append(_event("aid_grant",d["field"],str(r["aid_grant_uC"]),d["id"]))
+	return es
+
+func compact_cells(es:Array)->Dictionary:
+	var cells:Dictionary={}
+	for e in es:
+		var fi:int=SCOPES.find(e["scope"]);var ki:int=KINDS.find(e["kind"])
+		if fi<0 or ki<0 or not Big.valid(e["amount"]):return {"valid":false,"cells":cells,"order":[]}
+		var key:int=fi*KINDS.size()+ki
+		var v:String=_add(cells.get(key,"0"),e["amount"])
+		if v.is_empty():return {"valid":false,"cells":cells,"order":[]}
+		cells[key]=v
+	var order:Array=cells.keys();order.sort()
+	return {"valid":true,"cells":cells,"order":order}
+func compact_reconciles(before:Dictionary,after:Dictionary,compact:Dictionary)->bool:
+	var c:String=before["coins_uC"] if Big.valid(before["coins_uC"]) else ""
+	var rp:String=before["rp_uRP"] if Big.valid(before["rp_uRP"]) else ""
+	for key in compact.order:
+		var v:String=compact.cells[key]
+		if v=="0":continue
+		if String(KINDS[key%KINDS.size()]).begins_with("research_"):rp=Big.add(rp,v) if rp!="" else ""
+		else:c=Big.add(c,v) if c!="" else ""
+	return c==after["coins_uC"] and rp==after["rp_uRP"]
+func compact_merge(target:Dictionary,compact:Dictionary)->bool:
+	for key in compact.order:
+		var bv:String=compact.cells[key]
+		if bv=="0":continue
+		var field:String=SCOPES[key/KINDS.size()];var kind:String=KINDS[key%KINDS.size()]
+		var row:Dictionary=target[field]
+		var v:String=_add(row[kind],bv)
+		if v.is_empty():return false
+		row[kind]=v
+	return true
+func capture_recovery(batch:Dictionary,w:Dictionary,r:Dictionary,before:Dictionary)->Dictionary:
+	if not enabled_for_test:return batch
+	var started:=Time.get_ticks_usec()
+	var es:Array=step_events(w,r)
+	event_serial+=1
+	var compact:Dictionary=compact_cells(es)
+	var closing:Dictionary=balance(w)
+	var valid:bool=compact.valid and compact_reconciles(before,closing,compact) and not fail_core_for_test
+	var fields:Dictionary={}
+	for f in r["fields"]:
+		var m:Dictionary=metrics(f)
+		if _sum(m["class_income_uC"])!=m["income_uC"]:valid=false
+		fields[f["in"]["field"]]=m
+	_sample_time(capture_us,started)
+	_recovery_tick_captured(w,r,before,es,compact,fields,valid)
+	if batch.is_empty():
+		batch={"source":"recovery","t_begin":r["t"],"t_end":r["t"]+1,"serial":event_serial,
+			"opening":before.duplicate(),"closing":closing,"cash":zeros(),"valid":true,"ticks":0,
+			"field_ticks":{},"fields":{},"sealed":{},"phase":r["phase"],"config_fields":[],"research":false,"events":[]}
+	batch["valid"]=batch["valid"] and valid and compact_merge(batch["cash"],compact)
+	batch["ticks"]+=1;batch["t_end"]=r["t"]+1;batch["closing"]=closing
+	for f in fields:batch["field_ticks"][f]=batch["field_ticks"].get(f,0)+1
+	batch["fields"]=fields;batch["phase"]=r["phase"]
+	return batch
+
+
+## Test-only transparent observation boundary. Production retains no per-tick log.
+## Probes read the actual sparse cells and the already computed validity; they
+## neither re-run capture_step nor replace any business packet/DTO.
+func _recovery_tick_captured(_w:Dictionary,_r:Dictionary,_before:Dictionary,_es:Array,_compact:Dictionary,_fields:Dictionary,_valid:bool)->void:
+	pass

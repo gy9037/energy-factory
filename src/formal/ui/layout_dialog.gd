@@ -1207,6 +1207,10 @@ func _refresh_lay01() -> void:
 			var room: float = center_head.size.x - center_title.get_combined_minimum_size().x - remove_btn.get_combined_minimum_size().x * float(remove_btn.visible) - 60.0
 			center_meta.text = both if font.get_string_size(both, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= room else dview.initial_fit_note
 		_captions = ["先选建筑，查看可规划位置。", "先选建筑", ""]
+	# field_view also shows legal anchors for a moved device. building_kind() intentionally
+	# describes only new construction, so it cannot decide the movement legend.
+	if not preview.is_empty() and preview.get("self_id", 0) != 0:
+		_captions = ["✓ 可规划；应用时核对资金、科技与土地。", "✓ 可规划 · 应用时核对条件", "✓ 可规划"]
 	if dview.toolbar_tag != "":
 		center_title.text = dview.toolbar_tag
 		# This is the same map annotation moved to its specified fallback, not a new enlarged heading.
