@@ -12,6 +12,10 @@ extends "res://tests/formal/ft05_runner.gd"
 ## --mode=v09 --fixture=F [--ticks=K] [--hot]
 ##                the V09 fixture F (ft05_v09_runner build(), hash asserted), K consecutive ticks with
 ##                the reference's cache carried; --hot also repeats tick 1 on the cache tick 1 left.
+## --mode=v09-current | v09-legacy --fixture=F [--fixture-only]
+##                explicit catalog-specific identity. v09-legacy requires the complete fixed legacy
+##                runtime; it never replaces the current catalog. --fixture-only runs no model step.
+##                Original v09 preserves its old anchor check and now stops before cmp on failure.
 ## --mode=discard  a job dropped mid-way leaves the cache as it was; a new job on a fresh copy of the
 ##                same input then equals the reference (retry from the snapshot).
 
@@ -31,6 +35,7 @@ var mode := ""
 var fixture := ""
 var n_ticks := 1
 var hot := false
+var fixture_only := false
 var cases: Array = []
 
 ## One input on the reference and on the job at the three budgets, cache on or off. Returns the
@@ -208,19 +213,40 @@ func v9_build(scenario: String) -> Dictionary:
 	return w
 
 func v09() -> void:
-	var w := v9_build(V09_SCENARIO.get(fixture, fixture))
-	if fixture == "afford": w["coins_uC"] = "1000000000"
-	if fixture == "dusk": w["t"] = 720
+	var known: bool = V09_HASH.has(fixture) or fixture in ["afford", "dusk"]
+	ok("V09 known fixture", known, fixture)
+	if not known: return
+	var w := v9_build_input()
+	var profile: String = preload("res://tests/formal/ft05_v09_runner.gd").profile_hash(w)
+	records["V09_fixture"] = {"fixture": fixture, "lane": mode, "content": Catalog.CONTENT_ID,
+		"catalog_sha256": cat.catalog_sha256, "profile_hash": profile, "world_sha": hash_(w),
+		"devices_N": w["devices"].size(), "t": w["t"], "fixture_only": fixture_only,
+		"identity_ok": false, "simulation_started": false}
 	ok("V09 fixture valid", World.validate(cat, w).is_empty(), World.validate(cat, w))
 	ok("V09 fixture progress is exact legal v1 default", preload("res://tests/formal/ft05_v09_runner.gd").default_progress(cat, w))
-	var profile := preload("res://tests/formal/ft05_v09_runner.gd").profile_hash(w)
-	if V09_HASH.has(fixture):
-		eq("V09 fixture hash == profile world_hash", profile, V09_HASH[fixture])
-	elif fixture == "afford":
-		ok("afford fixture = d with coins 1000 C", profile != V09_HASH["d"] and w["coins_uC"] == "1000000000")
-	else:
-		ok("dusk fixture = d with t 720", profile != V09_HASH["d"] and w["t"] == 720 and w["coins_uC"] == "0")
-	records["V09_fixture"] = {"fixture": fixture, "world_sha": hash_(w), "devices_N": w["devices"].size(), "t": w["t"]}
+	if mode == "v09" or mode == "v09-legacy":
+		eq("V09 legacy anchor requires content 1.0.0; use v09-current on current source", Catalog.CONTENT_ID, "formal-f1-content-1.0.0")
+		if V09_HASH.has(fixture):
+			eq("V09 fixture hash == profile world_hash", profile, V09_HASH[fixture])
+		elif fixture == "afford":
+			ok("afford fixture = d with coins 1000 C", profile != V09_HASH["d"] and w["coins_uC"] == "1000000000")
+		else:
+			ok("dusk fixture = d with t 720", profile != V09_HASH["d"] and w["t"] == 720 and w["coins_uC"] == "0")
+	if mode != "v09":
+		# A pending rejection is inserted before invoking the validator. Unexpected failure in a
+		# nested call cannot leave an empty/green result and silently enter the simulation.
+		var guard := {"name": "V09 versioned identity explicitly accepted", "ok": false,
+			"detail": "identity validation did not return true"}
+		results.append(guard)
+		var accepted: bool = v09_identity(w, profile)
+		if not accepted: return
+		guard["ok"] = true
+		guard["detail"] = ""
+	# A fixture mismatch is a real failed run, never permission to benchmark a different input.
+	if results.any(func(r): return not r["ok"]): return
+	records["V09_fixture"]["identity_ok"] = true
+	if fixture_only: return
+	records["V09_fixture"]["simulation_started"] = true
 	var cache := {}
 	var w1 := {}
 	for i in n_ticks:
@@ -232,6 +258,95 @@ func v09() -> void:
 		cache = o["cache"]
 	if hot:
 		cmp("V09 %s tick 1 hot" % fixture, v9_build_input(), w1, true)
+
+func v09_require(pass_: bool, label: String) -> bool:
+	ok("V09 manifest " + label, pass_)
+	return pass_
+
+func v09_sha(value) -> bool:
+	if typeof(value) != TYPE_STRING: return false
+	if value.length() != 64: return false
+	for i in value.length():
+		if not value.substr(i, 1) in "0123456789abcdef": return false
+	return true
+
+func v09_integer(value, minimum: int, label: String) -> bool:
+	var number: Dictionary = Dec.json_int(value)
+	return v09_require(number["ok"] and number["v"] >= minimum, label + " is a bounded integer")
+
+func v09_identity(w: Dictionary, profile: String) -> bool:
+	var path := "res://tests/formal/fixtures/s1-v09-fixtures-v1.json"
+	if not v09_require(FileAccess.file_exists(path), "file exists"): return false
+	var decoder := JSON.new()
+	if not v09_require(decoder.parse(FileAccess.get_file_as_string(path)) == OK, "valid JSON"): return false
+	var parsed = decoder.data
+	if not v09_require(typeof(parsed) == TYPE_DICTIONARY, "root is dictionary"): return false
+	if not v09_require(parsed.has("schema"), "schema exists"): return false
+	if not v09_integer(parsed["schema"], 1, "schema"): return false
+	if not v09_require(parsed["schema"] == 1, "schema is supported"): return false
+	if not v09_require(parsed.has("lanes"), "lanes exists"): return false
+	if not v09_require(typeof(parsed["lanes"]) == TYPE_DICTIONARY, "lanes is dictionary"): return false
+	var lanes: Dictionary = parsed["lanes"]
+	var lane := "legacy" if mode == "v09-legacy" else "current"
+	if not v09_require(lanes.has(lane), "selected lane exists"): return false
+	if not v09_require(typeof(lanes[lane]) == TYPE_DICTIONARY, "selected lane is dictionary"): return false
+	var identity: Dictionary = lanes[lane]
+	for key in ["content", "catalog_sha256", "fixtures"]:
+		if not v09_require(identity.has(key), "lane key " + key + " exists"): return false
+	if not v09_require(typeof(identity["content"]) == TYPE_STRING, "content is string"): return false
+	if not v09_require(identity["content"] == Catalog.CONTENT_ID, "content matches active runtime"): return false
+	if not v09_require(v09_sha(identity["catalog_sha256"]), "catalog is SHA256"): return false
+	if not v09_require(identity["catalog_sha256"] == cat.catalog_sha256, "catalog matches active runtime"): return false
+	if not v09_require(typeof(identity["fixtures"]) == TYPE_DICTIONARY, "fixtures is dictionary"): return false
+	var fixtures: Dictionary = identity["fixtures"]
+	var names := ["dense", "solar", "a", "bmid", "blate", "c", "d", "replica", "afford", "dusk"]
+	if not v09_require(fixtures.size() == names.size(), "fixture set count"): return false
+	for name_ in names:
+		if not v09_require(fixtures.has(name_), "fixture key " + name_ + " exists"): return false
+		if not v09_require(typeof(fixtures[name_]) == TYPE_DICTIONARY, "fixture " + name_ + " is dictionary"): return false
+	if not v09_require(fixtures.has(fixture), "selected fixture exists"): return false
+	var expected: Dictionary = fixtures[fixture]
+	for key in ["profile_hash", "devices_N", "kind_counts", "boundary_devices"]:
+		if not v09_require(expected.has(key), "fixture key " + key + " exists"): return false
+	if not v09_require(v09_sha(expected["profile_hash"]), "profile is SHA256"): return false
+	if not v09_require(profile == expected["profile_hash"], "profile matches actual fixture"): return false
+	if not v09_integer(expected["devices_N"], 1, "device count"): return false
+	if not v09_require(w["devices"].size() == expected["devices_N"], "device count matches actual fixture"): return false
+	if not v09_require(typeof(expected["kind_counts"]) == TYPE_DICTIONARY, "kind counts is dictionary"): return false
+	var expected_counts: Dictionary = expected["kind_counts"]
+	var counts := {}
+	var boundaries := []
+	for fid in cat.field_order:
+		var devices: Array = w["devices"].filter(func(d): return d["field"] == fid)
+		if not v09_require(not devices.is_empty(), "actual field " + fid + " is populated"): return false
+		boundaries.append(devices[0])
+		boundaries.append(devices[-1])
+	for d in w["devices"]: counts[d["kind"]] = counts.get(d["kind"], 0) + 1
+	if not v09_require(counts.size() == expected_counts.size(), "kind set count"): return false
+	for kind in expected_counts:
+		if not v09_require(typeof(kind) == TYPE_STRING, "kind key is string"): return false
+		if not v09_require(counts.has(kind), "kind key belongs to actual fixture"): return false
+		if not v09_integer(expected_counts[kind], 1, "kind count " + kind): return false
+		if not v09_require(counts[kind] == expected_counts[kind], "kind count " + kind + " matches"): return false
+	if not v09_require(typeof(expected["boundary_devices"]) == TYPE_ARRAY, "boundaries is array"): return false
+	var edges: Array = expected["boundary_devices"]
+	if not v09_require(edges.size() == boundaries.size(), "exactly two boundaries per field"): return false
+	for i in edges.size():
+		if not v09_require(typeof(edges[i]) == TYPE_DICTIONARY, "boundary item is dictionary"): return false
+		var edge: Dictionary = edges[i]
+		var keys := ["id", "field", "kind", "x", "y", "rot", "level"]
+		if not v09_require(edge.size() == keys.size(), "boundary key count"): return false
+		for key in keys:
+			if not v09_require(edge.has(key), "boundary key " + key + " exists"): return false
+		for key in ["field", "kind"]:
+			if not v09_require(typeof(edge[key]) == TYPE_STRING, "boundary " + key + " is string"): return false
+		for key in ["id", "x", "y", "rot", "level"]:
+			if not v09_integer(edge[key], 1 if key == "id" else 0, "boundary " + key): return false
+		# Compare with actual first/last in each ordered field, not an arbitrary or duplicate id.
+		var actual: Dictionary = boundaries[i]
+		for key in keys:
+			if not v09_require(actual[key] == edge[key], "boundary %s %s matches" % [i, key]): return false
+	return true
 
 func v9_build_input() -> Dictionary:
 	var w := v9_build(V09_SCENARIO.get(fixture, fixture))
@@ -310,6 +425,7 @@ func run() -> void:
 		elif a.begins_with("--fixture="): fixture = a.substr(10)
 		elif a.begins_with("--ticks="): n_ticks = int(a.substr(8))
 		elif a == "--hot": hot = true
+		elif a == "--fixture-only": fixture_only = true
 	cat = Catalog.load_dir()["catalog"]
 	eco = Econ.load_dir()["eco"]
 	DirAccess.make_dir_recursive_absolute(scratch)
@@ -322,7 +438,7 @@ func run() -> void:
 			v05_scenarios()
 			v05_boundaries()
 			v05_trajectories()
-		"v09":
+		"v09", "v09-current", "v09-legacy":
 			v09()
 		"discard":
 			discard_cases()
@@ -336,7 +452,7 @@ func run() -> void:
 			lane_calls[l] = lane_calls.get(l, 0) + c["lanes"][l]["advance_calls"]
 	var f := FileAccess.open(out, FileAccess.WRITE)
 	f.store_string(JSON.stringify({"runner": "ft05_s1_job_runner.gd", "mode": mode, "fixture": fixture, "ticks": n_ticks,
-		"hot": hot, "args": OS.get_cmdline_user_args(), "engine": Engine.get_version_info(), "pid": OS.get_process_id(),
+		"hot": hot, "fixture_only": fixture_only, "content": Catalog.CONTENT_ID, "catalog_sha256": cat.catalog_sha256, "args": OS.get_cmdline_user_args(), "engine": Engine.get_version_info(), "pid": OS.get_process_id(),
 		"checks": results.size(), "failures": fails, "job_cases": cases.size(), "advance_calls": lane_calls,
 		"measurements": measures, "cases": cases, "records": records, "results": results}, "  "))
 	f.close()
