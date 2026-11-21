@@ -254,14 +254,16 @@ func _terrain_for(f: String) -> Dictionary:
 	return out
 
 
-## R7: view rect of the whole terrain-v2 canvas: map cell (0,0) at ORIGIN, scaled by the ACTUAL cell size
+## View rect of the complete terrain canvas. Each field places cell (0,0) at its own art origin, scaled by cell size
 ## on each axis (cell_size / ART_CELL; fit may round the axes differently). Empty when no v2 layers.
 func terrain_rect() -> Rect2:
 	if _terr.is_empty() or basis == null:
 		return Rect2()
 	var k := Vector2(basis.cell_size()) / Terrain.ART_CELL
-	var cv: Array = Terrain.FIELDS[fid]["canvas"]
-	return Rect2(Vector2(basis.cell_pos(0, 0)) - Terrain.ORIGIN * k, Vector2(cv[0], cv[1]) * k)
+	var field: Dictionary = Terrain.FIELDS[fid]
+	var origin := Vector2(field["origin"][0], field["origin"][1])
+	var canvas := Vector2(field["canvas"][0], field["canvas"][1])
+	return Rect2(Vector2(basis.cell_pos(0, 0)) - origin * k, canvas * k)
 
 
 ## R7: obstacle-layer alpha per expansion id: 1 while unbought, the fade alpha while a just-bought zone's
