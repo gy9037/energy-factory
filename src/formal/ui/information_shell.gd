@@ -62,6 +62,8 @@ var confirmation
 var request: Dictionary = {}
 var _request_serial := 0
 var _built := false
+const DeviceColumnClip=preload("res://src/formal/ui/device_column_clip.gd")
+var device_columns:Array=[]
 var _dirty := true
 var _acc := 0.0
 var _region_next := 0
@@ -81,6 +83,8 @@ var selection_notice: Label
 var device_list: VBoxContainer
 var device_buttons := {}
 var device_actions := {}
+var device_filter_bar: VBoxContainer
+var device_action_dock: HFlowContainer
 var _listed_ids: Array = []
 var _page_index := 0
 var _list_count := 0
@@ -224,6 +228,10 @@ func _ready() -> void:
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	page_box=VBoxContainer.new(); page_box.size_flags_horizontal=Control.SIZE_EXPAND_FILL; scroll.add_child(page_box)
 	page_box.add_theme_constant_override("separation",14)
+	scroll_frame.resized.connect(_fit_device_scroll, CONNECT_DEFERRED)
+	scroll.sort_children.connect(_fit_device_scroll, CONNECT_DEFERRED)
+	scroll.get_v_scroll_bar().value_changed.connect(func(_value): _fit_device_scroll.call_deferred())
+	visibility_changed.connect(_fit_device_scroll, CONNECT_DEFERRED)
 	confirmation=Confirmation.new(); confirmation.name="ActionConfirmation"; add_child(confirmation)
 	confirmation.confirmed.connect(_confirmed)
 	confirmation.closed.connect(_confirmation_closed)
@@ -492,7 +500,12 @@ func _build_operations() -> void:
 
 func _build_devices() -> void:
 	panels["devices"]=_section("Devices")
-	var filters := HFlowContainer.new(); filters.name="Filters"; panels["devices"].add_child(filters)
+	# Isolated review candidate: approved outside-scroll filter choice; reserve actual row height.
+	var page_root := get_node("Margins/Root")
+	device_filter_bar=VBoxContainer.new(); device_filter_bar.name="DeviceFilters"
+	device_filter_bar.add_theme_constant_override("separation",6)
+	page_root.add_child(device_filter_bar); page_root.move_child(device_filter_bar,scroll_frame.get_index())
+	var filters := HFlowContainer.new(); filters.name="Filters"; device_filter_bar.add_child(filters)
 	filters.add_theme_constant_override("h_separation",6); filters.add_theme_constant_override("v_separation",6)
 	type_filter=OptionButton.new(); type_filter.name="TypeFilter"; filters.add_child(type_filter); _tag(type_filter,"chip_on")
 	type_filter.add_item("全部 %d 类" % host.cat.kind_order.size())
@@ -506,7 +519,7 @@ func _build_devices() -> void:
 	paging=HBoxContainer.new(); paging.name="Paging"; filters.add_child(paging)
 	_tag(_button(paging,"Previous","上一页","page/devices/previous",device_page.bind(-1)),"chip")
 	_tag(_button(paging,"Next","下一页","page/devices/next",device_page.bind(1)),"chip")
-	filter_note=_tag(_label(panels["devices"],""),"muted"); filter_note.name="FilterNote"
+	filter_note=_tag(_label(device_filter_bar,""),"muted"); filter_note.name="FilterNote"
 	catalog_card=PanelContainer.new(); catalog_card.name="Catalog"; _tag(catalog_card,"card"); panels["devices"].add_child(catalog_card)
 	catalog_detail=_tag(_money_label(catalog_card,""),"small")
 	dev_empty=PanelContainer.new(); dev_empty.name="Empty"; _tag(dev_empty,"empty"); panels["devices"].add_child(dev_empty)
@@ -521,15 +534,20 @@ func _build_devices() -> void:
 	dev_empty_btn=_tag(_button(eh,"EmptyAction","","page/devices/empty",func(): if _dev_empty_action.is_valid(): _dev_empty_action.call()),"gold")
 	dev_body=HBoxContainer.new(); dev_body.name="Table"; panels["devices"].add_child(dev_body)
 	dev_body.add_theme_constant_override("separation",18)
-	var left := VBoxContainer.new(); left.size_flags_horizontal=Control.SIZE_EXPAND_FILL; left.size_flags_stretch_ratio=1.35
-	left.add_theme_constant_override("separation",0); dev_body.add_child(left)
+	var left_clip:=DeviceColumnClip.new(); left_clip.size_flags_horizontal=Control.SIZE_EXPAND_FILL; left_clip.size_flags_stretch_ratio=1.35
+	dev_body.add_child(left_clip); device_columns.append(left_clip)
+	var left:VBoxContainer=left_clip.body
 	var head := PanelContainer.new(); head.name="Head"; _tag(head,"thead"); left.add_child(head)
 	var hh := HBoxContainer.new(); head.add_child(hh)
 	for c in [["设备",3.2],["占地",1.0],["状态",1.2]]:
 		var l = _tag(_label(hh,c[0]),"key"); l.size_flags_stretch_ratio=c[1]
 	device_list=VBoxContainer.new(); device_list.name="DeviceList"; left.add_child(device_list)
 	device_list.add_theme_constant_override("separation",0)
-	var right := VBoxContainer.new(); right.size_flags_horizontal=Control.SIZE_EXPAND_FILL; dev_body.add_child(right)
+	device_list.sort_children.connect(_fit_device_scroll, CONNECT_DEFERRED)
+	dev_body.sort_children.connect(_fit_device_scroll, CONNECT_DEFERRED)
+	var right_clip:=DeviceColumnClip.new(); right_clip.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	dev_body.add_child(right_clip); device_columns.append(right_clip)
+	var right:VBoxContainer=right_clip.body
 	right.add_theme_constant_override("separation",14)
 	var card := _card(right,"DeviceCard","")
 	dev_card=card.get_parent()
@@ -541,7 +559,8 @@ func _build_devices() -> void:
 	dev_size=_tag(_label(hero,""),"hero"); dev_size.size_flags_vertical=Control.SIZE_SHRINK_CENTER
 	for k in [["level","等级"],["state","状态"],["heat","热量"],["life","剩余寿命"],["stock","库存"],["upgrade","升级资格"]]:
 		dev_rows[k[0]]=_row(card,k[1])
-	var actions := HFlowContainer.new(); actions.name="Actions"; card.add_child(actions)
+	var actions := HFlowContainer.new(); actions.name="DeviceActionDock"; page_root.add_child(actions)
+	device_action_dock=actions
 	actions.add_theme_constant_override("h_separation",8); actions.add_theme_constant_override("v_separation",8)
 	for a in [["locate","地图定位"],["move","移动"],["upgrade","逐座升级…"],["gen_on","切换发电"],["repair","维修…"],["cancel_repair","取消维修…"],["sell","出售…"]]:
 		device_actions[a[0]]=_tag(_button(actions,"Device_"+a[0],a[1],"page/devices/action/"+a[0],device_action.bind(a[0])),"btn")
@@ -793,6 +812,8 @@ func show_page(p: String) -> void:
 	page=p; _request_serial+=1
 	region_detail=""; tech_detail=""; ops_detail=false
 	for k in panels: panels[k].visible=k==page
+	device_filter_bar.visible=page=="devices"
+	device_action_dock.visible=page=="devices"
 	for k in nav: nav[k].button_pressed=k==page
 	apply_ui_skin(get_theme_default_font_size() / 16.0)
 	_refresh_tabs()
@@ -925,6 +946,7 @@ func _refresh() -> void:
 	elif page=="devices": _refresh_devices()
 	_refresh_titles()
 	if not _sale.is_empty() and confirmation.visible: _refresh_sale()
+	_fit_device_scroll.call_deferred()
 
 
 func _alert(title_: String, body: String, action: Callable, action_text: String) -> void:
@@ -1004,7 +1026,7 @@ func _refresh_region_detail(f: String) -> void:
 		for ch in ["~","^","t"]: blocked+=String(row).count(ch)
 	# R9g14b8 (W2): "扩建分 N 段，按顺序逐块开放" (was "…逐块开放（N 段）。": a 4-character unbreakable "（3 段）。" left a
 	# 2.1 em line end at 1280@150 on REG-DETAIL / REG-LOCKED / FLOW-ACTIVATE).
-	rd_terrain.text=R3.cjk("%s。初始可建 %d 格；扩建分 %d 段，按顺序逐块开放。%s" % [_terrain_text(f),q["initial_cell_count"],fd["expansions"].size(),"" if blocked==0 else "%d 格永久地形不可建造，扩建也不会收费买它们。" % blocked])
+	R3.cjk_text(rd_terrain, "%s。初始可建 %d 格；扩建分 %d 段，按顺序逐块开放。%s" % [_terrain_text(f).replace("岩峡崖壁", "岩峡崖壁地形"),q["initial_cell_count"],fd["expansions"].size(),"" if blocked==0 else "%d 格永久地形不可建造，扩建不为它们收费。" % blocked])
 	var keys: Array=rd_rows.keys()
 	rd_enter.visible=on; rd_expand.visible=on
 	rd_research.visible=not on; rd_enable.visible=not on
@@ -1032,7 +1054,7 @@ func _refresh_region_detail(f: String) -> void:
 		rd_ops_title.text="区域经营"
 		var m: Array=SupplyPath.states(host.cat,s.eco,w,f)
 		var sm: Dictionary=SupplyPath.summary(m)
-		rd_ops.text=R3.cjk("供电路径：%s。进入场地查看设备，或到运营页查看实际收入。" % sm["text"])
+		R3.cjk_text(rd_ops, "供电路径：%s。进入场地查看设备，或到运营页查看实际收入。" % sm["text"])
 		rd_stats.text=region_cards[f]["stats"].text
 		rd_stats.visible=true
 	else:
@@ -1048,7 +1070,7 @@ func _refresh_region_detail(f: String) -> void:
 		rd_enable.disabled=not q["ok"]
 		rd_enable.text="启用…" if q["ok"] else "启用（不可用）"
 		rd_ops_title.text="启用之后"
-		rd_ops.text=R3.cjk("进入独立新场地，只获得初始地块；需在当地建设供电链。不赠送设备，也不会把其他场地的设备搬过来。")
+		R3.cjk_text(rd_ops, "进入独立新场地，只获得初始地块；需在当地建设供电链。不赠送设备，也不迁移其他场地的设备。")
 		rd_stats.visible=false
 	rd_reasons.visible=rd_reasons.text!=""
 	for k in keys: rd_rows[k].get_meta("row").visible=true
@@ -1138,8 +1160,8 @@ func _refresh_tech(nid: String) -> void:
 		if ef.has(pair[0]): effect.append(pair[1]+" ×"+str(ef[pair[0]]))
 	if ef.has("offline_cap_s"): effect.append("离线有效上限 %d 秒" % int(ef["offline_cap_s"]))
 	if ef.has("auto_normal_maintenance_unlocked"): effect.append("可开启自动正常维护（不自动热修）")
-	rs_effects.text=R3.cjk("\n".join(effect) if not effect.is_empty() else "基础科技：本轮起始即生效。")
-	rs_note.text=R3.cjk(LEVEL_TECH_NOTE if ef.has("max_device_level") else NOTE_FULL)
+	R3.cjk_text(rs_effects, "\n".join(effect) if not effect.is_empty() else "基础科技：本轮起始即生效。")
+	R3.cjk_text(rs_note, LEVEL_TECH_NOTE if ef.has("max_device_level") else NOTE_FULL)
 
 
 func _refresh_operations() -> void:
@@ -1377,6 +1399,8 @@ func _refresh_devices() -> void:
 	_list_count=ids.size(); _page_index=clampi(_page_index,0,maxi(0,(ids.size()-1)/64))
 	var visible_ids: Array=ids.slice(_page_index*64,(_page_index+1)*64)
 	if _listed_ids!=visible_ids:
+		# A changed result set starts at its first row, including the empty-state card.
+		scroll.scroll_vertical=0
 		for c in device_list.get_children(): device_list.remove_child(c); c.queue_free()
 		device_buttons={}
 		for id in visible_ids: device_buttons[id]=_device_row(id)
@@ -1423,6 +1447,7 @@ func _refresh_devices() -> void:
 	var v: Dictionary=host.session.observation_view(field_id,device_id)
 	device_detail.text="\n\n".join(Text.device(host.cat,host.session.eco,w,d,v))
 	dev_card.visible=not d.is_empty()
+	device_action_dock.visible=page=="devices" and not d.is_empty() and not empty
 	dev_full.visible=true
 	var g: bool=not d.is_empty() and host.cat.kinds[d["kind"]]["role"]=="generator"
 	for k in device_actions:
@@ -1599,3 +1624,37 @@ func key_input(ev: InputEventKey) -> bool:
 	if ev.pressed and not ev.echo and ev.keycode==KEY_ESCAPE: close()
 	# All map hotkeys are swallowed; Tab/Enter remain native Control focus actions.
 	return true
+
+
+## Device endpoints share the existing whole-line/card measurement, applied to the real
+## ScrollContainer edge inside its fixed frame. Mid-scroll stays continuous; fixed controls
+## retain their geometry. Other information pages keep their original scroll styling.
+func _fit_device_scroll() -> void:
+	if not is_instance_valid(scroll) or not is_instance_valid(scroll_frame) or not is_visible_in_tree(): return
+	if page!="devices":
+		if scroll.has_meta("device_whole_lines"):
+			scroll.offset_bottom=0.0
+			scroll.remove_theme_stylebox_override("panel")
+			scroll.remove_meta("device_whole_lines")
+		return
+	if scroll.get_child_count()==0 or scroll_frame.size.y<=0: return
+	if dev_empty.is_visible_in_tree():
+		# The fixed filters reduce available height. Spend empty-card whitespace before
+		# clipping any icon, text or recovery action; typography and content stay intact.
+		var inner: Control=dev_empty.get_child(0)
+		var inset := minf(roundi(48*_ui_s),maxf(0,floorf((scroll_frame.size.y-inner.get_combined_minimum_size().y)*0.5)))
+		var empty_style: StyleBox=dev_empty.get_theme_stylebox("panel")
+		if absf(empty_style.get_margin(SIDE_TOP)-inset)>=0.5 or absf(empty_style.get_margin(SIDE_BOTTOM)-inset)>=0.5:
+			var compact: StyleBox=empty_style.duplicate()
+			compact.content_margin_top=inset;compact.content_margin_bottom=inset
+			dev_empty.add_theme_stylebox_override("panel",compact)
+	scroll.offset_bottom=0.0
+	if scroll.has_theme_stylebox_override("panel"):scroll.remove_theme_stylebox_override("panel")
+	if scroll.has_meta("device_whole_lines"):scroll.remove_meta("device_whole_lines")
+	if not dev_body.is_visible_in_tree():return
+	var bar:=scroll.get_v_scroll_bar()
+	var endpoint:bool=scroll.scroll_vertical<=0 or scroll.scroll_vertical>=int(ceilf(maxf(0,bar.max_value-bar.page)))
+	var rows:Array=[]
+	for button in device_buttons.values():rows.append(button.get_parent())
+	for i in device_columns.size():
+		device_columns[i].fit_edges(scroll.get_global_rect(),endpoint,rows if i==0 else [])

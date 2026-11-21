@@ -70,7 +70,6 @@ var tour: Dictionary = {}
 var tour_box: VBoxContainer
 var tour_text: Label
 var tour_body: MarginContainer
-var _tour_fit_key := ""
 var tour_buttons := {}
 var result: Label
 var skip_all_btn: Button
@@ -161,9 +160,6 @@ func _ready() -> void:
 	tour_body.add_theme_constant_override("margin_right", 0)
 	tour_box.add_child(tour_body)
 	tour_text = _wrap(tour_body, "TourText")
-	tour_body.resized.connect(_fit_tour_copy, CONNECT_DEFERRED)
-	tour_body.visibility_changed.connect(_fit_tour_copy, CONNECT_DEFERRED)
-	tour_text.theme_changed.connect(_fit_tour_copy, CONNECT_DEFERRED)
 	var tf := HFlowContainer.new()
 	tf.name = "TourLocate"
 	tour_box.add_child(tf)
@@ -323,7 +319,7 @@ func restore_focus() -> void:
 
 
 func show_result(t: String) -> void:
-	result.text = R3.cjk(t)
+	R3.cjk_text(result, t)
 	UIArt.label_icon(result, "info" if t != "" else "", art_scale)
 
 
@@ -344,44 +340,10 @@ func _name(id: String) -> String:
 	return id + " " + names[id] if names.has(id) else id
 
 
-## Local tour layout only: choose the smallest trailing inset (at most one em) whose real
-## word-bound lines have no >= 2 em non-final gap. Copy, font size and modal bounds stay fixed.
-## No word list or paragraph-final join is added. Each content/font/width change is cached below.
+## Compatibility measurement entry for the existing tour probes; production uses the shared
+## Label adapter, so the outer TourBody keeps zero inset and never compounds a second fit.
 static func tour_inset(text_: String, font: Font, font_size: int, width: float) -> int:
-	var ts := TextServerManager.get_primary_interface()
-	var paragraphs: Array = []
-	for para in text_.split("\n"):
-		var rid := ts.create_shaped_text()
-		ts.shaped_text_add_string(rid, para, font.get_rids(), font_size, font.get_opentype_features())
-		paragraphs.append([para, rid])
-	var best := 0
-	var best_gap := INF
-	for inset in range(font_size + 1):
-		var available := width - inset
-		if available <= 0.0: break
-		var gap := 0.0
-		for p in paragraphs:
-			var breaks := ts.shaped_text_get_line_breaks(p[1], available, 0, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE)
-			for i in range(0, breaks.size() - 2, 2):
-				var line: String = p[0].substr(breaks[i], breaks[i + 1] - breaks[i]).strip_edges(false, true)
-				gap = maxf(gap, available - font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
-		if gap < best_gap:
-			best = inset
-			best_gap = gap
-		if gap < font_size * 2.0: break
-	for p in paragraphs: ts.free_rid(p[1])
-	return best
-
-
-func _fit_tour_copy() -> void:
-	if tour_body == null or not tour_body.is_visible_in_tree() or tour_body.size.x <= 0.0: return
-	var font := tour_text.get_theme_font("font")
-	var fs := tour_text.get_theme_font_size("font_size")
-	var width := tour_body.size.x
-	var key := "%s|%s|%d|%d" % [tour_text.text, width, fs, font.get_instance_id()]
-	if key == _tour_fit_key: return
-	_tour_fit_key = key
-	tour_body.add_theme_constant_override("margin_right", tour_inset(tour_text.text, font, fs, width))
+	return R3.CjkLayout.measure(text_, font, font_size, width)["inset"]
 
 
 ## The reason T1a gives for action on this view ("" when it would change something); a dry run on a copy.
@@ -442,7 +404,7 @@ func refresh(v: Dictionary, blocked_: String) -> void:
 	blocked = blocked_
 	var ok: bool = view.get("ok", false)
 	if not ok:
-		status.text = R3.cjk("教程进度不可用：" + Reasons.tutorial_join(cat, view.get("reasons", [])))
+		R3.cjk_text(status, "教程进度不可用：" + Reasons.tutorial_join(cat, view.get("reasons", [])))
 	else:
 		var lines: PackedStringArray = []
 		lines.append("引导：" + ("开启" if view["guided"] else "关闭（可在下方选择从某一步开始）"))
@@ -451,10 +413,10 @@ func refresh(v: Dictionary, blocked_: String) -> void:
 		lines.append(STORAGE_TEXT.get(view["storage_state"], view["storage_state"]))
 		if view.get("legacy", false):
 			lines.append("旧版存档：教程记录按默认显示，第一次修改教程时转为新版记录")
-		status.text = R3.cjk("\n".join(lines))
+		R3.cjk_text(status, "\n".join(lines))
 	for id in rows:
 		var r: Dictionary = rows[id]
-		r["text"].text = R3.cjk(_name(id) + "：" + (step_state(id) if ok else "—"))
+		R3.cjk_text(r["text"], _name(id) + "：" + (step_state(id) if ok else "—"))
 		r["review"].disabled = not ok
 		_gate(r["resume"], "resume_step", id)
 		_gate(r["skip"], "skip_step", id)
@@ -462,21 +424,20 @@ func refresh(v: Dictionary, blocked_: String) -> void:
 	var rid := review_id if ok and review_id in rows else ""
 	review_title.get_parent().visible = rid != ""
 	if rid != "":
-		review_title.text = R3.cjk("复看 %s（%s）" % [_name(rid), step_state(rid)])
+		R3.cjk_text(review_title, "复看 %s（%s）" % [_name(rid), step_state(rid)])
 		if reached(rid):
-			review_text.text = R3.cjk(GOALS[rid] + ("\n" + TOUR_NOTE if rid == "TUT-08" else ""))
+			R3.cjk_text(review_text, GOALS[rid] + ("\n" + TOUR_NOTE if rid == "TUT-08" else ""))
 		else:
 			review_text.text = "尚未到达这一步；选择“从这里开始”后显示目标。"
 	tour_box.visible = rid == "TUT-08" and reached(rid) and not tour.is_empty()
 	if tour_box.visible:
-		tour_text.text = R3.cjk("\n".join(PackedStringArray(tour.get("lines", []))))
-		_fit_tour_copy.call_deferred()
+		R3.cjk_text(tour_text, "\n".join(PackedStringArray(tour.get("lines", []))))
 		for fid in tour_buttons:
 			tour_buttons[fid].visible = fid in tour.get("fields", [])
 	for hid in help_rows:
 		var hr: Dictionary = help_rows[hid]
 		hr["row"].visible = rid != "" and reached(rid) and hid in STEP_HELP[rid]
 		if hr["row"].visible:
-			hr["text"].text = R3.cjk("%s %s：%s（%s）" % [hid, HELP_TITLES[hid], "已阅读" if hid in view["seen_help"] else "未确认",
+			R3.cjk_text(hr["text"], "%s %s：%s（%s）" % [hid, HELP_TITLES[hid], "已阅读" if hid in view["seen_help"] else "未确认",
 				"正文见“阅读…”" if hid in view["seen_help"] else "点“阅读…”看正文，读完在帮助里标记已阅读"])
 	_refresh_symbols()

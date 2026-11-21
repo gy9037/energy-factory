@@ -3533,7 +3533,7 @@ func tutorial_tour() -> Dictionary:
 		return {}
 	var w: Dictionary = session.world
 	var res: Array = w["researched"]
-	var lines: Array = ["内容导览：%d 种设施、%d 个科技节点（已研究 %d）、%d 个场地。下一资格（按当前存档）：" % [cat.kinds.size(),
+	var lines: Array = ["内容导览：%d 种设施、%d 个科技节点（已研究 %d）、%d 个场地。当前存档的下一资格：" % [cat.kinds.size(),
 		cat.node_order.size(), res.size(), cat.field_order.size()]]
 	for f in cat.field_order:
 		var cf: Dictionary = cat.fields[f]
@@ -3546,7 +3546,7 @@ func tutorial_tour() -> Dictionary:
 		for eid in cf["expansions"]:
 			if not eid in fr["expansions_bought"]:
 				var e: Dictionary = cat.expansions[eid]
-				next = "下一扩建 %s：需 %s，%d 金币，新增 %d 格" % [eid, tech.call(e["tech"]), e["cost_C"], e["cells"]]
+				next = "下一扩建 %s：需 %s，%d 金币，可新增 %d 格" % [eid, tech.call(e["tech"]), e["cost_C"], e["cells"]]
 				break
 		lines.append("%s %s：已启用；%s" % [f, cf["name"], next if next != "" else "已全部扩建"])
 	return {"lines": lines, "fields": cat.field_order.duplicate()}

@@ -463,7 +463,7 @@ func refresh(cat, eco, w: Dictionary, fid: String, history: Dictionary, v := {},
 	income_icon.visible = inc["current"] != IncomeSummary.DASH
 	total_value.text = inc["total"]
 	total_icon.visible = inc["total"] != IncomeSummary.DASH
-	income_message.text = R3.cjk(inc["message"])
+	R3.cjk_text(income_message, inc["message"])
 	_tone(inc["tone"])
 	var over: bool = state == "bankrupt"
 	title.text = "本轮已结束" if over else "收入与供电"
@@ -477,7 +477,7 @@ func refresh(cat, eco, w: Dictionary, fid: String, history: Dictionary, v := {},
 		# A-11: only real fields — wallet, aid flag, generator states. Income after bankruptcy is not
 		# settled any more: "—" (never a fake 0).
 		# R9g14b8 (W2): "，本轮救助已使用" (was "（本轮救助已使用）": "用）；" could not break and left 2.3 em at 1920@125).
-		end_body.text = R3.cjk("本轮已破产，经营停止%s；设备与场地保持可查看。" % ("，本轮救助已使用" if aid else ""))
+		R3.cjk_text(end_body, "本轮已破产，经营停止%s；设备与场地保持可查看。" % ("，本轮救助已使用" if aid else ""))
 		round_rows["coins"].text = IncomeSummary.coins_int(Dec.coins_floor_C(World.coins_uC(w)))
 		round_rows["income"].text = "— /秒"
 		round_rows["generator"].text = gen
