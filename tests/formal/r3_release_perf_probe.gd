@@ -57,6 +57,7 @@ func _initialize() -> void:
 	var frames := 0
 	var last := Time.get_ticks_usec()
 	var saw_recovering := false
+	var reached_idle := false
 	while frames < 20000:
 		await process_frame
 		var now_us := Time.get_ticks_usec()
@@ -69,10 +70,12 @@ func _initialize() -> void:
 		if s.state == "recovering":
 			saw_recovering = true
 		if s.state in ["ready", "bankrupt"] and s.tick_job().is_empty() and s.queued() == 0:
+			reached_idle = true
 			break
 	var t_ready := Time.get_ticks_usec()
 	var s2 = main.session
-	rec["mount_to_ready_ms"] = (t_ready - t_mount) / 1000.0
+	rec["reached_idle"] = reached_idle
+	rec["mount_to_ready_ms"] = (t_ready - t_mount) / 1000.0 if reached_idle else null
 	rec["frames"] = frames
 	rec["longest_frame_ms"] = longest
 	rec["saw_recovering"] = saw_recovering
@@ -88,7 +91,10 @@ func _initialize() -> void:
 	await process_frame
 	_write(rec)
 	print("R3_PERF ", JSON.stringify(rec))
-	quit(1 if case_ == "off8" and (not saw_recovering or simulated < 8 * 3600) else 0)
+	var valid := reached_idle
+	if case_ == "off8":
+		valid = valid and rec["seed"]["ok"] and rec["state"] == "ready" and simulated >= 8 * 3600
+	quit(0 if valid else 1)
 
 
 func _write(rec: Dictionary) -> void:
