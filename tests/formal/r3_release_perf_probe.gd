@@ -14,6 +14,7 @@ const Catalog = preload("res://src/formal/content/catalog.gd")
 const World = preload("res://src/formal/model/world.gd")
 const Commands = preload("res://src/formal/model/commands.gd")
 const WorldStore = preload("res://src/formal/save/world_store.gd")
+const Feedback = preload("res://src/formal/ui/operating_feedback.gd")
 const DEMO := [["G1", 2, 2, 0], ["C1", 3, 2, 0], ["N1", 4, 2, 0], ["N2", 6, 2, 0], ["N3", 7, 2, 0],
 	["N4", 4, 5, 0], ["U1", 6, 5, 0], ["R1", 7, 5, 0]]
 var case_ := ""
@@ -78,9 +79,7 @@ func _initialize() -> void:
 	rec["state"] = s2.state if s2 != null else null
 	rec["world_t"] = s2.world.get("t") if s2 != null and not s2.world.is_empty() else null
 	var recs: Array = main.recovery_records
-	var simulated := 0
-	for r in recs:
-		simulated += int(r.get("simulated_ticks", 0))
+	var simulated: int = Feedback.totals(recs)["ticks"]
 	rec["recovery_simulated_ticks"] = simulated
 	rec["recovery_records"] = recs.size()
 	rec["results_card_open"] = main.recovery_results.visible
@@ -89,7 +88,7 @@ func _initialize() -> void:
 	await process_frame
 	_write(rec)
 	print("R3_PERF ", JSON.stringify(rec))
-	quit(0)
+	quit(1 if case_ == "off8" and (not saw_recovering or simulated < 8 * 3600) else 0)
 
 
 func _write(rec: Dictionary) -> void:
