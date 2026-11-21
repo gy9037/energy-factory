@@ -26,6 +26,8 @@ func check_device_list() -> void:
 				var bar: VScrollBar = info.scroll.get_v_scroll_bar()
 				info.scroll.scroll_vertical = ceili(bar.max_value - bar.page)
 				await still_frames(6)
+				var expected_end := maxi(0, ceili(bar.max_value - bar.page))
+				eq("scroll settled at the actual bottom", info.scroll.scroll_vertical, expected_end)
 				var viewport_rect: Rect2 = info.scroll.get_global_rect()
 				var mask: Control = info.device_columns[0].mask
 				var visible_area := viewport_rect.intersection(mask.get_global_rect()).grow(0.5)
