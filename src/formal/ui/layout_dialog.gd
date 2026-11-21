@@ -114,7 +114,9 @@ var lay_tabs: TabContainer
 var tab_ops: HBoxContainer
 var tab_area: VBoxContainer
 var tab_detail_btn: Button
-var center_head: HBoxContainer
+var center_head: VBoxContainer
+var center_tools: HBoxContainer
+var center_gap: Control
 var actions: VBoxContainer
 var reason_btn: Button
 var fc_title: Label
@@ -293,11 +295,15 @@ func _ready() -> void:
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	center.add_theme_constant_override("separation", 8)
 	body.add_child(center)
+	center_head = VBoxContainer.new()
+	center_head.name = "CenterHead"
+	center_head.add_theme_constant_override("separation", 4)
+	center.add_child(center_head)
 	var chd := HBoxContainer.new()
-	chd.name = "CenterHead"
-	center.add_child(chd)
+	chd.name = "CenterTools"
+	center_head.add_child(chd)
+	center_tools = chd
 	chd.add_theme_constant_override("separation", 8)  # retain the locked >=8 gap with actual inline-coin width
-	center_head = chd
 	center_title = Label.new()
 	center_title.name = "CenterTitle"
 	chd.add_child(center_title)
@@ -308,6 +314,11 @@ func _ready() -> void:
 	mark_caption.clip_text = true
 	mark_caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	chd.add_child(mark_caption)
+	center_gap = Control.new()
+	center_gap.name = "ToolGap"
+	center_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center_gap.visible = false
+	chd.add_child(center_gap)
 	center_meta = preload("res://src/formal/ui/money_label.gd").new()
 	center_meta.name = "CenterMeta"
 	center_meta.clip_text = true  # reserve the actually drawn coin width, not hidden 金币 glyphs
@@ -444,7 +455,7 @@ func _ready() -> void:
 	info = Label.new()
 	info.tooltip_text = ROTATION_TIP
 	info.name = "DraftInfo"
-	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # R9g14b7 (B1): word-bound wrapping + R3.cjk line-break protection (12SLOT-draft "Ente / r")
+	R3.cjk_wrap(info)  # R9g14b7 (B1): word-bound wrapping + R3.cjk line-break protection (12SLOT-draft "Ente / r")
 	side.add_child(info)
 	# Fixed bottom action area: outside every scroll container (save / apply never scroll away).
 	actions = VBoxContainer.new()
@@ -576,7 +587,14 @@ func _lay01_widths() -> void:
 	for r in buy_rows.values():
 		r["row"].custom_minimum_size.y = 24
 	undo_new_btn.custom_minimum_size.y = 24
-	center_head.custom_minimum_size = Vector2(0, {100: 32, 125: 40, 150: 44}[pct])
+	# Isolated review candidate: narrow 125/150% use a second legend row for both build and move previews.
+	var two_rows: bool = cls == "1280" and pct >= 125
+	var caption_parent: Node = center_head if two_rows else center_tools
+	if mark_caption.get_parent() != caption_parent:
+		mark_caption.reparent(caption_parent, false)
+		if not two_rows: center_tools.move_child(mark_caption, 1)
+	center_gap.visible = two_rows
+	center_head.custom_minimum_size = Vector2(0, ({125: 64, 150: 80}[pct] if two_rows else {100: 32, 125: 40, 150: 46}[pct]))
 	draft_path.custom_minimum_size = Vector2(0, 152)
 	fc_card.custom_minimum_size = Vector2(0, 160)
 	buy_card.custom_minimum_size = Vector2(0, 200)
@@ -1058,14 +1076,14 @@ func _refresh_side() -> void:
 	var block := _apply_block()
 	apply_btn.disabled = block != "" or applying
 	apply_btn.text = "检查并应用…" if held.is_empty() else "再次确认应用…"
-	totals.text = R3.cjk(_totals_text(block))
+	R3.cjk_text(totals, _totals_text(block))
 	apply_msg.visible = false  # R9b: full text holder; the feedback line shows it
 	var dlines := result_lines.duplicate()
 	if not dlines.is_empty():
 		dlines.append("")
 	dlines.append_array(_diff_lines)
-	diff.text = R3.cjk("\n".join(dlines))
-	info.text = R3.cjk(_info_text())
+	R3.cjk_text(diff, "\n".join(dlines))
+	R3.cjk_text(info, _info_text())
 	notice_label.text = notice
 	_refresh_feedback()
 

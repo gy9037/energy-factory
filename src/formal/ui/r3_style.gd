@@ -333,9 +333,18 @@ static func cjk(t: String) -> String:
 
 ## R9g14b7 (B1): a wrapped label that follows the cjk() rules (word-bound ICU wrapping instead of arbitrary
 ## per-character breaks). Returns the label.
+const CjkLayout = preload("res://src/formal/ui/cjk_layout.gd")
+
+
 static func cjk_wrap(l: Label) -> Label:
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	CjkLayout.attach(l, cjk)
 	return l
+
+
+## Tail protection is paired with a measured consumer, never added blindly to every raw cjk string.
+static func cjk_text(l: Label, text: String) -> void:
+	cjk_wrap(l)
+	CjkLayout.set_text(l, cjk(text))
 
 
 ## R9g14b7: the visible text without the zero-width joins cjk() adds (for comparisons with plain copy).
@@ -396,7 +405,7 @@ static func _whole_lines_flags(clip: Control, sc: Control) -> void:
 ## shown at all, so no bare card edge peeks in (FLOW-CANCEL-REPAIR 1280@100 / 125). A node may add its own units with
 ## `whole_line_units() -> Array` of global [top, bottom] (SupplyPath: a connector arrow belongs to the row after it, so
 ## the second node row's unit starts at the first row's bottom — the ↓ arrow is never shown without that row).
-static func whole_line_boxes(sc: ScrollContainer) -> Array:
+static func whole_line_boxes(sc) -> Array:
 	var out: Array = []
 	if sc.get_child_count() == 0 or not sc.get_child(0) is Control:
 		return out
@@ -453,7 +462,7 @@ static func _drawn_card(p: PanelContainer) -> bool:
 
 
 ## R9g14b10 (B1): the drawn cards inside a whole-line area's content (global rects), for the fit and the tests.
-static func whole_line_cards(sc: ScrollContainer) -> Array:
+static func whole_line_cards(sc) -> Array:
 	var out: Array = []
 	if sc.get_child_count() == 0 or not sc.get_child(0) is Control:
 		return out
@@ -539,45 +548,9 @@ static func whole_lines_fit(sc) -> float:  # untyped: a queued call may carry a 
 		return float(sc.get_meta("whole_lines", 0.0))
 	_whole_lines_flags(clip, sc)
 	var view: float = clip.size.y
-	var content: Control = sc.get_child(0)
-	var boxes := whole_line_boxes(sc)
-	var cut: float = view
-	if content.size.y > view + 0.5:
-		var moved := true
-		while moved:
-			moved = false
-			for b in boxes:
-				if b[0] < cut - 0.5 and b[1] > cut + 0.5:
-					cut = b[0]
-					moved = true
-		if cut <= 0.0:
-			cut = view
-		# R9g14b10 (B1 rule 4): a card cut by the edge ends at the ink bottom of its last visible unit, open below — no
-		# empty strip of card background (the gap before the hidden unit) and no bottom border (the card's own border is
-		# below the clip edge, never drawn).
-		var cy0: float = content.get_global_rect().position.y
-		for card in whole_line_cards(sc):
-			var cg: Rect2 = card.get_global_rect()
-			if cg.position.y - cy0 < cut - 0.5 and cg.end.y - cy0 > cut + 0.5:
-				var last := cg.position.y - cy0
-				for b in boxes:
-					if b[1] <= cut + 0.5 and b[1] > last:
-						last = b[1]
-				cut = minf(cut, ceilf(last))
-	var margin: float = floorf(view - cut)
-	# End of the scroll range: the page is (view − margin − pad), so the last position starts at content − page.
-	var h: float = view - margin
-	var pad: float = 0.0
-	if content.size.y > h + 0.5:
-		var top: float = content.size.y - h
-		var moved2 := true
-		while moved2:
-			moved2 = false
-			for b in boxes:
-				if b[0] < top + pad - 0.5 and b[1] > top + pad + 0.5:
-					pad = b[1] - top
-					moved2 = true
-		pad = ceilf(pad)
+	var fit := whole_lines_measure(sc, view)
+	var margin: float = fit.x
+	var pad: float = fit.y
 	if absf(margin - float(sc.get_meta("whole_lines", -1.0))) >= 0.5 or absf(pad - float(sc.get_meta("whole_lines_pad", -1.0))) >= 0.5:
 		sc.set_meta("whole_lines", margin)
 		sc.set_meta("whole_lines_pad", pad)
@@ -617,3 +590,58 @@ static func chip(l: Label, s: float, framed := true) -> void:
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.add_theme_font_size_override("font_size", roundi((15 if framed else 13) * s))
 	l.add_theme_color_override("font_color", C_TEXT if framed else C_MUTED)
+
+
+## Measure the existing endpoint rule without requiring a particular wrapper node.
+## Callers apply x as real clip-edge inset and y as end-of-range padding.
+static func whole_lines_measure(sc: ScrollContainer, view: float, units: Array = []) -> Vector2:
+	var content: Control = sc.get_child(0)
+	var boxes := whole_line_boxes(sc)
+	boxes.append_array(units)
+	var cut: float = view
+	if content.size.y > view + 0.5:
+		var moved := true
+		while moved:
+			moved = false
+			for b in boxes:
+				if b[0] < cut - 0.5 and b[1] > cut + 0.5:
+					cut = b[0]
+					moved = true
+		if cut <= 0.0:
+			cut = view
+		# R9g14b10 (B1 rule 4): a card cut by the edge ends at the ink bottom of its last visible unit, open below — no
+		# empty strip of card background (the gap before the hidden unit) and no bottom border (the card's own border is
+		# below the clip edge, never drawn).
+		var cy0: float = content.get_global_rect().position.y
+		for card in whole_line_cards(sc):
+			var cg: Rect2 = card.get_global_rect()
+			if cg.position.y - cy0 < cut - 0.5 and cg.end.y - cy0 > cut + 0.5:
+				var last := cg.position.y - cy0
+				for b in boxes:
+					if b[1] <= cut + 0.5 and b[1] > last:
+						last = b[1]
+				cut = minf(cut, ceilf(last))
+	# Explicit indivisible rows also include their background; card ink trimming
+	# may not cut back into a previously complete row. Default callers add no units.
+	var trim_units := true
+	while trim_units:
+		trim_units = false
+		for unit in units:
+			if unit[0] < cut - 0.5 and unit[1] > cut + 0.5:
+				cut = unit[0]
+				trim_units = true
+	var margin: float = floorf(view - cut)
+	# End of the scroll range: the page is (view − margin − pad), so the last position starts at content − page.
+	var h: float = view - margin
+	var pad: float = 0.0
+	if content.size.y > h + 0.5:
+		var top: float = content.size.y - h
+		var moved2 := true
+		while moved2:
+			moved2 = false
+			for b in boxes:
+				if b[0] < top + pad - 0.5 and b[1] > top + pad + 0.5:
+					pad = b[1] - top
+					moved2 = true
+		pad = ceilf(pad)
+	return Vector2(margin, pad)
