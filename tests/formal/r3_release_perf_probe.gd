@@ -14,6 +14,7 @@ const Catalog = preload("res://src/formal/content/catalog.gd")
 const World = preload("res://src/formal/model/world.gd")
 const Commands = preload("res://src/formal/model/commands.gd")
 const WorldStore = preload("res://src/formal/save/world_store.gd")
+const Feedback = preload("res://src/formal/ui/operating_feedback.gd")
 const DEMO := [["G1", 2, 2, 0], ["C1", 3, 2, 0], ["N1", 4, 2, 0], ["N2", 6, 2, 0], ["N3", 7, 2, 0],
 	["N4", 4, 5, 0], ["U1", 6, 5, 0], ["R1", 7, 5, 0]]
 var case_ := ""
@@ -56,6 +57,7 @@ func _initialize() -> void:
 	var frames := 0
 	var last := Time.get_ticks_usec()
 	var saw_recovering := false
+	var reached_idle := false
 	while frames < 20000:
 		await process_frame
 		var now_us := Time.get_ticks_usec()
@@ -68,19 +70,19 @@ func _initialize() -> void:
 		if s.state == "recovering":
 			saw_recovering = true
 		if s.state in ["ready", "bankrupt"] and s.tick_job().is_empty() and s.queued() == 0:
+			reached_idle = true
 			break
 	var t_ready := Time.get_ticks_usec()
 	var s2 = main.session
-	rec["mount_to_ready_ms"] = (t_ready - t_mount) / 1000.0
+	rec["reached_idle"] = reached_idle
+	rec["mount_to_ready_ms"] = (t_ready - t_mount) / 1000.0 if reached_idle else null
 	rec["frames"] = frames
 	rec["longest_frame_ms"] = longest
 	rec["saw_recovering"] = saw_recovering
 	rec["state"] = s2.state if s2 != null else null
 	rec["world_t"] = s2.world.get("t") if s2 != null and not s2.world.is_empty() else null
 	var recs: Array = main.recovery_records
-	var simulated := 0
-	for r in recs:
-		simulated += int(r.get("simulated_ticks", 0))
+	var simulated: int = Feedback.totals(recs)["ticks"]
 	rec["recovery_simulated_ticks"] = simulated
 	rec["recovery_records"] = recs.size()
 	rec["results_card_open"] = main.recovery_results.visible
@@ -89,7 +91,10 @@ func _initialize() -> void:
 	await process_frame
 	_write(rec)
 	print("R3_PERF ", JSON.stringify(rec))
-	quit(0)
+	var valid := reached_idle
+	if case_ == "off8":
+		valid = valid and rec["seed"]["ok"] and rec["state"] == "ready" and simulated >= 8 * 3600
+	quit(0 if valid else 1)
 
 
 func _write(rec: Dictionary) -> void:
