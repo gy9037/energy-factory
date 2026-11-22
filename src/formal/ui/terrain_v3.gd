@@ -13,18 +13,18 @@ const ORIGIN := Vector2(200, 150)
 const FIELDS := {
 	"F01": {
 		"canvas": [
-			2000,
-			1200
+			2060,
+			1566
 		],
 		"origin": [
-			200,
-			150
+			230,
+			333
 		],
 		"cell": [
 			100,
 			75
 		],
-		"visual_status": "pass-self-review",
+		"visual_status": "candidate-4",
 		"day": {
 			"base": "res://assets/formal/terrain-v3/F01/day/base-cleared.png",
 			"outer": "res://assets/formal/terrain-v3/F01/day/permanent-outer.png",
