@@ -1919,7 +1919,13 @@ func case_terrain() -> void:
 		ok(f + ": R9a draws terrain-production-v3 (not the v2 history table)", TerrainS.VERSION == "terrain-production-v3"
 			and ["day", "night"].all(func(t): return TerrainS.FIELDS[f][t].values().all(func(x): return String(x).begins_with("res://assets/formal/terrain-v3/"))), f)
 		eq(f + ": obstacle ids = content expansions", Array(TerrainS.FIELDS[f]["expansions"]), Array(cat.fields[f]["expansions"]))
-		eq(f + ": canvas = padded grid", TerrainS.FIELDS[f]["canvas"], [(cat.fields[f]["w"] + 4) * 100, (cat.fields[f]["h"] + 4) * 75])
+		var terrain: Dictionary = TerrainS.FIELDS[f]
+		var legacy_canvas := [(cat.fields[f]["w"] + 4) * 100, (cat.fields[f]["h"] + 4) * 75]
+		if f == "F01" and terrain["canvas"] == [2060, 1566]:
+			eq("F01 enlarged canvas keeps the map centered", terrain["origin"], [230, 333])
+		else:
+			eq(f + ": two-cell art margin", terrain["canvas"], legacy_canvas)
+			eq(f + ": legacy map origin", terrain["origin"], [200, 150])
 	# 2) Every field, both themes, every viewport: geometry, layers, buildability untouched, edge exposure.
 	var w_all := terrain_world()
 	for f in cat.field_order:
@@ -1949,7 +1955,8 @@ func case_terrain() -> void:
 					ok(tag + ": ground composite opaque (sampled)", gimg != null and [Vector2i(0, 0), Vector2i(gimg.get_width() - 1, gimg.get_height() - 1), gimg.get_size() / 2].all(func(q): return gimg.get_pixelv(q).a > 0.999), gimg.get_format() if gimg != null else null)
 					var k := Vector2(v.basis.cell_size()) / Vector2(100, 75)
 					var tr: Rect2 = v.terrain_rect()
-					ok(tag + ": canvas origin = cell (0,0) - (200,150) x actual cell scale", tr.position.distance_to(Vector2(v.basis.cell_pos(0, 0)) - Vector2(200, 150) * k) < 0.01, [tr, v.basis.cell_pos(0, 0), k])
+					var origin: Array = TerrainS.FIELDS[f]["origin"]
+					ok(tag + ": cell (0,0) aligns to field art origin", tr.position.distance_to(Vector2(v.basis.cell_pos(0, 0)) - Vector2(origin[0], origin[1]) * k) < 0.01, [tr, v.basis.cell_pos(0, 0), k])
 					var oa: Dictionary = v.obstacle_alphas()
 					eq(tag + ": every unbought expansion shows its obstacle", oa.values(), Array(cat.fields[f]["expansions"]).map(func(_x): return 1.0))
 					ok(tag + ": no A3 fog drawn (obstacle layers instead)", v.fog_model["fogged"].all(func(x): return x["render"] == "obstacle-layer"), v.fog_model["fogged"].map(func(x): return x["render"]))
