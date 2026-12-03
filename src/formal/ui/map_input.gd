@@ -205,6 +205,8 @@ func _end_pan() -> void:
 
 func right_down() -> void:
 	match st:
+		BUILD:
+			end_build()
 		MOVE_PREVIEW, KEY_MOVE:
 			cancel()
 		PRESS_DEVICE:

@@ -35,8 +35,8 @@ func mount(name_:String) -> void:
 	fm.session.resume_hint=false;fm._on_kind("G1")
 	fm.input.anchor=Vector2i(6,6);fm.input.rot=1;fm.input._preview()
 	check("initial legal preview",fm.preview_reasons.is_empty(),true)
-func click() -> void:
-	var ev:=InputEventMouseButton.new();ev.button_index=MOUSE_BUTTON_LEFT;ev.pressed=true;ev.position=Vector2(fm.view.basis.cell_rect(6,6).get_center());fm.view._gui_input(ev)
+func click(button := MOUSE_BUTTON_LEFT) -> void:
+	var ev:=InputEventMouseButton.new();ev.button_index=button;ev.pressed=true;ev.position=Vector2(fm.view.basis.cell_rect(6,6).get_center());fm.view._gui_input(ev)
 func pause() -> void:
 	# Explicit state transition fixture exercises the actual UI changed consumer across frames.
 	fm.session._to("recovering","fixture recovery")
@@ -64,6 +64,18 @@ func go() -> void:
 		click()
 		check("first actual map event builds once",[fm.session.world["devices"].size(),fm.session.world["coins_uC"],fm.session.build_calls],[1,"1640000000",1])
 		fm.free()
+	await mount("escape-build")
+	fm.input.key(KEY_ESCAPE, true)
+	var escape_notice: String = fm.notice
+	fm.free()
+	await mount("right-click-build")
+	var before_cancel: Dictionary = fm.session.world.duplicate(true)
+	click(MOUSE_BUTTON_RIGHT)
+	check("right press ends build", [fm.input.state_name(), fm.building_kind(), fm.preview], ["IDLE", "", {}])
+	check("same notice as Escape", fm.notice, escape_notice)
+	check("right press submits no build", fm.session.build_calls, 0)
+	check("devices and funds preserved", fm.session.world, before_cancel)
+	fm.free()
 	await mount("blocked-click-and-repeat")
 	pause();pause()
 	var original_anchor=fm.input.anchor;var original_rot=fm.input.rot
