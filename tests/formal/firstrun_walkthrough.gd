@@ -150,7 +150,7 @@ func run() -> void:
 	# First screen: the effect-image style entry card.
 	ok("entry card visible on the first screen", m.tutorial_card.visible)
 	ok("card title 新手教程 (R9c / R9d3 §2: no 1/5 promise)", m.tutorial_card_title.text == "新手教程", m.tutorial_card_title.text)
-	ok("card body is the short goal", m.tutorial_card_label.text.contains("先建造风力发电机，再补齐供电路径"), m.tutorial_card_label.text)
+	ok("card directs a new player to the first region", m.tutorial_card_label.text.contains("先打开区域"), m.tutorial_card_label.text)
 	await screenshot("01-firstrun-card")
 	await click(card_btn("TutorialStart").get_global_rect().get_center())
 	await real_frames(2)
@@ -174,7 +174,8 @@ func run() -> void:
 		[coins_after_build, World.coins_uC(m.session.world)])
 	await screenshot("03-chain-day")
 	# R3 pages a first player opens from the rail (real clicks); each page is closed with its Back.
-	for pg in [["region", "03b-region"], ["operations", "03c-operations"], ["devices", "03e-devices"]]:
+	ok("healthy initial equipment stays off the rail", not m.information_buttons["devices"].is_visible_in_tree())
+	for pg in [["region", "03b-region"], ["operations", "03c-operations"]]:
 		await click(m.information_buttons[pg[0]].get_global_rect().get_center())
 		await real_frames(3)
 		ok("rail opens the %s page" % pg[0], m.information.visible and m.information.page == pg[0], m.information.page)
