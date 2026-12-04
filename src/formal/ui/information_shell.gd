@@ -808,13 +808,15 @@ func _tab(p: String) -> void:
 
 
 func show_page(p: String) -> void:
-	if not PAGES.has(p) or confirmation.visible: return
+	if not PAGES.has(p) or not host.navigation_pages.has(p) or confirmation.visible: return
 	page=p; _request_serial+=1
 	region_detail=""; tech_detail=""; ops_detail=false
 	for k in panels: panels[k].visible=k==page
 	device_filter_bar.visible=page=="devices"
 	device_action_dock.visible=page=="devices"
-	for k in nav: nav[k].button_pressed=k==page
+	for k in nav:
+		nav[k].visible = host.navigation_pages.has(k)
+		nav[k].button_pressed=k==page
 	apply_ui_skin(get_theme_default_font_size() / 16.0)
 	_refresh_tabs()
 	scroll.scroll_vertical=0; nav[page].grab_focus(); invalidate()
@@ -1273,6 +1275,7 @@ func _confirmation_closed() -> void:
 
 func enter_field(f: String) -> void:
 	if f=="" or not World.field_rec(host.session.world,f)["enabled"]: return
+	host.entered_region()
 	_set_map_field(f)
 	close(); host._refresh()
 

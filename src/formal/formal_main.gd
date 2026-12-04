@@ -212,6 +212,8 @@ var _settings_source = null
 var _settings_restore := false
 ## UI-LAYOUT-A workbench parts (LayoutSpec columns; see _build_ui / _relayout).
 var nav_rail: PanelContainer
+# A new field starts enabled in the simulation. Entering it from the region page opens construction.
+var navigation_pages := {"region": true}
 var nav_build_btn: Button
 ## The build column is open (collapsed by default); also open while a kind is being built.
 var build_open := false
@@ -539,6 +541,7 @@ func boot(a: PackedStringArray) -> void:
 	if input != null and building_kind() != "":
 		input.end_build()
 	args = a
+	navigation_pages = {"region": true}
 	var pct := 100
 	var scale_src := "默认"
 	var theme_src := "自动（经营时间）"
@@ -1774,11 +1777,15 @@ func _relayout() -> void:
 	get_node("Root/TopBar/TopRow").add_theme_constant_override("h_separation", 8 if compact else roundi(12 * ui_scale))
 	get_node("Root/StatusBar").custom_minimum_size.y = m["status"]
 	nav_rail.visible = has_world
+	nav_build_btn.visible = navigation_pages.has("build")
+	for page in information_buttons:
+		information_buttons[page].visible = navigation_pages.has(page)
 	nav_rail.custom_minimum_size.x = m["nav"]
 	# R3: 教程 / 设置 at the rail foot when all seven items fit the body height (they stay reachable from
 	# the status bar / top bar when they do not, e.g. 1280x720 at 125 / 150 %).
 	var item_h: float = nav_build_btn.get_combined_minimum_size().y
-	var rail_need: float = 7 * item_h + 6 * 6 + 16 * ui_scale
+	var rail_items := navigation_pages.size() + 2
+	var rail_need: float = rail_items * item_h + (rail_items - 1) * 6 + 16 * ui_scale
 	for b in [rail_tutorial_btn, rail_settings_btn]:
 		b.visible = has_world and rail_need <= r["nav"].size.y
 	nav_rail.size_flags_horizontal = Control.SIZE_FILL
@@ -2299,6 +2306,7 @@ func _refresh_footer() -> void:
 	var over: bool = session.state == "bankrupt"
 	footer_left_btn.text = "查看帮助" if over else "查看运营"
 	footer_left_btn.tooltip_text = "打开帮助" if over else "打开运营页"
+	footer_left_btn.visible = over or navigation_pages.has("operations")
 	footer_left_btn.disabled = false
 	if over:
 		footer_right_btn.text = "开始新一轮…"
@@ -2346,6 +2354,7 @@ func _refresh() -> void:
 		return
 	var st: String = session.state
 	var has_world: bool = not session.world.is_empty()
+	_update_navigation()
 	view.build_mode = building_kind() != ""
 	view.build_kind = building_kind()
 	view.build_rot = input.rot
@@ -2417,6 +2426,9 @@ func _refresh() -> void:
 		var pr: String = World.field_rec(w, fid)["priority"]
 		prio_btn.text = "科研优先（改为售电）" if pr == "research" else "售电优先（改为科研）"
 		prio_btn.disabled = not editable()
+		research_btn.visible = navigation_pages.has("research")
+		for control in [field_gen_btn, prio_btn, auto_btn]:
+			control.visible = navigation_pages.has("operations")
 		research_btn.disabled = not editable()
 		var bought: Array = World.field_rec(w, fid)["expansions_bought"]
 		for b in exp_box.get_children():
@@ -3094,7 +3106,43 @@ func _open_layout() -> void:
 	_refresh()
 
 
+func entered_region() -> void:
+	if not navigation_pages.has("build"):
+		navigation_pages["build"] = true
+		notice = "建造已开放。先建造风力发电机，再连接电网和用户。"
+
+func _update_navigation() -> void:
+	var w: Dictionary = session.world
+	if w.is_empty():
+		return
+	var complete: Array = w["tutorial"].get("completed", [])
+	var sold: bool = "TUT-01" in complete or w["researched"].size() > 1
+	var research_load := false
+	var customer := false
+	var maintenance := "TUT-02" in complete
+	for d in w["devices"]:
+		var role: String = cat.kinds[d["kind"]]["role"]
+		research_load = research_load or role == "research"
+		customer = customer or role == "customer"
+		maintenance = maintenance or d["status"] in ["normal_expired", "heat_broken"] or d["repair"] != null
+	var discovered: PackedStringArray = []
+	if w["next_device_id"] > 1 or sold:
+		navigation_pages["build"] = true
+	if sold and not navigation_pages.has("research"):
+		navigation_pages["research"] = true
+		discovered.append("研究已开放，可查看首项研究的费用和条件。")
+	if (maintenance or (sold and customer and research_load) or session.state == "bankrupt") and not navigation_pages.has("operations"):
+		navigation_pages["operations"] = true
+		discovered.append("运营已开放，可查看场地收支和发电设置。")
+	if maintenance and not navigation_pages.has("devices"):
+		navigation_pages["devices"] = true
+		discovered.append("设备需要维护，可在设备页查看并处理。")
+	if not discovered.is_empty():
+		notice = " ".join(discovered)
+
+
 func _open_information(page: String) -> void:
+	if not navigation_pages.has(page): return
 	if session==null or session.world.is_empty() or layout_dlg.visible or dialog.visible or confirm.visible or recovery_results.visible: return
 	if building_kind()!="": input.end_build()
 	input.focus_lost()
@@ -3844,6 +3892,8 @@ func request_anchor(a: String, ctx: Dictionary) -> Dictionary:
 	var r := resolve_anchor(a)
 	if not r["ok"]:
 		return r
+	if r["page"] in ["operations", "devices", "research"] and not navigation_pages.has(r["page"]):
+		return _not_found("NOT_ON_PAGE", r["key"])
 	if _anchor_blocker(a) != null:
 		_help_deferred = {"anchor": a, "context": ctx.duplicate(true)}
 		return {"ok": true, "reasons": [], "deferred": true}
