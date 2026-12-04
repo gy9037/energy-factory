@@ -6,6 +6,7 @@ extends Control
 ## the map zoom only (Q-09 proposal, PM to confirm). FT-10 S adds a session-only settings panel
 ## (ui scale / theme; no settings file and no persistence — U2=A).
 
+const NavigationProgress = preload("res://src/formal/ui/navigation_progress.gd")
 const Session = preload("res://src/formal/session/session.gd")
 const SaveRoot = preload("res://src/formal/save/save_root.gd")
 const World = preload("res://src/formal/model/world.gd")
@@ -214,6 +215,8 @@ var _settings_restore := false
 var nav_rail: PanelContainer
 # A new field starts enabled in the simulation. Entering it from the region page opens construction.
 var navigation_pages := {"region": true}
+var navigation_root := ""
+var navigation_notices: PackedStringArray = []
 var nav_build_btn: Button
 ## The build column is open (collapsed by default); also open while a kind is being built.
 var build_open := false
@@ -435,6 +438,7 @@ func _refresh_unread() -> void:
 		waiting.append(completion_label.text)
 	if _offline_toast_text != "":
 		waiting.append("离线报告可查看：" + _offline_toast_text)
+	waiting.append_array(navigation_notices)
 	unread_notice = "\n".join(waiting)
 	var dot: Control = top_notify_btn.get_node_or_null("UnreadDot")
 	if dot == null:
@@ -461,7 +465,12 @@ func _open_history() -> void:
 	if information != null and information.visible:
 		information.close_all()
 	var saved: Dictionary = session.saved_history()
-	history.open("history", "通知历史 · 成就与教程进度", history_lines(saved), "关闭")
+	var lines := history_lines(saved)
+	if not navigation_notices.is_empty():
+		lines = navigation_notices + PackedStringArray([""]) + lines
+		navigation_notices.clear()
+		_refresh_unread()
+	history.open("history", "通知历史 · 成就与教程进度", lines, "关闭")
 	# R3 S4 (SYS-PROGRESS): saved counts as two stat cards; one close action (the back button is the same).
 	history.set_stats([["本地成就（已保存）", "%d / %d" % [saved["achievements"].size(), Progress.ACH_IDS.size()]],
 		["经营教程（已保存完成）", "%d / %d" % [saved["tutorials"].size(), Progress.TUT_IDS.size()]]])
@@ -542,6 +551,8 @@ func boot(a: PackedStringArray) -> void:
 		input.end_build()
 	args = a
 	navigation_pages = {"region": true}
+	navigation_root = ""
+	navigation_notices.clear()
 	var pct := 100
 	var scale_src := "默认"
 	var theme_src := "自动（经营时间）"
@@ -1725,6 +1736,7 @@ func _tool_btn(n: String, t: String, tip: String, cb: Callable) -> Button:
 
 ## Open / collapse the build column (collapsed by default). Collapsing ends a running build.
 func set_build_open(v: bool) -> void:
+	if v and not navigation_pages.has("build"): return
 	build_open = v
 	if not v:
 		locked_kind = ""
@@ -2165,6 +2177,8 @@ func _switch_field(f: String) -> void:
 
 ## 本场目标: the recommended tutorial step's goal, else the chain state of this field.
 func _goal_text(miss: Array) -> String:
+	if not navigation_pages.has("build"):
+		return "本场目标 · 进入首个区域\n打开区域，进入已启用的场地。"
 	var v: Dictionary = session.tutorial_view()
 	if v["ok"] and v["recommended"] != null and TutorialPanel.GOALS.has(v["recommended"]):
 		return "本场目标 · %s\n%s" % [completion_name(v["recommended"]), TutorialPanel.GOALS[v["recommended"]]]
@@ -2179,6 +2193,7 @@ func _refresh_hud_cards() -> void:
 	var calm: bool = not inspector_detail()
 	# R3 S1b: the docked strip stays while building / selecting (it is not over the map; hiding it would
 	# resize the map under the pointer). Toasts still hide in those states.
+	tutorial_card_label.text = TUT_BODY if navigation_pages.has("build") else "先打开区域，再进入首个场地。"
 	tutorial_card.visible = _tut_offered
 	offline_toast_label.text = _offline_toast_text
 	# R9g-2 (R9d4 §1.3, A3a A-01): no notice card floats over the map (it covered the land / devices, and a docked
@@ -2391,7 +2406,7 @@ func _refresh() -> void:
 	recovery_btn.disabled = recovery_records.is_empty()
 	recovery_btn.visible = not recovery_records.is_empty()
 	# Opens in every state with a world: outside READY it is a read-only view of the draft.
-	layout_btn.visible = has_world
+	layout_btn.visible = has_world and navigation_pages.has("build")
 	layout_btn.disabled = not has_world
 	history_btn.visible = has_world
 	tutorial_btn.visible = has_world
@@ -2592,6 +2607,13 @@ func _refresh_panel() -> void:
 	_panel_rows = []
 	_fill_panel()
 	panel.show_states(_panel_rows)
+	if not navigation_pages.has("devices"):
+		panel.detail_btn.visible = false
+		panel.warn_link.visible = false
+	if not navigation_pages.has("research"):
+		panel.research_btn.visible = false
+	elif locked_kind != "" and not NavigationProgress.research_visible(cat, session.world["researched"], cat.kinds[locked_kind]["unlock"]):
+		panel.research_btn.visible = false
 	if overlay != null:
 		overlay.selected = selected
 		overlay.queue_redraw()
@@ -3095,6 +3117,7 @@ func _on_fog_click(eid: String) -> void:
 ## FT-07 layout modal over the whole window: the map input of the main view is ended first; the
 ## world keeps running underneath and nothing is paused.
 func _open_layout() -> void:
+	if not navigation_pages.has("build"): return
 	if session == null or session.world.is_empty() or layout_dlg.visible or information.visible:
 		return
 	if building_kind() != "":
@@ -3109,12 +3132,20 @@ func _open_layout() -> void:
 func entered_region() -> void:
 	if not navigation_pages.has("build"):
 		navigation_pages["build"] = true
+		NavigationProgress.remember(session.store, navigation_pages)
 		notice = "建造已开放。先建造风力发电机，再连接电网和用户。"
+		navigation_notices.append(notice)
 
 func _update_navigation() -> void:
 	var w: Dictionary = session.world
 	if w.is_empty():
 		return
+	if navigation_root != session.root:
+		navigation_root = session.root
+		navigation_pages = NavigationProgress.restore(navigation_root)
+	if navigation_pages.size() == NavigationProgress.PAGES.size() + 1:
+		return
+	var before := navigation_pages.size()
 	var complete: Array = w["tutorial"].get("completed", [])
 	var sold: bool = "TUT-01" in complete or w["researched"].size() > 1
 	var research_load := false
@@ -3137,7 +3168,10 @@ func _update_navigation() -> void:
 	if maintenance and not navigation_pages.has("devices"):
 		navigation_pages["devices"] = true
 		discovered.append("设备需要维护，可在设备页查看并处理。")
+	if navigation_pages.size() != before:
+		NavigationProgress.remember(session.store, navigation_pages)
 	if not discovered.is_empty():
+		navigation_notices.append_array(discovered)
 		notice = " ".join(discovered)
 
 
@@ -3514,7 +3548,7 @@ func _fill_research() -> void:
 	pm.clear()
 	research_ids.clear()
 	for nid in cat.node_order:
-		if nid in session.world["researched"]:
+		if nid in session.world["researched"] or not NavigationProgress.research_visible(cat, session.world["researched"], nid):
 			continue
 		var n: Dictionary = cat.nodes[nid]
 		var why: Array = Tech.research_reasons(cat, session.world, nid)
@@ -3843,6 +3877,7 @@ func resolve_anchor(a: String) -> Dictionary:
 		return _not_found("SETTINGS_NOT_WIRED", s)
 	if m.get_string(8) != "":
 		var k := "layout/" + m.get_string(8)
+		if not navigation_pages.has("build"): return _not_found("NOT_ON_PAGE", k)
 		if k == "layout/confirm" and not (layout_dlg.visible and layout_dlg.ask.visible and layout_dlg.ask.tag == "apply"):
 			return _not_found("NO_APPLY_CONFIRM")
 		return {"ok": true, "page": "layout", "key": k}
@@ -3850,17 +3885,23 @@ func resolve_anchor(a: String) -> Dictionary:
 		var nid := m.get_string(4)
 		if not cat.nodes.has(nid):
 			return _not_found("TECH_UNKNOWN", nid)
+		if not navigation_pages.has("research") or not NavigationProgress.research_visible(cat, w["researched"], nid):
+			return _not_found("NOT_ON_PAGE", nid)
 		return {"ok": true, "page": "research", "key": "page/research/" + nid}
 	var f := m.get_string(1) + m.get_string(2) + m.get_string(5)
 	if not f in cat.field_order:
 		return _not_found("FIELD_UNKNOWN", f)
 	if m.get_string(1) != "":
+		var quote: Dictionary = session.field_enable_quote(f)
+		if not quote["enabled"] and not quote["ok"]: return _not_found("NOT_ON_PAGE", f)
 		return {"ok": true, "page": "region", "key": "page/region/" + f}
 	if m.get_string(2) != "":
+		if not navigation_pages.has("operations"): return _not_found("NOT_ON_PAGE", a)
 		if not World.field_rec(w, f)["enabled"]:
 			return _not_found("FIELD_NOT_ENABLED", f)
 		return {"ok": true, "page": "operations", "field": f,
 			"key": {"flow": "page/operations/flow", "cash": "page/operations/events/latest", "risk": "page/operations/risks"}[m.get_string(3)]}
+	if not navigation_pages.has("devices"): return _not_found("NOT_ON_PAGE", a)
 	var id := int(m.get_string(6))
 	var act := m.get_string(7)
 	var d: Dictionary = World.device(w, id)
@@ -3892,8 +3933,6 @@ func request_anchor(a: String, ctx: Dictionary) -> Dictionary:
 	var r := resolve_anchor(a)
 	if not r["ok"]:
 		return r
-	if r["page"] in ["operations", "devices", "research"] and not navigation_pages.has(r["page"]):
-		return _not_found("NOT_ON_PAGE", r["key"])
 	if _anchor_blocker(a) != null:
 		_help_deferred = {"anchor": a, "context": ctx.duplicate(true)}
 		return {"ok": true, "reasons": [], "deferred": true}

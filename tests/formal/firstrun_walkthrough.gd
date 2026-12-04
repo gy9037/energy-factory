@@ -159,6 +159,9 @@ func run() -> void:
 	await screenshot("02-tutorial-panel")
 	m.tutorial_panel.close_btn.pressed.emit()
 	await real_frames(2)
+	await click(m.information_buttons["region"].get_global_rect().get_center())
+	await click(m.information.region_cards["F01"]["button"].get_global_rect().get_center())
+	ok("first field entry reveals construction", m.nav_build_btn.is_visible_in_tree())
 	# Build the reference chain through the real map input (G1 1×1 + C1 + N1–N4 + U1 + R1; R1 earns
 	# the RP that later pays for T1-01).
 	for b in [["G1", 2, 2], ["C1", 3, 2], ["N1", 4, 2], ["N2", 6, 2], ["N3", 7, 2], ["N4", 4, 5], ["U1", 6, 5], ["R1", 7, 5]]:

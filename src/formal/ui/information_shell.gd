@@ -9,6 +9,7 @@ extends Control
 ## written here, and the commands, confirmations and node names (Card_ / Research_ / Locate_ / Field_ /
 ## Risks / OperationsFlow / Events* / TypeFilter / StateFilter / ClearFilter / Select_ / Device_ / Previous /
 ## Next / Back / RetrySave / State / Message / FieldChoice) are the existing ones.
+const NavigationProgress = preload("res://src/formal/ui/navigation_progress.gd")
 const World = preload("res://src/formal/model/world.gd")
 const MapOverlay = preload("res://src/formal/ui/map_overlay.gd")
 const Tech = preload("res://src/formal/model/tech.gd")
@@ -58,6 +59,7 @@ var scroll_frame: Control
 var page_box: VBoxContainer
 var back: Button
 var field_choice: OptionButton
+var field_options: Array = []
 var confirmation
 var request: Dictionary = {}
 var _request_serial := 0
@@ -202,7 +204,7 @@ func _ready() -> void:
 	var gap := Control.new(); gap.size_flags_horizontal=Control.SIZE_EXPAND_FILL; bar.add_child(gap)
 	field_choice=OptionButton.new(); field_choice.name="FieldChoice"; bar.add_child(field_choice)
 	_tag(field_choice,"chip")
-	field_choice.item_selected.connect(func(i): change_field(host.cat.field_order[i]))
+	field_choice.item_selected.connect(func(i): change_field(field_choice.get_item_metadata(i)))
 	# Alert banner (session state / risk devices / save failure) with its locate entry.
 	alert_box=_tag(PanelContainer.new(),"alert"); alert_box.name="Alert"; root.add_child(alert_box)
 	var ah := HBoxContainer.new(); alert_box.add_child(ah)
@@ -309,7 +311,6 @@ func _two_columns(parent: Node, name_: String) -> Array:
 
 
 func _build() -> void:
-	for f in host.cat.field_order: field_choice.add_item(f+" · "+_fname(f))
 	_build_region()
 	_build_research()
 	_build_operations()
@@ -350,7 +351,7 @@ func _build_region() -> void:
 		var b = _tag(_button(fh,"Card_"+f,"","page/region/"+f,_card_action.bind(f)),"gold_r")
 		b.size_flags_vertical=Control.SIZE_SHRINK_CENTER
 		var stats := Label.new(); stats.name="Stats"; stats.text="实绩：待统计"; stats.visible=false; card.add_child(stats)
-		region_cards[f]={"name":name_,"button":b,"details":details,"fee":fee,"fee_coin":fee_coin,"stats":stats,"caption":cover["caption"],"foot":foot,"cover":cover["box"]}
+		region_cards[f]={"container":card,"name":name_,"button":b,"details":details,"fee":fee,"fee_coin":fee_coin,"stats":stats,"caption":cover["caption"],"foot":foot,"cover":cover["box"]}
 	# Detail / 启用条件 (one field at a time).
 	region_view=VBoxContainer.new(); region_view.name="RegionDetail"; panels["region"].add_child(region_view)
 	var cols := _two_columns(region_view,"Columns")
@@ -847,7 +848,8 @@ func show_region(f: String) -> void:
 
 
 func show_tech(nid: String) -> void:
-	if confirmation.visible: return
+	if confirmation.visible or not host.navigation_pages.has("research"): return
+	if nid!="" and not NavigationProgress.research_visible(host.cat, host.session.world["researched"], nid): return
 	if page!="research": show_page("research")
 	tech_detail=nid
 	scroll.scroll_vertical=0
@@ -938,7 +940,16 @@ func _refresh() -> void:
 	# The state is shown by the alert banner (title = state, body = message); the line keeps the text.
 	state_label.visible=false
 	message.visible=message.text!=""
-	field_choice.select(host.cat.field_order.find(field_id))
+	var available_fields: Array = host.cat.field_order.filter(func(f): return World.field_rec(w, f)["enabled"])
+	if field_options != available_fields:
+		field_options = available_fields
+		field_choice.clear()
+		for f in field_options:
+			field_choice.add_item(f+" · "+_fname(f))
+			field_choice.set_item_metadata(field_choice.item_count - 1, f)
+	field_choice.select(field_options.find(field_id))
+	for tab in nav:
+		nav[tab].visible = host.navigation_pages.has(tab)
 	field_choice.visible=page in ["operations","devices"]
 	_alert("","",Callable(),"")
 	if abnormal: _alert(Text.STATES.get(s.state,s.state),s.message,Callable(),"")
@@ -994,6 +1005,7 @@ func _refresh_region() -> void:
 	for f in host.cat.field_order:
 		var q: Dictionary=s.field_enable_quote(f)
 		var b: Button=region_cards[f]["button"]
+		region_cards[f]["container"].visible = q["enabled"] or q["ok"]
 		if q["enabled"]:
 			region_cards[f]["details"].text="%s · 已启用 · 可建 %d 格" % ["暂停发电" if World.field_rec(w,f)["paused"] else "经营中",World.land_cells(host.cat,w,f)]
 			region_cards[f]["details"].set_meta("full",region_cards[f]["details"].text)
@@ -1118,12 +1130,13 @@ func _refresh_research() -> void:
 		var n: Dictionary=host.cat.nodes[nid]
 		var done: bool=nid in w["researched"]
 		var why: Array=Tech.research_reasons(host.cat,w,nid)
+		research_cards[nid]["container"].visible = NavigationProgress.research_visible(host.cat, w["researched"], nid)
 		var st: Label=research_cards[nid]["status"]
 		st.text="已研究" if done else "%d 研究点" % n["cost_RP"]
 		st.add_theme_color_override("font_color",R3.TONE_TEXT["ok"] if done else R3.C_GOLD)
 		# R9g14 (RES-LIST/RES-ALERT mockups): the catalog's initial tech (effects.initial, T1-00) reads 初始科技; other states unchanged.
 		var initial: bool=done and bool(n["effects"].get("initial",false))
-		research_cards[nid]["info"].text="当前 %s 研究点 · %s" % [IncomeSummary.coins_int(have/1000000),"初始科技" if initial else ("已生效" if done else ("可研究" if why.is_empty() else "尚未满足"))]
+		research_cards[nid]["info"].text="当前 %s 研究点 · %s" % [IncomeSummary.coins_int(have/1000000),"初始科技" if initial else ("已生效" if done else ("可研究" if why.is_empty() else Reasons.join(host.cat,why)))]
 	if tech_detail!="": _refresh_tech(tech_detail)
 	if s.state=="halted":
 		_alert("研究结果尚未保存","保存故障期间禁用研究，重试成功前不显示已解锁；请点右上角“重试保存”。",Callable(),"")
@@ -1241,6 +1254,7 @@ func research_request(nid: String) -> void:
 
 
 func locate_tech(nid: String) -> void:
+	if not host.navigation_pages.has("research") or not NavigationProgress.research_visible(host.cat, host.session.world["researched"], nid): return
 	tech_detail=""
 	if page!="research": show_page("research")
 	_refresh(); _dirty=false
