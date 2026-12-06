@@ -123,6 +123,9 @@ var dim_unselected := true
 var selection_model: Dictionary = {}
 ## R9a: the G1 place / move preview frame drawn last ({frame: S, cells, tag_box}), {} otherwise (tests).
 var preview_frame: Dictionary = {}
+## Cells currently drawn for a cooler, in field coordinates.
+var cooling_range: Array = []
+const COOLING_RANGE_LABEL := "青格：相邻散热"
 ## R9c (R9d3 §4.3): legal anchor cells of this draw, painted as ONE layer above the buildings, the preview and
 ## the base frame (never cut to a half circle); mark_model = [{cell, center, radius}] for tests.
 var _mark_cells: Array = []
@@ -1646,6 +1649,23 @@ func _legal_anchor(x: int, y: int) -> bool:
 	return _marks[c]
 
 
+func cooling_range_cells(target: Dictionary) -> Array:
+	if target.is_empty() or cat.kinds[target["kind"]]["role"] != "cooler":
+		return []
+	var footprint := World.placed_cells(cat, target["kind"], target["x"], target["y"], target["rot"])
+	return Thermal.contact_cells(footprint).filter(
+		func(cell): return World.land(cat, world, fid, cell.x, cell.y)["state"] == "buildable")
+
+
+func _draw_cooling_range(target: Dictionary) -> void:
+	cooling_range = cooling_range_cells(target)
+	for cell in cooling_range:
+		var box := _rect(cell).grow(-2)
+		draw_rect(box, Color(0.07, 0.75, 0.86, 0.23))
+		draw_rect(box, Color(0.04, 0.20, 0.24, 0.90), false, 3.0)
+		draw_rect(box, Color(0.36, 0.96, 1.0, 0.96), false, 1.5)
+
+
 func _draw() -> void:
 	_mark_cells.clear()
 	_sync_coords()
@@ -1756,6 +1776,8 @@ func _draw() -> void:
 		selection_model = {"id": selected, "box": box, "logical_box": box, "cells": pcells, "dimmed": [],
 			"frame": g1_frame_rect(pick["x"], pick["y"], pick["rot"]) if is_g1 else box, "kind": pick["kind"],
 			"tag": "%s底座 · %d×%d" % [SHORT_NAME.get(pick["kind"], cat.kinds[pick["kind"]]["name"]), bsz.x, bsz.y]}
+		if cat.kinds[pick["kind"]]["role"] == "cooler":
+			selection_model["tag"] += " · " + COOLING_RANGE_LABEL
 		if is_g1:
 			# R9b: T is placed before the badges (R9d §3 → §2), so the badges can keep clear of it.
 			var gp0 = g1_tag_pos(get_theme_default_font(), selection_model["frame"], box.grow(1.0), selection_model["tag"])
@@ -1829,6 +1851,9 @@ func _draw() -> void:
 			hb = hb.merge(_rect(c))
 		hover_tag = "%s · %s" % [cat.kinds[d["kind"]]["name"], hover_status]
 		_under_tag(font, hb, hover_tag)
+	# Above device art so a generator receiving cooling still has a visible cell border.
+	# A build/move preview replaces the old selection's range, even for a different role.
+	_draw_cooling_range(preview if not preview.is_empty() else ({} if build_mode else pick))
 	var plate_box: StyleBoxFlat = null
 	for g in status_groups():
 		var pr := badge_plate(g)
@@ -1901,6 +1926,8 @@ func _draw() -> void:
 			pb = pb.merge(_rect(c))
 		var bsz: Vector2i = cat.size(preview["kind"], preview["rot"])
 		preview_tag = "%s底座 · %d×%d" % [SHORT_NAME.get(preview["kind"], cat.kinds[preview["kind"]]["name"]), bsz.x, bsz.y]
+		if cat.kinds[preview["kind"]]["role"] == "cooler":
+			preview_tag += " · " + COOLING_RANGE_LABEL
 		if preview.get("self_id", 0) != 0:
 			preview_tag += " 移动预览" if preview_ok else " " + preview_note
 		elif not preview_ok and preview_note != "":
