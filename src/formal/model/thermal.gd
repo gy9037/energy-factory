@@ -20,6 +20,18 @@ static func _sum(a: Array) -> int:
 	return s
 
 
+## External orthogonal neighbours of the rotated occupied cells, including reachable L/T recesses.
+## Uses the same four directions and occupied cells as adjacency(), without requiring a generator.
+static func contact_cells(footprint: Array) -> Array:
+	var neighbours := {}
+	for cell in footprint:
+		for direction in DIRS:
+			neighbours[cell + direction] = true
+	for cell in footprint:
+		neighbours.erase(cell)
+	return neighbours.keys()
+
+
 ## C–G contacts of one field (FT-02 §5.5): for each cooler row, the ascending indices of the
 ## generator rows with a real cell orthogonally next to one of its real cells. A pair counts once
 ## however many edges touch. Only real cells count (L/T holes do not).

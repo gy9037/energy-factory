@@ -13,12 +13,16 @@ const UIArt = preload("res://src/formal/ui/ui_art.gd")
 const World = preload("res://src/formal/model/world.gd")
 const Dec = preload("res://src/formal/model/dec.gd")
 ## UI-IMPL-R3 S1c (A-02, main build column only; the layout draft keeps the one-line rows):
-## heading 建造 + "22 类" (content count, always the total — D3), filters 全部 / 发电 / 散热 / 电网 (D1,
+## heading 建造 + "22 类" (content count, always the total — D3), filters for all six building roles (D1,
 ## by content role), two-line cards (round icon, name; coin price · W×H [· N格] · state), the selected
 ## card gold, locked kinds under 未解锁 · N with "需 <tech>" (D2), a scrolling list and an always-shown
 ## 结束建造（Esc）. State words: 可建造 (tech + coins + editable; the map ✓ decides the spot — D6),
 ## 金币不足, 只读, 需 <tech>. A building kind hidden by the filter keeps building and is named (D4).
-const FILTERS := [["all", "全部", []], ["gen", "发电", ["generator"]], ["cool", "散热", ["cooler"]], ["net", "电网", ["network"]]]
+const FILTERS := [
+	["all", "全部", []], ["gen", "发电", ["generator"]], ["cool", "散热", ["cooler"]],
+	["net", "电网", ["network"]], ["storage", "储能", ["storage"]],
+	["customer", "接入", ["customer"]], ["research", "研究", ["research"]],
+]
 
 signal kind_chosen(kind: String)
 ## R3 S3: a locked card was opened (show its conditions; nothing is built).
@@ -229,7 +233,8 @@ func _setup_r3() -> void:
 	_count.name = "Count"
 	_count.text = "%d 类" % cat.kind_order.size()
 	head.add_child(_count)
-	var fr := HFlowContainer.new()
+	var fr := GridContainer.new()
+	fr.columns = 4
 	fr.name = "Filters"
 	v.add_child(fr)
 	var group := ButtonGroup.new()
@@ -594,7 +599,7 @@ func _skin_r3() -> void:
 		var v: Control = _count.get_parent().get_parent()
 		v.add_theme_constant_override("separation", roundi(12 * s))
 		_count.get_parent().custom_minimum_size.y = roundi(24 * s)
-		var fr: HFlowContainer = _filter_btns.values()[0].get_parent()
+		var fr: GridContainer = _filter_btns.values()[0].get_parent()
 		fr.add_theme_constant_override("h_separation", roundi(5 * s))
 		fr.add_theme_constant_override("v_separation", roundi(5 * s))
 		for f in _filter_btns:
@@ -612,7 +617,7 @@ func _skin_r3() -> void:
 			fr.custom_minimum_size.y = 40
 			for f in _filter_btns:
 				_filter_btns[f].custom_minimum_size.y = 36
-				_filter_btns[f].add_theme_font_size_override("font_size", 14)  # four filters on one row in 230 / 232 px
+				_filter_btns[f].add_theme_font_size_override("font_size", 14)  # four short labels per row in a 230 / 232 px column
 				_filter_btns[f].size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			_list.add_theme_constant_override("separation", 8)
 			if _end != null:
@@ -651,8 +656,8 @@ func _place_r3() -> void:
 	_count.get_parent().size = Vector2(width, 28 if high else 24)
 	var fr: Control = _filter_btns.values()[0].get_parent()
 	fr.position = Vector2(x, top + 48 - oy)
-	fr.size = Vector2(width, 36 if high else 28)
-	var first := top + (96 if high else 88)
+	fr.size = Vector2(width, fr.get_combined_minimum_size().y)
+	var first := fr.global_position.y + fr.size.y + 12
 	var end_y := bottom - (52 if high else 47)
 	var note_y := end_y - (32 if high else 25)
 	var list_clip: Control = _scroll.get_parent() if _scroll.get_parent().has_meta("whole_lines_clip") else _scroll
