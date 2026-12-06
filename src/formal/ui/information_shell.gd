@@ -820,7 +820,11 @@ func show_page(p: String) -> void:
 		nav[k].button_pressed=k==page
 	apply_ui_skin(get_theme_default_font_size() / 16.0)
 	_refresh_tabs()
-	scroll.scroll_vertical=0; nav[page].grab_focus(); invalidate()
+	scroll.scroll_vertical=0; nav[page].grab_focus()
+	if page=="region":
+		_refresh()
+		_dirty=false
+	else: invalidate()
 
 
 func _refresh_tabs() -> void:

@@ -70,6 +70,7 @@ func run() -> void:
 	check("build hotpath respects field entry", game.build_open, false)
 	game._open_information("region")
 	var panel = game.information
+	check("region offers free unlock in the opening frame", panel.region_cards.F01.button.text, "免费解锁")
 	panel._refresh()
 	check("region list hides a locked field", panel.region_cards.F06.container.visible, false)
 	check("information tabs also hide equipment", panel.nav.devices.visible, false)
