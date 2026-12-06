@@ -418,7 +418,7 @@ func _build_research() -> void:
 		var v := VBoxContainer.new(); v.add_theme_constant_override("separation",2); card.add_child(v)
 		_tag(_label(v,"T%d 阶段 · %s" % [n["stage"],nid]),"small").name="Kicker"
 		_tag(_label(v,n["name"]),"name").name="Name"
-		var status = _tag(_label(v,""),"status"); status.name="Status"
+		var status = _tag(_label(v,""),"research_status"); status.name="Status"
 		_tag(_label(v,"前置："+("无" if n["prereqs"].is_empty() else "、".join(n["prereqs"]))),"small").name="Pre"
 		var info = _tag(_label(v,""),"small"); info.name="Info"
 		var b := _overlay(card,"Research_"+nid,"page/research/"+nid,show_tech.bind(nid))
@@ -613,6 +613,12 @@ func _skin(n: Node, s: float) -> void:
 			n.add_theme_font_size_override("font_size",body_fs); n.add_theme_color_override("font_color",R3.C_MUTED)
 		"key","body":
 			n.add_theme_font_size_override("font_size",body_fs); n.add_theme_color_override("font_color",R3.C_TEXT)
+		"research_status":
+			var tone: String=n.get_meta("tone","idle")
+			n.add_theme_font_override("font",R3.bold(get_theme_default_font()))
+			n.add_theme_font_size_override("font_size",body_fs)
+			n.add_theme_color_override("font_color",R3.TONE_TEXT[tone])
+			n.add_theme_stylebox_override("normal",R3.flat(R3.TONE_BG[tone],R3.TONE_EDGE[tone],s,5,Vector4(8,3,8,3)))
 		"val","status":
 			n.add_theme_font_override("font",R3.bold(get_theme_default_font())); n.add_theme_font_size_override("font_size",body_fs)
 			n.add_theme_color_override("font_color",R3.C_TEXT)
@@ -821,7 +827,7 @@ func show_page(p: String) -> void:
 	apply_ui_skin(get_theme_default_font_size() / 16.0)
 	_refresh_tabs()
 	scroll.scroll_vertical=0; nav[page].grab_focus()
-	if page=="region":
+	if page in ["region","research"]:
 		_refresh()
 		_dirty=false
 	else: invalidate()
@@ -1125,22 +1131,55 @@ func _tech_locked(nid: String) -> bool:
 	return false
 
 
+## Display the exact fixed-point shortage. The command reports RP_SHORT rounded up to whole points.
+func _research_blockers(why: Array, short_uRP: int) -> Array[String]:
+	var blockers: Array[String] = []
+	for reason in why:
+		if reason.code=="PREREQ_MISSING":
+			var nid: String=reason.arg
+			blockers.append("需先研究 %s %s" % [nid,host.cat.nodes[nid].name])
+		elif reason.code=="RP_SHORT":
+			blockers.append("还差 %s 研究点" % Big.fixed(str(short_uRP),6))
+	return blockers
+
+
 func _refresh_research() -> void:
 	var s=host.session; var w: Dictionary=s.world
 	research_grid.visible=tech_detail==""
 	research_view.visible=tech_detail!=""
 	var have: int=Dec.parse(w["rp_uRP"])["v"]
 	for nid in host.cat.node_order:
+		var card: Dictionary=research_cards[nid]
+		card.container.visible=NavigationProgress.research_visible(host.cat,w.researched,nid)
 		var n: Dictionary=host.cat.nodes[nid]
-		var done: bool=nid in w["researched"]
 		var why: Array=Tech.research_reasons(host.cat,w,nid)
-		research_cards[nid]["container"].visible = NavigationProgress.research_visible(host.cat, w["researched"], nid)
-		var st: Label=research_cards[nid]["status"]
-		st.text="已研究" if done else "%d 研究点" % n["cost_RP"]
-		st.add_theme_color_override("font_color",R3.TONE_TEXT["ok"] if done else R3.C_GOLD)
-		# R9g14 (RES-LIST/RES-ALERT mockups): the catalog's initial tech (effects.initial, T1-00) reads 初始科技; other states unchanged.
-		var initial: bool=done and bool(n["effects"].get("initial",false))
-		research_cards[nid]["info"].text="当前 %s 研究点 · %s" % [IncomeSummary.coins_int(have/1000000),"初始科技" if initial else ("已生效" if done else ("可研究" if why.is_empty() else Reasons.join(host.cat,why)))]
+		var blockers:=_research_blockers(why,n.cost_RP*Tech.URP_PER_RP-have)
+		var tone: String
+		var status: String
+		var info: String
+		if nid in w.researched:
+			tone="idle"
+			status="已研究"
+			info="当前 %s 研究点 · %s" % [Big.fixed(str(have),6),"初始科技" if n.effects.get("initial",false) else "已生效"]
+		elif not why.is_empty():
+			var missing: bool=why.any(func(reason): return reason.code=="PREREQ_MISSING")
+			tone="bad" if missing else "warn"
+			status="缺少前置" if missing else "点数不足"
+			info="；".join(blockers)
+		elif s.state!="ready":
+			tone="idle"
+			status="暂不可研究"
+			info="只读模式" if s.state=="readonly" else "当前无法执行研究"
+		else:
+			tone="ok"
+			status="可研究"
+			info="消耗 %d 研究点" % n.cost_RP
+		var st: Label=card.status
+		if st.get_meta("tone","")!=tone:
+			st.set_meta("tone",tone)
+			_skin(st,_ui_s)
+		st.text=status
+		card.info.text=info
 	if tech_detail!="": _refresh_tech(tech_detail)
 	if s.state=="halted":
 		_alert("研究结果尚未保存","保存故障期间禁用研究，重试成功前不显示已解锁；请点右上角“重试保存”。",Callable(),"")
@@ -1156,10 +1195,10 @@ func _refresh_tech(nid: String) -> void:
 	var short: int=n["cost_RP"]*1000000-have
 	rs_title.text="%s · %s" % [nid,n["name"]]
 	rs_rows["need"].text="%d 研究点" % n["cost_RP"]
-	rs_rows["have"].text="%s 研究点" % IncomeSummary.coins_int(have/1000000)
-	rs_rows["short"].text="0 研究点" if short<=0 or done else "%s 研究点" % IncomeSummary.coins_int(ceili(short/1000000.0))
+	rs_rows["have"].text="%s 研究点" % Big.fixed(str(have),6)
+	rs_rows["short"].text="0 研究点" if short<=0 or done else "%s 研究点" % Big.fixed(str(short),6)
 	rs_rows["pre"].text="无" if n["prereqs"].is_empty() else "、".join(n["prereqs"].map(func(p): return p+("（已完成）" if p in w["researched"] else "（未完成）")))
-	rs_reasons.text="" if done or why.is_empty() else "未满足："+Reasons.join(host.cat,why)
+	rs_reasons.text="" if done or why.is_empty() else "未满足："+"；".join(_research_blockers(why,short))
 	rs_reasons.visible=rs_reasons.text!=""
 	research_go.text="已研究" if done else ("研究 · %d 研究点…" % n["cost_RP"] if why.is_empty() and s.state=="ready" else "研究（不可用）")
 	research_go.disabled=done or s.state!="ready" or not why.is_empty()
@@ -1256,6 +1295,8 @@ func research_request(nid: String) -> void:
 	if nid=="": return
 	focus_key="page/research/"+nid
 	if nid in host.session.world["researched"]: message.text=nid+" 已研究；效果与资格可在本页查阅"; message.visible=true; return
+	if host.session.state!="ready" or not Tech.research_reasons(host.cat,host.session.world,nid).is_empty():
+		return
 	request={"kind":"research","id":nid,"request":_request_serial}
 	confirmation.open("research","研究 "+nid,PackedStringArray([host.cat.nodes[nid]["name"],"费用 %d 研究点；执行时重新检查最新前置与研究点，不重复扣费。" % host.cat.nodes[nid]["cost_RP"]]),"确认研究")
 
