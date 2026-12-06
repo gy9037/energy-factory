@@ -18,6 +18,7 @@ const Codec = preload("res://src/formal/save/codec.gd")
 const Dec = preload("res://src/formal/model/dec.gd")
 var m
 var out := ""
+var source_sha := ""
 var results: Array = []
 var wall_ms := 0
 var mono_us := 0
@@ -29,6 +30,8 @@ func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--walkout="):
 			out = a.substr(10)
+		if a.begins_with("--source-sha="):
+			source_sha = a.trim_prefix("--source-sha=")
 	call_deferred("run")
 
 
@@ -146,6 +149,8 @@ func run() -> void:
 		# Fail closed: a blocked / errored boot must not be walked through as if it were a new save.
 		finish()
 		return
+	ok("1280x720 window", DisplayServer.window_get_size() == Vector2i(1280,720), DisplayServer.window_get_size())
+	ok("fresh world has F01 locked and construction closed", not World.field_rec(m.session.world,"F01").enabled and not m.nav_build_btn.is_visible_in_tree())
 	snapshot("00-new-save")
 	# First screen: the effect-image style entry card.
 	ok("entry card visible on the first screen", m.tutorial_card.visible)
@@ -160,18 +165,33 @@ func run() -> void:
 	m.tutorial_panel.close_btn.pressed.emit()
 	await real_frames(2)
 	await click(m.information_buttons["region"].get_global_rect().get_center())
-	await click(m.information.region_cards["F01"]["button"].get_global_rect().get_center())
+	var first: Button = m.information.region_cards["F01"]["button"]
+	ok("region offers free unlock", first.text == "免费解锁", first.text)
+	await screenshot("02a-locked-region")
+	await click(first.get_global_rect().get_center())
+	ok("player must confirm the free unlock", m.information.confirmation.visible and not World.field_rec(m.session.world,"F01").enabled)
+	await screenshot("02b-unlock-confirm")
+	await click(m.information.confirmation.ok_btn.get_global_rect().get_center())
+	ok("explicit unlock gives first region without spending coins", World.field_rec(m.session.world,"F01").enabled and m.session.world.coins_uC == "2000000000")
+	ok("separate enter action available with construction still closed", m.information.visible and first.text == "进入区域" and not m.nav_build_btn.is_visible_in_tree(), first.text)
+	snapshot("02c-unlocked-before-enter")
+	await screenshot("02c-unlocked-before-enter")
+	await click(first.get_global_rect().get_center())
 	ok("first field entry reveals construction", m.nav_build_btn.is_visible_in_tree())
+	await screenshot("02d-entered-region")
 	# Build the reference chain through the real map input (G1 1×1 + C1 + N1–N4 + U1 + R1; R1 earns
 	# the RP that later pays for T1-01).
 	for b in [["G1", 2, 2], ["C1", 3, 2], ["N1", 4, 2], ["N2", 6, 2], ["N3", 7, 2], ["N4", 4, 5], ["U1", 6, 5], ["R1", 7, 5]]:
 		await build_at(b[0], b[1], b[2])
 		ok("built through map input " + b[0], m.session.world["devices"].any(func(d): return d["kind"] == b[0]), m.notice)
+		if b[0] == "G1":
+			await screenshot("02e-first-build")
 	m.input.end_build()
 	var coins_after_build: int = World.coins_uC(m.session.world)
 	await real_wait(2100)
 	ok("complete chain sells power (real clock)", m.session.world["devices"].size() == 8 and World.coins_uC(m.session.world) > coins_after_build,
 		[coins_after_build, World.coins_uC(m.session.world)])
+	snapshot("03-first-sale")
 	await screenshot("03-chain-day")
 	# R3 pages a first player opens from the rail (real clicks); each page is closed with its Back.
 	ok("healthy initial equipment stays off the rail", not m.information_buttons["devices"].is_visible_in_tree())
@@ -217,6 +237,8 @@ func run() -> void:
 	await click(m.information.confirmation.ok_btn.get_global_rect().get_center())
 	await real_frames(4)
 	ok("T1-01 researched", "T1-01" in m.session.world["researched"])
+	snapshot("03e-first-research-complete")
+	await screenshot("03e-first-research-complete")
 	await click(m.information.back.get_global_rect().get_center())
 	await real_frames(2)
 	# Buy E1 by clicking a fogged cell: dialog opens, purchase fades the fog.
@@ -281,7 +303,7 @@ func run() -> void:
 func finish() -> void:
 	var fails := results.filter(func(v): return not v["ok"]).size()
 	var f := FileAccess.open(out.path_join("result.json"), FileAccess.WRITE)
-	f.store_string(JSON.stringify({"checks": results.size(), "failures": fails,
+	f.store_string(JSON.stringify({"source_sha": source_sha, "window": str(DisplayServer.window_get_size()), "renderer": DisplayServer.get_name(), "checks": results.size(), "failures": fails,
 		"input": "synthetic Viewport events / menu signals; real renderer; real clock except the disclosed RP accumulation acceleration (~60x, wall+mono +1 s per frame for ~260 s)", "results": results}, "  "))
 	f.close()
 	print("FIRSTRUN_WALK checks=%d failures=%d" % [results.size(), fails])

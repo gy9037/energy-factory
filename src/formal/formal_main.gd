@@ -1977,7 +1977,9 @@ func _refresh_map_chips() -> void:
 	var w: Dictionary = session.world
 	var cells: int = World.land_cells(cat, w, fid)
 	var bought: Array = World.field_rec(w, fid)["expansions_bought"]
-	if bought.is_empty():
+	if not World.field_rec(w, fid)["enabled"]:
+		land_chip.text = "区域未解锁"
+	elif bought.is_empty():
 		var rows: Array = cat.fields[fid]["rows"]
 		var lo := Vector2i(999, 999)
 		var hi := Vector2i(-1, -1)
@@ -2178,7 +2180,7 @@ func _switch_field(f: String) -> void:
 ## 本场目标: the recommended tutorial step's goal, else the chain state of this field.
 func _goal_text(miss: Array) -> String:
 	if not navigation_pages.has("build"):
-		return "本场目标 · 进入首个区域\n打开区域，进入已启用的场地。"
+		return "本场目标 · 进入首个区域\n" + _first_field_hint()
 	var v: Dictionary = session.tutorial_view()
 	if v["ok"] and v["recommended"] != null and TutorialPanel.GOALS.has(v["recommended"]):
 		return "本场目标 · %s\n%s" % [completion_name(v["recommended"]), TutorialPanel.GOALS[v["recommended"]]]
@@ -2187,13 +2189,19 @@ func _goal_text(miss: Array) -> String:
 	return "本场目标 · 全链已接通\n扩建、研究和升级可以提高收益"
 
 
+func _first_field_hint() -> String:
+	if session != null and not session.world.is_empty() and World.field_rec(session.world, "F01")["enabled"]:
+		return "先打开区域，进入已解锁的首个场地。"
+	return "先打开区域，免费解锁并进入首个场地。"
+
+
 ## Plan §4.2: in the build / selected state the tutorial card and the toasts are hidden, not
 ## dismissed (only their own ×, 知道了 or 跳过 dismiss them); they come back when the state ends.
 func _refresh_hud_cards() -> void:
 	var calm: bool = not inspector_detail()
 	# R3 S1b: the docked strip stays while building / selecting (it is not over the map; hiding it would
 	# resize the map under the pointer). Toasts still hide in those states.
-	tutorial_card_label.text = TUT_BODY if navigation_pages.has("build") else "先打开区域，再进入首个场地。"
+	tutorial_card_label.text = TUT_BODY if navigation_pages.has("build") else _first_field_hint()
 	tutorial_card.visible = _tut_offered
 	offline_toast_label.text = _offline_toast_text
 	# R9g-2 (R9d4 §1.3, A3a A-01): no notice card floats over the map (it covered the land / devices, and a docked
@@ -2324,6 +2332,7 @@ func _refresh_footer() -> void:
 	footer_left_btn.visible = over or navigation_pages.has("operations")
 	footer_left_btn.disabled = false
 	if over:
+		footer_right_btn.visible = true
 		footer_right_btn.text = "开始新一轮…"
 		footer_right_btn.tooltip_text = "确认后开始新一轮（会先说明清除与保留项）"
 		footer_right_btn.disabled = round_btn.disabled
@@ -2331,6 +2340,7 @@ func _refresh_footer() -> void:
 	var eid := _next_expansion()
 	footer_right_btn.text = "扩建土地" if eid != "" else "已全部扩建"
 	footer_right_btn.tooltip_text = ("查看下一块扩建土地 %s（确认框显示费用和前置）" % eid) if eid != "" else "本场扩建土地已全部购买"
+	footer_right_btn.visible = navigation_pages.has("build")
 	footer_right_btn.disabled = eid == "" or not editable()
 
 
@@ -3083,6 +3093,7 @@ func _set_locked_kind(k: String) -> void:
 
 
 func _on_kind(k: String) -> void:
+	if not navigation_pages.has("build"): return
 	locked_kind = ""
 	menu.locked_open = ""
 	build_open = true
@@ -3098,6 +3109,7 @@ func _on_move_btn() -> void:
 
 
 func _open_expansion(eid: String) -> void:
+	if not navigation_pages.has("build"): return
 	if input.st != input.IDLE and input.st != input.BUILD:
 		return
 	if input.st == input.BUILD:
@@ -3143,6 +3155,9 @@ func _update_navigation() -> void:
 	if navigation_root != session.root:
 		navigation_root = session.root
 		navigation_pages = NavigationProgress.restore(navigation_root)
+	if not World.field_rec(w, "F01")["enabled"]:
+		navigation_pages = {"region": true}
+		return
 	if navigation_pages.size() == NavigationProgress.PAGES.size() + 1:
 		return
 	var before := navigation_pages.size()

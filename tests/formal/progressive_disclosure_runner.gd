@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Codec = preload("res://src/formal/save/codec.gd")
+const World = preload("res://src/formal/model/world.gd")
 const Catalog = preload("res://src/formal/content/catalog.gd")
 
 var wall_ms := 1800000000000
@@ -29,16 +31,31 @@ func mount(scratch: String):
 	return game
 
 
+func disk_field(game) -> Dictionary:
+	var path: String = game.session.root.path_join("world-%d.json" % game.session.world.seq)
+	var envelope: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var payload: Dictionary = JSON.parse_string(envelope.payload)
+	return World.field_rec(payload, "F01")
+
+
 func run() -> void:
 	var scratch := OS.get_environment("ENERGY_DISCLOSURE_SCRATCH")
 	if not scratch.is_absolute_path():
 		quit(2)
 		return
 	var game = mount(scratch)
+	check("fresh F01 is disabled in first committed world", disk_field(game).enabled, false)
+	check("fresh F01 owns no revision", disk_field(game).field_rev, 0)
+	var refused: Dictionary = game.session.submit("build", ["F01", "G1", 2, 2, 0])
+	check("model refuses a build on the locked F01", refused.ok, false)
+	check("locked F01 gives field-disabled reason", refused.reasons.any(func(r): return r.code == "FIELD_DISABLED"), true)
 	var readonly = mount(scratch)
 	check("second window is read-only", readonly.session.state, "readonly")
 	readonly._open_information("region")
 	readonly.information.activate_card("F01")
+	check("read-only cannot open unlock confirmation", readonly.information.confirmation.visible, false)
+	check("read-only session rejects unlock", readonly.session.submit("enable_field", ["F01"]).ok, false)
+	check("read-only leaves F01 locked on disk", disk_field(readonly).enabled, false)
 	check("read-only field entry writes no progress", FileAccess.file_exists(scratch.path_join("navigation-progress.txt")), false)
 	readonly.free()
 	check("new world is ready", game.session.state, "ready")
@@ -56,7 +73,34 @@ func run() -> void:
 	panel._refresh()
 	check("region list hides a locked field", panel.region_cards.F06.container.visible, false)
 	check("information tabs also hide equipment", panel.nav.devices.visible, false)
-	panel.activate_card("F01")
+	var quote: Dictionary = game.session.field_enable_quote("F01")
+	check("first unlock needs no purchase or research", quote.ok and quote.fee_C == 0 and quote.missing_tech.is_empty(), true)
+	panel._card_action("F01")
+	check("first unlock requests confirmation", panel.confirmation.visible, true)
+	panel.confirmation.cancel_btn.pressed.emit()
+	check("cancelling leaves on-disk field locked", disk_field(game).enabled, false)
+	game.free()
+	game = mount(scratch)
+	check("reopening before unlock still waits", disk_field(game).enabled or game.nav_build_btn.visible, false)
+	game._open_information("region")
+	panel = game.information
+	panel._card_action("F01")
+	var balance: String = game.session.world.coins_uC
+	panel.confirmation.ok_btn.pressed.emit()
+	check("confirmed unlock changes the committed field", disk_field(game).enabled, true)
+	check("unlock increments field revision exactly once", disk_field(game).field_rev, 1)
+	check("unlock preserves initial balance", game.session.world.coins_uC, balance)
+	check("confirm leaves region open for explicit entry", panel.visible and panel.region_cards.F01.button.text=="进入区域", true)
+	check("unlock alone does not grant build navigation", game.nav_build_btn.visible, false)
+	var duplicate: Dictionary = game.session.submit("enable_field", ["F01"])
+	check("duplicate unlock is rejected", duplicate.ok, false)
+	check("duplicate unlock leaves revision and wallet unchanged", disk_field(game).field_rev == 1 and game.session.world.coins_uC == balance, true)
+	game.free()
+	game = mount(scratch)
+	check("reopening after unlock still waits for entry", disk_field(game).enabled and not game.nav_build_btn.visible, true)
+	game._open_information("region")
+	panel = game.information
+	panel._card_action("F01")
 	check("entering F01 opens construction", game.nav_build_btn.visible, true)
 	check("layout help unlocks on entry", game.resolve_anchor("layout/save").ok, true)
 	game.set_build_open(true)
@@ -116,5 +160,18 @@ func run() -> void:
 	game.free()
 	var fresh = mount(scratch + "-fresh")
 	check("separate new save keeps its own progress", fresh.information_buttons.devices.visible or fresh.nav_build_btn.visible, false)
+	# Before #23 every pristine save shipped with F01 already enabled at revision 0.
+	var legacy_root: String = scratch + "-legacy"
+	DirAccess.make_dir_recursive_absolute(legacy_root)
+	var legacy: Dictionary = World.new_world(fresh.cat, wall_ms)
+	var legacy_file := FileAccess.open(legacy_root.path_join("world-1.json"), FileAccess.WRITE)
+	legacy_file.store_buffer(Codec.envelope_bytes(legacy))
+	legacy_file.close()
 	fresh.free()
+	var old_game = mount(legacy_root)
+	check("existing enabled revision-zero world loads unchanged", old_game.session.state == "ready" and disk_field(old_game).enabled and disk_field(old_game).field_rev == 0, true)
+	old_game._open_information("region")
+	old_game.information._card_action("F01")
+	check("legacy enabled field enters without repeat unlock", old_game.nav_build_btn.visible and not old_game.information.confirmation.visible, true)
+	old_game.free()
 	quit(1 if failures else 0)

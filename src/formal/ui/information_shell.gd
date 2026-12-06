@@ -1005,7 +1005,7 @@ func _refresh_region() -> void:
 	for f in host.cat.field_order:
 		var q: Dictionary=s.field_enable_quote(f)
 		var b: Button=region_cards[f]["button"]
-		region_cards[f]["container"].visible = q["enabled"] or q["ok"]
+		region_cards[f]["container"].visible = f == "F01" or q["enabled"] or q["ok"]
 		if q["enabled"]:
 			region_cards[f]["details"].text="%s · 已启用 · 可建 %d 格" % ["暂停发电" if World.field_rec(w,f)["paused"] else "经营中",World.land_cells(host.cat,w,f)]
 			region_cards[f]["details"].set_meta("full",region_cards[f]["details"].text)
@@ -1017,7 +1017,7 @@ func _refresh_region() -> void:
 			region_cards[f]["details"].set_meta("full","待启用 · 初始 %d 格 · 启用费 %s" % [q["initial_cell_count"],"免费" if free else _coins(q["fee_C"])])
 			region_cards[f]["fee_coin"].visible=not free
 			region_cards[f]["fee"].text="" if free else IncomeSummary.coins_int(q["fee_C"])
-			b.text="查看条件"
+			b.text="免费解锁" if f=="F01" and free and q["ok"] else "查看条件"
 	if region_detail!="": _refresh_region_detail(region_detail)
 
 
@@ -1106,7 +1106,7 @@ func _card_action(f: String) -> void:
 	if World.field_rec(host.session.world,f)["enabled"]:
 		focus_key="page/region/"+f
 		enter_field(f)
-	elif region_detail==f: activate_card(f)
+	elif region_detail==f or (f=="F01" and host.session.field_enable_quote(f)["ok"]): activate_card(f)
 	else:
 		focus_key="page/region/"+f
 		show_region(f)
@@ -1242,6 +1242,9 @@ func activate_card(f: String) -> void:
 	if q["enabled"]: enter_field(f); return
 	if not q["ok"]: message.text=Reasons.join(host.cat,q["reasons"]); message.visible=true; return
 	request={"kind":"enable","field":f,"identity":q["catalog_identity"].duplicate(true),"request":_request_serial}
+	if f=="F01" and q["fee_C"]==0:
+		confirmation.open("enable","免费解锁 · "+f+" "+_fname(f),PackedStringArray(["解锁后获得 %d 格初始土地，当前金币保持不变。" % q["initial_cell_count"],"解锁后选择「进入区域」即可开始建造。"]),"确认免费解锁")
+		return
 	confirmation.open("enable","场地启用确认 · "+f+" "+_fname(f),PackedStringArray(["启用费 %s；初始土地 %d 格。" % [_coins(q["fee_C"]),q["initial_cell_count"]],"建议另留约 1,020 金币作为基础链及维护储备（提示，不增加资金门槛）","启用只获得初始土地，不赠送设备、不购买扩建；执行时重新检查最新科技与余额。"]),"确认启用 · "+_coins(q["fee_C"]))
 
 
@@ -1275,7 +1278,13 @@ func _confirmed(_tag_: String) -> void:
 	host._after(host.session.submit(cmd,a),cmd,func(result):
 		host.notice="操作已保存" if result["ok"] else "未执行："+Reasons.join(host.cat,result["reasons"])
 		message.text=host.notice; invalidate()
-		if result["ok"] and r["kind"]=="enable" and visible and page=="region" and _request_serial==r["request"]: enter_field(r["field"]))
+		if result["ok"] and r["kind"]=="enable" and visible and page=="region" and _request_serial==r["request"]:
+			if r["field"]=="F01":
+				host.notice="首个区域已解锁。选择「进入区域」开始建造。"
+				message.text=host.notice
+				message.visible=true
+				_refresh()
+			else: enter_field(r["field"]))
 
 
 func _confirmation_closed() -> void:
