@@ -11,8 +11,8 @@ extends RefCounted
 ## While placing, arrows keep the anchor on a field cell, so the preview can always be brought into
 ## view; the host keeps the keyboard focus on screen (h_follow). Tab is not a map key.
 
-enum { IDLE, PRESS_DEVICE, MOVE_PREVIEW, KEY_MOVE, BUILD, PAN }
-const NAMES := ["IDLE", "PRESS_DEVICE", "MOVE_PREVIEW", "KEY_MOVE", "BUILD", "PAN"]
+enum { IDLE, PRESS_DEVICE, MOVE_PREVIEW, KEY_MOVE, BUILD, PAN, PRESS_GROUND }
+const NAMES := ["IDLE", "PRESS_DEVICE", "MOVE_PREVIEW", "KEY_MOVE", "BUILD", "PAN", "PRESS_GROUND"]
 const HOLD_MS := 350
 const DRAG_PX := 6.0
 const NONE := Vector2i(-1, -1)
@@ -83,6 +83,10 @@ func left_down(p: Vector2) -> void:
 			var id: int = 0 if c == NONE else host.h_occupant(c)
 			if c != NONE:
 				cursor = c
+			if id == 0 and c != NONE:
+				press_p = p
+				st = PRESS_GROUND
+				return
 			host.h_select(id)
 			if id == 0:
 				return
@@ -105,6 +109,8 @@ func left_down(p: Vector2) -> void:
 func motion(p: Vector2) -> void:
 	if build_paused:
 		return
+	if st == PRESS_GROUND and p.distance_to(press_p) > DRAG_PX:
+		_begin_pan(press_p, MOUSE_BUTTON_LEFT)
 	match st:
 		PAN:
 			host.h_pan(p - pan_last)
@@ -150,6 +156,9 @@ func _check_hold(p: Vector2) -> void:
 
 func left_up(p: Vector2) -> void:
 	match st:
+		PRESS_GROUND:
+			st = IDLE
+			host.h_select(0)
 		PAN:
 			if pan_button == MOUSE_BUTTON_LEFT:
 				_end_pan()
@@ -182,7 +191,7 @@ func _commit_move() -> bool:
 func middle_down(p: Vector2) -> void:
 	if build_paused:
 		return
-	if st == IDLE or st == BUILD or st == KEY_MOVE:
+	if st in [IDLE, PRESS_GROUND, BUILD, KEY_MOVE]:
 		_begin_pan(p, MOUSE_BUTTON_MIDDLE)
 
 
@@ -207,7 +216,7 @@ func right_down() -> void:
 	match st:
 		MOVE_PREVIEW, KEY_MOVE:
 			cancel()
-		PRESS_DEVICE:
+		PRESS_DEVICE, PRESS_GROUND:
 			st = IDLE
 
 
@@ -315,7 +324,7 @@ func key(code: int, pressed: bool, echo: bool = false) -> bool:
 					end_build()
 				IDLE:
 					host.h_select(0)
-				PRESS_DEVICE:
+				PRESS_DEVICE, PRESS_GROUND:
 					st = IDLE
 			return true
 		KEY_M:
@@ -370,7 +379,7 @@ func _arrow(dir: Vector2i) -> bool:
 func focus_lost() -> void:
 	space = false
 	match st:
-		PRESS_DEVICE:
+		PRESS_DEVICE, PRESS_GROUND:
 			st = IDLE
 		MOVE_PREVIEW, KEY_MOVE:
 			cancel()
