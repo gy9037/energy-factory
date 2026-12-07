@@ -84,10 +84,18 @@ func run() -> void:
 	save.store_buffer(Codec.envelope_bytes(w))
 	save.close()
 	var game = mount(scratch)
+	await frames()  # Native pointer coordinates are valid after the first window layout.
 	check("research available on the normal navigation rail", game.session.state=="ready" and game.information_buttons.research.visible)
 	await press(game.information_buttons.research)
 	var panel = game.information
 	var cards: Dictionary=panel.research_cards
+	check("real research navigation opens its list", panel.visible and panel.page=="research" and cards.has("T1-00"))
+	if not cards.has("T1-00"):
+		await capture("navigation-failed")
+		game.session.shutdown()
+		game.free()
+		finish()
+		return
 	check("initial technology keeps its original subtitle", cards["T1-00"].info.text.ends_with(" · 初始科技"))
 	check("finished technology keeps its original subtitle", cards["T1-01"].info.text.ends_with(" · 已生效"))
 	check("ready tech has the action and its price", cards["T2-01"].status.text=="可研究" and cards["T2-01"].info.text.contains("240"))
@@ -153,6 +161,10 @@ func run() -> void:
 	check("failed save preserves the published balance", writer.session.state=="halted" and writer.session.world.rp_uRP=="300250000")
 	check("halted alert keeps initial suffix and suppresses ready", writer.information.research_cards["T1-00"].info.text.ends_with(" · 初始科技") and writer.information.research_cards["T2-01"].status.text=="暂不可研究")
 	writer.free()
+	finish()
+
+
+func finish() -> void:
 	var failed:=checks.filter(func(item): return not item.ok).size()
 	var file:=FileAccess.open(out.path_join("result.json"),FileAccess.WRITE)
 	file.store_string(JSON.stringify({"renderer":DisplayServer.get_name(),"window":str(DisplayServer.window_get_size()),"checks":checks.size(),"failures":failed,"results":checks},"  "))
