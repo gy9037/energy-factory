@@ -663,6 +663,14 @@ func t11() -> void:
 	await process_frame
 	ok("middle drag pans the map", b.origin.x != o0.x, "o0=%s o=%s" % [str(o0), str(b.origin)])
 	ok("middle drag over G1: no move, no selection change, nothing saved", st() == "IDLE" and m.selected == sel0 and snap() == base, st())
+	var ground := cpt(Vector2i(5, 8))
+	o0 = b.origin
+	press(ground)
+	drag(ground + Vector2(6, 0))
+	eq("ground press tolerates six pixels of jitter", b.origin, o0)
+	drag(ground + Vector2(dx, 0))
+	release(ground + Vector2(dx, 0))
+	ok("left ground drag pans without selecting or saving", b.origin.x != o0.x and st() == "IDLE" and m.selected == sel0 and snap() == base, {"before": o0.x, "after": b.origin.x, "drag": dx})
 	# Wheel.
 	var zi0: int = b.zi
 	wheel(center_of(m.panel), 1)
