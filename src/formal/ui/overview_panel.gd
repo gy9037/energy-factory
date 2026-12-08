@@ -18,6 +18,7 @@ const UIArt = preload("res://src/formal/ui/ui_art.gd")
 const FieldView = preload("res://src/formal/ui/field_view.gd")
 
 signal build_requested
+signal alert_locate_requested(device_id: int)
 
 const FLOW := ["发电", "升压", "输电", "降压", "配电"]
 const LIST_MAX := 6
@@ -37,6 +38,12 @@ var income_message: Label
 var income_rule: HSeparator
 ## Supply path card.
 var path
+## Issue #27: actionable abnormal / low-life device alert card with direct locate-and-repair button.
+var alert_card: PanelContainer
+var alert_title: Label
+var alert_body: Label
+var alert_btn: Button
+var _alert_target_id := 0
 ## 经营概况 card.
 var summary_card: PanelContainer
 var summary_title: Label
@@ -159,6 +166,37 @@ func _init() -> void:
 	# Supply path card.
 	path = SupplyPath.new()
 	v.add_child(path)
+	# Issue #27: abnormal / low-life device alert card (hidden when all devices are healthy).
+	alert_card = PanelContainer.new()
+	alert_card.name = "DeviceAlertCard"
+	alert_card.visible = false
+	v.add_child(alert_card)
+	var av := VBoxContainer.new()
+	av.add_theme_constant_override("separation", 6)
+	alert_card.add_child(av)
+	var ah := HBoxContainer.new()
+	ah.add_theme_constant_override("separation", 6)
+	av.add_child(ah)
+	var adot := Panel.new()
+	adot.name = "AlertDot"
+	adot.custom_minimum_size = Vector2(10, 10)
+	adot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var adb := StyleBoxFlat.new()
+	adb.bg_color = Color("#e53935")
+	adb.set_corner_radius_all(5)
+	adot.add_theme_stylebox_override("panel", adb)
+	ah.add_child(adot)
+	alert_title = _label(ah, "设备异常提醒", "AlertTitle")
+	alert_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	alert_body = R3.cjk_wrap(_label(av, "", "AlertBody"))
+	alert_btn = Button.new()
+	alert_btn.name = "AlertLocateBtn"
+	alert_btn.text = "定位并去维修"
+	alert_btn.focus_mode = Control.FOCUS_NONE
+	alert_btn.pressed.connect(func():
+		if _alert_target_id != 0:
+			alert_locate_requested.emit(_alert_target_id))
+	av.add_child(alert_btn)
 	# 经营概况 card.
 	summary_card = PanelContainer.new()
 	summary_card.name = "SummaryCard"
@@ -291,8 +329,13 @@ func set_skin(s: float, is_night: bool) -> void:
 		(row.get_node("Caption") as Label).add_theme_font_size_override("font_size", roundi(14 * s))
 		summary_rows[k].add_theme_font_size_override("font_size", roundi(14 * s))
 		summary_rows[k].add_theme_font_override("font", R3.bold(get_theme_default_font()))
-	for l in [summary_title, round_title, next_title, path.title]:
+	for l in [summary_title, round_title, next_title, path.title, alert_title]:
 		l.add_theme_font_size_override("font_size", roundi(14 * s))
+	alert_title.add_theme_font_override("font", R3.bold(get_theme_default_font()))
+	alert_title.add_theme_color_override("font_color", R3.TONE_TEXT["bad"])
+	alert_body.add_theme_font_size_override("font_size", roundi(12 * s))
+	alert_card.add_theme_stylebox_override("panel", R3.income_box("bad", s))
+	alert_btn.add_theme_font_size_override("font_size", roundi(12 * s))
 	R3.muted(income_caption, s, 12)
 	income_value.add_theme_font_override("font", R3.bold(get_theme_default_font()))
 	income_value.add_theme_font_size_override("font_size", roundi(16 * s))
@@ -484,6 +527,8 @@ func refresh(cat, eco, w: Dictionary, fid: String, history: Dictionary, v := {},
 		round_rows["aid"].text = "已使用" if aid else "未使用"
 	# Supply path.
 	path.refresh(cat, eco, w, fid)
+	# Issue #27: device alert card with direct locate/repair entry.
+	_refresh_alert_card(cat, w, fid, over)
 	# 经营概况.
 	summary_rows["devices"].text = "%d 台" % mine.size()
 	summary_rows["strategy"].text = "科研优先" if fr["priority"] == "research" else "售电优先"
@@ -514,3 +559,50 @@ func refresh(cat, eco, w: Dictionary, fid: String, history: Dictionary, v := {},
 	progress_label.text = "成就 %d／%d · 教程 %d／%d" % [a, Progress.ACH_IDS.size(), t, Progress.TUT_IDS.size()]
 	data = {"missing": Array(miss), "flow": counts.slice(0, 5), "devices": rows, "achievements": a, "tutorials": t,
 		"income": inc, "path": path.model.duplicate(true), "path_summary": SupplyPath.summary(path.model)}
+
+
+func _refresh_alert_card(cat, w: Dictionary, fid: String, over: bool) -> void:
+	if over or cat == null or w.is_empty():
+		alert_card.visible = false
+		_alert_target_id = 0
+		return
+	var alerts: Array = []
+	for d in w["devices"]:
+		var ms := FieldView.status_modes_with_cat(cat, d)
+		if ms.is_empty():
+			continue
+		var m0: String = ms[0]
+		if not m0 in ["heat-broken", "normal-expired", "overheat", "low-life"]:
+			continue
+		var sev := ["heat-broken", "normal-expired", "overheat", "low-life"].find(m0)
+		alerts.append({"d": d, "mode": m0, "sev": sev, "same_field": d["field"] == fid})
+	if alerts.is_empty():
+		alert_card.visible = false
+		_alert_target_id = 0
+		return
+	alerts.sort_custom(func(a, b):
+		if a["sev"] != b["sev"]:
+			return a["sev"] < b["sev"]
+		if a["same_field"] != b["same_field"]:
+			return a["same_field"]
+		return a["d"]["id"] < b["d"]["id"])
+	var top: Dictionary = alerts[0]
+	_alert_target_id = int(top["d"]["id"])
+	var has_urgent: bool = top["mode"] in ["heat-broken", "normal-expired"]
+	alert_card.add_theme_stylebox_override("panel", R3.income_box("bad" if has_urgent else "warn", ui_scale))
+	alert_title.add_theme_color_override("font_color", R3.TONE_TEXT["bad"] if has_urgent else R3.TONE_TEXT["warn"])
+	alert_title.text = "设备异常提醒（%d）" % alerts.size()
+	var lines: PackedStringArray = []
+	for i in mini(alerts.size(), 3):
+		var item: Dictionary = alerts[i]
+		var d: Dictionary = item["d"]
+		var nm: String = cat.kinds[d["kind"]]["name"]
+		var ftag := "" if item["same_field"] else ("[%s] " % d["field"])
+		var m: String = item["mode"]
+		var st_str := "寿命预警（剩 %d%%）" % FieldView.life_pct(cat, d) if m == "low-life" else FieldView.MODE_TEXT[m]
+		lines.append("%s#%d %s · %s" % [ftag, d["id"], nm, st_str])
+	if alerts.size() > 3:
+		lines.append("另有 %d 台异常设备，可在「设备」页查看" % (alerts.size() - 3))
+	R3.cjk_text(alert_body, "\n".join(lines))
+	alert_btn.text = "定位并去维修（#%d）" % _alert_target_id if has_urgent else "定位异常设备（#%d）" % _alert_target_id
+	alert_card.visible = true

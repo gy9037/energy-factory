@@ -138,6 +138,8 @@ var field_gen_btn: Button
 var layout_btn: Button
 var layout_dlg
 var last_recovery_notice_t := -1
+## Issue #27: tracks last alerted abnormal/low-life state per device id.
+var _alerted_devices: Dictionary = {}
 var hover_label: Label
 var notice_label: Label
 ## FT-06 K4f: completions shown in the closable toast row, {achievements, tutorials} (ids, stable
@@ -449,6 +451,7 @@ func _refresh_unread() -> void:
 	dot.position = Vector2(maxf(top_notify_btn.size.x - 9, 0), 1)
 	dot.visible = unread_notice != ""
 	top_notify_btn.tooltip_text = ("通知历史 · 有新通知：\n" + unread_notice) if unread_notice != "" else "通知历史"
+	_refresh_device_alert_dot()
 
 
 func _open_history() -> void:
@@ -1460,6 +1463,7 @@ func _build_ui() -> void:
 	overview = OverviewPanel.new()
 	inspector.add_child(overview)
 	overview.build_requested.connect(func(): set_build_open(true))
+	overview.alert_locate_requested.connect(_locate_and_select_device)
 	panel = SelectionPanel.new()
 	panel.name = "SelectionPanel"
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1636,6 +1640,7 @@ func _build_ui() -> void:
 		_refresh_status())
 	# A3: a click on a fogged expansion cell opens its purchase dialog (same entry as 扩建 buttons).
 	view.expansion_clicked.connect(_on_fog_click)
+	view.badge_clicked.connect(_locate_and_select_device)
 	view.obstacles_cleared.connect(_on_obstacles_cleared)
 	menu.kind_chosen.connect(_on_kind)
 	menu.locked_chosen.connect(_on_locked_kind)
@@ -2215,6 +2220,7 @@ func _on_session() -> void:
 			notice = "自动维护已付费开始：" + str(r["auto_repairs"]) + "；正常维修5秒，不清热，可选中查看"
 		if r.get("bankrupt",0) > 0: notice = "本轮再次因正常耗尽无力恢复，已破产；经营停止，请确认开始新一轮"
 		last_recovery_notice_t = r.get("t",-1)
+	_check_device_alerts()
 	if session.cat != null and not _view_ready:
 		_view_ready = true
 		cat = session.cat
@@ -2913,6 +2919,92 @@ func _locate_selected() -> void:
 		return
 	view.center_cells(World.placed_cells(cat, d["kind"], d["x"], d["y"], d["rot"]))
 	_refresh_zoom()
+
+
+## Issue #27: switch field if needed, close overlay, select and center on an abnormal device.
+func _locate_and_select_device(id: int) -> void:
+	if session == null or session.world.is_empty():
+		return
+	var d := World.device(session.world, id)
+	if d.is_empty():
+		return
+	if information != null and information.visible:
+		information.close_all()
+	if building_kind() != "":
+		input.end_build()
+	if d["field"] != fid:
+		_switch_field(d["field"])
+	selected = id
+	_locate_selected()
+	_refresh()
+
+
+## Issue #27: red dot indicator on the left sidebar 「设备」 button when any device needs attention.
+func _refresh_device_alert_dot() -> void:
+	var btn: Button = information_buttons.get("devices")
+	if btn == null or session == null or session.world.is_empty() or cat == null:
+		return
+	var urgent := 0
+	var warn := 0
+	for d in session.world["devices"]:
+		var ms := FieldView.status_modes_with_cat(cat, d)
+		if ms.is_empty():
+			continue
+		if ms[0] in ["heat-broken", "normal-expired"]:
+			urgent += 1
+		elif ms[0] in ["overheat", "low-life"]:
+			warn += 1
+	var dot: Control = btn.get_node_or_null("AlertDot")
+	if dot == null:
+		dot = Panel.new()
+		dot.name = "AlertDot"
+		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var db := StyleBoxFlat.new()
+		db.bg_color = Color("#e53935")
+		db.set_corner_radius_all(4)
+		dot.add_theme_stylebox_override("panel", db)
+		dot.size = Vector2(8, 8)
+		btn.add_child(dot)
+	dot.position = Vector2(maxf(btn.size.x - 12, 0), 4)
+	dot.visible = urgent > 0 or warn > 0
+	if urgent > 0 or warn > 0:
+		var parts: PackedStringArray = []
+		if urgent > 0:
+			parts.append("%d 台需维修" % urgent)
+		if warn > 0:
+			parts.append("%d 台预警/超温" % warn)
+		btn.tooltip_text = "设备 · " + "，".join(parts)
+	else:
+		btn.tooltip_text = "设备"
+
+
+## Issue #27: emit immediate notice when a device newly enters low-life, overheat, or repair-needed.
+func _check_device_alerts() -> void:
+	if session == null or session.world.is_empty() or cat == null:
+		return
+	var seen := {}
+	for d in session.world["devices"]:
+		var id: int = d["id"]
+		var ms := FieldView.status_modes_with_cat(cat, d)
+		if ms.is_empty() or not ms[0] in ["heat-broken", "normal-expired", "overheat", "low-life"]:
+			continue
+		var m0: String = ms[0]
+		seen[id] = m0
+		if _alerted_devices.get(id, "") != m0:
+			_alerted_devices[id] = m0
+			var nm: String = cat.kinds[d["kind"]]["name"]
+			match m0:
+				"heat-broken":
+					notice = "异常提醒：#%d %s 热损坏已停机；请点击右侧「定位并去维修」或选中设备执行热修" % [id, nm]
+				"normal-expired":
+					notice = "异常提醒：#%d %s 寿命耗尽已停机；请点击右侧「定位并去维修」或选中设备维修" % [id, nm]
+				"overheat":
+					notice = "超温预警：#%d %s 热量超过 100，耐久加速损耗；请在相邻格子加装散热器" % [id, nm]
+				"low-life":
+					notice = "寿命预警：#%d %s 剩余寿命仅 %d%%，即将停机；请预留维修金币或开启自动维护" % [id, nm, FieldView.life_pct(cat, d)]
+	for id in _alerted_devices.keys():
+		if not seen.has(id):
+			_alerted_devices.erase(id)
 
 
 ## Generator detail (FT-01 §1, §4): status, switch, life, heat, cooling, repair; heat warnings;
