@@ -1,0 +1,207 @@
+name: Build macOS
+
+on:
+  push:
+    branches:
+      - main
+      - "release/**"
+      - "fix/**"
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      export_mode:
+        description: "Godot export mode (release or debug)"
+        required: false
+        default: "release"
+        type: choice
+        options:
+          - release
+          - debug
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-macos-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+
+env:
+  GODOT_VERSION: "4.7.2-stable"
+  GODOT_EDITOR_ZIP: "Godot_v4.7.2-stable_macos.universal.zip"
+  GODOT_EDITOR_SHA256: "c58a24e31d720be9d62f60cb5627c4e695fb72f21b0cfe1bc9ccaa9a3b3ba63e"
+  GODOT_TEMPLATES_TPZ: "Godot_v4.7.2-stable_export_templates.tpz"
+  GODOT_TEMPLATES_SHA256: "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011"
+  EXPORT_PRESET_NAME: "macOS"
+  EXPORT_OUTPUT_PATH: "builds/formal-f1/macos/EnergyFactoryFormalF1.zip"
+
+jobs:
+  build-macos:
+    name: Export macOS Universal (.zip)
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run FT-03 static gates
+        run: python3 tests/formal/ft03_gates.py
+
+      - name: Restore Godot ${{ env.GODOT_VERSION }} editor & macOS template cache
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .tools/godot-4.7.2-stable
+            .tools/export-templates/templates/macos.zip
+          key: godot-macos-${{ env.GODOT_VERSION }}-v1
+
+      - name: Download Godot ${{ env.GODOT_VERSION }} editor and macOS export template
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .tools/godot-4.7.2-stable .tools/export-templates/templates /tmp/godot-dl
+
+          EDITOR_URL="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${GODOT_EDITOR_ZIP}"
+          TEMPLATES_URL="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${GODOT_TEMPLATES_TPZ}"
+
+          echo "Downloading Godot editor: ${EDITOR_URL}"
+          curl -fSL --retry 5 --retry-delay 5 --retry-all-errors \
+            -o "/tmp/godot-dl/${GODOT_EDITOR_ZIP}" "${EDITOR_URL}"
+          echo "${GODOT_EDITOR_SHA256}  /tmp/godot-dl/${GODOT_EDITOR_ZIP}" | shasum -a 256 -c -
+          unzip -q -o "/tmp/godot-dl/${GODOT_EDITOR_ZIP}" -d .tools/godot-4.7.2-stable
+          rm -f "/tmp/godot-dl/${GODOT_EDITOR_ZIP}"
+
+          echo "Downloading Godot export templates: ${TEMPLATES_URL}"
+          curl -fSL --retry 5 --retry-delay 5 --retry-all-errors \
+            -o "/tmp/godot-dl/${GODOT_TEMPLATES_TPZ}" "${TEMPLATES_URL}"
+          echo "${GODOT_TEMPLATES_SHA256}  /tmp/godot-dl/${GODOT_TEMPLATES_TPZ}" | shasum -a 256 -c -
+          unzip -q -o "/tmp/godot-dl/${GODOT_TEMPLATES_TPZ}" \
+            "templates/macos.zip" \
+            -d .tools/export-templates
+          rm -rf /tmp/godot-dl
+
+      - name: Verify Godot toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_BIN=".tools/godot-4.7.2-stable/Godot.app/Contents/MacOS/Godot"
+          test -f "${GODOT_BIN}"
+          chmod +x "${GODOT_BIN}"
+          test -s ".tools/export-templates/templates/macos.zip"
+          "${GODOT_BIN}" --version
+
+      - name: Import project resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_BIN=".tools/godot-4.7.2-stable/Godot.app/Contents/MacOS/Godot"
+          "${GODOT_BIN}" --headless --path . --import --quit 2>&1 | tee /tmp/godot-import.log
+          # Godot exits 0 even when a script fails to parse; such a build cannot load the formal main scene.
+          if grep -qE "SCRIPT ERROR|Parse Error|Compile Error" /tmp/godot-import.log; then
+            grep -E "SCRIPT ERROR|Parse Error|Compile Error|at: GDScript::reload" /tmp/godot-import.log
+            exit 1
+          fi
+
+      - name: Export macOS package
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_BIN=".tools/godot-4.7.2-stable/Godot.app/Contents/MacOS/Godot"
+          EXPORT_MODE="${{ inputs.export_mode || 'release' }}"
+          mkdir -p "$(dirname "${EXPORT_OUTPUT_PATH}")"
+
+          if [ "${EXPORT_MODE}" = "debug" ]; then
+            EXPORT_FLAG="--export-debug"
+          else
+            EXPORT_FLAG="--export-release"
+          fi
+
+          echo "Running: ${GODOT_BIN} --headless --path . ${EXPORT_FLAG} \"${EXPORT_PRESET_NAME}\" \"${EXPORT_OUTPUT_PATH}\""
+          "${GODOT_BIN}" --headless --path . "${EXPORT_FLAG}" "${EXPORT_PRESET_NAME}" "${EXPORT_OUTPUT_PATH}"
+
+      - name: Verify exported macOS archive and prepare release metadata
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "${EXPORT_OUTPUT_PATH}"
+
+          python3 - "${EXPORT_OUTPUT_PATH}" << 'PY'
+          import sys
+          import zipfile
+
+          path = sys.argv[1]
+          with zipfile.ZipFile(path, "r") as zf:
+              bad = zf.testzip()
+              if bad is not None:
+                  raise SystemExit(f"Corrupt ZIP entry: {bad}")
+              names = zf.namelist()
+              has_plist = any(n.endswith(".app/Contents/Info.plist") for n in names)
+              has_exec = any(".app/Contents/MacOS/" in n and not n.endswith("/") for n in names)
+              if not (has_plist and has_exec):
+                  raise SystemExit(f"Missing .app bundle contents (plist={has_plist}, exec={has_exec})")
+              print(f"Verified ZIP: {path} ({len(names)} entries, .app bundle OK)")
+          PY
+
+          SHORT_SHA="$(git rev-parse --short=7 HEAD)"
+          BUILD_DATE="$(date -u +%Y%m%d-%H%M)"
+          EXPORT_MODE="${{ inputs.export_mode || 'release' }}"
+
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            LABEL="${GITHUB_REF_NAME}"
+          else
+            SAFE_BRANCH="$(echo "${GITHUB_REF_NAME}" | tr '/:@ ' '----' | tr -cd 'A-Za-z0-9._-')"
+            LABEL="${SAFE_BRANCH}-${SHORT_SHA}-${BUILD_DATE}-r${GITHUB_RUN_NUMBER}"
+          fi
+
+          if [ "${EXPORT_MODE}" = "debug" ]; then
+            LABEL="${LABEL}-debug"
+          fi
+
+          STAGE_DIR="builds/ci-artifact"
+          mkdir -p "${STAGE_DIR}"
+          OUT_ZIP="${STAGE_DIR}/energy-factory-${LABEL}-macos.zip"
+          OUT_SHA="${OUT_ZIP}.sha256"
+
+          cp "${EXPORT_OUTPUT_PATH}" "${OUT_ZIP}"
+          (cd "${STAGE_DIR}" && shasum -a 256 "$(basename "${OUT_ZIP}")" > "$(basename "${OUT_SHA}")")
+
+          ls -lh "${OUT_ZIP}" "${OUT_SHA}"
+          cat "${OUT_SHA}"
+
+          {
+            echo "artifact_name=energy-factory-${LABEL}-macos"
+            echo "stage_dir=${STAGE_DIR}"
+            echo "zip_path=${OUT_ZIP}"
+            echo "sha_path=${OUT_SHA}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Upload macOS build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.artifact_name }}
+          path: ${{ steps.package.outputs.stage_dir }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach macOS build to GitHub Release (on v* tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          ZIP_PATH="${{ steps.package.outputs.zip_path }}"
+          SHA_PATH="${{ steps.package.outputs.sha_path }}"
+
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${ZIP_PATH}" "${SHA_PATH}" --clobber
+          else
+            gh release create "${TAG}" "${ZIP_PATH}" "${SHA_PATH}" \
+              --title "Energy Factory ${TAG}" \
+              --generate-notes
+          fi
