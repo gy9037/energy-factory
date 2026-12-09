@@ -196,7 +196,7 @@ func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -
 				_to("blocked", "无法创建新档：" + store.ro_reason if store.ro_reason != "" \
 					else "存档目录被另一个窗口占用，无法创建新档")
 				return
-			var w := World.new_world(cat, wall_clock.call())
+			var w := World.new_world(cat, wall_clock.call(), false)
 			var c: Dictionary = store.commit(w)
 			if not c["ok"]:
 				if store.ro_reason != "":

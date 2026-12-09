@@ -6,6 +6,7 @@ extends PanelContainer
 ## FT-10 art v2: every one of the 22 kinds carries its 32x32 B role-symbol icon for the current art
 ## theme, scaled with the UI (icon_max_width = 32 * ui_scale). Text, prices and tooltips are unchanged.
 
+const NavigationProgress = preload("res://src/formal/ui/navigation_progress.gd")
 const MenuArt = preload("res://src/formal/ui/menu_art.gd")
 const R3 = preload("res://src/formal/ui/r3_style.gd")
 const UIArt = preload("res://src/formal/ui/ui_art.gd")
@@ -437,14 +438,18 @@ func refresh(world: Dictionary, editable: bool, building: String) -> void:
 		return
 	var locked: PackedStringArray = []
 	_researched = world["researched"]
+	var next_stage := NavigationProgress.next_build_stage(cat, _researched)
 	for k in cat.kind_order:
 		var b: Button = _buttons[k]
 		var kd: Dictionary = cat.kinds[k]
 		var unlocked: bool = kd["unlock"] in world["researched"]
 		b.visible = unlocked
 		var lc: Button = _locked_cards[k]
-		lc.visible = not unlocked and spec_width > 0
+		var preview: bool = cat.nodes[kd["unlock"]]["stage"] == next_stage
+		lc.visible = not unlocked and preview and spec_width > 0
 		if not unlocked:
+			if not preview:
+				continue
 			locked.append("%s（需 %s）" % [k, kd["unlock"]])
 			lc.text = locked_text(k)
 			lc.tooltip_text = "%s %s：需先研究 %s" % [k, kd["name"], kd["unlock"]]
@@ -483,7 +488,7 @@ func _refresh_r3(world: Dictionary, editable: bool, building: String) -> void:
 		var cells: int = cat.cells(k, 0).size()
 		var state := "可规划" if draft else "可建造"  # R9g (R9d §1.1): the draft plans, it does not build
 		if not unlocked:
-			state = "未解锁" if draft else "需 " + kd["unlock"]
+			state = "需 " + kd["unlock"]
 		elif not editable:
 			state = "只读"
 		elif not draft and have < kd["purchase_C"]:
@@ -512,9 +517,10 @@ func _refresh_r3(world: Dictionary, editable: bool, building: String) -> void:
 
 func _refresh_r3_visibility() -> void:
 	var locked_n := 0
+	var next_stage := NavigationProgress.next_build_stage(cat, _researched)
 	for k in cat.kind_order:
 		var unlocked: bool = cat.kinds[k]["unlock"] in _researched
-		var shown := in_filter(k)
+		var shown: bool = in_filter(k) and (unlocked or cat.nodes[cat.kinds[k]["unlock"]]["stage"] == next_stage)
 		_buttons[k].visible = unlocked and shown
 		_locked_cards[k].visible = not unlocked and shown
 		if not unlocked and shown:
