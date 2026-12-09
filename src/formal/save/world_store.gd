@@ -185,11 +185,23 @@ func _links_in(sub: String, out: Array) -> Array:
 	return found
 
 
+static func _is_web() -> bool:
+	return OS.has_feature("web")
+
+
 func _claim_lock() -> bool:
 	var lock := _p(LOCK_DIR)
 	if not _guard([lock]):
 		return false
 	var e := DirAccess.make_dir_absolute(lock)
+	if e != OK and _is_web() and DirAccess.dir_exists_absolute(lock):
+		# Browser tab close/refresh skips shutdown(), leaving writer.lock persisted in IndexedDB.
+		var owner := lock.path_join(OWNER)
+		if not _guard([lock, owner]):
+			return false
+		DirAccess.remove_absolute(owner)
+		DirAccess.remove_absolute(lock)
+		e = DirAccess.make_dir_absolute(lock)
 	if e != OK:
 		return false
 	if not _guard([lock, lock.path_join(OWNER)]):

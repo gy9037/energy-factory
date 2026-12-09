@@ -17,6 +17,8 @@ static func resolve(args: PackedStringArray) -> Dictionary:
 	if given.size() > 1:
 		return _fail("--verification-dir 给了多次")
 	var user_root := ProjectSettings.globalize_path("user://").simplify_path()
+	if _is_web() and not DirAccess.dir_exists_absolute(user_root):
+		DirAccess.make_dir_recursive_absolute(user_root)
 	if given.is_empty():
 		return {"ok": true, "root": user_root, "mode": "user", "error": ""}
 	var raw: String = given[0]
@@ -63,6 +65,10 @@ static func _reject_reason(raw: String, user_root: String) -> String:
 
 static func _is_windows() -> bool:
 	return OS.get_name() == "Windows"
+
+
+static func _is_web() -> bool:
+	return OS.has_feature("web")
 
 
 ## true if a == b or a is a descendant of b (component-wise).
@@ -124,14 +130,16 @@ static func canonical(p: String) -> Dictionary:
 
 ## FIRST-RUN-HOTFIX: the backup directory name of an archived save root:
 ## <root>-backup-<YYYYMMDD-HHMMSS>, with -1, -2 … on a name collision, never overwriting anything.
+## On Web (/userfs is the IDBFS mount point), backups live inside <root>/backup-<YYYYMMDD-HHMMSS>.
 static func backup_path_for(root: String) -> String:
 	var t := Time.get_datetime_dict_from_system()
 	var stamp := "%04d%02d%02d-%02d%02d%02d" % [t["year"], t["month"], t["day"], t["hour"], t["minute"], t["second"]]
-	var dst: String = root + "-backup-" + stamp
+	var prefix := root.path_join("backup-") if _is_web() else (root + "-backup-")
+	var dst: String = prefix + stamp
 	var k := 0
 	while DirAccess.dir_exists_absolute(dst) or FileAccess.file_exists(dst):
 		k += 1
-		dst = root + "-backup-" + stamp + "-" + str(k)
+		dst = prefix + stamp + "-" + str(k)
 	return dst
 
 
@@ -141,10 +149,34 @@ static func backup_path_for(root: String) -> String:
 ## {ok, backup, error}; on any failure the rename is rolled back and the old save stays in place.
 static func archive_for_new_run(root: String) -> Dictionary:
 	var dst := backup_path_for(root)
+	if _is_web():
+		return _archive_web_contents(root, dst)
 	if DirAccess.rename_absolute(root, dst) != OK:
 		return {"ok": false, "backup": dst, "error": "无法把存档目录改名为备份目录"}
 	if DirAccess.make_dir_recursive_absolute(root) != OK:
 		var back := DirAccess.rename_absolute(dst, root)
 		return {"ok": false, "backup": dst,
 			"error": "无法创建新存档目录" + ("" if back == OK else "，且旧档放回失败（旧档在 %s，未删除）" % dst)}
+	return {"ok": true, "backup": dst, "error": ""}
+
+
+## Web IDBFS mount (/userfs) cannot be renamed itself; move active save entries into <root>/backup-*.
+static func _archive_web_contents(root: String, dst: String) -> Dictionary:
+	var da := DirAccess.open(root)
+	if da == null:
+		return {"ok": false, "backup": dst, "error": "无法打开存档目录"}
+	if DirAccess.make_dir_recursive_absolute(dst) != OK:
+		return {"ok": false, "backup": dst, "error": "无法创建备份目录"}
+	var moved: Array = []
+	for name in Array(da.get_files()) + Array(da.get_directories()):
+		if name.begins_with("backup-"):
+			continue
+		var src_path := root.path_join(name)
+		var dst_path := dst.path_join(name)
+		if DirAccess.rename_absolute(src_path, dst_path) != OK:
+			for m in moved:
+				DirAccess.rename_absolute(dst.path_join(m), root.path_join(m))
+			DirAccess.remove_absolute(dst)
+			return {"ok": false, "backup": dst, "error": "无法把存档目录改名为备份目录"}
+		moved.append(name)
 	return {"ok": true, "backup": dst, "error": ""}
