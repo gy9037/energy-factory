@@ -32,6 +32,10 @@ static func texture(id: String, s: float) -> Texture2D:
 static func slices(id: String) -> Vector4:
 	if id == "divider": return Vector4.ZERO
 	if id == "page-header": return Vector4(32, 12, 12, 12)
+	# This short notice carries a vertical accent in its centre slice. Twelve-pixel top/bottom
+	# slices squash it to a tiny dash on a single text row; eight preserves the rounded corners
+	# while leaving enough centre height for the full accent to remain visible.
+	if id == "notice-error": return Vector4(12, 8, 12, 8)
 	if id in ["panel", "dialog", "card", "card-inset"]: return Vector4(16, 16, 16, 16)
 	return Vector4(12, 12, 12, 12)
 

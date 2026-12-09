@@ -323,13 +323,14 @@ func _ready() -> void:
 	problems = MoneyLabel.new()  # R9g14b2: 还差 N 金币 as coin icon + N, in the red reason colour
 	problems.set("follow_label", true)
 	problems.set("body_text", true)  # R9g14b4
+	problems.set("respect_content_margins", true)  # keep red reason text clear of its notice accent / border
 	problems.name = "Problems"
 	problems.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	problems.add_theme_color_override("font_color", Color("#ff8a7a"))
 	details.add_child(problems)
 	warn = Label.new()
 	warn.name = "Warn"
-	warn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # R9c: keep "100" / "10" whole
+	R3.cjk_wrap(warn)  # R9c: keep "100" / "10" whole
 	warn.add_theme_color_override("font_color", Color("#F3D39A"))
 	var wv := VBoxContainer.new()
 	wv.name = "WarnV"
@@ -549,14 +550,14 @@ func _hz_warn() -> void:
 	warn.vertical_alignment = VERTICAL_ALIGNMENT_CENTER if hz > 0 else VERTICAL_ALIGNMENT_TOP
 	warn.remove_theme_constant_override("line_spacing")
 	if hz == 0 or warn_full == "":
-		warn.text = R3.cjk(warn_full)  # R9g14b7 (B1): FLOW-REPAIR 寿命 / 10 秒
+		R3.cjk_text(warn, warn_full)  # R9g14b7 (B1): FLOW-REPAIR 寿命 / 10 秒
 		return
 	if warn_full.begins_with("超温"):
 		warn.text = "超温：每秒额外损失10秒寿命\n暂停后仍超温，也会扣除寿命。"
 	elif warn_full.contains("没有相邻散热设施"):
 		warn.text = "无相邻散热：超温加速寿命损失\n超温耗尽寿命将发生热损坏。"
 	else:
-		warn.text = R3.cjk(warn_full)  # do not invent or truncate future warning types
+		R3.cjk_text(warn, warn_full)  # do not invent or truncate future warning types
 	warn.add_theme_constant_override("line_spacing", 24 - maxi(warn.get_line_height(0), warn.get_line_height(1)))
 	warn_link.text = "查看风险详情"
 
@@ -646,7 +647,7 @@ func show_info(t: String, lines: PackedStringArray, bad: PackedStringArray, h: S
 	problems.text = "\n".join(bad)
 	problems.visible = not bad.is_empty()
 	warn_full = "\n".join(w)
-	warn.text = R3.cjk(warn_full)
+	R3.cjk_text(warn, warn_full)
 	warn.visible = not w.is_empty()
 	warn_box.visible = warn.visible
 	warn_gap.visible = warn.visible

@@ -46,6 +46,11 @@ func adopt(previous,owner_) -> bool:
 
 func capture_step(w: Dictionary,r: Dictionary,before: Dictionary,source_: String,seal := true) -> Dictionary:
 	var packet: Dictionary=super.capture_step(w,r,before,source_,seal)
+	_record_step(packet,w,r,source_,seal)
+	return packet
+
+
+func _record_step(packet:Dictionary,w:Dictionary,r:Dictionary,source_:String,seal:bool)->void:
 	if rec_recording:
 		rec_count+=1
 		if (not r["auto_repairs"].is_empty() or not r["repaired"].is_empty() or r["first_aid"]!=0 or r["bankrupt"]!=0) and rec_unexpected_events.size()<8:
@@ -61,7 +66,11 @@ func capture_step(w: Dictionary,r: Dictionary,before: Dictionary,source_: String
 			"auto_repairs":r["auto_repairs"],"first_aid":r["first_aid"],"bankrupt":r["bankrupt"],"expired":r["expired"],
 			"repaired":r["repaired"],"phase":r["phase"],"seal":seal,"anchor":w["wall_consumed_ms"]},"",false))
 		if rec_count%256==0: rec_stream.flush()
-	return packet
+
+
+func _recovery_tick_captured(w:Dictionary,r:Dictionary,before:Dictionary,es:Array,compact:Dictionary,fields:Dictionary,valid:bool)->void:
+	var packet:Dictionary=preload("res://tests/formal/recovery_tick_record.gd").packet(event_serial,w,r,before,es,compact,fields,valid)
+	_record_step(packet,w,r,"recovery",false)
 
 
 func accept(packet: Dictionary,w: Dictionary) -> void:

@@ -138,6 +138,8 @@ var field_gen_btn: Button
 var layout_btn: Button
 var layout_dlg
 var last_recovery_notice_t := -1
+## Issue #27: tracks last alerted abnormal/low-life state per device id.
+var _alerted_devices: Dictionary = {}
 var hover_label: Label
 var notice_label: Label
 ## FT-06 K4f: completions shown in the closable toast row, {achievements, tutorials} (ids, stable
@@ -449,6 +451,7 @@ func _refresh_unread() -> void:
 	dot.position = Vector2(maxf(top_notify_btn.size.x - 9, 0), 1)
 	dot.visible = unread_notice != ""
 	top_notify_btn.tooltip_text = ("通知历史 · 有新通知：\n" + unread_notice) if unread_notice != "" else "通知历史"
+	_refresh_device_alert_dot()
 
 
 func _open_history() -> void:
@@ -467,7 +470,9 @@ func _open_history() -> void:
 	history.icon.visible = false  # the title carries the notifications icon
 	var art = preload("res://src/formal/ui/ui_art.gd")
 	art.label_icon(history.title, "notifications", ui_scale)
-	art.label_icon(history.info, "empty" if saved["achievements"].is_empty() and saved["tutorials"].is_empty() else "notifications", ui_scale)
+	# The body is a MoneyLabel: its rich text fills the label and does not use Label's icon margin.
+	# Keep the notification symbol in the title, not over a line in the multiline history body.
+	art.label_icon(history.info, "", ui_scale)
 
 
 ## P-2 (b): held commands that have now run, or were refused when ONLINE ended, oldest first. Each one's
@@ -962,6 +967,8 @@ func _build_ui() -> void:
 	top_sub.name = "BrandSub"
 	operating_time = _label(th, "")
 	operating_time.name = "OperatingTime"
+	operating_time.tooltip_text = "当前经营时间；已结算实绩按各记录标注的时点显示。"
+	operating_time.mouse_filter = Control.MOUSE_FILTER_PASS
 	top_coins = _label(th, "")
 	top_coins.name = "Coins"
 	top_rp = _label(th, "")
@@ -1456,6 +1463,7 @@ func _build_ui() -> void:
 	overview = OverviewPanel.new()
 	inspector.add_child(overview)
 	overview.build_requested.connect(func(): set_build_open(true))
+	overview.alert_locate_requested.connect(_locate_and_select_device)
 	panel = SelectionPanel.new()
 	panel.name = "SelectionPanel"
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1545,9 +1553,10 @@ func _build_ui() -> void:
 	notice_label = _label(sh, "")
 	notice_label.name = "Notice"
 	notice_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	notice_label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
-	# R3: the status bar keeps its spec height; a long notice shows two lines and the rest on hover.
-	notice_label.max_lines_visible = 2
+	notice_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	notice_label.clip_text = true
+	# The fixed status bar holds one whole line; the existing tooltip retains the full unchanged notice.
+	notice_label.max_lines_visible = 1
 	notice_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	notice_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	key_hint = _label(sh, KEY_HINT)
@@ -1631,6 +1640,7 @@ func _build_ui() -> void:
 		_refresh_status())
 	# A3: a click on a fogged expansion cell opens its purchase dialog (same entry as 扩建 buttons).
 	view.expansion_clicked.connect(_on_fog_click)
+	view.badge_clicked.connect(_locate_and_select_device)
 	view.obstacles_cleared.connect(_on_obstacles_cleared)
 	menu.kind_chosen.connect(_on_kind)
 	menu.locked_chosen.connect(_on_locked_kind)
@@ -1916,7 +1926,7 @@ func _rail_font() -> Font:
 func _unhz_shell() -> void:
 	footer_sep.remove_theme_stylebox_override("separator")
 	footer_sep.remove_theme_constant_override("separation")
-	notice_label.max_lines_visible = 2
+	notice_label.max_lines_visible = 1
 	notice_label.remove_theme_font_size_override("font_size")
 	for b in [nav_build_btn, rail_tutorial_btn, rail_settings_btn] + information_buttons.values():
 		b.custom_minimum_size.y = 0
@@ -2210,6 +2220,7 @@ func _on_session() -> void:
 			notice = "自动维护已付费开始：" + str(r["auto_repairs"]) + "；正常维修5秒，不清热，可选中查看"
 		if r.get("bankrupt",0) > 0: notice = "本轮再次因正常耗尽无力恢复，已破产；经营停止，请确认开始新一轮"
 		last_recovery_notice_t = r.get("t",-1)
+	_check_device_alerts()
 	if session.cat != null and not _view_ready:
 		_view_ready = true
 		cat = session.cat
@@ -2395,7 +2406,9 @@ func _refresh() -> void:
 		field_gen_btn.tooltip_text = "只暂停发电；储能交付、科研、散热与已付维修继续，残热仍会损耗"
 		var step: Dictionary = session.last_step
 		var perf := Feedback.field(step,fid) if step.get("t",-2)+1 == w["t"] else {}
-		operating_time.text = R3.clock_text(session.eco, step["t"] if not perf.is_empty() else w["t"])
+		# Current operating clock follows the published world, as do the OPS market rows.
+		# Settled performance retains its own labelled step/interval below.
+		operating_time.text = R3.clock_text(session.eco, w["t"])
 		operating_feedback.text = Feedback.summary(perf,step["t"]) if not perf.is_empty() else "本场实绩：暂无当前状态下的已结算秒，下一经营秒更新"
 		# UI-IMPL-R3 S1: coin icon + grouped number, no "C" suffix; RP as 研究点.
 		top_coins.text = IncomeSummary.coins_int(Dec.coins_floor_C(World.coins_uC(w)))
@@ -2906,6 +2919,92 @@ func _locate_selected() -> void:
 		return
 	view.center_cells(World.placed_cells(cat, d["kind"], d["x"], d["y"], d["rot"]))
 	_refresh_zoom()
+
+
+## Issue #27: switch field if needed, close overlay, select and center on an abnormal device.
+func _locate_and_select_device(id: int) -> void:
+	if session == null or session.world.is_empty():
+		return
+	var d := World.device(session.world, id)
+	if d.is_empty():
+		return
+	if information != null and information.visible:
+		information.close_all()
+	if building_kind() != "":
+		input.end_build()
+	if d["field"] != fid:
+		_switch_field(d["field"])
+	selected = id
+	_locate_selected()
+	_refresh()
+
+
+## Issue #27: red dot indicator on the left sidebar 「设备」 button when any device needs attention.
+func _refresh_device_alert_dot() -> void:
+	var btn: Button = information_buttons.get("devices")
+	if btn == null or session == null or session.world.is_empty() or cat == null:
+		return
+	var urgent := 0
+	var warn := 0
+	for d in session.world["devices"]:
+		var ms := FieldView.status_modes_with_cat(cat, d)
+		if ms.is_empty():
+			continue
+		if ms[0] in ["heat-broken", "normal-expired"]:
+			urgent += 1
+		elif ms[0] in ["overheat", "low-life"]:
+			warn += 1
+	var dot: Control = btn.get_node_or_null("AlertDot")
+	if dot == null:
+		dot = Panel.new()
+		dot.name = "AlertDot"
+		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var db := StyleBoxFlat.new()
+		db.bg_color = Color("#e53935")
+		db.set_corner_radius_all(4)
+		dot.add_theme_stylebox_override("panel", db)
+		dot.size = Vector2(8, 8)
+		btn.add_child(dot)
+	dot.position = Vector2(maxf(btn.size.x - 12, 0), 4)
+	dot.visible = urgent > 0 or warn > 0
+	if urgent > 0 or warn > 0:
+		var parts: PackedStringArray = []
+		if urgent > 0:
+			parts.append("%d 台需维修" % urgent)
+		if warn > 0:
+			parts.append("%d 台预警/超温" % warn)
+		btn.tooltip_text = "设备 · " + "，".join(parts)
+	else:
+		btn.tooltip_text = "设备"
+
+
+## Issue #27: emit immediate notice when a device newly enters low-life, overheat, or repair-needed.
+func _check_device_alerts() -> void:
+	if session == null or session.world.is_empty() or cat == null:
+		return
+	var seen := {}
+	for d in session.world["devices"]:
+		var id: int = d["id"]
+		var ms := FieldView.status_modes_with_cat(cat, d)
+		if ms.is_empty() or not ms[0] in ["heat-broken", "normal-expired", "overheat", "low-life"]:
+			continue
+		var m0: String = ms[0]
+		seen[id] = m0
+		if _alerted_devices.get(id, "") != m0:
+			_alerted_devices[id] = m0
+			var nm: String = cat.kinds[d["kind"]]["name"]
+			match m0:
+				"heat-broken":
+					notice = "异常提醒：#%d %s 热损坏已停机；请点击右侧「定位并去维修」或选中设备执行热修" % [id, nm]
+				"normal-expired":
+					notice = "异常提醒：#%d %s 寿命耗尽已停机；请点击右侧「定位并去维修」或选中设备维修" % [id, nm]
+				"overheat":
+					notice = "超温预警：#%d %s 热量超过 100，耐久加速损耗；请在相邻格子加装散热器" % [id, nm]
+				"low-life":
+					notice = "寿命预警：#%d %s 剩余寿命仅 %d%%，即将停机；请预留维修金币或开启自动维护" % [id, nm, FieldView.life_pct(cat, d)]
+	for id in _alerted_devices.keys():
+		if not seen.has(id):
+			_alerted_devices.erase(id)
 
 
 ## Generator detail (FT-01 §1, §4): status, switch, life, heat, cooling, repair; heat warnings;
@@ -3526,7 +3625,7 @@ func tutorial_tour() -> Dictionary:
 		return {}
 	var w: Dictionary = session.world
 	var res: Array = w["researched"]
-	var lines: Array = ["内容导览：%d 种设施、%d 个科技节点（已研究 %d）、%d 个场地。下一资格（按当前存档）：" % [cat.kinds.size(),
+	var lines: Array = ["内容导览：%d 种设施、%d 个科技节点（已研究 %d）、%d 个场地。当前存档的下一资格：" % [cat.kinds.size(),
 		cat.node_order.size(), res.size(), cat.field_order.size()]]
 	for f in cat.field_order:
 		var cf: Dictionary = cat.fields[f]
@@ -3539,7 +3638,7 @@ func tutorial_tour() -> Dictionary:
 		for eid in cf["expansions"]:
 			if not eid in fr["expansions_bought"]:
 				var e: Dictionary = cat.expansions[eid]
-				next = "下一扩建 %s：需 %s，%d 金币，新增 %d 格" % [eid, tech.call(e["tech"]), e["cost_C"], e["cells"]]
+				next = "下一扩建 %s：需 %s，%d 金币，可新增 %d 格" % [eid, tech.call(e["tech"]), e["cost_C"], e["cells"]]
 				break
 		lines.append("%s %s：已启用；%s" % [f, cf["name"], next if next != "" else "已全部扩建"])
 	return {"lines": lines, "fields": cat.field_order.duplicate()}

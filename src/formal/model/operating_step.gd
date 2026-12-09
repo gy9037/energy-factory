@@ -372,6 +372,28 @@ func _probe_finish(j: Dictionary, eligible: bool) -> void:
 		j["i"] += 1
 		j["ph"] = "post" if j["i"] == j["ds"].size() else ("fast" if use_probe_fast else "probe")
 
+## Only the two pure routing inputs consumed by _collect after a successful Tick.
+## Match gather/route's network COUNT and customer summation order, including zero-throughput
+## stages and zero demand. The synchronous assess() remains the full-routing reference.
+## Tick still gathers/routes/checks the complete field before this assessment; this does not
+## replace validation or cache any mutable world/device state.
+static func _sale_context(eco, rates: Dictionary, fid: String, devs: Array, ph: int) -> Dictionary:
+	var net_n := [0, 0, 0, 0]
+	var class_sum := [0, 0, 0]
+	var kr: Dictionary = rates["kind"]
+	for d in devs:
+		var k: String = d["kind"]
+		match eco.role[k]:
+			"network":
+				net_n[eco.stage[k]] += 1
+			"customer":
+				class_sum[eco.klass[k]] += kr[k][d["level"]]["svc"]
+	var sale_req := 0
+	for c in 3:
+		sale_req += mini(class_sum[c], eco.demand_mE[fid][ph][c])
+	return {"connected":net_n[0] > 0 and net_n[1] > 0 and net_n[2] > 0 and net_n[3] > 0,
+		"sale_req":sale_req}
+
 ## assess() up to its probe loop.
 func _collect(j: Dictionary) -> void:
 	var cat = j["cat"]
@@ -389,8 +411,7 @@ func _collect(j: Dictionary) -> void:
 		if not f["enabled"] or f["paused"]: continue
 		if not fields.has(f["id"]):
 			var devs: Array = w["devices"].filter(func(x):return x["field"] == f["id"])
-			var g := Flow.gather(eco,rates,f,devs,eco.phase_index(w["t"]))
-			fields[f["id"]] = Flow.route(g)
+			fields[f["id"]] = _sale_context(eco,rates,f["id"],devs,eco.phase_index(w["t"]))
 		var o: Dictionary = fields[f["id"]]
 		if not o["connected"] or o["sale_req"] == 0: continue
 		ds.append(d)

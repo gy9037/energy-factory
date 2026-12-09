@@ -69,6 +69,7 @@ var help_rows := {}
 var tour: Dictionary = {}
 var tour_box: VBoxContainer
 var tour_text: Label
+var tour_body: MarginContainer
 var tour_buttons := {}
 var result: Label
 var skip_all_btn: Button
@@ -152,7 +153,13 @@ func _ready() -> void:
 	tour_box = VBoxContainer.new()
 	tour_box.name = "Tour"
 	rb.add_child(tour_box)
-	tour_text = _wrap(tour_box, "TourText")
+	# The tour changes with research / land ownership. Fit its current paragraphs inside the
+	# existing scroll width instead of choosing a fixed inset that only fits a fresh save.
+	tour_body = MarginContainer.new()
+	tour_body.name = "TourBody"
+	tour_body.add_theme_constant_override("margin_right", 0)
+	tour_box.add_child(tour_body)
+	tour_text = _wrap(tour_body, "TourText")
 	var tf := HFlowContainer.new()
 	tf.name = "TourLocate"
 	tour_box.add_child(tf)
@@ -183,7 +190,7 @@ func _ready() -> void:
 static func _wrap(parent: Node, n: String) -> Label:
 	var l := Label.new()
 	l.name = n
-	l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	R3.cjk_wrap(l)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(l)
 	return l
@@ -312,7 +319,7 @@ func restore_focus() -> void:
 
 
 func show_result(t: String) -> void:
-	result.text = t
+	R3.cjk_text(result, t)
 	UIArt.label_icon(result, "info" if t != "" else "", art_scale)
 
 
@@ -331,6 +338,12 @@ func end_review() -> void:
 
 func _name(id: String) -> String:
 	return id + " " + names[id] if names.has(id) else id
+
+
+## Compatibility measurement entry for the existing tour probes; production uses the shared
+## Label adapter, so the outer TourBody keeps zero inset and never compounds a second fit.
+static func tour_inset(text_: String, font: Font, font_size: int, width: float) -> int:
+	return R3.CjkLayout.measure(text_, font, font_size, width)["inset"]
 
 
 ## The reason T1a gives for action on this view ("" when it would change something); a dry run on a copy.
@@ -391,7 +404,7 @@ func refresh(v: Dictionary, blocked_: String) -> void:
 	blocked = blocked_
 	var ok: bool = view.get("ok", false)
 	if not ok:
-		status.text = "教程进度不可用：" + Reasons.tutorial_join(cat, view.get("reasons", []))
+		R3.cjk_text(status, "教程进度不可用：" + Reasons.tutorial_join(cat, view.get("reasons", [])))
 	else:
 		var lines: PackedStringArray = []
 		lines.append("引导：" + ("开启" if view["guided"] else "关闭（可在下方选择从某一步开始）"))
@@ -400,10 +413,10 @@ func refresh(v: Dictionary, blocked_: String) -> void:
 		lines.append(STORAGE_TEXT.get(view["storage_state"], view["storage_state"]))
 		if view.get("legacy", false):
 			lines.append("旧版存档：教程记录按默认显示，第一次修改教程时转为新版记录")
-		status.text = "\n".join(lines)
+		R3.cjk_text(status, "\n".join(lines))
 	for id in rows:
 		var r: Dictionary = rows[id]
-		r["text"].text = _name(id) + "：" + (step_state(id) if ok else "—")
+		R3.cjk_text(r["text"], _name(id) + "：" + (step_state(id) if ok else "—"))
 		r["review"].disabled = not ok
 		_gate(r["resume"], "resume_step", id)
 		_gate(r["skip"], "skip_step", id)
@@ -411,20 +424,20 @@ func refresh(v: Dictionary, blocked_: String) -> void:
 	var rid := review_id if ok and review_id in rows else ""
 	review_title.get_parent().visible = rid != ""
 	if rid != "":
-		review_title.text = "复看 %s（%s）" % [_name(rid), step_state(rid)]
+		R3.cjk_text(review_title, "复看 %s（%s）" % [_name(rid), step_state(rid)])
 		if reached(rid):
-			review_text.text = GOALS[rid] + ("\n" + TOUR_NOTE if rid == "TUT-08" else "")
+			R3.cjk_text(review_text, GOALS[rid] + ("\n" + TOUR_NOTE if rid == "TUT-08" else ""))
 		else:
 			review_text.text = "尚未到达这一步；选择“从这里开始”后显示目标。"
 	tour_box.visible = rid == "TUT-08" and reached(rid) and not tour.is_empty()
 	if tour_box.visible:
-		tour_text.text = "\n".join(PackedStringArray(tour.get("lines", [])))
+		R3.cjk_text(tour_text, "\n".join(PackedStringArray(tour.get("lines", []))))
 		for fid in tour_buttons:
 			tour_buttons[fid].visible = fid in tour.get("fields", [])
 	for hid in help_rows:
 		var hr: Dictionary = help_rows[hid]
 		hr["row"].visible = rid != "" and reached(rid) and hid in STEP_HELP[rid]
 		if hr["row"].visible:
-			hr["text"].text = "%s %s：%s（%s）" % [hid, HELP_TITLES[hid], "已阅读" if hid in view["seen_help"] else "未确认",
-				"正文见“阅读…”" if hid in view["seen_help"] else "点“阅读…”看正文，读完在帮助里标记已阅读"]
+			R3.cjk_text(hr["text"], "%s %s：%s（%s）" % [hid, HELP_TITLES[hid], "已阅读" if hid in view["seen_help"] else "未确认",
+				"正文见“阅读…”" if hid in view["seen_help"] else "点“阅读…”看正文，读完在帮助里标记已阅读"])
 	_refresh_symbols()

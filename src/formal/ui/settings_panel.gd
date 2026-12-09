@@ -178,7 +178,7 @@ static func _wrap(parent: Node, n: String, t: String) -> Label:
 	l.name = n
 	l.text = t
 	# R9g14b7 (B1, SET-DAY / SET-NIGHT / 12SLOT-settings): word-bound wrapping (no "。" / "）" at a line start).
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	preload("res://src/formal/ui/r3_style.gd").cjk_wrap(l)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(l)
 	return l
@@ -250,7 +250,7 @@ func refresh(pct: int, mode: String, effective: String, scale_src: String, theme
 	# R9g14b7 (B1) / b8 (W2): R3.cjk (number + unit, ×/→, ranges; no word list since b8). b8: no final "。" — "间）。"
 	# was the smallest unbreakable end (no break before ）/ 。) and left a 2.4 em ragged line after 主题自动（经营时 at
 	# 1280@100 / 1920@100; "间）" keeps any such end under 2 em. The line is not in the SET-* design (product-only).
-	status.text = preload("res://src/formal/ui/r3_style.gd").cjk("当前界面：%d%%（来源：%s）· 当前主题：%s（生效：%s；来源：%s）· 默认：界面 100%%、主题自动（经营时间）" % [
+	preload("res://src/formal/ui/r3_style.gd").cjk_text(status, "界面：%d%%（来源：%s）· 主题：%s（生效：%s；来源：%s）· 默认：界面 100%%、主题按经营时间自动切换" % [
 		pct, scale_source, MODE_TEXT[mode], "白天" if effective_theme == "day" else "夜晚", theme_source])
 	_fit()
 

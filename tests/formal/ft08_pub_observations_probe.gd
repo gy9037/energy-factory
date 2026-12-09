@@ -51,3 +51,13 @@ func accept(packet: Dictionary,w: Dictionary) -> void:
 	pub_record("accept_enter",packet)
 	super.accept(packet,w)
 	pub_record("accept_exit",packet)
+
+
+func capture_recovery(batch:Dictionary,w:Dictionary,r:Dictionary,before:Dictionary)->Dictionary:
+	pub_record("capture_step_enter",{"incoming_t":w["t"],"report_t":r["t"],"source":"recovery"})
+	return super.capture_recovery(batch,w,r,before)
+
+
+func _recovery_tick_captured(w:Dictionary,r:Dictionary,before:Dictionary,es:Array,compact:Dictionary,fields:Dictionary,valid:bool)->void:
+	var packet:Dictionary=preload("res://tests/formal/recovery_tick_record.gd").packet(event_serial,w,r,before,es,compact,fields,valid)
+	pub_record("capture_step_exit",packet)

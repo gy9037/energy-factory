@@ -144,7 +144,7 @@ func zero_and_reconfirm() -> void:
 	var d = dlg()
 	eq("zero risks unchanged", classes(), ["zero", "zero"])
 	for id in sids:
-		ok("zero exact quantity and unit #" + str(id), d.diff.text.contains(stock_text(id, 0, "当前值")), d.diff.text)
+		ok("zero exact quantity and unit #" + str(id), DisplayCopy.plain(d.diff.text).contains(stock_text(id, 0, "当前值")), d.diff.text)
 	d.apply_btn.pressed.emit()
 	var key: String = d._shown["quote_key"]
 	ok("zero snapshot and execution-time semantics", d.ask.info.text.contains(stock_text(sids[0], 0, "本次报价快照"))
@@ -176,7 +176,7 @@ func nonzero_operating_and_discard() -> void:
 	eq("nonzero operating amount change does not change qk", [d.quote["quote_key"], var_to_str(d._shown)], [key, shown])
 	ok("snapshot string remains frozen", "\n".join(d._shown_lines) == frozen and d.ask.info.text.begins_with(frozen), d.ask.info.text)
 	for id in sids:
-		ok("live preview and live confirmation use published quantity #" + str(id), d.diff.text.contains(stock_text(id, qty(id), "当前值"))
+		ok("live preview and live confirmation use published quantity #" + str(id), DisplayCopy.plain(d.diff.text).contains(stock_text(id, qty(id), "当前值"))
 			and d.ask.info.text.contains(stock_text(id, qty(id), "当前值")), d.ask.info.text)
 	publish([3344, 5566])
 	eq("another positive quantity change needs no reconfirm", d.quote["quote_key"], key)
@@ -295,7 +295,7 @@ func stock_fit() -> void:
 		await fit_check(d, Vector2i(1280, 720), cur)
 		for i in sids.size():
 			var amount: int = LONG_STOCK if i == 0 else Dec.MAX_JSON_INT
-			ok("long integer preview exact and mE only #" + str(sids[i]), d.diff.text.contains(stock_text(sids[i], amount, "当前值")), d.diff.text)
+			ok("long integer preview exact and mE only #" + str(sids[i]), DisplayCopy.plain(d.diff.text).contains(stock_text(sids[i], amount, "当前值")), d.diff.text)
 		ok("preview wraps without text clipping", not d.diff.clip_text and d.diff.get_global_rect().end.x <= d.side_scroll.get_global_rect().end.x + 1)
 		d.side_scroll.scroll_vertical = maxi(0, int(d.diff.position.y) - 40)
 		await capture(cur + "-preview")

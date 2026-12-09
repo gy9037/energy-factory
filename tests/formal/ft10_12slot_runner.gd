@@ -244,8 +244,8 @@ func apply_settings(tag: String, pct: int, theme_: String, take: bool, with_defa
 	var f0 := focus_record()
 	await settings_open()
 	ok(tag + ": settings panel open, the top layer", p.visible and fm._top_modal() == p)
-	ok(tag + ": session-only wording, not-wired items", p.note.text.contains("仅本次有效") and p.note.text.contains("未保存")
-		and p.not_wired.text.contains("未接入"))
+	ok(tag + ": session-only wording, not-wired items", R3Style.plain(p.note.text).contains("仅本次有效") and R3Style.plain(p.note.text).contains("未保存")
+		and R3Style.plain(p.not_wired.text).contains("未接入"))
 	eq(tag + ": boot scale is 100 and selected", [p.current_pct, p.scale_buttons[100].button_pressed], [100, true])
 	var f_open := focus_record()
 	p.scale_buttons[pct].pressed.emit()
@@ -576,13 +576,13 @@ func tour_case(tag: String, win: Vector2i, pct: int, theme_: String, take: bool)
 	await still_frames(1)
 	var p = fm.tutorial_panel
 	ok(tag + ": TUT-08 is completed and reviewable", fm._top_modal() == p and p.visible
-		and p.rows["TUT-08"]["text"].text.ends_with("导览已阅"))
+		and R3Style.plain(p.rows["TUT-08"]["text"].text).ends_with("导览已阅"))
 	p.rows["TUT-08"]["review"].pressed.emit()
 	await still_frames(2)
-	eq(tag + ": review TUT-08 shows the goal and the 导览已阅 note", p.review_text.text, p.GOALS["TUT-08"] + "\n" + p.TOUR_NOTE)
+	eq(tag + ": review TUT-08 shows the goal and the 导览已阅 note", R3Style.plain(p.review_text.text), R3Style.plain(p.GOALS["TUT-08"] + "\n" + p.TOUR_NOTE))
 	ok(tag + ": the real tour is shown (22 / 16 / 6)",
-		p.tour_box.visible and p.tour_text.text.contains("22 种设施") and p.tour_text.text.contains("16 个科技节点")
-		and p.tour_text.text.contains("6 个场地"))
+		p.tour_box.visible and R3Style.plain(p.tour_text.text).contains("22 种设施") and R3Style.plain(p.tour_text.text).contains("16 个科技节点")
+		and R3Style.plain(p.tour_text.text).contains("6 个场地"))
 	var sc = p.scroll
 	sc.scroll_vertical = 0
 	await still_frames(2)
@@ -656,9 +656,9 @@ func tour_case(tag: String, win: Vector2i, pct: int, theme_: String, take: bool)
 		await still_frames(2)
 		var exact := false
 		if hid == "H14":
-			exact = hp.body.text.begins_with(HelpPanel.BODIES["H14"]) and hp.body.text.contains("本地进度（已保存）")
+			exact = R3Style.plain(hp.body.text).begins_with(R3Style.plain(HelpPanel.BODIES["H14"])) and R3Style.plain(hp.body.text).contains("本地进度（已保存）")
 		else:
-			exact = hp.body.text == HelpPanel.BODIES[hid]
+			exact = R3Style.plain(hp.body.text) == R3Style.plain(HelpPanel.BODIES[hid])
 		ok(tag + ": " + hid + " body readable and exact", exact, hp.body.text)
 		var hg := help_geometry(tag + " " + hid, hp)
 		topics[hid] = {"body_len": hp.body.text.length(), "body_exact": exact, "geometry": hg}

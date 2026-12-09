@@ -1919,7 +1919,13 @@ func case_terrain() -> void:
 		ok(f + ": R9a draws terrain-production-v3 (not the v2 history table)", TerrainS.VERSION == "terrain-production-v3"
 			and ["day", "night"].all(func(t): return TerrainS.FIELDS[f][t].values().all(func(x): return String(x).begins_with("res://assets/formal/terrain-v3/"))), f)
 		eq(f + ": obstacle ids = content expansions", Array(TerrainS.FIELDS[f]["expansions"]), Array(cat.fields[f]["expansions"]))
-		eq(f + ": canvas = padded grid", TerrainS.FIELDS[f]["canvas"], [(cat.fields[f]["w"] + 4) * 100, (cat.fields[f]["h"] + 4) * 75])
+		var terrain: Dictionary = TerrainS.FIELDS[f]
+		var legacy_canvas := [(cat.fields[f]["w"] + 4) * 100, (cat.fields[f]["h"] + 4) * 75]
+		if f == "F01" and terrain["canvas"] == [2060, 1566]:
+			eq("F01 enlarged canvas keeps the map centered", terrain["origin"], [230, 333])
+		else:
+			eq(f + ": two-cell art margin", terrain["canvas"], legacy_canvas)
+			eq(f + ": legacy map origin", terrain["origin"], [200, 150])
 	# 2) Every field, both themes, every viewport: geometry, layers, buildability untouched, edge exposure.
 	var w_all := terrain_world()
 	for f in cat.field_order:
@@ -1949,7 +1955,8 @@ func case_terrain() -> void:
 					ok(tag + ": ground composite opaque (sampled)", gimg != null and [Vector2i(0, 0), Vector2i(gimg.get_width() - 1, gimg.get_height() - 1), gimg.get_size() / 2].all(func(q): return gimg.get_pixelv(q).a > 0.999), gimg.get_format() if gimg != null else null)
 					var k := Vector2(v.basis.cell_size()) / Vector2(100, 75)
 					var tr: Rect2 = v.terrain_rect()
-					ok(tag + ": canvas origin = cell (0,0) - (200,150) x actual cell scale", tr.position.distance_to(Vector2(v.basis.cell_pos(0, 0)) - Vector2(200, 150) * k) < 0.01, [tr, v.basis.cell_pos(0, 0), k])
+					var origin: Array = TerrainS.FIELDS[f]["origin"]
+					ok(tag + ": cell (0,0) aligns to field art origin", tr.position.distance_to(Vector2(v.basis.cell_pos(0, 0)) - Vector2(origin[0], origin[1]) * k) < 0.01, [tr, v.basis.cell_pos(0, 0), k])
 					var oa: Dictionary = v.obstacle_alphas()
 					eq(tag + ": every unbought expansion shows its obstacle", oa.values(), Array(cat.fields[f]["expansions"]).map(func(_x): return 1.0))
 					ok(tag + ": no A3 fog drawn (obstacle layers instead)", v.fog_model["fogged"].all(func(x): return x["render"] == "obstacle-layer"), v.fog_model["fogged"].map(func(x): return x["render"]))
@@ -3158,7 +3165,7 @@ func _r9g14b4_info_checks(tag: String, pid0: String) -> void:
 		var nid: String = p.tech_detail
 		if nid != "" and cat.nodes.has(nid):
 			for k in cat.nodes[nid]["unlock_buildings"]:
-				ok(tag + ": R9g14b4 research effects 解锁 %s (name only)" % cat.kinds[k]["name"], p.rs_effects.text.contains("解锁 " + cat.kinds[k]["name"]), p.rs_effects.text)
+				ok(tag + ": R9g14b4 research effects 解锁 %s (name only)" % cat.kinds[k]["name"], R3S.plain(p.rs_effects.text).contains("解锁 " + cat.kinds[k]["name"]), p.rs_effects.text)
 
 
 ## Soft breaks inside a no-break unit matched by a regex (R9g14b4: 从 1 起).
@@ -3269,7 +3276,7 @@ func case_r9g14b4() -> void:
 		await still_frames(1)
 		eq("R9g14b4 research %s effects: no kind code" % nid, _kind_codes(p.rs_effects.text), [])
 		for k in cat.nodes[nid]["unlock_buildings"]:
-			ok("R9g14b4 research %s effects: 解锁 %s" % [nid, cat.kinds[k]["name"]], p.rs_effects.text.contains("解锁 " + cat.kinds[k]["name"]), p.rs_effects.text)
+			ok("R9g14b4 research %s effects: 解锁 %s" % [nid, cat.kinds[k]["name"]], R3S.plain(p.rs_effects.text).contains("解锁 " + cat.kinds[k]["name"]), p.rs_effects.text)
 		r3_records.append({"r9g14b4": "research effects " + nid, "text": p.rs_effects.text})
 	await unmount_fm()
 	_release_holder()
@@ -4011,11 +4018,11 @@ func case_r9g14b8() -> void:
 	ok("R9g14b8 W1 no word joins inside 倒计时 / 当前售电 / 接入站", not R3S.cjk("没有倒计时，当前售电，客户接入站").contains(R3S.WJ))
 	# W3: six batch-7 copy edits back to the design wording; the others kept (see help_panel.gd BODY_COPY note).
 	var bc: Dictionary = HelpS.BODY_COPY
-	eq("R9g14b8 W3 design wording restored (H01 再由 / H03 钱不够就 / H04 不会让你少赚 / H05 需要两次 / H10 列出 / H13 R 旋转)",
-		[bc["H01"].contains("，再由客户接入站"), bc["H03"].contains("钱不够就跳过"), bc["H04"].contains("科研不会让你少赚"), bc["H05"].contains("需要两次、"), bc["H10"].contains("现金明细列出"), bc["H13"].contains("逐格移动，R 旋转")],
+	eq("R9g14b8 W3 design wording restored (H01 再由 / H03 钱不够就 / H04 不降低收益 / H05 需要两次 / H10 列出 / H13 R 旋转)",
+		[bc["H01"].contains("，再由客户接入站"), bc["H03"].contains("钱不够就跳过"), bc["H04"].contains("科研不降低收益"), bc["H05"].contains("需要两次、"), bc["H10"].contains("现金明细列出"), bc["H13"].contains("逐格移动，R 旋转")],
 		[true, true, true, true, true, true])
 	eq("R9g14b8 W3 kept edits (design wording gives a ≥ 2 em line end at a real width)",
-		[bc["H02"].contains("列依次是 A–Z、AA–AJ"), bc["H04"].contains("只表示已开始产点：有 1 研究点时"), bc["H05"].contains("需单独付费升级"), bc["H05"].contains("，向上取整。"), bc["H09"].contains("不保存金币"), bc["H10"].contains("按该台实际建造价"), bc["H12"].contains("从经营时间 06:00"), bc["H14"].contains("明确的阅读确认"), bc["H14"].contains("只表示导览已阅，")],
+		[bc["H02"].contains("列依次是 A–Z、AA–AJ"), bc["H04"].contains("只表示已开始产点：有 1 研究点时"), bc["H05"].contains("需单独付费升级"), bc["H05"].contains("，均向上取整。"), bc["H09"].contains("不保存金币"), bc["H10"].contains("按该台实际建造价"), bc["H12"].contains("从经营时间 06:00"), bc["H14"].contains("明确的阅读确认"), bc["H14"].contains("只表示导览已阅，")],
 		[true, true, true, true, true, true, true, true, true])
 	# W2 the settings status line at the real window / scale widths, every theme mode: no ≥ 2 em tail (s02 / s03 /
 	# g02 / g07 / g09: 4–7 character ends after 主题自动), no number + unit / Latin split, no line-start mark.
@@ -4183,7 +4190,7 @@ func case_r9g14b9() -> void:
 
 ## R9g14b10 (batch-12 a–e as decided in decisions/…-offscreen-render.md §16; task UI-IMPL-R3-R9g14-CLAUDE-DEV-BATCH10-
 ## DESIGN): A1 difference list on the LAY line box without the title sentence; B1 card head / arrow / open card bottom;
-## C1 tutorial box in the map column at 1280@125 / 150; D2 H02 copy at the five W3 widths; E2 stopped (recorded).
+## C1 tutorial box in the map column at 1280@125 / 150; D2 H02 copy at the five W3 widths; E2 pure formatter remains independent of measured consumer layout.
 func case_r9g14b10() -> void:
 	begin("R9g14b10")
 	var combos := [[Vector2i(1280, 720), 100], [Vector2i(1280, 720), 125], [Vector2i(1280, 720), 150],
@@ -4301,6 +4308,6 @@ func case_r9g14b10() -> void:
 		if not pr.is_empty(): d2.append([c, pr])
 	r3_records.append({"r9g14b10": "D2 H02 five widths", "problems": d2_rec})
 	eq("R9g14b10 D2 H02 at the five W3 widths: no ≥ 2 em tail, no line-start mark, no number / Latin split, no one-character last line", d2, [])
-	# E2: stopped (task table: 连排 made new §12 rule-4 failures — H04 / H05 920/18 2.11 / 2.72 em and five more on screen,
-	# batch-10 report); R3.cjk unchanged: no WJ added before a paragraph's last character.
-	eq("R9g14b10 E2 not applied (stopped, see batch-10 report): R3.cjk leaves 少赚。/ 取整。 unjoined", [R3S.cjk("科研不会让你少赚。"), R3S.cjk("向上取整。")], ["科研不会让你少赚。", "向上取整。"])
+	# E2: global blind joining remains absent from the pure formatter. The local CjkLayout consumer
+	# now protects paragraph tails only with bounded real-font measurements (acceptance checkpoint 5).
+	eq("R9g14b10 E2 pure formatter leaves tails for the measured consumer", [R3S.cjk("科研不会让你少赚。"), R3S.cjk("向上取整。")], ["科研不会让你少赚。", "向上取整。"])

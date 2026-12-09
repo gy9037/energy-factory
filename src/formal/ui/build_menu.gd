@@ -253,6 +253,8 @@ func _setup_r3() -> void:
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(sc)
+	# Building cards are button-sized whole units: never leave a clipped last card or a bare top edge.
+	R3.whole_lines(sc)
 	_list = VBoxContainer.new()
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override("separation", 7)  # R9c (R9d3 §4.1): 7 between cards
@@ -647,8 +649,10 @@ func _place_r3() -> void:
 	var first := top + (96 if high else 88)
 	var end_y := bottom - (52 if high else 47)
 	var note_y := end_y - (32 if high else 25)
-	_scroll.position = Vector2(x, first - oy)
-	_scroll.size = Vector2(width, note_y - 4 - first)
+	var list_clip: Control = _scroll.get_parent() if _scroll.get_parent().has_meta("whole_lines_clip") else _scroll
+	list_clip.position = Vector2(x, first - oy)
+	list_clip.size = Vector2(width, note_y - 4 - first)
+	R3.whole_lines_fit.call_deferred(_scroll)
 	_hidden_note.position = Vector2(x, note_y - oy)
 	_hidden_note.size = Vector2(width, 24)
 	_hidden_note.tooltip_text = _hidden_note.text

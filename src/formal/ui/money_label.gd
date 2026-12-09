@@ -13,6 +13,9 @@ var _skin_color := Color("#e8edf0")
 ## (Latin, digits and CJK in one face) instead of a SystemFont lookup, even when the label's theme font is the
 ## Medium 600 role. Off (default) keeps the theme font: value rows / stat tiles whose numbers use the 600 role.
 var body_text := false
+## Opt in for a decorated label whose rich text must stay inside the Label style's content area.
+## Other callers keep their existing full-rect rich layout.
+var respect_content_margins := false
 const R3Fonts = preload("res://src/formal/ui/r3_style.gd")
 
 ## R9g14b2: a signed amount keeps its sign after the coin ([coin] -1.5); unsigned amounts are unchanged.
@@ -55,7 +58,16 @@ func _sync() -> void:
 	if follow_label:
 		var c := get_theme_color("font_color")
 		if c.a > 0.0: _skin_color = c
-	var key := text + str(size) + str(fs) + (str(_skin_color) + str(horizontal_alignment) + str(body_text) if follow_label else "")
+	var inset := Vector4.ZERO
+	if respect_content_margins:
+		var box := get_theme_stylebox("normal")
+		if box != null:
+			inset = Vector4(box.get_margin(SIDE_LEFT), box.get_margin(SIDE_TOP), box.get_margin(SIDE_RIGHT), box.get_margin(SIDE_BOTTOM))
+	rich.offset_left = inset.x
+	rich.offset_top = inset.y
+	rich.offset_right = -inset.z
+	rich.offset_bottom = -inset.w
+	var key := text + str(size) + str(fs) + str(inset) + (str(_skin_color) + str(horizontal_alignment) + str(body_text) if follow_label else "")
 	add_theme_color_override("font_color", Color.TRANSPARENT)
 	if key == last_key: return
 	last_key = key

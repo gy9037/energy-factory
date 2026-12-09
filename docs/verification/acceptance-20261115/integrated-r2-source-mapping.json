@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-16",
+  "status": "accepted-limited",
+  "base": "4903cdd47438cdc14d881dab24f6cccc6c167b06",
+  "path": "src/formal/model/operating_step.gd",
+  "before": "4041a3b6ee3c90059a80015c8d8ae98685bf459761aaaf0407308a75707a880b",
+  "after": "842d2906ed63a4caa2628a919de8c00fcf0c103da1a00296796bf8a90a9a354b",
+  "source_files_verified": 2484,
+  "raw_files_verified": 418,
+  "executions": 13,
+  "equivalence": [
+    {
+      "vector": "2h",
+      "equal_bytes": true,
+      "integrated_sha256": "aa8065b3273ebf34535f0f264863b7df02319a075b332c0ddf4f9d67b1ca04f3",
+      "reference_sha256": "aa8065b3273ebf34535f0f264863b7df02319a075b332c0ddf4f9d67b1ca04f3"
+    },
+    {
+      "vector": "8h",
+      "equal_bytes": true,
+      "integrated_sha256": "9e47138470c7e097820200a3ccf5590aa467c080563b295b69db5a77df09f4d2",
+      "reference_sha256": "9e47138470c7e097820200a3ccf5590aa467c080563b295b69db5a77df09f4d2"
+    },
+    {
+      "vector": "broken",
+      "equal_bytes": true,
+      "integrated_sha256": "982faea45a7e73f4245476a6d6dad5d2c9835bd8bec9cc29baffbb826fe9559b",
+      "reference_sha256": "982faea45a7e73f4245476a6d6dad5d2c9835bd8bec9cc29baffbb826fe9559b"
+    },
+    {
+      "vector": "cap",
+      "equal_bytes": true,
+      "integrated_sha256": "fb2c9c0b6a1c2908387544685bd7e5a054bed1c6a582e9b2455323c23eb9b747",
+      "reference_sha256": "fb2c9c0b6a1c2908387544685bd7e5a054bed1c6a582e9b2455323c23eb9b747"
+    },
+    {
+      "vector": "budget0",
+      "equal_bytes": true,
+      "integrated_sha256": "9e47138470c7e097820200a3ccf5590aa467c080563b295b69db5a77df09f4d2",
+      "reference_sha256": "9e47138470c7e097820200a3ccf5590aa467c080563b295b69db5a77df09f4d2"
+    }
+  ],
+  "faults": [
+    {
+      "suite": "ft04_session_runner",
+      "checks": 176,
+      "failures": 0,
+      "same_assertion_results": true
+    },
+    {
+      "suite": "ft05_s1_session_runner",
+      "checks": 247,
+      "failures": 0,
+      "same_assertion_results": true
+    },
+    {
+      "suite": "ft06_k4b_runner",
+      "checks": 97,
+      "failures": 0,
+      "same_assertion_results": true
+    },
+    {
+      "suite": "ft06_k4c_runner",
+      "checks": 92,
+      "failures": 0,
+      "same_assertion_results": true
+    },
+    {
+      "suite": "ft06_progress_runner",
+      "checks": 351,
+      "failures": 0,
+      "same_assertion_results": true
+    },
+    {
+      "suite": "ft08_observation_runner",
+      "checks": 74,
+      "failures": 0,
+      "same_assertion_results": true
+    }
+  ],
+  "limits": [
+    "old dense S1 timeout and historical anchor mismatch remain open",
+    "3 second target not met",
+    "not native/Windows/first player acceptance",
+    "copy/geometry/COVER not integrated"
+  ]
+}
