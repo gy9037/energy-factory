@@ -599,7 +599,7 @@ func _refresh_alert_card(cat, w: Dictionary, fid: String, over: bool) -> void:
 		var nm: String = cat.kinds[d["kind"]]["name"]
 		var ftag := "" if item["same_field"] else ("[%s] " % d["field"])
 		var m: String = item["mode"]
-		var st_str := "寿命预警（剩 %d%%）" % FieldView.life_pct(cat, d) if m == "low-life" else FieldView.MODE_TEXT[m]
+		var st_str: String = ("寿命预警（剩 %d%%）" % FieldView.life_pct(cat, d)) if m == "low-life" else FieldView.MODE_TEXT[m]
 		lines.append("%s#%d %s · %s" % [ftag, d["id"], nm, st_str])
 	if alerts.size() > 3:
 		lines.append("另有 %d 台异常设备，可在「设备」页查看" % (alerts.size() - 3))
