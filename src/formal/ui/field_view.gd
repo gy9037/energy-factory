@@ -197,6 +197,9 @@ signal obstacles_cleared(eid: String)
 signal framed
 ## R9d §3: enabled by a host with an existing current-object toolbar slot (layout draft).
 signal toolbar_tag_changed
+signal badge_clicked(device_id: int)
+## Issue #27: cached rendered status groups for badge tooltips and click-to-locate.
+var _last_groups: Array = []
 var toolbar_tag_enabled := false
 var toolbar_tag := ""
 ## A3 fog draw state, for tests: {fogged: [{eid, cells, alpha}], chips: [{eid, text, box}],
@@ -340,9 +343,17 @@ func sprite_rect(kind: String, x: int, y: int, rot: int) -> Rect2:
 	return Rect2(Vector2(basis.cell_pos(x, y)) - Vector2(g[2], g[3]) * s, Vector2(g[0], g[1]) * s)
 
 
-## Centre of a building's map badge: the centre of the profile primary slot (the 32-unit badge box
-## whose top-left is the status anchor). The badge is drawn around it at a fixed screen size.
+## Issue #27: centre of a building's map badge sits on the centre of its logical footprint so
+## G1 stays on the fan itself (never drifting onto an adjacent cooler) and multi-cell buildings
+## do not pin badges to the top-left corner of cell (0,0).
 func badge_center(kind: String, x: int, y: int, rot: int) -> Vector2:
+	if cat != null and basis != null and cat.kinds.has(kind):
+		var cells: Array = World.placed_cells(cat, kind, x, y, rot)
+		if not cells.is_empty():
+			var b := _rect(cells[0])
+			for c in cells:
+				b = b.merge(_rect(c))
+			return b.get_center()
 	var g: Array = building_geom(kind, rot)
 	return sprite_rect(kind, x, y, rot).position + (Vector2(g[4], g[5]) + Vector2.ONE * ArtB04.BADGE_UNITS * 0.5) * art_scale()
 
@@ -401,9 +412,22 @@ func hover_text_rect() -> Rect2:
 const SHORT_NAME := {"G1": "风机"}
 
 
+## Issue #27: remaining-life warning threshold (percent).
+const LOW_LIFE_PCT := 20
+## Badge severity order including low-life early warning.
+const BADGE_PRIORITY := ["heat-broken", "overheat", "normal-expired", "low-life", "repairing", "paused"]
 ## Chinese name of each condition (badge, "+N" detail, status bar).
 const MODE_TEXT := {"heat-broken": "热损坏", "overheat": "超温", "normal-expired": "寿命耗尽",
-	"repairing": "维修中", "paused": "本设备已暂停", "auto-maintenance": "自动维护已开启"}
+	"low-life": "寿命预警", "repairing": "维修中", "paused": "本设备已暂停", "auto-maintenance": "自动维护已开启"}
+## Issue #27: human-readable meaning and handling guidance shown on badge/device hover.
+const MODE_DESC := {
+	"heat-broken": "因超温停机。点击设备后执行「热修」，并在相邻格子加装散热器降温。",
+	"overheat": "热量超过 100，寿命正在加速损耗。请在相邻格子加装散热器或暂停发电降温。",
+	"normal-expired": "设备寿命已用完并停机。点击设备后点「维修」（研究 T2-01 后可开自动维护）。",
+	"low-life": "剩余寿命不足 20%，即将停机。请预留维修金币，或开启自动维护。",
+	"repairing": "正在维修恢复寿命，期间不发电；热修完成后需手动恢复发电。",
+	"paused": "本设备发电开关已关闭，点击设备后可点「恢复发电」。",
+}
 
 
 ## Real abnormal conditions of a device row, most severe first (ArtB04.PRIORITY, an information
@@ -424,6 +448,32 @@ static func status_modes(d: Dictionary) -> Array:
 	for m in ArtB04.PRIORITY:
 		if on[m]:
 			out.append(m)
+	return out
+
+
+static func life_pct(cat_, d: Dictionary) -> int:
+	if cat_ == null or d.get("status") == null or not cat_.kinds.has(d["kind"]):
+		return 100
+	var max_ms: int = int(cat_.kinds[d["kind"]].get("life_running_s", 0)) * 1000
+	if max_ms <= 0:
+		return 100
+	return clampi(int(round(float(int(d.get("life_ms", 0))) * 100.0 / float(max_ms))), 0, 100)
+
+
+static func is_low_life(cat_, d: Dictionary) -> bool:
+	if cat_ == null or d.get("status") != "ok" or d.get("repair") != null:
+		return false
+	if not cat_.kinds.has(d["kind"]):
+		return false
+	var max_ms: int = int(cat_.kinds[d["kind"]].get("life_running_s", 0)) * 1000
+	var cur_ms: int = int(d.get("life_ms", 0))
+	return max_ms > 0 and cur_ms > 0 and cur_ms * 100 <= max_ms * LOW_LIFE_PCT
+
+
+static func status_modes_with_cat(cat_, d: Dictionary) -> Array:
+	var out := status_modes(d)
+	if out.is_empty() and is_low_life(cat_, d):
+		out.append("low-life")
 	return out
 
 
@@ -479,7 +529,7 @@ func status_groups() -> Array:
 	var groups: Array = []
 	var bucket := {}
 	for d in devs:
-		var ms := status_modes(d)
+		var ms := status_modes_with_cat(cat, d)
 		if ms.is_empty():
 			continue
 		var c := badge_center(d["kind"], d["x"], d["y"], d["rot"])
@@ -526,10 +576,12 @@ func _shape(e: Dictionary, font: Font, mr: Rect2) -> void:
 	for p in e["cs"]:
 		c += p
 	c /= e["cs"].size()
-	var best := ArtB04.PRIORITY.size()
+	var best := BADGE_PRIORITY.size()
 	for id in e["ids"]:
-		best = mini(best, ArtB04.PRIORITY.find(e["modes"][id][0]))
-	e["mode"] = ArtB04.PRIORITY[best]
+		var idx := BADGE_PRIORITY.find(e["modes"][id][0])
+		if idx >= 0:
+			best = mini(best, idx)
+	e["mode"] = BADGE_PRIORITY[best] if best < BADGE_PRIORITY.size() else e["modes"][e["ids"][0]][0]
 	var bp := badge_px(e["mode"])
 	var h := bp * 0.5
 	# Keep the badge (and an overheat plate) inside the map.
@@ -598,45 +650,26 @@ func _combo_at(e: Dictionary, tl: Vector2, font: Font) -> void:
 ## rect — docks beside the anchor's logical cell: right (L.end.x + 8), left (L.x − 8 − W), below
 ## (max(L, S, T bottoms) + 8); each fully inside map_rect shrunk by 4 and 4 px clear of every protected rect
 ## (0 px² overlap). None fits: e["dock"] = true (the top-right status dock places it).
+## Issue #27: keep badges anchored inside the owning building's own footprint so G1 badges never
+## drift onto adjacent coolers/buildings and multi-cell badges stay centered on the building.
 func _place_g1_aware(e: Dictionary, font: Font, mr: Rect2) -> void:
 	e["dock"] = false
-	var keep: Array = badge_keepout()
 	var safe := mr.grow(-4)
 	var anchor: Dictionary = e["devs"][0]
-	var rank := ArtB04.PRIORITY.size()
+	var rank := BADGE_PRIORITY.size()
 	for d in e["devs"]:
-		var r := ArtB04.PRIORITY.find(status_modes(d)[0])
+		var ms := status_modes_with_cat(cat, d)
+		var r := BADGE_PRIORITY.find(ms[0]) if not ms.is_empty() else BADGE_PRIORITY.size()
 		if r < rank or (r == rank and d["id"] < anchor["id"]):
 			rank = r
 			anchor = d
-	var is_g1: bool = anchor["kind"] == "G1"
-	var hits := func(rc: Rect2) -> bool:
-		return keep.any(func(k): return k.grow(4).intersects(rc))
-	if not is_g1:
-		var cur: Rect2 = e.get("combo", e["badge"].merge(e["chip"]) if e["chip"].has_area() else e["badge"])
-		if not hits.call(cur):
-			return
-	var cells: Array = World.placed_cells(cat, anchor["kind"], anchor["x"], anchor["y"], anchor["rot"])
-	var L := _rect(cells[0])
-	for c in cells:
-		L = L.merge(_rect(c))
-	var B := L.get_center()
-	var S := Rect2()
-	if is_g1:
-		var sr := sprite_rect("G1", anchor["x"], anchor["y"], anchor["rot"])
-		B = sr.position + G1_BASE[anchor["rot"] % 2] * art_scale()
-		S = g1_frame_rect(anchor["x"], anchor["y"], anchor["rot"])
-	var low: float = maxf(L.end.y, S.end.y)
-	if selection_model.get("id", 0) == anchor["id"]:
-		low = maxf(low, (selection_model.get("tag_box", Rect2()) as Rect2).end.y)
 	var wh: Vector2 = _combo_size(e, font)[2]
-	for tl in [Vector2(L.end.x + 8, B.y - wh.y * 0.5), Vector2(L.position.x - 8 - wh.x, B.y - wh.y * 0.5), Vector2(B.x - wh.x * 0.5, low + 8)]:
-		var rc := Rect2(tl, wh)
-		if safe.encloses(rc) and not hits.call(rc):
-			_combo_at(e, tl, font)
-			e["side"] = ["right", "left", "below"][[Vector2(L.end.x + 8, B.y - wh.y * 0.5), Vector2(L.position.x - 8 - wh.x, B.y - wh.y * 0.5), Vector2(B.x - wh.x * 0.5, low + 8)].find(tl)]
-			return
-	e["dock"] = true
+	var center: Vector2 = e["center"]
+	if e["n"] == 1:
+		center = badge_center(anchor["kind"], anchor["x"], anchor["y"], anchor["rot"])
+	var tl := (center - wh * 0.5).clamp(safe.position, safe.end - wh)
+	_combo_at(e, tl, font)
+	e["side"] = "center"
 
 
 ## R9b (R9d §2): the top-right status dock (inset 8, one row of H + 4 per group, the badge plus the device's short
@@ -1427,6 +1460,15 @@ func _gui_input(ev: InputEvent) -> void:
 			MOUSE_BUTTON_LEFT:
 				if ev.pressed:
 					grab_focus()
+					# Issue #27: clicking a status badge selects and locates the abnormal device.
+					if input.st == input.IDLE:
+						for g in _last_groups:
+							if (g["rect"] as Rect2).has_point(ev.position) and not g["ids"].is_empty():
+								badge_clicked.emit(int(g["ids"][0]))
+								queue_redraw()
+								pointer_pressed.emit()
+								accept_event()
+								return
 					# A3: a press on a fogged expansion cell while idle may open the purchase dialog
 					# (the host decides); build / move / pan presses never trigger it.
 					if input.st == input.IDLE:
@@ -1454,6 +1496,43 @@ func _gui_input(ev: InputEvent) -> void:
 				if ev.pressed:
 					input.wheel(ev.position, -1)
 		accept_event()
+
+
+## Issue #27: hover tooltip explaining status badges and actionable repair/cooling guidance.
+func _get_tooltip(at_position: Vector2) -> String:
+	if world.is_empty() or cat == null:
+		return ""
+	for g in _last_groups:
+		if (g["rect"] as Rect2).has_point(at_position):
+			var lines: PackedStringArray = []
+			var shown := 0
+			for d in g["devs"]:
+				var ms: Array = g["modes"].get(d["id"], [])
+				if ms.is_empty():
+					continue
+				var nm: String = cat.kinds[d["kind"]]["name"]
+				var extra := "（剩 %d%%）" % life_pct(cat, d) if ms[0] == "low-life" else ""
+				lines.append("#%d %s：%s%s" % [d["id"], nm, modes_text(ms), extra])
+				shown += 1
+				if shown >= 3:
+					break
+			if g["devs"].size() > shown:
+				lines.append("另有 %d 台设备存在状态提示" % (g["devs"].size() - shown))
+			var main_mode: String = g["mode"]
+			if MODE_DESC.has(main_mode):
+				lines.append("说明：" + MODE_DESC[main_mode])
+			lines.append("操作：点击角标可直接选中并定位该设备")
+			return "\n".join(lines)
+	var id := hover_device()
+	if id != 0:
+		var d := World.device(world, id)
+		if not d.is_empty():
+			var ms := status_modes_with_cat(cat, d)
+			if not ms.is_empty():
+				var nm: String = cat.kinds[d["kind"]]["name"]
+				var extra := "（剩 %d%%）" % life_pct(cat, d) if ms[0] == "low-life" else ""
+				return "#%d %s：%s%s\n%s" % [d["id"], nm, modes_text(ms), extra, MODE_DESC.get(ms[0], "")]
+	return ""
 
 
 func _visible_range() -> Rect2i:
@@ -1830,13 +1909,32 @@ func _draw() -> void:
 		hover_tag = "%s · %s" % [cat.kinds[d["kind"]]["name"], hover_status]
 		_under_tag(font, hb, hover_tag)
 	var plate_box: StyleBoxFlat = null
-	for g in status_groups():
+	_last_groups = status_groups()
+	for g in _last_groups:
 		var pr := badge_plate(g)
 		if pr.has_area():
 			if plate_box == null:
 				plate_box = _plate_box()
 			draw_style_box(plate_box, pr)
-		draw_texture_rect(_texture(ArtB04.badge(g["mode"], art_theme)), g["badge"], false)
+		if g["mode"] == "low-life":
+			var br: Rect2 = g["badge"]
+			var bc := br.get_center()
+			var rad := br.size.x * 0.5
+			draw_circle(bc, rad + 1.5, Color(0.12, 0.08, 0.04, 0.88))
+			draw_circle(bc, rad, Color("#e88b26"))
+			draw_arc(bc, rad - 0.5, 0.0, TAU, 24, Color("#fff3d6"), 1.5, true)
+			var excl_fs := maxi(12, roundi(rad * 1.25))
+			var excl_sz := font.get_string_size("!", HORIZONTAL_ALIGNMENT_LEFT, -1, excl_fs)
+			draw_string(font, Vector2(bc.x - excl_sz.x * 0.5, bc.y + font.get_ascent(excl_fs) * 0.36), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, excl_fs, Color.WHITE)
+		else:
+			draw_texture_rect(_texture(ArtB04.badge(g["mode"], art_theme)), g["badge"], false)
+			# Issue #27: high-contrast red indicator dot on repair-needed badges for clear visibility.
+			if g["mode"] in ["heat-broken", "normal-expired"]:
+				var br2: Rect2 = g["badge"]
+				draw_arc(br2.get_center(), br2.size.x * 0.5 + 1.5, 0.0, TAU, 24, Color("#ff4d4f"), 2.0, true)
+				var dot_c := Vector2(br2.end.x - 1.0, br2.position.y + 1.0)
+				draw_circle(dot_c, 4.5, Color.WHITE)
+				draw_circle(dot_c, 3.3, Color("#e53935"))
 		if g["text"] != "":
 			_tag(font, g["chip"].position, g["text"])
 		# UI-IMPL-R3 R2 (C-02): no second selection mark on a merged badge; the footprint frame below is

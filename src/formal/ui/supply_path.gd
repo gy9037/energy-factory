@@ -99,9 +99,10 @@ static func states(cat, eco, w: Dictionary, fid: String) -> Array:
 			for d in ds:
 				if FieldView.generating(d, fr):
 					running += 1
-				var ms: Array = FieldView.status_modes(d)
+				var ms: Array = FieldView.status_modes_with_cat(cat, d)
 				if not ms.is_empty():
-					issues.append("#%d %s" % [d["id"], FieldView.modes_text(ms)])
+					var extra := "（剩 %d%%）" % FieldView.life_pct(cat, d) if ms[0] == "low-life" else ""
+					issues.append("#%d %s%s" % [d["id"], FieldView.modes_text(ms), extra])
 			if fr["paused"]:
 				issues.append("本场发电已暂停")
 			if running == 0:
