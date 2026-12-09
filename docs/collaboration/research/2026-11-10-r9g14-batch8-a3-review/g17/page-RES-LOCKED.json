@@ -1,0 +1,37 @@
+{
+  "page": "RES-LOCKED",
+  "design_read": ["pages-r3/RES-LOCKED/mockup-1920-100-day.png"],
+  "design_note": "两行均为 1920@125，无同变体设计图，对照 mockup-1920-100-day.png。",
+  "rows": [
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/RES-LOCKED-1920x1080-125-day.png",
+      "sha256_from_list": "1b3d94d9980b76e3cef3815ba041d2d70a695f08609e2f94be12901f92602f1c（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。仍在：EFFECTS-COPY（右卡为“解锁 燃煤发电厂/解锁 散热器组/解锁 储能电池柜/启用资格 F02 河湾工厂（仍需支付启用费）”+灰段，设计为“等级科技只取得逐座升级资格…没有倒计时。”+“研究成功后必须保存成功，再显示完成。”）；仍在：BACKCHIP、DETAIL-SPLIT、DETAIL-COPY（“未满足：需先研究 T1-02；研究点不足，还差 360 研究点”、“T1-02（未完成）”、“定位前置 T1-02”）、CARD-WEIGHT。已不在：第七批“…再 / 显示完成。”首行 <1 字行尾空白——现灰段断为“…研究成功后必须保存成功，再显 / 示完成。”，首行排满，属汉字间断行，按 §12 不计。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "灰段“再显/示完成”为汉字间断行（§12 允许），首行无行尾空白；“T1-02”“360 研究点”未拆；无行首禁则标点；第二行“示完成。”为段末行。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "batch7_known": [
+        {"id": "C2-R9g14B6-g13-04", "status": "not-counted-under-§12", "note": "第七批已判 resolved（“再/显示完成”）；本批变为“再显/示完成。”，属汉字间断行，按 §12 不计。"}
+      ],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/RES-LOCKED-1920x1080-125-night.png",
+      "sha256_from_list": "38606116423f42a4101564b64dba973798707984788bda1f219f37c1397053d1（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。与 day 一致：各页面级旧差异仍在（EFFECTS-COPY、BACKCHIP、DETAIL-SPLIT、DETAIL-COPY、CARD-WEIGHT）；灰段“再显 / 示完成。”按 §12 不计。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "同 day。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "batch7_known": [
+        {"id": "C2-R9g14B6-g13-04", "status": "not-counted-under-§12", "note": "同 day。"}
+      ],
+      "before_read": "未读",
+      "viewed": "yes"
+    }
+  ]
+}

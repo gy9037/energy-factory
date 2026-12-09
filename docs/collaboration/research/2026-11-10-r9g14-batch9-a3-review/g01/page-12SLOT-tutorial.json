@@ -1,0 +1,139 @@
+{
+ "page": "12SLOT-tutorial",
+ "design": "无设计图（todo.json design_dir 为 null）",
+ "before_read_this_page": [],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1280x720-100-day-tutorial.png",
+   "sha256_from_list": "63a4da868d5561bdfd5d159698d558abd507739eb31932bdd93050492f344bea（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图。浮窗上沿下移到约 y 114（工具条下方），地图标题“F01 平原试验站”与工具条完整可见（推断为 R2 地图列居中规则的连带变化，无残边）。仍在：浮窗约 x 79–936，不压右栏（≈950 起）；首行“引导：开启”完整，未被“教程”标题栏裁；首屏末行“F06 综合基地：…启用费 60000 金币”完整；定位按钮行仍整行隐藏，视口底（≈580）至“跳过全部引导 / 关闭”（≈640）约 60px 空白（minor，已列需设计决定 D8 §6 第 1 条，非本批未修）。仍在：说明行“引导只给建议…”左缘 x≈88 比状态行（x≈125）突出（既有）。正文单行；“492 金币”“41 格”“60000 金币”、TUT-02、F01-E1、T1-01、H14 未拆。",
+   "batch9_items": [
+    {"item": "B2b 不回退", "verdict": "resolved", "note": "首行完整，不压右栏"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "首屏末行 F06 完整、首行完整，无半行；定位行仍整行隐藏（非半行）"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四条问题；浮窗下移无文字消失或截断"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "known_existing": ["定位按钮行整行隐藏后下方约一行空白（minor，已列需设计决定）"],
+   "before_read": false, "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1280x720-100-night-tutorial.png",
+   "sha256_from_list": "faf0912c3031f68f506292a4148bcaf63fce5c4c45063077d817cc2daa4fd0ba（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图。与 1280@100 day 逐项相同（地图夜色、底栏“主题：夜晚”）：浮窗上沿约 y 114，地图标题与工具条完整可见；仍在：不压右栏、首行完整、末行 F06 完整、定位行整行隐藏后下方约一行空白（minor，已列需设计决定）。无断行问题。",
+   "batch9_items": [
+    {"item": "B2b 不回退", "verdict": "resolved", "note": "首行完整，不压右栏"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四条问题"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "known_existing": ["定位按钮行整行隐藏后下方约一行空白（minor，已列需设计决定）"],
+   "before_read": false, "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1280x720-150-day-tutorial.png",
+   "sha256_from_list": "af3fa455a7029e7ba224fe8cd2df18a83d2f95cac3dfea7d39f674555d5fdf55（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。仍在（major 既有，已列需设计决定 D8 §6 第 3 条 / D9 report §6）：浮窗约 x 78–1202、y 25–692 整窗居中，压住顶栏（“能源工厂”、日期、金币、研究点、已保存只露上沿）与右栏大部分（只露“— /秒 0.00”“输电/降压 正常”“8 台/电优先/研究点”“地”等右缘残字）、地图与工具条。仍在：首行“引导：开启”完整；首屏末行“F05 海岸工业区：…启用费 24000 金币”完整，F06 与定位行整行隐藏，视口底（≈592）至底部按钮约 60px 空白（minor，已列需设计决定）。正文单行；“492 金币”“41 格”“24000 金币”、T4-00、F01-E1 未拆。与第八批描述一致，未见回退。",
+   "batch9_items": [
+    {"item": "B2b 不回退", "verdict": "resolved", "note": "首行完整（本变体不在不压右栏要求内；压右栏已列需设计决定）"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "末行 F05 完整，无半行"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四条问题"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "known_existing": ["浮窗压住右栏与顶栏（major，既有，已列需设计决定）", "F06 与定位行整行隐藏后下方约一行空白（minor，已列需设计决定）"],
+   "before_read": false, "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1280x720-150-night-tutorial.png",
+   "sha256_from_list": "5890939d713b40c1de8453d2bcef429b568bc8817234ec1e7f8921c7e5234ff9（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。与 1280@150 day 逐项相同（夜色）。仍在：浮窗整窗居中压住顶栏与右栏（major 既有，已列需设计决定）；首行完整；末行 F05 完整，F06 与定位行整行隐藏，下方空白（minor，已列需设计决定）；无断行问题。",
+   "batch9_items": [
+    {"item": "B2b 不回退", "verdict": "resolved", "note": "首行完整；压右栏已列需设计决定"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四条问题"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "known_existing": ["浮窗压住右栏与顶栏（major，既有，已列需设计决定）", "整行隐藏后下方空白（minor，已列需设计决定）"],
+   "before_read": false, "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1920x1080-100-night-tutorial.png",
+   "sha256_from_list": "47ec57774b270810121b5b076028fec455eeb4ccee1763f9810428f578b806e9（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图。仍在：浮窗约 x 532–1388 在地图区内，不压右栏；首行“引导：开启”完整；首屏末行 F06 完整（≈725），定位按钮行整行隐藏，视口底至底部按钮约 60px 空白（minor，已列需设计决定 D8 §6 第 1 条）。无拆词、行首标点、数字+单位分离。未读 before；未见回退。",
+   "batch9_items": [
+    {"item": "B2b 不回退", "verdict": "resolved", "note": "首行完整，不压右栏"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行；定位行整行隐藏（非半行）"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四条问题"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "known_existing": ["定位按钮行首屏不显示、下方约一行空白（minor，已列需设计决定）"],
+   "before_read": false, "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1920x1080-125-day-tutorial.png",
+   "sha256_from_list": "ff318b9ef8e5ea56307a2495eed2c6f0d891dbc37e4285a50dc4f7e5d9836a54（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图。prev_review 无记录（batch7_review 为 null）。浮窗约 x 478–1441，不压右栏（≈1522 起）。首行“引导：开启”完整；首屏末行为 5 个“定位：区域页 · F01–F05”按钮，按钮下边框可见、整行完整；视口底至底部按钮约 45px（内边距）。观察（既有，同 night 变体第八批记录）：浮窗标题为纯文字“教程”，无“— 教程”圆角标题条与折叠按钮（minor，非本批）。正文单行，无断行问题。未读 before。",
+   "batch9_items": [
+    {"item": "B2b 不回退", "verdict": "resolved", "note": "首行完整，不压右栏"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "末行定位按钮完整，无半行"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四条问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1920x1080-125-night-tutorial.png",
+   "sha256_from_list": "f06c11ec7a63a1961ade7ab7feadf97815eb93779bad2e5c89d47ed6abee4c76（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图。与 1920@125 day 逐项相同（夜色）。仍在：浮窗不压右栏；首行完整；首屏末行 5 个定位按钮完整，按钮下边框可见；仍在：标题为纯文字“教程”，无圆角标题条与“−”折叠按钮（minor，既有）。无断行问题。",
+   "batch9_items": [
+    {"item": "B2b 不回退", "verdict": "resolved", "note": "首行完整，不压右栏"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "末行完整"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四条问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1920x1080-150-day-tutorial.png",
+   "sha256_from_list": "46369378c9df119b6a05d9b6244cdd2a3f1866de295c30e7dabc12dcba213eae（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图。仍在：浮窗约 x 228–1355，在导航栏与右栏（≈1495 起）之间，右栏各行首字全部可见；首行“引导：开启”完整；末行 5 个定位按钮完整；视口底至底部按钮约 55px（内边距）。正文单行，无断行问题。未读 before；未见回退。",
+   "batch9_items": [
+    {"item": "B2b 不回退", "verdict": "resolved", "note": "首行完整；1920@150 不压右栏"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "末行完整"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四条问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/matrix-shot/screens/1920x1080-150-night-tutorial.png",
+   "sha256_from_list": "0c43d5f9bd095a81f5912a01f3c6cd2fef0e41a62fc47e8c6c92c9d4adb0e2ac（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图。与 1920@150 day 相同（夜色）。仍在：浮窗右缘≈1355，右栏≈1495 起，不压右栏；首行完整、末行定位按钮完整、无拆词/行首标点。",
+   "batch9_items": [
+    {"item": "B2b 不回退", "verdict": "resolved", "note": "首行完整；不压右栏"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "末行完整"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四条问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  }
+ ]
+}

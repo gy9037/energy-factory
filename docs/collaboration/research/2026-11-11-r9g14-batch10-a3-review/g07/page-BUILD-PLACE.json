@@ -1,0 +1,32 @@
+{
+ "page": "BUILD-PLACE",
+ "design_read": ["pages-r3/BUILD-PLACE/mockup.png（1280/100/day；两行均无同变体设计图，按此图结构对照）"],
+ "candidate_read": [],
+ "page_note": "页面级差异（2 行均在）：地图标题区两行（设计单行 + 地图左下徽标）；工具条多“75%”；右栏多橙色超温警告框（设计无）；设备参数列名“寿命”（设计“剩余寿命”）、数值单位排法不同（1280@125 改为 key/value 行）；状态栏多“C6 · 可建地”、无设计“主题：白天 · 演示布局”段（1280@125 night 无主题段；1920@125 day 有“主题：白天 · 自动跟经营时间”）；左列底注“滚动查看全部建筑”（设计“两行卡片 · 列表可滚动”）；地图为山地/森林版（艺术差异）；放置预览与“风机底座 · 1×1”提示在左侧格位（状态差异）。prev 代号 D1–D7 定义本人未读，按页面级差异核对照记。",
+ "rows": [
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1280-night/screens/BUILD-PLACE-1280x720-125-night.png",
+   "sha256_from_list": "dd0a5ee9eef0b367e4a6883f48a73cb665098918c91d1981f79ab4bd43017d5e（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，对照 mockup.png。仍在：prev 所记 D1、D2、D3、D4、D6、D7 对应的页面级差异；底栏无主题段。仍在：建造卡次行只写“360 · 1×1”，无设计的“· 可建造”；底座说明“绿勾表示可建位置”（设计“✓ 标记可建空位 / 叶轮可超出底座”）。警告框短文案三行“无相邻散热：超温加速寿命损失 / 超温耗尽寿命将发生热损坏。 / 查看风险详情”，首行为硬换行，不按行尾空白计。仍在（既有、不在本批“建造列表末卡”）：左列“升压站”卡下方、列表下沿处露出下一张卡（输电塔）的上边框细条（约 y592–598），即建造列表的“只露卡上边框”，B1 未覆盖建造列表，未改善。右栏供电路径卡完整。已读 before：与 before 目视无可辨差异（含上述细条）。",
+   "batch10_items": {"B1": "not-applicable（右栏供电路径卡完整；建造列表末卡只露上边框细条属任务表“不在本批”，照实记：未改善、未回退）", "whole_lines": "resolved（右栏无半行）", "A1": "not-applicable", "C1": "not-applicable", "D2": "not-applicable"},
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1920-day/screens/BUILD-PLACE-1920x1080-125-day.png",
+   "sha256_from_list": "6cbfc3ded9ef2d9aa1d11d5a612700b953a7f7619cc9481ada63cc523cb66a67（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，按 mockup.png 结构对照。仍在：页面级差异全部（两行地图头、75%、橙色超温警告框、“寿命”列名、“未解锁 · 14”分组与“需 T3-00/需 T4-00”、底注、“C6 · 可建地”、地貌、放置预览位置）。仍在：警告框“……热量超过 / 100 后，……寿命耗尽会发生热 / 损坏，热修更贵，修后暂停。”，首行行尾空白 <2 字，“热 / 损坏”汉字间断行按 §12 不计。仍在（既有、不在本批）：左列末卡“太阳能电站”次行“3,600 · 3×2 · 需 T4-00”下缘被列表视口截去少许。仍在：警告框下半空白（3 行文字、框高约 4.5 行）。观察：地图视口上下各有一条深色空带（约 y133–150、y1013–1030），与 STATE-OFFLINE 1920@125 prev 记的 C2-R9g14B7-G08-04 同类（推断既有）。未读 before；所见与 prev 描述一致。",
+   "batch10_items": {"B1": "not-applicable（右栏卡完整；建造列表末卡属不在本批，与 prev 描述相同）", "whole_lines": "resolved（右栏无半行）", "A1": "not-applicable", "C1": "not-applicable", "D2": "not-applicable"},
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

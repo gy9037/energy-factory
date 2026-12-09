@@ -1,0 +1,33 @@
+{
+  "page": "ZH-G1-R3",
+  "design": "无设计图（todo.json design_dir 为 null），未查找设计图",
+  "before_read_note": "读了 1 张 before_path：suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R3-1280x720-100-day.png",
+  "rows": [
+    {
+      "window": "1280x720",
+      "scale": 100,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R3-1280x720-100-day.png",
+      "sha256_from_list": "63461d1048e3c6ee1a5b01deff4326ec93f3b15dce8c6e5acfe03c665a1f8359（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，无法按 A3 第 1 节确认与效果图一致，故不判 PASS。目视与 before 无可辨差异（hash 不同的原因本人未能目视定位，推断为地图动画小块渲染差异）。仍在：无设计图。仍在：右栏警示框三行“没有相邻散热设施：运行时热量只升不降。热量超/过 100 后，每秒额外损失 10 秒寿命；寿命耗尽会/发生热损坏，热修更贵，修后暂停。”——“超/过”“会/发”为汉字间断行（§12 不计）；“100 后”“10 秒”完整；无行首禁则标点；非段末行无 ≥2 字宽行尾空白。仍在：警示框内文字下约 40 px 空白（既有，minor）。供电路径两排 6 个节点完整，右栏首屏无半行；底部按钮“移动 / 暂停发电 / 升级”完整。未见裁切、遮挡、溢出或内部值。",
+      "batch9_items": [
+        {
+          "item": "整行规则不回退（墨迹带）",
+          "verdict": "resolved",
+          "note": "右栏滚动区首屏末行为供电路径第二排节点（接入/配电/降压 ✓正常），整行完整，无只露上/下半的文字行；与 before 相同，未见第八批隐藏行重新出现，也未见新半行"
+        },
+        {
+          "item": "断行 §12.2 四条；其他连带变化",
+          "verdict": "resolved",
+          "note": "四条均无问题；与 before 目视无可辨差异，无文字消失、截断、布局跳动"
+        },
+        { "item": "X1–X6、R1、R2、B2b", "verdict": "not-applicable", "note": "本页不含扩建弹窗、FLOW-CANCEL-REPAIR、教程浮窗" }
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    }
+  ]
+}

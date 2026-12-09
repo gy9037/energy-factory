@@ -1,0 +1,24 @@
+{
+ "group": "g06",
+ "pages": ["T-06", "T-08", "A-03", "A-08"],
+ "note": "T-06 由前序会话完成（page-T-06.json）；T-08、A-03、A-08 由 cont3 会话完成（见 acceptance-cont3.json）。本文件不代批准，不签门槛，不宣称视觉通过。",
+ "items": [
+  {"id": "A1", "verdict": "not-in-group", "paths": [], "reason": "本组 20 张图中没有差额表画面。"},
+  {"id": "B1", "verdict": "not-in-group", "paths": ["T-08-1920x1080-150-day.png", "A-03-1280x720-100-night.png", "A-08-1920x1080-125-night.png"], "reason": "本组图里没有被滚动裁切的卡片：T-06 是锁屏卡，没有滚动区；T-08、A-03、A-08 右栏各卡（含供电路径两排与竖箭头）都是整卡可见，没有只露上边框、也没有假下边框，所以无法据本组判定 B1 是否修好。T-08 1920@150 右栏供电路径卡整卡可见，但这不是 FLOW-CANCEL-REPAIR 场景。"},
+  {"id": "C1", "verdict": "not-in-group", "paths": ["T-06-1280x720-125-day.png", "T-06-1280x720-150-day.png", "T-06-1280x720-125-night.png", "T-06-1280x720-150-night.png"], "reason": "T-06 的 1280@125/150 四张是锁屏卡，没有教程浮窗；T-08、A-03、A-08 本组没有 1280@125/150 的行。"},
+  {"id": "D2", "verdict": "not-in-group", "paths": [], "reason": "本组没有 H02 帮助画面。"},
+  {"id": "whole-line", "verdict": "not-in-group", "paths": [], "reason": "本组图里没有可滚动的文本区，所以无从检查。目视 20 张均未见只露上半或下半的文字行，没有看到回退。"}
+ ],
+ "prev_known": [
+  {"page": "T-06", "variants": "12 行全部", "issue": "R1–R7（背景为锁屏卡而非主界面、正文第 3 行文案与多出备份目录行、“返回”焦点描边、状态栏/底栏消息条、分隔线内缩等）", "verdict": "not-resolved"},
+  {"page": "T-06", "variants": "1920@100 day/night", "issue": "弹窗字号层级小于设计", "verdict": "not-resolved"},
+  {"page": "T-06", "variants": "1280@125/150", "issue": "状态栏无主题标签，提示框贴左缘，提示文字贴框下边", "verdict": "not-resolved"},
+  {"page": "T-08", "variants": "1280@100 day/night", "issue": "K1–K7：标题“存档占用 · 接管确认”≠“残留锁 · 接管确认”；多出只读横幅与接管按钮；分隔线内缩；“保持只读”焦点描边；收入卡写法；顶栏“只读”与底栏只读消息条；状态栏“自动跟经营时间/启动参数”≠“演示布局”", "verdict": "not-resolved"},
+  {"page": "T-08", "variants": "1920@100 night", "issue": "K1–K6 及弹窗字号层级偏小（上一轮记为推断）", "verdict": "not-resolved", "remark": "本会话对照 mockup-1920-100-day.png 核对：确实小于设计"},
+  {"page": "T-08", "variants": "1920@100 day、1920@150 day", "issue": "prev_review 无具体结论（batch7_review 为 null）", "verdict": "not-counted"},
+  {"page": "A-03", "variants": "1280@100 night", "issue": "多出“设备详情…”链接；剩余寿命 590≠600 秒；数值和单位字号相同；按钮文案“暂停发电/升级”；状态栏主题文案；工具条 75%；顶栏“已保存”带图标", "verdict": "not-resolved", "remark": "已读 before：目视与 before 无可辨差异"},
+  {"page": "A-08", "variants": "1280@100 night", "issue": "M1–M5；与 STATE-STALE-LOCK 共用画面", "verdict": "not-resolved"},
+  {"page": "A-08", "variants": "1920@125 night", "issue": "prev_review 无具体结论（batch7_review 为 null）", "verdict": "not-counted", "remark": "本会话对照同变体设计图记录了横幅文案和颜色、收入卡、状态栏、工具条等差异，属同类既有差异，不另作新差异"}
+ ],
+ "new_issues": []
+}

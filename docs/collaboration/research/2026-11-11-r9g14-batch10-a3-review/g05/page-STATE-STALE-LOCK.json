@@ -1,0 +1,125 @@
+{
+  "page": "STATE-STALE-LOCK",
+  "design_files_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-STALE-LOCK/mockup.png（1280/100/day）"
+  ],
+  "design_note": "本页 5 行均为 1280；仅 100/day 有同变体设计图（mockup.png），其余行注明无同变体设计图、对照 mockup.png",
+  "candidate_files_read": [],
+  "before_read": [],
+  "common_diffs_vs_design": "S1 横幅：设计标题“存档仍被占用”、正文“上次异常退出可能留下锁；确认其他窗口已关闭后再接管。”、“接管…”按钮紧跟正文右侧；实际标题“另一窗口可能正在使用这份存档”、正文“当前仅可查看地图和帮助，不能建造或保存。若是上次异常退出留下的锁，确认其他窗口已关闭后可接管。”，按钮“接管此存档…”在横幅最右、字号偏大（实际文案与 STATE-READONLY 完全相同，陈旧锁与只读两态在画面上不可区分）；S2 收入卡：设计“售电收入 待结算 / 首次经营结算后更新”，实际三行“当前收入 — /秒 · 累计收入·近60秒 0.00 · 等待首次结算·尚无收入记录”；S3 状态栏：设计“主题：白天 · 演示布局 · 鼠标悬停查看 · M 移动 · R 旋转 · Esc 返回”，实际中部为大号带框“另一个窗口可能正在使用此存档（写锁已存在），本次只读”，字号明显大于状态栏其他文字；主题段写法不同或缺失；S4 “布局…”为可用样式（设计禁用灰），场地标题右侧多“75%”；S5 地图为产品 v3 地貌（允许的艺术差异，不单独计）。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1280-day/screens/STATE-STALE-LOCK-1280x720-100-day.png",
+      "sha256_from_list": "2ef1c1cb499a27548810bf9b8460fdfc858fe886a7dd4ca029aeb1f0716c5cf7（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "对照 mockup.png（同变体 1280/100/day）",
+        "prev_review 为 batch7-or-earlier 且 batch7_review 为 null，无旧结论可逐条核对",
+        "S1–S5 全部可见（见 common_diffs_vs_design）；状态栏主题段为“主题：白天 · 自动跟经营时间”（设计“演示布局”）",
+        "目视与同组 STATE-READONLY 1280@100 day 完全同构（hash 不同）",
+        "“已购 8×8 · 64 格 · 外围为永久地貌”浮签在地图左下，与设计位置一致",
+        "目视未见文字消失、截断或布局跳动（未读 before）"
+      ],
+      "batch10_items": {
+        "B1": "not-applicable（供电路径卡两排六节点及箭头完整、经营概况卡完整，无被裁卡）",
+        "整行规则": "resolved（未见半行）",
+        "A1": "not-applicable", "C1": "not-applicable", "D2": "not-applicable"
+      },
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1280-day/screens/STATE-STALE-LOCK-1280x720-150-day.png",
+      "sha256_from_list": "c904a3c87e0b455125c06e4d7a891ef4204367782f818af0e7f4a08a0fedcdd4（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，对照 mockup.png",
+        "prev_review 为 batch7-or-earlier 且 batch7_review 为 null，无旧结论可逐条核对",
+        "S1–S5 可见；状态栏无“主题”段",
+        "“已购 8×8 · 64 格 · 外围为永久地貌”在地图标题下方（设计为地图左下浮签）",
+        "按 §12 不计：横幅正文“…确认其他窗口已 / 关闭后可接管。”为汉字间断行，末行为段末行",
+        "收入卡第二行（累计收入）与第三行（等待首次结算）之间约一行空隙（与 STATE-HALT 同类，未读 before）",
+        "供电路径卡两排完整；节点间箭头很小（▸ ▾ ◂），可辨认",
+        "目视未见文字消失、截断或布局跳动（未读 before）"
+      ],
+      "batch10_items": {
+        "B1": "not-applicable（供电路径卡、经营概况卡完整）",
+        "整行规则": "resolved（未见半行）",
+        "A1": "not-applicable", "C1": "not-applicable", "D2": "not-applicable"
+      },
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1280-night/screens/STATE-STALE-LOCK-1280x720-100-night.png",
+      "sha256_from_list": "f3420fd52e57c3ddaf4d9987574dd00d504f64436ea2cad222715237b76e2769（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，对照 mockup.png（日间）",
+        "仍在：S1–S5（与 1280/100/day 同构，夜间地貌）；状态栏主题段为“主题：夜晚 · 启动参数”",
+        "仍在：“已购…”浮签在地图左下，与设计位置一致",
+        "目视未见文字消失、截断或布局跳动（未读 before）"
+      ],
+      "batch10_items": {
+        "B1": "not-applicable（供电路径卡、经营概况卡完整）",
+        "整行规则": "resolved（未见半行）",
+        "A1": "not-applicable", "C1": "not-applicable", "D2": "not-applicable"
+      },
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1280-night/screens/STATE-STALE-LOCK-1280x720-125-night.png",
+      "sha256_from_list": "03c12a1031d257d5dfcc604325f52e95a87f84ca684aa88db2e77c41bfaf0fe1（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，对照 mockup.png",
+        "仍在：S1–S5（common_diffs_vs_design）",
+        "仍在：“已购 8×8 · 64 格 · 外围为永久地貌”在地图标题下（设计为地图左下浮签）；状态栏无“主题：…”段",
+        "横幅正文单行；收入卡第二、三行间约一行空隙",
+        "目视未见文字消失、截断或布局跳动（未读 before）"
+      ],
+      "batch10_items": {
+        "B1": "not-applicable（供电路径卡两排完整、经营概况卡完整）",
+        "整行规则": "resolved（未见半行）",
+        "A1": "not-applicable", "C1": "not-applicable", "D2": "not-applicable"
+      },
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1280-night/screens/STATE-STALE-LOCK-1280x720-150-night.png",
+      "sha256_from_list": "c378e55d2d0d79f5df48f3724d57e815fd27644badc4f072d7b4ba3f1834e30c（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，对照 mockup.png",
+        "仍在：S1–S5（prev 记 S1–S6，本人按 common_diffs_vs_design 归为 S1–S5）；状态栏无“主题”段",
+        "仍在（按 §12 不计）：横幅正文“…确认其他窗口已 / 关闭后可接管。”为汉字间断行；首行紧贴按钮，无行尾空白",
+        "与 1280/150/day 同构（夜间地貌）",
+        "目视未见文字消失、截断或布局跳动（未读 before）"
+      ],
+      "batch10_items": {
+        "B1": "not-applicable（供电路径卡、经营概况卡完整）",
+        "整行规则": "resolved（未见半行）",
+        "A1": "not-applicable", "C1": "not-applicable", "D2": "not-applicable"
+      },
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "page": "ZH-G1-R1",
+  "design": "无设计图（design_dir 为 null）",
+  "rows": [
+    {
+      "window": "1280x720",
+      "scale": 100,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R1-1280x720-100-day.png",
+      "sha256_from_list": "f655ad243f9b6c430a3efb57177c1e77695e235a566b3f67491cf30b103ff764（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，无法判 PASS。右栏“风力发电机”详情：底座占地、设备参数（额定出力 24 电量/秒、热量 0 热量、剩余寿命 600 秒）、警示框、供电路径 6 节点均完整。警示框文字与第八批复验记录一致：“…热量超 / 过 100 后，每秒额外损失 10 秒寿命；寿命耗尽会 / 发生热损坏，热修更贵，修后暂停。”，汉字间断行按 §12 不计。仍在：警示框文字下方约 2 行高空白（C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE）。右栏滚动区首屏末行（供电路径卡、底部按钮行）无半行。新手教程入门条、底栏完整。本行 before 未读，hash 变化来源未本人确认（推断：地图动画帧，同页 150 night 对照 before 仅地图选中风机精灵有差异）。",
+      "batch9_items": [
+        {"item": "整行规则不回退（墨迹带）", "verdict": "resolved", "note": "右栏滚动区未见只露上半/下半的文字行。"},
+        {"item": "断行 §12.2 四条 / 其他连带变化", "verdict": "resolved", "note": "无四条断行问题；未见文字消失、截断或布局跳动。"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720",
+      "scale": 150,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R1-1280x720-150-night.png",
+      "sha256_from_list": "fb3654b7d36aca322f2f6717dbb6fdd1f9c3108a27b6aae63589cb9099251475（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，无法判 PASS。已读 before（第八批同位置）对照：目视唯一可辨差异为地图上选中的风机底座处风机精灵（动画帧/姿态），其余（右栏、警示框、供电路径、入门条、底栏、顶栏）目视与 before 无可辨差异。警示框三行“无相邻散热：超温加速寿命损失 / 超温耗尽寿命将发生热损坏。/ 查看风险详情”，末行“查看风险详情”距框下沿很近（约 2–3 px），before 相同，属既有，非本批引起。右栏滚动区首屏末行（供电路径第二排节点、底部按钮）完整，无半行。仍在（第七批或更早结论）：无设计图；未见新问题。",
+      "batch9_items": [
+        {"item": "整行规则不回退（墨迹带）", "verdict": "resolved", "note": "右栏无半行；与 before 一致，未出现行被隐藏或重新出现。"},
+        {"item": "断行 §12.2 四条 / 其他连带变化", "verdict": "resolved", "note": "无四条断行问题；目视仅地图动画帧差异。"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    }
+  ]
+}

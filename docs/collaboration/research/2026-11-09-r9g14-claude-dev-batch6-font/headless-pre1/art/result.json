@@ -1,0 +1,2029 @@
+{
+  "checks": 337,
+  "elapsed_ms": 9894,
+  "failures": 2,
+  "results": [
+    {
+      "case": "ART-00",
+      "detail": "",
+      "name": "absolute scratch",
+      "ok": true
+    },
+    {
+      "case": "ART-00",
+      "detail": "",
+      "name": "bounded job",
+      "ok": true
+    },
+    {
+      "case": "ART-table",
+      "detail": "",
+      "name": "MAP = the 40 C1/S1/C3/G2/G3 x 4 rotations x day/night rows",
+      "ok": true
+    },
+    {
+      "case": "ART-table",
+      "detail": "",
+      "name": "every row = same-rotation v004 GEOM, h + 18, same placement / status anchors",
+      "ok": true
+    },
+    {
+      "case": "ART-table",
+      "detail": "",
+      "name": "every row: expected file, loads at 2x canvas",
+      "ok": true
+    },
+    {
+      "case": "ART-table",
+      "detail": "",
+      "name": "no ns0 prefix in any v005 building SVG",
+      "ok": true
+    },
+    {
+      "case": "ART-table",
+      "detail": "",
+      "name": "other kinds have no v005 row (art_v004)",
+      "ok": true
+    },
+    {
+      "case": "ART-menu",
+      "detail": "",
+      "name": "10 old A menu SVGs stay registered (reference only)",
+      "ok": true
+    },
+    {
+      "case": "ART-menu",
+      "detail": "",
+      "name": "old A menus are 100x100",
+      "ok": true
+    },
+    {
+      "case": "ART-menu",
+      "detail": "",
+      "name": "nothing under src/ reads the old A menu",
+      "ok": true
+    },
+    {
+      "case": "ART-menu",
+      "detail": "",
+      "name": "only the generated menu_art.gd names the B asset directory",
+      "ok": true
+    },
+    {
+      "case": "ART-menu",
+      "detail": "",
+      "name": "build_menu.gd preloads MenuArt and names no old A path",
+      "ok": true
+    },
+    {
+      "case": "ART-menu",
+      "detail": "",
+      "name": "MenuArt.MAP = 22 kinds x day/night (44 entries)",
+      "ok": true
+    },
+    {
+      "case": "ART-menu",
+      "detail": "",
+      "name": "every B row: expected file, 32x32 viewBox, 2x texture",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "art-menu-ui-day: menu width = its measured required width",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "art-menu-ui-day: build column width = LayoutSpec",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "got [[\"G4\", \"res://assets/formal/art-v005/menu-b/G4-menu-B-32-day.svg\", \"燃煤发电厂\", \"1,400 · 2×2 · 3格 · 可建造\", \"1,400 · 2×2 · 3格 · 可建造\", \"G4 燃煤发电厂：1,400 金币，占 3 格（L3）。“可建造”只表示科技与金币满足，落点以地图上的 ✓ 为准\", 0, (24.0, 24.0), false], [\"C3\", \"res://assets/formal/art-v005/menu-b/C3-menu-B-32-day.svg\", \"冷却塔\", \"1,600 · 3×2 · 4格 · 可建造\", \"1,600 · 3×2 · 4格 · 可建造\", \"C3 冷却塔：1,600 金币，占 4 格（T4）。“可建造”只表示科技与金币满足，落点以地图上的 ✓ 为准\", 0, (24.0, 24.0), false], [\"R2\", \"res://assets/formal/art-v005/menu-b/R2-menu-B-32-day.svg\", \"研究中心\", \"1,800 · 2×2 · 3格 · 可建造\", \"1,800 · 2×2 · 3格 · 可建造\", \"R2 研究中心：1,800 金币，占 3 格（L3）。“可建造”只表示科技与金币满足，落点以地图上的 ✓ 为准\", 0, (24.0, 24.0), false]] want []",
+      "name": "art-menu-ui-day: 22 kinds: R3 card (theme icon 24*s, name, price · box · state, tooltip, FOCUS_NONE, fits)",
+      "ok": false
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "art-menu-ui-day: host theme switch updates all 22 card icons",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "art-menu-ui-day: set_ui_scale(1.25) scales every card icon (24*s)",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "art-menu-ui-day: menu width follows set_ui_scale (measured)",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-day",
+      "detail": "",
+      "name": "art-menu-ui-day: build column width = LayoutSpec at 125%",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "art-menu-ui-night: menu width = its measured required width",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "art-menu-ui-night: build column width = LayoutSpec",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "got [[\"G4\", \"res://assets/formal/art-v005/menu-b/G4-menu-B-32-night.svg\", \"燃煤发电厂\", \"1,400 · 2×2 · 3格 · 可建造\", \"1,400 · 2×2 · 3格 · 可建造\", \"G4 燃煤发电厂：1,400 金币，占 3 格（L3）。“可建造”只表示科技与金币满足，落点以地图上的 ✓ 为准\", 0, (24.0, 24.0), false], [\"C3\", \"res://assets/formal/art-v005/menu-b/C3-menu-B-32-night.svg\", \"冷却塔\", \"1,600 · 3×2 · 4格 · 可建造\", \"1,600 · 3×2 · 4格 · 可建造\", \"C3 冷却塔：1,600 金币，占 4 格（T4）。“可建造”只表示科技与金币满足，落点以地图上的 ✓ 为准\", 0, (24.0, 24.0), false], [\"R2\", \"res://assets/formal/art-v005/menu-b/R2-menu-B-32-night.svg\", \"研究中心\", \"1,800 · 2×2 · 3格 · 可建造\", \"1,800 · 2×2 · 3格 · 可建造\", \"R2 研究中心：1,800 金币，占 3 格（L3）。“可建造”只表示科技与金币满足，落点以地图上的 ✓ 为准\", 0, (24.0, 24.0), false]] want []",
+      "name": "art-menu-ui-night: 22 kinds: R3 card (theme icon 24*s, name, price · box · state, tooltip, FOCUS_NONE, fits)",
+      "ok": false
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "art-menu-ui-night: host theme switch updates all 22 card icons",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "art-menu-ui-night: set_ui_scale(1.25) scales every card icon (24*s)",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "art-menu-ui-night: menu width follows set_ui_scale (measured)",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-ui-night",
+      "detail": "",
+      "name": "art-menu-ui-night: build column width = LayoutSpec at 125%",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "art-menu-selected-125-day: menu width = measured required width",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "art-menu-selected-125-day: build column width = LayoutSpec",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "art-menu-selected-125-day: map view stays at least 400 px wide",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-day",
+      "detail": "",
+      "name": "art-menu-selected-125-day: every selected kind: gold card, only one selected, card still exact and fitting",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "art-menu-selected-125-night: menu width = measured required width",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "art-menu-selected-125-night: build column width = LayoutSpec",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "art-menu-selected-125-night: map view stays at least 400 px wide",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-125-night",
+      "detail": "",
+      "name": "art-menu-selected-125-night: every selected kind: gold card, only one selected, card still exact and fitting",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "art-menu-selected-150-day: menu width = measured required width",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "art-menu-selected-150-day: build column width = LayoutSpec",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "art-menu-selected-150-day: map view stays at least 400 px wide",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-day",
+      "detail": "",
+      "name": "art-menu-selected-150-day: every selected kind: gold card, only one selected, card still exact and fitting",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "art-menu-selected-150-night: menu width = measured required width",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "art-menu-selected-150-night: build column width = LayoutSpec",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "art-menu-selected-150-night: map view stays at least 400 px wide",
+      "ok": true
+    },
+    {
+      "case": "ART-art-menu-selected-150-night",
+      "detail": "",
+      "name": "art-menu-selected-150-night: every selected kind: gold card, only one selected, card still exact and fitting",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "art-view-0-day: theme fixed",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "art-view-0-day: G1 draws G1-lower-v1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "art-view-0-day: every v005 kind/rotation draws its MAP texture (none falls back to v004)",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-day",
+      "detail": "",
+      "name": "art-view-0-day: geometry / sprite top-left / width / h+18 / badge centre / outline rect / outline family / hit = footprint",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "art-view-0-night: theme fixed",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "art-view-0-night: G1 draws G1-lower-v1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "art-view-0-night: every v005 kind/rotation draws its MAP texture (none falls back to v004)",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-0-night",
+      "detail": "",
+      "name": "art-view-0-night: geometry / sprite top-left / width / h+18 / badge centre / outline rect / outline family / hit = footprint",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 2",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 3",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 2",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 3",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 2",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 3",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 2",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 3",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 2",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 3",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "art-view-2-day: theme fixed",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "art-view-2-day: G1 draws G1-lower-v1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "art-view-2-day: every v005 kind/rotation draws its MAP texture (none falls back to v004)",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-day",
+      "detail": "",
+      "name": "art-view-2-day: geometry / sprite top-left / width / h+18 / badge centre / outline rect / outline family / hit = footprint",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 2",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 3",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 2",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 3",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 2",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 3",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 2",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 3",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 2",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 3",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "art-view-2-night: theme fixed",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "art-view-2-night: G1 draws G1-lower-v1",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "art-view-2-night: every v005 kind/rotation draws its MAP texture (none falls back to v004)",
+      "ok": true
+    },
+    {
+      "case": "ART-art-view-2-night",
+      "detail": "",
+      "name": "art-view-2-night: geometry / sprite top-left / width / h+18 / badge centre / outline rect / outline family / hit = footprint",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "WHOLE_NIGHT = F01/F02 v2",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "WHOLE day composites unchanged",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "F01/F02 v2 night SHA",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "F01 no longer carries the superseded A2 composite",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "F01 night composite = day composite size (1600x900)",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "F02 night composite = day composite size (2000x1200)",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "--theme=night boots on the F01 terrain (v3) night base (no whole composite)",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "F02 has no whole composite either (terrain layers)",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "set_art_theme(day): the F01 terrain (v3) day layers",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "theme switch redraws the view",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "same terrain canvas rect in both themes (cell (0,0) at the canvas origin)",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "set_art_theme(night): the F01 night layers again",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "F03-F06 (no whole day composite) stay null at night",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "F03 has no whole night fallback",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "F02 by day: no whole composite (terrain v2)",
+      "ok": true
+    },
+    {
+      "case": "ART-night",
+      "detail": "",
+      "name": "host theme still fixed (the view follows the host)",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "six region thumbnails",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "day: all six thumbnails use the terrain (v3) day thumbnail",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "night: all six thumbnails switch to the terrain (v3) night thumbnail",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "theme change reloads the same thumbnail nodes (no page rebuild)",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "thumbnail theme change writes nothing",
+      "ok": true
+    },
+    {
+      "case": "ART-thumb",
+      "detail": "",
+      "name": "open syncs the thumbnails from host.view.art_theme",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "day: overheated fixture devices (G3 / G2 / G1)",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "day: every overheated device has the overheat badge (v005 and v004 neighbours)",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-day",
+      "detail": "",
+      "name": "day: overheat badge art of this theme exists",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "night: overheated fixture devices (G3 / G2 / G1)",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "night: every overheated device has the overheat badge (v005 and v004 neighbours)",
+      "ok": true
+    },
+    {
+      "case": "ART-b04-night",
+      "detail": "",
+      "name": "night: overheat badge art of this theme exists",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "plate world: two extra G1 inside the layout",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "plate world: one device for each other mode",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "legal plate world",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day: badge stays 22 px (art_b04.gd)",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day: map badge px overheat 28, other modes 22",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day: map zoom 100 %",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day @100: overheat 28 px / plate 32 px, other modes 22 px / no plate, plates inside, no overlap",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day: all five main badge modes on the map",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day: map zoom 75 %",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day @75: overheat 28 px / plate 32 px, other modes 22 px / no plate, plates inside, no overlap",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day: map zoom 125 %",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day @125: overheat 28 px / plate 32 px, other modes 22 px / no plate, plates inside, no overlap",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day: map zoom 150 %",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day @150: overheat 28 px / plate 32 px, other modes 22 px / no plate, plates inside, no overlap",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day: overheat badges panned to the map corners",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day: at the map corners every overheat plate stays inside the map (and no overlap)",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day: world (seq) unchanged by the plate redraws",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day: occupancy unchanged",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-day",
+      "detail": "",
+      "name": "day: hit cell of every field cell centre unchanged",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "plate world: two extra G1 inside the layout",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "plate world: one device for each other mode",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "legal plate world",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night: badge stays 22 px (art_b04.gd)",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night: map badge px overheat 28, other modes 22",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night: map zoom 100 %",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night @100: overheat 28 px / plate 32 px, other modes 22 px / no plate, plates inside, no overlap",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night: all five main badge modes on the map",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night: map zoom 75 %",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night @75: overheat 28 px / plate 32 px, other modes 22 px / no plate, plates inside, no overlap",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night: map zoom 125 %",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night @125: overheat 28 px / plate 32 px, other modes 22 px / no plate, plates inside, no overlap",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night: map zoom 150 %",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night @150: overheat 28 px / plate 32 px, other modes 22 px / no plate, plates inside, no overlap",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night: overheat badges panned to the map corners",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night: at the map corners every overheat plate stays inside the map (and no overlap)",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night: world (seq) unchanged by the plate redraws",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night: occupancy unchanged",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "night: hit cell of every field cell centre unchanged",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 2, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"G3\", 5, 2, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 7, 2, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"C3\", 2, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 4, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"G2\", 6, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 8, 5, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"C1\", 9, 5, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 8, 6, 0] rot 0",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"S1\", 9, 6, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "fixture build [\"G1\", 7, 4, 1] rot 1",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "legal art world",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "plate world: two extra G1 inside the layout",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "plate world: one device for each other mode",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "legal plate world",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-night",
+      "detail": "",
+      "name": "plate chip world: an overheated G1 paused",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-chip",
+      "detail": "",
+      "name": "plate chip: an overheat group with a +N / N座 chip",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-chip",
+      "detail": "",
+      "name": "plate chip: the chip starts 1 px right of the plate, off it, inside the group rect",
+      "ok": true
+    },
+    {
+      "case": "ART-plate-chip",
+      "detail": "",
+      "name": "plate chip: groups still pass the plate / overlap checks",
+      "ok": true
+    }
+  ]
+}

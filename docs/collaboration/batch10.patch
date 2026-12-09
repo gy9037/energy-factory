@@ -1,0 +1,518 @@
+diff --git a/src/formal/formal_main.gd b/src/formal/formal_main.gd
+index 15108a546..62cbffb55 100644
+--- a/src/formal/formal_main.gd
++++ b/src/formal/formal_main.gd
+@@ -1609,6 +1609,7 @@ func _build_ui() -> void:
+ 	# R9g14b9 cont1 (R2): the whole map column (tool row + map + the docked first-run entry strip), not map_area — map_area
+ 	# shrinks to 456 px at first run (1280@100) when the entry strip is docked under it, which made the box "not fit".
+ 	tutorial_panel.place_area = map_stack
++	tutorial_panel.avoid_bottom = get_node("Root/StatusBar")  # R9g14b10 (C1): 1280@125/150 free area ends 8 above it
+ 	tutorial_panel.action_requested.connect(_tutorial_action)
+ 	tutorial_panel.help_requested.connect(func(hid): open_help(hid))
+ 	tutorial_panel.locate_requested.connect(_tutorial_locate)
+diff --git a/src/formal/ui/help_panel.gd b/src/formal/ui/help_panel.gd
+index 88e49d8df..26d711214 100644
+--- a/src/formal/ui/help_panel.gd
++++ b/src/formal/ui/help_panel.gd
+@@ -47,6 +47,8 @@ const SOURCE := {"H01": "v0.2.1 §6 H01；FT-01 §3.1、§3.3、§9.1", "H02": "
+ ## 钱不够就, H04 不会让你少赚, H05 需要两次, H10 列出, H13 R 旋转: no line-start mark, no ≥ 2 em tail). The others stay
+ ## (each still gives a 2.0–4.95 em line end with the design wording; see the batch-8 report): H02 和 AA–AJ, H04 已开始
+ ## 产点 / 有 1 研究点, H05 需单独付费 / ，向上取整, H09 金币, H10 按…重新计算, H12 经营时间, H14 明确的 / 导览已阅.
++## R9g14b10 (D2, batch-12 d / decision §16-4): H02 列是 A–Z 和 AA–AJ -> 列依次是 A–Z、AA–AJ (keeps the order; Godot
++## probe at the five W3 widths: no ≥ 2 em tail, no line-start mark, no one-character last line). The other 13 stay.
+ ## R9g14b7 (A1 / A2 / A5): RP -> 研究点 (H04, H11); H11 third paragraph and H12 as the design; H03 100 热量.
+ ## (C2-R9g14B4-H02-150-ORPHAN-HANG / -GOUMAI-SPLIT) \u2060 keeps 行从 1 起 / 购买 (H02) and 按钮 (H03) on one line.
+ ## R9g14b6: with Source Han Sans, H09 paragraph 2 ended on a lone "断。" at 897 px / 16 px; \u2060 keeps 判断 together.
+@@ -54,7 +56,7 @@ const SOURCE := {"H01": "v0.2.1 §6 H01；FT-01 §3.1、§3.3、§9.1", "H02": "
+ ## no "×" / "→" at a line start, whole ranges); the copy below stays readable, with the earlier hand-placed joins.
+ const BODY_COPY := {
+ 	"H01": "发电设备发出的电要经过四段电网才能卖出：升压（N1）→ 输电（N2）→ 降压（N3）→ 配电（N4），再由客户接入站（U）按当期价格回款。四段各至少有一座才算接通；缺任何一段，发电设备照常发热、磨损，但电全部弃掉，没有收入。\n四段之间不需要相邻或连线，系统自动连接；同类网段的容量相加，升压／输电／降压中最小的一段决定能往下送多少，配电决定客户和科研最多能用多少。储能接在降压之后，科研和客户在配电之后。\n运营页的实时流向会指出缺哪一环、哪一段容量最小，以及是需求少、科研占用还是储能已满。",
+-	"H02": "每种设施有固定形状（单格、竖 2／3／4 格、2×2、3×2、L 形、T 形），每次旋转 90°，不能镜像；L／T 形的缺口格和影子不占地。只能建在已购、未被占用、不是永久禁建（水、岩峡、林）的格子上。\n建造：在左侧菜单单击种类进入建造模式，预览显示占格、朝向、价格和全部缺失条件；左键或 Enter 在合法位置购\u2060买（新建为等\u2060级\u00a00），R 旋转，Esc 或“结束建造”退出。\n同场移动和旋转免费，并保留编号、等\u2060级、热量、寿命和维修状态。格子坐标的列是 A–Z 和 AA–AJ，行\u2060从\u00a01\u00a0起。",
++	"H02": "每种设施有固定形状（单格、竖 2／3／4 格、2×2、3×2、L 形、T 形），每次旋转 90°，不能镜像；L／T 形的缺口格和影子不占地。只能建在已购、未被占用、不是永久禁建（水、岩峡、林）的格子上。\n建造：在左侧菜单单击种类进入建造模式，预览显示占格、朝向、价格和全部缺失条件；左键或 Enter 在合法位置购\u2060买（新建为等\u2060级\u00a00），R 旋转，Esc 或“结束建造”退出。\n同场移动和旋转免费，并保留编号、等\u2060级、热量、寿命和维修状态。格子坐标的列依次是 A–Z、AA–AJ，行\u2060从\u00a01\u00a0起。",
+ 	"H03": "发电设备运行时产生热量，没有自然降温；只有与它边相邻的散热设施能去热，多台散热按需求共享，同一对接触只算一次。热量高于 100 热量为超温：设备继续发电，但每秒另扣 10 寿命秒；暂停发电后残热仍超温也照扣。\n寿命耗尽时若仍超温，就是“热损坏”，否则是“寿命耗尽”。普通维修 5 秒、热修 10 秒，各自付费；维修期间不发电，维修也不降温。热修要手动确认，修完该台暂停发电，请看温度后自己恢复。取消维修不退费。健康设备没有维修按\u2060钮。\n研究 T2-01 后可开启本场自动正常维护：只自动付费修寿命耗尽的设备，不修热损坏、不降温，钱不够就跳过。救助：本轮第一次因寿命耗尽使全部收入为 0、且钱不够最便宜的修理费时，补足差额修好一台；第二次同样情况即本轮破产。新一轮清空资金和设备，保留科技、科研点、成就和图纸。教程不会要求你故意让设备热坏。",
+ 	"H04": "科研设施只在实际用电时产生科研点（研究点）。每场可选“售电优先”或“科研优先”：先满足其中一方，剩下的电再给另一方。只有科研用电挤占了未满足的售电请求时才会少赚；客户需求已满、仍有弃电时，科研不会让你少赚。\n研究在研究页进行：每个节点列出全部前置、所需与现有研究点和缺额；条件满足后一次扣研究点并立即生效，没有倒计时，重复点击不会重复扣。T1-01“单座一级改良”需要 120 研究点。“已开始获得研究点（≥1 研究点）”只表示已开始产点：有 1 研究点时还差 119 研究点，研究按钮不可用。",
+ 	"H05": "等\u2060级科技只给“资格”，不会批量升级：T1-01 允许升到等\u2060级\u00a01，T4-01 允许升到等\u2060级\u00a02。每座设备需单独付费升级，等\u2060级\u00a00→等\u2060级\u00a01→等\u2060级\u00a02 需要两次、每次都付费：升到等\u2060级\u00a01 是基价×0.8，升到等\u2060级\u00a02 是基价×1.6，向上取整。\n新建的设备总是等\u2060级\u00a00，旁边的设备不会跟着升级。升级不重置热量和寿命；寿命耗尽或维修中的发电设备要先修好才能升级。升级费不计入出售退款。\n在设备页选中一台后点“逐座升级…”，确认框显示费用和效果。",
+diff --git a/src/formal/ui/layout_dialog.gd b/src/formal/ui/layout_dialog.gd
+index 5cf6c5d90..f7f51bdff 100644
+--- a/src/formal/ui/layout_dialog.gd
++++ b/src/formal/ui/layout_dialog.gd
+@@ -243,10 +243,10 @@ func _ready() -> void:
+ 	var dv := VBoxContainer.new()
+ 	dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+ 	diff_scroll.add_child(dv)
+-	var dl := Label.new()
+-	dl.text = "差额表（当前预览，实际经营继续；未应用）"
+-	dl.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+-	dv.add_child(dl)
++	# R9g14b10 (A1, batch-12 a / decision §16-1): the list no longer starts with the title sentence
++	# “差额表（当前预览，实际经营继续；未应用）” — it repeated the page subtitle “草稿预览 · 未应用 · 不扣款 · 经营继续”
++	# and the tab title “差额”, and took the whole first screen of the 64 px list at 1280@150. The 详情 dialog keeps
++	# its own title “差额表（当前预览，未应用）”.
+ 	totals = Label.new()
+ 	totals.name = "DiffTotals"
+ 	totals.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+@@ -678,6 +678,12 @@ func _r3_skin(s: float) -> void:
+ 		l.add_theme_font_size_override("font_size", roundi(13 * s))
+ 		l.add_theme_color_override("font_color", R3.C_TEXT)
+ 	R3.muted(bp_used, s, 12)
++	# R9g14b10 (A1): the difference list rows on the LAY line box (R9d4.md:128: 24 / 26 / 28 at 100 / 125 / 150 %);
++	# font size unchanged, the step between lines = line box (line_spacing = box − font height, may be negative).
++	var lay_box := 28 if s >= 1.4 else (26 if s >= 1.2 else 24)
++	for l in [totals, diff]:
++		var fh: float = l.get_theme_font("font").get_height(l.get_theme_font_size("font_size"))
++		l.add_theme_constant_override("line_spacing", lay_box - ceili(fh))
+ 	apply_msg.add_theme_color_override("font_color", R3.C_GOLD)
+ 	for b in [close_btn, retry_btn, remove_btn, load_btn, save_btn, save_as_btn, delete_btn, reason_btn, fc_more]:
+ 		_secondary(b, s)
+diff --git a/src/formal/ui/r3_style.gd b/src/formal/ui/r3_style.gd
+index 98674dc20..b6cbc70de 100644
+--- a/src/formal/ui/r3_style.gd
++++ b/src/formal/ui/r3_style.gd
+@@ -391,6 +391,11 @@ static func _whole_lines_flags(clip: Control, sc: Control) -> void:
+ ## b8: a label's lines are placed by its vertical alignment inside its box (centred chip labels); a small leaf card
+ ## (a PanelContainer with no nested panel and at most two text lines — the 供电路径 node chips) is one unit like a
+ ## button, so a chip row is whole or hidden (FLOW-CANCEL-REPAIR 1920@150 cut the 接入 / 配电 / 降压 chips).
++## R9g14b10 (B1, batch-12 b / decision §16-2): cards. A drawn card (`whole_line_cards`) adds one unit, its head = top
++## border + top padding + the first text line (to that line's ink bottom): the head is whole on screen or the card is not
++## shown at all, so no bare card edge peeks in (FLOW-CANCEL-REPAIR 1280@100 / 125). A node may add its own units with
++## `whole_line_units() -> Array` of global [top, bottom] (SupplyPath: a connector arrow belongs to the row after it, so
++## the second node row's unit starts at the first row's bottom — the ↓ arrow is never shown without that row).
+ static func whole_line_boxes(sc: ScrollContainer) -> Array:
+ 	var out: Array = []
+ 	if sc.get_child_count() == 0 or not sc.get_child(0) is Control:
+@@ -398,10 +403,17 @@ static func whole_line_boxes(sc: ScrollContainer) -> Array:
+ 	var content: Control = sc.get_child(0)
+ 	var y0: float = content.get_global_rect().position.y
+ 	for n in [content] + content.find_children("*", "", true, false):
++		if n is Control and n != content and n.is_visible_in_tree() and n.has_method("whole_line_units"):
++			for u in n.whole_line_units():
++				out.append([u[0] - y0, u[1] - y0])
+ 		if n is PanelContainer and n != content and n.is_visible_in_tree() and _leaf_chip(n):
+ 			var pt: float = n.get_global_rect().position.y - y0
+ 			out.append([pt, pt + n.size.y])
+ 			continue
++		if n is PanelContainer and n != content and n.is_visible_in_tree() and _drawn_card(n):
++			var head := card_head(n)
++			if head.y > head.x:
++				out.append([head.x - y0, head.y - y0])
+ 		if not (n is Label or n is Button) or not n.is_visible_in_tree():
+ 			continue
+ 		var top: float = n.get_global_rect().position.y - y0
+@@ -411,20 +423,62 @@ static func whole_line_boxes(sc: ScrollContainer) -> Array:
+ 		var l: Label = n
+ 		if l.text == "" or l.get_parent() is Button:
+ 			continue
+-		var sb := l.get_theme_stylebox("normal")
+-		var mt: float = sb.get_margin(SIDE_TOP) if sb != null else 0.0
+-		var mb: float = sb.get_margin(SIDE_BOTTOM) if sb != null else 0.0
+-		var lh: float = l.get_line_height()
+-		var step: float = lh + l.get_theme_constant("line_spacing")
+-		var nl: int = l.get_visible_line_count()
+-		var free: float = maxf(0.0, l.size.y - mt - mb - (nl * step - l.get_theme_constant("line_spacing")))
+-		var t0: float = top + mt + (free * 0.5 if l.vertical_alignment == VERTICAL_ALIGNMENT_CENTER else (free if l.vertical_alignment == VERTICAL_ALIGNMENT_BOTTOM else 0.0))
+-		var band := ink_band(l)
+-		for i in nl:
+-			out.append([t0 + i * step + band.x, t0 + i * step + band.y])
++		for b in label_line_boxes(l):
++			out.append([b[0] - y0, b[1] - y0])
+ 	return out
+ 
+ 
++## R9g14b10: the global [top, bottom] ink box of every visible line of a label (b8 line placement, b9 ink band).
++static func label_line_boxes(l: Label) -> Array:
++	var out: Array = []
++	var top: float = l.get_global_rect().position.y
++	var sb := l.get_theme_stylebox("normal")
++	var mt: float = sb.get_margin(SIDE_TOP) if sb != null else 0.0
++	var mb: float = sb.get_margin(SIDE_BOTTOM) if sb != null else 0.0
++	var lh: float = l.get_line_height()
++	var step: float = lh + l.get_theme_constant("line_spacing")
++	var nl: int = l.get_visible_line_count()
++	var free: float = maxf(0.0, l.size.y - mt - mb - (nl * step - l.get_theme_constant("line_spacing")))
++	var t0: float = top + mt + (free * 0.5 if l.vertical_alignment == VERTICAL_ALIGNMENT_CENTER else (free if l.vertical_alignment == VERTICAL_ALIGNMENT_BOTTOM else 0.0))
++	var band := ink_band(l)
++	for i in nl:
++		out.append([t0 + i * step + band.x, t0 + i * step + band.y])
++	return out
++
++
++## R9g14b10 (B1): a PanelContainer that draws a card (a visible background / border), not a leaf chip.
++static func _drawn_card(p: PanelContainer) -> bool:
++	var sb := p.get_theme_stylebox("panel")
++	return sb != null and not sb is StyleBoxEmpty and p.self_modulate.a > 0.0 and not _leaf_chip(p)
++
++
++## R9g14b10 (B1): the drawn cards inside a whole-line area's content (global rects), for the fit and the tests.
++static func whole_line_cards(sc: ScrollContainer) -> Array:
++	var out: Array = []
++	if sc.get_child_count() == 0 or not sc.get_child(0) is Control:
++		return out
++	for n in sc.get_child(0).find_children("*", "PanelContainer", true, false):
++		if n.is_visible_in_tree() and _drawn_card(n):
++			out.append(n)
++	return out
++
++
++## R9g14b10 (B1): a card's head, global [top, bottom]: from the card's top (border + padding) to the ink bottom of its
++## first visible text line; a card without text: the whole card. x == y when nothing is visible.
++static func card_head(p: Control) -> Vector2:
++	var g := p.get_global_rect()
++	for n in p.find_children("*", "", true, false):
++		if not n is Control or not n.is_visible_in_tree():
++			continue
++		if n is Button:
++			return Vector2(g.position.y, minf(g.end.y, n.get_global_rect().end.y))
++		if n is Label and n.text.strip_edges() != "" and not n.get_parent() is Button:
++			var lines := label_line_boxes(n)
++			if not lines.is_empty():
++				return Vector2(g.position.y, minf(g.end.y, lines[0][1]))
++	return Vector2(g.position.y, g.end.y)
++
++
+ ## R9g14b9 (R1, C2-R9g14B8-FCR-1280-150-PROGRESS-HIDDEN; probe batch-9 report §R1): the drawn part of one text line of
+ ## a label, [top, bottom] from the line's top. b8 used the font's whole line box (ascent + descent): FLOW-CANCEL-REPAIR
+ ## 1280@150 维修进度 (21 px, line box 32 = 25 + 7) had its glyph ink 6–29 px into the line and the clip edge 29 px in, so
+@@ -498,6 +552,18 @@ static func whole_lines_fit(sc) -> float:  # untyped: a queued call may carry a
+ 					moved = true
+ 		if cut <= 0.0:
+ 			cut = view
++		# R9g14b10 (B1 rule 4): a card cut by the edge ends at the ink bottom of its last visible unit, open below — no
++		# empty strip of card background (the gap before the hidden unit) and no bottom border (the card's own border is
++		# below the clip edge, never drawn).
++		var cy0: float = content.get_global_rect().position.y
++		for card in whole_line_cards(sc):
++			var cg: Rect2 = card.get_global_rect()
++			if cg.position.y - cy0 < cut - 0.5 and cg.end.y - cy0 > cut + 0.5:
++				var last := cg.position.y - cy0
++				for b in boxes:
++					if b[1] <= cut + 0.5 and b[1] > last:
++						last = b[1]
++				cut = minf(cut, ceilf(last))
+ 	var margin: float = floorf(view - cut)
+ 	# End of the scroll range: the page is (view − margin − pad), so the last position starts at content − page.
+ 	var h: float = view - margin
+diff --git a/src/formal/ui/supply_path.gd b/src/formal/ui/supply_path.gd
+index ce0711021..09060e7f5 100644
+--- a/src/formal/ui/supply_path.gd
++++ b/src/formal/ui/supply_path.gd
+@@ -269,6 +269,16 @@ func _place() -> void:
+ 	grid.queue_redraw()
+ 
+ 
++## R9g14b10 (B1 rule 3, batch-12 b): whole-line units for R3.whole_lines (global [top, bottom]). A connector arrow
++## belongs to the row after it: the → arrows of a row lie inside that row's height (shown / hidden with it); the ↓ arrow
++## 2→3 lies in the gap between the rows, so the second row's unit starts at the first row's bottom.
++func whole_line_units() -> Array:
++	if nodes.size() < 6 or nodes[0].size.y <= 0.0:
++		return []
++	var gy: float = grid.get_global_rect().position.y
++	return [[gy + nodes[0].position.y + nodes[0].size.y, gy + nodes[3].position.y + nodes[3].size.y]]
++
++
+ ## Continuous arrows: 0→1→2 (right), 2↓3, 3→4→5 (left). The arrow out of a broken node is red.
+ func _draw_arrows() -> void:
+ 	if nodes.is_empty() or nodes[0].size.x <= 0:
+diff --git a/src/formal/ui/tutorial_panel.gd b/src/formal/ui/tutorial_panel.gd
+index 71911c1ec..15f35a7f0 100644
+--- a/src/formal/ui/tutorial_panel.gd
++++ b/src/formal/ui/tutorial_panel.gd
+@@ -227,6 +227,22 @@ func _fit() -> void:
+ 	var bw: float = maxf(box.custom_minimum_size.x, box.get_combined_minimum_size().x)
+ 	var left := (size.x - bw) / 2.0
+ 	var inside := hi - lo >= bw and lo >= 0.0 and hi <= size.x
++	# R9g14b10 (C1, batch-12 c / decision §16-3; B12 report.md:156-160): when the box does not fit between the rail and
++	# the right column (1280@125 / 150), it goes into the map column instead of the window centre: free area = rail
++	# right +8 … right column left −8, tool row bottom +8 … status bar top −8; width = min(its width, free width), height
++	# = min(its height, free height); font sizes unchanged, the review scrolls inside (whole-line rule). Non-modal as
++	# before. 1280@100 and 1920 (they fit) keep the batch-9 placement.
++	var free := c1_area()
++	if not inside and free.size.x > 0.0 and free.size.y > 0.0:
++		box.custom_minimum_size = Vector2(minf(box.custom_minimum_size.x, free.size.x), minf(box.custom_minimum_size.y, free.size.y))
++		var y0c: float = get_global_rect().position.y
++		_cc.offset_left = free.position.x - x0
++		_cc.offset_right = free.end.x - x0 - size.x
++		_cc.offset_top = free.position.y - y0c
++		_cc.offset_bottom = free.end.y - y0c - size.y
++		c1_placed = true
++		return
++	c1_placed = false
+ 	if inside and (left < lo - 0.5 or left + bw > hi + 0.5):
+ 		_cc.offset_left = lo
+ 		_cc.offset_right = hi - size.x
+@@ -252,6 +268,23 @@ func _fit() -> void:
+ 			_cc.offset_bottom = band_bot - y0 - size.y
+ 
+ 
++## R9g14b10 (C1): the free area in the map column (global rect), or an empty rect when the host parts are not there.
++const C1_GAP := 8.0
++var avoid_bottom: Control
++var c1_placed := false
++func c1_area() -> Rect2:
++	for c in [avoid_left, avoid_right, avoid_top, avoid_bottom]:
++		if not is_instance_valid(c) or not c.is_visible_in_tree():
++			return Rect2()
++	var x0: float = avoid_left.get_global_rect().end.x + C1_GAP
++	var x1: float = avoid_right.get_global_rect().position.x - C1_GAP
++	var y0: float = avoid_top.get_global_rect().end.y + C1_GAP
++	var y1: float = avoid_bottom.get_global_rect().position.y - C1_GAP
++	if x1 <= x0 or y1 <= y0:
++		return Rect2()
++	return Rect2(x0, y0, x1 - x0, y1 - y0)
++
++
+ func setup(cat_, names_: Dictionary) -> void:
+ 	cat = cat_
+ 	names = names_
+diff --git a/tests/formal/ft10_12slot_runner.gd b/tests/formal/ft10_12slot_runner.gd
+index 708539aad..67e3875cf 100644
+--- a/tests/formal/ft10_12slot_runner.gd
++++ b/tests/formal/ft10_12slot_runner.gd
+@@ -605,7 +605,22 @@ func tour_case(tag: String, win: Vector2i, pct: int, theme_: String, take: bool)
+ 			off.append(fid)
+ 		locate_rows.append({"field": fid, "rect": rect_data(b.get_global_rect()), "in_scroll": on,
+ 			"scroll_clip": rect_data(sc.get_global_rect()), "window": [vp.size.x, vp.size.y], "disabled": b.disabled})
+-	eq(tag + ": all six TUT-08 定位 buttons on-screen at the review bottom and clickable", off, [])
++	# R9g14b10 (C1): at 1280@125 / 150 the box is narrowed into the map column (864 / 856 px wide), the locate buttons
++	# flow onto more rows and not all six fit on the review's last screen; each must still be reachable by scrolling.
++	# Old expectation: all six on-screen at the review bottom (still the expectation where the box is not C1-placed).
++	var unreached: Array = []
++	if p.c1_placed:
++		for fid in off:
++			var b: Button = p.tour_buttons[fid]
++			sc.ensure_control_visible(b)
++			await still_frames(2)
++			if not (on_screen(b, sc) and not b.disabled):
++				unreached.append(fid)
++		sc.scroll_vertical = int(sc.get_v_scroll_bar().max_value)
++		await still_frames(2)
++	ok(tag + ": (record) 定位 buttons off-screen at the review bottom", true, {"off": off, "c1_placed": p.c1_placed})
++	eq(tag + ": all six TUT-08 定位 buttons on-screen at the review bottom (C1-placed box: reachable by scrolling) and clickable",
++		unreached if p.c1_placed else off, [])
+ 	for key in ["text", "review", "resume", "skip"]:
+ 		ok(tag + ": final step reachable " + key, on_screen(p.rows["TUT-08"][key], sc))
+ 	ok(tag + ": EndReview reachable at bottom", on_screen(p.find_child("EndReview", true, false), sc))
+@@ -914,6 +929,44 @@ func b8_cut_lines(sc: ScrollContainer) -> Array:
+ 	return [r, edges, cut]
+ 
+ 
++## R9g14b10 (B1, batch-12 b rules 1, 3, 4; review R04): the cards of a whole-line area against its visible rect (the
++## screenshot's clip rect − overlays, b8). Bad when (1) a card is partly on screen but its head (top border + padding +
++## first text line, R3.card_head) is not whole inside; (3) a node row's unit (whole_line_units: the arrow before the row
++## + the row) is partly on screen; (4) a card cut by the bottom edge shows more than 1 px of card below its last
++## visible unit. Returns [bad, records].
++func b10_card_bad(sc: ScrollContainer) -> Array:
++	var r := b8_visible_rect(sc)
++	var bad: Array = []
++	var recs: Array = []
++	if r.size.y < 1.0:
++		return [bad, recs]
++	var top: float = r.position.y
++	var bot: float = r.end.y
++	var y0: float = sc.get_child(0).get_global_rect().position.y
++	var boxes: Array = B8_R3.whole_line_boxes(sc)
++	for card in B8_R3.whole_line_cards(sc):
++		var g: Rect2 = card.get_global_rect()
++		var head: Vector2 = B8_R3.card_head(card)
++		var on := g.position.y < bot - 0.5 and g.end.y > top + 0.5
++		var rec := {"card": str(card.name), "rect": [g.position.y, g.end.y], "head": [head.x, head.y], "visible": [top, bot], "on": on}
++		if on and g.position.y >= top - 0.5 and head.y > bot + 0.5:
++			bad.append(["head cut", rec])
++		if card.has_method("whole_line_units"):
++			for u in card.whole_line_units():
++				if u[0] < bot - 0.5 and u[1] > bot + 0.5:
++					bad.append(["row / arrow cut", rec, u])
++		if on and g.end.y > bot + 0.5 and g.position.y < bot - 0.5:
++			var last: float = g.position.y
++			for b in boxes:
++				if b[1] + y0 <= bot + 0.5 and b[1] + y0 > last:
++					last = b[1] + y0
++			rec["last_unit_bottom"] = last
++			if bot - last > 1.0:
++				bad.append(["card strip below its last unit", rec])
++		recs.append(rec)
++	return [bad, recs]
++
++
+ ## R9g14b8 B2: true when the edge row of a visible rect is hidden under a panel of another full-window layer (an
+ ## information page, the layout dialog, a modal box: drawn later, sharing only the main window with the area) — the
+ ## area is not on screen there, so the PNG row shows that layer, not the area (recorded, not pixel-checked).
+@@ -970,6 +1023,12 @@ func shot(tag: String) -> Dictionary:
+ 		eq(tag + ": R9g14b8 B2 %s (screenshot): no line cut by the visible edge (rect − overlays)" % sc.get_parent().name, res[2], [])
+ 		for side in row["ink"]:
+ 			ok(tag + ": R9g14b8 B2 %s (screenshot pixels): no glyph ink on the %s clip edge row" % [sc.get_parent().name, side], row["ink"][side] <= B8_EDGE_INK_MAX, row["ink"][side])
++		# R9g14b10 (B1): every card on the area: head whole on screen or the card not on screen; an arrow shown only with
++		# its row; a cut card ends at its last visible unit (no empty card strip, its bottom border below the clip).
++		if sc.scroll_vertical == 0:
++			var cb := b10_card_bad(sc)
++			row["b10_cards"] = cb[1]
++			eq(tag + ": R9g14b10 B1 %s (screenshot): card head whole or card hidden, arrow with its row, cut card open at its last unit" % sc.get_parent().name, cb[0], [])
+ 	rec["b8_whole_lines"] = areas
+ 	# R9g14b9 (R1, C2-R9g14B8-FCR-1280-150-PROGRESS-HIDDEN): on FLOW-CANCEL-REPAIR the 维修进度 line of the right column is
+ 	# on screen at the capture — its glyph ink band inside the area's visible rect (geometry) and ink drawn there (pixels).
+diff --git a/tests/formal/ui_r3_s1_runner.gd b/tests/formal/ui_r3_s1_runner.gd
+index 38b3b1fff..943fdc7fd 100644
+--- a/tests/formal/ui_r3_s1_runner.gd
++++ b/tests/formal/ui_r3_s1_runner.gd
+@@ -128,6 +128,7 @@ func _initialize() -> void:
+ 		await case_r9g14b7()
+ 		await case_r9g14b8()
+ 		await case_r9g14b9()
++		await case_r9g14b10()
+ 	elif only_case == "r9g14b2":
+ 		await case_r9g14b2()
+ 	elif only_case == "r9g14b3":
+@@ -144,6 +145,8 @@ func _initialize() -> void:
+ 		await case_r9g14b8()
+ 	elif only_case == "r9g14b9":
+ 		await case_r9g14b9()
++	elif only_case == "r9g14b10":
++		await case_r9g14b10()
+ 	else:
+ 		case_income_pure()
+ 		await case_income_live()
+@@ -167,6 +170,7 @@ func _initialize() -> void:
+ 		await case_r9g14b7()
+ 		await case_r9g14b8()
+ 		await case_r9g14b9()
++		await case_r9g14b10()
+ 	var f := FileAccess.open(out.get_base_dir().path_join("r3s1.json"), FileAccess.WRITE)
+ 	f.store_string(JSON.stringify({"records": r3_records, "shots": shots}, "  "))
+ 	f.close()
+@@ -4011,7 +4015,7 @@ func case_r9g14b8() -> void:
+ 		[bc["H01"].contains("，再由客户接入站"), bc["H03"].contains("钱不够就跳过"), bc["H04"].contains("科研不会让你少赚"), bc["H05"].contains("需要两次、"), bc["H10"].contains("现金明细列出"), bc["H13"].contains("逐格移动，R 旋转")],
+ 		[true, true, true, true, true, true])
+ 	eq("R9g14b8 W3 kept edits (design wording gives a ≥ 2 em line end at a real width)",
+-		[bc["H02"].contains("A–Z 和 AA–AJ"), bc["H04"].contains("只表示已开始产点：有 1 研究点时"), bc["H05"].contains("需单独付费升级"), bc["H05"].contains("，向上取整。"), bc["H09"].contains("不保存金币"), bc["H10"].contains("按该台实际建造价"), bc["H12"].contains("从经营时间 06:00"), bc["H14"].contains("明确的阅读确认"), bc["H14"].contains("只表示导览已阅，")],
++		[bc["H02"].contains("列依次是 A–Z、AA–AJ"), bc["H04"].contains("只表示已开始产点：有 1 研究点时"), bc["H05"].contains("需单独付费升级"), bc["H05"].contains("，向上取整。"), bc["H09"].contains("不保存金币"), bc["H10"].contains("按该台实际建造价"), bc["H12"].contains("从经营时间 06:00"), bc["H14"].contains("明确的阅读确认"), bc["H14"].contains("只表示导览已阅，")],
+ 		[true, true, true, true, true, true, true, true, true])
+ 	# W2 the settings status line at the real window / scale widths, every theme mode: no ≥ 2 em tail (s02 / s03 /
+ 	# g02 / g07 / g09: 4–7 character ends after 主题自动), no number + unit / Latin split, no line-start mark.
+@@ -4175,3 +4179,128 @@ func case_r9g14b9() -> void:
+ 		await unmount_fm()
+ 		_release_holder()
+ 	eq("R9g14b9 R2 tutorial box: map title / tool row wholly visible or covered (1280@125 title known, D8 §6-3), in the window, clear of the right column where it fits", r2_bad, [])
++
++
++## R9g14b10 (batch-12 a–e as decided in decisions/…-offscreen-render.md §16; task UI-IMPL-R3-R9g14-CLAUDE-DEV-BATCH10-
++## DESIGN): A1 difference list on the LAY line box without the title sentence; B1 card head / arrow / open card bottom;
++## C1 tutorial box in the map column at 1280@125 / 150; D2 H02 copy at the five W3 widths; E2 stopped (recorded).
++func case_r9g14b10() -> void:
++	begin("R9g14b10")
++	var combos := [[Vector2i(1280, 720), 100], [Vector2i(1280, 720), 125], [Vector2i(1280, 720), 150],
++		[Vector2i(1920, 1080), 100], [Vector2i(1920, 1080), 125], [Vector2i(1920, 1080), 150]]
++	# A1: LAY-04 / LAY-01 difference list, 6 window / scale: no title sentence in the list, rows on the LAY line box
++	# (24 / 26 / 28), no line cut by the visible edge; 1280@150 shows exactly 2 whole lines.
++	var a1_bad: Array = []
++	for pid in ["LAY-04", "LAY-01"]:
++		for cfg in combos:
++			await stage_page(pid, cfg[0], cfg[1], "day")
++			await still_frames(3)
++			var vt := "%s %dx%d@%d" % [pid, cfg[0].x, cfg[0].y, cfg[1]]
++			var sc: ScrollContainer = null
++			for s in fm.layout_dlg.find_children("*", "ScrollContainer", true, false):
++				if s.has_meta("whole_lines") and str(s.get_parent().name) == "差额":
++					sc = s
++			if sc == null or not sc.is_visible_in_tree():
++				a1_bad.append([vt, "no 差额 list on screen"])
++				await unmount_fm()
++				_release_holder()
++				continue
++			var res := b8_cut_lines(sc)
++			var r: Rect2 = res[0]
++			var titled := false
++			var whole := 0
++			var steps: Array = []
++			for l in sc.get_child(0).find_children("*", "Label", true, false):
++				if l.is_visible_in_tree() and R3S.plain(l.text).begins_with("差额表"):
++					titled = true
++				if l.is_visible_in_tree() and l.text != "":
++					steps.append(l.get_line_height() + l.get_theme_constant("line_spacing"))
++					for b in R3S.label_line_boxes(l):
++						if b[0] >= r.position.y - 0.5 and b[1] <= r.end.y + 0.5:
++							whole += 1
++			var box := 28 if cfg[1] == 150 else (26 if cfg[1] == 125 else 24)
++			var want_lines := 2 if cfg[0].x == 1280 and cfg[1] == 150 else -1
++			if titled or not res[2].is_empty() or steps.any(func(s): return absf(s - box) > 0.5) or whole < 2 or (want_lines > 0 and whole != want_lines):
++				a1_bad.append([vt, titled, res[2], steps, whole])
++			r3_records.append({"r9g14b10": "A1 " + vt, "visible": [r.position.y, r.end.y], "whole_lines": whole, "steps": steps, "cut": res[2]})
++			await unmount_fm()
++			_release_holder()
++	eq("R9g14b10 A1 difference list: no 差额表 title sentence, LAY line box 24/26/28, no cut line, ≥ 2 whole lines (1280@150 exactly 2), LAY-04 / LAY-01 × 6", a1_bad, [])
++	# B1: FLOW-CANCEL-REPAIR right column day / night × 6 (and the layout draft lists above): card head whole or card
++	# hidden, the ↓ arrow only with its row, a cut card open at its last unit.
++	var b1_bad: Array = []
++	var b1_seen := {}
++	for cfg in combos:
++		for th in ["day", "night"]:
++			await stage_page("FLOW-CANCEL-REPAIR", cfg[0], cfg[1], th)
++			await still_frames(3)
++			var vt := "%dx%d@%d %s" % [cfg[0].x, cfg[0].y, cfg[1], th]
++			for sc in fm.find_children("*", "ScrollContainer", true, false):
++				if sc.has_meta("whole_lines") and sc.is_visible_in_tree():
++					var cb := b10_card_bad(sc)
++					if not cb[0].is_empty(): b1_bad.append([vt, cb[0]])
++					for rec in cb[1]:
++						if rec["card"] == "SupplyPath": b1_seen[vt] = rec
++			await unmount_fm()
++			_release_holder()
++	eq("R9g14b10 B1 FLOW-CANCEL-REPAIR 6 × day / night: card head whole or card hidden, arrow with its row, cut card open", b1_bad, [])
++	# The three listed variants behave as probed: 1280@100 / 125 the 供电路径 card wholly hidden (no peeking top edge),
++	# 1920@150 its first row shown and the card open at that row's bottom (second row and ↓ arrow hidden).
++	var sp := func(k): return b1_seen.get(k, {})
++	eq("R9g14b10 B1 1280@100 / 125 供电路径 card off screen, 1920@150 cut at its first row", [sp.call("1280x720@100 day").get("on", true), sp.call("1280x720@125 day").get("on", true),
++		sp.call("1920x1080@150 day").get("on", false), sp.call("1920x1080@150 day").has("last_unit_bottom")], [false, false, true, true])
++	r3_records.append({"r9g14b10": "B1 SupplyPath", "seen": b1_seen})
++	# B1 rule 3 control: the second node row's unit starts at the first row's bottom (the ↓ arrow slot belongs to it).
++	await stage_page("FLOW-CANCEL-REPAIR", Vector2i(1920, 1080), 150, "day")
++	await still_frames(3)
++	var spn = fm.find_children("SupplyPath", "", true, false)
++	var su: Array = spn[0].whole_line_units() if not spn.is_empty() else []
++	ok("R9g14b10 B1 SupplyPath unit = first row bottom .. second row bottom", su.size() == 1 and absf(su[0][0] - spn[0].nodes[0].get_global_rect().end.y) < 0.5 \
++		and absf(su[0][1] - spn[0].nodes[3].get_global_rect().end.y) < 0.5, su)
++	await unmount_fm()
++	_release_holder()
++	# C1: the tutorial box, 6 window / scale: 1280@125 / 150 inside the map-column free area (rail +8 … right column −8,
++	# tool row +8 … status bar −8), so clear of the right column / tool row / top bar / status bar, no cut line in its
++	# body; 1280@100 and 1920 keep the batch-9 box.
++	var c1_bad: Array = []
++	var b9_box := {"1280@100": [77.0, 114.0, 937.0, 674.0], "1920@100": [530.0, 260.0, 1390.0, 820.0], "1920@125": [476.0, 225.0, 1443.5, 855.0], "1920@150": [227.0, 172.0, 1355.8, 907.0]}
++	for cfg in combos:
++		var vt := "%d@%d" % [cfg[0].x, cfg[1]]
++		await mount_world("r9g14b10-c1-%d-%d" % [cfg[0].x, cfg[1]], demo_world(), cfg[0], cfg[1])
++		await ticks(2)
++		fm._open_tutorial()
++		await still_frames(3)
++		var tp = fm.tutorial_panel
++		var box: Rect2 = tp.box.get_global_rect()
++		var cut: Array = b8_cut_lines(tp.scroll)[2]
++		var bx := [snappedf(box.position.x, 0.1), snappedf(box.position.y, 0.1), snappedf(box.end.x, 0.1), snappedf(box.end.y, 0.1)]
++		if cfg[0].x == 1280 and cfg[1] > 100:
++			var area: Rect2 = tp.c1_area()
++			var rc: Rect2 = fm.inspector.get_global_rect()
++			var tools: Rect2 = fm.map_tools.get_global_rect()
++			var status: Rect2 = fm.get_node("Root/StatusBar").get_global_rect()
++			var over := [box.intersects(rc), box.intersects(tools), box.position.y < tools.position.y, box.intersects(status)]
++			if not tp.c1_placed or not area.grow(0.5).encloses(box) or over.has(true) or not cut.is_empty():
++				c1_bad.append([vt, tp.c1_placed, bx, area, over, cut])
++		elif b9_box.has(vt):
++			var want: Array = b9_box[vt]
++			if tp.c1_placed or range(4).any(func(i): return absf(bx[i] - want[i]) > 0.6) or not cut.is_empty():
++				c1_bad.append([vt, tp.c1_placed, bx, want, cut])
++		r3_records.append({"r9g14b10": "C1 tutorial " + vt, "box": bx, "c1": tp.c1_placed, "cut": cut})
++		await unmount_fm()
++		_release_holder()
++	eq("R9g14b10 C1 tutorial box: 1280@125/150 in the map-column free area (no right column / tool row / top bar / status bar), no cut line; 1280@100 / 1920 batch-9 box", c1_bad, [])
++	# D2: H02 copy and its five W3 widths (§12.2 four rules + no one-character last line).
++	var HP = load("res://src/formal/ui/help_panel.gd")
++	ok("R9g14b10 D2 H02 列依次是 A–Z、AA–AJ (and not the old 列是 A–Z 和 AA–AJ)", HP.BODY_COPY["H02"].contains("列依次是 A–Z、AA–AJ") and not HP.BODY_COPY["H02"].contains("A–Z 和 AA–AJ"))
++	var d2: Array = []
++	var d2_rec: Array = []
++	for c in B7_COMBOS:
++		var pr := _b7_break_problems(R3S.cjk(HP.BODY_COPY["H02"]), R3S.regular(), c[1], c[0], true, true)
++		d2_rec.append([c, pr])
++		if not pr.is_empty(): d2.append([c, pr])
++	r3_records.append({"r9g14b10": "D2 H02 five widths", "problems": d2_rec})
++	eq("R9g14b10 D2 H02 at the five W3 widths: no ≥ 2 em tail, no line-start mark, no number / Latin split, no one-character last line", d2, [])
++	# E2: stopped (task table: 连排 made new §12 rule-4 failures — H04 / H05 920/18 2.11 / 2.72 em and five more on screen,
++	# batch-10 report); R3.cjk unchanged: no WJ added before a paragraph's last character.
++	eq("R9g14b10 E2 not applied (stopped, see batch-10 report): R3.cjk leaves 少赚。/ 取整。 unjoined", [R3S.cjk("科研不会让你少赚。"), R3S.cjk("向上取整。")], ["科研不会让你少赚。", "向上取整。"])

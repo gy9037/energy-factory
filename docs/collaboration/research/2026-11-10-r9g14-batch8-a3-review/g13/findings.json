@@ -1,0 +1,73 @@
+{
+  "group": "g13",
+  "pages": ["H04", "H05", "H08"],
+  "images": 26,
+  "viewed_unique": 21,
+  "same_hash_rows": 5,
+  "items": [
+    {
+      "item": "W1/W2 断行（§12.2 四条）",
+      "verdict": "resolved",
+      "scope": "本组 26 张（H04 12、H05 12、H08 2）",
+      "reason": "所有可见正文、状态说明中未见行首禁则标点或“×”“→”；数字与单位（“1 研究点”“120 研究点”“119 研究点”“≥1 研究点”“等级 0/1/2”“60 经营秒”“1440 经营秒”“24 分钟”）均同行；“T1-01”“T4-01”“×0.8”“×1.6”未拆；非段末行行尾空白目视均 <2 字（最大约 1.5 字：H04 1280@125 第 2 段“有”行、H05 1280@100/1920@100 首行“升级，”行；目视估计，未做像素测量）。H05 1280@125 首行原 3–4 字空白已消失。",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H05-1280x720-125-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H04-1280x720-125-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H08-1280x720-125-day.png"
+      ]
+    },
+    {
+      "item": "W3 文案恢复（H04、H05 两页在本组）",
+      "verdict": "partial",
+      "reason": "按 D8 W3 表：H04“科研不会让你少赚”已恢复为设计原文（对照 mockup.png / mockup-1920-100-day.png 一致）；H05“需要两次”已恢复为设计原文。保留未恢复：H04“只表示已开始产点：有 1 研究点时”（设计“只表示开始产点：1 研究点 时”）、H05“每座设备需单独付费升级”“，向上取整。”（设计“（向上取整）。”）——实现者有实测理由并列为需设计决定（D8 §6-4），本组不判为未修，但页面文案仍与设计不一致。恢复带来两处段末单字：H04 1280@150“赚。”、H05 1280@150“整。”（§12 不计；实现者 §6-5 已列）。恢复未带来行首标点或 ≥2 字行尾空白。",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H04-1280x720-150-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H05-1280x720-150-day.png"
+      ],
+      "note": "H08 不在 W3 表中（not-in-group）。"
+    },
+    {
+      "item": "B2 滚动区首屏整行",
+      "verdict": "not-in-group",
+      "reason": "本组 todo 未列 B2。顺带观察：帮助目录 14 项在全部变体完整可见，无半行。"
+    },
+    {
+      "item": "B2b 教程浮窗",
+      "verdict": "not-in-group",
+      "reason": "本组无 12SLOT-locate / 12SLOT-tutorial 图。"
+    }
+  ],
+  "batch7_known": [
+    {"id": "HELP-DIALOG-STRUCTURE / C2-R9g14B2-HELP-DIALOG-STRUCTURE（H04、H05、H08 全部变体）", "status": "not-resolved", "note": "标题栏副标题、底部状态说明形式、底栏按钮数量与文案、段间距仍与设计不同；本批不在范围。"},
+    {"id": "H05-COPY-VS-MOCKUP / A4 文案偏离设计", "status": "not-resolved", "note": "“需要两次”已恢复；“，向上取整”“每座设备需单独付费升级”仍偏离（实现者列需设计决定）。"},
+    {"id": "C2-R9g14S-STATUSBAR-THEME-MISSING-125-150（125/150 变体）", "status": "not-resolved"},
+    {"id": "C2-R9g14S-NIGHT-BYTE-IDENTICAL（H04/H05 1280@125/150 night、H08 1280@125 night）", "status": "not-resolved"},
+    {"id": "H04/H05 1920 弹窗比设计窄", "status": "not-resolved"},
+    {"id": "H04 底栏四按钮 / H05 两按钮对设计三按钮", "status": "not-resolved"},
+    {"id": "C2-R9g14B7-H04-BIAOSHI-SPLIT“只表 / 示”（H04 1920@125/150 day/night）", "status": "resolved", "note": "现为“只表示 / 已开始产点”；且按 §12 本也不计。"},
+    {"id": "C2-R9g14B6-r10-01 后续新拆词“重 / 复点击”（H04 1280@125 day/night）", "status": "not-counted-under-§12", "note": "仍在，汉字间断行。"},
+    {"id": "s03 观察“另一 / 方”（H04 1280@125 day/night）", "status": "not-counted-under-§12", "note": "仍在，汉字间断行。"},
+    {"id": "H04 第七批“没有 / 倒计时”“只表示 / 已开始”断点（1280/1920@100）", "status": "not-counted-under-§12", "note": "现为“倒 / 计时”“已 / 开始”，汉字间断行。"},
+    {"id": "H04 1280@150 第七批“少赚。”3 字末行观察", "status": "not-counted-under-§12", "note": "现为段末单字“赚。”（W3 恢复所致），段末单字不计。"},
+    {"id": "H05“才 / 能升级”（1280@100、1920@100/125/150 day/night）", "status": "not-counted-under-§12", "note": "仍在，汉字间断行。"},
+    {"id": "C2-R9g14B7-H05-1280-125-FIRST-LINE-TAIL-GAP（1280@125 day/night）", "status": "resolved", "note": "首行现止于“等级 0→”且接近右界，3–4 字空白已消失。"},
+    {"id": "C2-R9g14B7-H05-1280-150-SHENGJI-SPLIT“升 / 级”（1280@150 day/night）", "status": "not-counted-under-§12", "note": "仍在；次行以“级”字开头，非标点。"},
+    {"id": "C2-R9g14B6-g10-01 H08“只 / 能”（第七批 resolved）", "status": "not-counted-under-§12", "note": "去词表后“只 / 能”断开重新出现（H08 1280@125 day/night），按 §12 汉字间断行不计，不视为回退。"}
+  ],
+  "new_issues": [],
+  "observations": [
+    {
+      "id": "obs-g13-01",
+      "page": "H04 / H05",
+      "variants": "1920@150 day/night",
+      "phenomenon": "帮助弹窗较宽（约 x 278–1641），盖住右栏左部（右栏标题与部分卡片被遮）。第七批同位置记录未提及；本批任务未改帮助弹窗尺寸，推断既有，未读 before 核对，不作为本批新差异计入。",
+      "severity": "未定（推断既有）"
+    },
+    {
+      "id": "obs-g13-02",
+      "page": "H04 / H05",
+      "variants": "1280@150 day/night",
+      "phenomenon": "段末单字“赚。”“整。”（W3 恢复设计原文所致，确认；§12 不计，实现者 §6-5 已列需设计决定）。"
+    }
+  ]
+}

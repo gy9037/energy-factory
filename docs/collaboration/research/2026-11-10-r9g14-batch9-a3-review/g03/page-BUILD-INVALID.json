@@ -1,0 +1,127 @@
+{
+ "page": "BUILD-INVALID",
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/BUILD-INVALID/mockup.png（1280/100/day）"
+ ],
+ "design_note": "只读了 mockup.png；1920 变体未读 mockup-1920-100-day.png（上一轮已逐项记录与 1920 设计图的差异，本批无设计相关改动，按 prev_review 的 common_page_diffs 沿用，记为推断）。night 无同变体设计图。",
+ "before_read_list": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/BUILD-INVALID-1280x720-100-day.png"
+ ],
+ "rows": [
+  {
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/BUILD-INVALID-1280x720-100-day.png",
+   "sha256_from_list": "0be709766c024e46c302b0d358e56c273dc6fd3c09b9b3241faef285dafe0014（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": [
+    "同变体设计图 mockup.png",
+    "仍在：与设计图结构差异——地图头部为两行（“F01 平原试验站”+“已购 8×8 · 64 格 · 外围为永久地貌”），设计为单行标题且“已购…”在地图左下角徽标；地图下方多出“新手教程”入门条；右栏设备参数卡多出黄色警告框（设计无），右栏出现滚动条；左栏底注“滚动查看全部建筑”与设计“两行卡片 · 列表可滚动”不同；1280 无红色错误条（设计图亦无，见 prev_review）",
+    "仍在：警告框 3 行“…只升不降。热量 / 超过 100 后，每秒额外损失 10 秒寿命；寿命耗尽 / 会发生热损坏，热修更贵，修后暂停。”（与第八批同）",
+    "目视与 before 无可辨差异（已读 before 核对；差异推断为地图左上风机处动画小块）"
+   ],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏滚动区首屏末项为供电路径卡，整卡可见，无半行文字；与 before 相同，未见被隐藏行重新出现"},
+    {"item": "断行/连带变化", "verdict": "not-applicable", "note": "无文字消失、截断或布局跳动"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/BUILD-INVALID-1280x720-100-night.png",
+   "sha256_from_list": "b1fe33e0304f7fb59f36d09c3276b0bc5f441c4b6174658c09955f8a42be33e6（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": [
+    "无同变体设计图（night），按 mockup.png 判，夜间配色不计",
+    "仍在：与 1280@100 day 相同的结构差异（两行地图头、入门条、警告框、右栏滚动条）；底栏“主题：夜晚 · 启动参数”",
+    "仍在：警告框断行与 day 相同",
+    "未读 before；布局与本批 1280@100 day 一致，推断差异同为地图动画小块"
+   ],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏首屏末项供电路径卡整卡可见，无半行"},
+    {"item": "断行/连带变化", "verdict": "not-applicable", "note": "无文字消失、截断或布局跳动"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/BUILD-INVALID-1920x1080-100-night.png",
+   "sha256_from_list": "9f514a5ae75d5176ab05437f8272b2c42d2be70dc4a1d7744e8400e219616ef3（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": [
+    "无同变体设计图（night）；本人未读 mockup-1920-100-day.png，与 1920 设计图差异沿用 prev_review（推断）",
+    "仍在：与 1920@100 day 同的结构差异（两行地图头、入门条、警告框、红色错误条“与已有设备 #2 重叠”）；底栏“主题：夜晚 · 启动参数”",
+    "仍在：警告框断行“…热量超过 100 / 后，每秒额外损失 10 秒寿命；寿命耗尽会发生热损坏，热 / 修更贵，修后暂停。”——“100 / 后”非数字与单位，“热/修”属汉字间断行，§12 不计",
+    "未读 before；推断差异为地图动画小块"
+   ],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏内容未满一屏，无滚动截断；左栏建筑列表末尾露出下一张卡的上沿（卡片列表，非文字半行，与 1280 同类，见 new_issues 说明为既有）"},
+    {"item": "断行/连带变化", "verdict": "not-applicable", "note": "无文字消失、截断或布局跳动"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/BUILD-INVALID-1920x1080-125-night.png",
+   "sha256_from_list": "70006d64a43b3b66bb1e7cada783f0e5943f7a4648a4b8b5ea6e1a500e38bce9（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": [
+    "无同变体设计图，按 mockup-1920-100-day.png 判（本人未读该图，设计差异沿用 prev_review，推断）",
+    "仍在：common_page_diffs_vs_design 全部各项（两行地图头、入门条、警告框、红色错误条等）",
+    "仍在：左栏建筑列表末卡“太阳能电站”被列表下沿截去下部，次行“3,600 · 3×2 · 需 T4-00”只露上部（滚动列表卡片，prev_review 在 150 记为“左栏末卡被截半”，125 未单列；本人无 before 对照，记为既有，推断）",
+    "已不在：C2-R9g14B7-G10-02（沿用上一轮结论，本图未见）",
+    "按 §12 不计：C2-R9g14B7-G10-01；警告框“热量超过 / 100 后”“热 / 损坏”属可接受断行",
+    "未读 before；推断差异为地图动画小块"
+   ],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏未满一屏，无滚动区半行；左栏建筑列表为卡片滚动列表，末卡被截属既有（见 diff）"},
+    {"item": "断行/连带变化", "verdict": "not-applicable", "note": "无新文字消失、截断或布局跳动"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/BUILD-INVALID-1920x1080-150-night.png",
+   "sha256_from_list": "fa6fa8d9ecc9570afe9b884190762df48fdd323044102df0089cee428feb47c2（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": [
+    "无同变体设计图，按 mockup-1920-100-day.png 判（本人未读该图，设计差异沿用 prev_review，推断）",
+    "仍在：common_page_diffs_vs_design 全部各项",
+    "仍在：左栏末卡“太阳能阵列”被截半（只露图标上半与名称，参数行不可见）",
+    "仍在：警告框小字号与框内下方空白（3 行文字下方约 1 行空白）",
+    "已不在：C2-R9g14B7-G10-02（沿用上一轮结论，本图未见）",
+    "按 §12 不计：C2-R9g14B7-G10-01",
+    "未读 before；推断差异为地图动画小块"
+   ],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏未满一屏，无滚动区半行"},
+    {"item": "断行/连带变化", "verdict": "not-applicable", "note": "无新文字消失、截断或布局跳动"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

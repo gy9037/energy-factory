@@ -1,0 +1,30 @@
+[
+ {
+  "case": "priority-refusal",
+  "offset": 0,
+  "end": 2,
+  "result": {
+   "ok": false,
+   "reasons": [
+    {
+     "code": "PRIORITY_SAME",
+     "arg": "sale"
+    }
+   ]
+  }
+ },
+ {
+  "case": "priority-success-and-sell-nesting",
+  "default_result": {
+   "ok": true,
+   "reasons": []
+  },
+  "recorded_result": {
+   "ok": true,
+   "reasons": []
+  },
+  "world_equal": true,
+  "issue": true,
+  "drop": true
+ }
+]

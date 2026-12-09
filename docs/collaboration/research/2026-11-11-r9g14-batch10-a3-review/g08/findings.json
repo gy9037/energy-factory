@@ -1,0 +1,66 @@
+{
+  "group": "g08",
+  "pages": ["SET-NIGHT", "FLOW-CANCEL-REPAIR", "FLOW-END", "FLOW-REPAIR"],
+  "note": "19 张全部本人（SET-NIGHT 由前一会话，其余由续做会话）实际 Read；未读设计图与 candidate_files，页面级差异沿用 prev_review；sha256 未由本人重算。",
+  "items": [
+    {
+      "id": "A1",
+      "verdict": "not-in-group",
+      "reason": "本组无差额表页面"
+    },
+    {
+      "id": "B1",
+      "verdict": "resolved",
+      "paths": [
+        "…/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/FLOW-CANCEL-REPAIR-1280x720-100-day.png",
+        "…/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/FLOW-CANCEL-REPAIR-1920x1080-150-day.png",
+        "…/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-1280x720-150-day.png"
+      ],
+      "reason": "FLOW-CANCEL-REPAIR 1280@100/125（日/夜）与 FLOW-REPAIR 1280@150（日/夜）不再只露供电路径卡圆角上边框（已对照 before 两张确认）；FLOW-CANCEL-REPAIR 1920@150（日/夜）供电路径卡卡头+第一排完整，孤立“↓”与第二排隐藏，底部开口无假边框；FLOW-REPAIR 1280@100/125 卡头完整、节点隐藏、底部开口，按新口径合规。残留：1920@150 裁切线下约 75 px 空白（既有/需设计决定）；第一排节点框底边紧贴裁切线（推断，minor）。"
+    },
+    {
+      "id": "C1",
+      "verdict": "not-in-group",
+      "reason": "本组无教程浮窗 1280@125/150 被验图"
+    },
+    {
+      "id": "D2",
+      "verdict": "not-in-group",
+      "reason": "本组无 H02 帮助页"
+    },
+    {
+      "id": "整行规则",
+      "verdict": "resolved",
+      "paths": ["本组 19 张"],
+      "reason": "19 张中滚动区首屏末行与弹窗均未见只露上半/下半的文字行，未回退"
+    }
+  ],
+  "prev_known": [
+    {"page": "SET-NIGHT", "variant": "1920/150/night", "item": "s_codes_note ①②③④⑤⑦ 页面级差异", "status": "not-resolved"},
+    {"page": "SET-NIGHT", "variant": "1920/150/night", "item": "状态说明首行行尾空白（上轮已不在）", "status": "not-counted"},
+    {"page": "FLOW-CANCEL-REPAIR", "variant": "全部 6 张", "item": "页面级 (1)(2)(3)(4)", "status": "not-resolved"},
+    {"page": "FLOW-CANCEL-REPAIR", "variant": "1280/100、1280/125（日/夜）", "item": "右栏首屏末尾只露供电路径卡上边框", "status": "resolved"},
+    {"page": "FLOW-CANCEL-REPAIR", "variant": "1920/150（日/夜）", "item": "只显示第一排+孤立“↓”，卡片无下边框", "status": "resolved"},
+    {"page": "FLOW-CANCEL-REPAIR", "variant": "1920/150（日/夜）", "item": "卡下方约 50 px 空白（本批约 75 px）", "status": "not-resolved"},
+    {"page": "FLOW-CANCEL-REPAIR", "variant": "1280/125（日/夜）", "item": "状态栏无“主题：…”段", "status": "not-resolved"},
+    {"page": "FLOW-END", "variant": "全部 6 张", "item": "页面级 (1)(2)(3)", "status": "not-resolved"},
+    {"page": "FLOW-END", "variant": "1280/125/day", "item": "STATUSBAR-THEME-MISSING-125-150", "status": "not-resolved"},
+    {"page": "FLOW-END", "variant": "1280/125/day", "item": "经营概况卡底约 1–2 行卡内留白", "status": "not-resolved"},
+    {"page": "FLOW-END", "variant": "1920/100/night", "item": "缩放标签“适配视口 · 81%”（设计无）", "status": "not-resolved"},
+    {"page": "FLOW-REPAIR", "variant": "全部 6 张", "item": "页面级 (c)(d)", "status": "not-resolved"},
+    {"page": "FLOW-REPAIR", "variant": "1280/100、1280/125（日/夜）", "item": "供电路径卡只露标题与上半边框（开口卡片）", "status": "resolved", "note": "形态未变，但按第十批 B1 口径“卡头完整可见、底部开口”属合规；信息量提示仍记 minor"},
+    {"page": "FLOW-REPAIR", "variant": "1280/150（日/夜）", "item": "供电路径卡只露上边框", "status": "resolved"},
+    {"page": "FLOW-REPAIR", "variant": "1280/125、1280/150（日/夜）", "item": "状态栏无“主题：…”段", "status": "not-resolved"},
+    {"page": "FLOW-REPAIR", "variant": "1280/150（日/夜）", "item": "弹窗压到右栏左半", "status": "not-resolved"}
+  ],
+  "new_issues": [
+    {
+      "id": "C2-R9g14B10-g08-01",
+      "page": "FLOW-CANCEL-REPAIR",
+      "variant": "1920x1080/150/day、1920x1080/150/night",
+      "description": "供电路径卡第一排节点框底边紧贴滚动区裁切线（约 y 842），底边线可能被裁 1–2 px；节点文字完整。未放大核对。",
+      "severity": "minor",
+      "caused_by_batch10": "推断"
+    }
+  ]
+}

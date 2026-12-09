@@ -1,0 +1,66 @@
+{
+  "group": "r05",
+  "note": "只记换字体带来的问题；不判定页面整体 PASS/FAIL；结果由统筹与其他组合并核定。observation 级条目不计入 font-issue 计数。",
+  "findings": [
+    {
+      "id": "C2-R9g14B6-r05-01",
+      "page": "SET-DAY",
+      "variants": ["1280x720@100 day", "1920x1080@100 day"],
+      "phenomenon": "设置对话框页脚说明“当前界面：100%（来源：启动参数）· 当前主题：白天（…）· 默认：界面 100%、主题自动（经营时间）。”末尾句号“。”单独换到第二行，形成行首标点；对话框因此增高约一行，仍在窗口内，无内容丢失。",
+      "severity": "minor",
+      "counts_as": "font-issue",
+      "before_compared": "1280@100 day 已对照（第五批为单行完整）；1920@100 未读 before",
+      "caused_by_font": "1280@100 确认；1920@100 推断（对话框宽度与 1280@100 相同）"
+    },
+    {
+      "id": "C2-R9g14B6-r05-02",
+      "page": "SET-DAY",
+      "variants": ["1280x720@125 day", "1920x1080@125 day"],
+      "phenomenon": "同一页脚说明断在“（经营时 / 间）。”，“时间”被拆开，第二行以孤字“间”开头。无内容丢失。",
+      "severity": "minor",
+      "counts_as": "font-issue",
+      "before_compared": "否（每页 before 上限已用于 100%/150%）",
+      "caused_by_font": "推断"
+    },
+    {
+      "id": "C2-R9g14B6-r05-03",
+      "page": "SET-AUTO",
+      "variants": ["1280x720@125 day", "1920x1080@125 day", "1280x720@150 day", "1920x1080@150 day"],
+      "phenomenon": "页脚说明拆词：125% 断在“主 / 题自动”，150% 断在“主题自 / 动”。第五批 1280@125 已断在“主题自 / 动”，拆词既有，本批只是断点移动。",
+      "severity": "minor",
+      "counts_as": "observation（既有现象，未计入 font-issue）",
+      "before_compared": "1280@125 day 已对照",
+      "caused_by_font": "断点移动确认由字宽变化引起；拆词本身非本批引入"
+    },
+    {
+      "id": "C2-R9g14B6-r05-04",
+      "page": "SET-DAY",
+      "variants": ["1280x720@150 day", "1920x1080@150 day"],
+      "phenomenon": "页脚第二行以“）。”开头（行首标点）。第五批 1280@150 第二行已是单独“。”，既有现象。",
+      "severity": "minor",
+      "counts_as": "observation（既有现象，未计入 font-issue）",
+      "before_compared": "1280@150 day 已对照；1920@150 未读",
+      "caused_by_font": "非本批引入（确认 1280；1920 推断）"
+    },
+    {
+      "id": "C2-R9g14B6-r05-05",
+      "page": "BUILD-PLACE / SET-AUTO / SET-DAY",
+      "variants": ["全部 24 张"],
+      "phenomenon": "全角“·”（顶栏“第 1 天 · 06:09”、标题副行“已购 8×8 · 64 格 · 外围为永久地貌”、悬停提示“风机底座 · 1×1”、状态栏、“设置 · 仅本次会话”“自动 · 跟经营时间”“未解锁 · 14”）和“×”（1×1、2×2、8×8）比第五批明显更松，未见溢出或截断。1280@100 建造卡第二行用 halt 半宽“·”，与同屏其他全角“·”宽度不一致。",
+      "severity": "minor",
+      "counts_as": "observation（实现者已报告需设计决定项 1、2，未计入 font-issue）",
+      "before_compared": "BUILD-PLACE 1280@125 day、SET-AUTO 1280@125 day、SET-DAY 1280@100/150 day 已对照",
+      "caused_by_font": "确认"
+    },
+    {
+      "id": "C2-R9g14B6-r05-06",
+      "page": "BUILD-PLACE / SET-AUTO / SET-DAY",
+      "variants": ["100% 档为主"],
+      "phenomenon": "字重层次：Medium 标题（建造风力发电机、底座占地/设备参数/供电路径、卡片名、对话框小节标题）与 Regular 正文在 125/150 下可分辨；在 1280@100、1920@100 下差别小，主要靠字号/颜色区分，但不影响读取。",
+      "severity": "minor",
+      "counts_as": "observation（未达到“完全分不出层次、影响读取”，未计入 font-issue）",
+      "before_compared": "否",
+      "caused_by_font": "确认（Medium/Regular 差别本身）"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+UI-IMPL-R3 R9a done — review (not self-accepted; terrain v3 / G1 NOT user-approved), 2026-11-02
+executor: Claude Code / Opus 5.5 (claude-opus-5-5), session 2812aedc-9ccc-4bb4-a441-8e55258208a6
+branch: feature/ui-design-pack-r9 (from c9dfde6b); product SHA f27b728992706a86b86df5b47b97b227bf44e652; no push / PR / merge; R8 release untouched
+1) terrain-production-v3 candidate (V-P1-01): assets/formal/terrain-v3 (70 layers + 12 ground composites + 12 thumbnails), terrain_v3_import.py (schema ef-terrain-production/2 gates; base+outer+inner opaque x12; stage-0 diff 0.004-0.030 <= 2.0), terrain_v3.gd, terrain-v3-import-record.json (userVisualApproved=false, candidate integration, replacement plan); terrain-v2 kept as history; seam between separately filtered RGBA ground layers found and fixed with the exact ground composite
+2) G1 tight base frame (V-P2-03, R9d section 3 arrived during R9a): S_art [38,210,55,15]/[138,135,55,15], inward stroke round(2 x UI), cell fill alpha 0.08, green/red preview on S, no second rectangle; logical 1x1 / hits / occupancy / occlusion unchanged; toolbar fallback slot absent (design gap)
+contracts: economy / content / footprint / save / migration 0 diff vs c9dfde6b; import --check PASS (v3, v2, G1)
+suite-r3r9a3: FINAL True, source_unchanged, 22 jobs 0 failures (head f27b7289); earlier suite-r3r9a FINAL False (v2-era pixel heuristics, fixed) and suite-r3r9a2 (superseded head) logged
+targeted 0 failures except ft09_b04 (3 pre-existing); terrain job 991/0; pages 1539/0
+screenshots: 141 (A-01/A-05/A-02/A-03/REG-LIST/TERRAIN-F01..F06 full 1280/1920 x 100/125/150 x day/night + purchase sequence), manifest r9a/screenshots.csv with SHA / page / window / scale / theme / scene / path / sha256
+open: user visual approval + independent re-check; edge exposure (F01 1920@100, fit); v3 expansion readability (new observation); terrain v3.1; section 3 fallback slot; A-02 preview tick under base; R9b items (LAY-01, badge, F01 copy, 1280@125/150)
+report: docs/verification/UI-IMPL-R3-S1.md section 24

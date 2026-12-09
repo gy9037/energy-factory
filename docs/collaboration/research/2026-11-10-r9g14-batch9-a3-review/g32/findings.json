@@ -1,0 +1,30 @@
+{
+  "group": "g32",
+  "scope": "ZH-G1-R3 1920x1080@100 night（1 张）",
+  "items": [
+    {"id": "X1", "verdict": "not-in-group", "paths": [], "reason": "本组没有扩建弹窗图"},
+    {"id": "X2", "verdict": "not-in-group", "paths": [], "reason": "本组没有扩建弹窗图"},
+    {"id": "X3", "verdict": "not-in-group", "paths": [], "reason": "本组没有扩建弹窗图"},
+    {"id": "X4", "verdict": "not-in-group", "paths": [], "reason": "本组没有扩建弹窗图"},
+    {"id": "X5", "verdict": "not-in-group", "paths": [], "reason": "本组没有扩建弹窗图"},
+    {"id": "X6", "verdict": "not-in-group", "paths": [], "reason": "本组没有扩建弹窗图"},
+    {"id": "R1", "verdict": "not-in-group", "paths": [], "reason": "本组没有 FLOW-CANCEL-REPAIR 图"},
+    {"id": "R2", "verdict": "not-in-group", "paths": [], "reason": "本组没有 FIRSTRUN-tutorial 图"},
+    {"id": "B2b", "verdict": "not-in-group", "paths": [], "reason": "本组没有 12SLOT-locate/tutorial 图"},
+    {
+      "id": "整行规则",
+      "verdict": "resolved",
+      "paths": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R3-1920x1080-100-night.png"],
+      "reason": "右栏滚动区首屏没有半行，与第八批 before 目视无可辨差异，没有回退。本图内容未达到滚动区底部、不会触发整行隐藏，所以本组只证明没有回退。"
+    }
+  ],
+  "prev_known": [
+    {
+      "path": "ZH-G1-R3-1920x1080-100-night.png",
+      "prev": "batch8-review PARTIAL：无设计图；与 1920 day 同构（“热/修”§12 不计）；供电路径、底栏完整；未见新问题",
+      "verdict": "not-counted",
+      "note": "上一轮没有记问题；“热/修”断行按 §12 不计。PARTIAL 是因为没有设计图，现在情况相同，仍为 PARTIAL。"
+    }
+  ],
+  "new_issues": []
+}

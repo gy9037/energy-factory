@@ -1,0 +1,115 @@
+{
+  "page": "T-07",
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/T-07/mockup-1920-100-day.png"
+  ],
+  "page_level_diffs": {
+    "P1": "设计地图底部为“新手引导 · 1/5 / 先接通一条完整供电路径 / 点击“开始操作引导”… / 跳过 · 开始操作引导”；实现为“新手教程 / 先建造风力发电机，再补齐供电路径。/ 打开入门教程，了解建造与供电步骤。/ 跳过 · 查看入门教程”，标题、文案、按钮均不同",
+    "P2": "设计地图右上有“离线报告可查看”浮卡；实现无，改为状态栏通知条与“离线结果”入口",
+    "P3": "右栏首卡：设计“售电收入 待结算 / 首次经营结算后更新”（中性色）；实现为红色告警卡“当前收入 0.00/秒 · 累计收入 · 近60秒 0.00 · 升压、输电、降压、配电、用户缺失 · 当前售电为 0”；供电路径 5 节点为红色“! 缺少”（设计全部“✓ 正常”，fixture 状态不同）；经营概况设备 2 台（设计 8 台）",
+    "P4": "地图工具条多缩放标签；地图地貌为山地/森林版且只有 2 座设施（设计为湖泊河流村庄版、8 座设施），属 fixture/艺术差异；状态栏左侧为红色“缺少 5 个环节”"
+  },
+  "rows": [
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/T-07-1920x1080-100-day.png",
+      "sha256_from_list": "2ad3797a9416583a0382833c761f47c4334066b25c86d59855a6e222cdb5c8c8（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "对照 mockup-1920-100-day.png（同变体）",
+        "页面级 P1–P4 在",
+        "收入卡第三行“升压、输电、降压、配电、用户缺失 · 当前 / 售电为 0”：“当前|售电”为汉字间断行，按 §12 不计；首行贴右缘，无 ≥2 字行尾空白",
+        "右栏三卡完整，无半行",
+        "prev_review 无旧结论（batch7_review=null）"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏三卡完整，无滚动截断"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；未见文字消失或截断（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/T-07-1920x1080-125-day.png",
+      "sha256_from_list": "13ad3c132d6d68d8bc4f5bb659120c4d2a882f1525a59f7c5a526d6ea6889d8c（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，按 mockup-1920-100-day.png 比",
+        "仍在：D1、D2、D3、D5（第八批复验组代号，本人未读定义；本人所列页面级 P1–P4 均在，无一消失）",
+        "已不在：SEP-TAIL（仍为“…用户缺失 · 当 / 前售电为 0”，首行余白 <1 字；“当|前”汉字间断行按 §12 不计）",
+        "右栏三卡完整，无半行"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏三卡完整，无滚动截断"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；与 prev 描述一致，未见文字消失或截断（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/T-07-1920x1080-150-day.png",
+      "sha256_from_list": "0190c7cc19eb3db68192324ce0125a0cea82448e6d2a6b6e9a53148f6bc5cb3d（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，按 mockup-1920-100-day.png 比",
+        "仍在：D1、D2、D3、D5（代号定义未读；页面级 P1–P4 均在）",
+        "已不在：SEP-TAIL（现“…用户缺失 · 当 / 前售电为 0”，按 §12 不计）",
+        "右栏三卡完整，无半行；状态栏通知条文字上下内距偏紧（与 STATE-OFFLINE 1920@150 同类，已有 C2-R9g14B7-G08-05 同类记录，不另记）"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏无滚动截断"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/T-07-1920x1080-100-night.png",
+      "sha256_from_list": "d61cb98f34534e2a8c89c984f530cb42d05231ffea6703ea46716d1a0e2f3645（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图（night），按 mockup-1920-100-day.png 比",
+        "页面级 P1–P4 在；布局同 1920/100/day，地图为夜间暗色，状态栏“主题：夜晚 · 启动参数”",
+        "收入卡“…当前 / 售电为 0”按 §12 不计",
+        "prev_review 无旧结论（batch7_review=null）"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏无滚动截断"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/T-07-1920x1080-150-night.png",
+      "sha256_from_list": "d13944115e7f2b66b78eb6fbc31f01711d2daf5acc25ce4b542c1cb44a6fe897（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图",
+        "仍在：D1、D2、D3、D5（代号定义未读；页面级 P1–P4 均在）",
+        "已不在：SEP-TAIL（同 day，“当 / 前”按 §12 不计）",
+        "右栏三卡完整，无半行"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏无滚动截断"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

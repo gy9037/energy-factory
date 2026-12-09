@@ -1,0 +1,121 @@
+{
+ "page": "SET-NIGHT",
+ "batch7_items": ["B1"],
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/SET-NIGHT/mockup.png（1280/100/day；1280 各行用它，无同变体设计图，主题也不同）",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/SET-NIGHT/mockup-1920-100-night.png（1920@100 night 同变体；1920@125/150 无同变体设计图，也用它）"
+ ],
+ "before_read": [
+  "suite-r3r9g14b6-r2/jobs/r3s1-shot-1280-night/screens/SET-NIGHT-1280x720-100-night.png",
+  "suite-r3r9g14b6-r2/jobs/r3s1-shot-1280-night/screens/SET-NIGHT-1280x720-150-night.png"
+ ],
+ "page_level_old_diffs_basis": "batch5_page_json / batch4_page_json 均为 null；以下为本人对照设计图所见、非本批范围的页面级差异（简述）。两张 before 图证实这些差异第六批已存在。",
+ "page_level_diffs_vs_design": [
+  "S1 标题栏：设计为设置图标 + 粗体标题 + 分隔线；实际 100/150% 为类似输入框的圆角描边条并带“−”字形，125% 为纯文字，均无图标；“Esc 返回”紧贴右缘",
+  "S2 对话框左缘多出金色竖条（设计无）",
+  "S3 内容内边距明显小于设计，正文贴近左缘与竖条",
+  "S4 多出两行状态说明“当前界面：…（来源：启动参数）· 当前主题：…· 默认：界面 100%、主题自动（经营时间）。”（设计无）",
+  "S5 底部无独立按钮带/分隔线；“关闭”非设计的金色实心主按钮；按钮尺寸小于设计",
+  "S6 1280@125/150：主题下“不读取电脑凌晨…”说明、语言下说明、分节分隔线缺失（第六批 1280@150 同样缺失）",
+  "S7 分节标题非粗体；分段按钮为描边样式、选中项为粗金色描边，与设计填充样式不同",
+  "S8 背景收入卡为真实 fixture 状态（1.20/秒、已记录 10 秒），属允许差异，不计"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/SET-NIGHT-1280x720-100-night.png",
+   "sha256_from_list": "d43b3e17fbe56af56f74a3947d51e1c658cb842862b0c073e28c08504f24c4e3（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：S1–S5、S7。无同变体设计图（按 1280/100/day mockup.png 比结构）。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "第六批旧图状态说明为“…主题自动（经营时间）/ 。”（句号孤立行首）；本图为“…主题自动 / （经营时间）。”，无行首标点、未拆“经营时间”。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-SETN-STATUS-TAIL", "severity": "minor", "desc": "状态说明首行止于“主题自动”，“（经营时间）。”整体换行，首行行尾空白目测约 6 字宽（估计）；推断由本批“经营时间”连接保护 + 禁则引起。"}
+   ],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/SET-NIGHT-1280x720-125-night.png",
+   "sha256_from_list": "c14af3eb9bed5fe8e83377ca42dcd80ce2da1452a6629974039ae3d42692d781（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：S1（纯文字标题）、S2–S7（含 S6 说明行与分隔线缺失）。无同变体设计图。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "状态说明“…主题自动 / （经营时间）。”，无行首标点、未拆词。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-SETN-STATUS-TAIL", "severity": "minor", "desc": "状态说明首行行尾空白目测约 4–5 字宽（估计）。"}
+   ],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/SET-NIGHT-1280x720-150-night.png",
+   "sha256_from_list": "943e4a594043a274e2e71a3acdbd58c31854f26b3ab65d7f3dafc2db5886fb52（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：S1–S7（含 S6）。无同变体设计图。与第六批同变体比，仅状态说明换行位置变化，其余目视一致。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "第六批旧图为“…主题自动（经营时间 / ）。”（“）。”行首）；本图为“…主题自动 / （经营时间）。”。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-SETN-STATUS-TAIL", "severity": "minor", "desc": "状态说明首行行尾空白目测约 6 字宽（估计）。"}
+   ],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/SET-NIGHT-1920x1080-100-night.png",
+   "sha256_from_list": "ea798bce858c02d422bbec3fc2af93d64a7fc09b5f99087ee3e9129844883f69（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：S1–S5、S7；对话框整体比设计窄、矮（设计约 850×750，实际约 760×610，估计）。按同变体 mockup-1920-100-night.png 比。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "状态说明“…主题自动 / （经营时间）。”，无行首标点、未拆词。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-SETN-STATUS-TAIL", "severity": "minor", "desc": "状态说明首行行尾空白目测约 6 字宽（估计）。"}
+   ],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/SET-NIGHT-1920x1080-125-night.png",
+   "sha256_from_list": "39431bc64ab82ab4e99042ef430aa6ea6426f770011419a6b70dd588d3ccd47b（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：S1（纯文字标题）、S2–S5、S7。无同变体设计图，按 mockup-1920-100-night.png 比。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "状态说明“…主题自动 / （经营时间）。”，无行首标点、未拆词。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-SETN-STATUS-TAIL", "severity": "minor", "desc": "状态说明首行行尾空白目测约 4–5 字宽（估计）。"}
+   ],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/SET-NIGHT-1920x1080-150-night.png",
+   "sha256_from_list": "fc37536cd290a989f0ea6c05aab78f4a17a09a49a223fd1d2cc2f75562e4f497（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：S1–S5、S7。无同变体设计图，按 mockup-1920-100-night.png 比。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "状态说明“…主题自动 / （经营时间）。”，无行首标点、未拆词。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-SETN-STATUS-TAIL", "severity": "minor", "desc": "状态说明首行行尾空白目测约 6 字宽（估计）。"}
+   ],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

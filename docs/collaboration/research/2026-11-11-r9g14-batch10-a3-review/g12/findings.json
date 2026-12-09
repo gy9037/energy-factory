@@ -1,0 +1,64 @@
+{
+  "group": "g12",
+  "page": "LAY-02",
+  "items": [
+    {
+      "id": "A1",
+      "verdict": "resolved",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/LAY-02-1280x720-150-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/LAY-02-1280x720-125-day.png"
+      ],
+      "reason": "12 张中差额列表均不再出现标题句“差额表（当前预览…未应用）”；1280@150 day/night 首屏 2 整行、无半行（首条金额看不到属已知 R03；第 2 行“金币”数字单位拆行为 D10 §6-3 已列需设计决定/既有）；1280@100/125 均 2 整行数据（1280@125 已读 before：原为标题句 2 行，行数不减）；1920@100/125/150 分别 6/6/5 整行，均多于上一轮记录（约 4/3/2 行）。"
+    },
+    {
+      "id": "B1",
+      "verdict": "resolved",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/LAY-02-1920x1080-150-day.png"
+      ],
+      "reason": "本组可见的卡（1920 三档右栏草稿供电路径两排卡、建造列表卡）均完整可见或按既有方式裁切，未见只露上边框、孤立箭头或假下边框；1280 三档右栏卡被确认框遮罩，不适用。本组不含 FLOW-CANCEL-REPAIR 重点复核页，仅为局部证据。"
+    },
+    {"id": "C1", "verdict": "not-in-group", "paths": [], "reason": "LAY-02 无教程浮窗"},
+    {"id": "D2", "verdict": "not-in-group", "paths": [], "reason": "LAY-02 无 H02 帮助正文"},
+    {
+      "id": "整行规则",
+      "verdict": "resolved",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/LAY-02-1920x1080-125-day.png"
+      ],
+      "reason": "12 张差额列表首屏末行、1280@150 确认框正文末行均为整行，未见半行回退。滚到底状态本组未截图，未验证。"
+    }
+  ],
+  "prev_known": [
+    {"source_row": "1280/100/day", "issue": "页面级结构差异", "verdict": "not-resolved"},
+    {"source_row": "1280/100/day、1280/100/night", "issue": "背景差额表只显示标题句 2 行（已不在半行）", "verdict": "resolved（现为 2 整行数据）"},
+    {"source_row": "1280/150/day、1280/150/night", "issue": "minor：差额表首屏仅 1 行 + 约 1 行空白（已列需设计决定）", "verdict": "resolved（现 2 整行；新出现“金币”拆行为既有，单列）"},
+    {"source_row": "1280/150/day、1280/150/night", "issue": "顶/底主界面顶栏/状态栏残影", "verdict": "not-resolved（既有，非本批）"},
+    {"source_row": "1280/150/day、1280/150/night", "issue": "确认框正文需滚动（末行完整）", "verdict": "not-counted（与上一轮相同，非问题项）"},
+    {"source_row": "1920 各行", "issue": "确认框风险行下约 2–3 行空白", "verdict": "not-resolved"},
+    {"source_row": "1920/125/day、1920/125/night", "issue": "差额表首屏末行“余额…”，“退款…”整行隐藏 + 约 1 行空白（已列需设计决定）", "verdict": "resolved（现 6 整行）"},
+    {"source_row": "1920/150/day、1920/150/night", "issue": "确认框右缘压背景右栏左缘（背景遮罩）", "verdict": "not-resolved"},
+    {"source_row": "1920/150/day、1920/150/night", "issue": "差额表首屏末行“净收入 5 金币”+约 1 行空白（已列需设计决定，minor）", "verdict": "resolved（现 5 整行）"},
+    {"source_row": "1920/100/day、1920/100/night", "issue": "差额表半行（上一轮已不在）", "verdict": "resolved（仍不在）"},
+    {"source_row": "1280/125 day/night", "issue": "prev_review 为 null", "verdict": "not-counted"}
+  ],
+  "new_issues": [
+    {
+      "id": "C2-R9g14B10-LAY02-DIFF-LAST-ROW-TIGHT",
+      "page": "LAY-02",
+      "variant": "1920x1080@125 day / night",
+      "description": "差额列表首屏末行“合计：出售 1 · 移动 0 · 购买 0 · 保留 7”整行可见，但与其下“详情/载入/删除”按钮行间距很小（目视约 10px），无遮挡、无半行。",
+      "severity": "minor",
+      "caused_by_batch10": "推断"
+    },
+    {
+      "id": "C2-R9g14B10-LAY02-DIFF-COIN-UNIT-SPLIT",
+      "page": "LAY-02",
+      "variant": "1280x720@150 day / night",
+      "description": "背景差额列表首屏第 2 行行首为“金币”，与上一行末“出售回收 5”数字拆开（第一行右部被确认框遮住）。D10 报告 §6-3 已列需设计决定/既有（DiffTotals 未经 R3.cjk），A1 后进入首屏可见。按口径记入 wrap_issues，不判为本批未修。",
+      "severity": "minor",
+      "caused_by_batch10": "推断（换行既有；因 A1 进入首屏而可见）"
+    }
+  ]
+}

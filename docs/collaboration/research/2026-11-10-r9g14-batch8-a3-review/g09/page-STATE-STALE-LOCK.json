@@ -1,0 +1,47 @@
+{
+  "page": "STATE-STALE-LOCK",
+  "design_read": ["pages-r3/STATE-STALE-LOCK/mockup-1920-100-day.png（两行均无同变体设计图，按此结构比对；mockup.png 未读）"],
+  "batch8_items_for_page": ["W1/W2 断行（§12.2 四条）"],
+  "common_diffs_vs_design": [
+    "横幅标题“另一窗口可能正在使用这份存档”≠设计“存档仍被占用”；横幅正文“当前仅可查看地图和帮助，不能建造或保存。若是上次异常退出留下的锁，确认其他窗口已关闭后可接管。”≠设计“上次异常退出可能留下锁；确认其他窗口已关闭后再接管。”",
+    "横幅按钮“接管此存档…”在横幅最右，设计“接管…”紧跟正文之后",
+    "多出底部状态栏只读消息条“另一个窗口可能正在使用此存档（写锁已存在），本次只读”（设计无）",
+    "收入卡“当前收入 —/秒 · 累计收入 · 近60秒 0.00 · 等待首次结算 · 尚无收入记录”≠设计“售电收入 待结算 / 首次经营结算后更新”",
+    "地图头部多出“75%”缩放徽标；顶栏“只读”带锁图标（设计纯文字）",
+    "允许差异：v3 地貌与设计插画差异"
+  ],
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/STATE-STALE-LOCK-1280x720-125-night.png",
+      "sha256_from_list": "03c12a1031d257d5dfcc604325f52e95a87f84ca684aa88db2e77c41bfaf0fe1（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无第七批复验结论；无同变体设计图，按 mockup-1920-100-day.png 结构比",
+        "common_diffs_vs_design 全部可见",
+        "“已购 8×8 · 64 格 · 外围为永久地貌”移到地图标题下（设计为地图左下浮签）；状态栏无“主题：…”段"
+      ],
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "横幅正文单行排完（止于按钮左侧）；无四条断行问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/STATE-STALE-LOCK-1920x1080-150-day.png",
+      "sha256_from_list": "5feaee08b356f3b791d004d43c5722aca33b5f6074aba058ac0f9f433113a898（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无第七批复验结论；无同变体设计图，按 mockup-1920-100-day.png 结构比",
+        "common_diffs_vs_design 全部可见",
+        "状态栏“主题：白天 · 自动跟经营时间”≠设计“主题：白天 · 演示布局”"
+      ],
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "无四条断行问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    }
+  ]
+}

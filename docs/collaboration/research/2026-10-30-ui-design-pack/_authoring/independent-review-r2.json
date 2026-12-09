@@ -1,0 +1,266 @@
+{
+  "phase": "R2-final-targeted-review",
+  "at": "2026-10-31T04:33:17.634731+00:00",
+  "reviewer": "independent design_audit，未参与R2制作",
+  "scope": [
+    "revision.js/css、portal.js/data.feedback只读审查",
+    "6张已有PNG目视；并非全量视觉或浏览器交互实测"
+  ],
+  "feedback_tracking": {
+    "count": 16,
+    "numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "missing_page_ids": [
+      "SYS-EMPTY"
+    ],
+    "verdict": "16条均可追踪至存在设计页；采纳不等于完成验证"
+  },
+  "visual_samples": [
+    "pages-r2/A-01/mockup-1920-150-day.png",
+    "pages-r2/A-03/mockup.png",
+    "pages-r2/LAY-01/mockup.png",
+    "pages-r2/REG-ALERT/mockup.png",
+    "pages-r2/SYS-NOTICE/mockup.png",
+    "pages-r2/TERRAIN-F01/mockup.png"
+  ],
+  "pending_visual": [
+    "未全量417图目视",
+    "最终雾动态未独立浏览器复验",
+    "TERRAIN-F02/F04/F05未独立目视"
+  ],
+  "positive_findings": [
+    "A-01 1920/150整幅地图可见，主要操作无重叠",
+    "A-03选择框位于风机底座，上部淡化，1×1明确",
+    "供电路径中英名称与文字状态，红缺失和橙风险样式明确",
+    "LAY-01建筑选择/地图/合法空位勾/链路/采购差额同屏",
+    "中控台开放条件明确为至少两个区域且各自链路完成",
+    "通知详细事件/时间/折叠与已读视觉明确"
+  ],
+  "findings": [
+    {
+      "id": "R2-01",
+      "priority": "P1",
+      "file": "_authoring/revision.js",
+      "line": 25,
+      "title": "操作引导尚未执行完整建造链",
+      "evidence": "落点点击丢弃坐标，确认页固定位置；查看缺失设施直接进入第5步，不经其余设施选择/放置。",
+      "recommendation": "保存落点和guide设备状态，由实际演示动作驱动步骤；或者明确标后两步未覆盖，不声称完整操作引导。",
+      "status": "resolved-source-review",
+      "recheck": "guidePoint/guideRows保存落点和已建记录，按完整GUIDE_CHAIN判断才进第5步；GUIDE-3/4已目视，但另发现SVG坐标错位R2-07。"
+    },
+    {
+      "id": "R2-02",
+      "priority": "P1",
+      "file": "_authoring/revision.js",
+      "line": 9,
+      "title": "临近寿命耗尽错误归因为出力下降",
+      "evidence": "risk收入卡称出力下降与寿命不足60秒；真实G1寿命消耗到0才停机，未证明寿命不足导致降额。",
+      "recommendation": "改成临近停机预警；收入示例不要由剩余寿命臆造降额。",
+      "status": "resolved-source-review",
+      "recheck": "income风险文案已改临近停机，不再归因出力下降。"
+    },
+    {
+      "id": "R2-03",
+      "priority": "P2",
+      "file": "_authoring/revision.js",
+      "line": 17,
+      "title": "草稿修复与差额的数据来源硬编码",
+      "evidence": "draftFixed只在添加N2设true；chain不从draftRows推导完整资格；LAY-BROKEN初始移除N2但只计7台保留/新增采购，没有区分7台世界fixture还是从8台草稿出售。",
+      "recommendation": "以明确初始草稿fixture作为唯一数据源；从行集合计算链路、数量和差额，若删除原设备应显示退售项；修复动作根据缺段选择设备。",
+      "status": "resolved-source-and-targeted-sample",
+      "recheck": "LAY-BROKEN明确7设备合成世界；原7台保留、980余额、无出售，新增占地/成本/余额按draftAdded更新；当前限定缺N2的场景以draftRows判断N2存在可满足设计演示，不代表通用链路计算实现。"
+    },
+    {
+      "id": "R2-04",
+      "priority": "P2",
+      "file": "_authoring/revision.js",
+      "line": 31,
+      "title": "通知已读后未读总数不刷新",
+      "evidence": "history标题硬编码2条未读；标已读只改行，全已读也不更新标题及各行按钮。",
+      "recommendation": "统一从通知状态计算未读数、按钮与行视觉。",
+      "status": "resolved-source-review",
+      "recheck": "updateUnread从unread DOM数量更新标题；全部已读更新所有按钮；本轮源码复核，未独立动态实测。"
+    },
+    {
+      "id": "R2-05",
+      "priority": "P2",
+      "file": "_authoring/revision.js",
+      "line": 31,
+      "title": "工程旧计时器会覆盖重置/重播状态",
+      "evidence": "播放setTimeout未保存和取消；播放后重置，2400ms后旧回调仍切换为完成；多次播放可能早完成。",
+      "recommendation": "重置/重播/跳过/离开时取消旧任务或使用代次令牌忽略旧回调。",
+      "status": "resolved-source-review",
+      "recheck": "播放/跳过/重置均clearTimeout(engineeringTimer)，本轮源码复核，未独立动态实测。"
+    },
+    {
+      "id": "R2-06",
+      "priority": "P2",
+      "file": "_authoring/revision.js",
+      "line": 29,
+      "title": "中控台截图研究点不一致",
+      "evidence": "已目视REG-ALERT：顶栏0RP，中心卡24RP；源码已有顶栏24修正。",
+      "recommendation": "待最终重渲染验证一致。",
+      "status": "resolved-source-and-targeted-sample",
+      "recheck": "已目视新REG-ALERT：顶部24RP与卡片一致。"
+    },
+    {
+      "id": "R2-07",
+      "priority": "P1",
+      "file": "_authoring/revision.js",
+      "line": 17,
+      "title": "地图SVG与建筑不同缩放坐标系，落点与选框错位",
+      "evidence": "已目视GUIDE-3：选框位于风机基座右侧。legalChecks和guide-selected的SVG默认xMidYMid meet，但底图和sprite按容器百分比stretch，非16:9容器出现错位；草稿同样使用非16:9地图。",
+      "recommendation": "同一地图所有SVG指定preserveAspectRatio=none或统一容器16:9；核验勾点与落下建筑基座一致。",
+      "status": "resolved-source-and-targeted-sample",
+      "recheck": "已目视最终GUIDE-3底座处于选框内、LAY-BROKEN合法落点与地图一致；terrain/legal/selected SVG统一preserveAspectRatio none，底部操作栏固定115px。制作侧17项证据包含勾点与选框屏幕坐标一致，未冒称本审查执行该浏览器测试。"
+    },
+    {
+      "id": "R2-08",
+      "priority": "P2",
+      "file": "_authoring/revision.js",
+      "line": 15,
+      "title": "新增自然障碍未跟随夜间调色",
+      "evidence": "已目视A-01 1920/150/night、F03/F06 night：地图与建筑已切night，岩石/灌丛仍为昼间黄绿。terrainSVG固定填色，与夜间调整亮度文案不一致。",
+      "recommendation": "为自然障碍组按theme加夜间亮度/冷色处理；不影响交互和经营时间。",
+      "status": "resolved-source-and-targeted-sample",
+      "recheck": "已目视最终TERRAIN-F03 night：新增灌丛/岩石调暗，与夜间场景亮度一致；源码night组brightness(.58) saturate(.65)。"
+    }
+  ],
+  "not_claimed": [
+    "未执行动态雾与工程播放浏览器测试",
+    "未全量检查R2全部PNG",
+    "未运行产品或改动产品/存档",
+    "用户完整16条原话未重新获得独立副本，本轮映射核查以data.feedback及父任务说明为准"
+  ],
+  "hashes": {
+    "revision.js": "a0ae9bd4d83f8b27d77474baf62588afe9e4b12d080778fe24e0ae29371174ba",
+    "revision.css": "65354ea2c8154020dca222e207297f2dd926ca509cb447f9827e5a35eafb4a41",
+    "data.json": "e9daa8af820056b9cfb1519b3f9071d66b92eb72c3747cb56342113b76267593",
+    "portal.js": "aa2717f4b25b45a0d9387482e7ee7fafa6abb1c41174f86d38a02c410e8294e6"
+  },
+  "conclusion": "本轮8项已报告问题均经相应源码或定点截图回检关闭，16条反馈可追踪。可交用户集中审核，保持pending/review；不代表用户批准、产品接入验收或417图全量视觉审查。未独立执行动态浏览器验证；已读取制作侧17项全通过证据。",
+  "recheck_at": "2026-10-31T05:08:31.732653+00:00",
+  "recheck_visual_samples": [
+    "LAY-BROKEN/mockup.png",
+    "REG-ALERT/mockup.png",
+    "GUIDE-3/mockup.png",
+    "GUIDE-4/mockup.png",
+    "TERRAIN-FOG/mockup.png",
+    "TERRAIN-F03/mockup.png",
+    "A-01/mockup-1920-150-night.png",
+    "TERRAIN-F03/mockup-1280-100-night.png",
+    "TERRAIN-F06/mockup-1280-100-night.png",
+    "TERRAIN-CLEAR/mockup.png"
+  ],
+  "hashes_recheck": {
+    "revision.js": "7bdd20901a8fc30384d5315a7a37950db8274fc510e6a08adefe49a9080f32e1",
+    "revision.css": "366164c8584fa8164385017c6f0a9ec1a7553104126fdee855a5ed912829fc40",
+    "data.json": "8e7a3fc2ad5926702de9498d203415e1b11556d2f085e0ab4bb171db79828101",
+    "portal.js": "aa2717f4b25b45a0d9387482e7ee7fafa6abb1c41174f86d38a02c410e8294e6"
+  },
+  "final_recheck_at": "2026-10-31T06:00:05.606171+00:00",
+  "final_samples": {
+    "pages-r2/GUIDE-3/mockup.png": "83cb70e588b9ca2b5db579c62ea6786f342278fa962496835829176401e8afc4",
+    "pages-r2/LAY-BROKEN/mockup.png": "2c242c966e4a8596b22493c51a4ecbf4e756e5b7bc77f51623445bf23c981887",
+    "pages-r2/TERRAIN-F03/mockup-1280-100-night.png": "4b5169e940dd6ab64c90f2f754e6b1708b2c1cac9ec78979034ca67cf6b727af"
+  },
+  "final_source_hashes": {
+    "revision.js": "e79fbe3f2ce7c01f35cffab611c82954f31d8776ec5a133153cded1fec2c2873",
+    "revision.css": "209233e454993bb82a7fa3bac6b78840c858304ebd6f823c5211e54217f04577",
+    "data.json": "cbc4ebe1a79f5864814503449c00ea5b02c52f2a7bc092bbedf53972f5a84258",
+    "portal.js": "c347246ca2736ec8abfad1041568667116790f4286fa52133174cedf979a89b2"
+  },
+  "producer_evidence_read": {
+    "file": "_authoring/verification-r2.json",
+    "result": {
+      "checks": [
+        {
+          "name": "16 feedback cards",
+          "ok": true
+        },
+        {
+          "name": "checkmark and selected base share screen coordinates",
+          "ok": true
+        },
+        {
+          "name": "chosen base remembered",
+          "ok": true
+        },
+        {
+          "name": "placement moves to chain building",
+          "ok": true
+        },
+        {
+          "name": "all supply buildings required before step5",
+          "ok": true
+        },
+        {
+          "name": "6 placed buildings in guided scene",
+          "ok": true
+        },
+        {
+          "name": "unread count decreases",
+          "ok": true
+        },
+        {
+          "name": "all read count and marks",
+          "ok": true
+        },
+        {
+          "name": "notification collapses",
+          "ok": true
+        },
+        {
+          "name": "draft inserted tower updates map",
+          "ok": true
+        },
+        {
+          "name": "draft missing clears",
+          "ok": true
+        },
+        {
+          "name": "draft price updates",
+          "ok": true
+        },
+        {
+          "name": "reset cancels old engineering timer",
+          "ok": true
+        },
+        {
+          "name": "engineering clears expansion only",
+          "ok": true
+        },
+        {
+          "name": "fog visibly animates",
+          "ok": true
+        },
+        {
+          "name": "R2 review persists",
+          "ok": true
+        },
+        {
+          "name": "export includes revised pages",
+          "ok": true
+        }
+      ],
+      "errors": []
+    },
+    "ownership": "制作侧执行；独立审查仅读取该结果，不声称独立浏览器复验"
+  }
+}

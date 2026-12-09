@@ -1,0 +1,130 @@
+{
+  "page": "T-06",
+  "batch8_items_listed": ["W1/W2 断行（§12.2 四条）"],
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/T-06/mockup.png（1280/100/day）",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/T-06/mockup-1920-100-day.png（1920/100/day）"
+  ],
+  "page_level_observation": "12 张均 Read。弹窗内容、布局与第七批相同；与第七批同位置图（只读了 1280@100 day 一张）对比，唯一可见变化是第 4 行“备份目录：s-A-09-<变体>-backup-20261109-HHMMSS”中的时间戳（第七批 175122，第八批 221650 等），已验证（目视）。推断：本页 hash 变化全部来自运行时生成的备份目录时间戳，与本批代码改动无关。",
+  "common_diff_vs_design": [
+    "仍在：背景为“无法进入存档”锁卡片页（顶栏只有“无法进入存档”、无日期/金币/研究点、无地图与右栏），设计为正常经营主界面上叠暗化弹窗",
+    "仍在：正文第 3 行“不删除旧文件；失败时会尝试改回原名，并如实显示旧档所在位置，仍停留在当前界面。”与设计“不删除旧文件；失败时恢复原目录，仍停留在当前界面。”不同",
+    "仍在：多出第 4 行“备份目录：s-A-09-…-backup-…（与原存档目录同级）”，设计无此行",
+    "仍在：标题下分隔线与按钮上分隔线为内缩细线，设计为通栏；“返回”按钮带金色焦点框；按钮区位置/尺寸与设计略有差异",
+    "仍在：底部状态栏为“主题：… · 自动跟经营时间/启动参数”+大号带框提示“world-1.json：规则或内容版本不符，原文件已保留”，设计为“供电链完整 / 主题：白天·演示布局 / 鼠标悬停查看·M 移动…”与右侧“教程 帮助 通知历史”；提示文字下沿贴近提示框下边",
+    "第七批记的 R1–R7 在 todo.json 中未展开原文，以上为本人对照设计图逐项观察，未发现第七批之后任一项被修或回退"
+  ],
+  "note": "目视结论；sha256 抄自 todo.json，未由本人重算。正文 4 行在全部 12 个变体中均为单行，无折行，因此 §12.2 四条均无可记项；“s-A-09-…-221650”拉丁/数字串完整未拆。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/T-06-1280x720-100-day.png",
+      "sha256_from_list": "f545e89cc10bb41149f99b73bcbe45be3b7f394a8755ff2ace4896ef6532b24d（未由本人重算）",
+      "result": "FAIL",
+      "diff": ["仍在：R1–R7（见 common_diff_vs_design）", "与第七批相比仅备份目录时间戳 175122→221650 变化", "对照 mockup.png（同变体）"],
+      "batch8_items": [{"item": "W1/W2 断行", "judgement": "resolved", "note": "正文全部单行，无 §12.2 问题"}],
+      "wrap_issues": [], "new_issues": [],
+      "before_read": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/T-06-1280x720-100-day.png",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/T-06-1280x720-125-day.png",
+      "sha256_from_list": "28487ef50797d39048f8535d68310707addf3a0e35349a291f2fd3599e9727d2（未由本人重算）",
+      "result": "FAIL",
+      "diff": ["仍在：R1–R7（本变体状态栏无“主题”标签，提示框贴左缘，提示文字贴框下边）", "对照 mockup.png（无同变体设计图）"],
+      "batch8_items": [{"item": "W1/W2 断行", "judgement": "resolved", "note": "正文全部单行，无 §12.2 问题"}],
+      "wrap_issues": [], "new_issues": [], "before_read": "未读", "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/T-06-1280x720-150-day.png",
+      "sha256_from_list": "6763875370b0555db16d926f8e95c6e01d89440af827b4ae6176d82b90e98767（未由本人重算）",
+      "result": "FAIL",
+      "diff": ["仍在：R1–R7（状态栏同 125%：无“主题”标签，提示框贴左缘，文字贴框下边）", "对照 mockup.png（无同变体设计图）"],
+      "batch8_items": [{"item": "W1/W2 断行", "judgement": "resolved", "note": "正文全部单行（第 4 行约占弹窗正文宽 80%），无 §12.2 问题"}],
+      "wrap_issues": [], "new_issues": [], "before_read": "未读", "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/T-06-1280x720-100-night.png",
+      "sha256_from_list": "f7e82f74480dcdfb1f1de42f4c561a573289c09057f3ef9c35f9089f05d7be2c（未由本人重算）",
+      "result": "FAIL",
+      "diff": ["仍在：R1–R7；夜间与白天画面几乎相同（状态栏主题标签为“夜晚 · 启动参数”）", "对照 mockup.png（1280/100/day，无同变体设计图）"],
+      "batch8_items": [{"item": "W1/W2 断行", "judgement": "resolved", "note": "正文全部单行，无 §12.2 问题"}],
+      "wrap_issues": [], "new_issues": [], "before_read": "未读", "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/T-06-1280x720-125-night.png",
+      "sha256_from_list": "bdddc95d7fc8fe0cdb973239d69066d03bf67cbb566254761cb5279fe04e2a77（未由本人重算）",
+      "result": "FAIL",
+      "diff": ["仍在：R1–R7（状态栏无主题标签，提示框贴左缘，文字贴框下边）", "对照 mockup.png（无同变体设计图）"],
+      "batch8_items": [{"item": "W1/W2 断行", "judgement": "resolved", "note": "正文全部单行，无 §12.2 问题"}],
+      "wrap_issues": [], "new_issues": [], "before_read": "未读", "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/T-06-1280x720-150-night.png",
+      "sha256_from_list": "70d46b14ed9eea860d0a8ec4dadb239b8dc261382ebf5740dbbb2bb12784c162（未由本人重算）",
+      "result": "FAIL",
+      "diff": ["仍在：R1–R7", "对照 mockup.png（无同变体设计图）"],
+      "batch8_items": [{"item": "W1/W2 断行", "judgement": "resolved", "note": "正文全部单行，无 §12.2 问题"}],
+      "wrap_issues": [], "new_issues": [], "before_read": "未读", "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/T-06-1920x1080-100-day.png",
+      "sha256_from_list": "ae4e20791e1ed044c72a550f4f9514e7e785c62a8e092a5056e5e95a8498c534（未由本人重算）",
+      "result": "FAIL",
+      "diff": ["仍在：R1–R7", "仍在：弹窗字号层级明显小于设计（设计标题/正文/按钮在 1920@100 更大更粗；产品正文约 15px 级、按钮更小）", "对照 mockup-1920-100-day.png（同变体）"],
+      "batch8_items": [{"item": "W1/W2 断行", "judgement": "resolved", "note": "正文全部单行，无 §12.2 问题"}],
+      "wrap_issues": [], "new_issues": [], "before_read": "未读", "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/T-06-1920x1080-125-day.png",
+      "sha256_from_list": "68401866a94c2540c1a7297fe37d5ea666227544eebdeec2a0683b4f8e2779a4（未由本人重算）",
+      "result": "FAIL",
+      "diff": ["仍在：R1–R7", "对照 mockup-1920-100-day.png（无同变体设计图）"],
+      "batch8_items": [{"item": "W1/W2 断行", "judgement": "resolved", "note": "正文全部单行，无 §12.2 问题"}],
+      "wrap_issues": [], "new_issues": [], "before_read": "未读", "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/T-06-1920x1080-150-day.png",
+      "sha256_from_list": "e485e56f49e37d5e409929378330e1363d47980e62d1ecb2c32e12c12ad8cc8e（未由本人重算）",
+      "result": "FAIL",
+      "diff": ["仍在：R1–R7", "对照 mockup-1920-100-day.png（无同变体设计图）"],
+      "batch8_items": [{"item": "W1/W2 断行", "judgement": "resolved", "note": "正文全部单行，无 §12.2 问题"}],
+      "wrap_issues": [], "new_issues": [], "before_read": "未读", "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/T-06-1920x1080-100-night.png",
+      "sha256_from_list": "ad9573e1a6b43c861bd531cb00ea92c635ce07f8cc5b38de09bb51c56d45c533（未由本人重算）",
+      "result": "FAIL",
+      "diff": ["仍在：R1–R7；弹窗字号层级小于设计（同 1920@100 day）", "对照 mockup-1920-100-day.png（无同变体设计图，主题不同）"],
+      "batch8_items": [{"item": "W1/W2 断行", "judgement": "resolved", "note": "正文全部单行，无 §12.2 问题"}],
+      "wrap_issues": [], "new_issues": [], "before_read": "未读", "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/T-06-1920x1080-125-night.png",
+      "sha256_from_list": "6972ddb51eb128a1c3f5a7dec02151913aef91aceee1f1528c7dd50170478a53（未由本人重算）",
+      "result": "FAIL",
+      "diff": ["仍在：R1–R7", "对照 mockup-1920-100-day.png（无同变体设计图）"],
+      "batch8_items": [{"item": "W1/W2 断行", "judgement": "resolved", "note": "正文全部单行，无 §12.2 问题"}],
+      "wrap_issues": [], "new_issues": [], "before_read": "未读", "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/T-06-1920x1080-150-night.png",
+      "sha256_from_list": "e258c57f964904412c59bbc7186754305468049ca65fc7d1a232570ad60ff8a8（未由本人重算）",
+      "result": "FAIL",
+      "diff": ["仍在：R1–R7", "对照 mockup-1920-100-day.png（无同变体设计图）"],
+      "batch8_items": [{"item": "W1/W2 断行", "judgement": "resolved", "note": "正文全部单行，无 §12.2 问题"}],
+      "wrap_issues": [], "new_issues": [], "before_read": "未读", "viewed": "已 Read"
+    }
+  ]
+}

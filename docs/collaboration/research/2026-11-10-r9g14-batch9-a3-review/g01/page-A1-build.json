@@ -1,0 +1,41 @@
+{
+ "page": "A1-build",
+ "design": "无设计图（todo.json design_dir 为 null）",
+ "before_read_this_page": [],
+ "rows": [
+  {
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/a1-shot/screens/a1-1280x720@100-build.png",
+   "sha256_from_list": "60dc85a3151520975565acd10a04555ab8a8e3b40e6d0a4665a63f2c61162795（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图，无法确认与效果图一致，只能记 PARTIAL。仍在：右栏风险说明 4 行“没有相邻散热设施：运行时热量只升不降。热量超 / 过 100 后，每秒额外损失 10 秒寿命；寿命耗尽会 / 发生热损坏，热修更贵，修后暂停。”，前三行排满框宽，“超/过”“会/发生”为汉字间断行（§12 不计），“100”“10 秒”未拆。仍在：建造列表末卡“降压变电站”被列表底边截去下半（只露图标上部与名称，价格行被切，既有，非本批）。右栏无整行滚动区半行；底座占地、设备参数、供电路径六卡、取消/确认放置、底栏完整。hash 变化原因目视未定位（未读 before）；目视无文字消失、截断或布局跳动迹象。",
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏首屏内容不足一屏，无被切行；建造列表末卡为卡片级截断（既有，非整行文字规则作用区）"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四条问题；未见文字消失/截断/跳动"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/a1-shot/screens/a1-1280x720@125-build.png",
+   "sha256_from_list": "3ddd3458d95a96eef0ab49d1981cbdec2af057c0c2c18d642e37eafb6aebc256（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图，只能记 PARTIAL。仍在：风险说明短版两行 + 链接“无相邻散热：超温加速寿命损失 / 超温耗尽寿命将发生热损坏。/ 查看风险详情”，首行为独立短句（段末，不计）。仍在：建造列表在“升压站”卡下方只露下一张卡上边缘（既有）。参数表右对齐、供电路径六卡、地图底部状态条“5 台设备 · 1 发电 · 2 电网 · 缺少降压站、配电站”、按钮、底栏完整。hash 变化原因目视未定位（未读 before），未见回退迹象。",
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏内容不足一屏，无被切行"},
+    {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四条问题；未见文字消失/截断/跳动"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

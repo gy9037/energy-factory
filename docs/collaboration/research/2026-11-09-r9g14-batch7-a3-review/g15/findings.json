@@ -1,0 +1,86 @@
+{
+  "group": "g15",
+  "pages": ["H08", "H09", "H10"],
+  "rows_total": 32,
+  "unique_images_read": 26,
+  "design_images_read": 6,
+  "before_images_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s4-shot-1280-day/screens/H09-1280x720-150-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-100-day.png"
+  ],
+  "sha256_note": "所有 sha256 取自 todo.json，未由本人重算。",
+  "a_items": [
+    {"item": "A1", "status": "not-in-group", "note": "本组 todo.json batch7_items 未列 A1。顺带观察：H08/H09/H10 帮助正文、标题、按钮、底部提示中未见“RP”。"},
+    {"item": "A2", "status": "not-in-group", "note": "H11 不在本组。"},
+    {
+      "item": "A3", "status": "resolved",
+      "evidence": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H09-1280x720-150-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H09-1280x720-100-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H08-1280x720-150-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-150-day.png"
+      ],
+      "reason": "32/32 行底栏按钮均为一行、等高，无竖向堆叠；底栏高度在 1280@100 约 64px、1280@125 约 58px、1280@150 约 64px，与设计 1280 约 66px 接近。H09（3 个定位目标，共 5 个按钮）在 1280@150 也能一行放下，所有变体都保留了完整“定位：”前缀，本组没有看到去掉前缀或省略号的形式。1280@150 左侧目录 H01–H14 全部可见、无滚动条，当前项（H08/H09/H10）完整可见，没有截半行。对照第六批 H09 1280@150 before：before 三个定位按钮竖排，返回/标记被拉高约 140px，目录只显示到 H12 并带滚动条，现已修复。仍与设计不一致（本项按任务要求判 resolved，但该差异按 A3 第 1 节仍属 FAIL 因素，需设计决定）：设计只有单个“定位相关入口”，产品是每个目标一个“定位：…”按钮（H09 底栏 5 个按钮）。"
+    },
+    {
+      "item": "A4", "status": "resolved",
+      "evidence": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-150-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-150-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-100-day.png"
+      ],
+      "reason": "H10 150% 首行行尾空白（第五批 C2-R9g14B5-H10-150-TAIL-GAP，约 2–3 字）已消除；H10 1920@100 before 首行尾约 4 字空白也已消除。三页 26 张不同图中没有 ≥2 字行尾空白，也没有两端对齐拉松、单字末行或行首标点。文案偏离设计原文：H09 “不保存钱”→“不保存金币”；H10 “重新计算：该台…（向下取整）”→“按该台…重新计算（向下取整）”，以及“列出售电”→“分别列出售电”。按任务要求，这些属于需设计决定，不判为本批回退。"
+    },
+    {
+      "item": "A5", "status": "not-resolved",
+      "scope": "仅 H10（H03/H11/H12/H14 不在本组）",
+      "evidence": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-100-day.png"],
+      "reason": "H10 12/12 行仍显示“需要先在地图或设备页选中一台设备，才能定位到它。”，设计图没有这一行。仍在（实现者称需设计决定，见 D7 report A5）。另：本页定位目标是“运营页 · F01 现金明细”，与“选中设备”语义不符（第五批已记）。"
+    },
+    {
+      "item": "B1", "status": "partial",
+      "evidence": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H08-1280x720-150-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H09-1280x720-150-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-100-day.png"
+      ],
+      "reason": "上报的具体项已修：H08“只 / 能”在 8 行中都未拆；H10“出 / 售”未拆，“×10%×”不再落到行首（对照 1920@100 before 确认），本组也没有看到数字与单位拆开或行首标点。但词表外的普通词仍会拆开，而且 H10 有断点迁移：H08“晚 / 高峰”“晚高 / 峰”出现在 1280@150 和 1920@125/150 的 6 行中（既有）；H09“合法退 / 款”出现在 10 行中，1280@150 还有“不保 / 存”“合 / 法”“失 / 败”（与第六批 before 相同，既有）；H10“出售储 / 能”出现在 10 行中，是本批保护“出售”后断点从“出 / 售”后移的结果，1280@125 还有“升 / 级”。没有发现因连接保护新造成的大段行尾空白、溢出或截断。"
+    },
+    {"item": "B2", "status": "not-in-group", "note": "本组页面不含滚动区首屏项；帮助目录在本组所有变体下都无需滚动，未见半行。"},
+    {"item": "B3", "status": "not-in-group"},
+    {"item": "C1", "status": "not-in-group", "note": "本组页面为帮助弹窗。右侧经营概况数值只有部分露出，未专门判定。"}
+  ],
+  "batch6_issues": {
+    "count": 0,
+    "note": "本组 32 行 batch6_issues 全部为空数组，没有需要逐条处理的第六批问题。"
+  },
+  "old_page_level_diffs": [
+    {"id": "C2-R9g14B2-HELP-DIALOG-STRUCTURE", "status": "仍在", "rows": "32/32"},
+    {"id": "C2-R9g14S-STATUSBAR-THEME-MISSING-125-150", "status": "仍在", "rows": "1280@125/150 共 12 行（H08 4、H09 4、H10 4）"},
+    {"id": "C2-R9g14S-NIGHT-BYTE-IDENTICAL", "status": "仍在", "rows": "1280@125/150 night 共 6 行"},
+    {"id": "C2-R9g14B5-H09-FOOTER-STACKED-LOCATE", "status": "部分已不在", "note": "竖向堆叠、按钮被拉高、底栏约 2 倍高、目录被压缩或截断的问题已不在；单个“定位相关入口”与多个定位按钮的形式差异仍在（需设计决定）。"},
+    {"id": "C2-R9g14B5-H10-EXTRA-SELECT-NOTE", "status": "仍在（实现者称需设计决定）", "rows": "12/12"},
+    {"id": "C2-R9g14B5-H10-150-TAIL-GAP", "status": "已不在", "rows": "1280@150 day/night、1920@150 day/night"}
+  ],
+  "new_differences": [
+    {
+      "id": "C2-R9g14B7-H10-STORAGE-SPLIT",
+      "page": "H10",
+      "variants": "1280@100 day/night、1280@125 day/night（此档表现为“升 / 级”）、1920@100/125/150 day/night；1280@150 无",
+      "phenomenon": "第一段在“出售储 / 能会丢弃成交时的实际库存”处拆开“储能”。1280@125 第二段为“出售、升 / 级、土地”，拆开“升级”。",
+      "design_basis": "pages-r3/H10/mockup.png 与 mockup-1920-100-day.png 中，“储能”“升级”都没有拆开（设计 1280 在“实 / 际库存”处断开）。",
+      "severity": "minor",
+      "caused_by_batch7": "“储 / 能”确认：对照 1920@100 before，第六批断点为“出 / 售储能”，本批“出售”加入 CJK_WORDS 并改了文案后，断点后移到“储 / 能”。“升 / 级”推断：第五批同变体断点为“土 / 地”，本批“分别列出”文案微调使断点移动。"
+    },
+    {
+      "id": "C2-R9g14B7-HELP-COMMON-WORD-SPLITS-REMAIN",
+      "page": "H08、H09",
+      "variants": "H08 1280@150 day/night、1920@125/150 day/night；H09 1280@100 day/night、1280@150 day/night、1920@100/125/150 day/night",
+      "phenomenon": "词表外的普通词仍在行尾拆开：H08“晚 / 高峰”或“晚高 / 峰”；H09“合法退 / 款”，1280@150 另有“不保 / 存金币”“＋合 / 法退款”“应用失 / 败”。",
+      "design_basis": "设计图中这些词都没有拆开（设计 1280 只有 H08“日 / 照”、H09“确认应 / 用”两处拆开）。",
+      "severity": "minor",
+      "caused_by_batch7": "否（既有）。H08“晚高峰”在第五批 body_observation_common 中已记；H09 1280@150 三处与第六批 before 相同（确认）；H09“合法退 / 款”在第五批对应位置为“≥采 / 购”（推断为同类既有现象）。本批 B1 词表没有覆盖这些词。"
+    }
+  ],
+  "result_counts": {"H08": {"PASS": 0, "FAIL": 8, "PARTIAL": 0, "not-viewed": 0}, "H09": {"PASS": 0, "FAIL": 12, "PARTIAL": 0, "not-viewed": 0}, "H10": {"PASS": 0, "FAIL": 12, "PARTIAL": 0, "not-viewed": 0}, "total": {"PASS": 0, "FAIL": 32, "PARTIAL": 0, "not-viewed": 0}}
+}

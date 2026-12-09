@@ -1,0 +1,73 @@
+diff --git a/src/formal/ui/r3_style.gd b/src/formal/ui/r3_style.gd
+index b6cbc70de..5234d049e 100644
+--- a/src/formal/ui/r3_style.gd
++++ b/src/formal/ui/r3_style.gd
+@@ -328,7 +328,67 @@ static func cjk(t: String) -> String:
+ 	t = _cjk_re[2].sub(t, WJ, true)
+ 	t = _cjk_re[3].sub(t, "–" + WJ, true)
+ 	t = _cjk_re[4].sub(t, "×" + ZWSP, true)
+-	return t
++	# R9g14b10 (E2, batch-12 e / decision §16-5 + 21:06): every paragraph (split at "\n") whose last character, before
++	# any closing punctuation / quote / bracket, is a Han character keeps it on one line with the Han character before it
++	# (WJ between), so a paragraph never ends on a one-character line (H04 赚。, H05 整。). No character changes.
++	var paras := t.split("\n")
++	for i in paras.size():
++		paras[i] = _join_tail(paras[i])
++	return "\n".join(paras)
++
++
++## R9g14b10 (E2): closing punctuation, quotes, brackets and spacing allowed after a paragraph's last character.
++const TAIL_SKIP := "，。；：、！？…）》」』〕】”’)]!?.,;:" + " \t" + WJ + NBSP + ZWSP
++
++
++static func _han(c: String) -> bool:
++	if c.length() != 1:
++		return false
++	var u := c.unicode_at(0)
++	return (u >= 0x4E00 and u <= 0x9FFF) or (u >= 0x3400 and u <= 0x4DBF) or (u >= 0xF900 and u <= 0xFAFF)
++
++
++## R9g14b10 (E2): the index of a paragraph's last "character" (skipping TAIL_SKIP), or -1.
++static func _tail_at(p: String) -> int:
++	var i := p.length() - 1
++	while i >= 0 and TAIL_SKIP.contains(p[i]):
++		i -= 1
++	return i
++
++
++static func _join_tail(p: String) -> String:
++	var i := _tail_at(p)
++	if i < 1 or not _han(p[i]) or not _han(p[i - 1]):
++		return p  # already joined (WJ before it), or not 汉字 + 汉字: unchanged (see tail_exceptions)
++	return p.substr(0, i) + WJ + p.substr(i)
++
++
++## R9g14b10 (E2): the paragraphs of t that the rule leaves unchanged and why — the last character is a digit, a Latin
++## letter, a quote mark or something else, or the character before it is not Han. For the tests and the report.
++static func tail_exceptions(t: String) -> Array:
++	var out: Array = []
++	for p in t.split("\n"):
++		var i := _tail_at(p)
++		if i < 0:
++			continue
++		var c := p[i]
++		var why := ""
++		if _han(c):
++			if i >= 1 and p[i - 1] == WJ and i >= 2 and _han(p[i - 2]):
++				continue
++			if i >= 1 and _han(p[i - 1]):
++				continue
++			why = "prev-not-han"
++		elif c >= "0" and c <= "9":
++			why = "digit"
++		elif (c >= "A" and c <= "Z") or (c >= "a" and c <= "z"):
++			why = "latin"
++		elif c in ["“", "‘", "\"", "'", "「", "『"]:
++			why = "quote"
++		else:
++			why = "other"
++		out.append({"para": plain(p), "tail": c, "why": why})
++	return out
+ 
+ 
+ ## R9g14b7 (B1): a wrapped label that follows the cjk() rules (word-bound ICU wrapping instead of arbitrary

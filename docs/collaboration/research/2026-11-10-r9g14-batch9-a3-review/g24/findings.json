@@ -1,0 +1,39 @@
+{
+  "group": "g24",
+  "items": [
+    {"id": "X1", "verdict": "not-in-group", "reason": "本组无 EXP 页/扩建弹窗。"},
+    {"id": "X2", "verdict": "not-in-group", "reason": "本组无扩建弹窗。"},
+    {"id": "X3", "verdict": "not-in-group", "reason": "本组无扩建弹窗。"},
+    {"id": "X4", "verdict": "not-in-group", "reason": "本组无扩建弹窗。"},
+    {"id": "X5", "verdict": "not-in-group", "reason": "本组无扩建弹窗。"},
+    {"id": "X6", "verdict": "not-in-group", "reason": "本组无扩建弹窗。"},
+    {"id": "R1", "verdict": "not-in-group", "reason": "本组无 FLOW-CANCEL-REPAIR。"},
+    {"id": "R2", "verdict": "not-in-group", "reason": "本组无 FIRSTRUN-tutorial。"},
+    {"id": "B2b", "verdict": "not-in-group", "reason": "本组无 12SLOT-locate / 12SLOT-tutorial。"},
+    {
+      "id": "整行规则",
+      "verdict": "resolved",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R1-1280x720-100-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R1-1280x720-150-night.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R2-1280x720-100-night.png"
+      ],
+      "reason": "3 张右栏详情滚动区首屏均无半行；1280@150 night 与第八批 before 对照目视无可辨差异（仅地图风机精灵动画帧不同），未回退。仅覆盖本组 3 张，不代表其他组。"
+    }
+  ],
+  "prev_known": [
+    {
+      "id": "C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE",
+      "row": "ZH-G1-R1 1280x720@100 day",
+      "verdict": "not-resolved",
+      "note": "仍在：警示框文字下方约 2 行高空白（minor，推断既有，非本批引起）。同样现象也见于 ZH-G1-R2 1280x720@100 night。"
+    },
+    {
+      "id": "无设计图（ZH-G1-R1 150 night、ZH-G1-R2 100 night 前轮 PARTIAL 依据）",
+      "verdict": "not-counted",
+      "note": "无设计图不是产品缺陷，仍导致只能判 PARTIAL。"
+    }
+  ],
+  "new_issues": [],
+  "note": "本组 3 行全部实际读图，结果 PARTIAL 3（无设计图）；未发现第九批新差异。"
+}

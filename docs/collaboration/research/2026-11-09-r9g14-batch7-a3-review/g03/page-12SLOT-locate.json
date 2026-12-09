@@ -1,0 +1,57 @@
+{
+  "page": "12SLOT-locate",
+  "design": "无设计图（todo.json design_dir=null）。无效果图可对照 A3 第 1 节第 1–3 条：无缺陷记 PARTIAL；见到裁切/遮挡记 FAIL。",
+  "page_level_old_diffs": "batch5_page_json / batch4_page_json 均为 null，无页面级旧差异口径。",
+  "batch7_items": "连带（无本页指定项）。注：统筹口径已说明 12SLOT-locate 1280@150“首行上半被标题栏裁去”不在第七批范围且字节未变（不在本组 rows）。",
+  "rows": [
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-100-night-locate.png",
+      "sha256_from_list": "a336e31b59125a31c75fd0ff305a52064c20eef08eb8425a019f947068e6db65（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。教程浮窗（已滚动到 F03 起）首行“F03 林间台地…”完整，无半行；6 个“定位：区域页 · Fxx”按钮第 6 个换到第二行（按钮整体换行，不拆字）；TUT-01–08 行与“复看/从这里开始/跳过此步”完整；底部“跳过全部引导/关闭”完整。浮窗位于地图区内，不压右栏。无拆词、行首标点。",
+      "batch7_items": [
+        {"item": "连带（断行保护/WORD_SMART/整行规则）", "status": "未见回退"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-150-day-locate.png",
+      "sha256_from_list": "e827209d57390233103765d0e0234e6f0db15391f90e12fd45185cb20c762b31（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无设计图。教程浮窗内容区首行“F02 河湾工厂：未启用；需 T2-00（未研究），启用费 2000 金币”上半被“教程”标题栏裁去，只剩字形下半（A3 第 1 节第 4 条裁切）——与统筹所述 1280@150 的同类问题在 1920@150 也存在；浮窗右缘越过地图压到右栏，右栏“当前收入/累计收入/等待首次结算/供电路径/设备/经营策略/研究点”首字被遮（如“共电路径”“设备”首字缺）。两项与第六批同位置图目视完全一致，既有，非本批引起；本批整行规则（R3.whole_lines）未接入此浮窗。其余 TUT 行与按钮完整。",
+      "batch7_items": [
+        {"item": "连带", "status": "未见回退；但首行裁切既有问题未修（不在本批范围）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-g03-006：1920@150 教程浮窗首行上半被标题栏裁去（既有，第六批同；第六批仅对 1280@150 记录，本变体未记）",
+        "C2-R9g14B7-g03-007：1920@150 教程浮窗压住右栏左缘，右栏多行首字被遮（既有，第六批同）"
+      ],
+      "before_read": true,
+      "before_compared": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/matrix-shot/screens/1920x1080-150-day-locate.png",
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-150-night-locate.png",
+      "sha256_from_list": "31bcb7a54665416bede0146b27ea43cae915ccb9e26f5c251502ac0d559b38ba（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无设计图。与 1920@150 day 同几何，夜间配色：浮窗首行“F02 河湾工厂…”上半被标题栏裁去；浮窗压住右栏左缘、首字被遮。本变体未对照 before（按 day 推断既有）。",
+      "batch7_items": [
+        {"item": "连带", "status": "未见回退（推断）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-g03-006（同上）",
+        "C2-R9g14B7-g03-007（同上）"
+      ],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

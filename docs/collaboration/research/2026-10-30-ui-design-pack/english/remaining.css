@@ -1,0 +1,60 @@
+/* EN-remaining1: only the eight requested design pages. No product styles. */
+body.en[data-remaining] .flow-stop b{overflow-wrap:normal;word-break:normal}
+body.en[data-remaining] .modalbody p{white-space:pre-line;line-height:1.75;max-width:72ch}
+body.en[data-remaining] .modalfoot{flex-wrap:wrap;gap:12px}
+body.en[data-remaining] .modalfoot button{min-height:44px;padding:10px 18px}
+body.en[data-remaining] .control-intro{max-width:900px}
+body.en[data-remaining] .control-intro p{max-width:72ch;line-height:1.7}
+body.en[data-remaining] .control-summary{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.en[data-remaining] .control-region h2{line-height:1.35}
+body.en[data-remaining] .control-region .row{flex-wrap:wrap}
+body.en[data-remaining] .control-region .row strong{max-width:100%}
+body.en[data-remaining="LAY-BROKEN"] .draft-workspace{grid-template-columns:240px minmax(0,1fr) 355px}
+body.en[data-remaining="LAY-BROKEN"].widewindow .draft-workspace{grid-template-columns:285px minmax(0,1fr) 400px}
+body.en[data-remaining="LAY-BROKEN"] .draft-report{display:flex;flex-direction:column;gap:12px;padding:12px}
+body.en[data-remaining="LAY-BROKEN"] .draft-report>.flow-route,body.en[data-remaining="LAY-BROKEN"] .draft-report>.card{flex-shrink:0}
+body.en[data-remaining="LAY-BROKEN"] .draft-report .actions{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+body.en[data-remaining="LAY-BROKEN"] .draft-report .actions button{min-height:40px;padding:8px 10px}
+body.en[data-remaining="LAY-BROKEN"] .draft-report>small{line-height:1.45}
+body.en[data-remaining="LAY-BROKEN"] .draft-map{overflow:auto}
+body.en[data-remaining="LAY-BROKEN"] .forecast>div{padding:10px}
+body.en[data-remaining="A-RISK"]{--side:420px}
+body.en[data-remaining="A-RISK"] .income-strip p{line-height:1.4}
+.remaining-income .row{padding:4px 0}
+.remaining-income strong{font-size:1.15em}
+.remaining-income p{line-height:1.4;margin-top:5px}
+body.en.layoutB[data-remaining="B-01"] .body{height:calc(100% - var(--top) - 100px)}
+body.en.layoutB[data-remaining="B-01"] .footer{height:100px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto 42px;gap:8px 16px;padding:10px 16px;align-content:center}
+body.en.layoutB[data-remaining="B-01"] .footer .last{display:none}
+body.en.layoutB[data-remaining="B-01"] .footer .hint{grid-column:3/5;text-align:right}
+body.en.layoutB[data-remaining="B-01"] .footer button{padding:8px 16px;grid-row:2}
+body.en.layoutB[data-remaining="B-01"] .aside{right:16px;top:calc(var(--top) + 70px);bottom:112px;width:390px;padding:10px;gap:8px}
+body.en.layoutB[data-remaining="B-01"] .asidehead{padding-bottom:6px}
+body.en.layoutB[data-remaining="B-01"] .asidebody{gap:8px}
+body.en.layoutB[data-remaining="B-01"] .card{padding:8px}
+body.en.layoutB[data-remaining="B-01"] .card h4{margin-bottom:6px}
+body.en.layoutB[data-remaining="B-01"] .flow-route{gap:22px 18px;grid-auto-rows:54px}
+body.en.layoutB[data-remaining="B-01"] .flow-stop{padding:5px 3px}
+body.en.layoutB[data-remaining="B-01"] .asidefoot button{padding:8px!important}
+body.en.layoutB[data-remaining="B-01"] .summary-inline{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+body.en.layoutB[data-remaining="B-01"] .summary-inline>div{display:flex;flex-direction:column;gap:2px}
+
+body.en[data-remaining] .income-strip>.remaining-income{display:block;width:100%}
+body.en[data-remaining] .remaining-income .row{display:flex;width:100%;padding:2px 0;align-items:center}
+body.en.layoutB[data-remaining="B-01"] .income-strip{padding:8px}
+body.en.layoutB[data-remaining="B-01"] .asidehead small{display:none}
+body.en.layoutB[data-remaining="B-01"] .asidehead{padding-bottom:4px}
+body.en.layoutB[data-remaining="B-01"] .aside{gap:6px}
+body.en.layoutB[data-remaining="B-01"] .flow-route{gap:18px}
+
+body.en.layoutB[data-remaining="B-01"] .flow-stop:nth-child(3) .flow-arrow{bottom:-18px;height:18px;line-height:18px;z-index:2}
+body.en[data-remaining="A-RISK"] .income-strip>.alert{padding:0;border:0;background:none}
+body.en[data-remaining="A-RISK"] .income-strip>.alert>b{display:none}
+body.en[data-remaining="A-RISK"] .income-strip>.alert p{margin:0;line-height:1.5}
+body.en[data-remaining="A-RISK"] .summary-inline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+body.en[data-remaining="A-RISK"] .summary-inline>div{display:flex;flex-direction:column;gap:2px}
+body.en[data-remaining="A-RISK"] .asidehead small{display:none}body.en[data-remaining="A-RISK"] .asidebody{gap:8px}body.en[data-remaining="A-RISK"] .asidebody>.card{padding:10px}
+
+body.en[data-remaining="LAY-BROKEN"] .draft-report>.flow-route{margin:0 0 4px}
+body.en[data-remaining="LAY-BROKEN"] .draft-report>.card{margin-bottom:0}
+body.en[data-remaining="LAY-BROKEN"] .draft-report>.actions{position:sticky;bottom:0;background:#172a32;padding:6px 0;flex-shrink:0;z-index:5}

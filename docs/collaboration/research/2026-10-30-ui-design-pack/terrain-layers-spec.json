@@ -1,0 +1,652 @@
+{
+  "version": "terrain-layers1",
+  "status": "specification-delivered; production-art-not-delivered",
+  "source": {
+    "file": "product/energy-factory-art-p2-r2/content/formal-f1-content-1.0.1/fields.json",
+    "sha256": "7d24b70651d2a8a74ead3c2188af946e63965c73bad68eaf94193ca3cadfd0f2",
+    "contract": "formal-f1-content-1.0.1",
+    "productHeadAtRead": "d3c1771e64fee4782a86fbb2454e416ab4310bc6",
+    "hashes": {
+      "src/formal/ui/grid_basis.gd": "24067844e14828f5f8dcacb00446d6b0d17eab2bcd5ac7f8af8b04a29f985323",
+      "src/formal/ui/field_art.gd": "ac3956bbdd823e12af89095e119d2fd21deaf2d8931e0e389c7733502e255133",
+      "src/formal/model/world.gd": "24c2f890b030b81ce0dc08a663ea7c6f098e85eb5283d6db807b869a9a9ca686"
+    }
+  },
+  "master": {
+    "cellPx": [
+      100,
+      75
+    ],
+    "paddingCells": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "mapOriginPx": [
+      200,
+      150
+    ],
+    "rectConvention": "[left,top,width,height]; half-open; x right, y down",
+    "paddingPolicy": "minimum proposed production margin; if expanded all layers and anchors change together; not additional logical land"
+  },
+  "fields": [
+    {
+      "id": "F01",
+      "name": "平原试验站",
+      "grid": [
+        16,
+        12
+      ],
+      "canvasPx": [
+        2000,
+        1200
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "initialRect": [
+        2,
+        2,
+        8,
+        8
+      ],
+      "initialPx": [
+        400,
+        300,
+        800,
+        600
+      ],
+      "initialCells": 64,
+      "permanentCells": 64,
+      "expansions": [
+        {
+          "id": "F01-E1",
+          "zone": "1",
+          "new_buildable_cells": 41,
+          "prerequisites": []
+        },
+        {
+          "id": "F01-E2",
+          "zone": "2",
+          "new_buildable_cells": 23,
+          "prerequisites": [
+            "F01-E1"
+          ]
+        }
+      ],
+      "mapping": "terrain-layers/F01/mapping.json",
+      "profile": [
+        "连贯草甸、外围林丘与低山",
+        "可购带采用连贯灌木林缘／土坡，工程后露出连续草地；不恢复散石平铺。"
+      ]
+    },
+    {
+      "id": "F02",
+      "name": "河湾工厂",
+      "grid": [
+        20,
+        16
+      ],
+      "canvasPx": [
+        2400,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "initialRect": [
+        1,
+        4,
+        8,
+        8
+      ],
+      "initialPx": [
+        300,
+        450,
+        800,
+        600
+      ],
+      "initialCells": 64,
+      "permanentCells": 110,
+      "expansions": [
+        {
+          "id": "F02-E1",
+          "zone": "1",
+          "new_buildable_cells": 71,
+          "prerequisites": []
+        },
+        {
+          "id": "F02-E2",
+          "zone": "2",
+          "new_buildable_cells": 56,
+          "prerequisites": [
+            "F02-E1"
+          ]
+        },
+        {
+          "id": "F02-E3",
+          "zone": "3",
+          "new_buildable_cells": 19,
+          "prerequisites": [
+            "F02-E2"
+          ]
+        }
+      ],
+      "mapping": "terrain-layers/F02/mapping.json",
+      "profile": [
+        "沿逻辑 ~ 格保持连续河道；外围山丘沿河湾延伸",
+        "可购带为河滩、芦苇带、堤岸土坡；工程只清理可购带，永久河道不填平，不凭插画新增桥梁。"
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "林间台地",
+      "grid": [
+        24,
+        18
+      ],
+      "canvasPx": [
+        2800,
+        1650
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "initialRect": [
+        2,
+        2,
+        8,
+        6
+      ],
+      "initialPx": [
+        400,
+        300,
+        800,
+        450
+      ],
+      "initialCells": 48,
+      "permanentCells": 186,
+      "expansions": [
+        {
+          "id": "F03-E1",
+          "zone": "1",
+          "new_buildable_cells": 56,
+          "prerequisites": []
+        },
+        {
+          "id": "F03-E2",
+          "zone": "2",
+          "new_buildable_cells": 82,
+          "prerequisites": [
+            "F03-E1"
+          ]
+        },
+        {
+          "id": "F03-E3",
+          "zone": "3",
+          "new_buildable_cells": 60,
+          "prerequisites": [
+            "F03-E2"
+          ]
+        }
+      ],
+      "mapping": "terrain-layers/F03/mapping.json",
+      "profile": [
+        "t 格永久林地与台地林冠形成连续林带",
+        "可购带用待清理林缘／倒木林丛；永久林木与可移除林木必须拆对象，不能一张树冠跨两个所有者。"
+      ]
+    },
+    {
+      "id": "F04",
+      "name": "峡谷厂区",
+      "grid": [
+        28,
+        16
+      ],
+      "canvasPx": [
+        3200,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "initialRect": [
+        2,
+        5,
+        8,
+        6
+      ],
+      "initialPx": [
+        400,
+        525,
+        800,
+        450
+      ],
+      "initialCells": 48,
+      "permanentCells": 198,
+      "expansions": [
+        {
+          "id": "F04-E1",
+          "zone": "1",
+          "new_buildable_cells": 76,
+          "prerequisites": []
+        },
+        {
+          "id": "F04-E2",
+          "zone": "2",
+          "new_buildable_cells": 37,
+          "prerequisites": [
+            "F04-E1"
+          ]
+        },
+        {
+          "id": "F04-E3",
+          "zone": "3",
+          "new_buildable_cells": 89,
+          "prerequisites": [
+            "F04-E2"
+          ]
+        }
+      ],
+      "mapping": "terrain-layers/F04/mapping.json",
+      "profile": [
+        "^ 格永久峡壁和峡谷延伸，保留逻辑通道",
+        "可购带用连续边坡土体／施工平台；不得画成需要额外解锁桥梁才能通行，不把整片峡谷删除。"
+      ]
+    },
+    {
+      "id": "F05",
+      "name": "海岸工业区",
+      "grid": [
+        28,
+        22
+      ],
+      "canvasPx": [
+        3200,
+        1950
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "initialRect": [
+        2,
+        4,
+        10,
+        8
+      ],
+      "initialPx": [
+        400,
+        450,
+        1000,
+        600
+      ],
+      "initialCells": 80,
+      "permanentCells": 258,
+      "expansions": [
+        {
+          "id": "F05-E1",
+          "zone": "1",
+          "new_buildable_cells": 122,
+          "prerequisites": []
+        },
+        {
+          "id": "F05-E2",
+          "zone": "2",
+          "new_buildable_cells": 111,
+          "prerequisites": [
+            "F05-E1"
+          ]
+        },
+        {
+          "id": "F05-E3",
+          "zone": "3",
+          "new_buildable_cells": 45,
+          "prerequisites": [
+            "F05-E2"
+          ]
+        }
+      ],
+      "mapping": "terrain-layers/F05/mapping.json",
+      "profile": [
+        "~ 格永久海面，^ 格礁岸／岩脊；海岸自然延伸",
+        "可购带为沙丘、堤岸与待整理海岸平台；清除不改变海面逻辑，不用同块石头平铺。"
+      ]
+    },
+    {
+      "id": "F06",
+      "name": "综合基地",
+      "grid": [
+        36,
+        26
+      ],
+      "canvasPx": [
+        4000,
+        2250
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "initialRect": [
+        3,
+        8,
+        10,
+        10
+      ],
+      "initialPx": [
+        500,
+        750,
+        1000,
+        750
+      ],
+      "initialCells": 100,
+      "permanentCells": 243,
+      "expansions": [
+        {
+          "id": "F06-E1",
+          "zone": "1",
+          "new_buildable_cells": 150,
+          "prerequisites": []
+        },
+        {
+          "id": "F06-E2",
+          "zone": "2",
+          "new_buildable_cells": 139,
+          "prerequisites": [
+            "F06-E1"
+          ]
+        },
+        {
+          "id": "F06-E3",
+          "zone": "3",
+          "new_buildable_cells": 304,
+          "prerequisites": [
+            "F06-E2"
+          ]
+        }
+      ],
+      "mapping": "terrain-layers/F06/mapping.json",
+      "profile": [
+        "永久河道、山脊与盆地边缘组成连贯地貌",
+        "可购带为盆地阶地、林缘与土坡；初始10×10保留，不因示例8×8缩减。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "file": "assets/revision-r3/F01-cleared.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "b3b46f8a8a2c5e3b7de56e0e56f67b296245a3f7b40f674d73904f5b40cc8b4c",
+      "use": "direction-reference-only",
+      "productionLayer": false,
+      "collisionSource": false
+    },
+    {
+      "file": "assets/revision-r3/F01-landscape.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "bf09050d28999b02d7fc57c020663deabdceb62e054fd2d5e883f69ff0098f21",
+      "use": "direction-reference-only",
+      "productionLayer": false,
+      "collisionSource": false
+    },
+    {
+      "file": "assets/revision-r3/F01-night.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "a120436f0c8387ca48e3c01d11eb759af7949fd309f4bb0ad04e70b94f106a0b",
+      "use": "direction-reference-only",
+      "productionLayer": false,
+      "collisionSource": false
+    },
+    {
+      "file": "assets/revision-r3/F02-landscape.png",
+      "size": [
+        1619,
+        971
+      ],
+      "sha256": "bca46dff551c07cac126262872dc531faa61b0ec710f462544c5cae4e807ca66",
+      "use": "direction-reference-only",
+      "productionLayer": false,
+      "collisionSource": false
+    },
+    {
+      "file": "assets/revision-r3/F02-night.png",
+      "size": [
+        1620,
+        971
+      ],
+      "sha256": "81002aa6a6e8ad069622c03fd828d7c9f5cbb3f5905eaf5d86429cf06f667c0c",
+      "use": "direction-reference-only",
+      "productionLayer": false,
+      "collisionSource": false
+    },
+    {
+      "file": "assets/revision-r3/F03-landscape.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "d4b6342b9c58a3aa6020284fc685f3d785e30accf5214a76988507f503e4d866",
+      "use": "direction-reference-only",
+      "productionLayer": false,
+      "collisionSource": false
+    },
+    {
+      "file": "assets/revision-r3/F03-night.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "d8cef3cfb51ac655089a27ce1b95675e8cb3d248fc4873e7e5598f33b71f863d",
+      "use": "direction-reference-only",
+      "productionLayer": false,
+      "collisionSource": false
+    },
+    {
+      "file": "assets/revision-r3/F04-landscape.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "e4a1f674f6e1a84ba544c7fcf306a733f1ef5d8ce9ac2f0c571ba5932c793e04",
+      "use": "direction-reference-only",
+      "productionLayer": false,
+      "collisionSource": false
+    },
+    {
+      "file": "assets/revision-r3/F04-night.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "5e58f733424b71e1a261ce652c1d473437a118f9054d616412f230d2093f8b04",
+      "use": "direction-reference-only",
+      "productionLayer": false,
+      "collisionSource": false
+    },
+    {
+      "file": "assets/revision-r3/F05-landscape.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "6fd8b15b15dabfa633b453906e512758cc9a2850b19d967b14c15c55d57ce607",
+      "use": "direction-reference-only",
+      "productionLayer": false,
+      "collisionSource": false
+    },
+    {
+      "file": "assets/revision-r3/F05-night.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "4c5a8b13a44f98f9b4fa949341375ef9e55a69bd377915809849fdbfaddd60f3",
+      "use": "direction-reference-only",
+      "productionLayer": false,
+      "collisionSource": false
+    },
+    {
+      "file": "assets/revision-r3/F06-landscape.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "949ee415d3573b97252bbd99985e8cf525b0f5f946d2c893c04eed4812928ccf",
+      "use": "direction-reference-only",
+      "productionLayer": false,
+      "collisionSource": false
+    },
+    {
+      "file": "assets/revision-r3/F06-night.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "27e64b056b5f829462ce1aa11c1bcc096da55324f2c37a3fbe04b1c840da659e",
+      "use": "direction-reference-only",
+      "productionLayer": false,
+      "collisionSource": false
+    }
+  ],
+  "F01Checklist": [
+    {
+      "id": "F01-01",
+      "name": "来源锁定",
+      "criteria": "fields.json SHA与交付相同；源画布、导出路径、制作版本、来源/工具、图层ID有记录；本清单初始均待验。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-02",
+      "name": "几何与初始区",
+      "criteria": "F01逻辑16×12；0格64；初始[2,2,8,8]，生产图初始矩形[400,300,800,600]；E1=41、E2=23、永久=64。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-03",
+      "name": "公共画布",
+      "criteria": "昼夜每层2000×1200；地图rect=[200,150,1600,900]；禁止auto-trim、自动居中和分层独立缩放。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-04",
+      "name": "逐格映射",
+      "criteria": "192个半开单元矩形；x向右/y向下；四角、中心、E1单格颈部与E2最上端单格逐一核对。原点偏差0源像素。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-05",
+      "name": "掩码精确",
+      "criteria": "初始／永久／E1／E2互斥且覆盖全画布；R8 PNG只有0/255，像素与逻辑SVG一一相同；昼夜共用。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-06",
+      "name": "图层完整",
+      "criteria": "day/night的base、permanent、E1、E2全部存在；base为不透明已清理地面；障碍层真实RGBA透明背景；上层/灯光若无则显式空数组。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-07",
+      "name": "方向回贴",
+      "criteria": "与R3连续地貌方向作同视口回贴：湖岸/山林连续，不铺重复碎石；不能以技术网格图替代美术成品；与确认稿有差异时记录为生产适配而非已批准改版。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-08",
+      "name": "移除范围",
+      "criteria": "初始、E1已购、E1+E2已购三个合法静态状态：只移除对应障碍及附属阴影/灯光，上层对象按owner移除；永久及未购区像素保持。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-09",
+      "name": "失败/重入",
+      "criteria": "未购／购买失败不清除；发布已购事实后才播工程；动画中退出/重入/切场景从已购事实重建，不再次扣款、不复生障碍。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-10",
+      "name": "昼夜配准",
+      "criteria": "同一对象ID/控制点/画布/坐标；灯光可变，地形边界不变；昼夜切换不能让可购边界或底座跳动。结构控制点误差≤1源像素，不用亮度差代替结构对齐。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-11",
+      "name": "接缝与alpha",
+      "criteria": "浅/深底和100/200%检查透明边缘，无黑白边、棋盘格、漏底、硬格状山体截断；连续地貌按E1/E2边界自然分解。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-12",
+      "name": "建筑与可用性",
+      "criteria": "空场与8设备demo分别核对；G1逻辑1×1且底座可见；永久树冠/工程尘土不挡合法格、选框、绿色✓；逻辑命中不取alpha。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-13",
+      "name": "视口矩阵",
+      "criteria": "1280×720/1920×1080 × UI100/125/150 × day/night；地图75/100/125/150及全场fit分别检查；UI比例不重复乘地图比例。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-14",
+      "name": "外围与镜头",
+      "criteria": "最大允许pan/fit下无纯色填边、黑边、重复接缝；永久外延不足则增加全层公共padding并更新manifest，或在既有镜头规则内限制露底；不得拉伸中央网格。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-15",
+      "name": "操作与持久边界",
+      "criteria": "对真实Commands/World.land检查可建集合；美术不新增桥/填河/解锁费用；按整扩建包原子购买，逐格掩码仅表现。",
+      "status": "not-tested-production-missing"
+    },
+    {
+      "id": "F01-16",
+      "name": "验收证据",
+      "criteria": "逻辑/文件检查+昼夜结构标记叠加+透明底检查+各购买状态合成+产品固定SHA截图；分别记录设计/技术/产品验收，缺一不标production-ready。",
+      "status": "not-tested-production-missing"
+    }
+  ],
+  "productionManifest": "terrain-layers/production-manifest.template.json",
+  "noProductChanges": true,
+  "productionDelivery": {
+    "version": "terrain-production-v3",
+    "status": "review",
+    "entry": "terrain-production-v3/index.html",
+    "technicalResult": "pass",
+    "visualResult": "pass",
+    "visualScope": "20 final thumbnails; independent 6 day initial",
+    "userVisualApproved": false,
+    "productIntegrated": false,
+    "manifest": "terrain-production-v3/manifest.json",
+    "legacyStatusIsHistorical": true,
+    "consumerContract": "三层互补RGBA基础地面共同绘制；障碍whole-alpha；详见v3 HANDOFF"
+  },
+  "productionDeliveryHistory": [
+    {
+      "version": "terrain-production-v2",
+      "manifest": "terrain-production-v2/manifest.json",
+      "entry": "terrain-production-v2/index.html",
+      "status": "review",
+      "legacyStatusIsHistorical": true,
+      "technicalResult": "pass",
+      "visualResult": "needs-fix",
+      "userVisualApproved": false,
+      "productIntegrated": false
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "page": "H03",
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H03/mockup.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H03/mockup-1920-100-day.png"
+  ],
+  "before_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H03-1280x720-100-day.png（核对 W3 文案恢复前后与底部“需要先在地图或设备页选中…”提示行是否为新增：旧图已有该提示行）"
+  ],
+  "page_level_diff_vs_design（本人目视，已验证）": [
+    "仍在 HELP-DIALOG-STRUCTURE 同类：标题行多“只读：查看和定位不会改动游戏”；设计“当前状态：未确认已阅读”改为底部带图标的“未确认阅读…”；另有设计没有的灰字“需要先在地图或设备页选中一台设备，才能定位到它。”（第七批旧图已有，非本批引入）；中间按钮“定位相关入口”变为“定位：运营页 · F01 风险设备”；1920@100 弹窗约 440–1480（设计约 340–1580），正文换行与设计不同。",
+    "1280@125/150：紧凑布局、段间距约 0；底栏无主题段（STATUSBAR-THEME-MISSING-125-150）。",
+    "W3：第三段已恢复设计原文“钱不够就跳过”（第七批为“钱不够时就跳过”）；三段文字与设计逐字一致（设计“100 热量 为超温”中的空格未保留，属排版空格，不计）。"
+  ],
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H03-1280x720-100-day.png",
+      "sha256_from_list": "c09e4659fec4ea048b86cb07ebee452d95547226442d81949f746f399552c22e（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "对照 mockup.png 与 before（第七批同位置）。仍在：HELP-DIALOG-STRUCTURE 同类、中间按钮文字与设计不同。第三段由第七批“…钱不够时就跳过。救 / 助：本轮…本轮 / 破产。”变为“…钱不够就跳过。救助：/ 本轮第一次…本轮破 / 产。新一轮…”。已不在：C2-R9g14B7-H03-JIUZHU-SPLIT（“救助：”整在第 1 行末）。“维修期间不发 / 电”“本轮破 / 产”按 §12 不计；第二段末行“按钮。”为段末 2 字行，不计。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "无行首禁则/×/→（“：”“。”均在行尾）；“100 热量”“5 秒”“10 寿命秒”“T2-01”均未拆；非段末行行尾无 ≥2 字空白"},
+        {"item": "W3", "verdict": "resolved", "note": "“钱不够就跳过”与设计一致；未带来行首标点或行尾空白"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H03-1280x720-100-day.png",
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H03-1280x720-125-day.png",
+      "sha256_from_list": "fa515ea6f20608aebca34161890ee2faa66b373eacd612b768db2b3056552ae5（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（以 mockup.png 为参照）。仍在：HELP-DIALOG-STRUCTURE 同类（紧凑布局，段间距几乎为 0）、STATUSBAR-THEME-MISSING-125-150。第一段“…只算一次。热 / 量高于 100 热量为超温…”（与设计图断点相同）；第二段“维修期间不发电，维修 / 也不降温”；第三段“…钱不够就跳过。救助：本轮第一 / 次因…清空资金 / 和设备…”。已不在：C2-R9g14B7-H03-ZIJIN-SPLIT（“资金”现整在行末）。“热 / 量”“本轮第一 / 次”按 §12 不计。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "无四类断行问题；“100 热量”同行"},
+        {"item": "W3", "verdict": "resolved", "note": "文案与设计一致"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H03-1280x720-150-day.png",
+      "sha256_from_list": "f5ac2d3522803f1d7ea4435b40633e698e98b49441452e0df1a895800576e418（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（以 mockup.png 为参照）。仍在：HELP-DIALOG-STRUCTURE 同类、紧凑布局、STATUSBAR-THEME-MISSING-125-150。第一段“…同一对接触只 / 算一次。”；第二段“维修期间不 / 发电…健康设备没有 / 维修按钮。”；第三段“…钱不够就跳过。救 / 助：本轮…即本 / 轮破产。”。第七批记的“只/算一次”“不/发电”“救/助”“本/轮破产”位置仍在，但均为汉字间断行，按 §12 不计。目录 14 项全可见，当前项 H03 完整。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "“助：”整体在行首为汉字，“：”未落行首；无数字单位/拉丁串拆开；非段末行行尾空白 <2 字"},
+        {"item": "W3", "verdict": "resolved", "note": "“钱不够就跳过”与设计一致"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H03-1280x720-100-night.png",
+      "sha256_from_list": "890b6aa59fe9a72cb7ff484c28eec2ef1ad59cc1b35c164128487d6dbd9d28f2（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（以 mockup.png 为参照）。弹窗与 1280@100 day 逐行相同，背景夜间、底栏“主题：夜晚 · 启动参数”。差异同 day。已不在：C2-R9g14B7-H03-JIUZHU-SPLIT。“不发 / 电”按 §12 不计。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "同 day"},
+        {"item": "W3", "verdict": "resolved", "note": "同 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H03-1280x720-125-night.png",
+      "sha256_from_list": "fa515ea6f20608aebca34161890ee2faa66b373eacd612b768db2b3056552ae5（取自 todo.json，未由本人重算；与 1280@125 day 相同）",
+      "result": "FAIL",
+      "diff": "与 1280@125 day 同 hash，照抄其结果；另：仍在 C2-R9g14S-NIGHT-BYTE-IDENTICAL。已不在：C2-R9g14B7-H03-ZIJIN-SPLIT。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "同 1280@125 day"},
+        {"item": "W3", "verdict": "resolved", "note": "同 1280@125 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H03-1280x720-125-day.png"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/H03-1280x720-150-night.png",
+      "sha256_from_list": "f5ac2d3522803f1d7ea4435b40633e698e98b49441452e0df1a895800576e418（取自 todo.json，未由本人重算；与 1280@150 day 相同）",
+      "result": "FAIL",
+      "diff": "与 1280@150 day 同 hash，照抄其结果；另：仍在 C2-R9g14S-NIGHT-BYTE-IDENTICAL。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "同 1280@150 day"},
+        {"item": "W3", "verdict": "resolved", "note": "同 1280@150 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/H03-1280x720-150-day.png"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H03-1920x1080-100-day.png",
+      "sha256_from_list": "6107a61ac43ed081bdd58ca746453dddfe56ef2ab26eba759c67b42c240fa28e（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "对照 mockup-1920-100-day.png。仍在：HELP-DIALOG-STRUCTURE 同类、中间按钮文字；弹窗较设计窄（约 440–1480 对 340–1580），正文换行与设计不同（第二段 3 行，设计 2 行）。断行与 1280@100 相同：“不发 / 电”（§12 不计）、第三段“救助：”在行末、末行“按钮。”（段末，不计）。已不在：C2-R9g14B7-H03-JIUZHU-SPLIT。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "无四类断行问题"},
+        {"item": "W3", "verdict": "resolved", "note": "文案与设计一致"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H03-1920x1080-125-day.png",
+      "sha256_from_list": "dfdef4b3405b15e8302fe2035ae63d25803567b7e2430749b1b75abc9bcce90d（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（以 mockup-1920-100-day.png 为参照）。仍在：HELP-DIALOG-STRUCTURE 同类（弹窗约 376–1544）。断行同 1920@100：“不发 / 电”“本轮破 / 产”按 §12 不计，“救助：”在行末，末行“按钮。”段末不计。已不在：C2-R9g14B7-H03-JIUZHU-SPLIT。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "无四类断行问题"},
+        {"item": "W3", "verdict": "resolved", "note": "文案与设计一致"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/H03-1920x1080-150-day.png",
+      "sha256_from_list": "62a2b3a210dabe9964a96cda5bcccf5694b763d0109626988cef4ef34c9b49f5（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（以 mockup-1920-100-day.png 为参照）。仍在：HELP-DIALOG-STRUCTURE 同类（弹窗约 278–1642，压住右栏标题与部分卡片）。第三段“…钱不够就跳过。救 / 助：本轮…即本轮 / 破产。…”：“救 / 助”仍在但为汉字间断行，按 §12 不计。观察：第三段第 1 行止于“救”（约 x=1570），正文右缘约 1609，行尾空白约 39 px ≈ 1.9 字（按本行字宽约 20.4 px/字估算），由不可断单元“助：”造成，未达 §12 第 4 条 ≥2 字阈值，不记为问题（推断，目视估算）。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "无行首禁则；无数字单位/拉丁串拆开；行尾空白最大约 1.9 字（<2，目视估算）"},
+        {"item": "W3", "verdict": "resolved", "note": "文案与设计一致"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H03-1920x1080-100-night.png",
+      "sha256_from_list": "80ac922a44bed0868837b1298b9e5c66053a79cded5dc0a5ccc7be57c70f79bb（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图。弹窗与 1920@100 day 相同，背景夜间。差异同 day。已不在：C2-R9g14B7-H03-JIUZHU-SPLIT。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "同 day"},
+        {"item": "W3", "verdict": "resolved", "note": "同 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H03-1920x1080-125-night.png",
+      "sha256_from_list": "45c1b349529e5568ae55c186575c4be93a8a3fda6d0a642fab25c54ecd37df31（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图。弹窗与 1920@125 day 相同，背景夜间。差异同 day。已不在：C2-R9g14B7-H03-JIUZHU-SPLIT。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "同 day"},
+        {"item": "W3", "verdict": "resolved", "note": "同 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H03-1920x1080-150-night.png",
+      "sha256_from_list": "dc4f49bc4809711d254a3c365d3d9e7cceb178273f8edf0e0eed23843f66d284（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图。弹窗与 1920@150 day 相同，背景夜间。差异同 day（“救 / 助”按 §12 不计；行尾约 1.9 字观察同 day）。",
+      "batch8_items": [
+        {"item": "W1/W2", "verdict": "resolved", "note": "同 day"},
+        {"item": "W3", "verdict": "resolved", "note": "同 day"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "yes"
+    }
+  ],
+  "counts": {"PASS": 0, "FAIL": 12, "PARTIAL": 0, "not-viewed": 0}
+}

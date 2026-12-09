@@ -1,0 +1,54 @@
+{
+  "scope": "R9g14 第一批 A3 静态复验补看：O/todo-55.json 的 55 张（第一次复验 V 的 not-viewed 部分）",
+  "path_prefix": "P = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14/jobs/",
+  "coverage": {"rows": 55, "actually_read_unique_images": 49, "same_hash_rows": 6, "not_viewed": 0, "note": "same-hash 行均为清单中 sha256 完全相同的路径（1280@125/150 day=night 的 OPS 三页共 5 行；OPS-LIST-1920-100-night 与 OPS-DETAIL-1920-100-night 1 行）。sha256 照清单，未由本人重算。"},
+
+  "a_rejudged": [
+    {"id": "C2-FLOW-REPAIR-MONEY", "part": "FLOW-ACTIVATE 启用确认按钮扩展部分", "verdict": "resolved",
+     "images": ["V 已看 7 张：P/r3s4-shot-1280-{day,night}/screens/FLOW-ACTIVATE-1280x720-{100,125,150}-*.png、P/r3s4-shot-1920-day/screens/FLOW-ACTIVATE-1920x1080-100-day.png", "本人补看 5 张：P/r3s4-shot-1920-day/screens/FLOW-ACTIVATE-1920x1080-125-day.png、…-150-day.png、P/r3s4-shot-1920-night/screens/FLOW-ACTIVATE-1920x1080-100-night.png、…-125-night.png、…-150-night.png"],
+     "reason": "12/12 启用确认按钮为'确认启用 · [金币图标] 2,000'，与正文'启用费 [图标] 2,000'表达统一；按钮文字深色，前缀+图标+数额整组水平、垂直居中，未见截断。FLOW-REPAIR 热修按钮部分 V 已判 12/12 resolved，本人未复看。限定：(1) 只判金额表达合同；FLOW-ACTIVATE 设计基准按钮为不可用态且无金额，不强套；(2) 按钮内图标小、灰褐描边、在琥珀底上对比低（见 C2-R9g14S-ACTIVATE-BTN-ICON-CONTRAST），V 称与 FLOW-REPAIR 设计按钮图标一致，本人未读 FLOW-REPAIR 设计图，未独立核对；如统筹认为图标样式属本 id 范围，应降为 partial 待对照；(3) 弹窗其他旧差异（背景场景、正文改写、标题字重、分隔线、焦点描边、宽度）不在本 id 内，仍在。"},
+    {"id": "C2-REG-DETAIL-MONEY", "verdict": "partial",
+     "images": ["V 已看 5 张（REG-DETAIL 1280-100/125-day、1920-100-day；REG-LOCKED 1280-100-day、1920-100-day）", "本人补看 19 张：page-REG-DETAIL.json 9 行、page-REG-LOCKED.json 10 行", "代表：P/r3s4-shot-1280-night/screens/REG-LOCKED-1280x720-100-night.png、P/r3s4-shot-1920-night/screens/REG-DETAIL-1920x1080-100-night.png"],
+     "reason": "24/24 中，REG-DETAIL'扩建费用 [图标] 492 · 需 T1-01'，REG-LOCKED'启用资金 [图标] 2,000''当前资金 [图标] 992 · 缺 [图标] 1,008'及卡片副行'启用费 [图标] 2,000'均已图标化；值列右对齐、图标基线目视对齐，night 颜色正常。覆盖缺口已补齐。仍判 partial 的原因：REG-LOCKED 卡片副行与设计'· [图标] 2000'不一致——多'启用费'字样、千分位'2,000'（仍在：C2-R9g14-REG-LOCKED-CARD-SUB，10/10 本人所看 REG-LOCKED 图均如此）。若统筹把该副行措辞/千分位另立 id 处理，则本 id 的'金额改为图标+值'部分 24/24 可视为已落实。原因行'还差 1008 金币'仍为文字，设计无此行（§4-5，原 finding 未点名，不计入本 id 判定）。"},
+    {"id": "C2-OPS-MONEY-VISIBILITY", "part": "仅图标部分", "verdict": "resolved",
+     "images": ["V 已看 5 张（OPS-DETAIL 1280-100/150-day、1920-100-day；OPS-LIST 1280-100-day；OPS-ALERT 1280-100-day）", "本人补看 31 张：page-OPS-DETAIL.json 9 行、page-OPS-LIST.json 11 行、page-OPS-ALERT.json 11 行", "代表：P/r3s4-shot-1920-night/screens/OPS-DETAIL-1920x1080-100-night.png、P/r3s4-shot-1920-day/screens/OPS-ALERT-1920x1080-100-day.png"],
+     "reason": "36/36 中凡首屏可见的居民/商业/工业电价与资金都为'[琥珀金币图标] 数值'，右对齐、基线对齐，与设计一致；未见仍为文字'金币'的电价/资金行。限定：有些图首屏没有或只露出半行 MoneyLabel，这些图只能说明'可见部分无问题'——OPS-ALERT 1280@150 day/night（首屏无任何电价/资金）、OPS-LIST 1280@150（居民电价被截半）、OPS-ALERT 1280@125（资金被截半）、OPS-ALERT 1920@150（工业电价被截）。明细列表'售电收入 1.2 金币 / 0 金币'仍为文字（§4-5，非本 id 原点名的电价/资金行）。",
+     "p1_layout_note_out_of_scope": "1280@150 首屏可见性（P1 layout）不在本批，未改，仍在：OPS-DETAIL 1280@150 day/night 首屏看不到居民电价与资金；OPS-LIST 1280@150 居民电价被截、资金可见；OPS-ALERT 1280@150 电价与资金全部在首屏外。另：1280@125 下 OPS-DETAIL 为滚动后截图（居民电价、资金可见但'实时流向/本场策略'不在首屏），OPS-ALERT 资金行被截半。"}
+  ],
+
+  "b_new_differences": [
+    {"id": "C2-R9g14S-ACTIVATE-BTN-ICON-CONTRAST", "type": "需对照确认（可能非问题）",
+     "observed": "FLOW-ACTIVATE 启用确认按钮内金币图标明显小于正文图标，且为灰褐色描边圆，在琥珀色按钮底上对比低；正文图标为琥珀实心带深色环。按钮文字本身颜色与居中正常。",
+     "image": "P/r3s4-shot-1920-day/screens/FLOW-ACTIVATE-1920x1080-150-day.png",
+     "note": "V 记录 FLOW-REPAIR 两张设计图按钮内图标同样小而偏灰；本人未读 FLOW-REPAIR 设计图，不能确认一致。"},
+    {"id": "C2-R9g14S-REG-LOCKED-150-REASON-WRAP", "type": "排版缺陷（是否本批前已有未核对）",
+     "observed": "REG-LOCKED 1280@150 原因行'未满足：科技未解锁：T2-00 热管理与维护；金币不足，还差 1008 金'折行后'币'字单独落到第二行。",
+     "image": "P/r3s4-shot-1280-day/screens/REG-LOCKED-1280x720-150-day.png（night 同）"},
+    {"id": "C2-R9g14S-REG-LOCKED-AFTER-ORPHAN-PERIOD", "type": "排版缺陷（是否本批前已有未核对）",
+     "observed": "REG-LOCKED 1920@150 '启用之后'正文'…也不会把其他场地的设备搬过来'后的句号单独落到下一行。与 V 的 C2-R9g14-REG-LOCKED-1920-ORPHAN-PERIOD（地形说明句号，1920@100）同类，但位置和缩放不同。",
+     "image": "P/r3s4-shot-1920-day/screens/REG-LOCKED-1920x1080-150-day.png（night 同）",
+     "also": "仍在：C2-R9g14-REG-LOCKED-1920-ORPHAN-PERIOD——本人在 REG-LOCKED-1920x1080-100-night 及 FLOW-ACTIVATE-1920x1080-100-night 背景中也看到地形说明句号单独成行。"},
+    {"id": "C2-R9g14S-OPS-TIME-MISMATCH", "type": "既有/fixture 时序（非本批改动）",
+     "observed": "OPS 三页所有本人所看图：顶栏'第 1 天 · 06:09'，经营时段'经营时间 第 1 天 06:10'，同屏两个时间相差一分钟。设计两处都是 06:00。",
+     "image": "P/r3s4-shot-1920-night/screens/OPS-DETAIL-1920x1080-100-night.png"},
+    {"id": "C2-R9g14S-NIGHT-BYTE-IDENTICAL", "type": "事实记录（无 night 设计图，不判错）",
+     "observed": "清单中 OPS-DETAIL/OPS-LIST/OPS-ALERT 的 1280@125、1280@150 night 与 day sha256 完全相同；本人看过的所有 night 图中 UI 外框、卡片、文字、MoneyLabel 颜色与 day 目视相同，只有地图/区域预览图变暗、状态栏'主题：夜晚 · 启动参数'文字不同（1280@125/150 状态栏不显示主题文字，故整图相同）。即 night 主题对信息页 UI 无可见影响。",
+     "image": "P/r3s4-shot-1280-night/screens/OPS-LIST-1280x720-125-night.png ≡ P/r3s4-shot-1280-day/screens/OPS-LIST-1280x720-125-day.png"},
+    {"id": "C2-R9g14S-STATUSBAR-THEME-MISSING-125-150", "type": "既有差异（未核对是否本批前已有）",
+     "observed": "1280@125/150 各页状态栏只有'供电链完整/发电停机 · 鼠标悬停查看…'，没有设计中的'主题：…'段；1280@100 与 1920 各档有。",
+     "image": "P/r3s4-shot-1280-day/screens/REG-DETAIL-1280x720-150-day.png"}
+  ],
+  "b_still_present_old_ids": [
+    "仍在：C2-R9g14-OPS-LIST-TITLE（OPS-LIST 11/11 标题'运营 · 详情'、右栏'现金与研究点明细'；OPS-LIST-1920-100-night 与 OPS-DETAIL 同字节）",
+    "仍在：C2-R9g14-REG-LOCKED-CARD-SUB（REG-LOCKED 10/10）",
+    "仍在：C2-R9g14-REG-LOCKED-1920-ORPHAN-PERIOD（见上）",
+    "仍在：C2-REG-DETAIL-COLUMNS（REG 两页 19/19 左右栏约等宽）"
+  ],
+  "b_regression_checks": {
+    "coin_icon_size_baseline": "REG/OPS 行内图标大小约等于数字字高，基线目视对齐，1280/1920 各缩放一致；未见放大、下沉或与数字重叠。未发现回归。",
+    "kv_right_align": "所有本人看过的带图标值（扩建费用、启用资金、当前资金 · 缺额、三档电价、资金）都右对齐到值列末端，与同卡无图标值（64 格、需完成 T2-00、1.10、0 研究点）右边缘对齐。未发现回归。",
+    "confirm_button_custom_draw": "FLOW-ACTIVATE 1920 五张：按钮文字深色，'确认启用 · [图标] 2,000'整组水平、垂直居中，未偏出或截断；'返回'按钮不变（带焦点描边，旧差异）。按钮内图标对比度见 C2-R9g14S-ACTIVATE-BTN-ICON-CONTRAST。禁用态和其他确认框不在本批 55 张中，not-verified。",
+    "night_moneylabel_color": "REG-DETAIL、REG-LOCKED、OPS 三页及 FLOW-ACTIVATE 背景的 night 图中，MoneyLabel 图标为琥珀色、数值为与同列其它值相同的浅色，与 day 一致；未见 follow_label 导致的颜色丢失或变暗。未发现回归。"
+  },
+  "limits": "静态截图目视；sha256 未重算；未运行引擎/GUI/产品；未读 FLOW-ACTIVATE 1280 设计图与 FLOW-REPAIR 设计图。本文件不代表批准或任何门槛通过，不宣称视觉通过。"
+}

@@ -1,0 +1,45 @@
+{
+ "group": "g01",
+ "pages": ["A1-build", "A1-default", "A1-selected", "A1-fit"],
+ "note": "四页均无设计图、均为“连带”页（无本页指定项）。以下各项判定仅基于本组 14 张图，不代表该项在全量上的结论。",
+ "a_items": {
+  "A1": {"status": "not-in-group", "reason": "帮助页项。旁证：本组顶栏/概况“研究点”可见，未见玩家可见 RP。"},
+  "A2": {"status": "not-in-group", "reason": "H11 项，不在本组。"},
+  "A3": {"status": "not-in-group", "reason": "帮助底栏项，不在本组。"},
+  "A4": {"status": "not-in-group", "reason": "帮助正文项，不在本组。"},
+  "A5": {"status": "not-in-group", "reason": "H03/H10/H11/H12/H14 项，不在本组。"},
+  "B1": {
+   "status": "not-in-group（连带观察：partial）",
+   "reason": "B1 列出的问题位置不在本组。但通用断行保护作用到 A1-build 右栏风险说明：1920@125 对照第六批，“100 热量”已不再拆开（第六批为“超过 100 / 热量后”），同时出现首行“超过”后约 2.5 字行尾空白和“会发/生热损坏”拆词；1920@150 同样；1920@100 有“热/修更贵”拆词。",
+   "paths": [
+    "…/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1920x1080@125-build.png",
+    "…/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1920x1080@150-build.png",
+    "…/suite-r3r9g14b7-r2/jobs/a1-shot/screens/a1-1920x1080@100-build.png"
+   ]
+  },
+  "B2": {"status": "not-in-group", "reason": "指定的滚动区不在本组。连带观察：A1-build 左栏建造列表末卡仍被滚动区下沿截去一部分（有“滚动查看全部建筑”提示），第六批同样存在；实现者声明整行规则未接入该列表，不计本批回退。"},
+  "B3": {"status": "not-in-group（连带观察：本组未见贴边）", "reason": "B3 指定 LAY-01。本组 A1-build/A1-selected 地图浮标“风机底座 · 1×1”在 12 个变体中末字与右缘均有可见内距；1280@100 对照第六批，标签右缘约加宽 2 px，与实现声明一致。", "paths": ["…/a1-1280x720@100-build.png", "…/a1-1920x1080@150-selected.png"]},
+  "C1": {"status": "not-in-group（连带观察）", "reason": "A1-default 1280@100 与 A1-fit 1920@100 经营概况数值字重明显重于标签，看起来是加重字面；目视无法精确区分 Medium 与其他加重字面，不强判。A1-default 与第六批目视无差别。"}
+ },
+ "batch6_issues": {"count": 0, "items": [], "note": "本组 14 行 batch6_issues 均为空数组。"},
+ "new_differences": [
+  {
+   "id": "C2-R9g14B7-A1BUILD-WARN-TAILGAP",
+   "page": "A1-build",
+   "variants": ["1920x1080@125 day", "1920x1080@150 day"],
+   "phenomenon": "右栏风险说明首行“没有相邻散热设施：运行时热量只升不降。超过”后至框右内缘约 2–2.5 字空白，原因是下一行“100 热量后”被连成不可断单元整体下移。",
+   "design_basis": "无设计图；依据任务表 A4/B1 的“行尾无 ≥2 字空白”和 A3 第 1 节文字质量要求。",
+   "severity": "minor",
+   "caused_by_batch7": "1920@125 确认（对照第六批同位置，第六批断为“超过 100 / 热量后”）；1920@150 推断（同机制，未对照）。"
+  },
+  {
+   "id": "C2-R9g14B7-A1BUILD-WARN-SPLIT",
+   "page": "A1-build",
+   "variants": ["1920x1080@125 day（会发/生）", "1920x1080@150 day（会发/生）", "1920x1080@100 day（热/修）"],
+   "phenomenon": "风险说明拆词：“寿命耗尽会发 / 生热损坏”；1920@100 为“热损坏，热 / 修更贵”。",
+   "design_basis": "无设计图；依据任务表 B1“消除拆词”目标。",
+   "severity": "minor",
+   "caused_by_batch7": "125%：拆词位置由本批改变（第六批为“热 / 损坏”拆开，本批改为“发 / 生”拆开），属既有拆词转移，非完全新增；150% 推断同上；100% 未对照第六批图，未确认是否本批引起。"
+  }
+ ]
+}

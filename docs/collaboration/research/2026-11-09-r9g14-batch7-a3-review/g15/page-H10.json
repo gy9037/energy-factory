@@ -1,0 +1,240 @@
+{
+  "page": "H10",
+  "design_refs": {
+    "read": [
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H10/mockup.png（1280/100/day）",
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H10/mockup-1920-100-day.png"
+    ],
+    "note": "1280@100 day 与 1920@100 day 有同变体设计图；其余变体无同变体设计图，以同宽 100/day 为参照。"
+  },
+  "before_read": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-100-day.png（用于判断“出 / 售”“×10%× 行首”是否修好、“储 / 能”是否新出现）"],
+  "old_diff_source": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-09-r9g14-batch5-a3-review/g2/page-H10.json（page_level_old_diffs、page_specific_diff、body_observation_common）",
+  "page_level_old_diffs_status": "仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（副标题（1920 与 1280@100）、底部大 ? 提示替代灰字“当前状态”、定位按钮“定位：运营页 · F01 现金明细”替代“定位相关入口”、1920 弹窗宽度小于设计、标题字重）。1280@125/150 仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150、C2-R9g14S-NIGHT-BYTE-IDENTICAL。仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE（底部提示下灰字“需要先在地图或设备页选中一台设备，才能定位到它。”，12/12 变体可见）。已不在：C2-R9g14B5-H10-150-TAIL-GAP（1280@150、1920@150 首行行尾现 ≤1 字）。",
+  "copy_deviation_note": "A4 文案微调：设计“实际退款在成交时重新计算：该台实际建造价×10%×剩余寿命／寿命上限（向下取整）”→ 产品“实际退款在成交时按该台实际建造价×10%×剩余寿命／寿命上限重新计算（向下取整）”；设计“现金明细列出售电收入”→ 产品“现金明细分别列出售电收入”。偏离设计原文，需设计决定，不判为本批回退。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-100-day.png",
+      "sha256_from_list": "33f06e90b82238a5b8a4fc303e1e971fce1ae6f5ef3c16f1f94208a70b8f78b5（未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup.png。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（副标题、底部 ? 提示、定位按钮文案）；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。文案与设计不同（A4 微调两处）。断行：“…×10%×剩余 / 寿命／寿命上限…”（词界）、“…出售储 / 能会丢弃…”（“储 / 能”拆词）。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "底栏三按钮一行等高，底栏高约 64px，与设计接近；保留“定位：”前缀。目录全部可见。"},
+        {"item": "A4", "status": "resolved", "note": "无 ≥2 字行尾空白、无拉松、无孤字、无行首标点。"},
+        {"item": "A5", "status": "not-resolved", "note": "仍在（实现者称需设计决定）：“需要先在地图或设备页选中一台设备，才能定位到它。”"},
+        {"item": "B1", "status": "partial", "note": "“出售”不拆、“×10%×”不在行首（已修）；但“储 / 能”拆开（词表外）。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“出售储 / 能”拆词：第六批同类断点为“出 / 售储能”，本批“出售”加入保护后断点后移到“储 / 能”（推断，由本批文案/连接保护改动引起；1920@100 已对照 before 确认）。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-125-day.png",
+      "sha256_from_list": "eaa9fdab0fd904fd3ce5a90c0d9eaf0de922558a10565929fe551afe2dc4d4bc（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（标题栏无副标题、弹窗加宽、底部 ? 提示、定位按钮文案）；仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。段落间几乎无段距。断行：“…成交时的实 / 际库存。”（第五批记为既有，与设计 1280 断点相同）、“…出售、升 / 级、土地…”（“升 / 级”拆词）。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "三按钮一行等高，底栏高约 58px；目录全部可见。"},
+        {"item": "A4", "status": "resolved", "note": "无 ≥2 字行尾空白、无拉松、无孤字。"},
+        {"item": "A5", "status": "not-resolved", "note": "仍在（实现者称需设计决定）：选中设备提示行。"},
+        {"item": "B1", "status": "partial", "note": "“出售”“剩余寿命”不拆、无 × 行首；“实 / 际”“升 / 级”拆词。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“升 / 级”拆词（第五批同变体记为“土 / 地”，本批“分别列出”文案微调使断点移动，推断由本批引起）；“实 / 际库存”既有（设计同断点）。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-150-day.png",
+      "sha256_from_list": "71731e7ea8be4493ca7435b730150d7840dc40c39771e5c4d14e82a3e58a1c0a（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE（灰字行底边约 y=622，距底栏分隔线约 9px，未被遮挡）。已不在：C2-R9g14B5-H10-150-TAIL-GAP（首行“…×10%×剩余”贴右边，次行“寿命／…出售”到边、第三行“储能会丢弃…”）。“出 / 售储能”“出 / 售、升级”拆词（第五批记）已不在。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "三按钮一行等高，底栏高约 64px；1280@150 左侧目录 H01–H14 全部可见，当前项 H10 完整，无半行。"},
+        {"item": "A4", "status": "resolved", "note": "首行行尾空白已消除（第五批 2 字），无 ≥2 字行尾空白、无拉松、无孤字。"},
+        {"item": "A5", "status": "not-resolved", "note": "仍在（实现者称需设计决定）：选中设备提示行。"},
+        {"item": "B1", "status": "resolved", "note": "“出售”“储能”“剩余寿命”“升级”均未拆；“×10%×”不在行首；“0。”未与数字拆开。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H10-1280x720-100-night.png",
+      "sha256_from_list": "3b56e81ad3ac78ebbe22be91b18d96bc6531ed3aef5c77b65273bebf09636396（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（night），以 mockup.png 为参照。与 1280@100 day 布局、断行相同（夜间地图，底栏“主题：夜晚 · 启动参数”）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE；“储 / 能”拆词。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "同 1280@100 day"},
+        {"item": "A4", "status": "resolved", "note": "同 1280@100 day"},
+        {"item": "A5", "status": "not-resolved", "note": "仍在（实现者称需设计决定）"},
+        {"item": "B1", "status": "partial", "note": "“储 / 能”拆词"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "同 1280@100 day：“出售储 / 能”拆词（推断由本批引起）。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H10-1280x720-125-night.png",
+      "sha256_from_list": "eaa9fdab0fd904fd3ce5a90c0d9eaf0de922558a10565929fe551afe2dc4d4bc（未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1280@125 day 同 hash，照抄结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "同 1280@125 day"},
+        {"item": "A4", "status": "resolved", "note": "同 1280@125 day"},
+        {"item": "A5", "status": "not-resolved", "note": "仍在（实现者称需设计决定）"},
+        {"item": "B1", "status": "partial", "note": "同 1280@125 day（实 / 际、升 / 级）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "同 1280@125 day：“升 / 级”拆词（推断由本批引起）。"}
+      ],
+      "before_read": false,
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-125-day.png"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H10-1280x720-150-night.png",
+      "sha256_from_list": "71731e7ea8be4493ca7435b730150d7840dc40c39771e5c4d14e82a3e58a1c0a（未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1280@150 day 同 hash，照抄结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "同 1280@150 day"},
+        {"item": "A4", "status": "resolved", "note": "同 1280@150 day"},
+        {"item": "A5", "status": "not-resolved", "note": "仍在（实现者称需设计决定）"},
+        {"item": "B1", "status": "resolved", "note": "同 1280@150 day"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H10-1280x720-150-day.png"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-100-day.png",
+      "sha256_from_list": "b10e878190201599b15d55fb30c9f72daa9279c277ec83b353881ce6eca9c3a0（未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup-1920-100-day.png。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗约 441–1479，设计约 341–1579；副标题；底部 ? 提示；定位按钮文案）；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。弹窗较窄，断行与设计不同（设计两段各 2 行，产品 3/2 行）。对照第六批 before：before 第 2 行以“×10%×剩余寿命”开头（× 行首）、首行末“该台实际建造价”后留约 4 字空白、第 2 行末“出 / 售储能”拆；after 首行“…建造价×10%×剩余”到边、× 不在行首、“出售”完整，但第 2 行末“出售储 / 能会丢弃”拆。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "三按钮一行等高，底栏高约 64px；带“定位：”前缀。目录全部可见。"},
+        {"item": "A4", "status": "resolved", "note": "首行行尾空白已消除（before 约 4 字），无 ≥2 字行尾空白、无拉松、无孤字。"},
+        {"item": "A5", "status": "not-resolved", "note": "仍在（实现者称需设计决定）：选中设备提示行。"},
+        {"item": "B1", "status": "partial", "note": "“出 / 售”、“×”行首已修（对照 before 确认）；新出现“储 / 能”拆开。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“出售储 / 能”拆词：before 为“出 / 售储能”，本批保护“出售”后断点后移到“储 / 能”（确认：对照 before，由本批改动引起的断点迁移）。"}
+      ],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-125-day.png",
+      "sha256_from_list": "46ca1b016beaea27bf5cec8b8e6008f17823670793aacaf86be2a8ee4822e9b4（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗约 376–1544、副标题、底部 ? 提示、定位按钮文案）；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。“出售储 / 能”拆词。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "三按钮一行等高，底栏高约 74px；目录全部可见。"},
+        {"item": "A4", "status": "resolved", "note": "无 ≥2 字行尾空白。"},
+        {"item": "A5", "status": "not-resolved", "note": "仍在（实现者称需设计决定）"},
+        {"item": "B1", "status": "partial", "note": "“出售”完整、× 不在行首；“储 / 能”拆开。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“出售储 / 能”拆词（推断由本批引起，同 1920@100）。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H10-1920x1080-150-day.png",
+      "sha256_from_list": "15b20be90b9cd4c5612618187be143f51b86c6913b4c47db1deaa9dc3ea6c3bc（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗约 278–1641 等）；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE。已不在：C2-R9g14B5-H10-150-TAIL-GAP（首行“…×10%×剩余”距右边约 1 字）。“出售储 / 能”拆词。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "三按钮一行等高，底栏高约 82px；目录全部可见。"},
+        {"item": "A4", "status": "resolved", "note": "150% 首行尾空白已消除（第五批约 3 字）；无 ≥2 字行尾空白。"},
+        {"item": "A5", "status": "not-resolved", "note": "仍在（实现者称需设计决定）"},
+        {"item": "B1", "status": "partial", "note": "“出售”完整、× 不在行首；“储 / 能”拆开。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“出售储 / 能”拆词（推断由本批引起）。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H10-1920x1080-100-night.png",
+      "sha256_from_list": "1f0036d145fbfc262b9050128d84c9762891f2783612ecee5a9a6154a7aa665c（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（night），以 mockup-1920-100-day.png 为参照。与 1920@100 day 布局、断行相同（夜间地图）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE；“储 / 能”拆词。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "同 1920@100 day"},
+        {"item": "A4", "status": "resolved", "note": "同 1920@100 day"},
+        {"item": "A5", "status": "not-resolved", "note": "仍在（实现者称需设计决定）"},
+        {"item": "B1", "status": "partial", "note": "“储 / 能”拆词"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“出售储 / 能”拆词（推断由本批引起）。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H10-1920x1080-125-night.png",
+      "sha256_from_list": "eab28b110aa405b0b15ff1e6e8c642cc3add6917a54a72615b89c5b19999f0f7（未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1920@125 day 布局、断行相同（夜间地图）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE；“储 / 能”拆词。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "同 1920@125 day"},
+        {"item": "A4", "status": "resolved", "note": "同 1920@125 day"},
+        {"item": "A5", "status": "not-resolved", "note": "仍在（实现者称需设计决定）"},
+        {"item": "B1", "status": "partial", "note": "“储 / 能”拆词"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“出售储 / 能”拆词（推断由本批引起）。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H10-1920x1080-150-night.png",
+      "sha256_from_list": "0d7e81329a53699673a5d3385822f904c54a208ef0fe6a904544cf3f85a610ef（未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1920@150 day 布局、断行相同（夜间地图）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在（实现者称需设计决定）：C2-R9g14B5-H10-EXTRA-SELECT-NOTE；已不在：C2-R9g14B5-H10-150-TAIL-GAP；“储 / 能”拆词。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "同 1920@150 day"},
+        {"item": "A4", "status": "resolved", "note": "同 1920@150 day"},
+        {"item": "A5", "status": "not-resolved", "note": "仍在（实现者称需设计决定）"},
+        {"item": "B1", "status": "partial", "note": "“储 / 能”拆词"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“出售储 / 能”拆词（推断由本批引起）。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

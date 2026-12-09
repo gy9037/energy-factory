@@ -1,0 +1,28 @@
+{
+  "page": "H01",
+  "design_used": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H01/mockup-1920-100-day.png（无同变体 night 设计图，用 1920@100 day 对照）",
+  "before_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/H01-1920x1080-100-night.png"
+  ],
+  "rows": [
+    {
+      "window": "1920x1080",
+      "scale": 100,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/H01-1920x1080-100-night.png",
+      "sha256_from_list": "dd6ced46a1294ce99da7f2d4d6c7d3e926bcddd14b542849a4c9ef292df26aa1（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 1920@100 day mockup）。与设计不一致（均为既有、与 before 相同）：帮助弹窗宽度约 x440–1480，设计约 x340–1580，明显更窄；标题行多出“只读：查看和定位不会改动游戏”副题，设计无；正文下方设计有灰字“当前状态：未确认已阅读”，实际改为弹窗底部带 ? 图标的“未确认阅读：读完后可点“标记已阅读”（打开或浏览帮助不会自动记录）”提示行，位置与样式不同；正文右侧止于约 x1445，正文区与弹窗边距不同，正文下方大面积空白（约 y520–760）；按钮“定位：运营页 · F01 实时流向”与设计“定位相关入口”文案不同；目录分隔符为全角“／”（设计“ / ”，已按 §11 第 2 条接受全角）；目录行距比设计紧（H14 在 y680，设计 y781）；右栏收入卡为“当前收入 1.20/秒…”（真实数值/状态差异，允许）。与 before（第八批同位置）逐区目视比较：弹窗、目录、正文、右栏、地图均无可辨差异（hash 差异推断为渲染/动画像素，目视无差异）。仍在：prev_review 只写“差异同 day”，上述弹窗尺寸/副题/提示行等结构差异仍在。整行规则：帮助目录 H01–H14 全部完整、正文区无半行，未见回退。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "帮助目录与正文首屏无半露文字行；与 before 目视无差异，无回退"},
+        {"item": "断行 §12.2 四条", "verdict": "resolved", "note": "正文“接入/站”“下送多/少”为汉字间断行（§12 不计）；行首无禁则标点；“N1”“N4”等拉丁数字串未拆；非段末行行尾空白均 <2 字宽"},
+        {"item": "其他连带变化", "verdict": "resolved", "note": "目视与 before 无可辨差异"},
+        {"item": "X1–X6、R1、R2、B2b", "verdict": "not-applicable", "note": "本页无扩建弹窗、维修进度、首启教程浮窗"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    }
+  ]
+}

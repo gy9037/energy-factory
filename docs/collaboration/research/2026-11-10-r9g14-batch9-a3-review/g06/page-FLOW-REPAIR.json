@@ -1,0 +1,100 @@
+{
+  "page": "FLOW-REPAIR",
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/FLOW-REPAIR/mockup.png（1280/100/day）"
+  ],
+  "page_level_diffs": {
+    "note": "prev 中“页面级 (c)(d)”为第八批复验组代号，本人未读定义；下列为本人独立所列，均仍在",
+    "P1": "弹窗：设计标题“热损坏 · 热修确认”，正文 3 行（“热损坏。/ 热修费用 [金币] 120 · 10 秒；维修不降温，修完后暂停发电。/ 需要手动恢复，取消不退费用。”）；实现标题“热损坏 · 热修确认（#1）”，正文 8 行（设备/类别/费用/时长/当前温度/散热/修完后…/当前余额），信息量与层级和设计不同；“返回”带金色焦点框",
+    "P2": "右栏：设计为“收入与供电”；实现为设备详情“风力发电机 · 已建设 · 热损坏”，底部有“热修…（[金币] 120 · 10 秒）”按钮与“移动/恢复发电/升级”",
+    "P3": "地图底部多“新手教程”入门条；工具条多“75%”；1280@150 地图标题区两行"
+  },
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-1280x720-100-day.png",
+      "sha256_from_list": "254339f2b3e65c8d33655bf1567a820f35b4bb541ce3bc9ca9c9a974bfe96b71（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "对照 mockup.png（同变体）",
+        "仍在：页面级 (c)(d)（本人所列 P1–P3 均在）",
+        "仍在（第八批已不在的半行截断未回来）：右栏供电路径卡只露“供电路径”标题与卡左右边框，节点行整行不显示，卡底边不可见，其下接“热修…（[金币] 120 · 10 秒）”按钮；无半行文字",
+        "弹窗 8 行均单行，“100 时发电”“10 秒寿命”数字单位同行"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "墨迹带规则未使节点行以半行形式出现；无半行文字"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；与 prev 描述一致（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [
+        "minor（已列需设计决定，D8 §6 第 2 条）：右栏“供电路径”卡只露标题与上半边框，卡下部无底边（开口卡片）"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-1280x720-150-day.png",
+      "sha256_from_list": "2d952aed528b943a3e37d366020711c89f8b601213cf531c58891c9fd8c84ba4（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，参照 mockup.png",
+        "仍在：页面级 (c)(d)；状态栏无“主题：…”段",
+        "仍在：弹窗覆盖左中部大部分并压到右栏左半（x≈937–1138）",
+        "仍在：右栏“热修…”按钮上方只见一条卡片上边框（供电路径卡，标题与节点均整行隐藏）；无半行文字"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行文字"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "弹窗 8 行单行，无四条断行问题（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [
+        "minor（已列需设计决定，D8 §6 第 2 条）：右栏供电路径卡只露上边框（一条横线 + 圆角）"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-REPAIR-1280x720-100-night.png",
+      "sha256_from_list": "eb12f04af7f0d116c16b050de2239e62ab521b2403b625ec65cb6470095c7502（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，参照 mockup.png",
+        "仍在：同 1280/100/day，地图变暗，状态栏“主题：夜晚 · 启动参数”；页面级 (c)(d)",
+        "仍在：路径卡节点行整行隐藏，只露标题（第八批已消除的半行截断未回来）"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行文字"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [
+        "minor（已列需设计决定）：同 1280/100/day，“供电路径”卡只露上部"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-REPAIR-1280x720-150-night.png",
+      "sha256_from_list": "906e0e8519b57de55ce8251c2505f1cc842daef7c654cd7380b68bd0297abdf5（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，参照 mockup.png",
+        "仍在：同 1280/150/day，地图变暗；页面级 (c)(d)；状态栏无“主题：…”段",
+        "仍在：供电路径卡只露上边框"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行文字"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [
+        "minor（已列需设计决定）：同 1280/150/day，供电路径卡只露上边框"
+      ],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

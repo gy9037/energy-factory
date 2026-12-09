@@ -1,0 +1,338 @@
+{
+ "source": "research/2026-11-10-r9g14-claude-dev-batch10-design/screenshots.json（第十批 suite-r3r9g14b10-r2）对 research/2026-11-10-r9g14-claude-dev-batch9-exp04/screenshots.json（第九批 suite-r3r9g14b9）按位置 hash 不同",
+ "pages": [
+  {
+   "page": "FLOW-REPAIR-DISABLED",
+   "images": 8,
+   "batch10_items": [
+    "B1 卡片：滚动区首屏每张卡要么卡头（上边框+标题行）完整可见、要么整卡不可见；不得只露卡上边框；可见箭头所属那一排必须可见；被裁卡底部开口、不画假下边框",
+    "整行规则不回退：滚动区首屏末行与到底时首行不得出现半行",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）；E2 未实现，不检查段末单字"
+   ],
+   "design_dir": null,
+   "design_files": []
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "images": 9,
+   "batch10_items": [
+    "B1 卡片：滚动区首屏每张卡要么卡头（上边框+标题行）完整可见、要么整卡不可见；不得只露卡上边框；可见箭头所属那一排必须可见；被裁卡底部开口、不画假下边框",
+    "整行规则不回退：滚动区首屏末行与到底时首行不得出现半行",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）；E2 未实现，不检查段末单字"
+   ],
+   "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/FLOW-UPGRADE",
+   "design_files": [
+    "mockup-1920-100-day.png",
+    "mockup.png"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "page": "FLOW-REPAIR-DISABLED",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-100-day.png",
+   "sha256": "8f503d35e338ae84d5b6821b339c990b62cca0ea3bc2fcdeedb0e6c1ff61f450",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-100-day.png",
+   "prev_review": {
+    "source": "batch9-review",
+    "result": "FAIL",
+    "diff": [
+     "无设计图",
+     "仍在：(c)(d)（第八批复验组代号，本人未读定义；可见的与 FLOW-REPAIR 同类页面级差异——弹窗 8 行、标题带“（#1）”、右栏为设备详情、地图底部入门条——均在）",
+     "仍在：供电路径卡只露“供电路径”标题，节点行整行隐藏，卡无底边，其下至“移动/恢复发电/升级”按钮行约 50 px 空白（第八批已消除的按钮行截断未回来）",
+     "弹窗末行“当前余额 [金币] 50，不足（还差 [金币] 70）”与禁用按钮“确认热修 · [金币] 120（不可用）”完整，无 §12.2 问题；背景超温提示大部分被弹窗遮挡，可见部分无 §12.2 问题"
+    ],
+    "wrap_issues": [],
+    "new_issues": [
+     "minor（已列需设计决定，D8 §6 第 1、2 条）：右栏“供电路径”卡只露标题，卡无底边，其下至按钮行约 50 px 空白"
+    ]
+   }
+  },
+  {
+   "page": "FLOW-REPAIR-DISABLED",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-125-day.png",
+   "sha256": "5b818c629628e4ee11c8444093e5934ebf9b6e9046cdd0940e551f1884fd1d41",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-125-day.png",
+   "prev_review": {
+    "source": "batch8-review（第九批字节未变，沿用）",
+    "result": "FAIL",
+    "diff": "无设计图。弹窗正文 8 行单行、按钮完整。仍在：(c)(d)；仍在：STATUSBAR-THEME-MISSING-125-150。已不在：供电路径卡被底部按钮行截断只露“发电/升压/输电”上半（现只露“供电路径”标题）。背景超温提示露出“损失10秒寿命 / 也会扣除寿命。”，与第七批同，未见行首标点；上行大部分被弹窗遮挡，是否段末无法判断，未计。",
+    "wrap_issues": [],
+    "new_issues": [
+     "minor：“供电路径”卡只露标题与上部；需设计决定（D8 §6 第 2 条）"
+    ]
+   }
+  },
+  {
+   "page": "FLOW-REPAIR-DISABLED",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-150-day.png",
+   "sha256": "1b9c74e23b1fda7a8d8de7e740d8bbe92b6beb5979197569f92d43198339e829",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-150-day.png",
+   "prev_review": {
+    "source": "batch8-review（第九批字节未变，沿用）",
+    "result": "FAIL",
+    "diff": "无设计图。页面级 (c)(d)；状态栏无“主题：…”段。弹窗压到右栏左半。右栏“供电路径”标题可见（卡只露上部）。第七批无本行记录。",
+    "wrap_issues": [],
+    "new_issues": [
+     "minor：“供电路径”卡只露标题与上部；需设计决定"
+    ]
+   }
+  },
+  {
+   "page": "FLOW-REPAIR-DISABLED",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-night/screens/FLOW-REPAIR-DISABLED-1280x720-100-night.png",
+   "sha256": "a9f90222a20ad993f75b7ae2924fe7cc4ca1910b9fe836de1f0080645ade299f",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-REPAIR-DISABLED-1280x720-100-night.png",
+   "prev_review": {
+    "source": "batch9-review",
+    "result": "FAIL",
+    "diff": [
+     "无设计图",
+     "仍在：同 1280@100 day，地图变暗，状态栏“主题：夜晚 · 启动参数”；(c)(d)",
+     "仍在：开口卡片 + 约 50 px 空白（第八批已消除的截断未回来）"
+    ],
+    "wrap_issues": [],
+    "new_issues": [
+     "minor（已列需设计决定）：同 1280@100 day（开口卡片 + 约 50 px 空白）"
+    ]
+   }
+  },
+  {
+   "page": "FLOW-REPAIR-DISABLED",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-night/screens/FLOW-REPAIR-DISABLED-1280x720-125-night.png",
+   "sha256": "b7c9488e3370b599eb8c1f1902bf6db096bee871cd97924ef89fe944d680bad4",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-REPAIR-DISABLED-1280x720-125-night.png",
+   "prev_review": {
+    "source": "batch8-review（第九批字节未变，沿用）",
+    "result": "FAIL",
+    "diff": "无设计图。同 1280@125 day，地图变暗。仍在：(c)(d)；STATUSBAR-THEME-MISSING-125-150。已不在：供电路径卡截断。",
+    "wrap_issues": [],
+    "new_issues": [
+     "minor：同 1280@125 day；需设计决定"
+    ]
+   }
+  },
+  {
+   "page": "FLOW-REPAIR-DISABLED",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-night/screens/FLOW-REPAIR-DISABLED-1280x720-150-night.png",
+   "sha256": "00e4e619f35f8f17fb3dcac6b97beee56d5954aefdfc56f90238b825aa68f86f",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-REPAIR-DISABLED-1280x720-150-night.png",
+   "prev_review": {
+    "source": "batch8-review（第九批字节未变，沿用）",
+    "result": "FAIL",
+    "diff": "无设计图。同 1280@150 day，地图变暗。页面级 (c)(d)；状态栏无“主题：…”段。第七批无本行记录。",
+    "wrap_issues": [],
+    "new_issues": [
+     "minor：同 1280@150 day；需设计决定"
+    ]
+   }
+  },
+  {
+   "page": "FLOW-REPAIR-DISABLED",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/FLOW-REPAIR-DISABLED-1920x1080-150-day.png",
+   "sha256": "b1287355208fc6c5ee16ea5b607888c3f07df475308bdfde6562479e0231767c",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-REPAIR-DISABLED-1920x1080-150-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier（第八、九批字节未变，沿用）",
+    "batch7_review": {
+     "main": {
+      "result": "FAIL",
+      "diff": "无设计图。仍在：(c)(d)；BG-WARN-LEFT-CLIP。背景超温提示同 125%：“损失 / 10 秒寿命；…只有相 / 邻散热设施能降温。”，“相/邻”拆词。",
+      "new_issues": [
+       "C2-R9g14B7-REPAIR-BG-WARN-REWRAP-SPLIT：同 1920@125"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "page": "FLOW-REPAIR-DISABLED",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-night/screens/FLOW-REPAIR-DISABLED-1920x1080-150-night.png",
+   "sha256": "b5a4faa189615447e01a7b11385c421492f1b83a9f2777f890ac56fab05ae5d6",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/FLOW-REPAIR-DISABLED-1920x1080-150-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier（第八、九批字节未变，沿用）",
+    "batch7_review": {
+     "main": {
+      "result": "FAIL",
+      "diff": "无设计图。同 1920@150 day，地图变暗。仍在：(c)(d)；BG-WARN-LEFT-CLIP。“相/邻”拆词。",
+      "new_issues": [
+       "C2-R9g14B7-REPAIR-BG-WARN-REWRAP-SPLIT：同 1920@150 day"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/FLOW-UPGRADE-1280x720-125-day.png",
+   "sha256": "bdd514a1313acb277783390f6abc7d0afd233c7c4c58bad52c7de8e381be778e",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/FLOW-UPGRADE-1280x720-125-day.png",
+   "prev_review": {
+    "source": "batch8-review（第九批字节未变，沿用）",
+    "result": "FAIL",
+    "diff": "无同变体设计图（以 mockup.png 为参照）。仍在：D1–D4（第七批 P1–P4；底栏无主题段 STATUSBAR-THEME-MISSING-125-150）。弹窗约 212–1066，正文 4 行均单行完整。",
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-100-night.png",
+   "sha256": "695b2e1d2ce30ef291ae188eb8c69189f8eb80873a0593f98f8fff565bbc792c",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-100-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier（第八、九批字节未变，沿用）",
+    "batch7_review": {
+     "main": {
+      "result": "FAIL",
+      "diff": "无同变体设计图（以 mockup.png 为参照）。同 1280@100 day，地图变暗，底栏“主题：夜晚 · 启动参数”。仍在：P1–P4。",
+      "new_issues": []
+     }
+    }
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-125-night.png",
+   "sha256": "d974bf6d83fcd7d641b46867322c0b0807d52c7d2cd8f5c4eeb41609c64c8273",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-125-night.png",
+   "prev_review": {
+    "source": "batch9-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图（未读 mockup.png，按上轮描述与 1920 设计图类推）。仍在：D1–D4（P1–P4：正文 4 行文案与设计 3 行不同、右栏为设备详情而非收入与供电、右栏底部按钮为移动/暂停发电/升级而非查看运营/扩建土地、地图标签）；仍在：STATUSBAR-THEME-MISSING-125-150（底栏无“主题：夜晚”段）。与 before（第八批同位置）逐区对照：目视与 before 无可辨差异（推断 hash 差异来自地图动画小块等渲染细节）。",
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-150-night.png",
+   "sha256": "7b516c1ef56912fb99b825ff3a0ecc832c91eeeb8fddede82a594138e94fb774",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-150-night.png",
+   "prev_review": {
+    "source": "batch9-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图。弹窗约 x 140–1138，正文 4 行单行完整，最长行（占地、位置…等级 0）右侧余约 70 px。仍在：D1–D4（P1–P4）；仍在：STATUSBAR-THEME-MISSING-125-150（底栏无主题段）；仍在：背景标签（风机底座）与右栏设备参数/供电路径左半被弹窗遮挡。未读 before。",
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-100-day.png",
+   "sha256": "d5493c64fd1b4eccaccd61f99885f53745fec0c0557031b5972cd1f7a52f6c23",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-100-day.png",
+   "prev_review": {
+    "source": "batch9-review",
+    "result": "FAIL",
+    "diff": "对照 mockup-1920-100-day.png：仍在：P1–P5（正文 4 行文案与设计 3 行“L0 → L1，费用 288。/尚未研究 T1-01…/位置、占地 1x1…”不同；右栏为风力发电机设备详情而非“收入与供电”+经营概况；底部按钮为移动/暂停发电/升级而非查看运营/扩建土地；地图标签“风机底座 · 1×1”设计无；弹窗宽度 580–1340 比设计 535–1385 窄、标题字号比设计小、按钮区无分隔底色）。标签“风机底座 · 1×1”完整。未读 before。",
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-125-day.png",
+   "sha256": "0d88214f7693a77c10fe6761c51766a1da3646b4e9ec564dec90f81d51488a9e",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-125-day.png",
+   "prev_review": {
+    "source": "batch9-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图（以 mockup-1920-100-day.png 为参照）。仍在：P1–P4（正文文案、右栏内容、底部按钮、地图标签）。正文 4 行单行完整。未读 before。",
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-150-day.png",
+   "sha256": "c1783b68813040fef1230f86eb3cea7ced4f8d26c4bbd21402fcc2e70de73992",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-150-day.png",
+   "prev_review": {
+    "source": "batch9-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图。仍在：P1–P4。标签“风机底座 · 1×1”紧贴弹窗左缘（约 x 450 vs 弹窗 x 461）但未被遮挡。正文 4 行单行完整。未读 before。",
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-night/screens/FLOW-UPGRADE-1920x1080-100-night.png",
+   "sha256": "99faf70d6f89b3f0f7aca4bbbfb615331fa17b0d2985fe1011993dcad6381791",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/FLOW-UPGRADE-1920x1080-100-night.png",
+   "prev_review": {
+    "source": "batch9-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图。同 1920@100 day，地图变暗，底栏“主题：夜晚 · 启动参数”。仍在：P1–P5。未读 before。",
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "FLOW-UPGRADE",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-night/screens/FLOW-UPGRADE-1920x1080-150-night.png",
+   "sha256": "9dbefe17a271c954b2d821dd92e612b7503dc233453065ceb5fd8a8295c49c2f",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/FLOW-UPGRADE-1920x1080-150-night.png",
+   "prev_review": {
+    "source": "batch8-review（第九批字节未变，沿用）",
+    "result": "FAIL",
+    "diff": "无同变体设计图。同 1920@150 day，地图变暗。仍在：P1–P4。",
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "window": "1280x720",
+  "scale": 150,
+  "theme": "day",
+  "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/LAY-07-1280x720-150-day.png",
+  "sha256_from_list": "6937612f8ade91361f713992be257cd2162084d2362c9c6821b739db3b4ca7a0（取自 todo.json，未由本人重算）",
+  "result": "FAIL",
+  "diff": "无同变体设计图，以 mockup.png 为参照（本会话未重读设计图，页面级差异沿用 prev_review）。仍在：页面级差异 ①–④。模态正文两行完整。已不在：背景差额列表首屏 1 整行“差额表（当前预览，实际经营”+空白——现标题句不在，差额列表首屏 2 整行“采购支出 0 金币 · 出售回收 5”“金币”，无半行，紧接按钮行；首条金额本图可见。新见（before 已读对照）：第 2 行只有单位“金币”，与上行末数字“5”拆行（数字与单位分开，§12.2(2)）；before 该位置为标题句，故为第十批 A1 改动后新出现的拆行。仍在（before 相同，prev_review 未记）：背景建造列表第 3 卡“太阳能电站”只露上边框、图标上半与标题上半“太阳”，标题行下半被列表底裁掉（左半可见部分；右侧被模态盖住）——建造列表末卡未顺带改善。仍在：风力发电机副行“© 360 · 1×1 · 可规划”下半被模态上沿盖住（背景层遮挡，before 相同）。右栏供电路径卡 2 排完整；右栏预览末行“撤销新增”整行。除差额列表外目视与 before 无可辨差异（已读 before）。",
+  "batch10_items": {
+    "A1": "resolved（标题句不在；首屏 2 整行、无半行）；但第 2 行出现“5 / 金币”数字与单位拆行，见 wrap_issues 与 new_issues",
+    "B1": "右栏路径卡：无问题（2 排完整，箭头所属排可见）；建造列表末卡：not-resolved（只露上边框+标题上半，before 相同，未顺带改善）",
+    "整行规则": "差额列表与右栏预览无半行；建造列表末卡标题行只露上半（before 相同，非回退）",
+    "C1": "not-applicable",
+    "D2": "not-applicable"
+  },
+  "wrap_issues": [
+    "差额列表第 1 行末“出售回收 5”与第 2 行“金币”拆开：数字与单位分开（§12.2(2)）"
+  ],
+  "new_issues": [
+    "差额列表“5 / 金币”数字与单位拆行（A1 改动后新出现，minor/major 见 findings）",
+    "建造列表第 3 卡“太阳能电站”只露上边框与标题上半（before 相同，prev_review 未记；B1 规则下属卡头不完整）"
+  ],
+  "before_read": true,
+  "viewed": true
+}

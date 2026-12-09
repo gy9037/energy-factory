@@ -1,0 +1,69 @@
+{
+ "at": "2026-11-09T10:08+0800",
+ "by": "OpenCode coordinator (claude-opus-5-5), limited engineering check, not visual acceptance",
+ "batch5": {
+  "session": "c5d3d974-1ef2-46e3-9db3-45368acf2056",
+  "model_in_stream": "claude-opus-5-5",
+  "cost_usd": 8.1,
+  "exit": 0,
+  "finished": "2026-11-09T10:06:24+0800",
+  "commit": "7beec04d9ac4f5015a390cca98b2065194e8ecdf",
+  "parent": "57d43e6291624c0862fced9f66f108b4b435a73e",
+  "branch": "feature/ui-r9g14-batch5",
+  "files": 4,
+  "suite": "suite-r3r9g14b5",
+  "final_integrity_sha256": "20cdc43599db7f3887fff9e708a93d9b338a34346335d2a132edda6cad142ce8",
+  "pass": true,
+  "source_unchanged": true,
+  "jobs": 28,
+  "checks": 71312,
+  "failures": 0,
+  "screenshots": 216,
+  "missing": 0,
+  "hash_mismatch": 0,
+  "writes_outside_scope": [],
+  "worktree_dirty_src_tests_content": 0,
+  "kill_commands": 0,
+  "needs_design": [
+   "H05 second line may start with →",
+   "H02 para3 150% trailing gap",
+   "（不可用） placement after amount vs hide amount",
+   "disabled state still demo-only (except EXP-04)"
+  ]
+ },
+ "font_lock": {
+  "session": "13e28f11-55ee-471f-9dd5-059d3b874e8b",
+  "cost_usd": 1.54,
+  "exit": 0,
+  "writes_outside": [],
+  "tag": "2.005R",
+  "commit": "6c709ca72d3d7c46ab42ebecc1a26e7d69595a37",
+  "asset": "19_SourceHanSansCN.zip sha256 3a769d1b…6236 (50,700,226 B)",
+  "weights": {
+   "Regular": 8429224,
+   "Medium": 8406556,
+   "Bold": 8569308
+  },
+  "hash_recheck": "6/6 OK",
+  "coverage_missing": [
+   "U+2717 ✗ formal_main.gd:2861"
+  ],
+  "godot_load": "not tested",
+  "specimen": "read by executor and coordinator",
+  "notes": "CN regional subset chosen over SC full (half size, same coverage for product strings); fullwidth ·/× width change flagged"
+ },
+ "batch09_review": {
+  "session": "6f39a783-ed5b-4e0d-a494-5d68d52408ed",
+  "cost_usd": 2.78,
+  "exit": 0,
+  "writes_outside": [],
+  "bash": 0,
+  "png_reads": 24,
+  "verdict": "accept-candidate-for-coordinator",
+  "new_issues": [
+   "R9d8-B09-R01 low: outer-box vs padding-box convention (W vs W-2) both symmetric; needs PM pick",
+   "R02-R04 info"
+  ],
+  "coordinator": "limited accept of review conclusion; design candidate NOT approved for product integration"
+ }
+}

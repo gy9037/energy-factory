@@ -1,0 +1,757 @@
+{
+ "source": "research/2026-11-10-r9g14-claude-dev-batch9-exp04/screenshots.json（第九批 suite-r3r9g14b9）对 research/2026-11-09-r9g14-claude-dev-batch8-wrap/screenshots.json（第八批 suite-r3r9g14b8-r2）按位置 hash 不同",
+ "pages": [
+  {
+   "page": "EXP-03",
+   "images": 12,
+   "batch9_items": [
+    "X2 1920 次要文字 14/16/18（1280 保持 12/14/16）",
+    "X5 红色原因行金额改金币图标+数值",
+    "X6 表格标签亮色 #deeaed 400",
+    "X1/X3/X4 不应变化（原因块保留、弹窗尺寸、状态行）",
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/EXP-03",
+   "design_files": [
+    "mockup-1920-100-day.png",
+    "mockup.png"
+   ]
+  },
+  {
+   "page": "EXP-04",
+   "images": 12,
+   "batch9_items": [
+    "X2 1920 次要文字 14/16/18（1280 保持 12/14/16）",
+    "X5 红色原因行金额改金币图标+数值",
+    "X6 表格标签亮色 #deeaed 400",
+    "X1/X3/X4 不应变化（原因块保留、弹窗尺寸、状态行）",
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/EXP-04",
+   "design_files": [
+    "mockup-1920-100-day.png",
+    "mockup.png"
+   ],
+   "candidate_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-11-claude-revision/exp04",
+   "candidate_note": "batch-11 候选（未批准接入，只作对照；金币图标、亮色标签、1920 次要字号来自用户第 13 节决定，候选与第 13 节冲突处以第 13 节为准：状态行保持正文+2 Medium、弹窗尺寸维持 R9d4 定值、红色原因行保留）",
+   "candidate_files": [
+    "candidate-1280-100-day.png",
+    "candidate-1920-100-day.png"
+   ]
+  },
+  {
+   "page": "SET-AUTO",
+   "images": 1,
+   "batch9_items": [
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/SET-AUTO",
+   "design_files": [
+    "mockup-1920-100-day.png",
+    "mockup.png"
+   ]
+  },
+  {
+   "page": "STATE-BANKRUPT",
+   "images": 8,
+   "batch9_items": [
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-BANKRUPT",
+   "design_files": [
+    "mockup-1920-100-day.png",
+    "mockup.png"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "page": "EXP-03",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-03-1280x720-100-day.png",
+   "sha256": "90e9523b531a2fcc1bb97dee5126d4ec0c17f3bab74037b338b003afd8f34beb",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-03-1280x720-100-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "对照 mockup.png：仍在 D1、D2（75%）、D3、D4、D5、D6（箭头）。仍在：底栏通知条首行排满至‘永久地形保留’，句号‘。’单独折到第二行，第二行只露上半、被通知框下沿裁切，通知框高出底栏上沿压到地图下缘（g06-01，任务表列为不在本批）。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "not-resolved",
+      "note": "通知条句号行首问题仍在；该组件为 g06-01，任务表明列‘不在本批’，不计为本批回退。右栏、地图标签其余可见文字无 §12 问题"
+     }
+    ],
+    "wrap_issues": [
+     "§12 第 1 条：底栏通知条第二行行首为孤立句号‘。’（且该行被裁去下半）——旧问题 g06-01，不在本批范围"
+    ],
+    "new_issues": [
+     "major（旧，g06-01，非本批）：通知条溢出底栏、第二行被裁、压住地图下缘"
+    ]
+   }
+  },
+  {
+   "page": "EXP-03",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-03-1280x720-125-day.png",
+   "sha256": "1462c1a065fd496d8e4edb2c0b45dd4d08035afb8b403cc66ed5f27eac77005a",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-03-1280x720-125-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图，对照 mockup.png：仍在 D1、D2、D3、D4、D5、D6。底栏通知条单行放下（无主题段）。收入卡第三行‘已记录 1 秒 · 售电 24 电量/秒’与上一行之间空出约一行。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "可见文字无行首禁则、无数字单位拆开、无拉丁/数字串拆开、无 ≥2 字行尾空白"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": [
+     "minor：收入卡‘累计收入’行与‘已记录 1 秒…’行之间多出约一行空白（未对照 before；batch7 未记；推断非本批引起——本批未改收入卡）"
+    ]
+   }
+  },
+  {
+   "page": "EXP-03",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-03-1280x720-150-day.png",
+   "sha256": "64b76b478d6bc55ffa17f032596bb178899fdd1be6d692a059cb6ce348e1d41c",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-03-1280x720-150-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图，对照 mockup.png：仍在 D1、D2、D3、D4、D5、D6。通知条单行放下，末字‘。’距框右沿约 110px。收入卡第三行前同样空出约一行。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "同 125%"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": [
+     "minor：收入卡第二、三行间多出约一行空白（同 125%，推断非本批引起）"
+    ]
+   }
+  },
+  {
+   "page": "EXP-03",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-03-1280x720-100-night.png",
+   "sha256": "23a50ebb27cddfbf23253f5c87193ab51e120dd68161ee8d20d626011c3cefd3",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-03-1280x720-100-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无夜间设计图，对照 mockup.png：仍在 D1、D2、D3、D4、D5、D6。夜间主题段‘夜晚 · 启动参数’较短，通知条单行放下（与日间 100% 不同）。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "可见文字无 §12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "EXP-03",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-03-1280x720-125-night.png",
+   "sha256": "8fa746de92c8c757f504074d44b65d44c8bfb79641abf2ad860c0f3f236933d5",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-03-1280x720-125-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图：仍在 D1、D2、D3、D4、D5、D6。收入卡第三行前空出约一行（同日间 125%）。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "可见文字无 §12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": [
+     "minor：收入卡行间多出约一行空白（同日间 125%）"
+    ]
+   }
+  },
+  {
+   "page": "EXP-03",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-03-1280x720-150-night.png",
+   "sha256": "60d947f052813780a13f5944c5894ff29f00b3f92ff163fc640ac716e3fbfedd",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-03-1280x720-150-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图：仍在 D1、D2、D3、D4、D5、D6。收入卡第三行前空出约一行（同日间 150%）。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "可见文字无 §12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": [
+     "minor：收入卡行间多出约一行空白（同日间 150%）"
+    ]
+   }
+  },
+  {
+   "page": "EXP-03",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-03-1920x1080-100-day.png",
+   "sha256": "998d0e7ad4b088b7d9d861e23fcd1bb8a5a0b9804c2973aa8e47530ced510b9f",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-03-1920x1080-100-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "对照 mockup-1920-100-day.png：仍在 D1、D2（适配视口 · 81%）、D3、D4、D5、D6（箭头）。通知条单行放下。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "可见文字无 §12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "EXP-03",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-03-1920x1080-125-day.png",
+   "sha256": "dd00ac5fb3a47c7e1f2c4572058209b0e79e24284089602b202a0bbfdf680b70",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-03-1920x1080-125-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图，对照 mockup-1920-100-day.png：仍在 D1、D2、D3、D4、D5、D6。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "可见文字无 §12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "EXP-03",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-03-1920x1080-150-day.png",
+   "sha256": "05ac991c1ced1aa33051d64ddd260747c7067438defb79f391500c01e9ae1181",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-03-1920x1080-150-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图，对照 mockup-1920-100-day.png：仍在 D1、D2、D3、D4、D5、D6。仍在：底栏通知条文字字高几乎占满通知框，上下内距约 1–2px。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "可见文字无 §12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "EXP-03",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-03-1920x1080-100-night.png",
+   "sha256": "6d69fee5dd5599d0e7cb8433b5d1514eb62f36ffeecb35182482a140accf10a7",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-03-1920x1080-100-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无夜间设计图，对照 mockup-1920-100-day.png：仍在 D1、D2、D3、D4、D5、D6。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "可见文字无 §12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "EXP-03",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-03-1920x1080-125-night.png",
+   "sha256": "a4d8687bddac941aa5cfaaebb0ba10a2639f40e4316d5eafe2be7974f91fcf87",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-03-1920x1080-125-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图：仍在 D1、D2、D3、D4、D5、D6。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "可见文字无 §12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "EXP-03",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-03-1920x1080-150-night.png",
+   "sha256": "9b0669c45ced171979ba774a5fa15c21c8a6c9d19ccc92472176cc5cdafac242",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-03-1920x1080-150-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "无同变体设计图：仍在 D1、D2、D3、D4、D5、D6。仍在：通知条文字上下内距约 1–2px（同日间 150%）。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "可见文字无 §12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "EXP-04",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-100-day.png",
+   "sha256": "bc338729e76e09d3b496e12f414edfa57bdf9719e71ce708567103219fc363ca",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-100-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-04",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-125-day.png",
+   "sha256": "e751227c6589a08a3e517857ae0405500f336687b04d8e781ed190cd15a857ef",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-125-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-04",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-150-day.png",
+   "sha256": "09b3f0e9caa0ede27ec508630a39d2c8333c3b3ba727e8088ebf2551f6425aba",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-04-1280x720-150-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-04",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-04-1280x720-100-night.png",
+   "sha256": "450a61a7b76fa041f2c2b2fc3fa809a4692746e90e730a4bd213b6d6c83a04a3",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-04-1280x720-100-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-04",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-04-1280x720-125-night.png",
+   "sha256": "b5e7bba51193fae4e8951e045d9395fbf751e886d0c6b91c22403ef7422b055e",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-04-1280x720-125-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-04",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-04-1280x720-150-night.png",
+   "sha256": "dd952c7f5a13f19aec2370ad1f8f1c946963a5667e15f965f912a782962248d4",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-04-1280x720-150-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-04",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-100-day.png",
+   "sha256": "c863b04bd39af60e40af76312f096cdd3d5595fc28541b923bc40860e2c19141",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-100-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-04",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-125-day.png",
+   "sha256": "0917bcf32996fdcdd5907d5c4f39bba57abfe9310cc13313268072d3c9c58a54",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-125-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-04",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-150-day.png",
+   "sha256": "a8fbe42e344f7174b6375a876472ea9cd5b7b2b20307c7cfff999db8601e09a0",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-04-1920x1080-150-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-04",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-04-1920x1080-100-night.png",
+   "sha256": "b61b277dbdb9822da891d650fbbcb00f431935b367819eb8bfbcbee03f71baeb",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-04-1920x1080-100-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-04",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-04-1920x1080-125-night.png",
+   "sha256": "5b3e834d89f45e031657ef65fcfb043a583f9216a1a0d5bedea5e7d32f9b42d2",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-04-1920x1080-125-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-04",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-04-1920x1080-150-night.png",
+   "sha256": "da9cfbba39550784ad87988b1b8d1e544e075687a1cb182982a5028bb5536258",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-04-1920x1080-150-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "SET-AUTO",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/SET-AUTO-1280x720-100-day.png",
+   "sha256": "3cbc7b30de1b00175e462aaaac15753f32715263740209dc18c1ce69f94e111d",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/SET-AUTO-1280x720-100-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": "对照 mockup.png：仍在：batch7 记的全部页面级差异（标题栏胶囊框/无图标、左缘黄竖条、小节标题字重、按钮未等宽、多出状态行、提示框版式、‘减弱动态…’字号位置、底栏按钮样式）。状态行现为‘当前界面：100%（来源：启动参数）· 当前主题：自动 · 跟经营时间（生效：白天；来源：本会话设置）· 默认：界面 100%、主题自动 / （经营时间）’，句末‘。’已删除；第一行排到右边缘，无行尾空白；第二行以开括号‘（’起头（开括号不属行首禁则）。",
+    "batch8_items": [
+     {
+      "item": "W2（设置状态行行尾空白）",
+      "verdict": "resolved",
+      "note": "第一行行尾无 ≥2 字空白；无行首禁则标点；‘100%’未拆"
+     },
+     {
+      "item": "W1",
+      "verdict": "resolved",
+      "note": "其余可见文字无 §12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "STATE-BANKRUPT",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/STATE-BANKRUPT-1280x720-125-day.png",
+   "sha256": "ff9838fa3ca8472a39be56ec8850a8ae1c273b387fe89bdc4b825a5c22b613d6",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/STATE-BANKRUPT-1280x720-125-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": [
+     "仍在：common_diff_all_rows 全部（无同变体设计图，对照 mockup.png）",
+     "告警卡“…本轮救助已使用；设 / 备与场地保持可查看。”、新一轮“…成就与图 / 纸保留。”——汉字间断行，§12 允许"
+    ],
+    "batch8_items": [
+     {
+      "item": "W1/W2 断行",
+      "verdict": "resolved",
+      "note": "无§12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "STATE-BANKRUPT",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/STATE-BANKRUPT-1280x720-150-day.png",
+   "sha256": "d81bff657de3037af9e77ae6b7b2dd2b90e0644d88b000ddd8ad140036736864",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/STATE-BANKRUPT-1280x720-150-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": [
+     "仍在：common_diff_all_rows 全部（无同变体设计图，对照 mockup.png）",
+     "按 §12 不计：告警卡“…本轮救助已使 / 用；设备与场地保持可查看。”（C2-R9g14B7-BANKRUPT-SHIYONG-SPLIT，汉字间断行）；括号已改为逗号，第二行以“用”开头，无行首标点；首行行尾约 1.4 字（推断，<2 字）",
+     "按 §12 不计：新一轮“…成就 / 与图纸保留。”（与设计断点不同，汉字间断行）"
+    ],
+    "batch8_items": [
+     {
+      "item": "W1/W2 断行",
+      "verdict": "resolved",
+      "note": "无§12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "STATE-BANKRUPT",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/STATE-BANKRUPT-1280x720-100-night.png",
+   "sha256": "b30c45c564863eaea8fbea62a5d3333c4e8b950831bec22f337eb0762fabc912",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/STATE-BANKRUPT-1280x720-100-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": [
+     "仍在：common_diff_all_rows 全部（无 night 设计图，按 mockup.png 结构对照）",
+     "断行同 1280@100 day（“设备与场 / 地”“图纸 / 保留”），§12 允许"
+    ],
+    "batch8_items": [
+     {
+      "item": "W1/W2 断行",
+      "verdict": "resolved",
+      "note": "无§12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "STATE-BANKRUPT",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/STATE-BANKRUPT-1280x720-125-night.png",
+   "sha256": "5bfe9ac5fb34efb7638d7b7262fc6d78e10b3e88515e8f9bdfd04e404c25511d",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/STATE-BANKRUPT-1280x720-125-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": [
+     "仍在：common_diff_all_rows 全部（无 night 设计图）",
+     "断行同 1280@125 day（“设 / 备”“图 / 纸”），§12 允许"
+    ],
+    "batch8_items": [
+     {
+      "item": "W1/W2 断行",
+      "verdict": "resolved",
+      "note": "无§12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "STATE-BANKRUPT",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-100-day.png",
+   "sha256": "e7c5116e71cb73ebc06e115e5e6301c7a513ab092541851c8f46b43a3fed0e52",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-100-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": [
+     "仍在：common_diff_all_rows 全部（对照 mockup-1920-100-day.png，同变体）",
+     "按 §12 不计：新一轮“…成就与图 / 纸保留。”（第七批记“图纸”拆开；设计为“成就与 / 图纸保留。”，汉字间断行）",
+     "告警卡“…本轮救助已使用；设 / 备与场地保持可查看。”——首行以“；设”结尾，汉字间断行，无行首标点"
+    ],
+    "batch8_items": [
+     {
+      "item": "W1/W2 断行",
+      "verdict": "resolved",
+      "note": "无§12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "STATE-BANKRUPT",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-125-day.png",
+   "sha256": "c3cd570cc71d979580c28fcabd33c3d4e5359203887f4062479a953002ba57da",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-125-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": [
+     "仍在：common_diff_all_rows 全部（无同变体设计图，对照 mockup-1920-100-day.png）",
+     "已不在：告警卡“已使 / 用）；”拆分与首行约 2 字行尾空白——现首行“本轮已破产，经营停止，本轮救助已使用；”（以“；”结尾，紧贴内边），第二行“设备与场地保持可查看。”",
+     "新一轮“…成就与 / 图纸保留。”，与设计断点一致"
+    ],
+    "batch8_items": [
+     {
+      "item": "W1/W2 断行",
+      "verdict": "resolved",
+      "note": "D8 W2 改文案后 1920@125 无行尾空白、无行首标点"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "STATE-BANKRUPT",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-150-day.png",
+   "sha256": "cb2cc43a13c7605950af19a657c0fe034ee65fe378f59112788e66a4103e3189",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-150-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": [
+     "仍在：common_diff_all_rows 全部（无同变体设计图，对照 mockup-1920-100-day.png）",
+     "按 §12 不计：告警卡“…本轮救助已使 / 用；设备与场地保持可查看。”（汉字间断行；首行止于 x≈1857，距内边 ≈1890 约 33 px，约 1.6 字，推断 <2 字）",
+     "按 §12 不计：新一轮“…成就 / 与图纸保留。”"
+    ],
+    "batch8_items": [
+     {
+      "item": "W1/W2 断行",
+      "verdict": "resolved",
+      "note": "无§12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "STATE-BANKRUPT",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/STATE-BANKRUPT-1920x1080-100-night.png",
+   "sha256": "7d20a4a14e2f9581ccd9a08588a8b12b40c57c9029a189b9f89bf41d4445e445",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/STATE-BANKRUPT-1920x1080-100-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": [
+     "仍在：common_diff_all_rows 全部（无 night 设计图，按 mockup-1920-100-day.png 结构对照）",
+     "断行同 1920@100 day（“设 / 备”“图 / 纸”），§12 允许"
+    ],
+    "batch8_items": [
+     {
+      "item": "W1/W2 断行",
+      "verdict": "resolved",
+      "note": "无§12 问题"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  }
+ ]
+}

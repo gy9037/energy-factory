@@ -1,0 +1,42 @@
+{
+ "group": "g13",
+ "pages": ["H02", "H03", "H04"],
+ "rows": 36,
+ "note": "静态读图结论；sha256 均取自 todo.json，未由本人重算。按设计判定，不代批准、不签门槛、不宣称视觉通过。",
+ "a_items": {
+  "A1": {"status": "resolved", "scope": "H04（12 行）", "evidence": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H04-1280x720-100-day.png", "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H04-1920x1080-125-day.png"], "reason": "所有 H04 变体正文均为“科研点（研究点）/现有研究点/120 研究点/≥1 研究点/有 1 研究点时还差 119 研究点”，未见“RP”；H02/H03 也未见 RP。第六批 1920@125 before 中的 RP 已消失。"},
+  "A2": {"status": "not-in-group", "reason": "H11 不在本组。"},
+  "A3": {"status": "resolved", "scope": "H02/H03/H04 全部 36 行", "evidence": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H04-1280x720-150-day.png", "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H04-1920x1080-125-day.png"], "reason": "底栏均为单行等高按钮，高度接近设计（1280@100 约 64px，对设计约 66px）；第五/六批 H04 两颗定位按钮竖向堆叠、返回/标记被拉高的情况已不在（1920@125 对照 before 确认）。1280@150 目录 14 项全可见、当前项可见、无半行。看到的形式：H03 三按钮、H04 四按钮，全部带完整“定位：”前缀，本组未出现去前缀或省略号。与设计不一致之处：设计为三颗“返回来源页面 / 定位相关入口 / 标记已阅读”，H04 为四颗（两个定位目标），H02 无定位按钮改为灰字说明——实现者称需设计决定；按 A3 第 1 节，这些页仍判 FAIL。"},
+  "A4": {"status": "partial", "scope": "H02/H03/H04", "evidence": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H02-1280x720-150-day.png", "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H03-1280x720-100-day.png", "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H04-1920x1080-125-day.png"], "reason": "H02 150% 行尾空白（第五批 H02-150-TAIL-GAP）已消除；本组全部变体未见 ≥2 字行尾空白、两端对齐拉松或单字孤行。但本批文案微调后出现新的拆词：H03“救/助”（1280@100、1920 全部）、H03“资/金”（1280@125）、H04“表/示”（1920@125/150）；旧拆词 H03“不发/电”与 1280@150 的“只/算”“不/发电”“救/助”“本/轮”、H04 1280@125“另一/方”、H02 1280@150“缺口/格”仍在。文案偏离设计（H02“A–Z 和 AA–AJ”、H03“钱不够时”、H04“科研也不会”“已开始产点：有 1 研究点时”）照实记录，属需设计决定，不判为回退。"},
+  "A5": {"status": "resolved", "scope": "H03（12 行）", "evidence": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H03-1280x720-100-day.png"], "reason": "全部 H03 变体为“热量高于 100 热量为超温”（设计“100 热量 为超温”，仅差一个空格）。H10/H11/H12/H14 不在本组。"},
+  "B1": {"status": "partial", "scope": "H02/H03/H04 帮助正文", "evidence": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H04-1920x1080-125-day.png", "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H03-1280x720-150-day.png"], "reason": "本组上报类问题已修：H04“倒计/时”“1 RP/时”已不在；未见数字与单位拆开、行首标点、行首“×”“→”。但词表外的中文词仍会被拆，且本批文案改动在部分变体造成新拆词（见 c）；1280@150 H03 四处拆词与第六批相同（before 对照确认）。未见因连接保护造成的大段行尾空白、溢出或截断。"},
+  "B2": {"status": "not-in-group", "reason": "12SLOT-draft、LAY-04、12SLOT-help、FLOW-CANCEL-REPAIR 不在本组；本组帮助目录在 1280@150 未见被切半行（属 A3 检查）。"},
+  "B3": {"status": "not-in-group", "reason": "LAY-01 不在本组。"},
+  "C1": {"status": "not-in-group", "reason": "本组为帮助弹窗页；背景右栏经营概况数值可见但被遮罩，未作字重判定。"}
+ },
+ "b_batch6_issues": {
+  "total": 0,
+  "detail": "本组 36 行 batch6_issues 均为空数组，无需逐条处理。"
+ },
+ "b_old_page_level_status": [
+  {"id": "C2-R9g14B5-H04-RP-VISIBLE", "status": "已不在"},
+  {"id": "C2-R9g14B5-H04-FOOTER-STACKED", "status": "已不在（底栏一行，但仍为四按钮，设计为三按钮）"},
+  {"id": "C2-R9g14B5-H03-HEAT-UNIT-H", "status": "已不在"},
+  {"id": "C2-R9g14B5-H02-150-TAIL-GAP", "status": "已不在"},
+  {"id": "C2-R9g14B2-HELP-DIALOG-STRUCTURE（含 H03/H04 同类）", "status": "仍在（只读说明、描边选中项、? 说明行替代“当前状态”、H02 无定位按钮改灰字、定位按钮文字/数量与设计不同）"},
+  {"id": "C2-R9g14B2-H02-COPY-VS-MOCKUP", "status": "仍在"},
+  {"id": "C2-R9g14S-STATUSBAR-THEME-MISSING-125-150", "status": "仍在（1280@125/150 状态栏无“主题：…”）"},
+  {"id": "C2-R9g14S-NIGHT-BYTE-IDENTICAL", "status": "仍在（1280@125/150 夜间与日间 hash 相同）"}
+ ],
+ "c_new_differences": [
+  {"id": "C2-R9g14B7-H03-JIUZHU-SPLIT", "page": "H03", "variants": ["1280x720@100 day/night", "1920x1080@100/125/150 day/night"], "phenomenon": "第三段“钱不够时就跳过。救 / 助：本轮…”，“救助”跨行拆开。", "design_basis": "mockup.png / mockup-1920-100-day.png 中“救助：”不拆。", "severity": "minor", "caused_by_batch7": "1280@100 确认（对照第六批同位置 before：第六批为“救助：”完整在行尾，本批“钱不够时”多 1 字后行位移）；1920 各变体推断同因（未读 before）。"},
+  {"id": "C2-R9g14B7-H03-ZIJIN-SPLIT", "page": "H03", "variants": ["1280x720@125 day/night（同 hash）"], "phenomenon": "第三段“新一轮清空资 / 金和设备”，“资金”跨行拆开。", "design_basis": "设计图“资金”不拆。", "severity": "minor", "caused_by_batch7": "推断（未读该位置 before）。"},
+  {"id": "C2-R9g14B7-H04-BIAOSHI-SPLIT", "page": "H04", "variants": ["1920x1080@125 day/night", "1920x1080@150 day/night"], "phenomenon": "第二段“（≥1 研究点）”只表 / 示已开始产点”，“表示”跨行拆开。", "design_basis": "mockup-1920-100-day.png“只表示开始产点”不拆。", "severity": "minor", "caused_by_batch7": "1920@125 确认（第六批同位置为“只表示开始产点：”完整，本批 RP→研究点与“已开始/有”文案改动后出现）；1920@150 推断同因。"}
+ ],
+ "observations_not_counted": [
+  "H03 1280@100、1920 各变体第二段末行仅“按钮。”，H04 1280@150 第一段末行仅“少赚。”：2 字短末行，非单字孤字，第六批已有同类。",
+  "H04 全变体“科研优先”：”与“先满足”之间留全角标点宽空隙，第六批 before 同样存在，不计为本批问题。",
+  "H03 1280@150 的“只/算”“不/发电”“救/助”“本/轮破产”与第六批完全相同（not-resolved，非本批引起）。"
+ ],
+ "tool_use_disclosure": "开工阶段误触发一次 Bash 调用（`echo noop`，无副作用），已在 acceptance.json 记录；之后只用 Read/Write。"
+}

@@ -1,0 +1,23 @@
+{
+  "page": "ZH-G1-R2",
+  "design": "无设计图（design_dir 为 null）",
+  "rows": [
+    {
+      "window": "1280x720",
+      "scale": 100,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R2-1280x720-100-night.png",
+      "sha256_from_list": "eda0481580ebacdea6bd8e83472f812587eafaf7b24fc11b3432cd87e1cbc55a（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，无法判 PASS。仍在：无设计图。与 ZH-G1-R1 1280@100 day 同构：警示框三行断点相同（“热量超 / 过 100 后”“寿命耗尽会 / 发生热损坏”，汉字间断行按 §12 不计），无行首禁则标点、无 ≥2 字宽行尾空白（非段末行均排满）；供电路径 6 节点完整；底栏“主题：夜晚 · 启动参数”完整。右栏滚动区首屏无半行。另见：警示框文字下方约 2 行高空白，与 ZH-G1-R0/R1 已记的 C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE 相同（第八批复验本行未单列；推断既有，非本批引起，本行 before 未读）。hash 变化来源未本人确认（推断：地图动画帧）。",
+      "batch9_items": [
+        {"item": "整行规则不回退（墨迹带）", "verdict": "resolved", "note": "右栏滚动区未见只露上半/下半的文字行。"},
+        {"item": "断行 §12.2 四条 / 其他连带变化", "verdict": "resolved", "note": "无四条断行问题；未见文字消失、截断或布局跳动。"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "page": "FLOW-END",
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/FLOW-END/mockup.png（1280/100/day）"
+  ],
+  "design_note": "mockup-1920-100-day.png 本页未读（每页 2 张上限内选择只读 1 张；1920 行按 mockup.png 结构对照并注明）",
+  "before_read_list": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/FLOW-END-1280x720-125-day.png"
+  ],
+  "page_level_diffs": {
+    "note": "prev 中“页面级 (1)(2)(3)”为第八批复验组代号，本人未读定义；下列为本人独立所列，均仍在",
+    "P1": "弹窗正文：设计 4 行（“结束第 1 轮，开始第 2 轮。/ 清除：本轮设备、库存、单座等级、扩建与付费场地；金币重置为 [金币] 2000。/ 保留：科技、研究点、成就、图纸。/ 保存成功才开始新一轮；此操作不可撤销。”）；实现 6 行，文案不同，金币重置值无金币图标（“金币（重置为 2000）”），句末多处无句号",
+    "P2": "右栏首卡：设计“售电收入 待结算”；实现“当前收入 1.20/秒 · 累计收入 · 近60秒 12.00 · 已记录 10 秒 · 售电 24 电量/秒”",
+    "P3": "“返回”按钮带金色焦点框（设计无）；工具条多缩放标签；1280@125 地图标题区两行"
+  },
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/FLOW-END-1280x720-125-day.png",
+      "sha256_from_list": "36e7d8fd666a358da830b1dc8c79becceb9cdb5c8f9207215634293f7edd148f（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，参照 mockup.png",
+        "仍在：页面级 (1)(2)(3)（P1–P3 均在）",
+        "仍在：状态栏缺“主题：白天 · …”段（STATUSBAR-THEME-MISSING-125-150）",
+        "弹窗正文断行“…已付费启用的场地、/ 各场暂停与自动维护开关”，上行以“、”结尾，无 §12.2 问题",
+        "仍在：右栏经营概况卡“研究点”行下方至卡底约 1–2 行卡内留白，无半行",
+        "与 before（第八批同位置，已读）目视无可辨差异"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏无半行文字；与 before 相同"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；与 before 无可辨差异"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-END-1280x720-125-night.png",
+      "sha256_from_list": "a386fcaf4f5149f886c3ce6588aa3e862378f1a5b82cbf1b2eb5a1fd5ee0bc29（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，参照 mockup.png",
+        "仍在：同 1280/125/day，地图变暗；页面级 (1)(2)(3)",
+        "仍在：状态栏缺“主题：…”段（STATUSBAR-THEME-MISSING-125-150）"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏无半行文字"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；与 1280/125/day 本批图一致（未读本变体 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-END-1920x1080-125-day.png",
+      "sha256_from_list": "566a02f8310dabb572f4b2747690c5774815cd676393751030d72b395007c197（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图；本人未读 mockup-1920-100-day.png，按 mockup.png 结构对照",
+        "仍在：页面级 (1)(2)(3)：弹窗正文 6 行（同 1280），收入卡结构不同，返回按钮金色焦点框；状态栏有“主题：白天 · 自动跟经营时间”",
+        "换行“…已付费启用的场地、/ 各场暂停与自动维护开关”，上行以“、”贴右缘，无 §12.2 问题",
+        "右栏三卡完整，无半行"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏无半行文字"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-END-1920x1080-150-day.png",
+      "sha256_from_list": "4bec3122409f68bc4b381496aedd59af29762828e6246a0b0b510cab05fb1736（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图；本人未读 mockup-1920-100-day.png，按 mockup.png 结构对照",
+        "仍在：页面级 (1)(2)(3)，同 1920@125",
+        "右栏三张卡、按钮完整，经营概况卡下方空白为卡外区域",
+        "“…场地、”贴右缘，无 §12.2 问题"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏无半行文字"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/FLOW-END-1920x1080-100-night.png",
+      "sha256_from_list": "27b309454b27d5899e6324c0f7f1b31910f50c88a3f74ec16de1640eae6e2768（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图；按 mockup.png 结构对照",
+        "仍在：页面级 (1)(2)(3)；顶栏/工具条缩放标签“适配视口 · 81%”（设计无）；状态栏“主题：夜晚 · 启动参数”",
+        "弹窗正文“…已付费启用的场地、/ 各场暂停与自动维护开关”无 §12.2 问题；右栏三卡完整"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏无半行文字"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/FLOW-END-1920x1080-150-night.png",
+      "sha256_from_list": "5c979f412e9f0ea343b466e2b5331ac3071332d2265325745decd64c05ea4b80（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，参照 mockup.png",
+        "仍在：页面级 (1)(2)(3)",
+        "仍在：右栏收入卡“已记录 10 秒 · 售电 24 电量/秒”完整、供电路径与经营概况完整，无半行"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏无半行文字"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；布局与 1920/150/day 本批图相同（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

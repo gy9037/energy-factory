@@ -1,0 +1,66 @@
+{
+ "group": "g11",
+ "pages": ["FLOW-END", "FLOW-REPAIR", "FLOW-REPAIR-DISABLED"],
+ "images_viewed": 23,
+ "note": "静态目视复验，只读；未运行引擎/GUI/网络；sha256 均取自 todo.json，未由本人重算。不代批准、不签门槛、不宣称视觉通过。",
+ "items": [
+  {
+   "item": "W1",
+   "verdict": "resolved",
+   "scope_in_group": "三页全部 23 张的可见正文（弹窗正文、右栏超温警示框、状态行）",
+   "evidence": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/FLOW-REPAIR-1920x1080-100-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/FLOW-REPAIR-DISABLED-1920x1080-100-day.png"
+   ],
+   "reason": "本组可见文字未见 §12.2 四条问题：无行首禁则标点或“×”“→”；“10 秒”“100 热量”“120 热量”“2000”“24 电量/秒”等数字单位未拆；“#1”“#2”等未拆；非段末行贴右缘。去词表后 1920 警示框断行为汉字间（“寿 / 命”），§12 允许。"
+  },
+  {
+   "item": "W2",
+   "verdict": "resolved",
+   "scope_in_group": "本组无 W2 改动文案所在页（设置状态行、A-02 风险说明等不在本组）；只检查本组可见行尾空白",
+   "evidence": ["同 W1"],
+   "reason": "本组可见非段末行无 ≥2 字行尾空白。1280@125/150 背景超温框“损失10秒寿命 / 也会扣除寿命。”大部分被弹窗遮挡，无法判断上行是否段末，未计（与第七批所见相同）。"
+  },
+  {
+   "item": "W3",
+   "verdict": "not-in-group",
+   "reason": "帮助页不在本组。"
+  },
+  {
+   "item": "B2",
+   "verdict": "not-in-group",
+   "reason": "本组页不在 B2 任务清单（清单为 FLOW-CANCEL-REPAIR 等）。连带观察：同一 selection_panel 右栏滚动区在 FLOW-REPAIR / FLOW-REPAIR-DISABLED 1280 全部 12 张中已无半行文字（第七批“供电路径卡节点被按钮行截去下半”已不在，对照 before FLOW-REPAIR-1280x720-100-day 确认）；代价是“供电路径”卡只露标题/上边框、无底边，1280@100 DISABLED 下方约 50px 空白——实现者已列需设计决定（D8 §6 第 1、2 条），记 minor。",
+   "evidence": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-1280x720-100-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-1280x720-100-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-1280x720-150-day.png"
+   ]
+  },
+  {
+   "item": "B2b",
+   "verdict": "not-in-group",
+   "reason": "教程浮窗（12SLOT-locate/tutorial）不在本组。"
+  }
+ ],
+ "batch7_known": [
+  {"issue": "FLOW-END 页面级 (1)(2)(3)（弹窗正文与设计不同等）", "rows": "1280@100 day/night、1280@125 day", "status": "not-resolved", "note": "仍在；本批不涉及"},
+  {"issue": "C2-R9g14S-STATUSBAR-THEME-MISSING-125-150", "rows": "FLOW-END 1280@125 day；FLOW-REPAIR 1280@125 day/night；FLOW-REPAIR-DISABLED 1280@125 day/night", "status": "not-resolved", "note": "仍在；本批不涉及"},
+  {"issue": "FLOW-REPAIR / FLOW-REPAIR-DISABLED 页面级 (c)(d)(e)", "rows": "全部有 batch7_review 的行", "status": "not-resolved", "note": "仍在；本批不涉及"},
+  {"issue": "右栏供电路径卡节点被“热修…”按钮行/底部按钮行截去（V4/V5 观察项）", "rows": "FLOW-REPAIR 1280@100/125 day/night；FLOW-REPAIR-DISABLED 1280@100/125 day/night", "status": "resolved", "note": "半行已不在（节点行整行隐藏，只露“供电路径”标题）；随之出现开口卡片，记 minor 并注明实现者已列需设计决定"},
+  {"issue": "C2-R9g14B6-r09-01（警示框“寿命”拆行；第七批变为“设 / 施”）", "rows": "FLOW-REPAIR 1920@100 day/night", "status": "not-counted-under-§12", "note": "现为“10 秒寿 / 命；…散热设施 / 能降温。”，均为汉字间断行"},
+  {"issue": "C2-R9g14B7-REPAIR-BG-WARN-REWRAP-SPLIT（“散热设 / 施能降温”）", "rows": "FLOW-REPAIR-DISABLED 1920@100 day/night", "status": "not-counted-under-§12", "note": "该拆点已不在（现“散热设施 / 能降温”）；且按 §12 汉字间断行本就不计"},
+  {"issue": "BG-WARN-LEFT-CLIP（红条左缘符号只露局部）", "rows": "FLOW-REPAIR-DISABLED 1920@100 day/night", "status": "not-resolved", "note": "仍在；本批不涉及"}
+ ],
+ "new_issues": [
+  {
+   "id": "C2-R9g14B8-g11-01",
+   "page": "FLOW-REPAIR、FLOW-REPAIR-DISABLED",
+   "variants": "1280x720 @100/125/150 × day/night（共 12 张）",
+   "phenomenon": "右栏设备详情滚动区按整行规则隐藏后，“供电路径”卡只露卡标题与左右边框（@100/125）或只露一条上边框（FLOW-REPAIR @150），卡片无底边；FLOW-REPAIR-DISABLED 1280@100 卡片以下至“移动/恢复发电/升级”按钮行约 50px 空白。",
+   "design_basis": "FLOW-REPAIR mockup.png 右栏为完整的“收入与供电”卡组（无开口卡片）；本页右栏内容本身已与设计不同（页面级 (d)）。DISABLED 无设计图。",
+   "severity": "minor",
+   "caused_by_batch8": "确认（对照 before FLOW-REPAIR-1280x720-100-day，第七批为节点半行；本批改为整行隐藏）",
+   "note": "实现者已列需设计决定（D8 report §6 第 1、2 条），不判为本批未修。"
+  }
+ ]
+}

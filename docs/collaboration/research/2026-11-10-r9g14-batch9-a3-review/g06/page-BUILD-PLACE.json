@@ -1,0 +1,32 @@
+{
+  "page": "BUILD-PLACE",
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/BUILD-PLACE/mockup-1920-100-day.png"
+  ],
+  "page_level_diffs_note": "prev_review 中 D1–D7 为第八批复验组自定代号，本人未读其定义；下列为本人按设计图独立列出的页面级差异，并对应写明 prev 所记事项是否仍在",
+  "rows": [
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/BUILD-PLACE-1920x1080-125-day.png",
+      "sha256_from_list": "d441e357008f36d88811da3ac9bdc865c3545d91714871f48a1a5d2ae85da713（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，按 mockup-1920-100-day.png 比",
+        "页面级（本人列）：地图标题区两行，“已购 8×8 · 64 格 · 外围为永久地貌”移到标题下（设计为地图左下小徽标）；工具条多“75%”；右栏多出橙色超温警告框（设计无），设备参数列名“寿命”（设计“剩余寿命”）、数值单位与设计排法不同；左列多“未解锁 · 14”分组标题，锁定卡写“需 T3-00 / 需 T4-00”（设计“未解锁”）；左列底注“滚动查看全部建筑”（设计“两行卡片 · 列表可滚动”）；状态栏多“C6 · 可建地”；地图地貌为山地/森林版（设计为湖泊河流版，艺术差异）；放置预览与“风机底座 · 1×1”提示在左侧格位（状态差异）",
+        "仍在：prev 所记 D1、D2、D3、D4、D5、D7（以本人所列页面级差异核对，无一消失；代号定义未读，按 prev 结论照记）",
+        "仍在：警告框“……热量超过 / 100 后，每秒额外损失 10 秒寿命；寿命耗尽会发生热 / 损坏，热修更贵，修后暂停。”，首行行尾空白 <2 字；“发生热 / 损坏”为汉字间断行，按 §12 不计",
+        "仍在：左列末卡“太阳能电站”第二行“3,600 · 3×2 · 需 T4-00”下缘贴列表视口下缘，被裁去少许",
+        "仍在：警告框下半空白（3 行文字、框高约 4.5 行）",
+        "未读 before；所见与 prev 描述一致，hash 差异推断来自地图动画/放置预览小块"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏详情未出现滚动截断；本图无整行滚动区截断行"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；未见文字消失、截断或布局跳动（与 prev 描述一致）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

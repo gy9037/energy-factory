@@ -1,0 +1,31 @@
+{
+  "page": "ZH-G1-R3",
+  "design": "无设计图（design_dir 为 null）；未查找设计图",
+  "rows": [
+    {
+      "window": "1920x1080",
+      "scale": 100,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R3-1920x1080-100-night.png",
+      "sha256_from_list": "65999d2f3984b277e7adaaeca19775a64c211fd2dd0b83b4f6eefab0af34b604（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，无法按 A3 第 1 节确认与效果图一致，因此不判 PASS（沿用上一轮口径）。目视与 before 无可辨差异：顶栏、地图标题与工具条、右栏（风力发电机 / 底座占地 1×1 / 设备参数 / 黄色热量提示框 / 供电路径 6 节点“✓正常”/ 移动·暂停发电·升级）、底部“新手教程”条、状态栏都相同；唯一能看出的可能变化是左侧选中风机（约 x 398, y 420）的叶片动画帧，属于地图动画小块。仍在：上一轮“与 1920 day 同构（“热/修”§12 不计）；供电路径、底栏完整”，当前状态相同（热量提示框中“热/修更贵”是两个汉字之间断行，按 §12 不计）。已不在：无（上一轮未记问题）。",
+      "batch9_items": [
+        {
+          "item": "整行规则不回退（墨迹带）",
+          "verdict": "resolved",
+          "note": "右栏滚动区首屏完整显示到供电路径卡片，下方是空白，没有只露上半或下半的文字行；黄色提示框 3 行完整；底部新手教程条 3 行完整。和 before 相比没有行重新出现或消失。本图没有需要整行隐藏的场景，因此只能证明没有回退，不能证明修复。"
+        },
+        {
+          "item": "断行 §12.2 四条；其他连带变化",
+          "verdict": "resolved",
+          "note": "没有违反四条断行标准的地方；没有文字消失、截断或布局跳动。"
+        }
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    }
+  ]
+}

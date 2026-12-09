@@ -1,0 +1,30 @@
+{
+  "page": "BUILD-REMOTE",
+  "design_read": ["pages-r3/BUILD-REMOTE/mockup.png（1280/100/day；无同变体夜间设计图）"],
+  "batch8_items_for_page": ["W1/W2 断行（§12.2 四条）"],
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/BUILD-REMOTE-1280x720-100-night.png",
+      "sha256_from_list": "a4374f7860f1da3e1c8f623c17fa7d074cf809ec913fd91ec6b24edcce94bb5f（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，对照 mockup.png（日间）。第七批记“仍在 D1、D2、D3、D4、D6”（编号定义不在 todo.json 中，以下按本人所见逐条描述）",
+        "仍在：地图以 30% 缩放显示为居中小图，四周灰色空带（设计地图铺满画布）",
+        "仍在：地图下方多出“新手教程”卡（“先建造风力发电机，再补齐供电路径。/ 打开入门教程，了解建造与供电步骤。/ [跳过] [查看入门教程]”），设计无",
+        "仍在：收入卡为“当前收入 —/秒 · 累计收入 · 近60秒 0.00 · 等待首次结算 · 尚无收入记录”，设计“售电收入 待结算 / 首次经营结算后更新”",
+        "仍在：右下汇总浮签“8 台设备 · 1 发电 · 4 电网 · 全链已接通”无设备图标、无加粗“8 台设备”，且位于地图外的空带中（设计在地图右下、带图标）",
+        "仍在：地图头部多出“30%”缩放徽标；状态栏“主题：夜晚 · 启动参数”（设计“主题：白天 · 演示布局”，主题不同属变体差异）",
+        "允许差异：v3 夜景地貌"
+      ],
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "新手教程卡两行说明、收入卡、浮签、状态栏无行首禁则、无数字单位拆开（“8 台设备”“1 发电”“4 电网”同行）、无拉丁拆开、无 ≥2 字非段末行尾空白（两行说明均为独立段）"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "batch7_known_check": [
+        {"issue": "minor：新手教程卡“跳过/查看入门教程”按钮下边距约 3px，贴近底栏分隔线", "status": "仍在：按钮底约 y=671，底栏分隔线约 y=680，下边距仍很小（目测，未量像素）"}
+      ],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    }
+  ]
+}

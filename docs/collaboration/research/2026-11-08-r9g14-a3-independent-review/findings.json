@@ -1,0 +1,73 @@
+{
+  "scope": "R9g14 batch1 (commit 8345166f) A3 static independent re-review; 180 screenshots listed in D/screenshots.json",
+  "path_prefix": "S = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14/jobs/",
+  "coverage": {"viewed": 125, "not_viewed": 55, "note": "not-viewed 全部在 FLOW-ACTIVATE(5)、REG-DETAIL(9)、REG-LOCKED(10)、OPS-DETAIL(9)、OPS-LIST(11)、OPS-ALERT(11)，原因是会话上下文/预算；下列判定只基于实际看过的图。"},
+
+  "a_batch_items": [
+    {"id": "C2-A03-LEVEL-TEXT", "verdict": "partial",
+     "images": ["S/r3s1-shot-1280-day/screens/A-03-1280x720-100-day.png 等 A-03 全部 12 张", "S/r3s4-shot-*/screens/DEV-LIST-* 全部 12 张", "S/r3s4-shot-*/screens/FLOW-REPAIR-* 全部 12 张"],
+     "reason": "合同'L0/L{n} → 等级 {n}'在看过的位置均已落实：A-03 副标题'已建设 · 等级 0 · 运行中'（12/12）、DEV-LIST 行'#n 名称 · 等级 0'（12/12）、FLOW-REPAIR 正文'（等级 0）'与右栏'已建设 · 等级 0 · 热损坏'（12/12）；未见'L0'、未见'等级 等级'。判 partial 而非 resolved 的原因：(1) RES-DETAIL 研究说明仍显示'逐座等级上限 L1'（12/12 可见，实现者 §4-1 有意保留待设计）；(2) A-03 12 张设计 PNG 的副标题本身是'已建设 · 运行中'不含等级且为灰色，产品为琥珀色并含等级——'等级 0'文字符合 §7 合同，但这一行仍不等于效果图；(3) key/value'等级'行（选中参数卡、DEV-DETAIL）在本批截图中都不可见，'等级 0'不重复只有实现者测试记录，本人未目视；(4) 升级确认、建造预览等其他改动位置不在本批截图中。"},
+    {"id": "C2-RES-PAGE-TITLE", "verdict": "resolved",
+     "images": ["S/r3s4-shot-1280-day/screens/RES-ALERT-1280x720-100-day.png", "S/r3s4-shot-1920-day/screens/RES-ALERT-1920x1080-100-day.png", "RES-ALERT 其余 10 张"],
+     "reason": "12/12 页标题为'研究 · 告警'，与两张设计图文字一致。字重仍为常规（设计粗体）属 CARD-WEIGHT，另账。"},
+    {"id": "C2-CL-RES-LIST-TITLE", "verdict": "resolved",
+     "images": ["S/r3s4-shot-1280-day/screens/RES-LIST-1280x720-100-day.png", "S/r3s4-shot-1920-day/screens/RES-LIST-1920x1080-100-day.png", "RES-LIST 其余 10 张"],
+     "reason": "12/12 标题'研究 · 列表'，与设计一致。字重另账。"},
+    {"id": "C2-CL-RES-LOCKED-TITLE", "verdict": "resolved",
+     "images": ["S/r3s4-shot-1280-day/screens/RES-LOCKED-1280x720-100-day.png", "S/r3s4-shot-1920-day/screens/RES-LOCKED-1920x1080-100-day.png", "RES-LOCKED 其余 10 张"],
+     "reason": "12/12 标题'研究 · 锁定'，与设计一致；同时 RES-DETAIL 12/12 仍为'研究 · 详情'（fixture T1-01 前置已完成），未被误改。判定口径（§4-4）需设计确认，本人只确认截图状态与设计图一致。"},
+    {"id": "C2-DEV-LIST-TITLE", "verdict": "resolved",
+     "images": ["S/r3s4-shot-1280-day/screens/DEV-LIST-1280x720-100-day.png", "S/r3s4-shot-1920-day/screens/DEV-LIST-1920x1080-100-day.png", "DEV-LIST 其余 10 张"],
+     "reason": "12/12 标题'设备 · 列表'，与设计一致。DEV-EMPTY 不在本批截图中。"},
+    {"id": "C2-CL-RES-CARD-STATUS-TEXT", "verdict": "resolved",
+     "images": ["RES-LIST 12 张", "RES-ALERT 12 张"],
+     "reason": "24/24 T1-00 卡末行'当前 0 研究点 · 初始科技'，与设计一致；其余未研究卡'尚未满足'不变。"},
+    {"id": "C2-FLOW-REPAIR-MONEY", "verdict": "resolved",
+     "images": ["S/r3s4-shot-1280-day/screens/FLOW-REPAIR-1280x720-100-day.png", "S/r3s4-shot-1920-day/screens/FLOW-REPAIR-1920x1080-100-day.png", "FLOW-REPAIR 其余 10 张", "FLOW-ACTIVATE 已看 7 张（扩展部分）"],
+     "reason": "FLOW-REPAIR 12/12 按钮为'确认热修 · [图标] 120'，与两张设计图按钮形式一致；FLOW-ACTIVATE 已看 7/12 为'确认启用 · [图标] 2,000'，与正文图标表达统一。扩展部分 FLOW-ACTIVATE 1920 的 125/150/night 5 张未看，若统筹要求扩展部分全覆盖，可降为 partial。本判定只针对金额表达；弹窗其他旧差异（正文扩写、样式）不在本 id 内。"},
+    {"id": "C2-REG-DETAIL-MONEY", "verdict": "partial",
+     "images": ["S/r3s4-shot-1280-day/screens/REG-DETAIL-1280x720-100-day.png", "S/r3s4-shot-1280-day/screens/REG-DETAIL-1280x720-125-day.png", "S/r3s4-shot-1920-day/screens/REG-DETAIL-1920x1080-100-day.png", "S/r3s4-shot-1280-day/screens/REG-LOCKED-1280x720-100-day.png", "S/r3s4-shot-1920-day/screens/REG-LOCKED-1920x1080-100-day.png", "FLOW-ACTIVATE 背景中的 REG 页"],
+     "reason": "看过的 5 张中，扩建费用'[图标] 492 · 需 T1-01'、启用资金'[图标] 2,000'、当前资金'[图标] 992 · 缺 [图标] 1,008'、卡片副行'启用费 [图标] 2,000'都已图标化，右对齐，与设计一致。partial 原因：(1) REG 两页 24 张中只看了 5 张（19 张 not-viewed）；(2) REG-LOCKED 卡片副行多'启用费'字样且千分位与设计'· [图标] 2000'不同；(3) REG-LOCKED 原因行'还差 1008 金币'仍为文字（§4-5，原 finding 未点名）。"},
+    {"id": "C2-OPS-MONEY-VISIBILITY", "verdict": "partial", "scope_note": "只判图标部分；P1 layout（1280@150 首屏）不在本批。",
+     "images": ["S/r3s4-shot-1280-day/screens/OPS-DETAIL-1280x720-100-day.png", "S/r3s4-shot-1280-day/screens/OPS-DETAIL-1280x720-150-day.png", "S/r3s4-shot-1920-day/screens/OPS-DETAIL-1920x1080-100-day.png", "S/r3s4-shot-1280-day/screens/OPS-LIST-1280x720-100-day.png", "S/r3s4-shot-1280-day/screens/OPS-ALERT-1280x720-100-day.png"],
+     "reason": "看过的 5 张中，居民/商业/工业电价'[图标] 0.050/电量'等与资金'[图标] 992'都已图标化，与设计一致（旧图为文字'金币'，已对照 r9g11 OPS-LIST-1280-100-day）。partial 原因：OPS 三页 36 张只看了 5 张；1280@150 首屏看不到居民电价与资金行（旧 P1 layout，未改）；明细事件行'售电收入 1.2 金币'仍为文字（§4-5）。"},
+    {"id": "C2-SHELL-125-Y", "verdict": "partial",
+     "images": ["S/r3s1-shot-1280-day/screens/A-02-1280x720-125-day.png", "S/r3s1-shot-1280-day/screens/A-03-1280x720-125-day.png", "S/r3s1-shot-1280-day/screens/A-05-1280x720-125-day.png", "对应 3 张 night", "对照旧图 suite-r3r9g11-capture2/.../A-02-1280x720-125-day.png、A-05-1280x720-125-day.png"],
+     "reason": "目视不能确认 1px，依赖实现者 rect 记录（D/report.md §1：1280@125 time/coins/rp 均为 y8,h40）。目视只能确认：三块高约 40、上缘约 y8，与旧图无可辨差；品牌块'能源工厂/经营与建设'与旧图位置目视相同，未见位移。"}
+  ],
+
+  "b_new_differences": [
+    {"id": "C2-R9g14-OPS-LIST-TITLE", "type": "既有差异，非本批回归",
+     "observed": "OPS-LIST 1280/100/day 页标题为'运营 · 详情'，设计 pages-r3/OPS-LIST/mockup.png 为'运营 · 列表'；右栏卡片标题'现金与研究点明细'，设计'当前经营结果'。r9g11 旧图同样是'运营 · 详情'。另外清单中 OPS-LIST 与 OPS-DETAIL 的 1920/100 day、night 截图 hash 相同，说明两页在该条件下截到的是同一画面。",
+     "image": "S/r3s4-shot-1280-day/screens/OPS-LIST-1280x720-100-day.png",
+     "note": "与本批 RES/DEV 页标题同类问题；本批未授权改 OPS 标题。是否已有旧 id 由统筹核对。"},
+    {"id": "C2-R9g14-A03-SUBTITLE-LEVEL-VS-MOCKUP", "type": "需设计确认的事实",
+     "observed": "A-03 12 张设计 PNG 的右栏副标题都是灰色'已建设 · 运行中'，不含等级；产品为琥珀色'已建设 · 等级 0 · 运行中'。§7 合同要求'等级 {n}'，与效果图在这一行不一致。颜色差异旧图已有，非本批回归。",
+     "image": "S/r3s1-shot-1280-day/screens/A-03-1280x720-100-day.png"},
+    {"id": "C2-R9g14-DEV-LIST-ROW-LEVEL-SUFFIX", "type": "既有差异（文字随本批变化）",
+     "observed": "DEV-LIST 两张设计图列表行只有'#n 名称'；产品每行带'· 等级 0'后缀（旧图为'· L0'）。设计选中详情面板的等级值本身写'L0'（设计图仍是旧写法）。",
+     "image": "S/r3s4-shot-1280-day/screens/DEV-LIST-1280x720-100-day.png"},
+    {"id": "C2-R9g14-REG-LOCKED-CARD-SUB", "type": "本批改动后的细节差异",
+     "observed": "REG-LOCKED 卡片副行'待启用 · 初始 64 格 · 启用费 [图标] 2,000'，设计'待启用 · 初始 64 格 · [图标] 2000'：多'启用费'字样，千分位不同。",
+     "image": "S/r3s4-shot-1280-day/screens/REG-LOCKED-1280x720-100-day.png"},
+    {"id": "C2-R9g14-REG-LOCKED-1920-ORPHAN-PERIOD", "type": "排版缺陷（是否本批前已有未核对）",
+     "observed": "REG-LOCKED 1920/100/day 地形说明'…扩建也不会收费买它们'后的句号单独落到下一行。",
+     "image": "S/r3s4-shot-1920-day/screens/REG-LOCKED-1920x1080-100-day.png"}
+  ],
+  "b_regression_checks": {
+    "confirm_dialog_custom_draw": "FLOW-REPAIR 12 张、FLOW-ACTIVATE 7 张：确认按钮文字为深色（与旧图同色系），图标+数字在按钮内垂直居中、整组水平居中，未见偏出或截断；'返回'按钮不变。禁用态和其他非金额确认框（结束本轮、升级、删除图纸）不在本批截图中，not-verified。未发现回归。",
+    "coin_icon_size_baseline": "OPS/REG 行内图标与数字基线目视对齐，尺寸与正文图标相同。确认按钮内图标比正文图标小、颜色偏暗（灰棕），两张 FLOW-REPAIR 设计图按钮内图标同样小而偏灰，目视一致。未发现回归。",
+    "kv_right_align": "REG-DETAIL/REG-LOCKED/OPS-DETAIL/OPS-LIST/OPS-ALERT 看过的图中，带图标的值列都右对齐到行尾，与无图标行对齐。未发现回归。",
+    "level_level_duplication": "看过的 125 张中未见'等级 等级'；也未见'L0'（RES-DETAIL 研究说明'L1'为 §4-1 有意保留项）。key/value 等级行本批截图中不可见，not-verified。",
+    "brand_block_125": "A-02/A-03/A-05 1280@125 day/night 6 张：品牌块位置与旧图目视相同，未见位移；0.5px 级变化目视无法判断。"
+  },
+
+  "c_design_decision_facts": [
+    {"item": "§4-1 RES-DETAIL 研究效果文案 'L1'", "facts": "RES-DETAIL 12/12 研究说明首行为'逐座等级上限 L1：只取得逐座升级资格，不批量升级、不改变占地'。两张设计图研究说明为'等级科技只取得逐座升级资格，不批量升级，不改变占地。满足条件后一次扣 研究点 并立即生效，没有倒计时。'，不含'逐座等级上限'也不含'L1'。"},
+    {"item": "§4-2 key/value '等级'行显示 {n}", "facts": "本批 180 张截图中没有任何可见的'等级'key/value 行（A-03 参数卡在本 fixture 只显示额定出力/热量/剩余寿命；DEV-LIST 未选中设备）。DEV-LIST 两张设计图的选中详情显示 key'等级'、value'L0'。产品行内文本统一为'等级 0'。"},
+    {"item": "§4-3 DEV-EMPTY 标题", "facts": "DEV-EMPTY 不在本批 180 张中，本人无图可补。"},
+    {"item": "§4-4 '研究 · 锁定'判定口径", "facts": "RES-LOCKED 12 张为 T2-00（前置 T1-02 未完成，研究点 0/360），标题'研究 · 锁定'，与设计同一科技同一标题。RES-DETAIL 12 张为 T1-01（前置 T1-00 已完成，只差研究点 120），标题'研究 · 详情'，与设计一致。RES-ALERT 12 张为列表态+halted，标题'研究 · 告警'。其他组合（如详情态+halted）不在截图中。"},
+    {"item": "§4-5 仍为文字'N 金币'的位置", "facts": "看到的仍为文字：REG-LOCKED 原因行'还差 1008 金币'；OPS 明细'[9,10) 在线 / F01 · 售电收入 1.2 金币'；FLOW-REPAIR 背景选中面板'热修…（120 金币 · 10 秒）'；REG-DETAIL'实绩 … 收入 1.2 金币'。建造面板'价格 N 金币（等级 0）'不在本批截图中。设计图中：REG-LOCKED 设计没有原因行；OPS 设计没有逐秒明细；FLOW-REPAIR 设计背景无选中面板；REG-DETAIL 设计没有实绩行——即这些文字金币所在的行在效果图中都不存在，没有可对照的图标形式。"}
+  ],
+  "limits": "静态截图目视；sha256 未重算；未运行引擎/GUI；y8 1px 未能目视确认；not-viewed 55 张不得视为通过。本文件不代表批准或任何门槛通过。"
+}

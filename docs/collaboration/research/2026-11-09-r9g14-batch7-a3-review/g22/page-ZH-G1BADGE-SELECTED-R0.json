@@ -1,0 +1,59 @@
+{
+ "page": "ZH-G1BADGE-SELECTED-R0",
+ "design": "无设计图（todo.json design_dir=null）；按任务表与 A3 第 1 节判定",
+ "page_level_old_diffs": "batch5_page_json / batch4_page_json 均为 null，无页面级旧差异口径",
+ "batch7_items": ["连带（无本页指定项）"],
+ "rows": [
+  {
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png",
+   "sha256_from_list": "5bf0fcda753ed6b918d20c97e5035d106c74b861824257dac1e3254bb6a3f697（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。A3 第 1 节第 4 条不满足：右栏详情滚动区首屏末端“供电路径”卡的节点芯片行（发电/升压/输电）只露出上沿约 6 px，被“热修…（120 · 10 秒）”按钮行上方的视口底边切开（半行可见）。该现象在第六批同位置图（已读）中同样存在，非本批引入；但本批 B2 在 selection_panel 右栏接入的整行规则未覆盖此处（规则按文字行计算，推断未把芯片行视为整行）。其余：悬浮标签“风机底座 · 1×1”末字与右边距约 6 px，较第六批略宽（B3 +2 px 生效，连带）；超温警示框三行正文完整、无拆词（“100 热量”“10 秒寿命”未拆开），框下方约 40 px 空白（与第六批相同，非本批）；“24 电量/秒”“150 热量”“0 秒”完整；无玩家可见 RP。",
+   "batch7_items_status": [
+    {"item": "B1 连带（超温警示框正文：数字+单位、“寿命”）", "status": "未见拆词，未见行首标点，行尾空白 <2 字"},
+    {"item": "B2 连带（右栏详情滚动区首屏整行）", "status": "not-resolved（此处芯片行半遮仍在，第六批同样存在；非本组指定项，B2 原指定页为 FLOW-CANCEL-REPAIR）"},
+    {"item": "B3 连带（悬浮标签“风机底座 · 1×1”右内距）", "status": "resolved（目视末字不贴边，右内距略增，与对照第六批图一致方向）"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {
+     "id": "C2-R9g14B7-G22-01",
+     "severity": "major",
+     "desc": "右栏详情首屏末端“供电路径”芯片行被视口底边切成半行（只见上沿）",
+     "caused_by_batch7": "否（确认：第六批同位置图同样存在）；本批整行规则未覆盖"
+    }
+   ],
+   "before_read": true,
+   "before_path_read": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png",
+   "viewed": true
+  },
+  {
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-night.png",
+   "sha256_from_list": "f3d1fbac42ce7ddf3adeb71b9ca71f11cf04340a527d468177a55c68b7a0e49c（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。与 day 同构：右栏“供电路径”芯片行在首屏底部被切成半行（A3 第 1 节第 4 条）。夜间地图上风机有黄色选框；标签“风机底座 · 1×1”末字不贴边；超温警示框正文三行完整无拆词；无玩家可见 RP。未读 night 的第六批图，依据 day 对照推断该半行在第六批 night 中同样存在。",
+   "batch7_items_status": [
+    {"item": "B1 连带（超温警示框正文）", "status": "未见拆词/行首标点"},
+    {"item": "B2 连带（右栏详情首屏整行）", "status": "not-resolved（芯片行半遮）"},
+    {"item": "B3 连带（悬浮标签右内距）", "status": "resolved（目视）"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {
+     "id": "C2-R9g14B7-G22-01",
+     "severity": "major",
+     "desc": "同 day：右栏“供电路径”芯片行首屏半行",
+     "caused_by_batch7": "否（推断，依据 day 第六批对照）"
+    }
+   ],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

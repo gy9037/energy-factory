@@ -1,0 +1,228 @@
+{
+  "page": "H09",
+  "design_refs": {
+    "read": [
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H09/mockup.png（1280/100/day）",
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H09/mockup-1920-100-day.png"
+    ],
+    "note": "1280@100 day 与 1920@100 day 有同变体设计图；其余变体无同变体设计图，以同宽 100/day 为参照。"
+  },
+  "before_read": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s4-shot-1280-day/screens/H09-1280x720-150-day.png（用于判断底栏是否修好、“不保 / 存”是否新出现）"],
+  "old_diff_source": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-09-r9g14-batch5-a3-review/g2/page-H09.json（page_level_old_diffs、page_specific_diff、body_observation_common）",
+  "page_level_old_diffs_status": "仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（副标题“只读：查看和定位不会改动游戏”（1920 与 1280@100）、底部大 ? 图标提示替代灰字“当前状态：未确认已阅读”、标题字重、1920 弹窗宽度小于设计）。1280@125/150 仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150、C2-R9g14S-NIGHT-BYTE-IDENTICAL。已不在：C2-R9g14B5-H09-FOOTER-STACKED-LOCATE 中的“竖向堆叠、返回/标记被拉高、底栏约 2 倍高、目录被压缩/截断”部分（第六批 1280@150 before 图仍为三按钮竖排、目录只到 H12 并有滚动条；第七批全部变体底栏一行）。仍在（形式差异，需设计决定）：设计为单个“定位相关入口”，产品为三个“定位：布局 · 保存图纸 / 应用到游戏 / 应用确认”按钮，底栏共 5 个按钮。",
+  "copy_deviation_note": "A4 文案微调：设计原文“不保存钱、等级”，产品为“不保存金币、等级”（D7 A4 表），偏离设计原文，需设计决定，不判为本批回退。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H09-1280x720-100-day.png",
+      "sha256_from_list": "f6a69d97bdbbb5b09073dd9051926119bd253c22a210a63f4e6175d8bf41625c（未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup.png。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（副标题、底部 ? 提示、标题字重）。底栏 5 按钮（设计 3 按钮，单个“定位相关入口”）——形式差异，需设计决定。文案“不保存金币”与设计“不保存钱”不同（A4 微调）。断行与设计不同：“…，再 / 点“确认应用”…”、“现有金币＋合法退 / 款≥采购总价”（“退 / 款”拆词，第五批已记“≥采 / 购总价”为既有，此处断点移到“退 / 款”）；“应用失败 / 不会半买半卖。”整词。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "底栏 5 按钮一行、等高（约 36px），底栏高约 64px，与设计（约 66px）接近；保留“定位：”前缀，未省略。目录 H01–H14 全部可见，当前项 H09 完整。"},
+        {"item": "A4", "status": "resolved", "note": "非末行行尾空白均 <1 字；无拉松、无孤字、无行首标点。"},
+        {"item": "B1", "status": "partial", "note": "未见数字与单位拆开、行首标点；但“合法退 / 款”拆词（词表外，旧有同类拆词）。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“合法退 / 款”拆词（行末“合法退”、次行首“款≥采购总价”）；第五批同变体为“≥采 / 购总价”，同属既有普通词拆分，非本批引起（推断）。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H09-1280x720-125-day.png",
+      "sha256_from_list": "c59d72984edb9d3fb10ccd2e3822fc2a7480417c3600bea7f9be2ec9b083fcba（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（标题栏“帮助 Esc 返回”无副标题、弹窗加宽、底部 ? 提示）；仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150。段落间几乎无段距（设计有段距）。5 按钮底栏（设计 3 按钮）。断行：“再点“确认 / 应用”…”（词界）、“…合法退款≥采购总价” / 判断。”、“应用失败不会半买 / 半卖。”（两字段末行，第五批已记既有）。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "5 按钮一行等高，底栏高约 58px；保留“定位：”前缀。目录 H01–H14 全部可见无滚动条，当前项完整（第五批记的“H14 需滚动”已不在）。"},
+        {"item": "A4", "status": "resolved", "note": "无 ≥2 字行尾空白、无拉松、无孤字、无行首标点。"},
+        {"item": "B1", "status": "resolved", "note": "未见拆词、数字单位拆开或行首标点（“确认 / 应用”在词界）。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H09-1280x720-150-day.png",
+      "sha256_from_list": "8f2f108684c3fc6d2c5855a908dd37bc567564870b88d746b4b5dce61ba4347c（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150。5 按钮底栏（设计 3 按钮）。拆词：“不保 / 存金币”、“＋合 / 法退款”、“应用失 / 败”（与第六批 before 同位置相同，“不保 / 存钱”→“不保 / 存金币”，既有）。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "对照第六批 before（三定位按钮竖排、返回/标记被拉高约 140px、目录只到 H12 有滚动条）：现 5 按钮一行等高，底栏高约 64px；带“定位：”前缀，未省略、未溢出。1280@150 左侧目录 H01–H14 全部可见、无滚动条，当前项 H09 完整，未截半行。"},
+        {"item": "A4", "status": "resolved", "note": "无 ≥2 字行尾空白、无拉松、无孤字、无行首标点。"},
+        {"item": "B1", "status": "not-resolved", "note": "“不保 / 存”“合 / 法”“失 / 败”三处普通词拆分仍在（与 before 相同，词表外；H09 不在 issues-index B1 列表，但属 B1 同类现象）。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“不保 / 存金币”“＋合 / 法退款”“应用失 / 败”拆词；第六批 before 同位置已有（“不保 / 存钱”），非本批引起（确认：对照 before）；D7 report §3 亦自述看到“不保 / 存金币”。"}
+      ],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H09-1280x720-100-night.png",
+      "sha256_from_list": "3ff97da9c96bd9783ca75704f61e5112f32db295e9be5f47ff5b626ca93db835（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（night），以 mockup.png 为参照。与 1280@100 day 布局、断行相同（夜间地图，底栏“主题：夜晚 · 启动参数”）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；5 按钮底栏；“合法退 / 款”拆词（既有）。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "同 1280@100 day"},
+        {"item": "A4", "status": "resolved", "note": "同 1280@100 day"},
+        {"item": "B1", "status": "partial", "note": "“合法退 / 款”拆词"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“合法退 / 款”拆词；既有同类，非本批引起（推断）。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H09-1280x720-125-night.png",
+      "sha256_from_list": "c59d72984edb9d3fb10ccd2e3822fc2a7480417c3600bea7f9be2ec9b083fcba（未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1280@125 day 同 hash，照抄结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "同 1280@125 day"},
+        {"item": "A4", "status": "resolved", "note": "同 1280@125 day"},
+        {"item": "B1", "status": "resolved", "note": "同 1280@125 day"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H09-1280x720-125-day.png"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H09-1280x720-150-night.png",
+      "sha256_from_list": "8f2f108684c3fc6d2c5855a908dd37bc567564870b88d746b4b5dce61ba4347c（未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1280@150 day 同 hash，照抄结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "同 1280@150 day"},
+        {"item": "A4", "status": "resolved", "note": "同 1280@150 day"},
+        {"item": "B1", "status": "not-resolved", "note": "同 1280@150 day（不保 / 存、合 / 法、失 / 败）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "同 1280@150 day：三处普通词拆分，既有。"}
+      ],
+      "before_read": false,
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H09-1280x720-150-day.png"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H09-1920x1080-100-day.png",
+      "sha256_from_list": "251071a108df31ad0d6f8d63b664679a052463b50b2a97f5e5e905ca7bb54c6d（未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup-1920-100-day.png。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗约 441–1479，设计约 341–1579；副标题；底部 ? 提示）。因弹窗较窄断行与设计不同（设计第 1 段 2 行、第 2 段 2 行、第 3 段 1 行；产品 2/3/2 行）。5 按钮底栏（设计 3 按钮）。“合法退 / 款”拆词；“，再 / 点”断开（轻微）。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "5 按钮一行等高，底栏高约 64px，与设计接近；保留“定位：”前缀。目录全部可见。"},
+        {"item": "A4", "status": "resolved", "note": "无 ≥2 字行尾空白、无拉松、无孤字。"},
+        {"item": "B1", "status": "partial", "note": "“合法退 / 款”拆词（词表外，既有同类）。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“合法退 / 款”拆词；第五批同变体记为“≥采 / 购总价”，既有同类，非本批引起（推断）。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H09-1920x1080-125-day.png",
+      "sha256_from_list": "c0cd146f5e485ba8fd352b2065cef08cc0e13b564b4249948157f8b5c6edbd1f（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗约 376–1544、副标题、底部 ? 提示）。5 按钮底栏。“合法退 / 款”拆词、“，再 / 点”断开。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "5 按钮一行等高，底栏高约 74px；目录 H01–H14 全部可见（第五批记的“H14 下半被截”已不在）。"},
+        {"item": "A4", "status": "resolved", "note": "无 ≥2 字行尾空白。"},
+        {"item": "B1", "status": "partial", "note": "“合法退 / 款”拆词。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“合法退 / 款”拆词；既有同类。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H09-1920x1080-150-day.png",
+      "sha256_from_list": "282a535c65d7ce772b1d8abb6e82771c08a1e36ccc8d7841b5e8d11955cfd14c（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗约 278–1641、副标题、底部 ? 提示）。5 按钮底栏。“合法退 / 款”拆词、“，再 / 点”断开。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "5 按钮一行等高，底栏高约 82px；目录全部可见。"},
+        {"item": "A4", "status": "resolved", "note": "无 ≥2 字行尾空白。"},
+        {"item": "B1", "status": "partial", "note": "“合法退 / 款”拆词。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“合法退 / 款”拆词；既有同类。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H09-1920x1080-100-night.png",
+      "sha256_from_list": "246a1b62b4067ae08b396106c1e345b2bc8619c1d07637bdad3b96dcda5ab628（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（night），以 mockup-1920-100-day.png 为参照。与 1920@100 day 布局、断行相同（夜间地图）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；5 按钮底栏；“合法退 / 款”拆词。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "同 1920@100 day"},
+        {"item": "A4", "status": "resolved", "note": "同 1920@100 day"},
+        {"item": "B1", "status": "partial", "note": "“合法退 / 款”拆词"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“合法退 / 款”拆词；既有同类。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H09-1920x1080-125-night.png",
+      "sha256_from_list": "636b33ded4d2e6adbc1fc1dad1e709e2b8c39ca5c562a7efca878ca89c8055be（未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1920@125 day 布局、断行相同（夜间地图）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；5 按钮底栏；“合法退 / 款”拆词。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "同 1920@125 day"},
+        {"item": "A4", "status": "resolved", "note": "同 1920@125 day"},
+        {"item": "B1", "status": "partial", "note": "“合法退 / 款”拆词"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“合法退 / 款”拆词；既有同类。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H09-1920x1080-150-night.png",
+      "sha256_from_list": "fedf87052828f59c403a56a4561e57e31638fb218e8bf4cc3a3240b788c08101（未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1920@150 day 布局、断行相同（夜间地图）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；5 按钮底栏；“合法退 / 款”拆词。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "同 1920@150 day"},
+        {"item": "A4", "status": "resolved", "note": "同 1920@150 day"},
+        {"item": "B1", "status": "partial", "note": "“合法退 / 款”拆词"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“合法退 / 款”拆词；既有同类。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "group": "g04",
+  "pages": ["A-02", "A-03", "A-10"],
+  "rows_total": 29,
+  "note": "三页 batch7_items 均为“连带（无本页指定项）”。下列判定只针对本组可见内容；不代批准、不签门槛、不宣称视觉通过。sha256 均照 todo.json，未由本人重算。",
+  "a_items": {
+    "A1": {"status": "not-in-group", "reason": "本组无帮助页。附带观察：本组 29 张玩家可见文字未见“RP”（顶栏为“0 研究点”）。"},
+    "A2": {"status": "not-in-group", "reason": "本组无 H11。"},
+    "A3": {"status": "not-in-group", "reason": "本组无帮助底栏/目录。"},
+    "A4": {"status": "not-in-group", "reason": "本组无帮助正文。"},
+    "A5": {"status": "not-in-group", "reason": "本组无 H03/H10/H11/H12/H14。"},
+    "B1": {
+      "status": "partial",
+      "scope_note": "本组无 B1 上报位置；按“连带”检查通用断行改动。",
+      "reason": "A-02 右栏琥珀警告框 1920@125/150（day+night，4 张）：第六批“超过 100 / 热量后”（数字与单位拆开）已消除，但断点移位后出现“会发 / 生热损坏”（“发生”被拆）与首行“…只升不降。超过”后约 2–2.5 em 行尾空白——属连接保护带来的新拆词与行尾空白（推断由 R3.cjk 数字单位连接引起；与第六批图对照确认断点变化）。其余 25 张未见新拆词、行首标点或溢出。既有、未被 B1 覆盖：A-02 1920@100“热/修”拆开、A-10 1280@150 横幅“重/试”拆开（第六批同）。",
+      "evidence": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/A-02-1920x1080-150-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1920-day/screens/A-02-1920x1080-150-day.png（对照）",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/A-02-1920x1080-125-day.png"
+      ]
+    },
+    "B2": {"status": "not-in-group", "reason": "本组无指定滚动区。附带观察：A-02 左栏卡片列表末张卡被列表底部截半（1280 降压变电站、1920 太阳能电站/太阳能阵列），与设计图同样截半，未判为本批问题；第六批同。"},
+    "B3": {
+      "status": "resolved",
+      "scope_note": "B3 指定页为 LAY-01；A-02/A-03 也显示同一悬浮标签“风机底座 · 1×1”，作连带检查。",
+      "reason": "A-02 12/12、A-03 12/12 悬浮标签末字“1”与标签右边缘有可见内距，不贴边；对照第六批 1280/100/day 推断右内距略增（未逐像素核实）。标签本身（设计无/设计为大号黄框下方标签）仍是既有页面级差异。",
+      "evidence": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/A-02-1280x720-100-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/A-03-1920x1080-100-day.png"
+      ]
+    },
+    "C1": {"status": "not-in-group", "reason": "本组 A-10 只有 125/150 行，无 100% 可对比；观察：125/150 经营概况数值目视略粗于标签，不强判。"}
+  },
+  "batch6_issues": {
+    "count": 0,
+    "items": [],
+    "note": "本组 29 行 batch6_issues 均为空数组。"
+  },
+  "new_differences": [
+    {
+      "id": "C2-R9g14B7-A02-WARN-WRAP-1920-125-150",
+      "page": "A-02",
+      "variants": ["1920x1080@125 day", "1920x1080@125 night", "1920x1080@150 day", "1920x1080@150 night"],
+      "phenomenon": "右栏琥珀警告框（“没有相邻散热设施：…”）：首行“…只升不降。超过”后约 2–2.5 em 行尾空白；次行末“寿命耗尽会发”、第三行“生热损坏，…”，“发生”被拆开。",
+      "design_basis": "设计图 A-02 无此警告框（既有页面级差异：多出警告框）；按 A3 第 1 节第 4 条与本批 B1/A4 口径（无拆词、行尾无 ≥2 字空白）记差异。",
+      "severity": "minor",
+      "caused_by_batch7": "确认断点变化由第七批引起（第六批同位置图为“超过 100 / 热量后…会发生热 / 损坏”）；具体机制推断为 R3.cjk 把“100 热量”变为不可断单元。"
+    },
+    {
+      "id": "C2-R9g14B7-A02-WARN-HEATFIX-SPLIT",
+      "page": "A-02",
+      "variants": ["1920x1080@100 day", "1920x1080@100 night"],
+      "phenomenon": "右栏警告框“热损坏，热 / 修更贵”拆开“热修”。",
+      "design_basis": "设计无此警告框；按拆词口径记录。",
+      "severity": "minor",
+      "caused_by_batch7": "否（确认：与第六批 1920/100/day 同位置图一致）；第七批 B1 未覆盖此文本。"
+    },
+    {
+      "id": "C2-R9g14B7-A10-BANNER-RETRY-SPLIT-1280-150",
+      "page": "A-10",
+      "variants": ["1280x720@150 day", "1280x720@150 night"],
+      "phenomenon": "保存失败横幅正文折两行，“请重 / 试保存。”拆开“重试”。",
+      "design_basis": "设计横幅文案为“本次操作尚未保存，重试成功前保持暂停。”单行，无拆词。",
+      "severity": "minor",
+      "caused_by_batch7": "否（确认：与第六批 1280/150/day 同位置图一致）。"
+    },
+    {
+      "id": "C2-R9g14B7-A10-PAGE-DIFFS-UNREGISTERED",
+      "page": "A-10",
+      "variants": ["本组 5 张全部"],
+      "phenomenon": "A-10 无第四/五批页面级旧差异记录，本人对照设计图列出：横幅文案含“（注入）”（内部/调试措辞）且与设计文案不同；底栏描边胶囊提示替代主题/操作提示，文字下缘贴/压胶囊下边框，1920 字号偏大；建造导航未灰显、“布局…”未禁用；收入卡结构不同；顶栏“保存失败”多 ⊗ 图标；地图副行与 75%；经营概况分隔线/字重差异。",
+      "design_basis": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/A-10/mockup-1280-125-day.png",
+      "severity": "major（“（注入）”内部措辞、胶囊文字压边框）/ 其余 minor",
+      "caused_by_batch7": "否（确认：1280@125/150 day 与第六批同位置图目视一致；1920 两张未对照，推断既有）。可能已由其他批次以别的编号登记，本组未查到，统筹合并时请去重。"
+    }
+  ]
+}

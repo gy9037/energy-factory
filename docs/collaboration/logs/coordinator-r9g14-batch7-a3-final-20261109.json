@@ -1,0 +1,49 @@
+{
+ "at": "2026-11-09T20:40+0800",
+ "by": "OpenCode coordinator (claude-opus-5-5); not implementer, not reviewer",
+ "subject": "R9g14 batch7 (feature/ui-r9g14-batch7-help, HEAD cb8dfb8a7b8401a964edf2ad0c54dc884b51cbe7) A3 static review, qualified final check",
+ "engineering_check": "passed (4 commits, suite-r3r9g14b7-r2 74936 checks/0 failures, final-integrity 81a554d8…ed14ca, 1147 screenshot hashes recomputed 0 mismatch, writes in scope, /tmp cleaned)",
+ "main_review": {
+  "groups": "g01-g22",
+  "images": 541,
+  "PASS": 16,
+  "PARTIAL": 67,
+  "FAIL": 458,
+  "not_viewed": 0,
+  "cost_usd": 38.83,
+  "all_exit0_success_opus": true,
+  "new_differences": "69 (major 14, minor 55; majors are pre-existing or not fixed by batch7)",
+  "violations": "10 groups called Bash (true/echo no-ops; g01 one read-only ls); no writes outside O"
+ },
+ "supplement_review": {
+  "groups": "s01-s03",
+  "sessions": [
+   "f455d62c",
+   "3dbfa8ca",
+   "06e7ff95"
+  ],
+  "cost_usd": 4.86,
+  "issue_entries": 108,
+  "resolved": 47,
+  "changed": 47,
+  "not_resolved": 14,
+  "read_check": "all rows read or valid same-hash; no Bash; no writes outside O"
+ },
+ "item_verdicts": {
+  "A1": "resolved",
+  "A2": "resolved",
+  "A3": "resolved",
+  "A4": "partial (arrow/line-end fixed; rewritten copy causes new word splits)",
+  "A5": "partial (H03/H12 fixed; H10/H11/H14 kept, needs design)",
+  "B1": "partial (listed splits fixed, but shifted breakpoints create new splits e.g. 客/户、它/们、搬过/来、已使/用、储/能、相/邻、设/施、只表/示、重/复, and 4-7 char line-end gaps in SET-DAY/SET-NIGHT/12SLOT-settings)",
+  "B2": "mostly not-resolved (12SLOT-draft, 12SLOT-draft-selected 1920@150, LAY-04 1280@100 & 1920@150, FLOW-CANCEL-REPAIR 1920@150 still half-cut; only 12SLOT-help TOC fixed)",
+  "B3": "resolved per main review; supplement notes possible overlap with grid mark at 1280@125/150 (inference)",
+  "C1": "no code change; observed consistent"
+ },
+ "coordinator_spot_check": "LAY-04 1280@100 day read: last diff row half-covered by button row (agrees with g18)",
+ "coordinator_lapses": [
+  "18:06 delivery noticed 19:29 (~80 min)",
+  "todo.json generation dropped batch6 issue text (4/95 rows), fixed by s01-s03"
+ ],
+ "result": "qualified acceptance of review results. Batch7 does NOT meet its own scope (B2, B1 regressions). Recommend not approving cb8dfb8a as final; batch8 on top of it. Separate ledger; not merged into 580/538/180/204/108/132/216/1147. All gates unchanged."
+}

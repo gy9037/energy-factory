@@ -1,0 +1,54 @@
+{
+  "group": "g09",
+  "pages": ["FLOW-REPAIR-DISABLED", "FLOW-UPGRADE"],
+  "rows_total": 17,
+  "rows_viewed": 17,
+  "items": [
+    {
+      "id": "A1",
+      "verdict": "not-in-group",
+      "reason": "本组两页无差额表。"
+    },
+    {
+      "id": "B1",
+      "verdict": "resolved",
+      "scope_note": "仅就本组可见范围；FLOW-CANCEL-REPAIR 等重点页不在本组。",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-100-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-125-day.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/FLOW-REPAIR-DISABLED-1280x720-150-day.png"
+      ],
+      "reason": "FLOW-REPAIR-DISABLED 1280 三档 × 日/夜（6 张）右栏“供电路径”卡均为卡头（上边框 + 标题行）完整可见、卡体整体隐藏、卡底开口，无孤立上边框、无假下边框、无孤立箭头；1280@100 day 与 before 对照可见底由约 y578 收到约 y573（标题墨迹下沿）。1920@150 两张与 FLOW-UPGRADE 9 张卡完整显示，不适用。卡头之下至按钮行的 30–55 px 空白为 B1 设计结果（已列需设计决定/既有），不判为本批未修。"
+    },
+    {
+      "id": "C1",
+      "verdict": "not-in-group",
+      "reason": "本组无教程浮窗页。"
+    },
+    {
+      "id": "D2",
+      "verdict": "not-in-group",
+      "reason": "本组无帮助 H02。"
+    },
+    {
+      "id": "整行规则",
+      "verdict": "resolved",
+      "reason": "17 张右栏滚动区与弹窗正文首屏均未见只露上半/下半的文字行；未见回退。到底位置未在本组截图中出现，未验证。"
+    }
+  ],
+  "prev_known": [
+    {"item": "FLOW-REPAIR-DISABLED 页面级 (c)(d)（弹窗 8 行、标题带“（#1）”、右栏设备详情、地图底部入门条；无设计图）", "verdict": "not-resolved", "note": "8 张均仍在"},
+    {"item": "FLOW-REPAIR-DISABLED 1280 各档：供电路径卡只露标题/上部，卡无底边，其下约 30–55 px 空白（D8 §6 第 1、2 条）", "verdict": "not-resolved", "note": "仍在，但现状符合 B1 规则（卡头完整、卡体隐藏、开口）；按已列需设计决定/既有记 minor"},
+    {"item": "FLOW-REPAIR-DISABLED 1280@125：供电路径卡被按钮行截断（第八批已消除）", "verdict": "resolved", "note": "已不在，未回退"},
+    {"item": "STATUSBAR-THEME-MISSING-125-150（125/150 底栏无“主题：…”段）", "verdict": "not-resolved", "note": "FRD 1280@125/150 日夜、FU 1280@125 日夜、FU 1280@150 night 均仍在"},
+    {"item": "FLOW-REPAIR-DISABLED 1280@150：弹窗压右栏左半", "verdict": "not-resolved", "note": "日/夜仍在"},
+    {"item": "FLOW-REPAIR-DISABLED 1920@150：BG-WARN-LEFT-CLIP", "verdict": "not-resolved", "note": "推断即右栏底部红色原因行左端图标被裁，日/夜仍在（本人未读该代号定义）"},
+    {"item": "C2-R9g14B7-REPAIR-BG-WARN-REWRAP-SPLIT（1920@150 背景超温提示“相/邻”拆开）", "verdict": "not-counted", "note": "现象仍在；属两个汉字之间断行，按用户第 12 节不计为问题"},
+    {"item": "FLOW-UPGRADE P1–P4 / D1–D4（正文 4 行 vs 设计 3 行、右栏内容、底部按钮、地图标签）", "verdict": "not-resolved", "note": "9 张均仍在"},
+    {"item": "FLOW-UPGRADE 1920@100 P5（弹窗比设计窄、标题字号小、按钮区无分隔底色）", "verdict": "not-resolved", "note": "日/夜仍在"},
+    {"item": "FLOW-UPGRADE 1280@150 night：背景标签与右栏左半被弹窗遮挡", "verdict": "not-resolved", "note": "仍在"},
+    {"item": "FLOW-UPGRADE 1920@150：标签“风机底座 · 1×1”紧贴弹窗左缘（未遮挡）", "verdict": "not-resolved", "note": "日/夜仍在（观察项，上轮未列为问题）"}
+  ],
+  "new_issues": [],
+  "new_issues_note": "本组未发现新差异；17 张中除 FLOW-REPAIR-DISABLED 1280 六张的供电路径卡可见底收紧外，读过 before 的 3 张中 2 张（FRD 1920@150 day、FU 1280@125 day）目视与 before 无可辨差异，其余推断同。wrap_issues 全部为空。"
+}

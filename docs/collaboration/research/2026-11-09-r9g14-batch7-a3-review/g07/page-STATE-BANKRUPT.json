@@ -1,0 +1,101 @@
+{
+  "page": "STATE-BANKRUPT",
+  "design_used": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-BANKRUPT/mockup.png（1280/100/day；本组 1280@150 day/night 无同变体设计图，用此图）",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-BANKRUPT/mockup-1920-100-day.png（1920/100/day；1920@125/150 及 night 变体无同变体设计图，用此图）"
+  ],
+  "before_read": [
+    "suite-r3r9g14b6-r2/jobs/r3s1-shot-1280-day/screens/STATE-BANKRUPT-1280x720-150-day.png",
+    "suite-r3r9g14b6-r2/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-100-day.png"
+  ],
+  "old_diff_source": "batch5_page_json / batch4_page_json 均为 null，无页面级旧差异清单；差异按设计图直接记录",
+  "batch7_items": ["B1"],
+  "common_diff_all_rows": [
+    "顶部横幅标题“本轮已结束”，设计为“本轮已破产”；横幅正文“设备与场地仍可查看；重开前请核对保留项。”，设计为“设备与场地保持可查看；开始新一轮前会说明清除与保留项。”（文案偏离，仍在，旧）",
+    "右栏告警卡正文“本轮已破产，经营停止（本轮救助已使用）；设备与场地保持可查看。”，设计为“已使用本轮救助；全部收入为 0，无法支付最低维修费。”（仍在，旧）",
+    "本轮状态：金币 980（设计 0，与“资金不足以恢复经营”自相矛盾，属 fixture 数值，记录）；收入“— /秒”（设计“0/秒”，带币图标）；“发电设备状态 本轮已停止”（设计“发电机 寿命耗尽”）（仍在，旧）",
+    "地图缺设计中的“G1 · 寿命耗尽”设备标签（仍在，旧）",
+    "地图工具条“布局…”为可用态，设计为禁用灰；多出“75%/适配视口 · 79%”缩放读数（仍在，旧）",
+    "小节标题（本轮状态/新一轮）非加粗；“新一轮”卡下方多出空白（仍在，旧）",
+    "地貌为 v3 地貌资源（与设计整图的艺术差异，允许差异，记录）"
+  ],
+  "rows": [
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/STATE-BANKRUPT-1280x720-150-day.png",
+      "sha256_from_list": "7f1343692935c5691fbadf61c65b8fe3326ee58e9a5459a3c82614e1091bc764（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": ["见 common_diff_all_rows（全部仍在）", "告警卡正文断为“…（本轮救助已使 / 用）；设备与场地保持可查看。”——“使用”被拆开", "“新一轮”正文“…成就 / 与图纸保留。”（设计 1280 为“成就与 / 图纸保留。”，轻微差异）"],
+      "batch7_items": [{"item": "B1", "status": "partial", "note": "第六批 before 图第二行以“）；”开头（行首标点）——已消除；但为避免行首标点把“用）；”整体下移，造成新拆词“使/用”"}],
+      "batch6_issues_status": [],
+      "new_issues": ["C2-R9g14B7-BANKRUPT-SHIYONG-SPLIT：告警卡“已使/用”拆词（minor，确认由本批断行规则引起：对照 before 图）"],
+      "before_read": true, "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/STATE-BANKRUPT-1280x720-150-night.png",
+      "sha256_from_list": "c3196a0f265d097fa3e3713629af49a2a9d8fbb24b0c375e75b263778dfe7d82（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": ["见 common_diff_all_rows（全部仍在；无 night 设计图，按 day 设计结构对照）", "告警卡正文同样断为“已使 / 用）；”"],
+      "batch7_items": [{"item": "B1", "status": "partial", "note": "行首“）；”已不在；新拆词“使/用”（与 day 同，推断同源）"}],
+      "batch6_issues_status": [],
+      "new_issues": ["C2-R9g14B7-BANKRUPT-SHIYONG-SPLIT：告警卡“已使/用”拆词（minor）"],
+      "before_read": false, "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-100-day.png",
+      "sha256_from_list": "e585041e5a0310172773f9f55c3429b07cba7253da78e140458bd7e584a0d3ef（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": ["见 common_diff_all_rows（全部仍在）", "“新一轮”正文断为“…成就与图 / 纸保留。”——“图纸”被拆开（设计 1920 为“成就与 / 图纸保留。”）；before 图相同，属旧问题仍在、本批未修", "告警卡正文首行以“；”结尾，第二行“设备与场地保持可查看。”，无行首标点"],
+      "batch7_items": [{"item": "B1", "status": "partial", "note": "告警卡在本变体无拆词/行首标点；但“图/纸”拆词仍在（before 图同样存在，非回退；B1 通用断行保护未覆盖该处）。与 before 目视无可见差异"}],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": true, "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-125-day.png",
+      "sha256_from_list": "c5cc5b5bd109f52d0240dc9dca5ab45450fb3e67514ad025531127ab7aba5397（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": ["见 common_diff_all_rows（全部仍在）", "告警卡正文断为“…（本轮救助已使 / 用）；设备与场地保持可查看。”，“使用”被拆开；首行行尾约 2 字空白"],
+      "batch7_items": [{"item": "B1", "status": "partial", "note": "无行首标点；新拆词“使/用”（推断由本批禁则把“用）；”整体下移所致，未读本变体 before 核对）"}],
+      "batch6_issues_status": [],
+      "new_issues": ["C2-R9g14B7-BANKRUPT-SHIYONG-SPLIT：告警卡“已使/用”拆词（minor）"],
+      "before_read": false, "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-150-day.png",
+      "sha256_from_list": "7d9dafa9a965fdb6943aba0e956e4f8a428d9a53c25a02197608d3ea040abdd5（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": ["见 common_diff_all_rows（全部仍在）", "告警卡正文断为“已使 / 用）；”", "“新一轮”正文“…成就 / 与图纸保留。”（与设计断点不同，轻微）"],
+      "batch7_items": [{"item": "B1", "status": "partial", "note": "无行首标点；新拆词“使/用”（推断同源）"}],
+      "batch6_issues_status": [],
+      "new_issues": ["C2-R9g14B7-BANKRUPT-SHIYONG-SPLIT：告警卡“已使/用”拆词（minor）"],
+      "before_read": false, "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/STATE-BANKRUPT-1920x1080-125-night.png",
+      "sha256_from_list": "8004110fc35ab401a4dca009150947b1f006040897ca9e9e9fb59ce22207b742（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": ["见 common_diff_all_rows（全部仍在；无 night 设计图）", "告警卡正文断为“已使 / 用）；”"],
+      "batch7_items": [{"item": "B1", "status": "partial", "note": "无行首标点；新拆词“使/用”（推断同源）"}],
+      "batch6_issues_status": [],
+      "new_issues": ["C2-R9g14B7-BANKRUPT-SHIYONG-SPLIT：告警卡“已使/用”拆词（minor）"],
+      "before_read": false, "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/STATE-BANKRUPT-1920x1080-150-night.png",
+      "sha256_from_list": "216e995915a875a59a0e69ff769c113ca7cabc5328b4d7eb7d86aa08d524f123（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": ["见 common_diff_all_rows（全部仍在；无 night 设计图）", "告警卡正文断为“已使 / 用）；”", "“新一轮”正文“…成就 / 与图纸保留。”"],
+      "batch7_items": [{"item": "B1", "status": "partial", "note": "无行首标点；新拆词“使/用”（推断同源）"}],
+      "batch6_issues_status": [],
+      "new_issues": ["C2-R9g14B7-BANKRUPT-SHIYONG-SPLIT：告警卡“已使/用”拆词（minor）"],
+      "before_read": false, "viewed": true
+    }
+  ]
+}

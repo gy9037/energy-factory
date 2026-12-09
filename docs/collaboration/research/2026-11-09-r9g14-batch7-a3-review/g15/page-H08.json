@@ -1,0 +1,154 @@
+{
+  "page": "H08",
+  "design_refs": {
+    "read": [
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H08/mockup.png（1280/100/day）",
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/H08/mockup-1920-100-day.png"
+    ],
+    "note": "todo.json design_files 只列这两张；本组 H08 各行均无同变体设计图，1280 行以 mockup.png、1920 行以 mockup-1920-100-day.png 为参照。"
+  },
+  "old_diff_source": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-09-r9g14-batch5-a3-review/g2/page-H08.json（page_level_old_diffs、body_observation_common）",
+  "page_level_old_diffs_status": "仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（标题栏副标题“只读：查看和定位不会改动游戏”在 1920 行可见；1280@125/150 标题栏为“帮助 Esc 返回”无副标题，弹窗加宽；设计正文下灰字“当前状态：未确认已阅读”变为弹窗底部大号 ? 图标提示；定位按钮“定位相关入口”变为“定位：运营页 · F01 实时流向”；1920 弹窗约 376–1544（125%）/278–1641（150%），设计约 341–1579）。1280@125/150 另仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150（底栏无“主题：”段）、C2-R9g14S-NIGHT-BYTE-IDENTICAL（day/night 同 hash）。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H08-1280x720-125-day.png",
+      "sha256_from_list": "d45f3e282bed323f5307f811df3e4c45db09a1b5534d90428490623695cb6f62（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（标题栏“帮助 Esc 返回”无副标题、弹窗 56–1224 比设计宽；底部 ? 提示代替灰字状态；定位按钮文案“定位：运营页 · F01 实时流向”）；仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150。段落之间几乎无段距（设计有段距）。正文断行“…晚高峰；日 / 照、三类客户…”与设计 1280 断点相同；“多建接入站 / 只能接住”无拆词。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "底栏三个按钮（返回来源页面 / 定位：运营页 · F01 实时流向 / 标记已阅读）一行、等高；底栏高度约 58px，与设计（约 66px）接近。未触发去前缀/省略，保留“定位：”前缀，与设计单个“定位相关入口”文案不同（属 HELP-DIALOG-STRUCTURE 旧差异）。目录 H01–H14 全部可见，当前项 H08 高亮完整。"},
+        {"item": "A4", "status": "resolved", "note": "正文各非末行行尾空白 <1 字，无两端对齐拉松、无孤字、无行首标点。"},
+        {"item": "B1", "status": "resolved", "note": "“只能”未拆（第六批 H08 只/能）；未见数字与单位拆开（“60 经营秒”“1440 经营秒”“24 分钟”同行）。仍有“日 / 照”拆开，但与设计图 1280 断点一致。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H08-1280x720-150-day.png",
+      "sha256_from_list": "228407a55c2fc5a82e50c88478074fa749d8021c721a014f051acefaa4e5806e（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（同 125%）；仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150。段距几乎为 0。首行以“…下午、晚”结尾、次行“高峰；日照…”——“晚 / 高峰”拆词（第五批已记为既有，本批未处理，不在 CJK_WORDS 词表）；“…中较小的那个。多 / 建接入站只能…”在“多 / 建”之间断开（轻微）。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "底栏三按钮一行等高，底栏高约 64px；定位按钮仍带“定位：”前缀，未省略。1280@150 左侧目录 H01–H14 全部可见，当前项 H08 完整可见，无半行被截。"},
+        {"item": "A4", "status": "resolved", "note": "无 ≥2 字行尾空白、无拉松、无孤字、无行首标点。"},
+        {"item": "B1", "status": "partial", "note": "“只能”“接入站”未拆，“1440 经营秒”“24 分钟”同行（第六批 只/能 已解决）；但“晚 / 高峰”仍拆在行尾/行首（词表外，第五批记为既有），“多 / 建”断开。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“晚 / 高峰”拆词（首行末“、晚”）；既有（第五批 body_observation_common 已记），非本批引起，B1 词表未覆盖。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H08-1280x720-125-night.png",
+      "sha256_from_list": "d45f3e282bed323f5307f811df3e4c45db09a1b5534d90428490623695cb6f62（未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1280@125 day 同 hash，照抄结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL（夜间截图为白天地图）。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "同 1280@125 day"},
+        {"item": "A4", "status": "resolved", "note": "同 1280@125 day"},
+        {"item": "B1", "status": "resolved", "note": "同 1280@125 day"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H08-1280x720-125-day.png"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/H08-1280x720-150-night.png",
+      "sha256_from_list": "228407a55c2fc5a82e50c88478074fa749d8021c721a014f051acefaa4e5806e（未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1280@150 day 同 hash，照抄结果；另仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "同 1280@150 day"},
+        {"item": "A4", "status": "resolved", "note": "同 1280@150 day"},
+        {"item": "B1", "status": "partial", "note": "同 1280@150 day（晚 / 高峰）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "同 1280@150 day：“晚 / 高峰”拆词（既有）。"}
+      ],
+      "before_read": false,
+      "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/H08-1280x720-150-day.png"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H08-1920x1080-125-day.png",
+      "sha256_from_list": "24b5dd73ee7bf0601cc5954b5c879bdf1e2168cfdb7f320ed011d5e60aca69ad（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（副标题“只读：查看和定位不会改动游戏”、弹窗约 376–1544 比设计窄、底部 ? 提示、定位按钮文案）。因弹窗较窄断行与设计不同：首行末“…下午、晚高 / 峰；日照…”——“晚高 / 峰”拆词（既有）；“…那个。多建 / 接入站只能…”在词界断开，可接受。段距存在。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "底栏三按钮一行等高，底栏高约 74px，与设计接近；带“定位：”前缀，未省略。目录全部可见。"},
+        {"item": "A4", "status": "resolved", "note": "无 ≥2 字行尾空白、无拉松、无孤字。"},
+        {"item": "B1", "status": "partial", "note": "“只能”“接入站”未拆；“晚高 / 峰”仍拆（词表外，既有）。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“晚高 / 峰”拆词；既有（第五批已记），非本批引起。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/H08-1920x1080-150-day.png",
+      "sha256_from_list": "fc4741b093b5f6224302c9152ad7b012d56509238355d3fb4ffd463bee11abe8（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE（弹窗约 278–1641、副标题、底部 ? 提示、定位按钮文案）。“晚高 / 峰”拆词（既有）；“多建 / 接入站”在词界断开，可接受。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "底栏三按钮一行等高，底栏高约 82px；带“定位：”前缀。目录全部可见。"},
+        {"item": "A4", "status": "resolved", "note": "无 ≥2 字行尾空白、无拉松、无孤字。"},
+        {"item": "B1", "status": "partial", "note": "“只能”未拆；“晚高 / 峰”仍拆（既有）。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“晚高 / 峰”拆词；既有，非本批引起。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H08-1920x1080-125-night.png",
+      "sha256_from_list": "6dc056871804c8b23e8682a4a0c3aec40496b066de10fc2e10bb2eed340bcb89（未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1920@125 day 布局与断行相同（夜间地图，底栏“主题：夜晚 · 启动参数”）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；“晚高 / 峰”拆词（既有）。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "底栏一行等高"},
+        {"item": "A4", "status": "resolved", "note": "无 ≥2 字行尾空白"},
+        {"item": "B1", "status": "partial", "note": "“只能”未拆；“晚高 / 峰”仍拆（既有）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“晚高 / 峰”拆词；既有。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/H08-1920x1080-150-night.png",
+      "sha256_from_list": "5df8feb7b1440505447df88429b1b736491e253b37bead82f74d96765879634c（未由本人重算）",
+      "result": "FAIL",
+      "diff": "与 1920@150 day 布局与断行相同（夜间地图，底栏“主题：夜晚 · 启动参数”）。仍在：C2-R9g14B2-HELP-DIALOG-STRUCTURE；“晚高 / 峰”拆词（既有）。",
+      "batch7_items": [
+        {"item": "A3", "status": "resolved", "note": "底栏一行等高"},
+        {"item": "A4", "status": "resolved", "note": "无 ≥2 字行尾空白"},
+        {"item": "B1", "status": "partial", "note": "“只能”未拆；“晚高 / 峰”仍拆（既有）"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"severity": "minor", "desc": "“晚高 / 峰”拆词；既有。"}
+      ],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

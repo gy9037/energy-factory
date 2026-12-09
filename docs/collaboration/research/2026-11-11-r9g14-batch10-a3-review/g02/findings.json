@@ -1,0 +1,89 @@
+{
+  "group": "g02",
+  "note": "由续做会话根据已落盘 page-*.json 与 todo.json 汇总；未重读图片。所有结论为静态目视复验（已验证=本组执行者实际 Read 图片；坐标为目测估计）。不代批准，不签门槛，不宣称视觉通过。",
+  "items": [
+    {
+      "id": "A1",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "g02 五页（entry/settings/locate/tutorial/menu）均无 EXP/差额表，20 行全部 not-applicable。"
+    },
+    {
+      "id": "B1",
+      "verdict": "resolved",
+      "scope_note": "组内仅右栏供电路径卡可见；重点位置 FLOW-CANCEL-REPAIR 1280@100、1920@150 不在本组，组内判定不代表其他组。",
+      "paths": [
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-100-day-entry.png",
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-150-day-entry.png",
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1920x1080-100-night-entry.png",
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1920x1080-150-day-entry.png"
+      ],
+      "reason": "entry 7 行右栏供电路径卡 6 节点两排完整，↓箭头与所属第二排同显，无只露上边框、无假下边框；menu 两行右栏供电路径卡完整。建造列表末卡（不在本批）未顺带改善：1280@125 第 6 卡只露顶边、1280@150 第 5 卡下沿被切，照实记录。"
+    },
+    {
+      "id": "C1",
+      "verdict": "partial",
+      "paths": [
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-125-day-locate.png",
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-150-day-locate.png",
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-125-day-tutorial.png",
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-150-day-tutorial.png",
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-150-night-tutorial.png",
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1920x1080-125-day-locate.png",
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1920x1080-125-day-tutorial.png"
+      ],
+      "reason": "位置要求在 locate/tutorial 1280@125/150 共 8 行全部满足：浮窗约 x 72–928/936、y 116–680，位于左导航与右栏之间，不压右栏、工具条、顶栏、状态栏；地图标题无残边；字号目测未缩；非模态无遮罩；正文首屏无半行（1280@125 day locate 读 before 对照，before 浮窗约 x 158–1122、y 46–672 压右栏与顶栏）。1920@125 两行位置与第九批记录一致（x 478–1441）。但 1280@150 tutorial（day/night）浮窗收窄后正文新出现两处断行问题：行首“：”（D10 §6 已列需设计决定/既有）与“新增 41 / 格”数字与单位拆开（新，D10 未列），故判 partial。"
+    },
+    {
+      "id": "D2",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "组内无 H02 帮助页。"
+    },
+    {
+      "id": "whole_line",
+      "verdict": "resolved",
+      "paths": [
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-150-day-tutorial.png",
+        ".../suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-125-day-locate.png"
+      ],
+      "reason": "所有接入整行规则的滚动区（教程浮窗正文、右栏）首屏首/末行整行完整，无只露上/下半的文字行，未回退。注：1280@150 tutorial 首屏末行墨迹完整，但其续行“格”整行隐藏在视口下（属断行问题，见 C2-R9g14B10-G02-TUT150-41GE，非半行）。建造列表未接入整行规则（既有，不在本批），menu 1280@150 记 not-applicable。"
+    }
+  ],
+  "prev_known": [
+    {"page": "12SLOT-entry", "variant": "1280x720-100-night", "source": "batch9-review", "issue": "无问题记录（各区完整）", "verdict": "not-counted", "note": "无问题项；本轮仍各区完整"},
+    {"page": "12SLOT-entry", "variant": "1280x720-150-day", "source": "batch7-or-earlier", "issue": "经营概况卡下方留空较多（既有）", "verdict": "not-resolved", "note": "仍在，minor 非本批"},
+    {"page": "12SLOT-entry", "variant": "1280x720-150-day", "source": "batch7-or-earlier", "issue": "“当前收入/累计收入”行贴卡片左内边约 8px", "verdict": "not-resolved", "note": "仍在，minor 观感非本批"},
+    {"page": "12SLOT-entry", "variant": "1920x1080-100-night", "source": "batch8-review", "issue": "底部教程条字号较小（约 12–13px），右栏下部大面积留空", "verdict": "not-resolved", "note": "仍在，minor 既有非本批"},
+    {"page": "12SLOT-entry", "variant": "1920x1080-150-day", "source": "batch9-review", "issue": "新手教程条正文（约 15px）小于右栏正文（约 20px）", "verdict": "not-resolved", "note": "仍在，minor 既有非本批"},
+    {"page": "12SLOT-settings", "variant": "1280x720-100-night", "source": "batch9-review", "issue": "状态说明行尾约 5 字空白（第九批已不在）", "verdict": "resolved", "note": "保持已不在"},
+    {"page": "12SLOT-settings", "variant": "1280x720-100-night", "source": "batch9-review", "issue": "“设置 · 仅本次会话”标题文字下沿贴近标题条下边框", "verdict": "not-resolved", "note": "仍在，minor，任务表“不在本批”"},
+    {"page": "12SLOT-locate", "variant": "1280x720-150-day / -night", "source": "batch9-review", "issue": "浮窗整窗居中压右栏、顶栏、地图标题与工具条（major，已列需设计决定）", "verdict": "resolved", "note": "C1 落实后已不在"},
+    {"page": "12SLOT-locate", "variant": "1280x720-150-day / -night", "source": "batch9-review", "issue": "TUT-08 下约 60px 空白", "verdict": "not-resolved", "note": "仍在约 65px，minor 已列需设计决定/既有"},
+    {"page": "12SLOT-locate", "variant": "1920x1080-125-day", "source": "batch9-review", "issue": "浮窗标题为纯文字“教程”，无“— 教程”标题条", "verdict": "not-resolved", "note": "仍在，minor 非本批；1280@125 locate/tutorial 同样为纯文字标题"},
+    {"page": "12SLOT-tutorial", "variant": "1280x720-150-day / -night", "source": "batch9-review", "issue": "浮窗整窗居中压顶栏与右栏、地图与工具条（major，已列需设计决定）", "verdict": "resolved", "note": "C1 落实后已不在"},
+    {"page": "12SLOT-tutorial", "variant": "1280x720-150-day / -night", "source": "batch9-review", "issue": "视口底至底部按钮约 60px 空白", "verdict": "not-resolved", "note": "仍在，minor 已列需设计决定"},
+    {"page": "12SLOT-tutorial", "variant": "1920x1080-125-day", "source": "batch9-review", "issue": "浮窗标题为纯文字“教程”，无“— 教程”标题条", "verdict": "not-resolved", "note": "仍在，minor 非本批"},
+    {"page": "12SLOT-menu", "variant": "1280x720-125-night", "source": "batch8-review", "issue": "建造列表第 6 张卡只露顶边（无文字被切）", "verdict": "not-resolved", "note": "仍在；建造列表末卡属任务表“不在本批”，B1 未顺带改善"},
+    {"page": "12SLOT-menu", "variant": "1280x720-125-night", "source": "batch8-review", "issue": "卡片次行只显示“价格 · 尺寸”；“75%”略高于按钮中线", "verdict": "not-resolved", "note": "仍在，既有推断，非本批"},
+    {"page": "12SLOT-menu", "variant": "1280x720-150-night", "source": "batch8-review", "issue": "建造列表第 5 张“升压站”卡下沿被视口底切去（major 既有）", "verdict": "not-resolved", "note": "仍在；任务表“不在本批”，未顺带改善"}
+  ],
+  "new_issues": [
+    {
+      "id": "C2-R9g14B10-G02-TUT150-41GE",
+      "page": "12SLOT-tutorial",
+      "variant": "1280x720-150-day、1280x720-150-night",
+      "description": "教程浮窗收窄后正文“F01 平原试验站：…492 金币，新增 41 格”被拆为“…新增 41”/“格”（数字与单位分开，§12 第 2 条）；“格”所在行在首屏视口下整行隐藏，首屏只见“新增 41”无单位。第九批同位置记录为单行、“41 格”未拆。D10 报告第 6 节未列此项。",
+      "severity": "minor",
+      "caused_by_batch10": "推断（C1 收窄浮窗宽度；未读本变体 before，依据第九批复验记录）"
+    },
+    {
+      "id": "C2-R9g14B10-G02-TUT150-COLON",
+      "page": "12SLOT-tutorial",
+      "variant": "1280x720-150-day、1280x720-150-night",
+      "description": "“内容导览：…下一资格（按当前存档）”下一行只有一个“：”，行首禁则标点（§12 第 1 条）。D10 报告第 6 节已列为需设计决定/既有，仅如实记录，不判为本批未修。",
+      "severity": "minor",
+      "caused_by_batch10": "推断（C1 收窄后出现；第九批同位置记录为单行；已列需设计决定）"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "group": "g08",
+  "pages": ["STATE-HALT", "STATE-OFFLINE", "T-06"],
+  "rows_total": 19,
+  "rows_viewed": 19,
+  "a_items": [
+    {"item": "A1", "status": "not-in-group", "reason": "本组无帮助页。附带观察：本组 19 张图玩家可见文字未见“RP”，研究点均写作“研究点”。"},
+    {"item": "A2", "status": "not-in-group", "reason": "本组无 H11。"},
+    {"item": "A3", "status": "not-in-group", "reason": "本组无帮助底栏。"},
+    {"item": "A4", "status": "not-in-group", "reason": "本组无 H05/帮助正文。"},
+    {"item": "A5", "status": "not-in-group", "reason": "本组无 H03/H10/H11/H12/H14。"}
+  ],
+  "b_items": [
+    {"item": "B1", "status": "not-in-group", "reason": "本组页面不在 B1 指定位置。连带检查：本组无本批引起的新拆词/溢出；但 STATE-HALT 1280@150 故障横幅“请重/试保存。”拆词仍在（第六批已存在，横幅不在 B1 范围，见 C2-R9g14B7-G08-01）。", "paths": ["/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/STATE-HALT-1280x720-150-day.png"]},
+    {"item": "B2", "status": "not-in-group", "reason": "本组无指定滚动区。连带：右栏/弹窗无半行遮挡。"},
+    {"item": "B3", "status": "not-in-group", "reason": "本组无 LAY-01 悬浮标签。"},
+    {"item": "C1", "status": "not-in-group", "reason": "非本组指定项。观察：STATE-HALT/STATE-OFFLINE 右栏经营概况数值在 1280@100 night（STATE-OFFLINE）下目视为比标签更粗的字重，与 125/150% 观感一致；不强判。"}
+  ],
+  "lianDai_check": {
+    "result": "no regression observed",
+    "evidence": "对照了 4 张第六批 before（STATE-HALT 1280@150 day、1920@125 night；STATE-OFFLINE 1920@125 day；T-06 1280@100 day），目视与第七批无可辨差异；T-06 唯一差异为备份目录名时间戳（已验证），其余 T-06 行 hash 变化推断同因。STATE-HALT/STATE-OFFLINE 的 hash 变化原因不可见（推断为亚像素/不可见字符级差异）。"
+  },
+  "batch6_issues": {
+    "count": 0,
+    "note": "本组 19 行 batch6_issues 均为空数组，无需逐条处理。"
+  },
+  "new_differences": [
+    {"id": "C2-R9g14B7-G08-01", "page": "STATE-HALT", "variant": "1280x720@150 day", "phenomenon": "故障横幅正文折两行，“重试”被拆为“请重 / 试保存。”，末行仅 4 字", "design_basis": "mockup.png 横幅正文为单行短句“本次操作尚未保存，重试成功前保持暂停。”，无折行", "severity": "minor", "caused_by_batch7": "否（已验证：第六批同位置图相同；第六批复验未记录）"},
+    {"id": "C2-R9g14B7-G08-02", "page": "STATE-HALT, STATE-OFFLINE", "variant": "1920x1080@125（night/day）", "phenomenon": "顶栏研究点芯片显示“0研究点”，数字与单位无空格；同页其他变体为“0 研究点”", "design_basis": "mockup-1920-100-day.png 顶栏“0 研究点”", "severity": "minor", "caused_by_batch7": "否（已验证：第六批同位置图相同）"},
+    {"id": "C2-R9g14B7-G08-03", "page": "STATE-HALT, STATE-OFFLINE", "variant": "1920x1080@125", "phenomenon": "经营概况标题与首行“设备”间距过紧", "design_basis": "mockup-1920-100-day.png 标题与首行间有明显间隔", "severity": "minor", "caused_by_batch7": "否（已验证：第六批同位置图相同）"},
+    {"id": "C2-R9g14B7-G08-04", "page": "STATE-OFFLINE", "variant": "1920x1080@125 day、@150 night", "phenomenon": "地图视口上下出现深色空带，地图未贴满画布区", "design_basis": "mockup-1920-100-day.png 地图贴满头部与底栏之间", "severity": "minor", "caused_by_batch7": "否（1920@125 day 已验证第六批相同；150 night 推断）"},
+    {"id": "C2-R9g14B7-G08-05", "page": "STATE-OFFLINE", "variant": "1920x1080@150 night", "phenomenon": "状态栏提示文字上下几乎贴提示框边线", "design_basis": "设计状态栏无此提示框（页面级差异 Q4），此处仅记录内距不足", "severity": "minor", "caused_by_batch7": "推断：否（before 未读）"}
+  ],
+  "page_level_differences_summary": {
+    "STATE-HALT": "P1 横幅正文不同且含“（注入）”；P2 重试按钮位置；P3 收入卡结构；P4 多 75%/已购位置；P5 状态栏内容；P6 供电路径箭头弱",
+    "STATE-OFFLINE": "Q1 缺“离线报告可查看”浮卡及“查看离线报告”按钮（major）；Q2 收入卡结构；Q3 多 75%/已购位置；Q4 状态栏内容及字号；Q5 箭头弱",
+    "T-06": "R1 背景非主界面压暗而是空画面+锁定卡（major）；R2 背后卡片按钮从弹窗下缘露出被半遮；R3 第三行文案不同且多出备份目录行；R4 返回按钮焦点框；R5 状态栏内容/贴边；R6 顶栏状态；R7 分隔线；1920@100 弹窗字号层级小于设计"
+  },
+  "disclaimer": "本人不批准、不签门槛、不宣称视觉通过。"
+}

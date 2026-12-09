@@ -1,0 +1,63 @@
+{
+  "page": "STATE-READONLY",
+  "batch7_items": ["连带（无本页指定项）"],
+  "design_used": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-READONLY/mockup.png（1280/100/day；无同变体设计图——本组两张均为 night，1280@150 也无同变体）"
+  ],
+  "old_diff_source": "batch5_page_json/batch4_page_json 均为 null，无已知页面级旧差异口径；下列页面级差异为本人对照设计图所见，并经 before_path 对照确认第六批已存在（非本批引入）。",
+  "rows": [
+    {
+      "window": "1280x720",
+      "scale": 100,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/STATE-READONLY-1280x720-100-night.png",
+      "sha256_from_list": "c8531cca4a7205868389907b78c7a1ba8051fbcd1bab35c81bc428b537f212f2（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：只读横幅标题/正文文案与设计不同（设计“另一窗口正在使用这份存档 / …关闭另一窗口后可接管。”，实际“另一窗口可能正在使用这份存档 / …若是上次异常退出留下的锁，确认其他窗口已关闭后可接管。”），“接管此存档…”按钮在横幅最右而设计紧跟正文右侧",
+        "仍在：收入卡为“当前收入 — /秒 · 累计收入·近60秒 0.00 · 等待首次结算·尚无收入记录”三行，设计为“售电收入 待结算 / 首次经营结算后更新”两行",
+        "仍在：底部状态栏中部为大号带框只读提示“另一个窗口可能正在使用此存档（写锁已存在），本次只读”，字号明显大于状态栏其他文字，且文字下沿压到提示框下边框；设计此处为“鼠标悬停查看 · M 移动 · R 旋转 · Esc 返回”小字提示",
+        "仍在：“布局…”按钮为可用样式，设计为禁用灰态",
+        "仍在：经营概况数值字重/字号层级与设计接近，但标题“经营概况”与行距略有差异（minor）",
+        "地图为夜景 v3 地貌，与设计白天插画整图差异属允许的艺术/主题差异"
+      ],
+      "batch7_items": [
+        {"item": "连带（断行保护/WORD_SMART/整行规则/标签内距）", "status": "与第六批同位置图目视无可见变化；未见本批通用改动引起的回退", "verdict": "no-visible-change"},
+        {"item": "C1（经营概况数值 Medium）", "status": "非本页指定项；观察：100% 下“8 台/售电优先/0 研究点”目视为较粗字重，与 150% 相近，无法确定是 Medium 还是 Regular", "verdict": "observation-only"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720",
+      "scale": 150,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/STATE-READONLY-1280x720-150-night.png",
+      "sha256_from_list": "d61630c5d064003e91e50cd827c8d84442efa3aef719012d2029be2600e78f03（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：只读横幅文案与设计不同（同 100%），正文折为两行“…确认其他窗口已 / 关闭后可接管。”",
+        "仍在：收入卡为三行“当前收入/累计收入/等待首次结算”，与设计“售电收入 待结算”不同；“等待首次结算”行上方有较大空隙",
+        "仍在：底部状态栏只读提示为带框长条，文字下沿贴近屏幕底边、压提示框下边框；设计为操作提示小字",
+        "仍在：“已购 8×8 · 64 格 · 外围为永久地貌”移至场地标题下方（设计在地图左下角徽标）",
+        "仍在：“布局…”按钮为可用样式，设计为禁用灰态",
+        "仍在：经营概况卡底部留有大块空白，右栏底部按钮与卡片间距与设计不同",
+        "无同变体设计图，以 1280/100/day mockup 对照结构"
+      ],
+      "batch7_items": [
+        {"item": "连带（断行保护/WORD_SMART/整行规则/标签内距）", "status": "与第六批同位置图目视无可见变化；横幅折行“窗口已 / 关闭后”未拆受保护词，无行首标点", "verdict": "no-visible-change"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    }
+  ],
+  "before_paths_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1280-night/screens/STATE-READONLY-1280x720-100-night.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1280-night/screens/STATE-READONLY-1280x720-150-night.png"
+  ],
+  "note": "两张图 hash 与第六批不同，但目视无法分辨变化（推断：差异来自不可见连接符或栅格级差异）。"
+}

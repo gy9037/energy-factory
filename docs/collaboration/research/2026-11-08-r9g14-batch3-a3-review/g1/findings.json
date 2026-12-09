@@ -1,0 +1,59 @@
+{
+  "scope": "R9g14 第三批（commit 6e997d46，据 D3/report.md 与任务文件，本人未核对仓库）A3 静态复验 g1 组：DEV-EMPTY、DEV-DETAIL、DEV-ALERT，O/todo.json 36 行（34 个不同 hash）",
+  "path_prefix": "S = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b3/jobs/",
+  "coverage": {"rows": 36, "actually_read": 34, "same_hash_rows": 2, "not_viewed": 0,
+    "note": "same-hash 两行为 DEV-EMPTY 1280@125/150 night，与对应 day 清单 hash 相同。sha256 照 todo.json 抄写，未由本人重算。"},
+  "design_ref_note": "每页只读 mockup.png（1280/100/day）与 mockup-1920-100-day.png，各读一次。试读 DEV-EMPTY/mockup-1280-125-day.png 不存在。无 Bash/Glob，未列目录，不能排除其他同变体文件存在；其余 30 行按“无同变体设计图”判定。",
+
+  "a_batch3_items": [
+    {"no": 1, "id": "C2-R9g14B2-DEV-EMPTY-BODY-MONEY-TEXT", "verdict": "partial",
+     "images": ["S/r3s4-shot-1280-day/screens/DEV-EMPTY-1280x720-100-day.png", "S/r3s4-shot-1280-day/screens/DEV-EMPTY-1280x720-150-day.png", "S/r3s4-shot-1920-day/screens/DEV-EMPTY-1920x1080-100-day.png", "S/r3s4-shot-1920-day/screens/DEV-EMPTY-1920x1080-150-day.png", "DEV-EMPTY 其余 8 行（含 2 行 same-hash）"],
+     "reason": "12/12 正文为“…风力发电机（[金币图标] 360，1×1）。”，不再出现“金币”二字；图标为琥珀色，大小与正文字高相当、基线目视对齐，与设计图正文图标形式一致；正文在空态卡内居中、单行、未截断、未重叠（125/150 亦然）。判 partial 而非 resolved 的唯一原因：数值“360”在 1280 各缩放下明显加粗（1920 下不明显），设计图为常规字重（D3 §4-3 自述为 MoneyLabel 既有绘制方式），见 C2-R9g14B3-DEV-EMPTY-AMOUNT-BOLD。若统筹/设计认可 MoneyLabel 数值加粗为统一样式，可改判 resolved。"},
+    {"no": 2, "id": "C2-R9g14B2-H05-150-LEVEL-WRAP", "verdict": "not-in-group", "images": [], "reason": "H02/H05 属 g2。"},
+    {"no": 3, "id": "C2-R9g14B2-RES-DETAIL-NOTE-SIZE", "verdict": "not-in-group", "images": [], "reason": "RES-DETAIL 属 g2。"},
+    {"no": 4, "id": "C2-R9g14B2-ACTIVATE-BTN-ICON-HALO / REPAIR-CONFIRM-COIN-BACKING", "verdict": "not-in-group", "images": [],
+     "reason": "FLOW-ACTIVATE/FLOW-REPAIR 属 g3。本组截图中没有金色 PriceButton（DEV 页“热修…/出售…”为普通琥珀按钮，无金币）。"},
+    {"no": 5, "id": "C2-R9g14B2-DEV-DETAIL-PANEL-CONTENT（内部代号部分）", "verdict": "resolved",
+     "images": ["S/r3s4-shot-1920-day/screens/DEV-DETAIL-1920x1080-100-day.png", "S/r3s4-shot-1920-night/screens/DEV-DETAIL-1920x1080-100-night.png", "S/r3s4-shot-1920-day/screens/DEV-ALERT-1920x1080-100-day.png", "S/r3s4-shot-1920-night/screens/DEV-ALERT-1920x1080-100-night.png", "DEV-DETAIL/DEV-ALERT 1920@125/150 共 8 张"],
+     "reason": "完整详情卡在 1920 共 12 张中可见（100% 全文；125% 前 5–6 段；150% 前 3–4 段）。可见文本中没有 kind 代号（G1/C1）、格坐标（C3）、“旋转0”、“t=数字”、“几何相邻C”、方括号“[2]”、“几何时点与旧经营秒实绩分列”。改写后：首行“#1 风力发电机 · 等级 0 · F01 平原试验站 · 占地 1 格”，“当前额定：…”，“逐座实绩 第 9 秒 · 在线 · 有效”，“相邻散热设施：#2。”，金额为图标；通顺、无截断、无重叠；1920@125 “出力…”行正常折为两行，150% 无异常换行。限定：(1) 1280 共 12 张完整详情卡均在首屏外，无法目视核对；(2) 1920@125/150 卡片下半在滚动区首屏外，“相邻”行与“升级条件”行只在 100% 看到；(3) 1920@150 DEV-DETAIL 第 4 段第二行被滚动区底边切去下半，属滚动容器裁切，不是本批文字回归（C2-R9g14B3-DEV-DETAIL-FULLCARD-SCROLL-CUT）；(4) 残余技术措辞不属本项点名代号，另列 C2-R9g14B3-DEV-FULLCARD-RESIDUAL-TECH-WORDING。本项只覆盖“内部代号”部分；详情卡结构、状态行、按钮组、“升级资格”写法按任务表不在本批，判“仍在”。"},
+    {"no": 6, "id": "第二批第 4 项补证（RES-LOCKED）", "verdict": "not-in-group", "images": [], "reason": "RES-LOCKED 属 g2。"}
+  ],
+
+  "b_new_differences": [
+    {"id": "C2-R9g14B3-DEV-EMPTY-AMOUNT-BOLD", "page": "DEV-EMPTY",
+     "variants": "1280@100/125/150 day/night 6 行明显；1920 6 行不明显（目视）",
+     "observed": "正文金额“360”以加粗字重绘制，与前后常规字重正文不一致。",
+     "design_basis": "pages-r3/DEV-EMPTY/mockup.png 与 mockup-1920-100-day.png：“（[图标] 360，1×1）”中数值为常规字重，与正文一致。",
+     "severity": "minor",
+     "caused_by_batch3": "是（第 1 项改用 MoneyLabel 后出现；D3 §4-3 已自述为 MoneyLabel 对数值的既有绘制方式）。"},
+    {"id": "C2-R9g14B3-DEV-DETAIL-FULLCARD-SCROLL-CUT", "page": "DEV-DETAIL",
+     "variants": "1920@150 day/night 2 张",
+     "observed": "完整详情第 4 段“出力…（来自全部 / 相邻散热设施的总量）”第二行被右栏滚动区底边切去下半，形成半行文字。",
+     "design_basis": "设计图中没有“完整详情”卡；A3 第 1 节第 4 条：无裁切。",
+     "severity": "minor",
+     "caused_by_batch3": "否（推断）：属右栏滚动容器在首屏底边的裁切，本批只改文字内容；第二批该卡位置相同。无第二批同变体图逐一对照，未核实。"},
+    {"id": "C2-R9g14B3-DEV-FULLCARD-RESIDUAL-TECH-WORDING", "page": "DEV-DETAIL、DEV-ALERT",
+     "variants": "1920 共 12 张（可见范围内）",
+     "observed": "完整详情仍有技术式措辞：“逐座实绩 第 9 秒 · 在线 · 有效”“当前 正常 · 发电开关开”“总受冷 / 残热”“超温额外 0秒”“资格 T1-01 / T4-01”。不属第 5 项点名的内部代号。",
+     "design_basis": "设计图无此卡；A3 第 1 节第 5 条（文案与已批准中文一致）。",
+     "severity": "minor",
+     "caused_by_batch3": "否：措辞为此前既有，本批未改；D3 §4-4 已列为需设计决定。"}
+  ],
+
+  "c_old_differences_still_present": [
+    "仍在：C2-R9g14B2-DEV-EMPTY-EXTRA-FILTER-BAR（12/12）",
+    "仍在：C2-R9g14B2-DEV-EMPTY-BODY-WORDING（12/12，“本场” vs 设计“新档空场”）",
+    "仍在：C2-R9g14B2-DEV-DETAIL-PANEL-CONTENT 的非代号部分（24/24：状态行、升级资格写法、热量值写法、按钮组、完整详情卡本身）",
+    "仍在：C2-R9g14B2-DEV-UPGRADE-VALUE-ORPHAN-CHAR（DEV-DETAIL/ALERT 1280@125 4 张“良”单独一行；1280@150 截断）",
+    "仍在：C2-R9g14B2-DEV-NAV-BUILD-NOT-ACTIVE（24/24）",
+    "仍在：C2-R9g14B2-DEV-ALERT-BANNER（12/12）",
+    "仍在：V1 DEV-LIST (c)(d)(e)(f) 同类（DEV-DETAIL/ALERT 场地下拉、下拉筛选、常规字重、竖滚动条）",
+    "仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150 同类（三页 1280@125/150）",
+    "仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL 同类（DEV-EMPTY 1280@125/150 night 与 day 清单 hash 相同）",
+    "仍在：32 项 LAY/DEV 首屏几何 FAIL（不展开）"
+  ],
+  "observations_not_judged": [
+    "DEV-DETAIL/DEV-ALERT night 变体中列表与详情卡设备图标呈去饱和蓝灰色，day 为彩色。无夜间设计图，本批未改图标，未判定是否为缺陷或是否本批引起。"
+  ],
+  "limits": "静态截图目视，没有运行引擎/GUI/产品；sha256 未重算；字重、尺寸为目视估计；1280 完整详情卡不可见；不批准任何事项，不签任何门槛，不宣称视觉通过。"
+}

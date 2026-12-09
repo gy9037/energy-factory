@@ -1,0 +1,1155 @@
+{
+  "task": "UI-IMPL-R3 R9d5",
+  "status": "review",
+  "workComplete": true,
+  "acceptanceComplete": false,
+  "completedAt": "2026-11-04T09:00:22.476795+08:00",
+  "identity": {
+    "agent": "Codex; developer identity based on GPT-6",
+    "exactServingModel": "not exposed",
+    "assignedTerminal": "term_3bf3e085-0458-4e54-989c-b678c5b2dd36",
+    "terminalIdentitySource": "task assignment; not independently tool-authenticated",
+    "runtimeSessionUUID": "not exposed"
+  },
+  "productSHA": "8a55224317a16254942b328dba9b38382a94f29a",
+  "evidenceCommit": "cbc212f74822e2e03d2135054799e5bd953e5c29",
+  "reportPath": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/r9d5-decision-evidence.md",
+  "reportSha256": "df604dead830b1f6f5ea9fe5a83c556843be756785c61441d969d0e401cfb86b",
+  "verification": {
+    "fixedEvidenceBlobsMatched": 5,
+    "coverRowsRecomputed": 12,
+    "E8RowsRecomputed": 8,
+    "localLinksChecked": 3,
+    "textReadback": "pass-scoped",
+    "imagesViewed": 0,
+    "productRuns": 0,
+    "independentReview": "pending",
+    "scope": "source/evidence reading and offline geometry inference; not product verification"
+  },
+  "decisions": {
+    "COVER125150": "needs-user; derived 80%/77% are proposals, no approval",
+    "E8": "restore existing geometry and integer-safe common pan; no reduction of 8 px; pending implementation/retest",
+    "r0": "existing source establishes clockwise 0/90/180/270; PM can validate UI mapping",
+    "G4-RISK": "two-line consequence-preserving summaries plus fixed 24 px details row; no model change"
+  },
+  "productModified": false,
+  "releaseModified": false,
+  "existingDesignModified": false,
+  "oldEvidenceModified": false,
+  "commitPRPushMerge": "none",
+  "userVisualApproved": {
+    "terrain": false,
+    "G1": false
+  },
+  "next": "PM reviews evidence and separately requests COVER extension; sole R9g-5 implementer fixes authorized items; independent A3 reviews a new fixed SHA",
+  "sourceBlobHashes": {
+    "src/formal/ui/field_view.gd": "f95a9eaa7db51a5207a7a0b6894e1c01e2f1d4032074768ade72d4f641304513",
+    "src/formal/ui/grid_basis.gd": "24067844e14828f5f8dcacb00446d6b0d17eab2bcd5ac7f8af8b04a29f985323",
+    "src/formal/ui/terrain_v3.gd": "c5d842fc4f1914c5c230986df47826a177b81c5f466e10b3577edcc4b9ab08cb",
+    "src/formal/ui/selection_panel.gd": "f576f945dfc7011f5e4291e3cc64bd7870ca1ca5c4e7180d5e070edc6005ab79",
+    "src/formal/formal_main.gd": "5da58b29e5da80c03684a0f94b95243b159341a91a4fe8a23ea8849adcecb115",
+    "src/formal/model/shapes.gd": "6de0535aa5b94b9e7320190a6c6712237fd49ca5e6b8fdc43948941a1b120f77",
+    "src/formal/content/catalog.gd": "e66c8ac8a71819401b5666222f6bcd8b0f931bf1b0148067d94492770b0e956e",
+    "src/formal/model/commands.gd": "331e1435cae615f41bfb3055659030bcd396d2c54dd3c78dda0d86344c08e5e2",
+    "src/formal/ui/map_input.gd": "e6785057b43a8c66489cebc3a470141b38136a785c99b1cd9245fd1d09d1592b",
+    "src/formal/ui/layout_dialog.gd": "29813d3030c0bb01e4dab4cc443a613287655e362edc545bf83fa3d0777ce8f3",
+    "src/formal/model/thermal.gd": "4b158a1b9de1a223ca5f205458b58af48095249f0e37eaf13959face22c50e8a",
+    "src/formal/model/tick.gd": "a193afed1ba74c4064ea38c4c845032f70e0a5ea2d1838b0d9ad003546a9475c"
+  },
+  "evidenceHashes": {
+    "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/r9g4/gray-band-vte.json": {
+      "sha256": "c7a997171f3ddb7aca8db7b27db7ee1625ffa1ab4d632f09e7d21fb40f181f78",
+      "matchesEvidenceCommit": true
+    },
+    "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/r9g4/blocked-combinations.json": {
+      "sha256": "c2dead8c4eb4477d9a2b001dfccb19f746cdc87d59d4d29f36ed5e4b6c59d7a3",
+      "matchesEvidenceCommit": true
+    },
+    "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/r9g4/g2-measurements.json": {
+      "sha256": "37aac9e926338f24de8661facd7fc85f1e878e5e6a618dd527a1e5a3c359e87b",
+      "matchesEvidenceCommit": true
+    },
+    "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/r9g4/terrain/manifest.json": {
+      "sha256": "3fe1e19fc269bb0ea67e8d0d0e3bc135644419b05c3ecb0f6a91f3614b90ff1b",
+      "matchesEvidenceCommit": true
+    },
+    "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/r9g4/pages/manifest.json": {
+      "sha256": "cfb3c60371c38a2a5ba3306e9455e8e4850a0032e933dd66424d66ef720188c9",
+      "matchesEvidenceCommit": true
+    }
+  },
+  "reportSection31Source": {
+    "commit": "cbc212f74822e2e03d2135054799e5bd953e5c29",
+    "path": "docs/verification/UI-IMPL-R3-S1.md",
+    "sha256": "88fcbe46f81a8d630bc186edb935ec53c46f6f4d556a953e8f7fd4f94954ab3b"
+  },
+  "inputHashes": {
+    "research/2026-10-30-ui-design-pack/a3a-r9g4.md": "c6d6acbe83b016562bd0f5f1ebd7b0068323301dcbee69aac9f05621d713c0a6",
+    "research/2026-10-30-ui-design-pack/r9-design-a3-response.md": "d9d72c51f7df7b91185d430b121e9836ac4dcec004002a9135cb5b20461c2fa9",
+    "research/2026-10-30-ui-design-pack/acceptance-final-evidence/a3a/r9g4/findings.json": "d12ad7f5ce8a2ae686a4bb3048ed8a35a99bcbc86600727da56f094255bd505f",
+    "research/2026-10-30-ui-design-pack/acceptance-final-evidence/a3a/r9g4/review-results.json": "d37c8627531ef97b21ec6e4506b4da3095b17decca582b9fac83037912494f12",
+    "decisions/2026-11-03-r9g2-cover-and-600font.md": "62f44a2ec324999544bcfdb56b659a897978ebcde06c33f85fc67fe9ebcbf8b7",
+    "tasks/UI-IMPL-R3-R9d5-DECISION-EVIDENCE.md": "6cee06519cde42af167e5b191f286a8af7fbdd4f600bc5703abfc60333c2b1e9"
+  },
+  "coverDerivations": [
+    {
+      "id": "A-01-1920x1080-125-day",
+      "measuredVTE": {
+        "E": [
+          287.0,
+          225.799987792969,
+          576.0,
+          439.200012207031
+        ],
+        "T": [
+          -1.0,
+          16.9999923706055,
+          1440.0,
+          864.000061035156
+        ],
+        "V": [
+          0.0,
+          0.0,
+          1438.0,
+          898.0
+        ],
+        "content_dx": [
+          -279.0,
+          567.0
+        ],
+        "content_dy": [
+          -217.799987792969,
+          225.0
+        ],
+        "coverage_dx": [
+          1.0,
+          -1.0
+        ],
+        "coverage_dy": [
+          18.9999389648438,
+          -18.9999923706055
+        ],
+        "covers_2px": false,
+        "note": "",
+        "uncovered_px": 48891.875,
+        "zoom_pct": 75
+      },
+      "derivedMinimumPercent": 80,
+      "derivedCell": [
+        76,
+        57
+      ],
+      "derivedOriginIntervals": [
+        [
+          72.0,
+          150
+        ],
+        [
+          102.0,
+          112
+        ]
+      ],
+      "derivedTSize": [
+        1520,
+        912
+      ],
+      "derivedESize": [
+        608,
+        463.68
+      ],
+      "runtimeVerified": false
+    },
+    {
+      "id": "A-01-1920x1080-125-night",
+      "measuredVTE": {
+        "E": [
+          287.0,
+          225.799987792969,
+          576.0,
+          439.200012207031
+        ],
+        "T": [
+          -1.0,
+          16.9999923706055,
+          1440.0,
+          864.000061035156
+        ],
+        "V": [
+          0.0,
+          0.0,
+          1438.0,
+          898.0
+        ],
+        "content_dx": [
+          -279.0,
+          567.0
+        ],
+        "content_dy": [
+          -217.799987792969,
+          225.0
+        ],
+        "coverage_dx": [
+          1.0,
+          -1.0
+        ],
+        "coverage_dy": [
+          18.9999389648438,
+          -18.9999923706055
+        ],
+        "covers_2px": false,
+        "note": "",
+        "uncovered_px": 48891.875,
+        "zoom_pct": 75
+      },
+      "derivedMinimumPercent": 80,
+      "derivedCell": [
+        76,
+        57
+      ],
+      "derivedOriginIntervals": [
+        [
+          72.0,
+          150
+        ],
+        [
+          102.0,
+          112
+        ]
+      ],
+      "derivedTSize": [
+        1520,
+        912
+      ],
+      "derivedESize": [
+        608,
+        463.68
+      ],
+      "runtimeVerified": false
+    },
+    {
+      "id": "A-01-1920x1080-150-day",
+      "measuredVTE": {
+        "E": [
+          266.0,
+          213.799987792969,
+          576.0,
+          439.200012207031
+        ],
+        "T": [
+          -22.0,
+          4.99999237060547,
+          1440.0,
+          864.000061035156
+        ],
+        "V": [
+          0.0,
+          0.0,
+          1397.0,
+          874.0
+        ],
+        "content_dx": [
+          -258.0,
+          547.0
+        ],
+        "content_dy": [
+          -205.799987792969,
+          213.0
+        ],
+        "coverage_dx": [
+          -19.0,
+          20.0
+        ],
+        "coverage_dy": [
+          6.99993896484375,
+          -6.99999237060547
+        ],
+        "covers_2px": false,
+        "note": "",
+        "uncovered_px": 13969.875,
+        "zoom_pct": 75
+      },
+      "derivedMinimumPercent": 77,
+      "derivedCell": [
+        73,
+        55
+      ],
+      "derivedOriginIntervals": [
+        [
+          85.0,
+          144
+        ],
+        [
+          106.0,
+          108
+        ]
+      ],
+      "derivedTSize": [
+        1460,
+        880
+      ],
+      "derivedESize": [
+        584,
+        447.392
+      ],
+      "runtimeVerified": false
+    },
+    {
+      "id": "A-01-1920x1080-150-night",
+      "measuredVTE": {
+        "E": [
+          266.0,
+          213.799987792969,
+          576.0,
+          439.200012207031
+        ],
+        "T": [
+          -22.0,
+          4.99999237060547,
+          1440.0,
+          864.000061035156
+        ],
+        "V": [
+          0.0,
+          0.0,
+          1397.0,
+          874.0
+        ],
+        "content_dx": [
+          -258.0,
+          547.0
+        ],
+        "content_dy": [
+          -205.799987792969,
+          213.0
+        ],
+        "coverage_dx": [
+          -19.0,
+          20.0
+        ],
+        "coverage_dy": [
+          6.99993896484375,
+          -6.99999237060547
+        ],
+        "covers_2px": false,
+        "note": "",
+        "uncovered_px": 13969.875,
+        "zoom_pct": 75
+      },
+      "derivedMinimumPercent": 77,
+      "derivedCell": [
+        73,
+        55
+      ],
+      "derivedOriginIntervals": [
+        [
+          85.0,
+          144
+        ],
+        [
+          106.0,
+          108
+        ]
+      ],
+      "derivedTSize": [
+        1460,
+        880
+      ],
+      "derivedESize": [
+        584,
+        447.392
+      ],
+      "runtimeVerified": false
+    },
+    {
+      "id": "A-02-1920x1080-125-day",
+      "measuredVTE": {
+        "E": [
+          216.0,
+          225.799987792969,
+          576.0,
+          439.200012207031
+        ],
+        "T": [
+          -72.0,
+          16.9999923706055,
+          1440.0,
+          864.000061035156
+        ],
+        "V": [
+          0.0,
+          0.0,
+          1141.0,
+          898.0
+        ],
+        "content_dx": [
+          -208.0,
+          341.0
+        ],
+        "content_dy": [
+          -217.799987792969,
+          225.0
+        ],
+        "coverage_dx": [
+          -225.0,
+          70.0
+        ],
+        "coverage_dy": [
+          18.9999389648438,
+          -18.9999923706055
+        ],
+        "covers_2px": false,
+        "note": "",
+        "uncovered_px": 38793.9375,
+        "zoom_pct": 75
+      },
+      "derivedMinimumPercent": 80,
+      "derivedCell": [
+        76,
+        57
+      ],
+      "derivedOriginIntervals": [
+        [
+          -144,
+          150
+        ],
+        [
+          102.0,
+          112
+        ]
+      ],
+      "derivedTSize": [
+        1520,
+        912
+      ],
+      "derivedESize": [
+        608,
+        463.68
+      ],
+      "runtimeVerified": false
+    },
+    {
+      "id": "A-02-1920x1080-125-night",
+      "measuredVTE": {
+        "E": [
+          216.0,
+          225.799987792969,
+          576.0,
+          439.200012207031
+        ],
+        "T": [
+          -72.0,
+          16.9999923706055,
+          1440.0,
+          864.000061035156
+        ],
+        "V": [
+          0.0,
+          0.0,
+          1141.0,
+          898.0
+        ],
+        "content_dx": [
+          -208.0,
+          341.0
+        ],
+        "content_dy": [
+          -217.799987792969,
+          225.0
+        ],
+        "coverage_dx": [
+          -225.0,
+          70.0
+        ],
+        "coverage_dy": [
+          18.9999389648438,
+          -18.9999923706055
+        ],
+        "covers_2px": false,
+        "note": "",
+        "uncovered_px": 38793.9375,
+        "zoom_pct": 75
+      },
+      "derivedMinimumPercent": 80,
+      "derivedCell": [
+        76,
+        57
+      ],
+      "derivedOriginIntervals": [
+        [
+          -144,
+          150
+        ],
+        [
+          102.0,
+          112
+        ]
+      ],
+      "derivedTSize": [
+        1520,
+        912
+      ],
+      "derivedESize": [
+        608,
+        463.68
+      ],
+      "runtimeVerified": false
+    },
+    {
+      "id": "A-02-1920x1080-150-day",
+      "measuredVTE": {
+        "E": [
+          216.0,
+          213.799987792969,
+          576.0,
+          439.200012207031
+        ],
+        "T": [
+          -72.0,
+          4.99999237060547,
+          1440.0,
+          864.000061035156
+        ],
+        "V": [
+          0.0,
+          0.0,
+          1063.0,
+          874.0
+        ],
+        "content_dx": [
+          -208.0,
+          263.0
+        ],
+        "content_dy": [
+          -205.799987792969,
+          213.0
+        ],
+        "coverage_dx": [
+          -303.0,
+          70.0
+        ],
+        "coverage_dy": [
+          6.99993896484375,
+          -6.99999237060547
+        ],
+        "covers_2px": false,
+        "note": "",
+        "uncovered_px": 10629.9375,
+        "zoom_pct": 75
+      },
+      "derivedMinimumPercent": 77,
+      "derivedCell": [
+        73,
+        55
+      ],
+      "derivedOriginIntervals": [
+        [
+          -138,
+          144
+        ],
+        [
+          106.0,
+          108
+        ]
+      ],
+      "derivedTSize": [
+        1460,
+        880
+      ],
+      "derivedESize": [
+        584,
+        447.392
+      ],
+      "runtimeVerified": false
+    },
+    {
+      "id": "A-02-1920x1080-150-night",
+      "measuredVTE": {
+        "E": [
+          216.0,
+          213.799987792969,
+          576.0,
+          439.200012207031
+        ],
+        "T": [
+          -72.0,
+          4.99999237060547,
+          1440.0,
+          864.000061035156
+        ],
+        "V": [
+          0.0,
+          0.0,
+          1063.0,
+          874.0
+        ],
+        "content_dx": [
+          -208.0,
+          263.0
+        ],
+        "content_dy": [
+          -205.799987792969,
+          213.0
+        ],
+        "coverage_dx": [
+          -303.0,
+          70.0
+        ],
+        "coverage_dy": [
+          6.99993896484375,
+          -6.99999237060547
+        ],
+        "covers_2px": false,
+        "note": "",
+        "uncovered_px": 10629.9375,
+        "zoom_pct": 75
+      },
+      "derivedMinimumPercent": 77,
+      "derivedCell": [
+        73,
+        55
+      ],
+      "derivedOriginIntervals": [
+        [
+          -138,
+          144
+        ],
+        [
+          106.0,
+          108
+        ]
+      ],
+      "derivedTSize": [
+        1460,
+        880
+      ],
+      "derivedESize": [
+        584,
+        447.392
+      ],
+      "runtimeVerified": false
+    },
+    {
+      "id": "A-03-1920x1080-125-day",
+      "measuredVTE": {
+        "E": [
+          287.0,
+          225.799987792969,
+          576.0,
+          439.200012207031
+        ],
+        "T": [
+          -1.0,
+          16.9999923706055,
+          1440.0,
+          864.000061035156
+        ],
+        "V": [
+          0.0,
+          0.0,
+          1438.0,
+          898.0
+        ],
+        "content_dx": [
+          -279.0,
+          567.0
+        ],
+        "content_dy": [
+          -217.799987792969,
+          225.0
+        ],
+        "coverage_dx": [
+          1.0,
+          -1.0
+        ],
+        "coverage_dy": [
+          18.9999389648438,
+          -18.9999923706055
+        ],
+        "covers_2px": false,
+        "note": "",
+        "uncovered_px": 48891.875,
+        "zoom_pct": 75
+      },
+      "derivedMinimumPercent": 80,
+      "derivedCell": [
+        76,
+        57
+      ],
+      "derivedOriginIntervals": [
+        [
+          72.0,
+          150
+        ],
+        [
+          102.0,
+          112
+        ]
+      ],
+      "derivedTSize": [
+        1520,
+        912
+      ],
+      "derivedESize": [
+        608,
+        463.68
+      ],
+      "runtimeVerified": false
+    },
+    {
+      "id": "A-03-1920x1080-125-night",
+      "measuredVTE": {
+        "E": [
+          287.0,
+          225.799987792969,
+          576.0,
+          439.200012207031
+        ],
+        "T": [
+          -1.0,
+          16.9999923706055,
+          1440.0,
+          864.000061035156
+        ],
+        "V": [
+          0.0,
+          0.0,
+          1438.0,
+          898.0
+        ],
+        "content_dx": [
+          -279.0,
+          567.0
+        ],
+        "content_dy": [
+          -217.799987792969,
+          225.0
+        ],
+        "coverage_dx": [
+          1.0,
+          -1.0
+        ],
+        "coverage_dy": [
+          18.9999389648438,
+          -18.9999923706055
+        ],
+        "covers_2px": false,
+        "note": "",
+        "uncovered_px": 48891.875,
+        "zoom_pct": 75
+      },
+      "derivedMinimumPercent": 80,
+      "derivedCell": [
+        76,
+        57
+      ],
+      "derivedOriginIntervals": [
+        [
+          72.0,
+          150
+        ],
+        [
+          102.0,
+          112
+        ]
+      ],
+      "derivedTSize": [
+        1520,
+        912
+      ],
+      "derivedESize": [
+        608,
+        463.68
+      ],
+      "runtimeVerified": false
+    },
+    {
+      "id": "A-03-1920x1080-150-day",
+      "measuredVTE": {
+        "E": [
+          266.0,
+          213.799987792969,
+          576.0,
+          439.200012207031
+        ],
+        "T": [
+          -22.0,
+          4.99999237060547,
+          1440.0,
+          864.000061035156
+        ],
+        "V": [
+          0.0,
+          0.0,
+          1397.0,
+          874.0
+        ],
+        "content_dx": [
+          -258.0,
+          547.0
+        ],
+        "content_dy": [
+          -205.799987792969,
+          213.0
+        ],
+        "coverage_dx": [
+          -19.0,
+          20.0
+        ],
+        "coverage_dy": [
+          6.99993896484375,
+          -6.99999237060547
+        ],
+        "covers_2px": false,
+        "note": "",
+        "uncovered_px": 13969.875,
+        "zoom_pct": 75
+      },
+      "derivedMinimumPercent": 77,
+      "derivedCell": [
+        73,
+        55
+      ],
+      "derivedOriginIntervals": [
+        [
+          85.0,
+          144
+        ],
+        [
+          106.0,
+          108
+        ]
+      ],
+      "derivedTSize": [
+        1460,
+        880
+      ],
+      "derivedESize": [
+        584,
+        447.392
+      ],
+      "runtimeVerified": false
+    },
+    {
+      "id": "A-03-1920x1080-150-night",
+      "measuredVTE": {
+        "E": [
+          266.0,
+          213.799987792969,
+          576.0,
+          439.200012207031
+        ],
+        "T": [
+          -22.0,
+          4.99999237060547,
+          1440.0,
+          864.000061035156
+        ],
+        "V": [
+          0.0,
+          0.0,
+          1397.0,
+          874.0
+        ],
+        "content_dx": [
+          -258.0,
+          547.0
+        ],
+        "content_dy": [
+          -205.799987792969,
+          213.0
+        ],
+        "coverage_dx": [
+          -19.0,
+          20.0
+        ],
+        "coverage_dy": [
+          6.99993896484375,
+          -6.99999237060547
+        ],
+        "covers_2px": false,
+        "note": "",
+        "uncovered_px": 13969.875,
+        "zoom_pct": 75
+      },
+      "derivedMinimumPercent": 77,
+      "derivedCell": [
+        73,
+        55
+      ],
+      "derivedOriginIntervals": [
+        [
+          85.0,
+          144
+        ],
+        [
+          106.0,
+          108
+        ]
+      ],
+      "derivedTSize": [
+        1460,
+        880
+      ],
+      "derivedESize": [
+        584,
+        447.392
+      ],
+      "runtimeVerified": false
+    }
+  ],
+  "E8Derivations": [
+    {
+      "id": "TERRAIN-F01-1280x720-100-day main",
+      "measuredV": [
+        0.0,
+        0.0,
+        886.0,
+        455.0
+      ],
+      "measuredE": [
+        155.0,
+        3.799995,
+        576.0,
+        439.2
+      ],
+      "oldContentDy": [
+        4.200005,
+        4.000004999999987
+      ],
+      "heightAfterRestoringExistingSpec": 456,
+      "derivedContentDyAtOldOrigin": [
+        4.200005,
+        5.000004999999987
+      ],
+      "derivedMinimumIntegerShiftAtOldOrigin": 5,
+      "derivedTopBottomMargins": [
+        8.799995,
+        8.000004999999987
+      ],
+      "runtimeVerified": false,
+      "resetTerrainIntervalIsDerived": false
+    },
+    {
+      "id": "TERRAIN-F01-1280x720-100-day reset",
+      "measuredV": [
+        0.0,
+        0.0,
+        886.0,
+        455.0
+      ],
+      "measuredE": [
+        155.0,
+        3.799995,
+        576.0,
+        439.2
+      ],
+      "oldContentDy": [
+        4.200005,
+        4.000004999999987
+      ],
+      "heightAfterRestoringExistingSpec": 456,
+      "derivedContentDyAtOldOrigin": [
+        4.200005,
+        5.000004999999987
+      ],
+      "derivedMinimumIntegerShiftAtOldOrigin": 5,
+      "derivedTopBottomMargins": [
+        8.799995,
+        8.000004999999987
+      ],
+      "runtimeVerified": false,
+      "resetTerrainIntervalIsDerived": true
+    },
+    {
+      "id": "TERRAIN-F01-1280x720-100-night main",
+      "measuredV": [
+        0.0,
+        0.0,
+        886.0,
+        455.0
+      ],
+      "measuredE": [
+        155.0,
+        3.799995,
+        576.0,
+        439.2
+      ],
+      "oldContentDy": [
+        4.200005,
+        4.000004999999987
+      ],
+      "heightAfterRestoringExistingSpec": 456,
+      "derivedContentDyAtOldOrigin": [
+        4.200005,
+        5.000004999999987
+      ],
+      "derivedMinimumIntegerShiftAtOldOrigin": 5,
+      "derivedTopBottomMargins": [
+        8.799995,
+        8.000004999999987
+      ],
+      "runtimeVerified": false,
+      "resetTerrainIntervalIsDerived": false
+    },
+    {
+      "id": "TERRAIN-F01-1280x720-100-night reset",
+      "measuredV": [
+        0.0,
+        0.0,
+        886.0,
+        455.0
+      ],
+      "measuredE": [
+        155.0,
+        3.799995,
+        576.0,
+        439.2
+      ],
+      "oldContentDy": [
+        4.200005,
+        4.000004999999987
+      ],
+      "heightAfterRestoringExistingSpec": 456,
+      "derivedContentDyAtOldOrigin": [
+        4.200005,
+        5.000004999999987
+      ],
+      "derivedMinimumIntegerShiftAtOldOrigin": 5,
+      "derivedTopBottomMargins": [
+        8.799995,
+        8.000004999999987
+      ],
+      "runtimeVerified": false,
+      "resetTerrainIntervalIsDerived": true
+    },
+    {
+      "id": "TERRAIN-F01-1280x720-150-day main",
+      "measuredV": [
+        0.0,
+        0.0,
+        872.0,
+        454.0
+      ],
+      "measuredE": [
+        148.0,
+        3.799995,
+        576.0,
+        439.2
+      ],
+      "oldContentDy": [
+        4.200005,
+        3.0000049999999874
+      ],
+      "heightAfterRestoringExistingSpec": 464,
+      "derivedContentDyAtOldOrigin": [
+        4.200005,
+        13.000004999999987
+      ],
+      "derivedMinimumIntegerShiftAtOldOrigin": 5,
+      "derivedTopBottomMargins": [
+        8.799995,
+        16.000004999999987
+      ],
+      "runtimeVerified": false,
+      "resetTerrainIntervalIsDerived": false
+    },
+    {
+      "id": "TERRAIN-F01-1280x720-150-day reset",
+      "measuredV": [
+        0.0,
+        0.0,
+        872.0,
+        454.0
+      ],
+      "measuredE": [
+        148.0,
+        3.799995,
+        576.0,
+        439.2
+      ],
+      "oldContentDy": [
+        4.200005,
+        3.0000049999999874
+      ],
+      "heightAfterRestoringExistingSpec": 464,
+      "derivedContentDyAtOldOrigin": [
+        4.200005,
+        13.000004999999987
+      ],
+      "derivedMinimumIntegerShiftAtOldOrigin": 5,
+      "derivedTopBottomMargins": [
+        8.799995,
+        16.000004999999987
+      ],
+      "runtimeVerified": false,
+      "resetTerrainIntervalIsDerived": true
+    },
+    {
+      "id": "TERRAIN-F01-1280x720-150-night main",
+      "measuredV": [
+        0.0,
+        0.0,
+        872.0,
+        454.0
+      ],
+      "measuredE": [
+        148.0,
+        3.799995,
+        576.0,
+        439.2
+      ],
+      "oldContentDy": [
+        4.200005,
+        3.0000049999999874
+      ],
+      "heightAfterRestoringExistingSpec": 464,
+      "derivedContentDyAtOldOrigin": [
+        4.200005,
+        13.000004999999987
+      ],
+      "derivedMinimumIntegerShiftAtOldOrigin": 5,
+      "derivedTopBottomMargins": [
+        8.799995,
+        16.000004999999987
+      ],
+      "runtimeVerified": false,
+      "resetTerrainIntervalIsDerived": false
+    },
+    {
+      "id": "TERRAIN-F01-1280x720-150-night reset",
+      "measuredV": [
+        0.0,
+        0.0,
+        872.0,
+        454.0
+      ],
+      "measuredE": [
+        148.0,
+        3.799995,
+        576.0,
+        439.2
+      ],
+      "oldContentDy": [
+        4.200005,
+        3.0000049999999874
+      ],
+      "heightAfterRestoringExistingSpec": 464,
+      "derivedContentDyAtOldOrigin": [
+        4.200005,
+        13.000004999999987
+      ],
+      "derivedMinimumIntegerShiftAtOldOrigin": 5,
+      "derivedTopBottomMargins": [
+        8.799995,
+        16.000004999999987
+      ],
+      "runtimeVerified": false,
+      "resetTerrainIntervalIsDerived": true
+    }
+  ],
+  "writtenFiles": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/r9d5-decision-evidence.md",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/r9d5-decision-evidence.done",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/tasks/UI-IMPL-R3-R9d5-DECISION-EVIDENCE.md"
+  ]
+}

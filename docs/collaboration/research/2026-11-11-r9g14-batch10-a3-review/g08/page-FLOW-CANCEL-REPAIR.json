@@ -1,0 +1,138 @@
+{
+  "page": "FLOW-CANCEL-REPAIR",
+  "design_read": "未读设计图（控制上下文）；页面级 (1)(2)(3)(4) 差异沿用 prev_review 对照结论，本人只在被验图上目视核对可见部分",
+  "candidate_read": "未读 candidate_files",
+  "before_read_list": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/FLOW-CANCEL-REPAIR-1280x720-100-day.png"
+  ],
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/FLOW-CANCEL-REPAIR-1280x720-100-day.png",
+      "sha256_from_list": "986d06ef1798928f2da80023d33c28ee77a2de1d84f1f1a7c34d30432625045f（未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：页面级 (1)(2)(3)(4)（prev_review 所列，本人未读设计图重核，沿用）",
+        "已不在：右栏首屏末尾孤立的供电路径卡圆角上边框——before（已读）在“维修进度 0% · 剩 10 秒”下方约 y 568 有带圆角的卡片上边框并延伸到按钮前；本图该处只有一条直分隔线（约 y 567），无圆角卡边，供电路径卡整卡不可见",
+        "右栏首屏末行“维修进度 0% · 剩 10 秒”完整，其下分隔线后接“取消维修…”按钮，无半行",
+        "弹窗 4 行正文与 before 相同，“10 秒”“120 H”数字单位同行"
+      ],
+      "batch10_items": {
+        "B1": "resolved（供电路径卡整卡不可见，不再只露上边框）",
+        "整行规则": "resolved（无半行）",
+        "断行§12.2/连带变化": "无新增；其余区域与 before 目视无可辨差异"
+      },
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/FLOW-CANCEL-REPAIR-1280x720-125-day.png",
+      "sha256_from_list": "1c01084eeb06fe29b0efb537bd966e3017319888b153ce7e96ac277afacd9d1e（未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：页面级 (1)(2)(3)(4)（沿用 prev_review）；状态栏无“主题：…”段（左下仅“发电停机”+日志条）",
+        "已不在：“维修进度 0% · 剩 10 秒”下只露下一张卡上边框——本图该处为一条直分隔线（约 y 585），无卡片圆角上边框，其下“取消维修…”按钮",
+        "超温说明可见部分“…损失10秒寿命 / …也会扣除寿命。”无行首标点，数字单位同行"
+      ],
+      "batch10_items": {
+        "B1": "resolved（被裁卡整卡隐藏，无孤立上边框）",
+        "整行规则": "resolved",
+        "断行§12.2/连带变化": "无新增"
+      },
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-night/screens/FLOW-CANCEL-REPAIR-1280x720-100-night.png",
+      "sha256_from_list": "c40722826bad3cd0785110096dd51801db91a85357ab5e9603fc17ef970c7f77（未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：页面级 (1)(2)(3)(4)；状态栏“主题：夜晚 · 启动参数”",
+        "已不在：只露供电路径卡上边框——同 1280/100/day，末行“维修进度…”下为直分隔线（约 y 567）后接按钮"
+      ],
+      "batch10_items": {
+        "B1": "resolved",
+        "整行规则": "resolved",
+        "断行§12.2/连带变化": "无新增"
+      },
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-night/screens/FLOW-CANCEL-REPAIR-1280x720-125-night.png",
+      "sha256_from_list": "5f793995ecf091ffe3618ede1e1d024ff22891823e779c7cbc2cac5b4df23963（未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：页面级 (1)(2)(3)(4)；状态栏无“主题：…”段",
+        "已不在：只露下一张卡上边框——同 1280/125/day，直分隔线（约 y 585）后接按钮"
+      ],
+      "batch10_items": {
+        "B1": "resolved",
+        "整行规则": "resolved",
+        "断行§12.2/连带变化": "无新增"
+      },
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/FLOW-CANCEL-REPAIR-1920x1080-150-day.png",
+      "sha256_from_list": "c220a3f555c8c21819926469b160ab0c9345fad0c1c58b9d483b41deb491636e（未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：页面级 (1)(2)(3)(4)（沿用 prev_review）",
+        "已不在：孤立“↓”箭头——本图供电路径卡显示卡头（上边框+“供电路径”标题）与第一排“发电 !停机 → 升压 ✓正常 → 输电 ✓正常”，第二排及其“↓”箭头均不可见",
+        "已不在（按 B1 口径）：卡片下边框缺失现为有意开口——裁切线约 y 842，未画假下边框",
+        "仍在：裁切线（约 y 842）至“取消维修…”按钮（约 y 918）之间约 75 px 空白（已列需设计决定/既有，D8 §6）",
+        "第一排节点框底边贴在裁切线上，目视节点框底边线极细/接近被裁，节点内文字完整（推断，未放大核对）",
+        "超温说明“…每秒额外损失 / 10 秒寿命；…只有相 / 邻散热设施能降温。”——“10 秒”同行，汉字间断行不计"
+      ],
+      "batch10_items": {
+        "B1": "resolved（卡头完整、无孤立箭头、底部开口无假边框）",
+        "整行规则": "resolved（无半行文字）",
+        "断行§12.2/连带变化": "无新增"
+      },
+      "wrap_issues": [],
+      "new_issues": [
+        "minor（已列需设计决定/既有）：供电路径卡裁切线下至“取消维修…”按钮约 75 px 空白",
+        "minor（推断）：第一排节点框底边紧贴裁切线，底边线可能被裁 1–2 px；文字不受影响"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-night/screens/FLOW-CANCEL-REPAIR-1920x1080-150-night.png",
+      "sha256_from_list": "6fef464f1e8a7766409d3eb016f5ef258210618f3f68e730708b43270c89497f（未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "仍在：页面级 (1)(2)(3)(4)；状态栏“主题：夜晚 · 启动参数”",
+        "已不在：孤立“↓”箭头与缺下边框问题——同 1920/150/day，卡头+第一排可见，第二排与箭头隐藏，底部开口",
+        "仍在：裁切线下至按钮约 75 px 空白（已列需设计决定/既有）"
+      ],
+      "batch10_items": {
+        "B1": "resolved",
+        "整行规则": "resolved",
+        "断行§12.2/连带变化": "无新增"
+      },
+      "wrap_issues": [],
+      "new_issues": [
+        "minor（已列需设计决定/既有）：同 1920/150/day，裁切线下约 75 px 空白",
+        "minor（推断）：同 1920/150/day，节点框底边紧贴裁切线"
+      ],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

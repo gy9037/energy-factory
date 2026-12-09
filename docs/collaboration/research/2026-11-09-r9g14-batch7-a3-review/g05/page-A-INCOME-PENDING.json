@@ -1,0 +1,59 @@
+{
+ "page": "A-INCOME-PENDING",
+ "batch7_items": ["连带（无本页指定项）"],
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3-income/A-INCOME-PENDING/mockup.png"
+ ],
+ "design_note": "todo.json 中 design_dir 为 null，但 R/tasks/UI-IMPL-R3-A3-VISUAL-ACCEPTANCE.md:10 规定 A-INCOME-PENDING 用 pages-r3-income；本人按该路径读取 mockup.png（1280/100/day）成功，作为设计依据（无同变体设计图；未查看该目录还有哪些变体）。建议统筹核对 todo 生成逻辑对 pages-r3-income 页的 design_dir。",
+ "before_read_paths": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s1-shot-1920-day/screens/A-INCOME-PENDING-1920x1080-150-day.png"
+ ],
+ "page_level_old_diffs_source": "todo.json batch5_page_json / batch4_page_json 均为 null；以下“仍在”为本人对照 pages-r3-income 设计图所见差异。",
+ "common_diffs_vs_design": [
+  "仍在：地图下方多出“新手教程”引导卡（标题+两行说明+跳过/查看入门教程），设计无此区块，地图高度被压缩（可能为 fixture 首次指导状态，需统筹/设计确认口径；按 A3 第 1 节第 1 条多出区块计差异）",
+  "仍在：地图工具条多出“75%”缩放比例",
+  "仍在：1280 下“已购 8×8 · 64 格 · 外围为永久地貌”在场地标题下副行，设计为地图左下角徽章（1920 产品为左下徽章，与设计一致）",
+  "仍在：供电路径节点间连接为小三角/细箭头，设计为明显的“→ ↓ ←”箭头",
+  "仍在：收入卡“当前收入”标签与“累计收入”字号层级与设计不同（设计“当前收入”同级小字、“等待首次结算…”为小号粗体）",
+  "仍在：状态栏主题说明文案与设计“主题：白天 · 演示布局 · 首次结算前”不同",
+  "地形底图为 v3 地貌资源艺术差异（允许，不计）"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/A-INCOME-PENDING-1280x720-125-day.png",
+   "sha256_from_list": "82d3f4f044a2e52d8afecacfd467219d662d9804dea0ae3536e54db4055b275b（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，按 pages-r3-income/A-INCOME-PENDING/mockup.png（1280/100/day）判。页面级差异见 common_diffs_vs_design（全部仍在）。经营概况数值目视为加粗（Medium），与 1920@150 一致。",
+   "batch7_items": [{"item": "连带（通用断行保护/整行/标签内距）", "status": "未见回退；引导卡与右栏文字均单行，无断行问题"}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/A-INCOME-PENDING-1920x1080-150-day.png",
+   "sha256_from_list": "4c067c69d4e6535fe4b5e676b15bd4303e2b29f3b6ebb52be943edf0f3d1e793（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，按 mockup.png（1280/100/day）结构判。页面级差异见 common_diffs_vs_design（全部仍在）；1920@150 引导卡按钮左对齐在文字下方，按钮底距卡片底约 14 px，较紧（第六批同图相同）。与第六批同位置目视无可见变化（已对照 before）。",
+   "batch7_items": [{"item": "连带（通用断行保护/整行/标签内距）", "status": "无可见变化；未见回退"}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/A-INCOME-PENDING-1920x1080-150-night.png",
+   "sha256_from_list": "e993b572015eb450ff84f4b4fcefe302336370f9605a453a0b79bc6fbbac99e3（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，按 mockup.png（1280/100/day）结构判。页面级差异见 common_diffs_vs_design（全部仍在）；布局与 1920@150 day 相同，仅主题与状态栏“主题：夜晚 · 启动参数”不同。",
+   "batch7_items": [{"item": "连带（通用断行保护/整行/标签内距）", "status": "未见回退"}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

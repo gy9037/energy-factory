@@ -1,0 +1,31 @@
+{
+ "group": "g02",
+ "pages": ["12SLOT-draft", "12SLOT-help", "12SLOT-settings"],
+ "screens_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/",
+ "items": {
+  "A1": {"status": "resolved", "scope_note": "本组只在 12SLOT-help（H14）可见", "evidence": "12SLOT-help 全部 12 行（如 1280x720-100-day-help.png）", "reason": "可见文字无“RP”，用“科研点”“研究点”。本组看不到 H04/H11 正文，无法覆盖 A1 主体。"},
+  "A2": {"status": "not-in-group", "reason": "本组帮助图均显示 H14，不显示 H11。"},
+  "A3": {"status": "resolved", "evidence": ["1280x720-150-day-help.png（对照第六批同位置）", "1920x1080-150-day-help.png"], "reason": "第六批 1280@150 底栏两个定位按钮竖向堆叠、返回/标记被拉高、目录顶部 H01 半行；本批全部 6 种窗口×缩放底栏均为一行四个等高按钮（返回来源页面 / 定位：研究页 · T1-00 / 定位：区域页 · F01 / 标记已阅读），保留“定位：”前缀、无省略，底栏高度明显下降；1280@150 目录 H01–H14 全部可见、当前项 H14 可见、无滚动条。无设计图，无法核对底栏高度是否“接近设计”及多定位按钮形式是否与设计一致（实现者称需设计决定）。"},
+  "A4": {"status": "not-in-group", "reason": "本组不显示 H05/H02/H10；H14 正文未见 ≥2 字行尾空白，但见“不/代表”断开（1280@100、1920 三档）与“教/程”拆开（1280@150，before 已有）。"},
+  "A5": {"status": "partial", "scope_note": "本组只见 H14", "evidence": "12SLOT-help 全部 12 行", "reason": "仍在（实现者称需设计决定）：H14 多出“本地进度（已保存）…”段。H03/H12/H10/H11 不在本组。"},
+  "B1": {"status": "partial", "evidence": ["1920x1080-150-day-draft.png", "1280x720-100-day-settings.png（对照第六批）", "1920x1080-100-day-draft.png", "1280x720-125-day-draft.png", "1920x1080-100-day-help.png"], "reason": "上报项已修：12SLOT-draft “Ente/r”已不在（1920@150 day/night）；12SLOT-settings 状态行行首“）。”已消除、“经营时间”不拆。但：(1) settings 状态行新断点在 10/12 张造成 3–5 字行尾空白（连接保护的副作用）；(2) draft 仍见词表外拆词“继/续”（1280@100/125）、“未/应用”“选种/类”（1920@100/125）；(3) help 见“不/代表”“教/程”。"},
+  "B2": {"status": "partial", "evidence": ["1280x720-100-day-draft.png（对照第六批，几何相同）", "1920x1080-100-day-draft.png", "1920x1080-125-day-draft.png", "1920x1080-150-day-draft.png", "1280x720-150-day-help.png"], "reason": "12SLOT-help 目录顶半行已消除（resolved）；12SLOT-draft 差额表仅 1280@125/150 首屏末行完整，1280@100 与 1920@100/125/150 共 8 张末行下半仍被“详情/载入/删除”按钮行遮住（not-resolved）。推断：差额表滚动视口与按钮行重叠，整行规则按视口计算未扣除按钮行遮挡（未验证）。"},
+  "B3": {"status": "not-in-group", "reason": "LAY-01 不在本组。"},
+  "C1": {"status": "not-in-group", "reason": "本组页面未指定 C1；settings 截图右侧经营概况数值可见但未作判定。"}
+ },
+ "batch6_issues": [
+  {"id": "C2-R9g14B6-001", "rows": ["1920x1080-150-day-draft.png", "1920x1080-150-night-draft.png"], "status": "resolved", "note": "“Enter 选中”整词换到下一行行首，不再拆成“Ente/r”。"},
+  {"id": "C2-R9g14B6-002", "rows": ["1920x1080-100-day-draft.png", "1920x1080-100-night-draft.png"], "status": "not-resolved", "note": "差额表末行“续”仍只露上半，下半被按钮行遮。"}
+ ],
+ "new_differences": [
+  {"id": "C2-R9g14B7-g02-001", "page": "12SLOT-draft", "variants": ["1280x720@100 day/night", "1920x1080@125 day/night", "1920x1080@150 day/night"], "phenomenon": "差额表滚动区首屏末行下半被“详情/载入/删除”按钮行遮住（1280@100：“采购支出 0 金币 · 出售回收 0 金币”；1920@125：“退款按执行时寿命结算；当前预览，实际经”；1920@150：“余额 980 金币 → 预计 980 金币”）。第六批只在 1920@100 记过（C2-R9g14B6-002），这几个变体是第六批未记的同类问题。", "design_basis": "无设计图；依据任务表 B2 与 A3 第 1 节第 4 条（无裁切/遮挡）", "severity": "major", "caused_by_batch7": "否（1280@100 已对照 before，几何与第六批相同，属本批未修好；1920@125/150 before 未读，是否变化未确认）"},
+  {"id": "C2-R9g14B7-g02-002", "page": "12SLOT-settings", "variants": ["1280x720@100 day/night", "1280x720@150 day/night", "1920x1080@100 day/night", "1920x1080@125 day/night", "1920x1080@150 day/night"], "phenomenon": "状态行“当前界面…默认：界面 100%、主题自动（经营时间）。”整体把“（经营时间）。”移到第二行，首行行尾留约 3–5 字空白（像素为目测）。1280@125 只留约 1 字。", "design_basis": "无设计图；依据任务提示 B1“连接保护造成新的大段行尾空白”与 A4 的 ≥2 字行尾空白标准", "severity": "minor", "caused_by_batch7": "确认（1280@100 day 对照第六批：before 为“主题自动（经营时间/）。”，无大段行尾空白）；其他变体推断相同"},
+  {"id": "C2-R9g14B7-g02-003", "page": "12SLOT-draft", "variants": ["1280x720@100 day/night", "1280x720@125 day/night", "1920x1080@100 day/night", "1920x1080@125 day/night"], "phenomenon": "词表外拆词：差额表首行“实际经营继/续”（1280@100/125）、“继续；未/应用）”（1920@100/125）；右侧操作说明“左侧选种/类放置”（1920@100）。", "design_basis": "无设计图；依据任务表 B1“拆词”", "severity": "minor", "caused_by_batch7": "否（推断为既有断行，本批未覆盖；before 只对照了 1280@100 day，同样有“继/续”）"},
+  {"id": "C2-R9g14B7-g02-004", "page": "12SLOT-help", "variants": ["1280x720@100 day/night", "1920x1080@100/125/150 day/night", "1280x720@150 day/night"], "phenomenon": "H14 正文“导览已阅，不/代表全部解锁”行尾孤“不”（1280@100、1920 全部 6 张）；“成就和教/程只记录”拆开“教程”（1280@150，第六批 before 已有）。", "design_basis": "无设计图；依据任务表 A4/B1“孤字、拆词”", "severity": "minor", "caused_by_batch7": "“教/程”否（before 已有）；“不/代表”是否由 A4 文案改动（去掉“导览已阅”引号）引起未确认（推断可能，before 1280@150 为“导览已/阅”，“不代表”在下一行完整）"}
+ ],
+ "not_judged_observations": [
+  "12SLOT-help 1280@125/150 标题栏无“只读：查看和定位不会改动游戏”副标题、段落无段距（1280@150 before 相同）。",
+  "12SLOT-settings 100%/150% 档标题为带描边圆角框“— 设置 · 仅本次会话”，125% 档为普通标题（1280@100 before 相同）；黄框文字含“持久化”；“不读取电脑凌晨来决定新档画面”。",
+  "12SLOT-draft 1280@150 左侧建造列表第 3 卡半露（可滚动列表，不在 B2 指定范围）。"
+ ]
+}

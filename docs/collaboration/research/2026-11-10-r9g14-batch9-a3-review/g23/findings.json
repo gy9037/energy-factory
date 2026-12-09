@@ -1,0 +1,37 @@
+{
+ "group": "g23",
+ "pages": ["FLOW-UPGRADE"],
+ "items": [
+  {"id": "X1", "verdict": "not-in-group", "reason": "本组无扩建弹窗图。"},
+  {"id": "X2", "verdict": "not-in-group", "reason": "本组无扩建弹窗图。"},
+  {"id": "X3", "verdict": "not-in-group", "reason": "本组无扩建弹窗图。"},
+  {"id": "X4", "verdict": "not-in-group", "reason": "本组无扩建弹窗图。"},
+  {"id": "X5", "verdict": "not-in-group", "reason": "本组无扩建弹窗图。"},
+  {"id": "X6", "verdict": "not-in-group", "reason": "本组无扩建弹窗图。"},
+  {"id": "R1", "verdict": "not-in-group", "reason": "本组无 FLOW-CANCEL-REPAIR 图。"},
+  {"id": "R2", "verdict": "not-in-group", "reason": "本组无 FIRSTRUN-tutorial 图。"},
+  {"id": "B2b", "verdict": "not-in-group", "reason": "本组无 12SLOT-locate / 12SLOT-tutorial 图。"},
+  {
+   "id": "整行规则",
+   "verdict": "resolved",
+   "paths": [
+    "…/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-125-night.png",
+    "…/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-UPGRADE-1280x720-150-night.png",
+    "…/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-100-day.png",
+    "…/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-125-day.png",
+    "…/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-UPGRADE-1920x1080-150-day.png",
+    "…/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/FLOW-UPGRADE-1920x1080-100-night.png"
+   ],
+   "reason": "6 张图的右栏滚动区（底座占地 / 设备参数 / 供电路径）均无只露上半或下半的文字行；内容未填满滚动区，不存在首屏末行裁切。1280@125 night 与 before 对照目视无可辨差异。此为本组页面上的不回退判定，不代表其他页。"
+  }
+ ],
+ "prev_known": [
+  {"rows": "1280@125 night、1280@150 night", "issue": "D1–D4（P1–P4）与设计不一致（正文文案、右栏内容、底部按钮、地图标签）", "verdict": "not-resolved"},
+  {"rows": "1280@125 night、1280@150 night", "issue": "STATUSBAR-THEME-MISSING-125-150（1280@125/150 底栏无主题段）", "verdict": "not-resolved"},
+  {"rows": "1280@150 night", "issue": "背景标签被弹窗遮挡", "verdict": "not-resolved"},
+  {"rows": "1920@100 day、1920@100 night", "issue": "P1–P5（D1–D3）", "verdict": "not-resolved"},
+  {"rows": "1920@125 day、1920@150 day", "issue": "P1–P4（D1–D3）", "verdict": "not-resolved"},
+  {"rows": "全部 6 行", "issue": "W1/W2 断行（上轮已 resolved）", "verdict": "resolved", "note": "本轮仍无四类断行问题，未回退。"}
+ ],
+ "new_issues": []
+}

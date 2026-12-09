@@ -1,0 +1,100 @@
+{
+ "source": "research/2026-11-10-r9g14-claude-dev-batch9-exp04/screenshots.json（第九批 suite-r3r9g14b9）对 research/2026-11-09-r9g14-claude-dev-batch8-wrap/screenshots.json（第八批 suite-r3r9g14b8-r2）按位置 hash 不同",
+ "reassigned_from": "g14–g16 因 API 499 中断未完成的行",
+ "pages": [
+  {
+   "page": "ZH-G1-R1",
+   "images": 2,
+   "batch9_items": [
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": null,
+   "design_files": []
+  },
+  {
+   "page": "ZH-G1-R2",
+   "images": 1,
+   "batch9_items": [
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": null,
+   "design_files": []
+  }
+ ],
+ "rows": [
+  {
+   "page": "ZH-G1-R1",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R1-1280x720-100-day.png",
+   "sha256": "f655ad243f9b6c430a3efb57177c1e77695e235a566b3f67491cf30b103ff764",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R1-1280x720-100-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "PARTIAL",
+    "diff": "无设计图。画面与 ZH-G1-R0 1280@100 day 目视基本相同（hash 不同）。警示框为 W2 新文案“…热量超 / 过 100 后，每秒额外损失 10 秒寿命；寿命耗尽会 / 发生热损坏，热修更贵，修后暂停。”，汉字间断行按 §12 不计，首行排满；警示框下方约 2 行高空白（同 R0，推断既有）。未见裁切/遮挡/溢出/内部值。",
+    "batch8_items": [
+     {
+      "item": "W1/W2 断行",
+      "verdict": "resolved",
+      "note": "无四条断行问题。"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": [
+     {
+      "id": "C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE",
+      "desc": "同 ZH-G1-R0：警示框文字下方约 2 行高空白",
+      "severity": "minor",
+      "caused_by_batch8": "否（推断：R0 同变体已确认第七批既有；本页旧图未读）"
+     }
+    ]
+   }
+  },
+  {
+   "page": "ZH-G1-R1",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R1-1280x720-150-night.png",
+   "sha256": "fb3654b7d36aca322f2f6717dbb6fdd1f9c3108a27b6aae63589cb9099251475",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R1-1280x720-150-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": {
+     "main": {
+      "result": "PARTIAL",
+      "diff": "无设计图；未见新问题。",
+      "new_issues": []
+     }
+    }
+   }
+  },
+  {
+   "page": "ZH-G1-R2",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s5-zh/screens/ZH-G1-R2-1280x720-100-night.png",
+   "sha256": "eda0481580ebacdea6bd8e83472f812587eafaf7b24fc11b3432cd87e1cbc55a",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R2-1280x720-100-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "PARTIAL",
+    "diff": "无设计图。与 day 同构：警示框三行断点相同（“超/过 100 后”汉字间，§12 不计），无行首标点、无 ≥2 字行尾空白；供电路径完整；底栏“主题：夜晚 · 启动参数”完整。仍在：无设计图。未见新问题。",
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "同 day"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,608 @@
+{
+  "checks": [
+    {
+      "name": "9 feedback cards",
+      "ok": true
+    },
+    {
+      "name": "guide starts in actual build palette",
+      "ok": true
+    },
+    {
+      "name": "no currency C in guide",
+      "ok": true
+    },
+    {
+      "name": "64 legal empty cells",
+      "ok": true
+    },
+    {
+      "name": "keyboard placement and base coordinates agree",
+      "ok": true
+    },
+    {
+      "name": "guide stage4 only after confirm",
+      "ok": true
+    },
+    {
+      "name": "complete chain required to reach stage5",
+      "ok": true
+    },
+    {
+      "name": "broken forecast 24 / 0 / 0",
+      "ok": true
+    },
+    {
+      "name": "adding missing transmission restores 24 / 24 / 1.20",
+      "ok": true,
+      "detail": {
+        "forecast": {
+          "power": 24,
+          "sold": 24,
+          "income": 1.2000000000000002,
+          "research": 0,
+          "rp": 0,
+          "waste": 0,
+          "connected": true,
+          "phase": "早高峰",
+          "price": 0.05
+        },
+        "rows": [
+          {
+            "id": 1,
+            "kind": "G1",
+            "field": "F01",
+            "x": 2,
+            "y": 2,
+            "rot": 0,
+            "level": 0,
+            "paid_C": 360,
+            "gen_on": true,
+            "heat_mH": 0,
+            "life_ms": 600000,
+            "status": "ok",
+            "expired_t": null,
+            "repair": null,
+            "carry_heat": null,
+            "carry_life": null,
+            "stock_mE": null
+          },
+          {
+            "id": 2,
+            "kind": "C1",
+            "field": "F01",
+            "x": 3,
+            "y": 2,
+            "rot": 0,
+            "level": 0,
+            "paid_C": 50,
+            "gen_on": null,
+            "heat_mH": null,
+            "life_ms": null,
+            "status": null,
+            "expired_t": null,
+            "repair": null,
+            "carry_heat": null,
+            "carry_life": null,
+            "stock_mE": null
+          },
+          {
+            "id": 3,
+            "kind": "N1",
+            "field": "F01",
+            "x": 4,
+            "y": 2,
+            "rot": 0,
+            "level": 0,
+            "paid_C": 120,
+            "gen_on": null,
+            "heat_mH": null,
+            "life_ms": null,
+            "status": null,
+            "expired_t": null,
+            "repair": null,
+            "carry_heat": null,
+            "carry_life": null,
+            "stock_mE": null
+          },
+          {
+            "id": 5,
+            "kind": "N3",
+            "field": "F01",
+            "x": 7,
+            "y": 2,
+            "rot": 0,
+            "level": 0,
+            "paid_C": 120,
+            "gen_on": null,
+            "heat_mH": null,
+            "life_ms": null,
+            "status": null,
+            "expired_t": null,
+            "repair": null,
+            "carry_heat": null,
+            "carry_life": null,
+            "stock_mE": null
+          },
+          {
+            "id": 6,
+            "kind": "N4",
+            "field": "F01",
+            "x": 4,
+            "y": 5,
+            "rot": 0,
+            "level": 0,
+            "paid_C": 80,
+            "gen_on": null,
+            "heat_mH": null,
+            "life_ms": null,
+            "status": null,
+            "expired_t": null,
+            "repair": null,
+            "carry_heat": null,
+            "carry_life": null,
+            "stock_mE": null
+          },
+          {
+            "id": 7,
+            "kind": "U1",
+            "field": "F01",
+            "x": 6,
+            "y": 5,
+            "rot": 0,
+            "level": 0,
+            "paid_C": 70,
+            "gen_on": null,
+            "heat_mH": null,
+            "life_ms": null,
+            "status": null,
+            "expired_t": null,
+            "repair": null,
+            "carry_heat": null,
+            "carry_life": null,
+            "stock_mE": null
+          },
+          {
+            "id": 8,
+            "kind": "R1",
+            "field": "F01",
+            "x": 7,
+            "y": 5,
+            "rot": 0,
+            "level": 0,
+            "paid_C": 140,
+            "gen_on": null,
+            "heat_mH": null,
+            "life_ms": null,
+            "status": null,
+            "expired_t": null,
+            "repair": null,
+            "carry_heat": null,
+            "carry_life": null,
+            "stock_mE": null
+          },
+          {
+            "id": 100,
+            "kind": "N2",
+            "x": 6,
+            "y": 2
+          }
+        ],
+        "text": "供电路径\n发电\n✓ 正常\n→\n升压\n✓ 正常\n→\n输电\n✓ 正常\n↓\n降压\n✓ 正常\n←\n配电\n✓ 正常\n←\n接入\n✓ 正常\n采购与余额\n保留设备\n7 台\n新增设备\n1 台\n采购支出\n80\n预计余额\n900\n撤销新增\n保存图纸\n检查并应用…\n应用前重新核对资金、占用和当前设备状态。"
+      }
+    },
+    {
+      "name": "additional generator yields 48 / 48 / 2.40",
+      "ok": true
+    },
+    {
+      "name": "demand cap 72 generation / 60 sale / 3 income",
+      "ok": true
+    },
+    {
+      "name": "research consumption distinct from wasted energy",
+      "ok": true
+    },
+    {
+      "name": "undo recalculates forecast",
+      "ok": true
+    },
+    {
+      "name": "selected bright, all other buildings faded",
+      "ok": true
+    },
+    {
+      "name": "read/unread update",
+      "ok": true
+    },
+    {
+      "name": "notice can collapse",
+      "ok": true
+    },
+    {
+      "name": "main terrain has no fog",
+      "ok": true
+    },
+    {
+      "name": "reset cancels engineering",
+      "ok": true
+    },
+    {
+      "name": "clearing image clipped only to E1",
+      "ok": true
+    },
+    {
+      "name": "purchased area complete + full bleed A-01/1280/100",
+      "ok": true,
+      "detail": [
+        886,
+        572,
+        197.0222222222222,
+        186.85333333333332,
+        573.271111111111,
+        410.56888888888886
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-02/1280/100",
+      "ok": true,
+      "detail": [
+        656,
+        572,
+        111.91111111111113,
+        186.85333333333332,
+        488.15999999999997,
+        410.56888888888886
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-03/1280/100",
+      "ok": true,
+      "detail": [
+        886,
+        572,
+        197.0222222222222,
+        186.85333333333332,
+        573.271111111111,
+        410.56888888888886
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-05/1280/100",
+      "ok": true,
+      "detail": [
+        886,
+        439.5625,
+        171.6625,
+        138.93375,
+        499.48249999999996,
+        333.85375
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed GUIDE-2/1280/100",
+      "ok": true,
+      "detail": [
+        656,
+        572,
+        111.91111111111113,
+        186.85333333333332,
+        488.15999999999997,
+        410.56888888888886
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-01/1280/125",
+      "ok": true,
+      "detail": [
+        858,
+        550,
+        189.44444444444446,
+        179.66666666666669,
+        551.2222222222223,
+        394.7777777777778
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-02/1280/125",
+      "ok": true,
+      "detail": [
+        613,
+        550,
+        98.72222222222223,
+        179.66666666666669,
+        460.50000000000006,
+        394.7777777777778
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-03/1280/125",
+      "ok": true,
+      "detail": [
+        858,
+        550,
+        189.44444444444446,
+        179.66666666666669,
+        551.2222222222223,
+        394.7777777777778
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-05/1280/125",
+      "ok": true,
+      "detail": [
+        858,
+        406.09375,
+        166.2375,
+        124.75437500000001,
+        483.6975,
+        313.51437500000003
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed GUIDE-2/1280/125",
+      "ok": true,
+      "detail": [
+        613,
+        550,
+        98.72222222222223,
+        179.66666666666669,
+        460.50000000000006,
+        394.7777777777778
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-01/1280/150",
+      "ok": true,
+      "detail": [
+        830,
+        518,
+        178.42222222222225,
+        169.21333333333334,
+        519.1511111111112,
+        371.80888888888893
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-02/1280/150",
+      "ok": true,
+      "detail": [
+        566,
+        518,
+        87.3111111111111,
+        169.21333333333334,
+        428.04,
+        371.80888888888893
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-03/1280/150",
+      "ok": true,
+      "detail": [
+        830,
+        518,
+        178.42222222222225,
+        169.21333333333334,
+        519.1511111111112,
+        371.80888888888893
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-05/1280/150",
+      "ok": true,
+      "detail": [
+        830,
+        368.609375,
+        160.8125,
+        108.56718749999999,
+        467.9125,
+        291.16718749999995
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed GUIDE-2/1280/150",
+      "ok": true,
+      "detail": [
+        566,
+        518,
+        87.3111111111111,
+        169.21333333333334,
+        428.04,
+        371.80888888888893
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-01/1920/100",
+      "ok": true,
+      "detail": [
+        1478,
+        920,
+        316.88888888888886,
+        300.5333333333334,
+        922.0444444444444,
+        660.3555555555556
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-02/1920/100",
+      "ok": true,
+      "detail": [
+        1218,
+        920,
+        261.4444444444445,
+        300.5333333333334,
+        866.6,
+        660.3555555555556
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-03/1920/100",
+      "ok": true,
+      "detail": [
+        1478,
+        920,
+        316.88888888888886,
+        300.5333333333334,
+        922.0444444444444,
+        660.3555555555556
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-05/1920/100",
+      "ok": true,
+      "detail": [
+        1478,
+        776.09375,
+        286.3625,
+        253.179375,
+        833.2225,
+        578.339375
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed GUIDE-2/1920/100",
+      "ok": true,
+      "detail": [
+        1218,
+        920,
+        261.4444444444445,
+        300.5333333333334,
+        866.6,
+        660.3555555555556
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-01/1920/125",
+      "ok": true,
+      "detail": [
+        1448,
+        896,
+        308.6222222222222,
+        292.6933333333333,
+        897.9911111111111,
+        643.1288888888889
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-02/1920/125",
+      "ok": true,
+      "detail": [
+        1203,
+        896,
+        263.0111111111111,
+        292.6933333333333,
+        852.38,
+        643.1288888888889
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-03/1920/125",
+      "ok": true,
+      "detail": [
+        1448,
+        896,
+        308.6222222222222,
+        292.6933333333333,
+        897.9911111111111,
+        643.1288888888889
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-05/1920/125",
+      "ok": true,
+      "detail": [
+        1448,
+        740.609375,
+        280.55,
+        238.1746875,
+        816.3100000000001,
+        556.7346875000001
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed GUIDE-2/1920/125",
+      "ok": true,
+      "detail": [
+        1203,
+        896,
+        263.0111111111111,
+        292.6933333333333,
+        852.38,
+        643.1288888888889
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-01/1920/150",
+      "ok": true,
+      "detail": [
+        1406,
+        886,
+        305.1777777777778,
+        289.4266666666667,
+        887.968888888889,
+        635.9511111111111
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-02/1920/150",
+      "ok": true,
+      "detail": [
+        1106,
+        886,
+        218.2888888888889,
+        289.4266666666667,
+        801.08,
+        635.9511111111111
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-03/1920/150",
+      "ok": true,
+      "detail": [
+        1406,
+        886,
+        305.1777777777778,
+        289.4266666666667,
+        887.968888888889,
+        635.9511111111111
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed A-05/1920/150",
+      "ok": true,
+      "detail": [
+        1406,
+        725.109375,
+        272.4125,
+        234.2571875,
+        792.6325,
+        543.5771875
+      ]
+    },
+    {
+      "name": "purchased area complete + full bleed GUIDE-2/1920/150",
+      "ok": true,
+      "detail": [
+        1106,
+        886,
+        218.2888888888889,
+        289.4266666666667,
+        801.08,
+        635.9511111111111
+      ]
+    },
+    {
+      "name": "review persists",
+      "ok": true
+    },
+    {
+      "name": "export preserves all cards",
+      "ok": true
+    },
+    {
+      "name": "no browser exceptions",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

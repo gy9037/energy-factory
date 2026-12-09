@@ -1,0 +1,34 @@
+{
+ "group": "g14",
+ "pages": ["H05", "H06", "H07"],
+ "path_prefix": "S7 = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/",
+ "method_note": "静态读图（Read 直接看 PNG），目视估计，未做像素测量；sha256 取自 todo.json，未由本人重算。",
+ "a_items": {
+  "A1": {"status": "not-in-group", "note": "H05/H06/H07 的 todo batch7_items 不含 A1；本组 28 张图中玩家可见文字未见“RP”（顺带观察）。"},
+  "A2": {"status": "not-in-group", "note": "H11 不在本组。"},
+  "A3": {"status": "resolved", "images": ["S7/r3s4-shot-1280-day/screens/H05-1280x720-150-day.png", "S7/r3s4-shot-1280-day/screens/H06-1280x720-150-day.png", "S7/r3s4-shot-1280-day/screens/H07-1280x720-150-day.png", "S7/r3s4-shot-1920-day/screens/H07-1920x1080-150-day.png"],
+   "reason": "28 张全部底栏单行、按钮等高、无竖向堆叠；底栏高度目视接近设计。H05 两按钮（无定位目标）；H06“定位：区域页 · F01”、H07“定位：运营页 · F01 实时流向”均保留完整“定位：”前缀、无省略号（本组未见缩短/省略形式）。与设计不同处：设计为单个“定位相关入口”按钮，产品为具体定位目标按钮文字（实现者称需设计决定，记为仍在的页面级差异，不算本项未完成）。1280@150 三页目录 H01–H14 全部可见、当前选中项可见、无半行。"},
+  "A4": {"status": "partial", "images": ["S7/r3s4-shot-1280-day/screens/H05-1280x720-125-day.png", "S7/r3s4-shot-1280-day/screens/H05-1280x720-150-day.png"],
+   "reason": "H05 12/12 行无行首“→”（第五批 10/12 有），第五批 H05-1280-150 首行行尾空白已不在。但 (1) H05 1280@125（d/n 同 hash）首行止于“等级 0→”后目视约 3–4 字行尾空白（before 已有同类，非本批引入），与实现者“六宽度 0 处 ≥2 em”声明不一致；(2) H05 1280@150（d/n）因 A4 文案“需单独付费升级”断点变化出现“升 / 级”拆词、次行以“级，”起头。H06/H07 未见 ≥2 字行尾空白、拉松、孤字。A4 文案偏离设计原文（H05“需单独付费升级”“需要升级两次”“，向上取整。”），实现者称需设计决定，如实记差异。"},
+  "A5": {"status": "not-in-group", "note": "H03/H10/H11/H12/H14 不在本组。"},
+  "B1": {"status": "partial", "images": ["S7/r3s4-shot-1280-day/screens/H06-1280x720-150-day.png", "S7/r3s4-shot-1280-day/screens/H07-1280x720-125-day.png", "S7/r3s4-shot-1280-day/screens/H07-1280x720-150-day.png", "S7/r3s4-shot-1920-day/screens/H07-1920x1080-150-day.png", "S7/r3s4-shot-1920-day/screens/H05-1920x1080-100-day.png"],
+   "reason": "本组未见数字与单位拆开、行首标点、行首“×/→”，WORD_SMART 后未见文字溢出或截断；部分第五批记录的拆词已消除（H07 1280@150“燃气发/电”、H07 1920@125“那/个”、H05 1280@150 首行空白）。但词表外的普通双字词拆分仍在：H05“才/能”（1280@100 d/n、1920@100/125/150 d/n，10 行）、H05 1280@150“升/级”（新）、H06 1280@150“启/用”“确认/框”、H07 1280@125“额/定”、H07 1280@150 与 1920@150“那/个”（次行以“个，”起头）。这些不在任务表 B1 列出的上报处（issues-index 未列 H05/H06/H07），属通用断行保护的覆盖范围外。"},
+  "B2": {"status": "not-in-group", "note": "12SLOT-draft/LAY-04/12SLOT-help/FLOW-CANCEL-REPAIR 不在本组；本组帮助目录在 1280@150 无半行（顺带观察）。"},
+  "B3": {"status": "not-in-group", "note": "LAY-01 不在本组。"},
+  "C1": {"status": "not-in-group", "note": "本组页面背景右栏经营概况在 1280 下被帮助弹窗遮挡，1920 下可见但为弹窗背景；todo 未列 C1，不判。"}
+ },
+ "batch6_issues": {"count": 0, "note": "本组 28 行 batch6_issues 全部为空，无需逐条处理。"},
+ "new_differences": [
+  {"id": "C2-R9g14B7-H05-1280-150-SHENGJI-SPLIT", "page": "H05", "variants": ["1280x720@150 day", "1280x720@150 night（同 hash）"], "phenomenon": "第 1 段首行止于“…每座设备需单独付费升”，次行以“级，等级 0→…”开头：“升级”被拆开，次行以单字+逗号起头。", "design_basis": "mockup.png 第 1 段首行止于“…L0→L1→L2 需要两”，无此拆分；A4/B1 要求无拆词。", "severity": "minor", "caused_by_batch7": "推断是：A4 文案将“单独付费升级”改为“需单独付费升级”后断点后移；第五批同变体首行止于“升级，”。未读 batch6 before 核对。"},
+  {"id": "C2-R9g14B7-H05-1280-125-FIRST-LINE-TAIL-GAP", "page": "H05", "variants": ["1280x720@125 day", "1280x720@125 night（同 hash）"], "phenomenon": "第 1 段首行止于“…需单独付费升级，等级 0→”，行尾目视约 3–4 字空白（首行末约 x≈1130，第 2 段首行末约 x≈1192；未像素测量）。", "design_basis": "A4 要求帮助正文行尾无 ≥2 字空白；设计首行排满。", "severity": "minor", "caused_by_batch7": "否（确认同类已存在）：S6 before 同位置首行同样止于“等级 0→”（约 x≈1140）。实现者声明此宽度（897/16）无 ≥2 em 行尾空白，与目视不符，建议统筹核对测量。"}
+ ],
+ "still_present_old": [
+  "C2-R9g14B2-HELP-DIALOG-STRUCTURE（三页 28 行）",
+  "C2-R9g14B2-H05-COPY-VS-MOCKUP（H05 12 行）",
+  "STATUSBAR-THEME-MISSING-125-150（1280@125/150 共 12 行）",
+  "C2-R9g14S-NIGHT-BYTE-IDENTICAL（1280@125/150 night 6 行）",
+  "1920 帮助弹窗比设计窄（H05 1920@100 等）",
+  "全角右括号与逗号/顿号间空隙偏大（H06、H07，观察）",
+  "词表外双字词拆分：H05“才/能”、H06“启/用”“确认/框”、H07“额/定”“那/个”"
+ ]
+}

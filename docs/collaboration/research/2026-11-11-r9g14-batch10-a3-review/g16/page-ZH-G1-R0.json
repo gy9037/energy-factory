@@ -1,0 +1,39 @@
+{
+  "page": "ZH-G1-R0",
+  "design_read": [],
+  "design_note": "无设计图（design_dir 为 null）",
+  "candidate_read": [],
+  "before_read_files": [],
+  "rows": [
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s5-zh/screens/ZH-G1-R0-1280x720-150-night.png",
+      "sha256_from_list": "4ae2561e73fe770c316a71aeebd4b644eeb0d06849af8bf5c3c061e90724ec24（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，不能判 PASS。仍在（第七批或更早结论）：无设计图；未见新问题。右栏：底座占地、设备参数三行（24 电量/秒、0 热量、600 秒）、警示框三行（“无相邻散热：超温加速寿命损失 / 超温耗尽寿命将发生热损坏。/ 查看风险详情”）、供电路径两排六节点及横/竖箭头完整，底部三按钮完整；警示框末行“查看风险详情”距框下沿很近（约 2–3 px，同类既有，见 ZH-G1-R1 150 night 上一轮记录）。新手教程条、状态栏完整。before 未读；未见文字消失、截断、布局跳动。",
+      "batch10_items": [
+        {"item": "B1", "verdict": "not-applicable", "note": "供电路径卡完整可见，未被裁切"},
+        {"item": "整行规则", "verdict": "resolved", "note": "右栏无半行"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s5-zh/screens/ZH-G1-R0-1920x1080-100-night.png",
+      "sha256_from_list": "bc1749d895392f6b8cb329a4902e571c8ac485dd84e0683ad637fc60d37f4c5c（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图，不能判 PASS。右栏：底座占地、设备参数（24 电量/秒、0 热量、600 秒）、警示框三行、供电路径两排六节点完整，右栏首屏无半露文字行；底部按钮“移动 / 暂停发电 / 升级”完整。警示框“热量超过 100 / 后，…”“热 / 修更贵”：前者为数字后接汉字非单位，后者汉字间，按 §12 不计。仍在：警示框文字下方约 2 行高空白（约 y415–450，C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE）。before 未读：未见文字消失、截断、布局跳动，与 prev_review 描述一致。",
+      "batch10_items": [
+        {"item": "B1", "verdict": "not-applicable", "note": "供电路径卡完整"},
+        {"item": "整行规则", "verdict": "resolved", "note": "无半行"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

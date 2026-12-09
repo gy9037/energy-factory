@@ -1,0 +1,79 @@
+{
+  "scope": "R9g14 第五批（commit 7beec04d9ac4f5015a390cca98b2065194e8ecdf，feature/ui-r9g14-batch5，以 D5/report.md 和任务文件为准，本人未核仓库）A3 静态复验 g1 组：H01–H07，共 84 行（O/todo.json）。",
+  "path_prefix": "S = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b5/jobs/",
+  "coverage": {"rows": 84, "actually_read": 70, "same_hash": 14, "not_viewed": 0,
+    "design_refs": "每页 mockup.png 与 mockup-1920-100-day.png 各读一次（共 14 张）；试读 H01/mockup-1280-100-night.png，文件不存在；没有列目录。",
+    "note": "H01–H03 的设计图和产品图在会话后段因请求体积限制被从上下文中移除，但各页 page-*.json 都是在读完该页图片后立即写成的。"},
+
+  "a_batch5_items": [
+    {"item": 1, "id": "C2-R9g14B4-HELP-JUSTIFY-LOOSE-LINE（帮助正文取消两端对齐；H05 首行不提前折行；等级 n 不断）", "verdict": "partial",
+     "images": ["S/r3s4-shot-1920-day/screens/H05-1920x1080-100-day.png", "S/r3s4-shot-1280-day/screens/H05-1280x720-100-day.png", "S/r3s4-shot-1280-day/screens/H05-1280x720-150-day.png", "S/r3s4-shot-1920-day/screens/H02-1920x1080-150-day.png", "H01–H07 其余图见各 page 文件"],
+     "reason": "已解决：H01–H07 共 84 行目视都是左对齐，没有被拉松的行，字距均匀，第四批的“允 许 升 到”“单 独 付 费 升 级”“同 场 移 动…”已消失；所有变体中“等级 n”内部都没有断开；1280@100/125 与 1920 全部 6 档中，H05 首行已排到“等级 0”或“等级 0→等级 1”，“单独付费升级，”后不再留大段空白。未完全解决：(1) H05 1280@150（day/night 同 hash）首行仍在“单独付费升级，”后折行，行尾约 2 字（目视 35–40px；实现者报 34px）空白；实现者说明这是不拆“等级 n”时的最小值，但效果仍与任务要求的“不在‘单独付费升级，’后提前折行”不符。(2) 其余 10 行 H05 次行以“→”开头（“→等级 1→等级 2…”或“→等级 2…”），与设计图（首行在“需要两 / 次”处折行，无行首符号）不同，中文排版通常也不让箭头出现在行首；实现者已在 D5 第 4 节第 1 条列为需设计决定。因此判 partial。"},
+    {"item": 2, "id": "C2-R9g14B4-H02-150-ORPHAN-HANG / C2-R9g14B4-H02-1920-150-GOUMAI-SPLIT", "verdict": "partial",
+     "images": ["S/r3s4-shot-1280-day/screens/H02-1280x720-150-day.png", "S/r3s4-shot-1920-day/screens/H02-1920x1080-150-day.png", "S/r3s4-shot-1920-night/screens/H02-1920x1080-150-night.png", "S/r3s4-shot-1920-day/screens/H03-1920x1080-125-day.png", "S/r3s4-shot-1920-day/screens/H03-1920x1080-150-day.png"],
+     "reason": "已解决：H02 150%（1280 d/n 同 hash、1920 d/n）第 3 段不再出现行尾孤立“行”，“行从 1 起。”整体在下一行，“从 1 起”未拆；1920@150 第 2 段为“…在合法位置 / 购买（新建为等级 0）”，“购买”不再拆成两行；H02 其余 8 行“购买”“从 1 起”均完整。H03 1920@125/150 第四批的单字段末行“钮。”变为“按钮。”（D5 超出任务表的改动，目视成立）。H01–H07 全部 84 行目视没有单字段末行。未完全解决：H02 第 3 段在 150% 下上一行行尾留大段空白，1280@150 约 4 字（目视约 80px，实现者报 73px）、1920@150 约 5 字（目视约 100px），第 2 段 1920@150 行尾约 35px；设计图该段无此空白。孤字问题只是换成了行尾空白，实现者已列为需设计决定。因此判 partial。"},
+    {"item": 3, "id": "C2-R9g14B4-REPAIR-DISABLED-NO-UNAVAILABLE-LABEL", "verdict": "not-in-group", "images": [], "reason": "属 g3；本组帮助页没有金色 price_button。"},
+    {"item": 4, "id": "C2-R9g14B4-REPAIR-DISABLED-COIN-FAINT-100", "verdict": "not-in-group", "images": [], "reason": "属 g3。"}
+  ],
+
+  "b_new_differences": [
+    {"id": "C2-R9g14B5-H05-LINE-START-ARROW", "page": "H05",
+     "variants": "1280@100 day/night、1280@125 day/night（同 hash）、1920@100/125/150 day/night，共 10 行；1280@150 不出现",
+     "observed": "第一段次行以“→”开头：1280@100 与 1920 各档为“→等级 1→等级 2 需要两次…”，1280@125 为“→等级 2 需要两次…”。字距正常，“等级 n”未断。",
+     "design_basis": "pages-r3/H05/mockup.png、mockup-1920-100-day.png：首行在“…需要两 / 次”处折行，没有行首符号（设计写 L0→L1→L2）。",
+     "severity": "minor",
+     "caused_by_batch5": "是（第 1 项在“→”前加 U+200B 断点）。实现者已在 D5/report.md 第 4 节第 1 条列为需设计决定，并给出改文案或接受约 2–3 字行尾空白两种替代。",
+     "image": "S/r3s4-shot-1920-day/screens/H05-1920x1080-100-day.png"},
+    {"id": "C2-R9g14B5-H05-1280-150-FIRST-LINE-GAP", "page": "H05",
+     "variants": "1280@150 day/night（同 hash）",
+     "observed": "第一段首行仍在“…每座设备单独付费升级，”后折行，行尾约 2 字（目视 35–40px）空白；次行“等级 0→等级 1→等级 2 需要两次、每次都付费：…”完整。",
+     "design_basis": "设计图首行排满（无同变体设计图，以 mockup.png 为参照）；第五批任务表第 1 项要求首行不在“单独付费升级，”后提前折行。",
+     "severity": "minor",
+     "caused_by_batch5": "否，是第四批左对齐时问题的残留（第四批用两端对齐掩盖，第三批记为 C2-R9g14B3-H05-LEVEL-CHAIN-RAGGED）。本批没能在该档消除，实现者在 D5 第 1 节第 1 项已说明。可视为第 1 项的未解决部分，统筹可并入 HELP-JUSTIFY-LOOSE-LINE 的残留。",
+     "image": "S/r3s4-shot-1280-day/screens/H05-1280x720-150-day.png"},
+    {"id": "C2-R9g14B5-H02-150-TAIL-GAP", "page": "H02",
+     "variants": "1280@150 day/night（同 hash）、1920@150 day/night",
+     "observed": "第 3 段“…之后是 AA–AJ，”后折行，“行从 1 起。”整体移到下一行；上一行行尾空白 1280@150 约 4 字、1920@150 约 5 字。1920@150 第 2 段“…在合法位置”后行尾约 35px。",
+     "design_basis": "pages-r3/H02 设计图（1280/1920 @100）第 3 段为单行，无行尾空白；无 150% 同变体设计图。",
+     "severity": "minor",
+     "caused_by_batch5": "是（第 2 项把“行⁠从 1 起”“购⁠买”设为不可断）。替代了 C2-R9g14B4-H02-150-ORPHAN-HANG：孤字消失，换成行尾空白。实现者在 D5 第 4 节第 2 条列为需设计决定（建议改“行号从 1 起”等）。",
+     "image": "S/r3s4-shot-1920-day/screens/H02-1920x1080-150-day.png"},
+    {"id": "C2-R9g14B5-H04-RP-VISIBLE", "page": "H04",
+     "variants": "12/12",
+     "observed": "H04 正文玩家可见“科研点（RP）”“所需与现有 RP”“一次扣 RP”“需要 120 RP”“（≥1 RP）”“1 RP 时还差 119 RP”。1280@150 还出现“1 / RP”数字与单位分行。",
+     "design_basis": "pages-r3/H04/mockup.png、mockup-1920-100-day.png 全部写“研究点”（“科研点（研究点）”“120 研究点”“≥1 研究点”）；A3 第 1 节第 5 条明确不得残留玩家可见的 RP 等内部值。",
+     "severity": "major",
+     "caused_by_batch5": "否。D5 称 H04 正文未改、断行与第四批逐行相同；本复验链此前未覆盖 H04，推断为既有。",
+     "image": "S/r3s4-shot-1280-day/screens/H04-1280x720-100-day.png"},
+    {"id": "C2-R9g14B5-H04-FOOTER-STACKED", "page": "H04",
+     "variants": "12/12（1280@150 最明显）",
+     "observed": "底部按钮区为 4 颗：两颗定位按钮“定位：研究页 · T1-01”“定位：运营页 · F01 实时流向”上下堆叠，“返回来源页面”“标记已阅读”被拉成双倍高度。1280@150 左栏目录出现滚动条，H14 被按钮区挡住，需要滚动才能看到。",
+     "design_basis": "pages-r3/H04 设计图：一行三颗等高按钮“返回来源页面 / 定位相关入口 / 标记已阅读”，14 个目录项同屏。",
+     "severity": "minor",
+     "caused_by_batch5": "否（推断既有；本批未改按钮区）。1280@150 目录被挡是否已有其他 id 覆盖，本人未核。",
+     "image": "S/r3s4-shot-1280-day/screens/H04-1280x720-150-day.png"},
+    {"id": "C2-R9g14B5-H03-HEAT-UNIT-H", "page": "H03",
+     "variants": "12/12",
+     "observed": "正文“热量高于 100 H 为超温”，使用单位“H”。",
+     "design_basis": "pages-r3/H03 设计图写“热量高于 100 热量 为超温”。A3 第 1 节第 5 条把“H·s”列为不得残留的内部值；“H”是否属于同类，需统筹按口径确定（第四批热修确认曾去掉“ H”）。",
+     "severity": "minor",
+     "caused_by_batch5": "否（推断既有）。第五批任务表把“温度/热量措辞”列为不在本批，本条只作记录。",
+     "image": "S/r3s4-shot-1920-day/screens/H03-1920x1080-100-day.png"}
+  ],
+
+  "observations_not_findings": [
+    "帮助页普遍的中文断行现象（D5 第 4 节第 3 条已列，推断自第四批起即存在，本批未新增）：H01“接入 / 站”“多 / 少”“弃 / 掉”“没 / 有收入”；H03“维 / 修”“救 / 助”“破 / 产”；H04“另一 / 方”“倒计 / 时”；H05“修好才 / 能升级”；H06“启 / 用”（“（F01 免费），启”为标点 + 单字行尾）、“确认框 / 显示”；H07“发 / 电”“那 / 个，”（次行以“个，”起头）。均不是单字段末行，也没有拆开任务点名的保护词。",
+    "125%/150% 紧凑布局下各段之间几乎没有段间距（100% 有明显段距，设计也有），H01–H07 均如此，推断既有，不单列 id。",
+    "“（F01 免费），”“三段），”“T 形），”“1000 mE）、”等全角右括号后接标点时空隙偏大（V3/V4 已记 H02 同类观察）。",
+    "拉丁字母和数字（H01、T1-01、100 H、F01、RP 等）仍为 600 字重，属全局字重问题，不在本批。"
+  ],
+
+  "old_differences_still_present": [
+    "C2-R9g14B2-HELP-DIALOG-STRUCTURE（H02、H05 各 12/12；H01、H03、H04、H06、H07 为同类结构差异，本复验链首次按设计图记录）",
+    "C2-R9g14B2-H02-COPY-VS-MOCKUP（12/12）、C2-R9g14B2-H05-COPY-VS-MOCKUP（12/12）",
+    "C2-R9g14S-STATUSBAR-THEME-MISSING-125-150（七页各 1280@125/150 共 4 行，合计 28 行）",
+    "C2-R9g14S-NIGHT-BYTE-IDENTICAL（七页各 1280@125/150 night 2 行，合计 14 行）"
+  ],
+
+  "limits": "静态截图目视；sha256 照抄清单，没有由本人重算；没有运行引擎或 GUI，也没有使用 Bash；行尾空白和字距是目视估计（误差约 ±5–10px）；除 100/day 外的 70 行没有同变体设计图，以同宽 100/day 设计图为参照；没有列目录核实其他设计变体；没有对照第四批旧图，“推断既有”的判断依据是 D5 声明“H01、H04、H06–H14 断行与第四批逐行相同”。本文件不代表批准，不签任何门槛，也不宣称视觉通过。"
+}

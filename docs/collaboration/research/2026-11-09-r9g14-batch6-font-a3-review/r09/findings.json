@@ -1,0 +1,37 @@
+{
+  "group": "r09",
+  "scope": "R9g14 第六批（字体接入）A3 静态复验，补看组：FLOW-RECOVERY、FLOW-REPAIR、H03（36 张）",
+  "note": "只记换字体带来的问题；不判定页面整体 PASS/FAIL；结果由统筹与其他组合并核定。",
+  "findings": [
+    {
+      "id": "C2-R9g14B6-r09-01",
+      "page": "FLOW-REPAIR",
+      "variants": ["1920x1080@100 day", "1920x1080@100 night"],
+      "phenomenon": "右侧详情面板“超温（高于 100 热量）：继续发电，每秒额外损失 10 秒寿命；…”警示框（小字号）第一行末变为“…损失 10 秒寿”，次行以“命；暂停后若仍超温…”开头，“寿命”一词被拆行。第五批同位置为“…损失 10 秒”/“寿命；…”，未拆词。文字完整、未溢出。",
+      "check_item": "3 换行（拆词）",
+      "severity": "minor",
+      "before_compared": "是（day：suite-r3r9g14b5 FLOW-REPAIR-1920x1080-100-day.png）；night 未单独对照",
+      "caused_by_font": "确认（day，对照 before 行宽变化导致断点后移一字）；night 为推断同因"
+    }
+  ],
+  "unconfirmed_observations": [
+    {
+      "page": "H03",
+      "variants": ["1280x720@100 day/night", "1920x1080@100 day/night", "1920x1080@125 day/night", "1920x1080@150 day/night"],
+      "phenomenon": "帮助正文拆词：100% 与 1920@125 档第 3 段“…即本轮破”/“产。新一轮…”（行首单字“产”），第 2 段“维修期间不发”/“电，…”；1920@150 档“救”/“助”、“本轮”/“破产”。文字完整、未溢出。",
+      "severity_if_confirmed": "minor",
+      "before_compared": "否（本页 before 名额已用于 1280@125/150 day；该两档的同类拆行在第五批已存在）",
+      "caused_by_font": "未确认（可能为既有；帮助页文案属第七批）。未计入 font-issue。"
+    },
+    {
+      "page": "FLOW-REPAIR",
+      "variants": ["1920x1080@125", "1920x1080@150"],
+      "phenomenon": "同一警示框“…损失 10”/“秒寿命”数字与单位分行。",
+      "before_compared": "是（1920@125 day），第五批相同",
+      "caused_by_font": "否，既有。未计入。"
+    }
+  ],
+  "design_decision_observations": [
+    "全角“·”在三页的分隔处（“第 1 天 · 07:59”“已建设 · 热损坏”“确认热修 · © 120”“定位：运营页 · F01 风险设备”“M 移动 · R 旋转 · Esc 返回”“已购 8×8 · 64 格 · …”）明显比第五批松，未见溢出/截断；全角“×”在“1×1”“8×8”中可读、在框内。属实现者报告第 5 节第 1 项需设计决定，不记 font-issue。"
+  ]
+}

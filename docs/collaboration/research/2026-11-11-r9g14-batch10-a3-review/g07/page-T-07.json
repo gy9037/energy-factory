@@ -1,0 +1,32 @@
+{
+ "page": "T-07",
+ "design_read": ["pages-r3/T-07/mockup-1920-100-day.png（1920/100/day 为同变体；1920/150/night 无同变体设计图，按此图对照）"],
+ "candidate_read": [],
+ "page_note": "本组 T-07 两行均为 1920 档，C1 只要求位置与第九批相同。页面级差异（2 行均在；prev 的 P1–P4、D1–D5 代号定义本人未读，以下为本人对照所见）：(a) 设计地图右上有“离线报告可查看”浮卡，产品无，改为状态栏长通知条“离线经营结果已保存：……可查看“离线结果””；(b) 地图底部引导条文案与结构不同：设计“新手引导 · 1/5 / 先接通一条完整供电路径 / 点击“开始操作引导”…… / 跳过 · 开始操作引导”，产品“新手教程 / 先建造风力发电机，再补齐供电路径。/ 打开入门教程，了解建造与供电步骤。/ 跳过 · 查看入门教程”；(c) 设计为 8 台设备完整链路、收入卡“售电收入 · 待结算”、供电路径全“正常”、状态栏“供电链完整”，产品为仅 2 台设备、收入卡红色告警“升压、输电、降压、配电、用户缺失 · 当前售电为 0”、供电路径 5 环“缺少”、状态栏“缺少 5 个环节”（场景状态与设计不同）；(d) 工具条多缩放标签、状态栏主题段文案不同、多“离线结果”入口；(e) 地貌山地/森林版（艺术差异）。",
+ "rows": [
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1920-day/screens/T-07-1920x1080-100-day.png",
+   "sha256_from_list": "b5fa852aaa534e0170c5e4e1ef5f893632d3f5feb1c50268e02c2bb9d4e3fb19（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "同变体设计图 mockup-1920-100-day.png。仍在：页面级 P1–P4（按 page_note (a)–(e) 核对，无一消失）；仍在：收入卡第三行“升压、输电、降压、配电、用户缺失 · 当前 / 售电为 0”，“当前|售电”为汉字间断行，按 §12 不计，首行贴右缘，无 ≥2 字行尾空白。教程引导条位于地图列底部、左导航与右栏之间，不压右栏/工具条/顶栏/状态栏，与 prev 描述位置一致（未读 before，推断位置不变）。右栏三卡完整、无半行。未见文字消失、截断或布局跳动。",
+   "batch10_items": {"B1": "not-applicable（右栏卡完整，无被裁卡）", "C1": "resolved（1920 档：引导条位置与第九批一致，推断；未读本行 before，同页 1920@150 night 已读 before 核对一致）", "whole_lines": "resolved（无半行）", "A1": "not-applicable", "D2": "not-applicable"},
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1920-night/screens/T-07-1920x1080-150-night.png",
+   "sha256_from_list": "4faeb1c8c010ac120fbf0c68cb17c71049b7643d0bcedc7b8dec0a77fd2467fc（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，按 mockup-1920-100-day.png 对照，夜间配色不计。仍在：D1、D2、D3、D5（代号定义未读；页面级 P1–P4 即 page_note (a)–(e) 均在）；已不在：SEP-TAIL（收入卡“……用户缺失 · 当 / 前售电为 0”为汉字间断行，按 §12 不计）。已读 before：引导条位置、右栏三卡、文字与 before 目视无可辨差异（C1 位置不变）。右栏三卡完整、无半行。",
+   "batch10_items": {"B1": "not-applicable（无被裁卡）", "C1": "resolved（1920 档：引导条位置与第九批相同，已读 before 核对）", "whole_lines": "resolved（无半行）", "A1": "not-applicable", "D2": "not-applicable"},
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": true,
+   "viewed": true
+  }
+ ]
+}

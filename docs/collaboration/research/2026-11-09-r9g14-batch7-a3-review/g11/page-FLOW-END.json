@@ -1,0 +1,62 @@
+{
+ "page": "FLOW-END",
+ "batch7_items": ["连带（无本页指定项；检查断行保护/整行规则/标签内距等通用改动是否带来回退）"],
+ "design_refs": {
+  "1280": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/FLOW-END/mockup.png（1280/100/day，读 1 次）",
+  "1920": "未读（本页 1920 只有 1920/150/night 一行，无同变体设计图；为控制上下文按 mockup.png 判，注明）",
+  "variant_note": "除 1280/100/day 外 3 行均“无同变体设计图”。设计：标题粗体“结束本轮 · 明确清除与保留”；正文 4 行“结束第 1 轮，开始第 2 轮。/清除：本轮设备、库存、单座等级、扩建与付费场地；金币重置为 [金币] 2000。/保留：科技、研究点、成就、图纸。/保存成功才开始新一轮；此操作不可撤销。”；按钮“返回”（暗，无焦点框）+“确认结束本轮”（金）；右栏“收入与供电”（售电收入待结算）、供电路径、经营概况。"
+ },
+ "page_level_old_diffs_source": "todo.json 中 batch5_page_json / batch4_page_json 均为 null；以下页面级差异由本人对照设计图记录。",
+ "common_page_level_diffs": "4 张都看到：(1) 标题常规字重，设计为粗体；(2) 正文由设计 4 行扩为 6 行，文案不同（“此操作不可撤销”提到首行；清除项改为“金币（重置为 2000）、全部设备（含库存、单座等级和维修）、已购扩建土地、已付费启用的场地、各场暂停与自动维护开关”，金币无图标；保留项带“（已研究 1 项）”“研究点 0”；多出“新一轮只启用 平原试验站，回到初始土地”（“启用”后多一个半角空格）与“保存失败会停在本轮并提示重试”），各行无句末“。”；(3) “返回”带琥珀焦点描边，设计无；(4) 右栏收入卡为“当前收入 1.20/秒 + 累计收入”，设计为“售电收入 待结算”（真实数值差异，可接受，记录）。",
+ "rows": [
+  {"window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/FLOW-END-1280x720-100-day.png",
+   "sha256_from_list": "e6995782d487e1a6851094f6a1d7dc9fac7e76a21d1ffeaa3132cdd5170f9c4a（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照 mockup.png（同变体）。仍在：页面级 (1)(2)(3)。对照 before（第六批同位置）目视无差别；hash 变化处目视未能分辨（推断为不可见的连接符/子像素差异）。",
+   "batch7_items": [
+    {"item": "连带（通用改动）", "status": "resolved", "note": "未见回退：弹窗正文“…已付费启用的场地、/各场暂停与自动维护开关”断行与第六批相同，无行首标点、无拆词、无新增行尾空白；右栏无半行、无溢出。"},
+    {"item": "C1（观察）", "status": "observed", "note": "经营概况数值“8 台/售电优先/0 研究点”在 100% 下与 125% 目测字重接近，无法可靠区分 Medium/Regular，不强判。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": true, "viewed": true},
+  {"window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/FLOW-END-1280x720-125-day.png",
+   "sha256_from_list": "36e7d8fd666a358da830b1dc8c79becceb9cdb5c8f9207215634293f7edd148f（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup.png。仍在：页面级 (1)(2)(3)；状态栏缺“主题：白天 · …”段（旧差异 C2-R9g14S-STATUSBAR-THEME-MISSING-125-150 口径，仍在）。",
+   "batch7_items": [
+    {"item": "连带（通用改动）", "status": "resolved", "note": "未见回退：正文断行同 100%，无拆词/行首标点；右栏收入卡第三行被弹窗遮挡（遮罩层次，非截断）。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false, "viewed": true},
+  {"window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/FLOW-END-1280x720-100-night.png",
+   "sha256_from_list": "f73dd8259db4d196c335a4a33a3f7e39502d07a32a8d08ff9ba7d2a99f438646（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup.png。同 1280/100/day，地图变暗，状态栏“主题：夜晚 · 启动参数”。仍在：页面级 (1)(2)(3)。",
+   "batch7_items": [
+    {"item": "连带（通用改动）", "status": "resolved", "note": "同 day，未见回退。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false, "viewed": true},
+  {"window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/FLOW-END-1920x1080-150-night.png",
+   "sha256_from_list": "d032af04ba7282f87be0eaf7cdf86928ebfc51a632056c336c3be77110cf6ff8（照清单抄写，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，参照 mockup.png（未读 1920 设计图）。仍在：页面级 (1)(2)(3)。右栏收入卡“已记录 10 秒 · 售电 24 电量/秒”完整、供电路径与经营概况完整，无半行。",
+   "batch7_items": [
+    {"item": "连带（通用改动）", "status": "resolved", "note": "未见回退：正文断行“…已付费启用的场地、/各场暂停与自动维护开关”，行尾“、”后换行无行首标点；无拆词、无溢出。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false, "viewed": true}
+ ],
+ "before_reads": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/r3s4-shot-1280-day/screens/FLOW-END-1280x720-100-day.png"
+ ],
+ "counts": {"PASS": 0, "FAIL": 4, "PARTIAL": 0, "not-viewed": 0}
+}

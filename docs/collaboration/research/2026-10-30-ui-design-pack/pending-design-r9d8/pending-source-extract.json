@@ -1,0 +1,370 @@
+{
+  "sourceSHA256": "76a06d5d67ff18e0a9584f2ebdc41877b55a55b61a4bc1f6def0b7067eb596a1",
+  "pages": [
+    {
+      "id": "A-INCOME-PENDING",
+      "name": "供电已接通 · 等待首次收入记录",
+      "category": "A 主界面",
+      "kind": "main",
+      "state": "default",
+      "priority": "P0",
+      "status": "pending",
+      "notes": "R3：连续湖岸与林丘延伸至视口边缘；供电路径按功能分段并有连续箭头。初始8×8逻辑不变；画面投影与逻辑格解耦。外围景观随窗口比例裁切，设备/已购区不能裁掉。当前中文；英文版本待中文确认后制作。 收入补充：本页为明确标注的设计数据快照，未运行或修改产品存档。当前收入取最近一个已保存结算秒；累计收入只统计本场近60个已记录经营秒的售电毛收入，不是钱包余额、净利润或全存档终身累计。缺记录时不把未知值显示为零。",
+      "body": "",
+      "actions": [],
+      "source": "src/formal/formal_main.gd",
+      "variants": [
+        {
+          "id": "A-INCOME-PENDING--1280-100-day--income1",
+          "width": 1280,
+          "height": 720,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3-income/A-INCOME-PENDING/mockup.png",
+          "actualNote": "此首次收入等待状态暂无同状态实际截图；当前为设计提案。"
+        },
+        {
+          "id": "A-INCOME-PENDING--1920-100-day--income1",
+          "width": 1920,
+          "height": 1080,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3-income/A-INCOME-PENDING/mockup-1920-100-day.png",
+          "actualNote": "此首次收入等待状态暂无同状态实际截图；当前为设计提案。"
+        }
+      ],
+      "matrix": false,
+      "incomeExample": {
+        "current": null,
+        "total": 0,
+        "n": 0,
+        "sold": null,
+        "kind": "waiting",
+        "balance": 980,
+        "clock": "06:00",
+        "message": "等待首次结算 · 尚无收入记录"
+      }
+    },
+    {
+      "id": "A-01",
+      "name": "默认 · 正常售电收入",
+      "category": "A 主界面",
+      "kind": "main",
+      "state": "default",
+      "priority": "P0",
+      "status": "pending",
+      "notes": "R3：连续湖岸与林丘延伸至视口边缘；供电路径按功能分段并有连续箭头。初始8×8逻辑不变；画面投影与逻辑格解耦。外围景观随窗口比例裁切，设备/已购区不能裁掉。当前中文；英文版本待中文确认后制作。 收入补充：本页为明确标注的设计数据快照，未运行或修改产品存档。当前收入取最近一个已保存结算秒；累计收入只统计本场近60个已记录经营秒的售电毛收入，不是钱包余额、净利润或全存档终身累计。缺记录时不把未知值显示为零。 示例从demo 980起，以健康零级风机24电量/秒、早高峰0.050电价、售电优先推导10秒：每秒1.20、累计12.00、余额992；不是实际运行截图。",
+      "body": "",
+      "actions": [],
+      "source": "src/formal/formal_main.gd",
+      "variants": [
+        {
+          "id": "A-01--1280-100-day--income1",
+          "width": 1280,
+          "height": 720,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3-income/A-01/mockup.png",
+          "actual": "pages/A-01/actual.png",
+          "actualNote": "hotfix2 实际 UI · 8 台 demo；来自 suite-hotfix2 既有运行，非本轮重新运行 release。 此对照为旧t=0画面，并非本页已结算10秒收入快照。",
+          "actualSource": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/hotfix2/suite-hotfix2/jobs/firstrun-shot/screens/firstrun-1280x720-demo-layout.png",
+          "actualHash": "ee2dc5d02e9bde1337c4f22c8e317dc7a8d62066a5fd68dbaec2b2bb5a4257d6"
+        },
+        {
+          "id": "A-01--1280-100-night--income1",
+          "width": 1280,
+          "height": 720,
+          "scale": 100,
+          "theme": "night",
+          "file": "pages-r3-income/A-01/mockup-1280-100-night.png",
+          "actual": "pages/A-01/actual-1280-100-night.png",
+          "actualNote": "A1-shot 测试夹具；不等同于 8 台 demo，主题未在文件名证明；来自 suite-hotfix2 既有运行，非本轮重新运行 release。 此对照为旧t=0画面，并非本页已结算10秒收入快照。",
+          "actualSource": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/hotfix2/suite-hotfix2/jobs/a1-shot/screens/a1-1280x720@100-default.png",
+          "actualHash": "42d9d8c68426f1fccecaedfc7f507d1b1174d7ea40501ed8f0ac7abada06e689"
+        },
+        {
+          "id": "A-01--1280-125-day--income1",
+          "width": 1280,
+          "height": 720,
+          "scale": 125,
+          "theme": "day",
+          "file": "pages-r3-income/A-01/mockup-1280-125-day.png",
+          "actual": "pages/A-01/actual-1280-125-day.png",
+          "actualNote": "A1-shot 测试夹具；不等同于 8 台 demo，主题未在文件名证明；来自 suite-hotfix2 既有运行，非本轮重新运行 release。 此对照为旧t=0画面，并非本页已结算10秒收入快照。",
+          "actualSource": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/hotfix2/suite-hotfix2/jobs/a1-shot/screens/a1-1280x720@125-default.png",
+          "actualHash": "572183005191b20e392be9296c745814e10e0a9d5776fe5a949e9824f7295aca"
+        },
+        {
+          "id": "A-01--1280-125-night--income1",
+          "width": 1280,
+          "height": 720,
+          "scale": 125,
+          "theme": "night",
+          "file": "pages-r3-income/A-01/mockup-1280-125-night.png",
+          "actual": "pages/A-01/actual-1280-125-night.png",
+          "actualNote": "A1-shot 测试夹具；不等同于 8 台 demo，主题未在文件名证明；来自 suite-hotfix2 既有运行，非本轮重新运行 release。 此对照为旧t=0画面，并非本页已结算10秒收入快照。",
+          "actualSource": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/hotfix2/suite-hotfix2/jobs/a1-shot/screens/a1-1280x720@125-default.png",
+          "actualHash": "572183005191b20e392be9296c745814e10e0a9d5776fe5a949e9824f7295aca"
+        },
+        {
+          "id": "A-01--1280-150-day--income1",
+          "width": 1280,
+          "height": 720,
+          "scale": 150,
+          "theme": "day",
+          "file": "pages-r3-income/A-01/mockup-1280-150-day.png",
+          "actual": "pages/A-01/actual-1280-150-day.png",
+          "actualNote": "A1-shot 测试夹具；不等同于 8 台 demo，主题未在文件名证明；来自 suite-hotfix2 既有运行，非本轮重新运行 release。 此对照为旧t=0画面，并非本页已结算10秒收入快照。",
+          "actualSource": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/hotfix2/suite-hotfix2/jobs/a1-shot/screens/a1-1280x720@150-default.png",
+          "actualHash": "ab43fd0c88b470eb899388aac50d09344e64bd3c5350a63ccb216ed86adc81b5"
+        },
+        {
+          "id": "A-01--1280-150-night--income1",
+          "width": 1280,
+          "height": 720,
+          "scale": 150,
+          "theme": "night",
+          "file": "pages-r3-income/A-01/mockup-1280-150-night.png",
+          "actual": "pages/A-01/actual-1280-150-night.png",
+          "actualNote": "A1-shot 测试夹具；不等同于 8 台 demo，主题未在文件名证明；来自 suite-hotfix2 既有运行，非本轮重新运行 release。 此对照为旧t=0画面，并非本页已结算10秒收入快照。",
+          "actualSource": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/hotfix2/suite-hotfix2/jobs/a1-shot/screens/a1-1280x720@150-default.png",
+          "actualHash": "ab43fd0c88b470eb899388aac50d09344e64bd3c5350a63ccb216ed86adc81b5"
+        },
+        {
+          "id": "A-01--1920-100-day--income1",
+          "width": 1920,
+          "height": 1080,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3-income/A-01/mockup-1920-100-day.png",
+          "actual": "pages/A-01/actual-1920-100-day.png",
+          "actualNote": "hotfix2 实际 UI · 8 台 demo；来自 suite-hotfix2 既有运行，非本轮重新运行 release。 此对照为旧t=0画面，并非本页已结算10秒收入快照。",
+          "actualSource": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/hotfix2/suite-hotfix2/jobs/firstrun-shot/screens/firstrun-1920x1080-demo-layout.png",
+          "actualHash": "dbf06b139bbd8d9f7dd0bd766d33d42cde4ce69c7e98d7ffc2dc71d272123ba2"
+        },
+        {
+          "id": "A-01--1920-100-night--income1",
+          "width": 1920,
+          "height": 1080,
+          "scale": 100,
+          "theme": "night",
+          "file": "pages-r3-income/A-01/mockup-1920-100-night.png",
+          "actual": "pages/A-01/actual-1920-100-night.png",
+          "actualNote": "A1-shot 测试夹具；不等同于 8 台 demo，主题未在文件名证明；来自 suite-hotfix2 既有运行，非本轮重新运行 release。 此对照为旧t=0画面，并非本页已结算10秒收入快照。",
+          "actualSource": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/hotfix2/suite-hotfix2/jobs/a1-shot/screens/a1-1920x1080@100-default.png",
+          "actualHash": "36aa6c2b267d55aeedad8ee26fe67d2c7f6d3a3cb15a545123b1f7a94dd15ff9"
+        },
+        {
+          "id": "A-01--1920-125-day--income1",
+          "width": 1920,
+          "height": 1080,
+          "scale": 125,
+          "theme": "day",
+          "file": "pages-r3-income/A-01/mockup-1920-125-day.png",
+          "actual": "pages/A-01/actual-1920-125-day.png",
+          "actualNote": "A1-shot 测试夹具；不等同于 8 台 demo，主题未在文件名证明；来自 suite-hotfix2 既有运行，非本轮重新运行 release。 此对照为旧t=0画面，并非本页已结算10秒收入快照。",
+          "actualSource": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/hotfix2/suite-hotfix2/jobs/a1-shot/screens/a1-1920x1080@125-default.png",
+          "actualHash": "4e2e0eefae9d2e8fa369953ef089280eff0c87354c37a998424b01b5071706c9"
+        },
+        {
+          "id": "A-01--1920-125-night--income1",
+          "width": 1920,
+          "height": 1080,
+          "scale": 125,
+          "theme": "night",
+          "file": "pages-r3-income/A-01/mockup-1920-125-night.png",
+          "actual": "pages/A-01/actual-1920-125-night.png",
+          "actualNote": "A1-shot 测试夹具；不等同于 8 台 demo，主题未在文件名证明；来自 suite-hotfix2 既有运行，非本轮重新运行 release。 此对照为旧t=0画面，并非本页已结算10秒收入快照。",
+          "actualSource": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/hotfix2/suite-hotfix2/jobs/a1-shot/screens/a1-1920x1080@125-default.png",
+          "actualHash": "4e2e0eefae9d2e8fa369953ef089280eff0c87354c37a998424b01b5071706c9"
+        },
+        {
+          "id": "A-01--1920-150-day--income1",
+          "width": 1920,
+          "height": 1080,
+          "scale": 150,
+          "theme": "day",
+          "file": "pages-r3-income/A-01/mockup-1920-150-day.png",
+          "actual": "pages/A-01/actual-1920-150-day.png",
+          "actualNote": "A1-shot 测试夹具；不等同于 8 台 demo，主题未在文件名证明；来自 suite-hotfix2 既有运行，非本轮重新运行 release。 此对照为旧t=0画面，并非本页已结算10秒收入快照。",
+          "actualSource": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/hotfix2/suite-hotfix2/jobs/a1-shot/screens/a1-1920x1080@150-default.png",
+          "actualHash": "4038a6d253714e429f0789f378d644d92e77993e2f9de0fb70a731820e5326e8"
+        },
+        {
+          "id": "A-01--1920-150-night--income1",
+          "width": 1920,
+          "height": 1080,
+          "scale": 150,
+          "theme": "night",
+          "file": "pages-r3-income/A-01/mockup-1920-150-night.png",
+          "actual": "pages/A-01/actual-1920-150-night.png",
+          "actualNote": "A1-shot 测试夹具；不等同于 8 台 demo，主题未在文件名证明；来自 suite-hotfix2 既有运行，非本轮重新运行 release。 此对照为旧t=0画面，并非本页已结算10秒收入快照。",
+          "actualSource": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/hotfix2/suite-hotfix2/jobs/a1-shot/screens/a1-1920x1080@150-default.png",
+          "actualHash": "4038a6d253714e429f0789f378d644d92e77993e2f9de0fb70a731820e5326e8"
+        }
+      ],
+      "matrix": true,
+      "incomeExample": {
+        "current": 1.2,
+        "total": 12.0,
+        "n": 10,
+        "sold": 24,
+        "kind": "earning",
+        "balance": 992,
+        "clock": "06:10",
+        "message": "已记录 10 秒 · 售电 24 电量/秒"
+      }
+    },
+    {
+      "id": "A-05",
+      "name": "新档空场 · 初始金币2000",
+      "category": "A 主界面",
+      "kind": "main",
+      "state": "empty",
+      "priority": "P0",
+      "status": "pending",
+      "notes": "R3：连续湖岸与林丘延伸至视口边缘；供电路径按功能分段并有连续箭头。初始8×8逻辑不变；画面投影与逻辑格解耦。外围景观随窗口比例裁切，设备/已购区不能裁掉。当前中文；英文版本待中文确认后制作。 收入补充：本页为明确标注的设计数据快照，未运行或修改产品存档。当前收入取最近一个已保存结算秒；累计收入只统计本场近60个已记录经营秒的售电毛收入，不是钱包余额、净利润或全存档终身累计。缺记录时不把未知值显示为零。",
+      "body": "",
+      "actions": [],
+      "source": "src/formal/formal_main.gd",
+      "variants": [
+        {
+          "id": "A-05--1280-100-day--income1",
+          "width": 1280,
+          "height": 720,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3-income/A-05/mockup.png",
+          "actual": "pages/A-05/actual.png",
+          "actualNote": "hotfix2 实际 UI 新档空场；来自 suite-hotfix2 既有运行，非本轮重新运行 release。",
+          "actualSource": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/hotfix2/suite-hotfix2/jobs/firstrun-shot/screens/firstrun-1280x720-default.png",
+          "actualHash": "4429acbdcf16393d00e5b49bb8e14676b9f00c51f90605d9886d9b1aa68a9694"
+        },
+        {
+          "id": "A-05--1280-100-night--income1",
+          "width": 1280,
+          "height": 720,
+          "scale": 100,
+          "theme": "night",
+          "file": "pages-r3-income/A-05/mockup-1280-100-night.png",
+          "actual": null,
+          "actualNote": "无同状态运行截图；本页仅为设计提案，待实现后逐页复核。"
+        },
+        {
+          "id": "A-05--1280-125-day--income1",
+          "width": 1280,
+          "height": 720,
+          "scale": 125,
+          "theme": "day",
+          "file": "pages-r3-income/A-05/mockup-1280-125-day.png",
+          "actual": null,
+          "actualNote": "无同状态运行截图；本页仅为设计提案，待实现后逐页复核。"
+        },
+        {
+          "id": "A-05--1280-125-night--income1",
+          "width": 1280,
+          "height": 720,
+          "scale": 125,
+          "theme": "night",
+          "file": "pages-r3-income/A-05/mockup-1280-125-night.png",
+          "actual": null,
+          "actualNote": "无同状态运行截图；本页仅为设计提案，待实现后逐页复核。"
+        },
+        {
+          "id": "A-05--1280-150-day--income1",
+          "width": 1280,
+          "height": 720,
+          "scale": 150,
+          "theme": "day",
+          "file": "pages-r3-income/A-05/mockup-1280-150-day.png",
+          "actual": null,
+          "actualNote": "无同状态运行截图；本页仅为设计提案，待实现后逐页复核。"
+        },
+        {
+          "id": "A-05--1280-150-night--income1",
+          "width": 1280,
+          "height": 720,
+          "scale": 150,
+          "theme": "night",
+          "file": "pages-r3-income/A-05/mockup-1280-150-night.png",
+          "actual": null,
+          "actualNote": "无同状态运行截图；本页仅为设计提案，待实现后逐页复核。"
+        },
+        {
+          "id": "A-05--1920-100-day--income1",
+          "width": 1920,
+          "height": 1080,
+          "scale": 100,
+          "theme": "day",
+          "file": "pages-r3-income/A-05/mockup-1920-100-day.png",
+          "actual": "pages/A-05/actual-1920-100-day.png",
+          "actualNote": "hotfix2 实际 UI 新档空场；来自 suite-hotfix2 既有运行，非本轮重新运行 release。",
+          "actualSource": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/hotfix2/suite-hotfix2/jobs/firstrun-shot/screens/firstrun-1920x1080-default.png",
+          "actualHash": "bcad2322d4217846d5138e44ffa59bbebe3cca3c585b0aee8eaa96bf5c050c2c"
+        },
+        {
+          "id": "A-05--1920-100-night--income1",
+          "width": 1920,
+          "height": 1080,
+          "scale": 100,
+          "theme": "night",
+          "file": "pages-r3-income/A-05/mockup-1920-100-night.png",
+          "actual": null,
+          "actualNote": "无同状态运行截图；本页仅为设计提案，待实现后逐页复核。"
+        },
+        {
+          "id": "A-05--1920-125-day--income1",
+          "width": 1920,
+          "height": 1080,
+          "scale": 125,
+          "theme": "day",
+          "file": "pages-r3-income/A-05/mockup-1920-125-day.png",
+          "actual": null,
+          "actualNote": "无同状态运行截图；本页仅为设计提案，待实现后逐页复核。"
+        },
+        {
+          "id": "A-05--1920-125-night--income1",
+          "width": 1920,
+          "height": 1080,
+          "scale": 125,
+          "theme": "night",
+          "file": "pages-r3-income/A-05/mockup-1920-125-night.png",
+          "actual": null,
+          "actualNote": "无同状态运行截图；本页仅为设计提案，待实现后逐页复核。"
+        },
+        {
+          "id": "A-05--1920-150-day--income1",
+          "width": 1920,
+          "height": 1080,
+          "scale": 150,
+          "theme": "day",
+          "file": "pages-r3-income/A-05/mockup-1920-150-day.png",
+          "actual": null,
+          "actualNote": "无同状态运行截图；本页仅为设计提案，待实现后逐页复核。"
+        },
+        {
+          "id": "A-05--1920-150-night--income1",
+          "width": 1920,
+          "height": 1080,
+          "scale": 150,
+          "theme": "night",
+          "file": "pages-r3-income/A-05/mockup-1920-150-night.png",
+          "actual": null,
+          "actualNote": "无同状态运行截图；本页仅为设计提案，待实现后逐页复核。"
+        }
+      ],
+      "matrix": true,
+      "incomeExample": {
+        "current": 0,
+        "total": 0,
+        "n": 0,
+        "sold": 0,
+        "kind": "empty",
+        "balance": 2000,
+        "clock": "06:00",
+        "message": "尚未产生收入 · 建造并接通供电路径"
+      }
+    }
+  ],
+  "note": "Original authoring snapshot, includes historical variants/actual paths; none are new runtime evidence."
+}

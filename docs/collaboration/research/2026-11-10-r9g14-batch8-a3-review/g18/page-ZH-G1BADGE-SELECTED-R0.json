@@ -1,0 +1,42 @@
+{
+ "page": "ZH-G1BADGE-SELECTED-R0",
+ "design": "无设计图（todo.json design_dir=null），A3 第 1 节第 1–3 条无法对照，最高只能 PARTIAL",
+ "batch8_items": ["W1/W2 断行（§12.2 四条）", "B2 滚动区首屏整行"],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-day.png",
+   "sha256_from_list": "fbc48df36d67fd6591a9d5af6f14375a65b23601247dee89ac995a6ec18c9e1f（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图。已不在：第七批 C2-R9g14B7-G22-01（右栏“供电路径”芯片行首屏只露上沿的半行）——本图右栏详情滚动区首屏末端为“供电路径”卡标题（完整一行，y≈564），其下发电/升压/输电节点卡整块不显示，未见任何被切开的文字或芯片；滚动区底边（y≈578）与“热修…（120 · 10 秒）”按钮行之间无文字残片。现象：“供电路径”卡只露标题与卡片上半边框（左右竖边及上圆角，下边框不在首屏），属实现者已列需设计决定（D8 report §6 第 2 条），记 minor。右侧滚动条可见。超温警示框三行“超温（高于 100 热量）：继续发电，每秒额外损/失 10 秒寿命；暂停后若仍超温，仍会扣除寿命。/只有相邻散热设施能降温。”——“损/失”汉字间断行（§12 不计），“100 热量”“10 秒寿命”完整，行首无禁则标点，行1/行2 行尾无 ≥2 字空白；框下约 40 px 空白（仍在，第六/七批同，非本批）。“24 电量/秒”“150 热量”“0 秒”完整；状态行“热损坏 / 超温 / 本设备已暂停”完整；悬浮标签“风机底座 · 1×1”与“+2”徽章完整不贴边。无玩家可见 RP/内部值。",
+   "batch8_items": [
+    {"item": "B2", "verdict": "resolved", "note": "首屏末行“供电路径”标题完整，芯片行整块隐藏，不再半行；卡片只露上边框为实现者已列需设计决定（minor）"},
+    {"item": "W1/W2", "verdict": "resolved", "note": "警示框按 §12.2 四条无问题"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [
+    {"id": "C2-R9g14B8-G18-01", "severity": "minor", "desc": "右栏首屏末端“供电路径”卡只露标题与上半边框（下边框和节点卡整块隐藏），卡片看起来被截断；实现者已列需设计决定（D8 §6 第 2 条），不判为本批未修", "caused_by_batch8": "是（确认：本批 B2 整行规则的结果）"}
+   ],
+   "before_read": "未读（依据 todo.json batch7_review 描述对照）",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1BADGE-SELECTED-R0-1280x720-100-night.png",
+   "sha256_from_list": "2e831fdb4e8d0e8ab40a5069cc18a366b2bab1e48175b66ddc09430e1beb40ee（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图。与 day 同构。已不在：C2-R9g14B7-G22-01 半行芯片。右栏首屏末端“供电路径”标题完整，节点卡整块隐藏，卡片只露上半边框（minor，实现者已列需设计决定）。警示框断点与 day 相同（“损/失”§12 不计），框下约 40 px 空白仍在（既有）。风机黄色选框、“风机底座 · 1×1”“+2”完整；底栏“主题：夜晚 · 启动参数”完整。无内部值。",
+   "batch8_items": [
+    {"item": "B2", "verdict": "resolved", "note": "同 day"},
+    {"item": "W1/W2", "verdict": "resolved", "note": "同 day"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [
+    {"id": "C2-R9g14B8-G18-01", "severity": "minor", "desc": "同 day：“供电路径”卡只露标题与上半边框", "caused_by_batch8": "是（确认）"}
+   ],
+   "before_read": "未读",
+   "viewed": "Read 本图"
+  }
+ ],
+ "counts": {"PASS": 0, "FAIL": 0, "PARTIAL": 2, "not-viewed": 0}
+}

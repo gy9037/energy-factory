@@ -1,0 +1,117 @@
+{
+ "page": "12SLOT-locate",
+ "design": "无设计图（todo.json design_dir=null）；按 A3 第 1 节，无设计图不能判 PASS",
+ "batch8_items": ["W1/W2 断行", "B2b 教程浮窗首行与右栏"],
+ "before_read": "读 1 张：/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/matrix-shot/screens/1920x1080-125-night-locate.png（该行 batch7_review 为 null，且标题栏样式与其他变体不同，核对是否回退）",
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-100-day-locate.png",
+   "sha256_from_list": "f383582911cda32050d351fb5eb1c6d132f3b613772d609b344b50f5e59319d4（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图。教程浮窗约 x 78–937，右栏左缘约 x 950，不压右栏（D8 §2 B2b 所述 1280@100 改为导航栏与右栏间居中，目视一致）。滚动区首行“F04 峡谷厂区：未启用；需 T3-00（未研究），启用费 12000 金币”完整，无半行；TUT-01–08 与按钮、“跳过全部引导/关闭”完整；TUT-08 下方至底栏约 60px 空白（滚到底后内容结束，非整行规则问题）。浮窗上缘压住地图标题“F01 平原试验站”行（浮窗覆盖地图区，推断既有）。第七批无该行记录。",
+   "batch8_items": {"B2b": "resolved（首行完整，不压右栏）", "W1/W2": "resolved（T3-00、12000 金币等整串未拆，无行首禁则）"},
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-100-night-locate.png",
+   "sha256_from_list": "80cb31f912379c11168d0b85de192a92084eb8229cc64940eaeb01d2ad20ec64（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "同 1280@100 day（地图夜间配色，浮窗相同）：首行 F04 完整，不压右栏。无设计图。",
+   "batch8_items": {"B2b": "resolved", "W1/W2": "resolved"},
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-150-day-locate.png",
+   "sha256_from_list": "27c7cc6842947f86adeb2ccddc27f23af9cf85dbcc7df8244a8f6162f8a33686（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无设计图。已不在：s02 首行“F04 峡谷厂区…”上半被“教程”标题栏裁去——现滚动区首行为“F05 海岸工业区：未启用；需 T4-00（未研究），启用费 24000 金币”，整行完整（F04 整行隐藏在上方）。仍在：浮窗约 x 80–1200、y 27–692，整窗居中，盖住右栏大部分（右栏“输电/降压/8 台/电优先/研究点/扩建土地”等只露右侧残字），并盖住顶栏中部（“能源工厂”、日期、金币、研究点读数只露上沿）——实现者已列需设计决定（D8 §6-3：1280@125/150 放不下仍整窗居中）。按要求不判本批未修，记 major 既有遮挡。",
+   "batch8_items": {"B2b": "partial（首行裁切 resolved；压右栏未改，实现者已列需设计决定）", "W1/W2": "resolved"},
+   "wrap_issues": [],
+   "new_issues": ["浮窗整窗居中盖住右栏与顶栏读数（major，既有，非本批引起，实现者已列需设计决定）"],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1280x720-150-night-locate.png",
+   "sha256_from_list": "da1cb10d4b30c2e979705b01ede0918dddf1983a497a4af11bf930caa5ac63c8（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "同 1280@150 day：已不在首行半裁（首行 F05 完整）；仍在浮窗压住右栏与顶栏（实现者已列需设计决定）。无设计图。",
+   "batch8_items": {"B2b": "partial（首行 resolved；压右栏未改，需设计决定）", "W1/W2": "resolved"},
+   "wrap_issues": [],
+   "new_issues": ["浮窗盖住右栏与顶栏读数（major，既有，实现者已列需设计决定）"],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-100-day-locate.png",
+   "sha256_from_list": "c8b4e60a8b37721c471622abefa70900530e4bb1377088f98ac1b207448d0cc3（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图。浮窗约 x 532–1388，在地图区内，不压右栏（右栏 x≈1550 起）。滚动区首行“F04 峡谷厂区…启用费 12000 金币”完整；TUT-01–08、按钮、“跳过全部引导/关闭”完整；TUT-08 下方约 60px 空白。第七批无记录。",
+   "batch8_items": {"B2b": "resolved", "W1/W2": "resolved"},
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-100-night-locate.png",
+   "sha256_from_list": "ba371184cfb7c1d904a6c7460b7da67f34873e1ef7505b3783aa62a25d0266da（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图。变化：第七批首行为“F03 林间台地…”完整，现首行为“F04 峡谷厂区…”完整（滚到底时按整行对齐上沿，F03 整行隐藏），无半行。其余同 day：6 个定位按钮第 6 个换行（按钮整体换行）；不压右栏。",
+   "batch8_items": {"B2b": "resolved（保持无半行）", "W1/W2": "resolved"},
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-125-night-locate.png",
+   "sha256_from_list": "3483f36339103d1e6bfa0a6b407c225e35f5b164e2245a4f8b158450e2af9b2a（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图。浮窗约 x 478–1441，不压右栏（右栏 x≈1520 起）。首行“F03 林间台地：未启用；需 T3-00（未研究），启用费 6000 金币”完整，TUT 行与按钮完整。观察：本变体浮窗标题为纯文字“教程”，没有其他变体的“— 教程”折叠条样式；对照 before（第七批同位置图）目视完全相同，既有，非本批引起，第七批无记录。",
+   "batch8_items": {"B2b": "resolved（无半行，不压右栏，与第七批目视一致）", "W1/W2": "resolved"},
+   "wrap_issues": [],
+   "new_issues": ["1920@125 浮窗标题无“— 教程”折叠条样式，与其他缩放不一致（minor，既有：before 相同；是否属不同状态未确认）"],
+   "before_read": "是：1920x1080-125-night-locate.png（第七批）",
+   "viewed": "yes"
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-150-day-locate.png",
+   "sha256_from_list": "bc220e84aa6d83769738005462ef5177a785c847e4cc7ba6b33cf0f543029d5a（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "无设计图。已不在：C2-R9g14B7-g03-006 / s02 首行“F02 河湾工厂…”上半被标题栏裁——现首行“F03 林间台地：未启用；需 T3-00（未研究），启用费 6000 金币”整行完整（F02 整行隐藏）。已不在：C2-R9g14B7-g03-007 浮窗压右栏——浮窗现约 x 230–1355，右栏 x≈1490 起，右栏“当前收入/累计收入/等待首次结算/供电路径/经营概况”等首字完整。TUT 行、按钮完整；TUT-08 下方约 70px 空白。",
+   "batch8_items": {"B2b": "resolved（首行完整、不压右栏）", "W1/W2": "resolved"},
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/matrix-shot/screens/1920x1080-150-night-locate.png",
+   "sha256_from_list": "2db60f3d26c2f8a4403032e752ef53aca3b19641950f3b2e8b29375fdafe2036（取自 todo.json，未由本人重算）",
+   "result": "PARTIAL",
+   "diff": "同 1920@150 day（夜间配色）：已不在 g03-006（首行 F03 完整）与 g03-007（不压右栏）。无设计图。",
+   "batch8_items": {"B2b": "resolved", "W1/W2": "resolved"},
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  }
+ ],
+ "counts": {"PASS": 0, "FAIL": 2, "PARTIAL": 7, "not-viewed": 0}
+}

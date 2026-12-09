@@ -1,0 +1,606 @@
+{
+ "status": "review",
+ "candidateStatus": "review-candidate (not self-approved; 32 geometry FAIL not claimed resolved)",
+ "version": "R9d8-b12-20261110-v1",
+ "session": "d67c5b15-7c98-4b45-9e1a-1366eaf269a1 (launch.json session_requested; not independently verified in-session)",
+ "model": "claude-opus-5-5",
+ "finishedAt": "2026-11-10T13:44:27+08:00",
+ "items": {
+  "1_exp04_revert_s13": {
+   "result": "done (review-candidate)",
+   "pages": [
+    "pages/EXP-04-1280-100-day/mockup.png",
+    "pages/EXP-04-1280-125-day/mockup.png",
+    "pages/EXP-04-1280-150-day/mockup.png",
+    "pages/EXP-04-1920-100-day/mockup.png",
+    "pages/EXP-04-1920-125-day/mockup.png",
+    "pages/EXP-04-1920-150-day/mockup.png"
+   ],
+   "diffVsB11": "exp04-b11-b12-diff.json",
+   "summary": "EXP-m status body+2 600; EXP-k reason #ff8a7a with coin icon; EXP-g2 statusBarOverlap measured (1280@150 = 8px); b2/d2/j unchanged (already per §13); rects/gating/glyph tallies identical to B11; V11 R04/R05 corrected, R06 to PM, R07/R08 documented"
+  },
+  "2_proposals": {
+   "result": "done (review-candidate; user/PM decision needed)",
+   "files": [
+    "proposals/a/proposal.json",
+    "proposals/b/proposal.json",
+    "proposals/c/proposal.json",
+    "proposals/d/proposal.json",
+    "proposals/e/proposal.json"
+   ],
+   "recommendations": {
+    "a": "A1",
+    "b": "B1",
+    "c": "C1",
+    "d": "D2",
+    "e": "E2"
+   }
+  },
+  "3_user_decision_list": {
+   "result": "done",
+   "where": "report.md 末节“需用户决定”（5 条）"
+  }
+ },
+ "renders": {
+  "browserRuns": 7,
+  "crashes": 0,
+  "partiallyInvalidRunsRedone": 2,
+  "notStarted": 1,
+  "details": [
+   "selftest attempt0: shell timeout missing, exit 127, node not started",
+   "selftest1 20/20 PASS",
+   "run1-final 9/9 gatingPass, 3 controls byte-identical to B11",
+   "proposals all: a/b/c ok; d/e measurement invalid (font not yet requested) -> redone",
+   "proposals c: whole-row clipping fix, 8 PNG",
+   "proposals e: width search invalid (same font issue), 2 PNG deleted",
+   "proposals de: 120 measurements + 3 PNG",
+   "proposals e: widths 900/889, 2 PNG"
+  ],
+  "retryLimitExceeded": false
+ },
+ "allNewPngsViewed": true,
+ "viewedPngs": [
+  "pages/A-INCOME-PENDING-1280-100-night-guide-off/mockup.png",
+  "pages/A-INCOME-PENDING-1280-100-night-guide-on/mockup.png",
+  "pages/A-01-ROUTE-1280-125-day/mockup.png",
+  "pages/EXP-04-1280-100-day/mockup.png",
+  "pages/EXP-04-1280-125-day/mockup.png",
+  "pages/EXP-04-1280-150-day/mockup.png",
+  "pages/EXP-04-1920-100-day/mockup.png",
+  "pages/EXP-04-1920-125-day/mockup.png",
+  "pages/EXP-04-1920-150-day/mockup.png",
+  "proposals/a/a1-keep64-LAY-01-1280-150-day-U3.png",
+  "proposals/a/a2-list92-LAY-01-1280-150-day-U3.png",
+  "proposals/a/a3-list120-LAY-01-1280-150-day-U3.png",
+  "proposals/b/b-E1-schematic.png",
+  "proposals/b/b-E2-schematic.png",
+  "proposals/c/c0-A-01-1280-125-day-tutorial.png",
+  "proposals/c/c0-A-01-1280-150-day-tutorial.png",
+  "proposals/c/c1-A-01-1280-125-day-tutorial.png",
+  "proposals/c/c1-A-01-1280-150-day-tutorial.png",
+  "proposals/c/c2-A-01-1280-125-day-tutorial.png",
+  "proposals/c/c2-A-01-1280-150-day-tutorial.png",
+  "proposals/c/c3-A-01-1280-125-day-tutorial.png",
+  "proposals/c/c3-A-01-1280-150-day-tutorial.png",
+  "proposals/d/d-H02-1041-20.png",
+  "proposals/d/d-H02-920-18.png",
+  "proposals/e/e-E-H04-widow-W900.png",
+  "proposals/e/e-E-H05-widow-W889.png",
+  "proposals/e/e-H04-H05-920-18.png"
+ ],
+ "viewedCount": 27,
+ "fontProof": "EXP/control pages: only Regular/Medium, mismatch 0; proposals: only Regular/Medium; d/e 5 PNGs have 1 counted mismatch each from the off-screen preload node (CDP attributes the child span 600 glyph to the 400 parent) - not visible text",
+ "b11Unchanged": true,
+ "b11HashCheck": "b11-source-hashes.txt vs b11-source-hashes-end.txt: identical (175 files)",
+ "writesOutsideO": "none",
+ "tmpUsed": false,
+ "git": "none (no commit / PR)",
+ "notDone": [
+  "Godot measurement of every proposal (Chromium only; product probes needed for D2 H02 alt and E2)",
+  "scene.js / render.mjs header comments still say b11 (left unchanged after the final run to keep input hashes; version is in render.mjs VERSION and inputs.json)",
+  "EXP-04 dual-condition state, night variants, 1920 global type scale, 32 geometry FAIL, D8 §6-6 legacy items: out of scope",
+  "PM confirmations: R06 title pack id; §13.5 colour wording (#efb5a6 -> #ff8a7a)"
+ ],
+ "artifacts": [
+  {
+   "path": "CHANGES.md",
+   "sha256": "0783ba1d2c5c39599c7526e8535d46c5b020018333280c70ed3a5117dc409466"
+  },
+  {
+   "path": "acceptance.json",
+   "sha256": "4e05b32712535eed40a39b290f9730eeaf41911907cded1d8c8d6dcef7e8d0e0"
+  },
+  {
+   "path": "b11-copy-baseline/build_done.py",
+   "sha256": "d38114690219a19674778c42f960ac5dc548eceafed80ca05441777b8c5714f3"
+  },
+  {
+   "path": "b11-copy-baseline/build_manifest.py",
+   "sha256": "f99f4e0f1e19251a753220366e7c4fefe98825b3a4c530b472134826eb3f6038"
+  },
+  {
+   "path": "b11-copy-baseline/compare_b10.py",
+   "sha256": "2a403d23a89d43dfb5fcdad6fa104903dd0cfab48302379d7b1ba44d856df25a"
+  },
+  {
+   "path": "b11-copy-baseline/inputs.json",
+   "sha256": "8061a3efb0205b9ad60258190b86349cac8bd67d649502ea5ce60c3c585eee4d"
+  },
+  {
+   "path": "b11-copy-baseline/prepare.py",
+   "sha256": "0bfe4f88507f6e48202319ff5d2ddff86259cad26831710b4060562336d2675d"
+  },
+  {
+   "path": "b11-copy-baseline/pslog.sh",
+   "sha256": "bbb9b749b75c140e58e64a9f8a5eed2126667ed2fcd46c957ed362f5c8f06092"
+  },
+  {
+   "path": "b11-copy-baseline/render.mjs",
+   "sha256": "bf23c67e7c5489e1a3c14e3d2d2f7637d354e7765d94aed50b887cb55047bdae"
+  },
+  {
+   "path": "b11-copy-baseline/scene.css",
+   "sha256": "86525965208eb2999f1ad6dce2cdac727bb175b326567bcd6a666185ea5f334a"
+  },
+  {
+   "path": "b11-copy-baseline/scene.html",
+   "sha256": "581f6a91198f332f2dbe83f0d2acae01f76da3d8f9b9ab66d9d0a20026ef6177"
+  },
+  {
+   "path": "b11-copy-baseline/scene.js",
+   "sha256": "d4de3cc9c9c8ce7cd79ebd06190166c0a7fe064ceb722fc5212f55801c255355"
+  },
+  {
+   "path": "b11-copy-baseline/selftest.html",
+   "sha256": "5aab2c22d7470fef7cc15bac90bf791e3f61b15620274b5f513b0c144ff3488a"
+  },
+  {
+   "path": "b11-copy-baseline/sheet.mjs",
+   "sha256": "0d8c156778c0e368fb0e873f0c0afab10f36db3b73c445e43b91adb20a807038"
+  },
+  {
+   "path": "b11-source-hashes-end.txt",
+   "sha256": "dba50f72638b51a683189441c8f1f7d28b8cc0e774c5bf8c134abcd3f6dcde92"
+  },
+  {
+   "path": "b11-source-hashes.txt",
+   "sha256": "dba50f72638b51a683189441c8f1f7d28b8cc0e774c5bf8c134abcd3f6dcde92"
+  },
+  {
+   "path": "build_done.py",
+   "sha256": "652af8ff6dd7cea9edf417f44a6aa2bc1318d0d3465868dcbd2aae082651063e"
+  },
+  {
+   "path": "build_manifest.py",
+   "sha256": "e12a096f9b70b62d82cd33eb8a8863e944144da47cc8455dafdb29242d322b5a"
+  },
+  {
+   "path": "build_proposals.py",
+   "sha256": "c3cc1c2bbf6888f47533d0cdf3ebc9bda23161c49afa8f3ac63b28b60792b0f3"
+  },
+  {
+   "path": "compare_b10.py",
+   "sha256": "2a403d23a89d43dfb5fcdad6fa104903dd0cfab48302379d7b1ba44d856df25a"
+  },
+  {
+   "path": "compare_b11_exp.py",
+   "sha256": "8e5c12fc764b2d72b3c78328f3286b3b9c6ef6439e1aa250146be3bd2beafe7a"
+  },
+  {
+   "path": "exp04-b11-b12-diff.json",
+   "sha256": "a12e9cd73035b1f71e9919d59f0b9cca173b90c65d0a691e76226758f7673b34"
+  },
+  {
+   "path": "fonts/LICENSE.txt",
+   "sha256": "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2"
+  },
+  {
+   "path": "fonts/SourceHanSansCN-Medium.otf",
+   "sha256": "a94e558a2fe972bee4f46bce0843abff37063fd68c33f1e7d9058f6f09432b01"
+  },
+  {
+   "path": "fonts/SourceHanSansCN-Regular.otf",
+   "sha256": "e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4"
+  },
+  {
+   "path": "inputs.json",
+   "sha256": "8aa6999e2ce941973b7fce356fdc5621ef446453cde1c8037af739018240e017"
+  },
+  {
+   "path": "pages/A-01-ROUTE-1280-125-day/measurements.json",
+   "sha256": "3cab42e41fd19778c5fba7264eca888a83d9cd6d51acb3b783bd686dc18554cd"
+  },
+  {
+   "path": "pages/A-01-ROUTE-1280-125-day/mockup.png",
+   "sha256": "aa9063fdb36f725a2eb6ffff67203cf2aab06e2ab74b601f5fbabff05cd629a7"
+  },
+  {
+   "path": "pages/A-INCOME-PENDING-1280-100-night-guide-off/measurements.json",
+   "sha256": "d6af5c4ed89edcf816c24a443afdf3bef4ef2b61d113f7e7e5d15e831e8511a4"
+  },
+  {
+   "path": "pages/A-INCOME-PENDING-1280-100-night-guide-off/mockup.png",
+   "sha256": "f4f11e144ebd4353db44bd11682dd92cb70410c7de8be8bac838478da6652b65"
+  },
+  {
+   "path": "pages/A-INCOME-PENDING-1280-100-night-guide-on/measurements.json",
+   "sha256": "07e451f2542a3a4eb338c7932a1b489ed03dac7991307fe4ca8a48ad10dcf7e2"
+  },
+  {
+   "path": "pages/A-INCOME-PENDING-1280-100-night-guide-on/mockup.png",
+   "sha256": "8de68791aab116368ebdd4b7a1d4e6649d348791810443d647385c69e5144396"
+  },
+  {
+   "path": "pages/EXP-04-1280-100-day/measurements.json",
+   "sha256": "199b02e7512aad1ba77aaba4d8862ff57bf46f6373060184a5fea9f1994a6e11"
+  },
+  {
+   "path": "pages/EXP-04-1280-100-day/mockup.png",
+   "sha256": "54a574f5119964ba7108139071fe1ddecc66cf743754fe2c41c0934d456d6471"
+  },
+  {
+   "path": "pages/EXP-04-1280-125-day/measurements.json",
+   "sha256": "1546d33450c4aac9b16b0be7b7720845bc21227270456d77490c6aad5b60b236"
+  },
+  {
+   "path": "pages/EXP-04-1280-125-day/mockup.png",
+   "sha256": "c62aead0a70fd68d37b1fa6e7707dfa8ae17dc3063f83ceb5d945c1fd8f6e87f"
+  },
+  {
+   "path": "pages/EXP-04-1280-150-day/measurements.json",
+   "sha256": "c1d5f4188d94b05a972ed700794dc9706bce46fa9973ec7624ffc0e72d017202"
+  },
+  {
+   "path": "pages/EXP-04-1280-150-day/mockup.png",
+   "sha256": "67f1e893d1106b88abe24c2751be198d89ff7585129611c8726e3f038142c07d"
+  },
+  {
+   "path": "pages/EXP-04-1920-100-day/measurements.json",
+   "sha256": "48a9cfe285b26fa0e11e0ec0803ab62a5154a1a4c322b4373f285a210c073b38"
+  },
+  {
+   "path": "pages/EXP-04-1920-100-day/mockup.png",
+   "sha256": "962cc07067678cd6526b99bccd6e687c9d43c3164b964b53d05d13302ed20dac"
+  },
+  {
+   "path": "pages/EXP-04-1920-125-day/measurements.json",
+   "sha256": "5d36fe68b678cf342501a1c314c102f076af29414c59bc64f30c96c184ea4b43"
+  },
+  {
+   "path": "pages/EXP-04-1920-125-day/mockup.png",
+   "sha256": "eaa05a86f138740832126023ab3d99f02ead86fb6522632a8fbf859f855b48c6"
+  },
+  {
+   "path": "pages/EXP-04-1920-150-day/measurements.json",
+   "sha256": "848b6638dba19ab12fd2aa65991a302548cb0ea493ba3f340f344b82da98216d"
+  },
+  {
+   "path": "pages/EXP-04-1920-150-day/mockup.png",
+   "sha256": "b734a4ce438f5489861532cd3d134fa1e0bcd75b790941c1751b83e434d4702c"
+  },
+  {
+   "path": "prepare.py",
+   "sha256": "9fb065c4d5000b7ef2ea30d3b4739cff183a784e9bf7b3e593e28dd5debe1f96"
+  },
+  {
+   "path": "proposals/a/a1-keep64-LAY-01-1280-150-day-U3.png",
+   "sha256": "bedd3471ee4817658f53fc9fbe022de20d7902b17c365068a72e94db40fcb0bd"
+  },
+  {
+   "path": "proposals/a/a2-list92-LAY-01-1280-150-day-U3.png",
+   "sha256": "58d0980510754c88384ef88c27b9a5295a4e1926cf3615375c1dec89d53d4aca"
+  },
+  {
+   "path": "proposals/a/a3-list120-LAY-01-1280-150-day-U3.png",
+   "sha256": "e5cac08a70cde5fd8097fbf881d4a525a05723351973beb9f25e2e62fa81ef4f"
+  },
+  {
+   "path": "proposals/a/proposal.json",
+   "sha256": "12006814d4fe7cbd3dd4b3775e5e31b8c5cc3d84d43dd6b883f2944ad043323e"
+  },
+  {
+   "path": "proposals/b/_E1.html",
+   "sha256": "ad18f29c17e60d9a47024216603eeb5aa657a6fc95f2b04af95f8ce55189ee76"
+  },
+  {
+   "path": "proposals/b/_E2.html",
+   "sha256": "5d46b8d9fe504838fd97141c9542d10a6ed206a0d915ded5e599220f69dd616e"
+  },
+  {
+   "path": "proposals/b/b-E1-schematic.png",
+   "sha256": "dcbee21d5e222ad64bd3105e8f7eac455571bcd401db74a730d14dfd43ba6724"
+  },
+  {
+   "path": "proposals/b/b-E2-schematic.png",
+   "sha256": "4120986f14ceff02928799fa361af6afd795b132ed6f5c48df0edd27faa0e86a"
+  },
+  {
+   "path": "proposals/b/proposal.json",
+   "sha256": "9e808d33f42afbf405d6eae164dbf73a8d1ed94cd9928ab97e735bfed52ff203"
+  },
+  {
+   "path": "proposals/c/c0-A-01-1280-125-day-tutorial.png",
+   "sha256": "637425bec85d183149b4a3f6a4496443cf654b6bac2f80cd544314d315d3910c"
+  },
+  {
+   "path": "proposals/c/c0-A-01-1280-150-day-tutorial.png",
+   "sha256": "6f9ad71e2d0322f1606d2ec5aeb58ee0e34c241e889dc9f08595ce4221e6a738"
+  },
+  {
+   "path": "proposals/c/c1-A-01-1280-125-day-tutorial.png",
+   "sha256": "6a9e044d3d56c1f03941a65401cf67df0ba32e8cde7e05050c6d3f7bae72d507"
+  },
+  {
+   "path": "proposals/c/c1-A-01-1280-150-day-tutorial.png",
+   "sha256": "6f09483441902fd1727b4558212c724e09d21968e3d8fe00127fed7d941db9ac"
+  },
+  {
+   "path": "proposals/c/c2-A-01-1280-125-day-tutorial.png",
+   "sha256": "f6b2612b960ed6e6f07b2658212dbf129b22a4feb42fd68930541e9d6f2eaf52"
+  },
+  {
+   "path": "proposals/c/c2-A-01-1280-150-day-tutorial.png",
+   "sha256": "47333fb6d3f2b300bdef9e06f03297576ec8c81ecb219380ac4a0e3798f5f67f"
+  },
+  {
+   "path": "proposals/c/c3-A-01-1280-125-day-tutorial.png",
+   "sha256": "5dc63c589a48b984f0187e976b94d130b49cb17f0e57702575d493e6a03efbde"
+  },
+  {
+   "path": "proposals/c/c3-A-01-1280-150-day-tutorial.png",
+   "sha256": "97d0bccd782bd339d67dfc34b5b2e6f8821337f5ea1b4b0716922521755f1231"
+  },
+  {
+   "path": "proposals/c/proposal.json",
+   "sha256": "6399a8ed0e9d94bc768714fc46aba427762377849412b1f80b8ac475c5acf42d"
+  },
+  {
+   "path": "proposals/d/_measure.html",
+   "sha256": "969c3d17a3821ac45bb042f7a77b37ad35ccfbee2726c65bddad6d962ae5e823"
+  },
+  {
+   "path": "proposals/d/copy-cases.json",
+   "sha256": "f023788abf1bfe1229f577f3f7d28427851ddcab438dcf1108918ea2e615e021"
+  },
+  {
+   "path": "proposals/d/d-H02-1041-20.png",
+   "sha256": "d4778b3a4192faef5939eebe463c89432108eafc16e65e1f92febb8eb89b6c2e"
+  },
+  {
+   "path": "proposals/d/d-H02-920-18.png",
+   "sha256": "51591d61cd13d25fdf6b129edd73d9f4bee0cddf36b20f00d1496450bc992ce4"
+  },
+  {
+   "path": "proposals/d/proposal.json",
+   "sha256": "63e03db8f1e88bf228df3258a3b903db61a609e3a9740bbea84e4b57b8235174"
+  },
+  {
+   "path": "proposals/e/e-E-H04-widow-W900.png",
+   "sha256": "ddfebc2a98f1f37d74e230506225e2fd115be26dac026801e63443add9de9e04"
+  },
+  {
+   "path": "proposals/e/e-E-H05-widow-W889.png",
+   "sha256": "7f7001f4c109f38c7a53e06bc378fb70979897306a6be7ec45e046dacb1cae58"
+  },
+  {
+   "path": "proposals/e/e-H04-H05-920-18.png",
+   "sha256": "69edfc7162de78df55c99f28cbd2a2ea74b5a429ac4740336d7cbb390c036e2d"
+  },
+  {
+   "path": "proposals/e/proposal.json",
+   "sha256": "3d28ffd2dc09aee41ef39f26ca6656ef9893cdf6b7bd0c9afd06b91736d35540"
+  },
+  {
+   "path": "proposals/proposals-run-all.json",
+   "sha256": "57308eca90bf4aca8b34954070834338934630a039d86d4bd82e981a64725a9f"
+  },
+  {
+   "path": "proposals/proposals-run-c.json",
+   "sha256": "5af7c67a788d321cfd20a98a8871e34dd45973dfc77cb803ec7d8cf5ae01d47a"
+  },
+  {
+   "path": "proposals/proposals-run-de.json",
+   "sha256": "27c23a33daab7e478472cb45ee95fafe5b295158592329550edc2ed26ef5babc"
+  },
+  {
+   "path": "proposals/proposals-run-e.json",
+   "sha256": "81d4ec1928c58112b9d2542fd4f6e8eecb338abbe26cecf5927160b7db321534"
+  },
+  {
+   "path": "proposals/render-proposals.mjs",
+   "sha256": "278eca62648464e260ee86dc52d44a7859a69cf1046fcb8d72fd49e0949cd50f"
+  },
+  {
+   "path": "ps-log.txt",
+   "sha256": "bc0614907e65f2002ee2da5599c9a62703160980b9d6f156c09ca33ed84865c2"
+  },
+  {
+   "path": "pslog.sh",
+   "sha256": "bbb9b749b75c140e58e64a9f8a5eed2126667ed2fcd46c957ed362f5c8f06092"
+  },
+  {
+   "path": "render-manifest-pending3+exp6.json",
+   "sha256": "32f0c2d6f43341653eec638b2eaccb530fe1e2c760f66ee746c3160125e5e57b"
+  },
+  {
+   "path": "render-manifest.json",
+   "sha256": "a0b20f3cde0b29b92b79676ad1db39df5ceb5d5d7be1a058d3a120d9e0393832"
+  },
+  {
+   "path": "render.mjs",
+   "sha256": "7e49028adca8209dab2f0a3e9a153511fe57eb2a2d54398441bda11d7776fb9f"
+  },
+  {
+   "path": "report.md",
+   "sha256": "79d72ec9f8527407a1415660476c777e715a2216f841052f9df4f2a208721356"
+  },
+  {
+   "path": "runs/run1-final/pages/A-01-ROUTE-1280-125-day/measurements.json",
+   "sha256": "3cab42e41fd19778c5fba7264eca888a83d9cd6d51acb3b783bd686dc18554cd"
+  },
+  {
+   "path": "runs/run1-final/pages/A-01-ROUTE-1280-125-day/mockup.png",
+   "sha256": "aa9063fdb36f725a2eb6ffff67203cf2aab06e2ab74b601f5fbabff05cd629a7"
+  },
+  {
+   "path": "runs/run1-final/pages/A-INCOME-PENDING-1280-100-night-guide-off/measurements.json",
+   "sha256": "d6af5c4ed89edcf816c24a443afdf3bef4ef2b61d113f7e7e5d15e831e8511a4"
+  },
+  {
+   "path": "runs/run1-final/pages/A-INCOME-PENDING-1280-100-night-guide-off/mockup.png",
+   "sha256": "f4f11e144ebd4353db44bd11682dd92cb70410c7de8be8bac838478da6652b65"
+  },
+  {
+   "path": "runs/run1-final/pages/A-INCOME-PENDING-1280-100-night-guide-on/measurements.json",
+   "sha256": "07e451f2542a3a4eb338c7932a1b489ed03dac7991307fe4ca8a48ad10dcf7e2"
+  },
+  {
+   "path": "runs/run1-final/pages/A-INCOME-PENDING-1280-100-night-guide-on/mockup.png",
+   "sha256": "8de68791aab116368ebdd4b7a1d4e6649d348791810443d647385c69e5144396"
+  },
+  {
+   "path": "runs/run1-final/pages/EXP-04-1280-100-day/measurements.json",
+   "sha256": "199b02e7512aad1ba77aaba4d8862ff57bf46f6373060184a5fea9f1994a6e11"
+  },
+  {
+   "path": "runs/run1-final/pages/EXP-04-1280-100-day/mockup.png",
+   "sha256": "54a574f5119964ba7108139071fe1ddecc66cf743754fe2c41c0934d456d6471"
+  },
+  {
+   "path": "runs/run1-final/pages/EXP-04-1280-125-day/measurements.json",
+   "sha256": "1546d33450c4aac9b16b0be7b7720845bc21227270456d77490c6aad5b60b236"
+  },
+  {
+   "path": "runs/run1-final/pages/EXP-04-1280-125-day/mockup.png",
+   "sha256": "c62aead0a70fd68d37b1fa6e7707dfa8ae17dc3063f83ceb5d945c1fd8f6e87f"
+  },
+  {
+   "path": "runs/run1-final/pages/EXP-04-1280-150-day/measurements.json",
+   "sha256": "c1d5f4188d94b05a972ed700794dc9706bce46fa9973ec7624ffc0e72d017202"
+  },
+  {
+   "path": "runs/run1-final/pages/EXP-04-1280-150-day/mockup.png",
+   "sha256": "67f1e893d1106b88abe24c2751be198d89ff7585129611c8726e3f038142c07d"
+  },
+  {
+   "path": "runs/run1-final/pages/EXP-04-1920-100-day/measurements.json",
+   "sha256": "48a9cfe285b26fa0e11e0ec0803ab62a5154a1a4c322b4373f285a210c073b38"
+  },
+  {
+   "path": "runs/run1-final/pages/EXP-04-1920-100-day/mockup.png",
+   "sha256": "962cc07067678cd6526b99bccd6e687c9d43c3164b964b53d05d13302ed20dac"
+  },
+  {
+   "path": "runs/run1-final/pages/EXP-04-1920-125-day/measurements.json",
+   "sha256": "5d36fe68b678cf342501a1c314c102f076af29414c59bc64f30c96c184ea4b43"
+  },
+  {
+   "path": "runs/run1-final/pages/EXP-04-1920-125-day/mockup.png",
+   "sha256": "eaa05a86f138740832126023ab3d99f02ead86fb6522632a8fbf859f855b48c6"
+  },
+  {
+   "path": "runs/run1-final/pages/EXP-04-1920-150-day/measurements.json",
+   "sha256": "848b6638dba19ab12fd2aa65991a302548cb0ea493ba3f340f344b82da98216d"
+  },
+  {
+   "path": "runs/run1-final/pages/EXP-04-1920-150-day/mockup.png",
+   "sha256": "b734a4ce438f5489861532cd3d134fa1e0bcd75b790941c1751b83e434d4702c"
+  },
+  {
+   "path": "runs/run1-final.json",
+   "sha256": "32f0c2d6f43341653eec638b2eaccb530fe1e2c760f66ee746c3160125e5e57b"
+  },
+  {
+   "path": "runs-compare_b11.stdout.txt",
+   "sha256": "fd680490e6df5ba8ebed980212ffc776ab1a38deebf50a20aa40624a9af33048"
+  },
+  {
+   "path": "runs-prepare.stdout.txt",
+   "sha256": "1ede0ba312591936a5e31ce62c5662d40a66e388eba435c8f5334db44d51fca7"
+  },
+  {
+   "path": "runs-proposals1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "runs-proposals1.stdout.txt",
+   "sha256": "ea93163388f78ce64d3da5afcdd02712d1986edc3d7ad90027580fc609f59b7a"
+  },
+  {
+   "path": "runs-proposals2-c.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "runs-proposals2-c.stdout.txt",
+   "sha256": "8e0d0a367e5c5469e6c4b71a99040d8c113ffe7ddf7674d56cc42c02b7fc7f13"
+  },
+  {
+   "path": "runs-proposals3-e.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "runs-proposals3-e.stdout.txt",
+   "sha256": "f8befc934220c693d457c5f7c4995c331d3ab903bb7fe21ce2afe49ab8277e22"
+  },
+  {
+   "path": "runs-proposals4-de.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "runs-proposals4-de.stdout.txt",
+   "sha256": "283d042a6b8e77a6ecd6b0b5643439dc82218d63414241d57a170a5047057b0c"
+  },
+  {
+   "path": "runs-proposals5-e.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "runs-proposals5-e.stdout.txt",
+   "sha256": "c2e1278944837886b31883a3816a5c76f55444341944232015d8ba2a00e5d95e"
+  },
+  {
+   "path": "runs-run1-final.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "runs-run1-final.stdout.txt",
+   "sha256": "a9081f5b3fc4700163cc05622d83cf7fdb6801233eb620f9fdd189d8767b8017"
+  },
+  {
+   "path": "runs-selftest0-notimeoutcmd.stderr.txt",
+   "sha256": "4f46be0ce0c980b42772454f9ee0bdd9e22fdd3b045a4a33619792475d57fff6"
+  },
+  {
+   "path": "runs-selftest1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "runs-selftest1.stdout.txt",
+   "sha256": "ef44571daab5e0be1994d9dbe689082c196700ded703d2db1d985857972d5a20"
+  },
+  {
+   "path": "scene.css",
+   "sha256": "86525965208eb2999f1ad6dce2cdac727bb175b326567bcd6a666185ea5f334a"
+  },
+  {
+   "path": "scene.html",
+   "sha256": "7daac66c73b8288711bf5189710919c897c357179e6808b800ae794fe8437407"
+  },
+  {
+   "path": "scene.js",
+   "sha256": "cccdffac24b95143b785c0110936be33ffec73d78971d1054318c7474189781d"
+  },
+  {
+   "path": "selftest-negative-controls.json",
+   "sha256": "c57fe264d2c1c156cdcadb8a010bbf14a756ade8b1521febe94b0ae690277f65"
+  },
+  {
+   "path": "selftest-rule-sensitivity.json",
+   "sha256": "3cb1c6de29334013970857feb36ff84cd2e0f764bd8ec57274614f1a2d2ca159"
+  },
+  {
+   "path": "selftest.html",
+   "sha256": "5aab2c22d7470fef7cc15bac90bf791e3f61b15620274b5f513b0c144ff3488a"
+  }
+ ]
+}

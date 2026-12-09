@@ -1,0 +1,81 @@
+{
+  "group": "g14",
+  "pages": ["LAY-07"],
+  "images": 12,
+  "note": "结论均为本人目视 Read 被验图所得（已验证=目视），sha256 取自 todo.json 未重算；本会话未读设计图，页面级差异沿用 prev_review；本会话读 before 1 张（1280@150 day）。本组结果由统筹与其他组合并核定。",
+  "items": [
+    {
+      "id": "A1",
+      "verdict": "resolved",
+      "paths": ["LAY-07 全部 12 张（见 page-LAY-07.json）"],
+      "reason": "12 张差额列表内均不再出现“差额表（当前预览，实际经营继续；未应用）”标题句；1280@150 day/night 首屏 2 整行“采购支出 0 金币 · 出售回收 5”“金币”，无半行（首条金额本组可见）；1280@100/125 为 2 整行，不少于 before；1920 三档为 5–6 行，多于 before，无半行。附带：1280@150 两张第 2 行仅剩“金币”，与上行“5”数字与单位拆行（见 C2-R9g14B10-01），不改变 A1 本身判定但需记录。"
+    },
+    {
+      "id": "B1",
+      "verdict": "partial",
+      "paths": [
+        "…/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/LAY-07-1280x720-150-day.png",
+        "…/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-night/screens/LAY-07-1280x720-150-night.png",
+        "…/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/LAY-07-1920x1080-125-day.png",
+        "…/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-night/screens/LAY-07-1920x1080-125-night.png"
+      ],
+      "reason": "本组重点右栏供电路径卡 12 张均 2 排完整、箭头所属排可见，无只露上边框（该部分无问题）。但建造列表（任务表注明末卡‘若顺带改善照实写’）未顺带改善：1280@150 day/night 第 3 卡“太阳能电站”只露上边框+图标上半+标题上半（已读 before 对照，before 相同）；1920@125 day/night 燃气发电厂卡下方疑似露出下一卡上边框细线（推断，低置信，未读 before）。故本组 B1 记 partial（右栏 resolved / 无问题；建造列表 not-resolved，非回退）。"
+    },
+    {
+      "id": "C1",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "LAY-07 无教程浮窗。"
+    },
+    {
+      "id": "D2",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "LAY-07 不含 H02 帮助正文。"
+    },
+    {
+      "id": "整行规则",
+      "verdict": "resolved",
+      "paths": ["LAY-07 全部 12 张"],
+      "reason": "差额列表、右栏差额预览（末行“撤销新增”整行）、右栏说明首屏均无只露上/下半的文字行，未见回退。例外为建造列表 1280@150 第 3 卡标题行只露上半，before 相同，属既有（已在 B1 记录），不视为回退。"
+    }
+  ],
+  "prev_known": [
+    {"variant": "全部 12 张", "issue": "页面级差异 ①–④/⑤（背景为布局草稿页、文案、主按钮“覆盖草稿并载入”≠“载入到草稿”、弹窗尺寸/遮罩/位置、分隔线与 Esc 字号）", "verdict": "not-resolved", "note": "本会话未读设计图，沿用 prev_review 结论；目视弹窗文案/按钮与 prev_review 描述一致。"},
+    {"variant": "1280@125 day/night", "issue": "模态压住背景建造列表右缘与右栏左缘（背景遮罩）", "verdict": "not-resolved"},
+    {"variant": "1280@150 day/night", "issue": "背景差额表首屏只显示 1 整行 + 约 1 行空白（已列需设计决定：差额表区域高度）", "verdict": "resolved", "note": "标题句移除后首屏 2 整行，无空白行；但出现“5 / 金币”拆行（新差异 C2-R9g14B10-01）。"},
+    {"variant": "1280@150 day/night", "issue": "背景建造列表风力发电机副行下半被模态上沿盖住（背景层遮挡）", "verdict": "not-resolved", "note": "仍在，背景层遮挡，before 相同。"},
+    {"variant": "1920@125 day", "issue": "背景差额表末行“余额…”下约 1 行空白（已列需设计决定，minor）", "verdict": "resolved", "note": "现首屏 6 行，末行“合计…”紧贴按钮行。"},
+    {"variant": "1920@150 day", "issue": "模态右缘压住右栏各行首字（背景遮罩）", "verdict": "not-resolved"},
+    {"variant": "1920@150 day", "issue": "背景差额表末行“净收入 5 金币”下约 1 行空白（已列需设计决定，minor）", "verdict": "resolved", "note": "现首屏 5 行，含“余额…”行。"},
+    {"variant": "1920@150 night", "issue": "弹窗越出地图列、压住右栏首字；差额表首屏不含“余额…→预计…”行（已列需设计决定，minor）", "verdict": "not-resolved", "note": "压右栏首字仍在（not-resolved）；“余额…”行现已出现在首屏（该子项 resolved）。"},
+    {"variant": "1280@100、1920@100 day/night；1920@125 night", "issue": "上一轮已记“已不在”的半行/被遮末行", "verdict": "resolved", "note": "仍保持不在，未回退。"},
+    {"variant": "多张", "issue": "“继/续”“未/应用”“经/营”“实/际”“左侧/选种类”“Enter 选/中”等汉字间断行", "verdict": "not-counted", "note": "按用户 §12 汉字间断行不计；段末单字属 E2，本批不检查。"}
+  ],
+  "new_issues": [
+    {
+      "id": "C2-R9g14B10-01",
+      "page": "LAY-07",
+      "variant": "1280x720@150 day、1280x720@150 night",
+      "description": "背景差额列表首屏第 1 行“采购支出 0 金币 · 出售回收 5”行尾数字“5”与第 2 行单位“金币”拆开（§12.2(2) 数字与单位分开）。before 同位置为标题句，A1 移除标题后此行进入首屏而出现。与 LAY-04 已列需设计决定的“0 金币拆行”同类，但本页为第十批新出现，如实记录。",
+      "severity": "minor",
+      "caused_by_batch10": "确认（已读 before 1280@150 day 对照：before 该处为标题句，此拆行为 A1 改动后新出现）"
+    },
+    {
+      "id": "C2-R9g14B10-02",
+      "page": "LAY-07",
+      "variant": "1280x720@150 day、1280x720@150 night",
+      "description": "背景建造列表滚动区第 3 卡“太阳能电站”只露卡上边框、图标上半与标题行上半，标题下半被列表底裁掉（不满足 B1“卡头完整或整卡不可见”）。before 相同，上一轮复验未记录；建造列表末卡未顺带改善。",
+      "severity": "major",
+      "caused_by_batch10": "否（已读 before 对照，before 相同）"
+    },
+    {
+      "id": "C2-R9g14B10-03",
+      "page": "LAY-07",
+      "variant": "1920x1080@125 day、1920x1080@125 night",
+      "description": "背景建造列表燃气发电厂卡下方、“结束建造（Esc）”上方约 y≈678 处疑似露出下一卡上边框细线（只露卡上边框）。目视低置信，未读 before。",
+      "severity": "minor",
+      "caused_by_batch10": "推断：否（建造列表卡片裁切非本批 A1 改动区域；未读 before 未能确认）"
+    }
+  ]
+}

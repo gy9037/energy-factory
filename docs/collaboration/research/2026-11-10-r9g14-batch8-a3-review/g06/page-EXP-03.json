@@ -1,0 +1,155 @@
+{
+  "page": "EXP-03",
+  "batch8_items": ["W1/W2 断行（§12.2 四条）"],
+  "design_files_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/EXP-03/mockup.png（1280/100/day）",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/EXP-03/mockup-1920-100-day.png"
+  ],
+  "page_level_note": "全部 12 张与设计不一致的页面级差异仍在（batch7 记 D1–D6；本人目视可见：收入卡设计为‘售电收入 · 待结算 / 首次经营结算后更新’，实际为‘当前收入 1.20/秒 · 累计收入 · 近60秒 · 已记录 1 秒 · 售电 24 电量/秒’；多出缩放读数‘75%’/‘适配视口 · 81%’；地图左下浮签设计‘扩建开放 · 105 格’，实际‘已购 105 格 · 外围为永久地貌’（125/150% 移到标题下）；供电路径箭头形态与设计不同；底栏多出购地通知条；地形美术不同）。底栏通知条（g06-01）任务表明列‘不在本批’。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-03-1280x720-100-day.png",
+      "sha256_from_list": "969898850155b191b7ae6c9c163e201e47ae341cbf8c0c9621924b462e52b2a5（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "对照 mockup.png：仍在 D1、D2（75%）、D3、D4、D5、D6（箭头）。仍在：底栏通知条首行排满至‘永久地形保留’，句号‘。’单独折到第二行，第二行只露上半、被通知框下沿裁切，通知框高出底栏上沿压到地图下缘（g06-01，任务表列为不在本批）。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "not-resolved", "note": "通知条句号行首问题仍在；该组件为 g06-01，任务表明列‘不在本批’，不计为本批回退。右栏、地图标签其余可见文字无 §12 问题"}],
+      "wrap_issues": ["§12 第 1 条：底栏通知条第二行行首为孤立句号‘。’（且该行被裁去下半）——旧问题 g06-01，不在本批范围"],
+      "new_issues": ["major（旧，g06-01，非本批）：通知条溢出底栏、第二行被裁、压住地图下缘"],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-03-1280x720-125-day.png",
+      "sha256_from_list": "ba197c0502f91ace2db2adca113e5b5adceb625f646c14fb68934d9eaa10845e（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup.png：仍在 D1、D2、D3、D4、D5、D6。底栏通知条单行放下（无主题段）。收入卡第三行‘已记录 1 秒 · 售电 24 电量/秒’与上一行之间空出约一行。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见文字无行首禁则、无数字单位拆开、无拉丁/数字串拆开、无 ≥2 字行尾空白"}],
+      "wrap_issues": [],
+      "new_issues": ["minor：收入卡‘累计收入’行与‘已记录 1 秒…’行之间多出约一行空白（未对照 before；batch7 未记；推断非本批引起——本批未改收入卡）"],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-03-1280x720-150-day.png",
+      "sha256_from_list": "1c3b469c40107263ce16ab6374265b5320e55a562b3697c562d420ac5d4c020a（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup.png：仍在 D1、D2、D3、D4、D5、D6。通知条单行放下，末字‘。’距框右沿约 110px。收入卡第三行前同样空出约一行。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "同 125%"}],
+      "wrap_issues": [],
+      "new_issues": ["minor：收入卡第二、三行间多出约一行空白（同 125%，推断非本批引起）"],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-03-1280x720-100-night.png",
+      "sha256_from_list": "4114313b61b58bd5396336de2316c17bf4f2ac52de6890ea397ed046a5774c99（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无夜间设计图，对照 mockup.png：仍在 D1、D2、D3、D4、D5、D6。夜间主题段‘夜晚 · 启动参数’较短，通知条单行放下（与日间 100% 不同）。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见文字无 §12 问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-03-1280x720-125-night.png",
+      "sha256_from_list": "eb13ad778fd19882261c5ee6a487242343e57fa0b2908927303778d76cc1f049（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图：仍在 D1、D2、D3、D4、D5、D6。收入卡第三行前空出约一行（同日间 125%）。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见文字无 §12 问题"}],
+      "wrap_issues": [],
+      "new_issues": ["minor：收入卡行间多出约一行空白（同日间 125%）"],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-03-1280x720-150-night.png",
+      "sha256_from_list": "d7dad5b71687e18addcae17fa011cecef27f45b7c7020ac0173e84aaf5c1f287（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图：仍在 D1、D2、D3、D4、D5、D6。收入卡第三行前空出约一行（同日间 150%）。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见文字无 §12 问题"}],
+      "wrap_issues": [],
+      "new_issues": ["minor：收入卡行间多出约一行空白（同日间 150%）"],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-03-1920x1080-100-day.png",
+      "sha256_from_list": "a1e806a5f740cd9c39b9a8f040088733106e2426eeb2d954a527a8d16b0a36ce（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "对照 mockup-1920-100-day.png：仍在 D1、D2（适配视口 · 81%）、D3、D4、D5、D6（箭头）。通知条单行放下。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见文字无 §12 问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-03-1920x1080-125-day.png",
+      "sha256_from_list": "4db50fb22ea7e4d2c244608a8c926074de5276e094a865476f0b1dbce81eadd5（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup-1920-100-day.png：仍在 D1、D2、D3、D4、D5、D6。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见文字无 §12 问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-03-1920x1080-150-day.png",
+      "sha256_from_list": "d2d38378795b6d19a3d97a0f9d776b6cb25e56c813b63943f270fb6b7b2df6d7（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，对照 mockup-1920-100-day.png：仍在 D1、D2、D3、D4、D5、D6。仍在：底栏通知条文字字高几乎占满通知框，上下内距约 1–2px。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见文字无 §12 问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-03-1920x1080-100-night.png",
+      "sha256_from_list": "d0631f0eaa3402e654603c343dc85b97716444d16a4c25522810ff4d6c0e0c43（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无夜间设计图，对照 mockup-1920-100-day.png：仍在 D1、D2、D3、D4、D5、D6。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见文字无 §12 问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-03-1920x1080-125-night.png",
+      "sha256_from_list": "6cd6f0438bab8a8d474915271ba700e8451cfade115507baee185e4b6a4e9869（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图：仍在 D1、D2、D3、D4、D5、D6。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见文字无 §12 问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-03-1920x1080-150-night.png",
+      "sha256_from_list": "e440f88021fc85fea116961b74ee5e8619d3b2d814d79176b292c86ffcd99a3b（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图：仍在 D1、D2、D3、D4、D5、D6。仍在：通知条文字上下内距约 1–2px（同日间 150%）。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "可见文字无 §12 问题"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": null,
+      "viewed": "read"
+    }
+  ]
+}

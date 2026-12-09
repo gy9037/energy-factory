@@ -1,0 +1,46 @@
+{
+ "group": "r01",
+ "scope": "12SLOT-entry、12SLOT-help、12SLOT-locate（36 行，34 张不同 hash 实际读取）",
+ "note": "只针对换字体带来的问题；不判定页面整体 PASS/FAIL；无 blocker、无 major。",
+ "findings": [
+  {
+   "id": "C2-R9g14B6-R01-01",
+   "page": "12SLOT-help",
+   "variants": ["1280x720@100 day", "1280x720@100 night", "1920x1080@100 day/night", "1920x1080@125 day/night", "1920x1080@150 day/night"],
+   "phenomenon": "H14 第 2 段引号内“导览已阅”被拆行：上一行末“导览已”，下一行首“阅”，”。",
+   "severity": "minor",
+   "before_compared": "1280x720@100 day 已对照 b5：旧图“导览已阅”在同一行；1280x720@150 day 已对照 b5：旧图已拆（该档旧有，未计入本条变体）；1920 三档未对照",
+   "caused_by_font": "1280@100：确认（行宽变化使断点前移）；1920 三档：推断",
+   "remark": "帮助页文案属第七批，但此处为换字体使断行恶化的拆词；可用实现者已用过的不可见连接符同法处理（建议，非本人决定）。"
+  },
+  {
+   "id": "C2-R9g14B6-R01-02",
+   "page": "12SLOT-locate",
+   "variants": ["1280x720@150 day/night", "1920x1080@150 day/night"],
+   "phenomenon": "教程浮层可滚动内容区顶部首行上半被标题栏裁去（1280@150“F04 峡谷厂区…”，1920@150“F02 河湾工厂…”），呈半截字形。",
+   "severity": "minor",
+   "before_compared": "1280x720@150 day 已对照 b5：旧图首行 F04 完整；1920@150 未对照",
+   "caused_by_font": "推断（行高 +1~2px 使滚动位置相对行边界错位）；内容可滚动查看，不丢失",
+   "remark": "只影响滚动停靠位置的观感。"
+  },
+  {
+   "id": "C2-R9g14B6-R01-03",
+   "page": "12SLOT-help",
+   "variants": ["1280x720@150 day/night（同 hash）"],
+   "phenomenon": "可滚动主题列表顶部出现被裁半行的“H01 供电链”；旧图该处首行为完整的“H02 占地与建造”，H01 完全滚出。",
+   "severity": "minor",
+   "before_compared": "1280x720@150 day 已对照 b5",
+   "caused_by_font": "推断（主题行行高变化改变滚动位置；实现者修复 d 只针对 100% 的滚动条）",
+   "remark": "与 C2-R9g14B6-R01-02 同类。"
+  },
+  {
+   "id": "C2-R9g14B6-R01-OBS-01",
+   "page": "12SLOT-entry、12SLOT-help、12SLOT-locate（全部变体）",
+   "variants": ["全部"],
+   "phenomenon": "全角“·”“×”使分隔显得更松：顶栏“第 1 天 · 06:00 早高峰”、收入卡“累计收入 · 近60秒”、地块标签“已购 8×8 · 64 格 · 外围为永久地貌”、底栏快捷键、定位按钮“区域页 · F01”“研究页 · T1-00”、帮助“成就 0／6 · 教程完成 2／8”。未见截断或溢出；本组可见范围内无建造提示“×”前缀。",
+   "severity": "minor（观察，实现者已列为需设计决定 report §5-1，不计入 font-issue 行数）",
+   "before_compared": "1280x720@125 day entry、1280x720@100 day help、1280x720@100/150 day locate 已对照：旧图“·”窄而紧贴",
+   "caused_by_font": "确认"
+  }
+ ]
+}

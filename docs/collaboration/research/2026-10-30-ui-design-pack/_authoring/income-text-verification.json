@@ -1,0 +1,75 @@
+{
+  "at": "2026-10-31T09:34:59.289395+00:00",
+  "scope": "用户要求只做文本及文件核对；不打开、不上传、不解码38张图",
+  "pages": [
+    {
+      "id": "A-01",
+      "path": "pages-r3-income/A-01/mockup.png",
+      "variants": 12,
+      "current": 1.2,
+      "cumulative": 12.0,
+      "copy": "已记录 10 秒 · 售电 24 电量/秒",
+      "method": "text-and-file-existence-only",
+      "passed": true
+    },
+    {
+      "id": "A-05",
+      "path": "pages-r3-income/A-05/mockup.png",
+      "variants": 12,
+      "current": 0,
+      "cumulative": 0,
+      "copy": "尚未产生收入 · 建造并接通供电路径",
+      "method": "text-and-file-existence-only",
+      "passed": true
+    },
+    {
+      "id": "A-06",
+      "path": "pages-r3-income/A-06/mockup.png",
+      "variants": 12,
+      "current": 0,
+      "cumulative": 0,
+      "copy": "输电缺失 · 当前售电为 0",
+      "method": "text-and-file-existence-only",
+      "passed": true
+    },
+    {
+      "id": "A-INCOME-PENDING",
+      "path": "pages-r3-income/A-INCOME-PENDING/mockup.png",
+      "variants": 2,
+      "current": null,
+      "cumulative": 0,
+      "copy": "等待首次结算 · 尚无收入记录",
+      "method": "text-and-file-existence-only",
+      "passed": true
+    }
+  ],
+  "cumulativeScope": "本场近60个已记录经营秒的累计售电毛收入，不是余额或全存档累计",
+  "fixture": "基于content1.0.1推导的设计数据快照，未声称实际游戏运行",
+  "userVisualCheck": "用户反馈A-01已可见当前1.20/秒、累计12.00；这是用户抽查，不冒充Agent目视验证",
+  "agentVisualCheck": "本轮未进行",
+  "productChanges": "无",
+  "publishedArtifacts": {
+    "online": {
+      "passed": true,
+      "pages": [
+        "A-01",
+        "A-05",
+        "A-06",
+        "A-INCOME-PENDING"
+      ],
+      "paths": 38,
+      "method": "HTML文本解析；未执行脚本、打开或解码图片"
+    },
+    "offline": {
+      "passed": true,
+      "pages": [
+        "A-01",
+        "A-05",
+        "A-06",
+        "A-INCOME-PENDING"
+      ],
+      "paths": 38,
+      "method": "HTML文本解析；未执行脚本、打开或解码图片"
+    }
+  }
+}

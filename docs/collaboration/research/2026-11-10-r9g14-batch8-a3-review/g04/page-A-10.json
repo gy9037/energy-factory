@@ -1,0 +1,80 @@
+{
+  "page": "A-10",
+  "design": "已读 2 张设计图：mockup-1280-125-day.png（同变体 1280/125/day）、mockup-1920-150-day.png（同变体 1920/150/day）。其余变体有同变体设计图但因每页上限 2 张未读：1280 其他变体以 mockup-1280-125-day.png、1920 其他变体以 mockup-1920-150-day.png 为参照。",
+  "batch8_items": ["W1/W2 断行（§12.2 四条）"],
+  "page_level_note": "设计：横幅“保存失败，经营已暂停 / 本次操作尚未保存，重试成功前保持暂停。”+ 紧随的“重试保存”按钮；左栏“建造”灰显；“布局…”禁用；收入卡“售电收入 · 待结算 / 首次经营结算后更新”；底栏为主题段，无胶囊提示；顶栏“保存失败”无 ⊗ 图标；地图无缩放百分比。产品均与之不同（A-10 页面级差异，任务表列为不在本批），故各变体仍 FAIL。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/A-10-1280x720-125-day.png",
+      "sha256_from_list": "11a70d41da0bb635e42842abe45c5f981704886ac2429fca0ce494ee674b983f（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup-1280-125-day.png 对照。仍在：横幅正文“保存故障：写入失败（注入）。地图停在保存失败之前的状态，时间暂停；所有操作已暂停，请重试保存。”与设计不同（含“（注入）”）、重试按钮在右端；收入卡为“当前收入 1.20/秒 · 累计收入 · 近60秒 12.00 · 已记录 10 秒 · 售电 24 电量/秒”结构（设计“待结算”）；底栏胶囊“未改为科研优先：保存故障中，所有操作已暂停，请先重试保存”替代主题段，文字下缘贴近胶囊边框；“建造”导航未灰显、“布局…”未禁用；地图副行与 75%；顶栏 ⊗ 图标；经营概况无分隔线。横幅单行，无断行问题。未见本批引起的变化（未读 before；hash 变化原因未能目视确定）。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "横幅、收入卡、底栏胶囊无 §12.2 问题（胶囊为单行段末）。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/A-10-1280x720-150-day.png",
+      "sha256_from_list": "74e34667c3b2f2143dd544776beaed17103d923adda2055f296a817aaea2692b（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图读取（以 mockup-1280-125-day.png 为参照）。仍在：同 1280/125/day 页面级差异。横幅正文折两行“…所有操作已暂停，请重 / 试保存。”——“重/试”为汉字间断行，按 §12 不计（C2-R9g14B7-A10-BANNER-RETRY-SPLIT-1280-150）；首行满宽至按钮，无行尾空白；次行为段末。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/A-10-1280x720-125-night.png",
+      "sha256_from_list": "849bbbd2e2d23bb86e57010312cce4fb06bd8946e4a9da30e712704960297678（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图读取（以 mockup-1280-125-day.png 为参照）。第七批无本位置结论（batch7_review 为 null）。与 1280/125/day 同布局、夜间配色：横幅文案与设计不同（含“（注入）”）、收入卡结构不同、底栏胶囊替代主题段、建造导航未灰显、“布局…”未禁用、地图副行与 75%、顶栏 ⊗ 图标；夜间地貌艺术差异。横幅单行，无断行问题。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/A-10-1280x720-150-night.png",
+      "sha256_from_list": "10b0d22c65d44f07cd551ae012e07b2cef882457421d00d9c364b42422999553（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图读取。仍在：同 1280/150/day 页面级差异；夜间地貌艺术差异。横幅“请重 / 试保存。”按 §12 不计；无行尾空白。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "同 1280/150/day。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/A-10-1920x1080-150-day.png",
+      "sha256_from_list": "8566ef72ea347716f75f821c1ca62705fd8c43bf1138b0712513cf4a22e668c4（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup-1920-150-day.png 对照。仍在：横幅正文与设计不同（单行，含“（注入）”），“重试保存”在右端而非紧随正文；收入卡结构不同（当前收入/累计收入/已记录）；底栏胶囊替代主题后段；“建造”导航未灰显、“布局…”未禁用；地图有 75%；顶栏 ⊗ 图标；经营概况分隔线与设计一致（有）。地图左下“已购 8×8 · 64 格 · 外围为永久地貌”角标与设计一致。无断行问题。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/A-10-1920x1080-100-night.png",
+      "sha256_from_list": "3b45ccbad1f4183b97515b399970517547f141e0eeb6bf5ac686074b471e7fe3（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图读取（存在 mockup-1920-100-night.png，因上限未读；以 mockup-1920-150-day.png 为参照）。第七批无本位置结论（batch7_review 为 null）。同 1920 页面级差异：横幅文案、收入卡结构、底栏胶囊、建造导航未灰显、“布局…”未禁用、地图“适配视口 · 79%”、顶栏 ⊗ 图标；夜间艺术差异；底栏“主题：夜晚 · 启动参数”。横幅单行，无断行问题。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    }
+  ]
+}

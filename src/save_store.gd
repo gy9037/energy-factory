@@ -8,6 +8,9 @@ var revision: int = 0
 var anchor: int = 0
 var writable: bool = true
 var failure_stage: String = "" # Test injection, never enabled by UI.
+var state_validator: Callable = Sim.is_valid
+var format_name: String = "energy-factory-p0"
+var schema_version: int = 1
 
 func _init(location: String = "user://") -> void:
 	directory = ProjectSettings.globalize_path(location)
@@ -33,9 +36,9 @@ func decode_file(path: String) -> Dictionary:
 	if parser.parse(text) != OK:
 		return {"status": "invalid"}
 	var payload: Variant = parser.data
-	if not payload is Dictionary or payload.get("format") != "energy-factory-p0":
+	if not payload is Dictionary or payload.get("format") != format_name:
 		return {"status": "invalid"}
-	if payload.get("schema") != 1:
+	if payload.get("schema") != schema_version:
 		return {"status": "unsupported"}
 	for key in ["revision", "utc_anchor"]:
 		if not payload.has(key) or not (payload[key] is float or payload[key] is int):
@@ -43,7 +46,7 @@ func decode_file(path: String) -> Dictionary:
 		var value: float = float(payload[key])
 		if not is_finite(value) or value < 0 or value > 9_000_000_000_000 or value != floor(value):
 			return {"status": "invalid"}
-	if not Sim.is_valid(payload.get("state")):
+	if not state_validator.call(payload.get("state")):
 		return {"status": "invalid"}
 	return {"status": "valid", "payload": payload}
 
@@ -69,11 +72,11 @@ func load_state() -> Dictionary:
 	return {"status": "blocked", "message": "No valid save. Files preserved; no automatic reset."}
 
 func commit(state: Dictionary, utc_boundary: int) -> Dictionary:
-	if not writable or not Sim.is_valid(state) or utc_boundary < anchor:
+	if not writable or not state_validator.call(state) or utc_boundary < anchor:
 		return {"ok": false, "message": "Save blocked or clock moved backwards."}
 	if DirAccess.make_dir_recursive_absolute(directory) != OK:
 		return {"ok": false, "message": "Cannot create save directory."}
-	var payload := {"format": "energy-factory-p0", "schema": 1, "revision": revision + 1, "utc_anchor": utc_boundary, "state": state.duplicate(true)}
+	var payload := {"format": format_name, "schema": schema_version, "revision": revision + 1, "utc_anchor": utc_boundary, "state": state.duplicate(true)}
 	var text := JSON.stringify(payload, "", true)
 	var encoded := JSON.stringify({"payload": text, "checksum": text.sha256_text()})
 	if failure_stage == "write":

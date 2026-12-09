@@ -1,0 +1,68 @@
+[
+  {
+    "surface": "内容校验失败",
+    "source": "src/formal/session/session.gd",
+    "line": 170,
+    "pages": [
+      "START-CONTENT"
+    ],
+    "status": "covered",
+    "note": "startup-errors1 独立设计卡已补齐；审核 pending，未实现/未运行验收。现有 session 已在此处 fail closed；处理方法、可复制诊断为新增 UI 提案。",
+    "startupErrors": true
+  },
+  {
+    "surface": "存档目录无效",
+    "source": "src/formal/session/session.gd",
+    "line": 180,
+    "pages": [
+      "START-DIRECTORY"
+    ],
+    "status": "covered",
+    "note": "startup-errors1 独立设计卡已补齐；审核 pending，未实现/未运行验收。目录检查已存在；路径帮助/脱敏诊断是 UI 提案；原生目录选择器仍不在本批覆盖。",
+    "startupErrors": true
+  },
+  {
+    "surface": "新档首次保存失败",
+    "source": "src/formal/session/session.gd",
+    "line": 195,
+    "pages": [
+      "START-FIRST-SAVE"
+    ],
+    "status": "covered",
+    "note": "startup-errors1 独立设计卡已补齐；审核 pending，未实现/未运行验收。Session.retry 已存在；启动前无地图专页、退出说明与按钮状态待 UI 接入。",
+    "startupErrors": true
+  },
+  {
+    "surface": "新档目录被占用",
+    "source": "src/formal/session/session.gd",
+    "line": 190,
+    "pages": [
+      "START-NEW-LOCK"
+    ],
+    "status": "covered",
+    "note": "startup-errors1 独立设计卡已补齐；审核 pending，未实现/未运行验收。takeover 已有，但源码不独立证明其他写入者已退出；重新检查的安全关闭/重开与二次确认需实现者接入，不新增存档策略。",
+    "startupErrors": true
+  },
+  {
+    "surface": "未来版本存档",
+    "source": "src/formal/session/session.gd",
+    "line": 218,
+    "pages": [
+      "START-FUTURE"
+    ],
+    "status": "covered",
+    "note": "startup-errors1 独立设计卡已补齐；审核 pending，未实现/未运行验收。archive_for_new_run 及确认入口已存在；各阶段结果与回滚失败文案需 UI 精确映射；不改变保留策略。",
+    "startupErrors": true
+  },
+  {
+    "surface": "全部存档无效",
+    "source": "src/formal/session/session.gd",
+    "line": 222,
+    "pages": [
+      "START-ALL-INVALID"
+    ],
+    "status": "covered",
+    "note": "startup-errors1 独立设计卡已补齐；审核 pending，未实现/未运行验收。现有 blocked 与保留旧档重开可复用；分项诊断与启动页 UI 待接入；手动恢复说明不等于产品已支持导入。",
+    "startupErrors": true
+  }
+]

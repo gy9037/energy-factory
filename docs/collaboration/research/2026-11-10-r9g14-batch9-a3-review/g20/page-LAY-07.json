@@ -1,0 +1,43 @@
+{
+  "page": "LAY-07",
+  "design_read": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/LAY-07/mockup-1920-100-day.png（无同变体设计图，1920@125/150 night 均以此为参照）",
+  "page_level_diff_vs_design": "①背景：设计为主界面（导航栏、地图工具条、右栏“收入与供电”），产品为布局草稿编辑器全屏页；②弹窗正文：设计“仅可载入同一场地图纸。/载入会替换当前草稿，游戏本身不变；有未保存草稿时需确认。”，产品为“草稿里有未保存的编辑，载入“演示布局”会覆盖它们。/载入只改变草稿，不应用到游戏。”；③主按钮：设计“载入到草稿”，产品“覆盖草稿并载入”；④标题下分隔线：设计为整宽分隔，产品为内缩分隔线；“Esc 返回”字号小于设计；⑤150% 弹窗左右溢出地图列、压住右栏首字（仅 150）。上一轮“页面级差异 ①–⑤”的原编号内容本人未读到原文，按本人目视重新列出，对应关系为推断。",
+  "rows": [
+    {
+      "window": "1920x1080",
+      "scale": 125,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/LAY-07-1920x1080-125-night.png",
+      "sha256_from_list": "68438dc4c3b73af0255f21aa8df131b8cdb1ef91fd2f121b1821b6b536dce4c9（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：页面级差异（背景为布局草稿页而非主界面；弹窗正文文案不同；主按钮“覆盖草稿并载入”≠“载入到草稿”；分隔线样式与“Esc 返回”字号不同）。已不在：背景差额表末行半行（上一轮已记，本轮末行“余额 992 金币 → 预计 997 金币”整行可见）。目视与 before 无可辨差异（已读 before 对照，含地图区）。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "左下差额表首屏末行“余额 992 金币 → 预计 997 金币”整行，其下为按钮行，无半行；右栏“草稿最新预览”卡末行“撤销新增”（禁用灰字）完整在卡内；右栏说明三行完整。与 before 一致，未见新出现或新隐藏的行"},
+        {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四类断行问题；“未/应用”“选/中”为汉字间断行，允许；无文字消失、截断、布局跳动"},
+        {"item": "X1–X6、R1、R2、B2b", "verdict": "not-applicable", "note": "本页无扩建弹窗、无维修进度、无教程浮窗"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080",
+      "scale": 150,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/LAY-07-1920x1080-150-night.png",
+      "sha256_from_list": "d5a503e17659185636e6e9793e7535528573ee730406cafcacdab2f8ce38fe77（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：页面级差异（同 125；另弹窗左右越出地图列，右缘压住右栏“草稿最新预览”卡及下方说明的首字，如“计划”“当前余额”“草稿共…”首字被盖）。已不在：背景差额表末行半行（末行“净收入 5 金币”整行）。差额表首屏不含“余额 … → 预计 …”行属“差额表区域高度”，已列需设计决定，minor。目视与 before 无可辨差异（已读 before 对照）。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "差额表首屏末行“净收入 5 金币”整行，下方至按钮行间无半行；右栏卡内各行与 before 一致，无半行"},
+        {"item": "断行 §12.2 / 其他连带变化", "verdict": "resolved", "note": "无四类断行问题；右栏说明行末“、”在行尾非行首；“左键/平移”“继续；/未应用）”为允许的断行；无文字消失、截断、布局跳动"},
+        {"item": "X1–X6、R1、R2、B2b", "verdict": "not-applicable", "note": "本页无扩建弹窗、无维修进度、无教程浮窗"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    }
+  ]
+}

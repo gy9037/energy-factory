@@ -1,0 +1,48 @@
+{
+ "group": "g09",
+ "pages": ["T-07", "T-08", "SET-NIGHT"],
+ "rows_total": 15,
+ "a_items": [
+  {"item": "A1", "status": "not-in-group", "reason": "本组无帮助页。"},
+  {"item": "A2", "status": "not-in-group", "reason": "本组无 H11。"},
+  {"item": "A3", "status": "not-in-group", "reason": "本组无帮助页底栏。"},
+  {"item": "A4", "status": "not-in-group", "reason": "本组无帮助正文。"},
+  {"item": "A5", "status": "not-in-group", "reason": "本组无 H03/H10/H11/H12/H14。"},
+  {"item": "B1", "status": "resolved", "evidence": [
+    "suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/T-07-1280x720-125-day.png",
+    "suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/T-07-1920x1080-125-day.png",
+    "suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/SET-NIGHT-1280x720-100-night.png",
+    "suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/SET-NIGHT-1280x720-150-night.png"
+   ], "reason": "T-07 收入卡说明：第六批“当前售/电”（1280@125）、“当/前”（1920@125）拆词，本批 8 张均无拆词。SET-NIGHT 状态说明：第六批行首“。”（1280@100）、“）。”（1280@150），本批 6 张均为“…主题自动 / （经营时间）。”，无行首标点、未拆“经营时间”。但连接保护带来行尾空白，T-07（150% 与 1920@125）约 2 字、SET-NIGHT 全部 6 张约 4–6 字，记为新差异（minor），见 C2-R9g14B7-T07-SEP-TAIL、C2-R9g14B7-SETN-STATUS-TAIL。拆词/行首标点本身判 resolved。"},
+  {"item": "B2", "status": "not-in-group", "reason": "本组无 12SLOT-draft/LAY-04/12SLOT-help/FLOW-CANCEL-REPAIR。"},
+  {"item": "B3", "status": "not-in-group", "reason": "本组无 LAY-01。"},
+  {"item": "C1", "status": "not-in-group", "evidence": [
+    "suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/T-07-1280x720-125-day.png",
+    "suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/T-07-1920x1080-150-day.png"
+   ], "reason": "C1 需要比较 100% 与 125/150%，但 T-07 的 100% 变体字节未变、不在本轮，本组只有 125/150%，无法目视比较。观察：125/150% 经营概况数值目视为偏粗字重，与第六批同变体一致（1280@125 day、1920@125 day 已对照）。不强判。"}
+ ],
+ "t08_collateral": {"status": "no-regression-seen", "evidence": "suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/T-08-1280x720-100-day.png", "reason": "与第六批同变体逐区目视无可见差别；未见新换行、溢出、截断。"},
+ "batch6_issues": [],
+ "batch6_issues_note": "本组 15 行 batch6_issues 均为空，无需逐条处理。",
+ "new_differences": [
+  {
+   "id": "C2-R9g14B7-T07-SEP-TAIL",
+   "page": "T-07",
+   "variants": ["1280x720@150 day", "1280x720@150 night", "1920x1080@125 day", "1920x1080@125 night", "1920x1080@150 day", "1920x1080@150 night"],
+   "phenomenon": "收入卡缺失说明首行以分隔符“·”结尾（“…用户缺失 ·”），“当前售电为 0”整体换到次行，首行行尾空白目测约 2 字宽（估计，未测量）。1280@125 无此现象（“当前 / 售电为 0”在词间断开）。",
+   "design_basis": "设计图该处为中性“售电收入 待结算”卡，无此说明行，无法直接对照；按 A3 第 1 节第 4 条与本批 B1 要求“不因连接保护造成新的大段行尾空白”判。",
+   "severity": "minor",
+   "caused_by_batch7": "推断：第六批 1920@125 该处为“· 当 / 前售电为 0”，行尾只余约 1 字；本批“当前”连接保护后整体换行。"
+  },
+  {
+   "id": "C2-R9g14B7-SETN-STATUS-TAIL",
+   "page": "SET-NIGHT",
+   "variants": ["1280x720@100 night", "1280x720@125 night", "1280x720@150 night", "1920x1080@100 night", "1920x1080@125 night", "1920x1080@150 night"],
+   "phenomenon": "状态说明“当前界面：…默认：界面 100%、主题自动”后，“（经营时间）。”整体换到次行，首行行尾空白目测约 4–6 字宽（估计）。",
+   "design_basis": "该状态说明行本身不在设计图中（页面级旧差异 S4）；按 A3 第 1 节第 4 条与 B1“不得造成新的大段行尾空白”判。",
+   "severity": "minor",
+   "caused_by_batch7": "确认换行位置由本批改变（第六批 1280@100、1280@150 旧图分别为行首“。”与“）。”，首行几乎排满）；推断原因是“经营时间”连接保护 + 行首禁则使“（经营时间）。”成为不可断单元。"
+  }
+ ],
+ "page_level_old_diffs_note": "三页 batch5/batch4_page_json 均为 null；本人对照设计图记下的页面级差异（T-07 D1–D5、T-08 标题/只读横幅等、SET-NIGHT S1–S7）全部仍在，非本批范围，是本组 15 行全部 FAIL 的主因。详见各 page-*.json。"
+}

@@ -1,0 +1,64 @@
+{
+  "scope": "R9g14 第二批（commit 357a0c29）A3 静态复验 g3 组：REG-LOCKED、REG-DETAIL、OPS-LIST、OPS-DETAIL、OPS-ALERT、FLOW-ACTIVATE，共 72 行（O/g3/todo.json）",
+  "path_prefix": "S = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b2/jobs/",
+  "coverage": {"rows": 72, "actually_read_unique": 66, "same_hash_rows": 6, "not_viewed": 0, "PASS": 0, "FAIL": 72, "PARTIAL": 0},
+
+  "a_batch2_items": [
+    {"item": 1, "id": "RES-DETAIL 等级科技文案", "verdict": "not-in-group", "reason": "RES-DETAIL 在 g1 组。"},
+    {"item": 2, "id": "等级 key/value 行", "verdict": "not-in-group", "reason": "本组页面无等级行。"},
+    {"item": 3, "id": "DEV-EMPTY 标题", "verdict": "not-in-group", "reason": "在 g2 组。"},
+    {"item": 4, "id": "研究 · 锁定判定", "verdict": "not-in-group", "reason": "研究页不在本组。"},
+    {"item": 5, "id": "其余“N 金币”改为图标+数值", "verdict": "partial",
+     "images": ["S/r3s4-shot-1280-day/screens/REG-LOCKED-1280x720-100-day.png", "S/r3s4-shot-1280-day/screens/REG-DETAIL-1280x720-100-day.png", "S/r3s4-shot-1920-day/screens/OPS-LIST-1920x1080-100-day.png", "S/r3s4-shot-1920-day/screens/OPS-ALERT-1920x1080-100-day.png"],
+     "reason": "本组可见位置都已改：REG-LOCKED 原因行“还差 [图标] 1008”（24 张含 FLOW-ACTIVATE 背景以外的 12 张，图标后无重复“金币”）；REG-DETAIL 实绩“收入 [图标] 1.2”（12/12）；OPS 三页明细行“售电收入 [图标] 1.2 / [图标] 0”（凡首屏可见处都是图标）。判 partial 的原因：(1) 本组截图中的金额都是正数或 0，没有负数，任务要求的“[图标] -1.5”形式无法核对；(2) 运营“经营明细正文”（含“a 金币→b 金币”）在 OPS 36 张中都不可见，无法核对；(3) 选中面板热修按钮、建造面板价格不在本组页面。若统筹在其他组或测试中确认了这些位置，本组部分可视为已落实。"},
+    {"item": 6, "id": "残留 L0/L1/L2", "verdict": "not-in-group", "reason": "本组 72 张中未见“L0/L1/L2”，但本项点名位置（formal_main、help H02/H05）不在本组。"},
+    {"item": 7, "id": "A-03 副标题", "verdict": "not-in-group", "reason": "在 g1 组。"},
+    {"item": 8, "id": "DEV-LIST 行尾", "verdict": "not-in-group", "reason": "在 g2 组。"},
+    {"item": 9, "id": "REG-LOCKED 卡副行", "verdict": "resolved",
+     "images": ["S/r3s4-shot-1280-day/screens/REG-LOCKED-1280x720-100-day.png", "S/r3s4-shot-1920-day/screens/REG-LOCKED-1920x1080-100-day.png", "REG-LOCKED 其余 10 张", "FLOW-ACTIVATE 12 张背景"],
+     "reason": "REG-LOCKED 12/12 卡副行为“待启用 · 初始 64 格 · [图标] 2000”，无“启用费”、无千分位，与两张设计图一致（设计也保留“待启用 · 初始 64 格 ·”前缀，实现者 §4-5 的取舍与设计图相符）。FLOW-ACTIVATE 12 张背景中同一副行也是此形式。原因行“未满足：科技未解锁：T2-00 热管理与维护；金币不足，还差 [图标] 1008”不重复“金币”；1280@150 day/night 原因行在一行内显示完，第一批 C2-R9g14S-REG-LOCKED-150-REASON-WRAP（“币”字单独成行）已不再出现。限定：原因行本身在设计图中不存在（页面级旧差异，见 page-REG-LOCKED.json (8)）。"},
+    {"item": 10, "id": "OPS 页标题与右栏标题", "verdict": "resolved",
+     "images": ["S/r3s4-shot-1280-day/screens/OPS-LIST-1280x720-100-day.png", "S/r3s4-shot-1280-day/screens/OPS-DETAIL-1280x720-100-day.png", "S/r3s4-shot-1920-day/screens/OPS-ALERT-1920x1080-100-day.png"],
+     "reason": "OPS-LIST 12/12 页标题“运营 · 列表”、右栏“当前经营结果”，与设计一致（第一批 C2-R9g14-OPS-LIST-TITLE 不再出现）。OPS-DETAIL 12/12 页标题“运营 · 详情”，右栏“现金与研究点明细”在可见的 10 张中与设计一致（1280@125 day/night 右栏标题被滚出首屏，只露出下半截；1280@150 day/night 在首屏外）。OPS-ALERT 12/12 页标题“运营 · 告警”、右栏“当前经营结果”（首屏可见的 10 张），与设计一致。OPS-LIST 与 OPS-DETAIL 1920/100 不再是同一字节（清单 hash 不同）。限定：列表/详情的切换触发条件（D2 §4-2）只能由设计确认，截图只能证明各自状态下的标题。"},
+    {"item": 11, "id": "C2-R9g14S-ACTIVATE-BTN-ICON-CONTRAST", "verdict": "partial",
+     "images": ["S/r3s4-shot-1920-day/screens/FLOW-ACTIVATE-1920x1080-150-day.png", "S/r3s4-shot-1280-day/screens/FLOW-ACTIVATE-1280x720-100-day.png", "FLOW-ACTIVATE 其余 10 张"],
+     "reason": "12/12（1280/1920 × 100/125/150 × day/night）：按钮内图标下垫深色圆盘，琥珀外圈清楚，在琥珀按钮上对比明显；尺寸目视与正文图标相当；按钮文字仍为深褐色，未变；day 与 night 外观相同。第一批“小、灰褐、对比低”的问题在图上已看不到。判 partial 而非 resolved：深色圆盘略大于金币，按钮里的图标看起来是“深色圆 + 琥珀环”，正文里的图标看起来是“琥珀金币”，100% 下目视明暗不完全一致（见 C2-R9g14B2-ACTIVATE-BTN-ICON-HALO）。本人没有取色工具，无法确认像素级一致。禁用态不在截图中，未核对。如果统筹认为深色垫底可以接受，本项可改为 resolved。"}
+  ],
+
+  "b_new_differences": [
+    {"id": "C2-R9g14B2-ACTIVATE-BTN-ICON-HALO", "page": "FLOW-ACTIVATE（同理推断适用于所有金色 PriceButton，本组只看到启用确认）", "variants": "12/12",
+     "observed": "确认按钮内金币图标下的深色圆盘 coin_backing 在金币外形成一圈深色边，图标整体偏暗，与正文图标（深色面板上的琥珀金币）不完全相同。",
+     "design_basis": "FLOW-ACTIVATE 两张设计图按钮为不可用态、不带金额，没有直接的设计形式；按任务第 11 项“与正文图标一致”口径记录。",
+     "severity": "minor",
+     "image": "S/r3s4-shot-1280-day/screens/FLOW-ACTIVATE-1280x720-100-day.png"},
+    {"id": "C2-R9g14B2-OPS-1920-HISTORY-BTN-CLIPPED", "page": "OPS-LIST、OPS-DETAIL", "variants": "1920@100 day/night（两页各 2 张）",
+     "observed": "右栏明细卡底部的“最新明细 / 更早明细”按钮被卡片下边缘截掉约一半。是否本批之前就有，本人未对照旧图。",
+     "design_basis": "pages-r3/OPS-LIST/mockup-1920-100-day.png、OPS-DETAIL/mockup-1920-100-day.png 右栏无此按钮，卡片内容完整显示。",
+     "severity": "minor",
+     "image": "S/r3s4-shot-1920-day/screens/OPS-LIST-1920x1080-100-day.png"},
+    {"id": "C2-R9g14B2-OPS-ALERT-GEN-STATE-TEXT", "page": "OPS-ALERT", "variants": "12/12（凡同屏可见处）",
+     "observed": "同一屏中实时流向“发电”节点为红色“! 停机”、状态栏“发电停机”，而本场策略“本场发电”值写“正常”。两处字面不一致（推断：一个指本场发电开关，一个指实际发电状态，属 fixture/旧逻辑，不是本批改动）。",
+     "design_basis": "pages-r3/OPS-ALERT/mockup.png 中节点全部“✓ 正常”，也没有“本场发电”行。",
+     "severity": "minor",
+     "image": "S/r3s4-shot-1920-day/screens/OPS-ALERT-1920x1080-100-day.png"}
+  ],
+
+  "c_old_ids_status": {
+    "no_longer_seen": [
+      "C2-R9g14-OPS-LIST-TITLE（OPS-LIST 12/12 已为“运营 · 列表 / 当前经营结果”）",
+      "C2-R9g14-REG-LOCKED-CARD-SUB（REG-LOCKED 12/12 已为“· [图标] 2000”）",
+      "C2-R9g14S-REG-LOCKED-150-REASON-WRAP（1280@150 day/night 原因行未折行）",
+      "C2-R9g14S-ACTIVATE-BTN-ICON-CONTRAST 的“看不清”部分（见第 11 项，余下为 HALO 小差异）"
+    ],
+    "still_present": [
+      "仍在：C2-REG-DETAIL-COLUMNS（REG 两页 24/24 左右栏约等宽）",
+      "仍在：C2-R9g14-REG-LOCKED-1920-ORPHAN-PERIOD（REG-LOCKED 1920@100 day/night，FLOW-ACTIVATE 1920@100 背景）",
+      "仍在：C2-R9g14S-REG-LOCKED-AFTER-ORPHAN-PERIOD（REG-LOCKED 1920@150 day/night）",
+      "仍在：C2-R9g14S-OPS-TIME-MISMATCH（OPS 三页，顶栏 06:09 / 经营时间 06:10）",
+      "仍在：C2-R9g14S-NIGHT-BYTE-IDENTICAL（OPS 三页 1280@125/150 day=night 同 hash）",
+      "仍在：C2-R9g14S-STATUSBAR-THEME-MISSING-125-150（1280@125/150 各页状态栏无“主题”段；1920 各档有）",
+      "OPS 1280@150 首屏布局（已知旧差异，不在本批）"
+    ]
+  },
+  "limits": "静态截图目视；sha256 照清单抄写，未由本人重算；没有运行引擎、GUI 或产品；没有取色、量像素的工具，尺寸为目视估计。本文件不代表批准或任何门槛通过，不宣称视觉通过。"
+}

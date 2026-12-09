@@ -1,0 +1,83 @@
+{
+  "task": "UI-IMPL-R3 R9d4",
+  "status": "review",
+  "specificationComplete": true,
+  "productAcceptanceComplete": false,
+  "createdAt": "2026-11-03T08:38:56.559204+08:00",
+  "executor": "Codex design",
+  "exactModelSession": "not exposed; not inferred",
+  "report": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/r9-design-a3-response.md",
+  "reportSha256": "d9d72c51f7df7b91185d430b121e9836ac4dcec004002a9135cb5b20461c2fa9",
+  "sourceCandidate": "a816c9b9d5541b61323c1d8a8cf785f5a42b7b8e",
+  "sourceAcceptance": "74/74 FAIL; PARTIAL; unchanged",
+  "completed": [
+    "1280 high-UI-scale shell and per-page card/row geometry",
+    "1920 coverage intersection and infeasibility boundary",
+    "LAY fixed row frames and left-bottom action row",
+    "font/gradient/button/icon tokens",
+    "EXP six window/UI layouts",
+    "end-of-round structure and truthful state branches",
+    "B/R/G1/C1 context-specific Chinese mapping"
+  ],
+  "validation": {
+    "textReadback": "pass-scoped",
+    "sections": 8,
+    "localLinksChecked": 6,
+    "missingLinks": 0,
+    "geometryArithmetic": "pass-scoped; no rendered or runtime claim",
+    "expSizeCombinations": 6,
+    "a3ReportHash": "matched done",
+    "designImagesViewed": [
+      "pages-r3/A-11/mockup.png",
+      "pages-r3/EXP-02/mockup.png"
+    ],
+    "actualImagesViewed": 0,
+    "productRuns": 0,
+    "independentReview": "pending"
+  },
+  "openItems": [
+    {
+      "id": "COVER-1920",
+      "status": "needs-user via PM",
+      "reason": "F01 native 75% canvas 1440x864 cannot cover current 1478x920 map plus sampling margin; viewport-fit default exception is proposed, not approved"
+    },
+    {
+      "id": "RENDER-RESIDUALS",
+      "status": "needs-PM",
+      "reason": "Unattributed 1–2 px sampling/color-space differences require fixed-scale local evidence; known layout offsets remain needs-fix"
+    },
+    {
+      "id": "FONT-EXTREME",
+      "status": "needs-PM if triggered",
+      "reason": "Missing actual 600 font face or real long amount beyond row width requires measured specimen"
+    },
+    {
+      "id": "ROTATION-TEXT",
+      "status": "needs-PM/evidence",
+      "reason": "Verify enum-to-angle consumer before replacing raw rotation value"
+    }
+  ],
+  "userVisualApproved": {
+    "terrain": false,
+    "G1": false
+  },
+  "productModifiedByThisTask": false,
+  "releaseModifiedByThisTask": false,
+  "commitPushMerge": "none",
+  "writtenFiles": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/r9-design-a3-response.md",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/r9-design-a3-response.done"
+  ],
+  "inputHashes": {
+    "research/2026-10-30-ui-design-pack/a3a-partial-r9c.md": "361a11f05d0c934bba2a9e148ad453400090d49cbdf66fb1a9ed13484db0d973",
+    "research/2026-10-30-ui-design-pack/a3a-partial-r9c.done": "a28e07646eb11fcd6db56193acab8f976148f4c7490f465e6b6bce53130dc5b5",
+    "research/2026-10-30-ui-design-pack/r9-design-precheck-response.md": "99dfb0e64fd51edffdcb3e47af94f67a680671e4aef6f8e179bcecb5fef267c2",
+    "research/2026-10-30-ui-design-pack/r9-design-decisions.md": "95333140bd5b5f9415c65003ff1b76e2de4a922be3a5b5574b0af8632eebaeb6",
+    "research/2026-10-30-ui-design-pack/r9-design-addendum.md": "c9f238846572512fe29d655074be938aee6944864587845e26c4f182ef03ceb3",
+    "tasks/UI-IMPL-R3-R9g-A3-FIX.md": "dda08e1fa8089a11271ac5b68c78018e60880999d4935ca39d40eecdd311d8f4",
+    "product/energy-factory-art-p2-r2/src/formal/ui/layout_dialog.gd": "fd87f330857f284e4cdb816c3143d49d1731aec63070b1e18a30dcf443ca61ba",
+    "product/energy-factory-art-p2-r2/src/formal/ui/field_view.gd": "cafa54257e02a37db9c9575747be035c062b37abdb335e98589edc98214b4980",
+    "product/energy-factory-art-p2-r2/content/formal-f1-content-1.0.1/buildings.json": "f75f734343924eaad094268556befeeeddd25a3c3f4ca44650ee26651665e265"
+  },
+  "next": "R9g implements determined UI specifications; PM handles coverage exception and measured residuals; independent A3 rechecks new fixed SHA"
+}

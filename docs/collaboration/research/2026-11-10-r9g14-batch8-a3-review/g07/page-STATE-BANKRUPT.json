@@ -1,0 +1,179 @@
+{
+ "page": "STATE-BANKRUPT",
+ "design_read": [
+  "research/2026-10-30-ui-design-pack/pages-r3/STATE-BANKRUPT/mockup.png（1280/100/day）",
+  "research/2026-10-30-ui-design-pack/pages-r3/STATE-BANKRUPT/mockup-1920-100-day.png（1920/100/day）"
+ ],
+ "design_note": "无 night 设计图，也无 125/150 同变体设计图：1280 对照 mockup.png、1920 对照 mockup-1920-100-day.png，night 按 day 设计结构对照，均注明“无同变体设计图”（1280@100 day、1920@100 day 除外）。",
+ "before_read_page": "读 1 张：suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/STATE-BANKRUPT-1280x720-150-day.png。对照本批同位置图，唯一可见变化是告警卡正文由“经营停止（本轮救助已使/用）；…”改为“经营停止，本轮救助已使/用；…”（D8 §2 W2 表 overview_panel.gd:479），其余区域一致，据此把下列 common diff 标为“仍在”（其余变体为推断）。",
+ "common_diff_all_rows": [
+  "仍在：顶部横幅标题为“本轮已结束”（设计“本轮已破产”），说明为“设备与场地仍可查看；重开前请核对保留项。”（设计“设备与场地保持可查看；开始新一轮前会说明清除与保留项。”）；横幅文字常规字重偏小；“开始新一轮…”按钮离开文字居中摆放（设计紧跟说明之后）",
+  "仍在：告警卡正文与设计不同——产品“本轮已破产，经营停止，本轮救助已使用；设备与场地保持可查看。”，设计“已使用本轮救助；全部收入为 0，无法支付最低维修费。”",
+  "仍在：本轮状态卡第三行“发电设备状态 / 本轮已停止”（设计“发电机 / 寿命耗尽”）；收入“— /秒”（设计 0/秒）；行间无分隔线（设计有）；卡片标题非粗体",
+  "仍在：地图上无“G1 · 寿命耗尽”标签（设计有）",
+  "仍在：顶栏右侧“本轮结束”前多一个警告图标；顶栏金币 980（设计 0，属真实数值差异，记录不判）",
+  "仍在：本轮状态卡、新一轮卡底部多出空白（125/150 及 1920 更明显），设计卡片紧凑"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/STATE-BANKRUPT-1280x720-100-day.png",
+   "sha256_from_list": "58b68484c3a28deee085004d324a410b6f74fc365722b0081d0bd0020f8a75d2（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：common_diff_all_rows 全部（对照 mockup.png，同变体）", "告警卡正文“…本轮救助已使用；设备与场 / 地保持可查看。”；新一轮“…成就与图纸 / 保留。”——均为汉字间断行，§12 允许"],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无行首禁则、无行尾 ≥2 字空白"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读（batch7_review 为 null）",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/STATE-BANKRUPT-1280x720-125-day.png",
+   "sha256_from_list": "5a8f18b48c495520882b30009fa666fbff7486980d8c091c86dd91727191d83f（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：common_diff_all_rows 全部（无同变体设计图，对照 mockup.png）", "告警卡“…本轮救助已使用；设 / 备与场地保持可查看。”、新一轮“…成就与图 / 纸保留。”——汉字间断行，§12 允许"],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无§12 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读（batch7_review 为 null）",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/STATE-BANKRUPT-1280x720-150-day.png",
+   "sha256_from_list": "a7e7f615fbae4c046bad5b9248e41ea9604b9158e2f2700f4eb6b0aff246efcc（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": [
+    "仍在：common_diff_all_rows 全部（无同变体设计图，对照 mockup.png）",
+    "按 §12 不计：告警卡“…本轮救助已使 / 用；设备与场地保持可查看。”（C2-R9g14B7-BANKRUPT-SHIYONG-SPLIT，汉字间断行）；括号已改为逗号，第二行以“用”开头，无行首标点；首行行尾约 1.4 字（推断，<2 字）",
+    "按 §12 不计：新一轮“…成就 / 与图纸保留。”（与设计断点不同，汉字间断行）"
+   ],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无§12 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "读 suite-r3r9g14b7-r2/.../STATE-BANKRUPT-1280x720-150-day.png（见 before_read_page）",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/STATE-BANKRUPT-1280x720-100-night.png",
+   "sha256_from_list": "eb1acca6909e2a59900218ea6161db9baf3519536aca1364dd8a5a08506f8b1b（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：common_diff_all_rows 全部（无 night 设计图，按 mockup.png 结构对照）", "断行同 1280@100 day（“设备与场 / 地”“图纸 / 保留”），§12 允许"],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无§12 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读（batch7_review 为 null）",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/STATE-BANKRUPT-1280x720-125-night.png",
+   "sha256_from_list": "fb5cd3f290c869c04c3b3205116345dc65e3fc6460e0ce75bbf3459b1f5bcf02（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：common_diff_all_rows 全部（无 night 设计图）", "断行同 1280@125 day（“设 / 备”“图 / 纸”），§12 允许"],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无§12 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读（batch7_review 为 null）",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/STATE-BANKRUPT-1280x720-150-night.png",
+   "sha256_from_list": "1c5778e641a03a743c34844756548246ac5a7caca7c886c8c90fb3db59b6453a（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：common_diff_all_rows 全部（无 night 设计图）", "按 §12 不计：告警卡“已使 / 用；”（C2-R9g14B7-BANKRUPT-SHIYONG-SPLIT）；无行首标点", "按 §12 不计：新一轮“成就 / 与图纸保留。”"],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无§12 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-100-day.png",
+   "sha256_from_list": "b542a3e32f1aa7fbba4d4d78acd864c5838c7855ae15bbe1ac830abc49dede5d（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": [
+    "仍在：common_diff_all_rows 全部（对照 mockup-1920-100-day.png，同变体）",
+    "按 §12 不计：新一轮“…成就与图 / 纸保留。”（第七批记“图纸”拆开；设计为“成就与 / 图纸保留。”，汉字间断行）",
+    "告警卡“…本轮救助已使用；设 / 备与场地保持可查看。”——首行以“；设”结尾，汉字间断行，无行首标点"
+   ],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无§12 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-125-day.png",
+   "sha256_from_list": "bb702c3096458d7f6b8027c5ddc5c2b5d7759b7639c697b66720f1230edcbb29（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": [
+    "仍在：common_diff_all_rows 全部（无同变体设计图，对照 mockup-1920-100-day.png）",
+    "已不在：告警卡“已使 / 用）；”拆分与首行约 2 字行尾空白——现首行“本轮已破产，经营停止，本轮救助已使用；”（以“；”结尾，紧贴内边），第二行“设备与场地保持可查看。”",
+    "新一轮“…成就与 / 图纸保留。”，与设计断点一致"
+   ],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "D8 W2 改文案后 1920@125 无行尾空白、无行首标点"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/STATE-BANKRUPT-1920x1080-150-day.png",
+   "sha256_from_list": "06ec0ed41a2ef6c33f23fb27200d7d6dae99a33ca722b99de0cf9c79b6add51f（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": [
+    "仍在：common_diff_all_rows 全部（无同变体设计图，对照 mockup-1920-100-day.png）",
+    "按 §12 不计：告警卡“…本轮救助已使 / 用；设备与场地保持可查看。”（汉字间断行；首行止于 x≈1857，距内边 ≈1890 约 33 px，约 1.6 字，推断 <2 字）",
+    "按 §12 不计：新一轮“…成就 / 与图纸保留。”"
+   ],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无§12 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/STATE-BANKRUPT-1920x1080-100-night.png",
+   "sha256_from_list": "4198f370eefe68c9e86396490ad724f1231b994c707268f54d4b6870ca685a2b（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：common_diff_all_rows 全部（无 night 设计图，按 mockup-1920-100-day.png 结构对照）", "断行同 1920@100 day（“设 / 备”“图 / 纸”），§12 允许"],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无§12 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读（batch7_review 为 null）",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/STATE-BANKRUPT-1920x1080-125-night.png",
+   "sha256_from_list": "d78437e11fca80d5d02582264c0bf8d4f289b617b3a0bd423bfe6a676521c4a5（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：common_diff_all_rows 全部（无 night 设计图）", "已不在：告警卡“已使 / 用）；”——现首行以“已使用；”结尾，第二行“设备与场地保持可查看。”"],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "同 1920@125 day"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读",
+   "viewed": "Read 本图"
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/STATE-BANKRUPT-1920x1080-150-night.png",
+   "sha256_from_list": "76c4ddd42583dddcdcc3263bda8edf28d5584cd89a305dcd6405a3981f1d6389（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": ["仍在：common_diff_all_rows 全部（无 night 设计图）", "按 §12 不计：告警卡“已使 / 用；”（无行首标点）", "按 §12 不计：新一轮“成就 / 与图纸保留。”"],
+   "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无§12 问题"}],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "未读",
+   "viewed": "Read 本图"
+  }
+ ]
+}

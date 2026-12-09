@@ -1,0 +1,965 @@
+{
+  "contract_version": "formal-f1-content-1.0.1",
+  "buildings": [
+    {
+      "id": "G1",
+      "name": "风力发电机",
+      "role": "generator",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ]
+      ],
+      "shape_name": "one",
+      "purchase_C": 360,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "power_E_s": "24",
+        "heat_H_s": "1",
+        "dispatch": "constant"
+      },
+      "upgrades": {
+        "0_to_1_C": 288,
+        "1_to_2_C": 576,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": 600,
+        "normal_C_L0": 45,
+        "thermal_C_L0": 120,
+        "normal_duration_s": 5,
+        "thermal_duration_s": 10
+      }
+    },
+    {
+      "id": "G2",
+      "name": "太阳能阵列",
+      "role": "generator",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "square4",
+      "purchase_C": 900,
+      "unlock": "T3-00",
+      "parameters_L0": {
+        "power_E_s": "84",
+        "heat_H_s": "0",
+        "dispatch": "sun"
+      },
+      "upgrades": {
+        "0_to_1_C": 720,
+        "1_to_2_C": 1440,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": 1800,
+        "normal_C_L0": 55,
+        "thermal_C_L0": 150,
+        "normal_duration_s": 5,
+        "thermal_duration_s": 10
+      }
+    },
+    {
+      "id": "G3",
+      "name": "太阳能电站",
+      "role": "generator",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "shape_name": "rect6",
+      "purchase_C": 3600,
+      "unlock": "T4-00",
+      "parameters_L0": {
+        "power_E_s": "300",
+        "heat_H_s": "0",
+        "dispatch": "sun"
+      },
+      "upgrades": {
+        "0_to_1_C": 2880,
+        "1_to_2_C": 5760,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": 2400,
+        "normal_C_L0": 160,
+        "thermal_C_L0": 420,
+        "normal_duration_s": 5,
+        "thermal_duration_s": 10
+      }
+    },
+    {
+      "id": "G4",
+      "name": "燃煤发电厂",
+      "role": "generator",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "L3",
+      "purchase_C": 1400,
+      "unlock": "T2-00",
+      "parameters_L0": {
+        "power_E_s": "96",
+        "heat_H_s": "8",
+        "dispatch": "constant"
+      },
+      "upgrades": {
+        "0_to_1_C": 1120,
+        "1_to_2_C": 2240,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": 900,
+        "normal_C_L0": 150,
+        "thermal_C_L0": 420,
+        "normal_duration_s": 5,
+        "thermal_duration_s": 10
+      }
+    },
+    {
+      "id": "G5",
+      "name": "大型燃煤电厂",
+      "role": "generator",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "shape_name": "rect6",
+      "purchase_C": 6800,
+      "unlock": "T5-00",
+      "parameters_L0": {
+        "power_E_s": "360",
+        "heat_H_s": "28",
+        "dispatch": "constant"
+      },
+      "upgrades": {
+        "0_to_1_C": 5440,
+        "1_to_2_C": 10880,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": 1200,
+        "normal_C_L0": 600,
+        "thermal_C_L0": 1600,
+        "normal_duration_s": 5,
+        "thermal_duration_s": 10
+      }
+    },
+    {
+      "id": "G6",
+      "name": "燃气发电厂",
+      "role": "generator",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "square4",
+      "purchase_C": 4000,
+      "unlock": "T5-00",
+      "parameters_L0": {
+        "power_E_s": "140",
+        "heat_H_s": "6",
+        "dispatch": "residual_after_storage"
+      },
+      "upgrades": {
+        "0_to_1_C": 3200,
+        "1_to_2_C": 6400,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": 600,
+        "normal_C_L0": 240,
+        "thermal_C_L0": 660,
+        "normal_duration_s": 5,
+        "thermal_duration_s": 10
+      }
+    },
+    {
+      "id": "C1",
+      "name": "散热风扇",
+      "role": "cooler",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ]
+      ],
+      "shape_name": "one",
+      "purchase_C": 50,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "cooling_H_s": "3"
+      },
+      "upgrades": {
+        "0_to_1_C": 40,
+        "1_to_2_C": 80,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "C2",
+      "name": "散热器组",
+      "role": "cooler",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "shape_name": "v3",
+      "purchase_C": 500,
+      "unlock": "T2-00",
+      "parameters_L0": {
+        "cooling_H_s": "12"
+      },
+      "upgrades": {
+        "0_to_1_C": 400,
+        "1_to_2_C": 800,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "C3",
+      "name": "冷却塔",
+      "role": "cooler",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "T4",
+      "purchase_C": 1600,
+      "unlock": "T4-00",
+      "parameters_L0": {
+        "cooling_H_s": "40"
+      },
+      "upgrades": {
+        "0_to_1_C": 1280,
+        "1_to_2_C": 2560,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "S1",
+      "name": "储能电池柜",
+      "role": "storage",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ]
+      ],
+      "shape_name": "one",
+      "purchase_C": 300,
+      "unlock": "T2-00",
+      "parameters_L0": {
+        "capacity_E": "600",
+        "charge_E_s": "12",
+        "discharge_E_s": "12"
+      },
+      "upgrades": {
+        "0_to_1_C": 240,
+        "1_to_2_C": 480,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "S2",
+      "name": "储能电站",
+      "role": "storage",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "square4",
+      "purchase_C": 2400,
+      "unlock": "T3-00",
+      "parameters_L0": {
+        "capacity_E": "12000",
+        "charge_E_s": "40",
+        "discharge_E_s": "30"
+      },
+      "upgrades": {
+        "0_to_1_C": 1920,
+        "1_to_2_C": 3840,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "S3",
+      "name": "快充储能站",
+      "role": "storage",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "shape_name": "v4",
+      "purchase_C": 3200,
+      "unlock": "T4-00",
+      "parameters_L0": {
+        "capacity_E": "6000",
+        "charge_E_s": "120",
+        "discharge_E_s": "120"
+      },
+      "upgrades": {
+        "0_to_1_C": 2560,
+        "1_to_2_C": 5120,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "U1",
+      "name": "居民供电接入站",
+      "role": "customer",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ]
+      ],
+      "shape_name": "one",
+      "purchase_C": 70,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "service_E_s": "60",
+        "customer_class": "resident"
+      },
+      "upgrades": {
+        "0_to_1_C": 56,
+        "1_to_2_C": 112,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "U2",
+      "name": "商业供电接入站",
+      "role": "customer",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "shape_name": "v3",
+      "purchase_C": 900,
+      "unlock": "T3-00",
+      "parameters_L0": {
+        "service_E_s": "240",
+        "customer_class": "commercial"
+      },
+      "upgrades": {
+        "0_to_1_C": 720,
+        "1_to_2_C": 1440,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "U3",
+      "name": "工业供电接入站",
+      "role": "customer",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "shape_name": "rect6",
+      "purchase_C": 2800,
+      "unlock": "T4-00",
+      "parameters_L0": {
+        "service_E_s": "800",
+        "customer_class": "industrial"
+      },
+      "upgrades": {
+        "0_to_1_C": 2240,
+        "1_to_2_C": 4480,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "R1",
+      "name": "研究室",
+      "role": "research",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ]
+      ],
+      "shape_name": "one",
+      "purchase_C": 140,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "load_E_s": "6",
+        "efficiency_RP_E": "0.10"
+      },
+      "upgrades": {
+        "0_to_1_C": 112,
+        "1_to_2_C": 224,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "R2",
+      "name": "研究中心",
+      "role": "research",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "L3",
+      "purchase_C": 1800,
+      "unlock": "T3-00",
+      "parameters_L0": {
+        "load_E_s": "24",
+        "efficiency_RP_E": "0.15"
+      },
+      "upgrades": {
+        "0_to_1_C": 1440,
+        "1_to_2_C": 2880,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "R3",
+      "name": "实验基地",
+      "role": "research",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "shape_name": "rect6",
+      "purchase_C": 6400,
+      "unlock": "T4-00",
+      "parameters_L0": {
+        "load_E_s": "100",
+        "efficiency_RP_E": "0.20"
+      },
+      "upgrades": {
+        "0_to_1_C": 5120,
+        "1_to_2_C": 10240,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "N1",
+      "name": "升压站",
+      "role": "network",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "square4",
+      "purchase_C": 120,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "throughput_E_s": "80",
+        "stage": "step_up"
+      },
+      "upgrades": {
+        "0_to_1_C": 96,
+        "1_to_2_C": 192,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "N2",
+      "name": "输电塔",
+      "role": "network",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "shape_name": "v2",
+      "purchase_C": 80,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "throughput_E_s": "80",
+        "stage": "transmission"
+      },
+      "upgrades": {
+        "0_to_1_C": 64,
+        "1_to_2_C": 128,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "N3",
+      "name": "降压变电站",
+      "role": "network",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "square4",
+      "purchase_C": 120,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "throughput_E_s": "80",
+        "stage": "step_down"
+      },
+      "upgrades": {
+        "0_to_1_C": 96,
+        "1_to_2_C": 192,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "N4",
+      "name": "配电站",
+      "role": "network",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "shape_name": "v3",
+      "purchase_C": 80,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "throughput_E_s": "80",
+        "stage": "distribution"
+      },
+      "upgrades": {
+        "0_to_1_C": 64,
+        "1_to_2_C": 128,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    }
+  ],
+  "level_factors": {
+    "generator": {
+      "power": [
+        "1",
+        "1.30",
+        "1.70"
+      ],
+      "heat": [
+        "1",
+        "1.25",
+        "1.60"
+      ]
+    },
+    "cooler": {
+      "cooling": [
+        "1",
+        "1.40",
+        "2.00"
+      ]
+    },
+    "storage": {
+      "capacity": [
+        "1",
+        "1.50",
+        "2.00"
+      ],
+      "rates": [
+        "1",
+        "1.25",
+        "1.50"
+      ]
+    },
+    "customer": {
+      "service": [
+        "1",
+        "1.40",
+        "2.00"
+      ]
+    },
+    "research": {
+      "load": [
+        "1",
+        "1.40",
+        "2.00"
+      ],
+      "efficiency": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "network": {
+      "throughput": [
+        "1",
+        "1.40",
+        "2.00"
+      ]
+    },
+    "maintenance_cost": [
+      "1",
+      "1.20",
+      "1.50"
+    ]
+  }
+}

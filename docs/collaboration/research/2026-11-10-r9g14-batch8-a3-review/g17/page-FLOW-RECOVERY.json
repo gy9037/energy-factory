@@ -1,0 +1,49 @@
+{
+  "page": "FLOW-RECOVERY",
+  "design_read": ["pages-r3/FLOW-RECOVERY/mockup-1920-100-day.png"],
+  "design_note": "只读 1920/100/day 设计图；1280@150 night 与 1920@125 night 无同变体设计图，均对照 mockup-1920-100-day.png。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/FLOW-RECOVERY-1280x720-150-night.png",
+      "sha256_from_list": "afc31abb05915d599c3bae8bacbd390a188eba7f67c52e0921145f1604eb4508（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。弹窗结构与设计不一致：设计标题“离线结果 · 已计入存档”+ 两行说明 + 2×3 指标卡（有效时长/截断时长/金币变化/研究点 变化/维修 / 救助/热损坏），产品为“离线经营结果（已计入存档）”标题 + 5 行纯文字清单，无指标卡；设计弹窗正文无“以上结果已经结算并保存…”句。底栏状态行为产品通知条而非设计操作提示。batch7_review 为 null（第七批该位置无记录）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "弹窗 5 行文字、底栏通知均各占一行，无行首禁则标点、无数字/单位分离、无拉丁/数字串拆开、无非段末行行尾空白。右栏被弹窗覆盖，可见部分无断行问题。"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/FLOW-RECOVERY-1920x1080-100-day.png",
+      "sha256_from_list": "f47431dca16da85b80cf770fe7edff853bd333fa626ea59cf4a0672a827054cb（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图。弹窗：标题文案（“离线经营结果（已计入存档）”vs 设计“离线结果 · 已计入存档”）、缺 2×3 指标卡改为纯文字清单、弹窗尺寸与位置不同（产品约 580–1340×393–686，设计 535–1385×278–800）；右栏收入卡为“当前收入/累计收入/已记录…”三行，设计为“售电收入 · 待结算 / 首次经营结算后更新”；顶栏数值字重层级与设计不同；地图视口左上多“适配视口 · 81%”；底栏为通知条而非设计操作提示。batch7_review 为 null。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "弹窗正文、右栏、底栏均单行，无四条断行问题。"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/FLOW-RECOVERY-1920x1080-125-night.png",
+      "sha256_from_list": "61f17a534d4e28f30fc541b20810a6f352a062bb1473b6d92d9a02a109b24d04（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。仍在：弹窗标题/纯文字清单/缺指标卡等同 1920@100 各项；仍在：地图视口上下深色空带（约 y133–150、y1012–1030）。",
+      "batch8_items": [
+        {"item": "W1/W2 断行", "verdict": "resolved", "note": "弹窗正文 5 行、右栏、底栏均单行，无四条断行问题。"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    }
+  ]
+}

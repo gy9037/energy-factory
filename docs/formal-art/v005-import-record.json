@@ -1,0 +1,648 @@
+{
+ "purpose": "FT09 art batch C: v005 building increments, approved day/r0 only",
+ "generator": "docs/formal-art/v005_import.py",
+ "source_root_relative_to_repo": "research",
+ "runtime_selection": "FT09-art-baseline-20261016/runtime-selection.json",
+ "runtime_selection_sha256": "211edad74765aa2f950ee8856df809c24f817e08fcd221e6765f0ca0adb0040d",
+ "baseline_sha256sums_sha256": "cdeb4ce8ee47fd876ab01f8a0ab4503a896f76a03f9274c8ed448dc43ca33750",
+ "approval": "research/FT09-art-baseline-20261016/approval-20261016T2025.json",
+ "package_zip": "RI-P5-formal-art-draft/deliveries/FT09-B03-redraw-v006-grassland.zip",
+ "package_zip_sha256": "257144f30584523f9fdce40f8c87bb65a8c4e8a3d02d720f693e9cf098612ecf",
+ "manifest_sha256": "e038a8aed29fca5fee2a2693537739b9835c866e738a807087b09d0b4d25758b",
+ "zip_sha256sums_sha256": "4b797987afaced50956aec778d2a4f1db495c3b59c66735418b1e93c58372c5d",
+ "package_resources_json_sha256": "4027c3201438a4bc2adbe52bd88e7da0ae70f4dbebc59c316de6392882a4b395",
+ "package_resources_status_note": "the package resources.json still says review/user review pending; superseded for day/r0 by the approval record and runtime-selection 'approved day/r0 only'",
+ "b04_profiles": "research/RI-P5-formal-art-draft/2026-10-16-ft09-b04-state-motion-v004/profiles.json",
+ "b04_profiles_sha256": "26c0b93aa2dc1b9d46d51ec828d80fd10b93d9b10b8a5d9532d21257ca56da91",
+ "staging": "whitelisted ZIP members extracted to a temporary directory, verified, then removed",
+ "copy_transform": "namespace-prefix normalization (the only transform of the written copy): the delivered v005 sources (ElementTree output) put every drawing element in the SVG namespace through the prefix ns0 (<ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\">, children <ns0:...>); Godot's SVG importer (ThorVG) does not resolve namespace prefixes and drops those elements, so the texture imported fully transparent (void run ft09/run-20261017T211020Z-artC). The copy replaces '<ns0:' with '<' and '</ns0:' with '</' and removes 'xmlns:ns0=\"http://www.w3.org/2000/svg\"'; nothing else changes. Gates: ns0 is the only prefix, it is bound only to the SVG namespace, no attribute is prefixed, the root declares the SVG default namespace, the root tag is unchanged, and the namespace-aware ElementTree parse of the copy equals that of the source (tag, attributes, text and tail of every element). A source without ns0 is written unchanged.",
+ "svg_import_scale": 2.0,
+ "display": "same as art_v004: sprite top-left = footprint top-left cell - placement anchor (canvas px) x 0.96 x map zoom; the negative viewBox origin is the placement anchor, so canvas px and anchors keep the v004 values",
+ "missing_combinations": {
+  "count": 35,
+  "policy": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+  "runtime_selection_excluded": [
+   "v004 map/menu variants of C1/S1/C3/G2/G3 as silent fallback for missing v005 variants"
+  ],
+  "note": "not reported as v005 complete; each combination is listed under its kind"
+ },
+ "frozen_v004": "unchanged (separate directory assets/formal/art-v004)",
+ "rollback": "drop the kind from KINDS (or empty it) and re-run, then delete the files --check reports as extra; the kind draws art_v004 in every combination",
+ "not_imported": [
+  "increments/v005-proposal/previews/<K>-r0-day.png (verification reference only)",
+  "increments/v005-proposal/lod/<K>-32|48|64.png and <K>-size-check-source.svg (menu is text-only)",
+  "v005 r90/r180/r270 day and all night variants (not delivered; nothing derived or invented)",
+  "10 v005 menu derivatives (not delivered; the build menu has no icons)"
+ ],
+ "kinds": [
+  {
+   "kind": "C1",
+   "runtime_selection_id": "FT09-v005-C1",
+   "status": "approved day/r0 only",
+   "source": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C1-r0-day-v005-proposal.svg",
+   "source_sha256": "78ea82fef416d13916fe66a78cc26ed1c715181858f3791cc7436964ab7850d0",
+   "source_bytes": 4370,
+   "dest": "assets/formal/art-v005/buildings/C1-r0-day-v005-proposal.svg",
+   "dest_sha256": "840b7395f56661f2d6937ad5ea5620197db9563726f548c91a2d2466d803628a",
+   "dest_bytes": 4056,
+   "dest_transform": {
+    "changed": true,
+    "ns0_elements_unprefixed": 44,
+    "ns0_declarations_removed": 2,
+    "infoset_equal_to_source": true
+   },
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox_origin": [
+     -12,
+     -30
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "b04_primary_slot_in_viewbox": [
+     8,
+     7
+    ]
+   },
+   "footprint_r0": [
+    [
+     0,
+     0
+    ]
+   ],
+   "preview_not_copied": {
+    "increments/v005-proposal/previews/C1-r0-day.png": "79acc164dd2265fbc096c8ebd72445adaf64fb439e8fb420fc6b4b1dbfe3d98f",
+    "size": [
+     124,
+     135
+    ]
+   },
+   "package_review_status": "user review pending; not a replacement of frozen v004",
+   "combinations": [
+    {
+     "rotation": 0,
+     "theme": "day",
+     "drawn": "v005",
+     "file": "assets/formal/art-v005/buildings/C1-r0-day-v005-proposal.svg",
+     "sha256": "840b7395f56661f2d6937ad5ea5620197db9563726f548c91a2d2466d803628a",
+     "source_sha256": "78ea82fef416d13916fe66a78cc26ed1c715181858f3791cc7436964ab7850d0"
+    },
+    {
+     "rotation": 0,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/c1-r0-night-v004.svg",
+     "sha256": "ba77c93f66ce63532a3f826f8ed74e0c0418b012d94e1b2a20a2d1ca4fc181c7"
+    },
+    {
+     "rotation": 90,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/c1-r90-day-v004.svg",
+     "sha256": "9e015bfca874c223f3be069ee99ad9ddd74135e4d27961868cf4b899af847cc3"
+    },
+    {
+     "rotation": 90,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/c1-r90-night-v004.svg",
+     "sha256": "cf2cd3947bf88c2543d45fd45005a7ee5f15b58b13b39702973912eeef9fbab4"
+    },
+    {
+     "rotation": 180,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/c1-r180-day-v004.svg",
+     "sha256": "b59989a92cc56cdad15c91d824bceec02def01dace61da11e254a683da7aabfc"
+    },
+    {
+     "rotation": 180,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/c1-r180-night-v004.svg",
+     "sha256": "97abd93018e1bf6b2c886f4ee88a136a9518633e26ad00fa1e32621515e65337"
+    },
+    {
+     "rotation": 270,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/c1-r270-day-v004.svg",
+     "sha256": "a26cb1f24b0c90cf4b8f64e9524c8d1e57834597b123aa2aee57194fb1517f82"
+    },
+    {
+     "rotation": 270,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/c1-r270-night-v004.svg",
+     "sha256": "ec642ae50263ebb944e27c37b67cf2036c4dc70309b7441a3e4a3b769b2f0e17"
+    }
+   ]
+  },
+  {
+   "kind": "S1",
+   "runtime_selection_id": "FT09-v005-S1",
+   "status": "approved day/r0 only",
+   "source": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/S1-r0-day-v005-proposal.svg",
+   "source_sha256": "ea03c2b96d3d6097f6dc1c56a77b78705f4f8680ac7fda637acbc5c137fff9ab",
+   "source_bytes": 2825,
+   "dest": "assets/formal/art-v005/buildings/S1-r0-day-v005-proposal.svg",
+   "dest_sha256": "50924e79cbddac67109fdc8cb7497f6ce946aa4a69d61de49259c0181fd4e7dc",
+   "dest_bytes": 2643,
+   "dest_transform": {
+    "changed": true,
+    "ns0_elements_unprefixed": 23,
+    "ns0_declarations_removed": 2,
+    "infoset_equal_to_source": true
+   },
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"135\" viewBox=\"-12 -30 124 135\">",
+   "geometry": {
+    "canvas": [
+     124,
+     135
+    ],
+    "viewbox_origin": [
+     -12,
+     -30
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "b04_primary_slot_in_viewbox": [
+     8,
+     7
+    ]
+   },
+   "footprint_r0": [
+    [
+     0,
+     0
+    ]
+   ],
+   "preview_not_copied": {
+    "increments/v005-proposal/previews/S1-r0-day.png": "941328f2435bfca82287f8fe9d72dc5e30cc5f30e3f79f280bd740f901e26035",
+    "size": [
+     124,
+     135
+    ]
+   },
+   "package_review_status": "user review pending; not a replacement of frozen v004",
+   "combinations": [
+    {
+     "rotation": 0,
+     "theme": "day",
+     "drawn": "v005",
+     "file": "assets/formal/art-v005/buildings/S1-r0-day-v005-proposal.svg",
+     "sha256": "50924e79cbddac67109fdc8cb7497f6ce946aa4a69d61de49259c0181fd4e7dc",
+     "source_sha256": "ea03c2b96d3d6097f6dc1c56a77b78705f4f8680ac7fda637acbc5c137fff9ab"
+    },
+    {
+     "rotation": 0,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/s1-r0-night-v004.svg",
+     "sha256": "57aa59da71ca35c05a3f7a94d13614a3cbe7f9ab4b8a5c9aa185a288bc5165f5"
+    },
+    {
+     "rotation": 90,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/s1-r90-day-v004.svg",
+     "sha256": "6ec4bc3504c8645ad80971a37e739fa38a1b0ac5c0dae776c0a8e4c1cc161d0e"
+    },
+    {
+     "rotation": 90,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/s1-r90-night-v004.svg",
+     "sha256": "32ec5465dc7f63cedc4fa94db55c2dac5a125e5f94c9b29293e03be01cba8af8"
+    },
+    {
+     "rotation": 180,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/s1-r180-day-v004.svg",
+     "sha256": "49ae649526ca72efa39cc0416ff5e2adafb6b3feb614611c0ce00b998e51b098"
+    },
+    {
+     "rotation": 180,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/s1-r180-night-v004.svg",
+     "sha256": "e8f19ba5f96241866a7e80cb7b0f9a9a8761a33d56c99157ee6130d0f68f0934"
+    },
+    {
+     "rotation": 270,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/s1-r270-day-v004.svg",
+     "sha256": "9ff0d56e57468a61b6b4a79855674094ecc1bb8524c43a6a2b0302c4b924f25d"
+    },
+    {
+     "rotation": 270,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/s1-r270-night-v004.svg",
+     "sha256": "838c0be335e2e1231053015a2f4ddee8d803d08c7aea13a4b65b38f35523b5b9"
+    }
+   ]
+  },
+  {
+   "kind": "C3",
+   "runtime_selection_id": "FT09-v005-C3",
+   "status": "approved day/r0 only",
+   "source": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/C3-r0-day-v005-proposal.svg",
+   "source_sha256": "a454555b729aa3ef15d347894c2a9e3c9433edd40d6d2395937e7e5960dae3f0",
+   "source_bytes": 9690,
+   "dest": "assets/formal/art-v005/buildings/C3-r0-day-v005-proposal.svg",
+   "dest_sha256": "5d480037cfaf5db82efd31aa27bf83e72c52072907fae5627b194af75f040718",
+   "dest_bytes": 7825,
+   "dest_transform": {
+    "changed": true,
+    "ns0_elements_unprefixed": 73,
+    "ns0_declarations_removed": 39,
+    "infoset_equal_to_source": true
+   },
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"324\" height=\"210\" viewBox=\"-12 -30 324 210\">",
+   "geometry": {
+    "canvas": [
+     324,
+     210
+    ],
+    "viewbox_origin": [
+     -12,
+     -30
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "b04_primary_slot_in_viewbox": [
+     8,
+     7
+    ]
+   },
+   "footprint_r0": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "preview_not_copied": {
+    "increments/v005-proposal/previews/C3-r0-day.png": "cbf1f641446829a25495b1e65e61fc4d8232b1095c3afbd49fa3600255b98196",
+    "size": [
+     324,
+     210
+    ]
+   },
+   "package_review_status": "user review pending; not a replacement of frozen v004",
+   "combinations": [
+    {
+     "rotation": 0,
+     "theme": "day",
+     "drawn": "v005",
+     "file": "assets/formal/art-v005/buildings/C3-r0-day-v005-proposal.svg",
+     "sha256": "5d480037cfaf5db82efd31aa27bf83e72c52072907fae5627b194af75f040718",
+     "source_sha256": "a454555b729aa3ef15d347894c2a9e3c9433edd40d6d2395937e7e5960dae3f0"
+    },
+    {
+     "rotation": 0,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/c3-r0-night-v004.svg",
+     "sha256": "7aa21305bb8035655ec01639809b442a3d1cec4d9a1e23631c832c841e51081e"
+    },
+    {
+     "rotation": 90,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/c3-r90-day-v004.svg",
+     "sha256": "87cfa1199f26f45624a2fce9b215bf328ebc79469076fc704234b18b6f485033"
+    },
+    {
+     "rotation": 90,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/c3-r90-night-v004.svg",
+     "sha256": "62748bd211b041b8e9ed33b529dc09a1d4bcdd302a3f30403483058393426e42"
+    },
+    {
+     "rotation": 180,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/c3-r180-day-v004.svg",
+     "sha256": "34c9b56a10b5cbb21beb00e36245c2c984cd30e314ff07c8cdf7bb9539da5724"
+    },
+    {
+     "rotation": 180,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/c3-r180-night-v004.svg",
+     "sha256": "8f41152a9b929a7c8a22788157e6868ca6619cd7461ec1b1c7710e106381a151"
+    },
+    {
+     "rotation": 270,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/c3-r270-day-v004.svg",
+     "sha256": "740e08c9b5ed9b3b2a5cfabec6f787ec4d0d5e8d4df0579a12bd28c4939f8fad"
+    },
+    {
+     "rotation": 270,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/c3-r270-night-v004.svg",
+     "sha256": "3e88cb07c31e9261814ac726706a170ddd4e1cd0aa39e409db793044b2ee92d2"
+    }
+   ]
+  },
+  {
+   "kind": "G2",
+   "runtime_selection_id": "FT09-v005-G2",
+   "status": "approved day/r0 only",
+   "source": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G2-r0-day-v005-proposal.svg",
+   "source_sha256": "536c8c770955299654fa29e7273021a70375796c3bd41c3c92c7985cdddd55fb",
+   "source_bytes": 5683,
+   "dest": "assets/formal/art-v005/buildings/G2-r0-day-v005-proposal.svg",
+   "dest_sha256": "9eec34a07921548dd602fdd3045ee83ffc2bac7420cc8329e96811f3da75ed70",
+   "dest_bytes": 5397,
+   "dest_transform": {
+    "changed": true,
+    "ns0_elements_unprefixed": 46,
+    "ns0_declarations_removed": 2,
+    "infoset_equal_to_source": true
+   },
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"224\" height=\"210\" viewBox=\"-12 -30 224 210\">",
+   "geometry": {
+    "canvas": [
+     224,
+     210
+    ],
+    "viewbox_origin": [
+     -12,
+     -30
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "b04_primary_slot_in_viewbox": [
+     8,
+     7
+    ]
+   },
+   "footprint_r0": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "preview_not_copied": {
+    "increments/v005-proposal/previews/G2-r0-day.png": "09fa4a6f0030df1f602d259e5d85d444dd0451a1dc6a794a666cd1fb650d15cb",
+    "size": [
+     224,
+     210
+    ]
+   },
+   "package_review_status": "user review pending; not a replacement of frozen v004",
+   "combinations": [
+    {
+     "rotation": 0,
+     "theme": "day",
+     "drawn": "v005",
+     "file": "assets/formal/art-v005/buildings/G2-r0-day-v005-proposal.svg",
+     "sha256": "9eec34a07921548dd602fdd3045ee83ffc2bac7420cc8329e96811f3da75ed70",
+     "source_sha256": "536c8c770955299654fa29e7273021a70375796c3bd41c3c92c7985cdddd55fb"
+    },
+    {
+     "rotation": 0,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/g2-r0-night-v004.svg",
+     "sha256": "ab287eb066139c56be04bca36b110c4037db3eb86e8ce2969dcecb89d32ce270"
+    },
+    {
+     "rotation": 90,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/g2-r90-day-v004.svg",
+     "sha256": "fffd314b16068a404c8cef56c8bc320991265e01cd6a1a5097094e9c143c6907"
+    },
+    {
+     "rotation": 90,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/g2-r90-night-v004.svg",
+     "sha256": "e9f406ab2bfc404e25379083fa1e8ebaaf02dfb260778c6201a82389718c5b7d"
+    },
+    {
+     "rotation": 180,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/g2-r180-day-v004.svg",
+     "sha256": "88ac68e2d4617575f307654ae979d7441d964f86ae0cb7a6d6d7a0309188eb6a"
+    },
+    {
+     "rotation": 180,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/g2-r180-night-v004.svg",
+     "sha256": "0b11dcd0762631a4c380dff8c1b05e895afdfe422c0f522712fc765526c39587"
+    },
+    {
+     "rotation": 270,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/g2-r270-day-v004.svg",
+     "sha256": "489e42a7600d6a58319812ca113c7101e3d6703abbf2f90a9441ae4eb30c2b71"
+    },
+    {
+     "rotation": 270,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/g2-r270-night-v004.svg",
+     "sha256": "53b11437c27f530be292ebb1f8261b3bf1d5cfc8325ae082a7ba01b03deac933"
+    }
+   ]
+  },
+  {
+   "kind": "G3",
+   "runtime_selection_id": "FT09-v005-G3",
+   "status": "approved day/r0 only",
+   "source": "2026-10-15-ft09-b03-redraw-v006-grassland/increments/v005-proposal/sources/G3-r0-day-v005-proposal.svg",
+   "source_sha256": "45059ccc877ba1aa3fbd69f132c86b6710f9b64e4cb8c0eebeffff813e61ae45",
+   "source_bytes": 10798,
+   "dest": "assets/formal/art-v005/buildings/G3-r0-day-v005-proposal.svg",
+   "dest_sha256": "38d032c60dbe78058b4c13498182f21de56c20a52ecf186820ab53c359922ff9",
+   "dest_bytes": 10344,
+   "dest_transform": {
+    "changed": true,
+    "ns0_elements_unprefixed": 86,
+    "ns0_declarations_removed": 2,
+    "infoset_equal_to_source": true
+   },
+   "svg_root": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"324\" height=\"210\" viewBox=\"-12 -30 324 210\">",
+   "geometry": {
+    "canvas": [
+     324,
+     210
+    ],
+    "viewbox_origin": [
+     -12,
+     -30
+    ],
+    "placement_anchor": [
+     12,
+     30
+    ],
+    "status_anchor": [
+     20,
+     37
+    ],
+    "b04_primary_slot_in_viewbox": [
+     8,
+     7
+    ]
+   },
+   "footprint_r0": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "preview_not_copied": {
+    "increments/v005-proposal/previews/G3-r0-day.png": "b21615b74f5bf3d3275f89b8a8bb49721e2efc3d6908aa5832e560f936a3b8f8",
+    "size": [
+     324,
+     210
+    ]
+   },
+   "package_review_status": "user review pending; not a replacement of frozen v004",
+   "combinations": [
+    {
+     "rotation": 0,
+     "theme": "day",
+     "drawn": "v005",
+     "file": "assets/formal/art-v005/buildings/G3-r0-day-v005-proposal.svg",
+     "sha256": "38d032c60dbe78058b4c13498182f21de56c20a52ecf186820ab53c359922ff9",
+     "source_sha256": "45059ccc877ba1aa3fbd69f132c86b6710f9b64e4cb8c0eebeffff813e61ae45"
+    },
+    {
+     "rotation": 0,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/g3-r0-night-v004.svg",
+     "sha256": "646fcd290a9246c6ed78675ace7112c376759733db91f01c71afdeafd11a7150"
+    },
+    {
+     "rotation": 90,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/g3-r90-day-v004.svg",
+     "sha256": "d33ba558d5fb3e9be11b2e9e264f5615b502c629a4238caa761baf7e13101767"
+    },
+    {
+     "rotation": 90,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/g3-r90-night-v004.svg",
+     "sha256": "28754f49a77c527905cc65d65b502c04ed758c97ef122926a97f8d95307c9aff"
+    },
+    {
+     "rotation": 180,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/g3-r180-day-v004.svg",
+     "sha256": "0dc1c2005f1cf2b1748997e379463e6ab717adad06a7f9b7e7fdef2b717dd1bb"
+    },
+    {
+     "rotation": 180,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/g3-r180-night-v004.svg",
+     "sha256": "c9b3810c4d53c8f8be53e30e0aa630de05abb19aaef083d484e19a3e40c1bcff"
+    },
+    {
+     "rotation": 270,
+     "theme": "day",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/g3-r270-day-v004.svg",
+     "sha256": "7ad8da9cc6a3b9ec1819fc84719d8e633110f8890dd00cb8f59646602f465269"
+    },
+    {
+     "rotation": 270,
+     "theme": "night",
+     "drawn": "v004 (explicit fallback: no v005 source delivered; policy A pending the coordinator's ruling)",
+     "file": "assets/formal/art-v004/buildings/g3-r270-night-v004.svg",
+     "sha256": "e84eef2cfb30427a378e0f8d01964f4811966b25ef98a3b9a173e357150e04ff"
+    }
+   ]
+  }
+ ]
+}

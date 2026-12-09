@@ -1,0 +1,56 @@
+{
+  "page": "SYS-PROGRESS-DONE",
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/SYS-PROGRESS-DONE/mockup.png"
+  ],
+  "design_note": "mockup-1920-100-day.png 未读（三张产品图均无弹窗，页面级差异已可由 mockup.png 判定）。",
+  "before_read": [],
+  "common_diff": "设计为主界面上的“本地进度已保存”弹窗（本地成就 1/6、经营教程 1/8；“首次售电与教程完成已记录。”；A01 已保存、A02–A06 未完成；H14 提示句；“查看通知历史”“知道了”）。三张产品图都只有主界面（地图、右栏收入与供电、经营概况），无任何进度弹窗，页面主体整块缺失（blocker 级页面差异，任务表“不在本批”已列 SYS-PROGRESS-DONE 无弹窗）。底层收入卡为“当前收入/累计收入/已记录…”（设计“售电收入 · 待结算”）。顶栏铃铛有未读橙点。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/SYS-PROGRESS-DONE-1280x720-100-day.png",
+      "sha256_from_list": "7bdb6696964b91744b7b9b2f72e6d8e4dc416b7ca44221fb65446e04d3060baa（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup.png。仍在：“本地进度已保存”弹窗缺失（blocker，既有，不在本批）；仍在：底层收入卡状态与设计不同。右栏三卡完整，无半行；目视与第七批记述无可辨差异（未读 before）。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏收入、供电路径、经营概况三卡完整，无半露文字行"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "可见文字均单行，无文字消失、截断、布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/SYS-PROGRESS-DONE-1920x1080-125-night.png",
+      "sha256_from_list": "738768f558f023ea531f27e8f32cafccf853072ebaa2493f6e635a1d9e517672（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup.png）。仍在：弹窗缺失（blocker，既有）；仍在：底层收入卡状态不同；仍在：地图视口上下各一条深色空带（约 y133–150、y1012–1030）。右栏无半行。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏三卡完整"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题，无文字消失"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/SYS-PROGRESS-DONE-1920x1080-150-night.png",
+      "sha256_from_list": "39e5ecb383a807bd8b673f63c3844a48143e0b7dfb2e425c6a399aa9eb72b806（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（对照 mockup.png）。仍在：无“本地进度已保存”弹窗，页面主体缺失（C2-R9g14B8-SYS-PROGRESS-DONE-1920-150-NIGHT-NO-DIALOG，blocker，既有，不在本批）；顶栏铃铛未读橙点。右栏无半行。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "右栏三卡完整"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "可见文字均单行；设计弹窗正文不在画面中，无法检查其断行"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

@@ -1,0 +1,628 @@
+{
+  "contract_version": "formal-f1-content-1.0.0",
+  "bootstrap_F01": [
+    {
+      "kind": "G1",
+      "anchor": [
+        2,
+        2
+      ],
+      "rotation": 0
+    },
+    {
+      "kind": "C1",
+      "anchor": [
+        3,
+        3
+      ],
+      "rotation": 0
+    },
+    {
+      "kind": "N1",
+      "anchor": [
+        4,
+        2
+      ],
+      "rotation": 0
+    },
+    {
+      "kind": "N2",
+      "anchor": [
+        6,
+        2
+      ],
+      "rotation": 0
+    },
+    {
+      "kind": "N3",
+      "anchor": [
+        7,
+        2
+      ],
+      "rotation": 0
+    },
+    {
+      "kind": "N4",
+      "anchor": [
+        4,
+        5
+      ],
+      "rotation": 0
+    },
+    {
+      "kind": "U1",
+      "anchor": [
+        6,
+        5
+      ],
+      "rotation": 0
+    },
+    {
+      "kind": "R1",
+      "anchor": [
+        7,
+        5
+      ],
+      "rotation": 0
+    }
+  ],
+  "bootstrap_expected": {
+    "purchase_total_C": 1020,
+    "remaining_C": 980,
+    "at_initial_phase_research_priority": {
+      "produced_E": "24",
+      "sold_E": "18",
+      "research_E": "6",
+      "income_C": ".90",
+      "research_RP": ".60",
+      "heat_after_cooling_H": "0"
+    }
+  },
+  "energy_vectors": [
+    {
+      "id": "EV01",
+      "note": "complete grid research priority",
+      "fixed_production_E": "24",
+      "upstream_cap_E": "80",
+      "distribution_cap_E": "80",
+      "sale_request_E": "60",
+      "research_request_E": "6",
+      "priority": "research",
+      "stored_E": "0",
+      "store_cap_E": "0",
+      "charge_cap_E": "0",
+      "discharge_cap_E": "0",
+      "gas_cap_E": "0",
+      "expected": {
+        "sold": "18",
+        "researched": "6",
+        "charged": "0",
+        "discharged": "0",
+        "gas": "0",
+        "wasted": "0",
+        "stored": "0"
+      }
+    },
+    {
+      "id": "EV02",
+      "note": "upstream bottleneck",
+      "fixed_production_E": "24",
+      "upstream_cap_E": "10",
+      "distribution_cap_E": "80",
+      "sale_request_E": "60",
+      "research_request_E": "6",
+      "priority": "research",
+      "stored_E": "0",
+      "store_cap_E": "0",
+      "charge_cap_E": "0",
+      "discharge_cap_E": "0",
+      "gas_cap_E": "0",
+      "expected": {
+        "sold": "4",
+        "researched": "6",
+        "charged": "0",
+        "discharged": "0",
+        "gas": "0",
+        "wasted": "14",
+        "stored": "0"
+      }
+    },
+    {
+      "id": "EV03",
+      "note": "stored energy bridges low fixed supply",
+      "fixed_production_E": "18",
+      "upstream_cap_E": "80",
+      "distribution_cap_E": "80",
+      "sale_request_E": "30",
+      "research_request_E": "6",
+      "priority": "research",
+      "stored_E": "100",
+      "store_cap_E": "600",
+      "charge_cap_E": "12",
+      "discharge_cap_E": "12",
+      "gas_cap_E": "0",
+      "expected": {
+        "sold": "24",
+        "researched": "6",
+        "charged": "0",
+        "discharged": "12",
+        "gas": "0",
+        "wasted": "0",
+        "stored": "88"
+      }
+    },
+    {
+      "id": "EV04",
+      "note": "near full store rejects excess",
+      "fixed_production_E": "24",
+      "upstream_cap_E": "80",
+      "distribution_cap_E": "80",
+      "sale_request_E": "8",
+      "research_request_E": "0",
+      "priority": "sale",
+      "stored_E": "90",
+      "store_cap_E": "100",
+      "charge_cap_E": "12",
+      "discharge_cap_E": "12",
+      "gas_cap_E": "0",
+      "expected": {
+        "sold": "8",
+        "researched": "0",
+        "charged": "10",
+        "discharged": "0",
+        "gas": "0",
+        "wasted": "6",
+        "stored": "100"
+      }
+    },
+    {
+      "id": "EV05",
+      "note": "gas after storage, never charges storage",
+      "fixed_production_E": "30",
+      "upstream_cap_E": "80",
+      "distribution_cap_E": "80",
+      "sale_request_E": "60",
+      "research_request_E": "0",
+      "priority": "sale",
+      "stored_E": "10",
+      "store_cap_E": "100",
+      "charge_cap_E": "12",
+      "discharge_cap_E": "8",
+      "gas_cap_E": "140",
+      "expected": {
+        "sold": "60",
+        "researched": "0",
+        "charged": "0",
+        "discharged": "8",
+        "gas": "22",
+        "wasted": "0",
+        "stored": "2"
+      }
+    },
+    {
+      "id": "EV06",
+      "note": "distribution bottleneck",
+      "fixed_production_E": "100",
+      "upstream_cap_E": "80",
+      "distribution_cap_E": "20",
+      "sale_request_E": "60",
+      "research_request_E": "6",
+      "priority": "sale",
+      "stored_E": "0",
+      "store_cap_E": "100",
+      "charge_cap_E": "12",
+      "discharge_cap_E": "12",
+      "gas_cap_E": "0",
+      "expected": {
+        "sold": "20",
+        "researched": "0",
+        "charged": "12",
+        "discharged": "0",
+        "gas": "0",
+        "wasted": "68",
+        "stored": "12"
+      }
+    },
+    {
+      "id": "EV07",
+      "note": "missing required network; storage cannot bypass",
+      "grid_connected": false,
+      "fixed_production_E": "24",
+      "upstream_cap_E": "0",
+      "distribution_cap_E": "0",
+      "sale_request_E": "60",
+      "research_request_E": "6",
+      "priority": "sale",
+      "stored_E": "100",
+      "store_cap_E": "100",
+      "charge_cap_E": "12",
+      "discharge_cap_E": "12",
+      "gas_cap_E": "140",
+      "expected": {
+        "sold": "0",
+        "researched": "0",
+        "charged": "0",
+        "discharged": "0",
+        "gas": "0",
+        "wasted": "24",
+        "stored": "100"
+      }
+    },
+    {
+      "id": "EV08",
+      "note": "full slow S2 + empty fast S3: only 30E feasible discharge; gas fills 70E",
+      "fixed_production_E": "0",
+      "upstream_cap_E": "100",
+      "distribution_cap_E": "100",
+      "sale_request_E": "100",
+      "research_request_E": "0",
+      "priority": "sale",
+      "stored_E": "12000",
+      "store_cap_E": "18000",
+      "charge_cap_E": "120",
+      "discharge_cap_E": "30",
+      "gas_cap_E": "140",
+      "expected": {
+        "sold": "100",
+        "researched": "0",
+        "charged": "0",
+        "discharged": "30",
+        "gas": "70",
+        "wasted": "0",
+        "stored": "11970"
+      }
+    }
+  ],
+  "bootstrap_other_fields": {
+    "F02": [
+      {
+        "kind": "G1",
+        "anchor": [
+          1,
+          4
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "C1",
+        "anchor": [
+          2,
+          5
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N1",
+        "anchor": [
+          3,
+          4
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N2",
+        "anchor": [
+          5,
+          4
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N3",
+        "anchor": [
+          6,
+          4
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N4",
+        "anchor": [
+          3,
+          7
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "U1",
+        "anchor": [
+          5,
+          7
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "R1",
+        "anchor": [
+          6,
+          7
+        ],
+        "rotation": 0
+      }
+    ],
+    "F03": [
+      {
+        "kind": "G1",
+        "anchor": [
+          2,
+          2
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "C1",
+        "anchor": [
+          3,
+          3
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N1",
+        "anchor": [
+          4,
+          2
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N2",
+        "anchor": [
+          6,
+          2
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N3",
+        "anchor": [
+          7,
+          2
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N4",
+        "anchor": [
+          4,
+          5
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "U1",
+        "anchor": [
+          6,
+          5
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "R1",
+        "anchor": [
+          7,
+          5
+        ],
+        "rotation": 0
+      }
+    ],
+    "F04": [
+      {
+        "kind": "G1",
+        "anchor": [
+          2,
+          5
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "C1",
+        "anchor": [
+          3,
+          6
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N1",
+        "anchor": [
+          4,
+          5
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N2",
+        "anchor": [
+          6,
+          5
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N3",
+        "anchor": [
+          7,
+          5
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N4",
+        "anchor": [
+          4,
+          8
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "U1",
+        "anchor": [
+          6,
+          8
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "R1",
+        "anchor": [
+          7,
+          8
+        ],
+        "rotation": 0
+      }
+    ],
+    "F05": [
+      {
+        "kind": "G1",
+        "anchor": [
+          2,
+          4
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "C1",
+        "anchor": [
+          3,
+          5
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N1",
+        "anchor": [
+          4,
+          4
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N2",
+        "anchor": [
+          6,
+          4
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N3",
+        "anchor": [
+          7,
+          4
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N4",
+        "anchor": [
+          4,
+          7
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "U1",
+        "anchor": [
+          6,
+          7
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "R1",
+        "anchor": [
+          7,
+          7
+        ],
+        "rotation": 0
+      }
+    ],
+    "F06": [
+      {
+        "kind": "G1",
+        "anchor": [
+          3,
+          8
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "C1",
+        "anchor": [
+          4,
+          9
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N1",
+        "anchor": [
+          5,
+          8
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N2",
+        "anchor": [
+          7,
+          8
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N3",
+        "anchor": [
+          8,
+          8
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "N4",
+        "anchor": [
+          5,
+          11
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "U1",
+        "anchor": [
+          7,
+          11
+        ],
+        "rotation": 0
+      },
+      {
+        "kind": "R1",
+        "anchor": [
+          8,
+          11
+        ],
+        "rotation": 0
+      }
+    ]
+  },
+  "storage_feasibility_case": {
+    "stores": [
+      {
+        "kind": "S2",
+        "stock_E": "12000",
+        "capacity_E": "12000",
+        "charge_E_s": "40",
+        "discharge_E_s": "30"
+      },
+      {
+        "kind": "S3",
+        "stock_E": "0",
+        "capacity_E": "6000",
+        "charge_E_s": "120",
+        "discharge_E_s": "120"
+      }
+    ],
+    "feasible_discharge_E_s": "30",
+    "feasible_charge_E_s": "120"
+  }
+}

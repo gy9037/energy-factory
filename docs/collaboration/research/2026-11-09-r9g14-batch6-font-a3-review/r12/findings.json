@@ -1,0 +1,42 @@
+{
+ "group": "r12",
+ "pages": ["LAY-07", "SYS-PROGRESS", "SYS-PROGRESS-DONE"],
+ "note": "本组 36 张均判 font-ok，没有 blocker / major / font-issue 条目。下列为 minor 级观察，均为实现者已报告的“需设计决定”类效果（全角“·”“×”“／”变宽），不构成溢出或截断，未计入 font-issue。",
+ "findings": [],
+ "observations_minor": [
+  {
+   "id": "C2-R9g14B6-r12-OBS-01",
+   "page": "LAY-07、SYS-PROGRESS、SYS-PROGRESS-DONE",
+   "variants": "全部 36 张",
+   "phenomenon": "全角“·”分隔符为 1 em，“草稿预览 · 未应用 · 不扣款 · 经营继续”“保留 7 · 新增 0 · 出售 1”“第 1 天 · 06:09 早高峰”“鼠标悬停查看 · M 移动 · R 旋转 · Esc 返回”等明显比第五批松；建造卡“360 · 1×1 · 可规划”中“×”也为全宽。未造成溢出/截断。",
+   "severity": "minor",
+   "before_compared": "是（LAY-07 1280@100 day、1920@150 day；SYS-PROGRESS 1280@100 day）",
+   "caused_by_font": "确认（before 图中同处为窄点/窄乘号）",
+   "related": "实现者 report.md §5 第 1 项（需设计决定）"
+  },
+  {
+   "id": "C2-R9g14B6-r12-OBS-02",
+   "page": "SYS-PROGRESS",
+   "variants": "全部 12 张",
+   "phenomenon": "“成就（已保存 0／6）”“教程（已保存完成 0／8）”中全角“／”在思源中为全宽，显得松散，并与上方计数卡片的半角“0 / 6”样式不一致。",
+   "severity": "minor",
+   "before_compared": "是（1280@100 day，旧字面显示为窄斜线）",
+   "caused_by_font": "确认（字形宽度变化）；文案本身使用全角“／”属源字符串选择",
+   "related": "与 OBS-01 同类：全角标点整体变宽"
+  },
+  {
+   "id": "C2-R9g14B6-r12-OBS-03",
+   "page": "LAY-07",
+   "variants": "全部 12 张",
+   "phenomenon": "状态栏“图纸已保存：“演示布局”（第 1 代）”中全角冒号、全角引号、全角括号相邻，标点留白叠加，较第五批更空。",
+   "severity": "minor",
+   "before_compared": "是（1280@100 day、1920@150 day）",
+   "caused_by_font": "确认（标点为全宽字形）",
+   "related": "与 OBS-01 同类"
+  }
+ ],
+ "not_font_related_seen": [
+  "LAY-07：左下差额表末行被“详情/载入/删除”按钮行压住半行；1920@150 右栏“Ente/r 选中”拉丁词拆行；对话框遮住背景面板文字——对照 before 图第五批已存在，非换字体引起（1920@150 新图反而消除了第五批的行首“，”）。",
+  "SYS-PROGRESS：空态图标压住“暂无”首字——对照 before 图第五批已存在（旧图压得更多），非换字体引起。"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "accepted": true,
+  "accepted_at": "unknown (session date 2026-11-10; no command run to obtain time)",
+  "role": "independent static reviewer of R9d8 batch-12 (third attempt, r3)",
+  "files_read_before_accepting": [
+    "research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-12-claude-revision/prompt.txt",
+    "decisions/2026-11-08-r9g14-followups-offscreen-render.md (sections 12, 13, 14; lines 121-143)"
+  ],
+  "scope_accepted": [
+    "Item 1: EXP-04 revision per decision section 13 - continue from e30c64fc (V12B) items, do per-image verdicts (6 B12 mockups, 2 B11 comparisons, 2 P9 product shots)",
+    "Item 2: proposals a-e static review",
+    "Item 3: boundary claims in done.json (record only)",
+    "Item 4: done.json open items/limitations opinions",
+    "Item 5: new issues numbered from R9d8-B12-R02",
+    "Deliverables: review.json, summary.md in this directory only"
+  ],
+  "constraints_acknowledged": [
+    "write only in research/2026-11-10-r9d8-batch12-independent-review-r3",
+    "no commands, no rendering, no browser, no network",
+    "PNG reads <= 24",
+    "do not approve product integration; do not claim 32 geometry FAILs resolved; sign no release gate"
+  ],
+  "independence_statement": "This session did not participate in batch-06..12 design (b9ed9c06, c27b5afc, 0828ed89, 6ad72355, 4e785d1f, 78f1af1c, d67c5b15), batch-06..11 reviews (09808f8d, b1dc695b, 24eca1bc, 6f39a783, cb89a66f, f59605b4), font lock (13e28f11), R9g14 implementation or re-verification, and is not d5c6701c or e30c64fc. V12A is not used as evidence. V12B is used only as partial prior work, spot-checked before reuse.",
+  "early_observation": "Decision section 13.5 says color 'follow candidate #efb5a6 as inference, re-verify with implementation'; prompt.txt line 37 instructed designer to draw #ff8a7a (product status). The deviation originates in the coordinator prompt, not only in the designer - to be evaluated in item 1."
+}

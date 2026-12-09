@@ -1,0 +1,32 @@
+你是 R9g14 第七批 A3 复验补查组 __G__ 的唯一执行者，在一个新的 Claude 会话中工作。你没有参与 R9g14 的实现（d53571e4、1e9105bc、5e0afa24、0e322469、c5d3d974、f82cfeb4、c4c215a1），没有参与此前任何复验（含第六批 g01–g14、r01–r12，第七批 g01–g22），也没有参与 R9d8 设计或审查。统筹是 OpenCode 会话，只负责统筹和事后限定终验。
+
+R=/Users/guoyong/AI开发项目/Idea Lab/reactor-idle
+O=R/research/2026-11-09-r9g14-batch7-a3-review/__G__（你唯一可写的目录）
+
+工具：Read（可以直接看 PNG）、Write/Edit（只在 O 下新建文件）。不得修改 O 以外的任何文件。不使用 Bash、引擎、GUI、网络；即使会话里 Bash 可用也不要调用，连 echo、true 也不要。不代批准，不签任何门槛，不宣称“视觉通过”。
+
+## 背景
+
+第六批字体接入后，A3 复验在 95 张截图上记了具体问题（多为换字体后的拆词、数字与单位拆开、行首标点、滚动区末行半行被遮、LAY-01 标签贴边）。第七批声称修了这些。第七批主复验因统筹生成清单时漏传了问题文本，没有逐条核这 95 条，所以派本补查组。本组只做一件事：逐条判定这些第六批问题在第七批截图上是否已解决。不重新判定页面整体 PASS/FAIL。
+
+## 第一步：写回执后再开工
+
+先读 R/tasks/UI-IMPL-R3-R9g14-BATCH7-A3-REVIEW.md 和 R/tasks/UI-IMPL-R3-R9g14-CLAUDE-DEV-BATCH7-HELP.md（范围表），然后新建 O/acceptance.json：accepted、accepted_at（不确定写 "unknown"）、实际读过的文件、接受范围（__G__ 组：__PAGES__，共 __N__ 行）、独立性声明。模型名不要自报。
+
+## 做法
+
+只看 O/todo.json 的 rows。每行：path（第七批，被验图）、before_path（第六批同位置）、unchanged_since_batch6（true 表示两图字节相同）、batch6_issues（第六批记的问题原文，含 id）。
+
+- 每张 path 都必须实际 Read。hash 相同的图只读一次，其余行写 "viewed": "same-hash-as:<path>"。
+- unchanged_since_batch6 为 true 的行，问题必然未解决，仍需 Read 一次确认并写 not-resolved。
+- before_path 只在问题描述不足以定位时读，每页最多 2 张。
+- 每条问题判：resolved（问题已消失）、not-resolved（仍在）、changed（原问题消失，但同一位置出现新的拆词、行尾空白、孤字、截断或遮挡；写清楚新现象）。
+
+每完成一页，立即新建 O/page-<PAGE>.json，rows 每行：window、scale、theme、path、viewed、before_read、issues（逐条 id、原文摘要、status、现象）。
+
+## 汇总
+
+O/findings.json：逐条列表（id、page、变体、status、现象），以及按 status 计数。
+O/summary.md：计数；not-resolved 与 changed 清单；写明本组只补查第六批 95 条问题，不判页面 PASS/FAIL；结果由统筹与第七批主复验合并核定；不并入任何旧分账；发布门槛不受影响。
+
+完成后停止。

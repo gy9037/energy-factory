@@ -1,0 +1,112 @@
+{
+ "page": "REG-LOCKED",
+ "batch7_items": ["B1"],
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/REG-LOCKED/mockup.png（1280/100/day；1280@125 无同变体设计图）",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/REG-LOCKED/mockup-1920-100-day.png（1920/100/day；1920@150 与 night 无同变体设计图）"
+ ],
+ "old_diff_source": "todo.json 中 batch5_page_json / batch4_page_json 均为 null，无页面级旧差异文件；以下“仍在”为本人对照设计图所见、第六批同位置图（已读 1920@150 day）同样存在的差异",
+ "page_level_diffs_seen": [
+  "仍在：页签“区域”显示为选中态（设计四个页签均未选中）",
+  "仍在：“还差什么才能进入”卡多出“未满足：科技未解锁：T2-00 热管理与维护；金币不足，还差 1008”行（设计无）",
+  "仍在：区域卡按钮“查看研究条件”（设计“查看条件”）；“启用之后”正文比设计长（多“只获得初始地块”“不赠送设备”）；地形卡正文比设计长（多“110 格永久地形不可建造，扩建也不会收费买它们”），成两行",
+  "仍在：行标签/数值、卡标题字重轻于设计（设计加粗）",
+  "仍在：副标题“F02 河湾工厂 · 信息与操作”，设计为“F01 平原试验站 · 信息与操作”（设计稿疑似笔误，记录不强判）",
+  "仍在：1920/100 设计图左卡为超高空白卡（设计图本身版式异常），产品为紧凑卡——结构与设计不一致，记录",
+  "仍在（1280@125）：右栏滚动条；左栏地形卡正文被视口底边裁去下半行"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/REG-LOCKED-1280x720-125-day.png",
+   "sha256_from_list": "e97584704f6a3862d979a4e11f69ce2d1e5902e5f052839b5d986f8d23f0fdf9（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup.png）。仍在：区域页签选中态；未满足行；按钮/正文文案差异；字重；右栏滚动条；左栏地形卡首行被底边裁去下半。“启用之后”两行断在“也/不会”，无行首标点。",
+   "batch7_items": [
+    {"item": "B1", "status": "partial", "note": "可见文字无拆词/行首标点；地形卡正文被视口裁切，后续文字（含“110 格”）不可见，无法确认。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/REG-LOCKED-1280x720-125-night.png",
+   "sha256_from_list": "1b460c022c8af7440835d7586b51a80aa61fc4bd1c018b52549315b8d1385309（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup.png）。与 day 行一致（仅主题色）：同上各项仍在，地形卡被底边裁去下半行。",
+   "batch7_items": [
+    {"item": "B1", "status": "partial", "note": "同 day。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/REG-LOCKED-1920x1080-100-day.png",
+   "sha256_from_list": "1e9a579555404f0ed6422ed1d0af8a608a1b73633f59f9354680aee8f0d5393a（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照 mockup-1920-100-day.png。仍在：区域页签选中；未满足行；文案差异；字重；左卡结构与设计不同。地形卡正文“110 格”整体在一行（11/0 拆开已不在），但第二行只有“们。”（孤字，拆开“它们”）。",
+   "batch7_items": [
+    {"item": "B1", "status": "partial", "note": "“110 格”不再拆开（resolved 部分）；行末为孤字“们。”，“它们”被拆。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-REG-LOCKED-1920-100-ORPHAN", "desc": "地形与建设空间卡正文末行只有“们。”", "severity": "minor", "caused_by_batch7": "推断（同 REG-DETAIL 1920@100 已对照 before 确认的机制：禁行首“。”后把前一字带下行）"}
+   ],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/REG-LOCKED-1920x1080-150-day.png",
+   "sha256_from_list": "eb10fdb3db535ee4efa64799799928d236e112a2a8db176cb47511246669ee14（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。仍在：区域页签选中；未满足行；文案差异；字重。地形卡两行“…扩建/也不会收费买它们。”正常。“启用之后”正文末行只有“来。”（孤字，拆开“搬过来”）。",
+   "batch7_items": [
+    {"item": "B1", "status": "partial", "note": "第六批（已读 before）“启用之后”第二行为孤立行首“。”；本批行首“。”已消除，但改成孤字“来。”并拆开“搬过来”。地形卡“110 格”未拆。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-REG-LOCKED-1920-150-ORPHAN", "desc": "“启用之后”卡正文末行只有“来。”，“搬过来”被拆开", "severity": "minor", "caused_by_batch7": "确认（before 为行首孤立“。”）"}
+   ],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/REG-LOCKED-1920x1080-100-night.png",
+   "sha256_from_list": "0a3dbe1befb6e6732d0fd50354497a4ef8d31541f49d8fbeb54eb9fd5dd8681d（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。与 1920@100 day 一致：各页面级差异仍在；“110 格”未拆；地形卡末行孤字“们。”。",
+   "batch7_items": [
+    {"item": "B1", "status": "partial", "note": "同 1920@100 day。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-REG-LOCKED-1920-100-ORPHAN", "desc": "同 day：末行孤字“们。”", "severity": "minor", "caused_by_batch7": "推断"}
+   ],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/REG-LOCKED-1920x1080-150-night.png",
+   "sha256_from_list": "0023016d7ed2e97f24622297bf4676c288fa0466d6fb3346200121f7c658bd32（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。与 1920@150 day 一致：各页面级差异仍在；“启用之后”末行孤字“来。”。",
+   "batch7_items": [
+    {"item": "B1", "status": "partial", "note": "同 1920@150 day。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-REG-LOCKED-1920-150-ORPHAN", "desc": "同 day：末行孤字“来。”", "severity": "minor", "caused_by_batch7": "推断（day 已对照 before 确认）"}
+   ],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "page": "REG-DETAIL",
+ "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/REG-DETAIL",
+ "design_read": [
+  "mockup.png（1280/100/day；1280 其余变体无同变体设计图）",
+  "mockup-1920-100-day.png（1920/100/day；1920 其余变体无同变体设计图）"
+ ],
+ "page_level_diffs_observed": "（a）区域经营卡多一行实绩调试行“实绩 [在线，t=9→10] 售电 24 电量 · 收入 © 1.2；有效”（调试文字，A3 §1 第 4 条）；（b）“下一扩建”值带“E1 ·”前缀（设计“增加 41 格”）；（c）副行“经营中 · 已启用 · 可建 64 格”与设计“经营中 · 初始 64 格 · 免费”不同，区域经营正文“供电路径：供电链完整。…”与设计“当前供电设施齐备。…”不同，地形正文文案与设计不同且成两行（设计一行）；（d）卡标题/值字重轻于设计（设计为粗体）；地形图为 v3 地貌（允许的艺术差异，不计）。第七批均已记，本批未改。",
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/REG-DETAIL-1280x720-100-day.png",
+   "sha256_from_list": "1091f25fa42477ba948aa5a09e2e9bc333df7efd35a9b9fb2e0fa0180692bc43（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照 mockup.png。页面级差异（a）–（d）在（第七批该行无复验记录）。地形正文为 W2 新文案“开阔草甸 · 林丘环绕。初始可建 64 格；扩建分 2 段，按顺序逐块开放。64 格永久地形/不可建造，扩建也不会收费买它们。”：第 1 行排到卡片右缘，“64 格”“2 段”未拆，无行首标点，无 ≥2 字行尾空白；“地形/不可”汉字间断行按 §12 不计。",
+   "batch8_items": [
+    {"item": "W1/W2", "judgement": "resolved", "note": "地形说明改为“扩建分 N 段，按顺序逐块开放。”，“（3 段）。”不可断块已消失；四条均无问题"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-day/screens/REG-DETAIL-1280x720-125-day.png",
+   "sha256_from_list": "7b913e6b47811714fe9af5f01c30423c194fa72e9b905f9908775fc4de53682f（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup.png 1280/100/day）。仍在：实绩调试行（t=9→10）；E1 前缀；副行与地形正文文案不同；字重轻于设计；右栏滚动条；左栏地形卡正文第一行（现为“开阔草甸 · 林丘环绕。初始可建 64 格；扩建分 2 段，按顺序逐块开放。”）被视口底边裁去下半，第二行不可见。可见部分无行首标点、数字单位未拆；第 1 行“。”后余白目测约 1.5 字（<2 字，且该行本身被裁）。",
+   "batch8_items": [
+    {"item": "W1/W2", "judgement": "resolved", "note": "地形说明新文案可见部分无四条问题；地形卡被底边裁去为第七批已记、不在本批（D8 §5 g19）"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/REG-DETAIL-1280x720-100-night.png",
+   "sha256_from_list": "cd9e3da899eddcbb48286ef6f723c88cfa62159a2f04434870519171d23ef8a3（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup.png）。与 1280@100 day 布局、文字一致（仅主题色，底栏“主题：夜晚 · 启动参数”）：页面级差异（a）–（d）在；地形正文两行无四条问题。",
+   "batch8_items": [
+    {"item": "W1/W2", "judgement": "resolved", "note": "同 day"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/REG-DETAIL-1280x720-125-night.png",
+   "sha256_from_list": "c4d4feab84b6543e0039e807bf7318eae4bc68ba9a1ce1cd978acaa11a6081f3（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup.png）。与 1280@125 day 一致（仅主题色）：仍在实绩调试行、E1 前缀、文案差异、字重、右栏滚动条、左栏地形卡正文被底边裁去下半行。",
+   "batch8_items": [
+    {"item": "W1/W2", "judgement": "resolved", "note": "同 1280@125 day"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/REG-DETAIL-1920x1080-100-day.png",
+   "sha256_from_list": "2cd8ae3751d3d9a66a2fdee1b33d4122b0c0590e3bbb9125e8b2e71cb281e9b3（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照 mockup-1920-100-day.png。仍在：实绩调试行（t=9→10）；E1 前缀；副行/地形正文文案不同且正文成两行；字重轻于设计。地形正文“…64 格永久地形不可建造，扩建也不会收费买它/们。”：第 2 行仍只有“们。”——按 §12“它/们”为汉字间断行、段末单字，不计。第 1 行排到右缘，无 ≥2 字行尾空白；“64 格”“2 段”未拆。",
+   "batch8_items": [
+    {"item": "W1/W2", "judgement": "resolved", "note": "四条均无问题；段末“们。”按 §12 不计"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/REG-DETAIL-1920x1080-125-day.png",
+   "sha256_from_list": "4bfc3aa211e48f63eb9d75d25c52888a2ca9b2488188f354a00db752a23f39ce（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。页面级差异（a）–（d）在（第七批该行无复验记录）。地形正文“…64 格永久地形不可建造，扩建也/不会收费买它们。”两行，第 1 行排到右缘，无四条问题。",
+   "batch8_items": [
+    {"item": "W1/W2", "judgement": "resolved", "note": "无四条问题"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/REG-DETAIL-1920x1080-150-day.png",
+   "sha256_from_list": "024b00668fe93d56e2f7109d604f2b2e880f44d955d60bc0234f536bb808f943（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。页面级差异（a）–（d）在（第七批该行无复验记录）。地形正文“…不可建造，扩建/也不会收费买它们。”两行，第 1 行排到右缘，无四条问题。",
+   "batch8_items": [
+    {"item": "W1/W2", "judgement": "resolved", "note": "无四条问题"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/REG-DETAIL-1920x1080-100-night.png",
+   "sha256_from_list": "a7ae3fbdf64c6758b120a8b299ecdc335b13e8c876a5c71fcde66292e0f64184（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。与 1920@100 day 一致（仅主题色）：仍在实绩调试行、E1 前缀、文案与字重差异；地形卡第 2 行“们。”按 §12 不计。",
+   "batch8_items": [
+    {"item": "W1/W2", "judgement": "resolved", "note": "同 day"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/REG-DETAIL-1920x1080-125-night.png",
+   "sha256_from_list": "c9af5c7e334e53f3dee1aa0d19911c6d4112d28fb4277784b73b9ba5aec74089（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。与 1920@125 day 一致（仅主题色）：页面级差异（a）–（d）在；地形正文两行无四条问题。",
+   "batch8_items": [
+    {"item": "W1/W2", "judgement": "resolved", "note": "同 day"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-night/screens/REG-DETAIL-1920x1080-150-night.png",
+   "sha256_from_list": "034913e7eee56ff57a1eceffaf9019ad838f3655f8b0a49e3959d858025ea521（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。与 1920@150 day 一致（仅主题色）：页面级差异（a）–（d）在；地形正文“…扩建/也不会收费买它们。”无四条问题。",
+   "batch8_items": [
+    {"item": "W1/W2", "judgement": "resolved", "note": "同 day"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": "否",
+   "viewed": "yes"
+  }
+ ]
+}

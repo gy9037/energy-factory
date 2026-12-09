@@ -1,0 +1,514 @@
+[
+ {
+  "mount": 0,
+  "case": "",
+  "required": true,
+  "bound": true,
+  "base_bound": true,
+  "explicit_default": false,
+  "observer_sha256": "0b230a2e9f8140d1294eb31d844274457486c96d2cb653714ead4a0701c1841b",
+  "session_sha256": "2e284e0eb1cfb6132eb445f2ee3ebc99895c20e57e08e4502b2e7d12e2a7fe41",
+  "health": {
+   "ok": true,
+   "errors": [],
+   "counts": {
+    "setup": 22
+   },
+   "methods": [
+    "submit",
+    "layout_issue_nonce",
+    "layout_drop_nonce",
+    "layout_apply",
+    "sell_issue_nonce",
+    "sell_drop_nonce",
+    "sell_apply",
+    "new_round",
+    "retry",
+    "takeover"
+   ]
+  },
+  "trace": [
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 1,
+    "root_id": 1,
+    "depth": 0,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "sell_issue_nonce",
+    "args_summary": {
+     "field": "F01",
+     "device_id": 9,
+     "quote_key": "fb71034ea373f9d17c4674392fd035e86eb57aa9c73468c46334281e6e60e317"
+    },
+    "phase": "entry"
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 2,
+    "root_id": 1,
+    "depth": 1,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "layout_issue_nonce",
+    "args_summary": {
+     "field": "F01",
+     "items_count": 8,
+     "quote_key": "fb71034ea373f9d17c4674392fd035e86eb57aa9c73468c46334281e6e60e317"
+    },
+    "phase": "entry"
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 2,
+    "root_id": 1,
+    "depth": 1,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "layout_issue_nonce",
+    "args_summary": {
+     "field": "F01",
+     "items_count": 8,
+     "quote_key": "fb71034ea373f9d17c4674392fd035e86eb57aa9c73468c46334281e6e60e317"
+    },
+    "phase": "exit",
+    "result_summary": {
+     "ok": true,
+     "reason_codes": [],
+     "queued": null,
+     "nonce": "902eaf17fc250e90d4046935de8df1e4"
+    }
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 1,
+    "root_id": 1,
+    "depth": 0,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "sell_issue_nonce",
+    "args_summary": {
+     "field": "F01",
+     "device_id": 9,
+     "quote_key": "fb71034ea373f9d17c4674392fd035e86eb57aa9c73468c46334281e6e60e317"
+    },
+    "phase": "exit",
+    "result_summary": {
+     "ok": true,
+     "reason_codes": [],
+     "queued": null,
+     "nonce": "902eaf17fc250e90d4046935de8df1e4"
+    }
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 3,
+    "root_id": 3,
+    "depth": 0,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "sell_apply",
+    "args_summary": {
+     "field": "F01",
+     "device_id": 9,
+     "nonce": "902eaf17fc250e90d4046935de8df1e4",
+     "quote_key": "fb71034ea373f9d17c4674392fd035e86eb57aa9c73468c46334281e6e60e317"
+    },
+    "phase": "entry"
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 4,
+    "root_id": 3,
+    "depth": 1,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "layout_apply",
+    "args_summary": {
+     "field": "F01",
+     "nonce": "902eaf17fc250e90d4046935de8df1e4",
+     "quote_key": "fb71034ea373f9d17c4674392fd035e86eb57aa9c73468c46334281e6e60e317"
+    },
+    "phase": "entry"
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 4,
+    "root_id": 3,
+    "depth": 1,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "layout_apply",
+    "args_summary": {
+     "field": "F01",
+     "nonce": "902eaf17fc250e90d4046935de8df1e4",
+     "quote_key": "fb71034ea373f9d17c4674392fd035e86eb57aa9c73468c46334281e6e60e317"
+    },
+    "phase": "exit",
+    "result_summary": {
+     "ok": true,
+     "reason_codes": [],
+     "queued": null,
+     "replayed": false,
+     "receipt": {
+      "nonce": "902eaf17fc250e90d4046935de8df1e4",
+      "field": "F01",
+      "quote_key": "fb71034ea373f9d17c4674392fd035e86eb57aa9c73468c46334281e6e60e317",
+      "seq": null
+     }
+    }
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 3,
+    "root_id": 3,
+    "depth": 0,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "sell_apply",
+    "args_summary": {
+     "field": "F01",
+     "device_id": 9,
+     "nonce": "902eaf17fc250e90d4046935de8df1e4",
+     "quote_key": "fb71034ea373f9d17c4674392fd035e86eb57aa9c73468c46334281e6e60e317"
+    },
+    "phase": "exit",
+    "result_summary": {
+     "ok": true,
+     "reason_codes": [],
+     "queued": null,
+     "replayed": false,
+     "receipt": {
+      "nonce": "902eaf17fc250e90d4046935de8df1e4",
+      "field": "F01",
+      "quote_key": "fb71034ea373f9d17c4674392fd035e86eb57aa9c73468c46334281e6e60e317",
+      "seq": null
+     }
+    }
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 5,
+    "root_id": 5,
+    "depth": 0,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "submit",
+    "args_summary": {
+     "cmd": "upgrade",
+     "args": {
+      "type": "Array",
+      "size": 2,
+      "head": [
+       1,
+       0
+      ]
+     }
+    },
+    "phase": "entry"
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 5,
+    "root_id": 5,
+    "depth": 0,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "submit",
+    "args_summary": {
+     "cmd": "upgrade",
+     "args": {
+      "type": "Array",
+      "size": 2,
+      "head": [
+       1,
+       0
+      ]
+     }
+    },
+    "phase": "exit",
+    "result_summary": {
+     "ok": true,
+     "reason_codes": [],
+     "queued": null
+    }
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 6,
+    "root_id": 6,
+    "depth": 0,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "submit",
+    "args_summary": {
+     "cmd": "build",
+     "args": {
+      "type": "Array",
+      "size": 5,
+      "head": [
+       "F01",
+       "S1",
+       2,
+       6,
+       0
+      ]
+     }
+    },
+    "phase": "entry"
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 6,
+    "root_id": 6,
+    "depth": 0,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "submit",
+    "args_summary": {
+     "cmd": "build",
+     "args": {
+      "type": "Array",
+      "size": 5,
+      "head": [
+       "F01",
+       "S1",
+       2,
+       6,
+       0
+      ]
+     }
+    },
+    "phase": "exit",
+    "result_summary": {
+     "ok": true,
+     "reason_codes": [],
+     "queued": null
+    }
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 7,
+    "root_id": 7,
+    "depth": 0,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "sell_issue_nonce",
+    "args_summary": {
+     "field": "F01",
+     "device_id": 10,
+     "quote_key": "b08cd2e0476a69c876d3e3b6a8762fe8ab4eb4598dd7f1c3acafd869f46e0ebd"
+    },
+    "phase": "entry"
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 8,
+    "root_id": 7,
+    "depth": 1,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "layout_issue_nonce",
+    "args_summary": {
+     "field": "F01",
+     "items_count": 8,
+     "quote_key": "b08cd2e0476a69c876d3e3b6a8762fe8ab4eb4598dd7f1c3acafd869f46e0ebd"
+    },
+    "phase": "entry"
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 8,
+    "root_id": 7,
+    "depth": 1,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "layout_issue_nonce",
+    "args_summary": {
+     "field": "F01",
+     "items_count": 8,
+     "quote_key": "b08cd2e0476a69c876d3e3b6a8762fe8ab4eb4598dd7f1c3acafd869f46e0ebd"
+    },
+    "phase": "exit",
+    "result_summary": {
+     "ok": true,
+     "reason_codes": [],
+     "queued": null,
+     "nonce": "bff1cdc4c99ce59e57e6e50a0dd8022d"
+    }
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 7,
+    "root_id": 7,
+    "depth": 0,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "sell_issue_nonce",
+    "args_summary": {
+     "field": "F01",
+     "device_id": 10,
+     "quote_key": "b08cd2e0476a69c876d3e3b6a8762fe8ab4eb4598dd7f1c3acafd869f46e0ebd"
+    },
+    "phase": "exit",
+    "result_summary": {
+     "ok": true,
+     "reason_codes": [],
+     "queued": null,
+     "nonce": "bff1cdc4c99ce59e57e6e50a0dd8022d"
+    }
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 9,
+    "root_id": 9,
+    "depth": 0,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "sell_apply",
+    "args_summary": {
+     "field": "F01",
+     "device_id": 10,
+     "nonce": "bff1cdc4c99ce59e57e6e50a0dd8022d",
+     "quote_key": "b08cd2e0476a69c876d3e3b6a8762fe8ab4eb4598dd7f1c3acafd869f46e0ebd"
+    },
+    "phase": "entry"
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 10,
+    "root_id": 9,
+    "depth": 1,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "layout_apply",
+    "args_summary": {
+     "field": "F01",
+     "nonce": "bff1cdc4c99ce59e57e6e50a0dd8022d",
+     "quote_key": "b08cd2e0476a69c876d3e3b6a8762fe8ab4eb4598dd7f1c3acafd869f46e0ebd"
+    },
+    "phase": "entry"
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 10,
+    "root_id": 9,
+    "depth": 1,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "layout_apply",
+    "args_summary": {
+     "field": "F01",
+     "nonce": "bff1cdc4c99ce59e57e6e50a0dd8022d",
+     "quote_key": "b08cd2e0476a69c876d3e3b6a8762fe8ab4eb4598dd7f1c3acafd869f46e0ebd"
+    },
+    "phase": "exit",
+    "result_summary": {
+     "ok": false,
+     "reason_codes": [
+      "SAVE_FAILED"
+     ],
+     "queued": null,
+     "replayed": false,
+     "receipt": null
+    }
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 9,
+    "root_id": 9,
+    "depth": 0,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "sell_apply",
+    "args_summary": {
+     "field": "F01",
+     "device_id": 10,
+     "nonce": "bff1cdc4c99ce59e57e6e50a0dd8022d",
+     "quote_key": "b08cd2e0476a69c876d3e3b6a8762fe8ab4eb4598dd7f1c3acafd869f46e0ebd"
+    },
+    "phase": "exit",
+    "result_summary": {
+     "ok": false,
+     "reason_codes": [
+      "SAVE_FAILED"
+     ],
+     "queued": null,
+     "replayed": false,
+     "receipt": null
+    }
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 11,
+    "root_id": 11,
+    "depth": 0,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "retry",
+    "args_summary": {},
+    "phase": "entry"
+   },
+   {
+    "case_id": "setup",
+    "event_id": "setup",
+    "call_serial": 11,
+    "root_id": 11,
+    "depth": 0,
+    "origin": "setup",
+    "queue_id": null,
+    "accepted_root_id": null,
+    "method": "retry",
+    "args_summary": {},
+    "phase": "exit",
+    "result_summary": {
+     "ok": true,
+     "reason_codes": [],
+     "queued": null
+    }
+   }
+  ]
+ }
+]

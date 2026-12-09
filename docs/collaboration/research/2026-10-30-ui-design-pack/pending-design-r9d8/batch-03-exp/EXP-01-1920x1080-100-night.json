@@ -1,0 +1,224 @@
+{
+  "version": "R9d8-contracts-20261105-v1",
+  "createdAt": "2026-11-05T07:30:34.375486+00:00",
+  "status": "review",
+  "kind": "component-design-contract-not-full-page-PNG",
+  "a3Index": 91,
+  "page": "EXP-01",
+  "window": [
+    1920,
+    1080
+  ],
+  "uiScale": 100,
+  "theme": "night",
+  "existingExactPNG": false,
+  "wholePageReferenceComplete": false,
+  "independentContractAcceptance": "pending",
+  "a3ResultUnchanged": "PARTIAL",
+  "auditSnapshotResult": "PARTIAL",
+  "a3Evidence": {
+    "path": "research/2026-10-30-ui-design-pack/acceptance-final-evidence/a3a/r9g6/main-192.json",
+    "sha256": "0c1564330f41c79968853cdcc2444f1d00b425ae4ef0379cdae84061e6ac5955",
+    "index": 91,
+    "actualImageSHA256": "16da84c8e02562d8160bb88b6f1fa62583bdd54b7dc929061d568b1ea878d9ef",
+    "geometryUsedForDesign": false,
+    "imageViewed": false
+  },
+  "productRuntimeVerifiedByThisTask": false,
+  "userVisualApprovedTerrain": false,
+  "userVisualApprovedG1": false,
+  "sources": [
+    {
+      "source": "R9d4",
+      "path": "research/2026-10-30-ui-design-pack/r9-design-a3-response.md",
+      "sha256": "d9d72c51f7df7b91185d430b121e9836ac4dcec004002a9135cb5b20461c2fa9",
+      "section": "§5 six-condition modal",
+      "line": 152
+    },
+    {
+      "source": "R9d4",
+      "path": "research/2026-10-30-ui-design-pack/r9-design-a3-response.md",
+      "sha256": "d9d72c51f7df7b91185d430b121e9836ac4dcec004002a9135cb5b20461c2fa9",
+      "section": "§4 tokens",
+      "line": 114
+    },
+    {
+      "source": "R9d2",
+      "path": "research/2026-10-30-ui-design-pack/r9-design-addendum.md",
+      "sha256": "c9f238846572512fe29d655074be938aee6944864587845e26c4f182ef03ceb3",
+      "section": "§2 four moments",
+      "line": 35
+    },
+    {
+      "source": "AUTHORING",
+      "path": "research/2026-10-30-ui-design-pack/_authoring/data.json",
+      "sha256": "76a06d5d67ff18e0a9584f2ebdc41877b55a55b61a4bc1f6def0b7067eb596a1",
+      "section": "page EXP-01",
+      "line": null
+    }
+  ],
+  "parents": [
+    {
+      "page": "EXP-01",
+      "variant": "EXP-01--1920-100-day",
+      "path": "research/2026-10-30-ui-design-pack/pages-r3/EXP-01/mockup-1920-100-day.png",
+      "sha256": "fc434d1f105a922f05edcf6f96c23d9b6fef0efb39123ae48d3296a0d3493945",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 100,
+      "theme": "day",
+      "role": "state/example intent only; R9d4 §5 geometry supersedes old modal dimensions; day art not reused as night",
+      "wholeTargetReference": false
+    }
+  ],
+  "componentRules": {
+    "geometry": {
+      "coordinateSystem": "window logical px; rectangles absolute except explicit Relative names",
+      "modal": [
+        340,
+        180,
+        1240,
+        720
+      ],
+      "headHeight": 64,
+      "footerHeight": 68,
+      "leftBody": [
+        364,
+        268,
+        584,
+        540
+      ],
+      "rightBody": [
+        972,
+        268,
+        584,
+        540
+      ],
+      "preview": [
+        364,
+        268,
+        584,
+        351
+      ],
+      "captionRelative": {
+        "y": 359,
+        "lineHeight": 24,
+        "lines": 2
+      },
+      "rightRowsRelative": {
+        "title": [
+          0,
+          28
+        ],
+        "money": [
+          [
+            28,
+            24
+          ],
+          [
+            52,
+            24
+          ]
+        ],
+        "table": [
+          [
+            88,
+            36
+          ],
+          [
+            124,
+            36
+          ],
+          [
+            160,
+            36
+          ],
+          [
+            196,
+            36
+          ]
+        ],
+        "note": [
+          244,
+          72
+        ],
+        "heightTotal": 316,
+        "tableLabelFraction": 0.4,
+        "tableValueFraction": 0.6
+      },
+      "buttons": {
+        "secondary": [
+          1212,
+          848.0,
+          96,
+          36
+        ],
+        "primary": [
+          1316,
+          848.0,
+          240,
+          36
+        ],
+        "extraResearchWidth": 144,
+        "extraBranch": "Only combined technology+funds shortage uses third research entry; base EXP-04 has two."
+      },
+      "rounding": "Preview component height ceil(width*1200/2000); preserve image ratio, no stretch. Half-pixel button y is design centering formula, not a new 1px tolerance.",
+      "scroll": "Only body scrolls for long real reasons; shortage/technology summary visible, header/footer fixed."
+    },
+    "example": {
+      "technology": "not satisfied",
+      "balance": 980,
+      "cost": 492,
+      "addedCells": 41,
+      "pricePerCell": 12,
+      "after": null,
+      "shortfall": 0,
+      "buttons": [
+        "返回",
+        "前往研究"
+      ],
+      "primaryStyle": "primary",
+      "note": "T1-01 → 单座一级改良；来源为固定AUTHORING catalog.technology，不改科技条件",
+      "technologyName": "单座一级改良",
+      "technologyKey": "T1-01"
+    },
+    "dataBoundary": "Design fixture, not runtime evidence. Production price/land/conditions/balance read frozen or live fields under existing transaction contract, never hardcode these examples.",
+    "preview": {
+      "source": "current field production base-cleared + permanent-inner/outer + unpurchased obstacle layers + actual devices; respect exact registration/mapping",
+      "theme": "night",
+      "fullCanvas": "2000×1200 only for F01; other fields use manifest aspect",
+      "targetOwnerOutlinePx": 2,
+      "targetFillAlphaMax": 0.1,
+      "noCollisionGuessFromPixels": true,
+      "noUnapprovedArtReplacement": true,
+      "ownership": "Only hide bought-package removable obstacles after save success; permanent terrain stays"
+    },
+    "rightTable": [
+      "土地包",
+      "新增格数",
+      "总价",
+      "科技条件"
+    ],
+    "copy": {
+      "before": "购买并保存成功后，仅清除本次扩建范围内的可移除障碍，永久地形保留。",
+      "completed": "扩建已保存，本次扩建范围内的可移除障碍已清除，永久地形保留。",
+      "inProgress": "扩建已保存，正在清理本次扩建范围内的可移除障碍，永久地形保留。",
+      "rollbackConfirmed": "本次扩建未生效，土地与障碍保持购买前状态。",
+      "resultUnknown": "扩建结果尚未确认，请先处理保存或恢复错误，再核对土地状态。",
+      "reloadVerified": "已按存档中的扩建状态恢复场地，已购范围的可移除障碍不再显示，永久地形保留。",
+      "application": "Only existing feedback consumers; no new toast on every reload, no promise of rollback before verified."
+    },
+    "themeAndTypography": "common-contract.json + R9d4 §4; same UI geometry for day/night, real night production assets, legal Regular fallback only",
+    "focus": "Return/Esc follows existing confirmation rules; fixed buttons keyboard reachable; disabled action cannot submit, reason readable."
+  },
+  "uncovered": [
+    "No matching full-page EXP variant composed in this task; exact modal contract + provenance does not close full-page visual gap",
+    "Real current preview composite/state/camera must be separately supplied and independently checked; authoring directional image is not production preview",
+    "Combined money+technology shortage, failed-save and reload branches not proven by base design fixtures",
+    "Native font ink and long technology-name wrap not measured; no shortening or shrinking",
+    "Terrain/G1 final appearance and font/amount decisions remain open"
+  ],
+  "acceptanceBoundary": "非设计者先审合同与继承适用性；统筹限定复核后供原A3使用。不得据本合同将PARTIAL/FAIL改PASS；布局、元素、样式、无裁切、中文语义、首屏动作六轴精确标准不变。"
+}

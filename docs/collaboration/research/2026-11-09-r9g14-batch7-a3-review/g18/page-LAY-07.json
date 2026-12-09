@@ -1,0 +1,159 @@
+{
+ "page": "LAY-07",
+ "batch7_items": ["连带（无本页指定项；检查断行保护/整行规则/标签内距等通用改动是否带来回退）"],
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/LAY-07/mockup.png (1280/100/day)",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/LAY-07/mockup-1920-100-day.png"
+ ],
+ "design_note": "无同变体设计图（125/150、night）。设计图：主界面（地图+右栏收入与供电）上居中模态“载入图纸到草稿”，正文两行“仅可载入同一场地图纸。/ 载入会替换当前草稿，游戏本身不变；有未保存草稿时需确认。”，底部“返回”+主按钮“载入到草稿”，标题与正文、正文与底栏之间为通栏分隔线。",
+ "page_level_old_diffs": "todo.json batch5_page_json / batch4_page_json 均为 null，无页面级旧差异口径文件；以下页面级差异为本人对照设计图所见。",
+ "common_diff": "仍在（页面级，非本批引入）：①背景是“布局草稿”对话框而非设计的主界面；②模态正文改为“草稿里有未保存的编辑，载入‘演示布局’会覆盖它们。/ 载入只改变草稿，不应用到游戏。”，缺设计的“仅可载入同一场地图纸”；③主按钮“覆盖草稿并载入”而非“载入到草稿”，“返回”带金色焦点框；④分隔线为内缩线而非通栏；⑤1920 下模态宽度/位置与设计不同（1920@150 模态左右扩展、压住右栏“草稿最新预览”各行左侧首字）。背景差额表首屏末行仍被“详情/载入/删除”按钮行半遮（1280@100、1920 全部；B2 不属本页指定项，记为连带观察）。",
+ "before_paths_read": [],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/LAY-07-1280x720-100-day.png",
+   "sha256_from_list": "098933f8500f25ace37e51bd2a6366d26b6e355775af2d0538055be2f3bc84bb（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：页面级差异 ①–④（见 common_diff）。模态内文字两行完整、无拆词。背景差额表第 3 行只露上半（被按钮行遮）。",
+   "batch7_items": [{"item": "连带", "status": "无可见回退", "note": "模态文字无拆词/行首标点；背景差额表半行与 LAY-04 同（B2 未修好，非回退）。"}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/LAY-07-1280x720-125-day.png",
+   "sha256_from_list": "19ab3f272e92b4c4d4d225bd2a6f7d366ad5e7886003bf689c0fe68c2326a8e2（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：页面级差异 ①–④。模态文字完整；背景差额表首屏 2 行完整。",
+   "batch7_items": [{"item": "连带", "status": "无可见回退", "note": ""}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/LAY-07-1280x720-150-day.png",
+   "sha256_from_list": "250b86501afc5af7471924ecd725643a68108b63894744b38e1a93ec2bf09e10（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：页面级差异 ①–④。模态文字完整；背景差额表首屏 2 行完整。",
+   "batch7_items": [{"item": "连带", "status": "无可见回退", "note": ""}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/LAY-07-1280x720-100-night.png",
+   "sha256_from_list": "35fa8c2fa85373483c2c4eac3496f982e63d889c4510cfb4669ac713a55af45e（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：页面级差异 ①–④。背景差额表第 3 行只露上半（同 day）。",
+   "batch7_items": [{"item": "连带", "status": "无可见回退", "note": ""}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/LAY-07-1280x720-125-night.png",
+   "sha256_from_list": "b467b060801f57ff18e1c3715fad8ac573dff33803f5a1288a45b08bf6c466fa（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：页面级差异 ①–④。",
+   "batch7_items": [{"item": "连带", "status": "无可见回退", "note": ""}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/LAY-07-1280x720-150-night.png",
+   "sha256_from_list": "fd7ce5b98d7d8276123dd7e1e5d078ff6542cba0ecefbc95ad2457a801740640（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：页面级差异 ①–④。",
+   "batch7_items": [{"item": "连带", "status": "无可见回退", "note": ""}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-07-1920x1080-100-day.png",
+   "sha256_from_list": "78d176c119be6dd9e7aa2ca7cb1b0ee8128ba51140111f248a7f350154ae75f5（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：页面级差异 ①–⑤（模态比设计窄、偏下）。背景差额表末行“续”被按钮行遮；背景差额表/右栏“未/应用”“继/续”“种/类”词中断行（同 LAY-04）。",
+   "batch7_items": [{"item": "连带", "status": "无可见回退", "note": "背景同 LAY-04，见 C2-R9g14B7-LAY04-01。"}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-07-1920x1080-125-day.png",
+   "sha256_from_list": "32d633170f7208490fbcf089e95b0167ed471ab678dd0c1daabeac5b14fe523d（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：页面级差异 ①–⑤。背景差额表末行“退款…实际经”下半被按钮行遮。",
+   "batch7_items": [{"item": "连带", "status": "无可见回退", "note": ""}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-07-1920x1080-150-day.png",
+   "sha256_from_list": "c9e7cf8b07d2e6e5ea5c44b9ce47b0680307f7263640bf2c0fd7a03845651e3c（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：页面级差异 ①–⑤（模态右缘压住右栏“草稿最新预览/计划/当前余额…/草稿共 7 台设备/单击…”各行首字）。背景差额表末行“余额 992 金币 → 预计 997 金币”下半被按钮行遮；右栏说明 Enter 整词换行（不再拆）。",
+   "batch7_items": [{"item": "连带", "status": "无可见回退", "note": "Enter 拆词已不在（B1 连带）。"}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/LAY-07-1920x1080-100-night.png",
+   "sha256_from_list": "273997f25c33463003be45a5696687ed94ee7a2f2e2cb0ff64fca2011a305efa（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：页面级差异 ①–⑤。背景同 1920@100 day。",
+   "batch7_items": [{"item": "连带", "status": "无可见回退", "note": ""}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/LAY-07-1920x1080-125-night.png",
+   "sha256_from_list": "da58261da8a518a427d423ef276db0e18e326220d94b7e012b0568fefefa1d3b（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：页面级差异 ①–⑤。背景同 1920@125 day。",
+   "batch7_items": [{"item": "连带", "status": "无可见回退", "note": ""}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/LAY-07-1920x1080-150-night.png",
+   "sha256_from_list": "27f03df49e6cfefbcd51f91cefe8e91bedaf5603f91bce84e19752c0fb934cc6（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：页面级差异 ①–⑤（同 1920@150 day，模态压住右栏首字）。",
+   "batch7_items": [{"item": "连带", "status": "无可见回退", "note": ""}],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  }
+ ],
+ "counts": {"PASS": 0, "FAIL": 12, "PARTIAL": 0, "not-viewed": 0}
+}

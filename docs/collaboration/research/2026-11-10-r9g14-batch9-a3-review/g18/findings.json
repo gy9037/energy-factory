@@ -1,0 +1,33 @@
+{
+  "group": "g18",
+  "pages": ["LAY-04"],
+  "items": [
+    {"id": "X1", "verdict": "not-in-group", "reason": "本组 LAY-04 两张图无扩建弹窗"},
+    {"id": "X2", "verdict": "not-in-group", "reason": "同上"},
+    {"id": "X3", "verdict": "not-in-group", "reason": "同上"},
+    {"id": "X4", "verdict": "not-in-group", "reason": "同上"},
+    {"id": "X5", "verdict": "not-in-group", "reason": "同上"},
+    {"id": "X6", "verdict": "not-in-group", "reason": "同上"},
+    {"id": "R1", "verdict": "not-in-group", "reason": "本组无 FLOW-CANCEL-REPAIR"},
+    {"id": "R2", "verdict": "not-in-group", "reason": "本组无 FIRSTRUN-tutorial"},
+    {"id": "B2b", "verdict": "not-in-group", "reason": "本组无 12SLOT-locate / 12SLOT-tutorial"},
+    {
+      "id": "整行规则",
+      "verdict": "resolved",
+      "images": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/LAY-04-1920x1080-125-night.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/LAY-04-1920x1080-150-night.png"
+      ],
+      "reason": "未见回退：差额表首屏末行在 125 为“余额 992 金币 → 预计 992 金币”、在 150 为“净支出 0 金币”，均整行显示，无半行；与第八批 before 同位置目视一致（两张 before 均已读）。本组没有出现“整行被隐藏后重新出现”的行。判定仅限本组 2 张。"
+    }
+  ],
+  "prev_known": [
+    {"row": "LAY-04 1920x1080@125 night", "issue": "页面结构差异（设计为主界面 + 图纸保存成功弹窗，产品为布局草稿 + 底栏通知）", "status": "not-resolved"},
+    {"row": "LAY-04 1920x1080@125 night", "issue": "第八批记“已不在”：末行“退款…实际经”下半被遮", "status": "resolved", "note": "仍不在；末行“余额 992 金币 → 预计 992 金币”整行"},
+    {"row": "LAY-04 1920x1080@125 night", "issue": "“未/应用”汉字间断行", "status": "not-counted", "note": "按 §12 不计"},
+    {"row": "LAY-04 1920x1080@150 night", "issue": "页面结构差异（同上）", "status": "not-resolved"},
+    {"row": "LAY-04 1920x1080@150 night", "issue": "第八批记“已不在”：末行“余额 992 金币 → 预计 992 金币”下半被遮（C2-R9g14B6-R11-01）", "status": "resolved", "note": "仍不在；末行“净支出 0 金币”整行"}
+  ],
+  "new_issues": [],
+  "notes": "两张图与第八批 before 目视无可辨差异；hash 不同的原因推断为地图动画小块（未验证，未逐像素比对）。sha256 均取自 todo.json，未由本人重算。"
+}

@@ -1,0 +1,91 @@
+{
+ "status": "review-candidate（设计者不自批；需用户/PM 决定）",
+ "version": "R9d8-b12-20261110-v1",
+ "pathsRelativeTo": "R = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle（示意图路径相对 O）",
+ "id": "e",
+ "topic": "H04“赚。”、H05“整。”段末单字（Godot 920/18）",
+ "current": "D8 §2 W3：恢复设计原文后，H04 第 1 段末行“赚。”、H05 第 1 段末行“整。”在 920/18 为单字；§12.2 标准不计（D8 §6-5）",
+ "options": [
+  {
+   "id": "E1",
+   "name": "接受",
+   "pros": [
+    "与 §12.2 标准一致，不改任何东西"
+   ],
+   "cons": [
+    "段末单字在帮助正文中显眼，是常见排版瑕疵"
+   ]
+  },
+  {
+   "id": "E2",
+   "name": "段末两字连排（排版规则，不改文字）（推荐）",
+   "rule": "R3.cjk 对每段末尾：最后一个汉字与其前一个汉字之间加 U+2060（不可断），使段末行至少两个汉字 + 标点；只作用于段末，不恢复词表",
+   "pros": [
+    "不改文案和语义，所有页面统一生效，不依赖具体宽度",
+    "Chromium 演示：H04 在宽 900、H05 在宽 889（Chromium 首个复现单字的宽度）由单字变为“少赚。”“取整。”，未新增 ≥2 em 行尾；五个产品宽度下两段也无新增行尾"
+   ],
+   "cons": [
+    "把一个字移到下一行，上一行行尾会多 1 em，个别宽度可能触发 ≥2 em 行尾，须产品对 14 页 × 六宽度复测",
+    "Chromium 在 920 不复现 Godot 的单字，示意宽度不是产品宽度"
+   ]
+  },
+  {
+   "id": "E3",
+   "name": "逐处微调文案",
+   "detail": "如 H04 回到第七批“科研也不会让你少赚”，H05 用“（向上取整）”",
+   "pros": [
+    "只影响两处"
+   ],
+   "cons": [
+    "第八批刚按 W3 恢复设计原文，又改回会反复",
+    "只对当前宽度有效，换宽度可能在别处出现单字"
+   ]
+  }
+ ],
+ "measured": {
+  "E-H04": {
+   "W": 900,
+   "F": 18,
+   "product": {
+    "lines": 3,
+    "last": "赚。",
+    "widow": true,
+    "tailsGe2em": []
+   },
+   "widowGuard": {
+    "lines": 3,
+    "last": "少赚。",
+    "widow": false,
+    "tailsGe2em": []
+   }
+  },
+  "E-H05": {
+   "W": 889,
+   "F": 18,
+   "product": {
+    "lines": 3,
+    "last": "整。",
+    "widow": true,
+    "tailsGe2em": []
+   },
+   "widowGuard": {
+    "lines": 3,
+    "last": "取整。",
+    "widow": false,
+    "tailsGe2em": []
+   }
+  }
+ },
+ "recommendation": "E2",
+ "mockups": [
+  "proposals/e/e-E-H04-widow-W900.png",
+  "proposals/e/e-E-H05-widow-W889.png",
+  "proposals/e/e-H04-H05-920-18.png（920/18 Chromium 不复现单字，作对照）"
+ ],
+ "basis": [
+  "decisions/2026-11-08-r9g14-followups-offscreen-render.md:124（§12.2）",
+  "research/2026-11-09-r9g14-claude-dev-batch8-wrap/report.md:87、:90（H04/H05 恢复原文与段末单字）",
+  "research/2026-11-09-r9g14-claude-dev-batch8-wrap/report.md:190（§6-5）"
+ ],
+ "mark": "E2 效果为 Chromium 演示（推断其在 Godot 中同样有效）；待产品实测"
+}

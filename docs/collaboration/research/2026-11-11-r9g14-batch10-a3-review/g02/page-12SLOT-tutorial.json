@@ -1,0 +1,78 @@
+{
+  "page": "12SLOT-tutorial",
+  "design": "无设计图（design_dir null），最高 PARTIAL",
+  "candidate_read": false,
+  "candidate_note": "未读 batch-12 C1 示意图；按产品实测与任务表 C1 规则判定",
+  "result_rule_note": "1280@150 两行判 FAIL：本组口径对出现 §12 断行失败（数字与单位拆开、行首“：”）的行不判 PARTIAL；其中行首“：”已列需设计决定/既有，“41 / 格”为本人新发现。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-125-day-tutorial.png",
+      "sha256_from_list": "5d8c2a9f4b0bc7a8fa63ff8672d3eadb9a330e046c7faa35eceac6021f50dc64（未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。C1：浮窗约 x 72–936、y 116–680，位于左导航与右栏（≈944）之间、工具条下、状态栏上；右栏三卡与按钮、工具条、地图标题“F01 平原试验站 / 已购…”、顶栏、状态栏完整露出；非模态无遮罩；正文字号约 18px（与同组 locate before 对照一致，未缩字）。正文视口首行“引导：开启”整行完整，末行“F05 海岸工业区：…启用费 24000 金币”整行完整，F06 及以后整行隐藏于视口下，无半行；视口底至底部按钮约 40px。正文各行在收窄后仍单行（“内容导览：…下一资格（按当前存档）：”与“F01 平原试验站：…492 金币，新增 41 格”均一行排完），“492 金币”“41 格”“24000 金币”、T1-01、F01-E1 未拆。prev_review 为 null。未读 before（同组 locate 1280@125 day before 已读，推断 tutorial before 同为居中压右栏）。观察（既有 minor）：标题为纯文字“教程”，无“— 教程”标题条。",
+      "batch10_items": {
+        "A1": "not-applicable", "B1": "not-applicable", "C1": "resolved", "D2": "not-applicable", "whole_line": "resolved"
+      },
+      "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-125-night-tutorial.png",
+      "sha256_from_list": "5983ba217a8a5ea03052a19d5e38c533b11900a535f5855fd5006c33b719f2d2（未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。与 1280@125 day 逐项相同（夜色）：浮窗在地图列内不压右栏/工具条/顶栏/状态栏/地图标题；首行“引导：开启”与末行 F05 完整，无半行；正文均单行，无断行问题；非模态。prev_review 为 null。未读 before。",
+      "batch10_items": {
+        "A1": "not-applicable", "B1": "not-applicable", "C1": "resolved", "D2": "not-applicable", "whole_line": "resolved"
+      },
+      "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-150-day-tutorial.png",
+      "sha256_from_list": "2aa07852b15290a12aec5a6812dcb15de50bac3a2b4d0c6c8a46faaf6016fd2d（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无设计图。已不在：浮窗整窗居中压顶栏与右栏（第九批 FAIL 主因）——after 浮窗约 x 72–928、y 116–680，右栏（≈936 起）、顶栏、工具条、地图标题“F01 平原试验站”、状态栏完整露出；“— 教程”标题条完整无残边；非模态无遮罩；正文字号约 20px，未见缩小。首行“引导：开启”完整；首屏末行（y≈567，视口底≈575）为“F01 平原试验站：已启用；下一扩建 F01-E1：需 T1-01（未研究），492 金币，新增 41”，墨迹完整无半行，但其后的“格”被折到下一行且该行整行隐藏在视口下——首屏读到“新增 41”而无单位。仍在：视口底至底部按钮约 60px 空白（minor，已列需设计决定）。新断行（收窄所致）：“内容导览：22 种设施、16 个科技节点（已研究 1）、6 个场地。下一资格（按当前存档）”下一行只有一个“：”（行首禁则标点，D10 报告第 6 节第 4 条已列需设计决定/既有）；“41 / 格”数字与单位拆开（D10 报告未列，本人新发现）。第九批记录“正文单行；492 金币、41 格、24000 金币未拆”在本批收窄后不再成立（推断由 C1 收窄 + 教程标签 AUTOWRAP_ARBITRARY 未经 R3.cjk 引起）。未读 before。",
+      "batch10_items": {
+        "A1": "not-applicable", "B1": "not-applicable", "C1": "partial（位置/不压/字号/非模态/无半行均满足；收窄后正文出现行首“：”（已列）与“41 / 格”拆开（新））", "D2": "not-applicable", "whole_line": "resolved（无半行）"
+      },
+      "wrap_issues": [
+        "行首禁则标点：“…下一资格（按当前存档）”/“：”——“：”独占一行行首（minor，已列需设计决定/既有：D10 report §6 第 4 条）",
+        "数字与单位拆开：“…492 金币，新增 41”/“格”（“格”所在行在首屏视口下被整行隐藏）（minor，新，D10 未列）"
+      ],
+      "new_issues": [
+        "C2-R9g14B10-G02-TUT150-41GE：1280@150 教程正文“新增 41 格”被拆为“41”/“格”，首屏只见“新增 41”无单位（minor，推断由 C1 收窄引起）"
+      ],
+      "before_read": false, "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1280x720-150-night-tutorial.png",
+      "sha256_from_list": "665dceaf6d4d2210a2f35d6f8ae4d4223c98730b685ebde1bf3a43c4c49a2ca1（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无设计图。与 1280@150 day 逐项相同（夜色）。已不在：浮窗压顶栏与右栏。浮窗约 x 72–928、y 116–680，在地图列内，非模态；首行“引导：开启”完整，首屏末行“F01 平原试验站：…492 金币，新增 41”完整无半行。新断行同 day：“：”独占行首（已列需设计决定/既有）；“41 / 格”拆开（新）。仍在（minor，已列需设计决定）：视口底至底部按钮约 60px 空白。未读 before。",
+      "batch10_items": {
+        "A1": "not-applicable", "B1": "not-applicable", "C1": "partial（同 day）", "D2": "not-applicable", "whole_line": "resolved"
+      },
+      "wrap_issues": [
+        "行首禁则标点：“（按当前存档）”/“：”（minor，已列需设计决定/既有）",
+        "数字与单位拆开：“新增 41”/“格”（minor，新）"
+      ],
+      "new_issues": [
+        "C2-R9g14B10-G02-TUT150-41GE（同 day）"
+      ],
+      "before_read": false, "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/matrix-shot/screens/1920x1080-125-day-tutorial.png",
+      "sha256_from_list": "6200a48fd079c4f625bee80de484c2bb1254a662fb7021f727581fb64be45c14（未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。浮窗约 x 478–1441、y 228–852，与第九批复验描述一致（1920 位置维持），不压右栏（≈1522 起）。首行“引导：开启”完整；首屏末行为 5 个“定位：区域页 · F01–F05”按钮，整行完整；视口底至底部按钮约 45px。仍在（minor 既有非本批）：浮窗标题为纯文字“教程”，无“— 教程”标题条。正文单行，“（按当前存档）：”同行，“41 格”未拆，无断行问题。未读 before；目视无文字消失或布局跳动（hash 变化推断为地图/渲染小差异）。",
+      "batch10_items": {
+        "A1": "not-applicable", "B1": "not-applicable", "C1": "resolved（1920 位置与第九批相同）", "D2": "not-applicable", "whole_line": "resolved"
+      },
+      "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+    }
+  ]
+}

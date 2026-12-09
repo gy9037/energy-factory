@@ -1,0 +1,103 @@
+{
+  "page": "BUILD-LOCKED",
+  "design_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/BUILD-LOCKED/mockup.png（1280/100/day）",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/BUILD-LOCKED/mockup-1920-100-day.png"
+  ],
+  "page_level_diffs": {
+    "P1": "地图标题区为两行：“F01 平原试验站”下另起一行“已购 8×8 · 64 格 · 外围为永久地貌”（1280@100 为大号正文）；设计中该信息为地图左下角小徽标，标题区只有单行标题",
+    "P2": "地图底部停靠“新手教程”入门条（标题 + 两行说明 + 跳过 / 查看入门教程按钮）；设计无此条，地图满高",
+    "P3": "右栏：设计为“未解锁设施”标题 + 独立设施行（图标、S1 储能电池柜、300 · 1x1 两行）；实现把设施名与价格并入标题下一行“[金币] S1 储能电池柜 · 300 · 1×1”，层级与设计不同",
+    "P4": "提示框标题实现为“需要研究 T2-00 热管理与维护”，设计为“需要研究 T2-00”",
+    "P5": "地图工具条左侧多出缩放百分比“75%”；顶栏研究点写法“0 研究点”同字号，设计数值加粗、单位小字",
+    "P6": "左列底注“滚动查看全部建筑”，设计为“两行卡片 · 列表可滚动”",
+    "P7": "夜间主题地图为暗色版本（与 day 设计图主题不同，属主题差异，仅对照布局）"
+  },
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/BUILD-LOCKED-1280x720-100-night.png",
+      "sha256_from_list": "62290b73b6e0e1ef421788045826e322549ab00033cbcae02554aacb53e6bfdb（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图（night），按 mockup.png（1280/100/day）比",
+        "页面级 P1–P7 均在",
+        "左列末卡“降压变电站”被列表视口裁切，第二行“120 · 2×2 · 可建造”只露上半（设计中末卡同样被裁，但设计只露标题；按设计图也是裁切卡片，记观察，不判新问题）",
+        "prev_review 为 batch7-or-earlier 且 batch7_review=null：无可对照的旧结论",
+        "与 before（第八批同位置）目视无可辨差异（已读 before）；hash 差异推断来自地图动画小块"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "本图右栏详情无滚动截断行；左列建筑卡列表为卡片滚动，末卡裁切与 before 完全相同"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；与 before 无可辨差异"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/BUILD-LOCKED-1280x720-125-night.png",
+      "sha256_from_list": "d0dc7a8b5b7c5c9f4a49c195863d4d92aaf9904db9c9f78c71b83c9ad1dcf8f0（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，按 mockup.png 比",
+        "页面级 P1–P7 在（P1 本变体第二行为小字）；左列卡片无“可建造”字样（设计有）",
+        "状态栏无“主题：…”段（设计有“主题：白天 · 演示布局”）",
+        "左列“升压站”卡下方只露下一张卡的上边框约 8 px（列表视口裁切，无文字半行）",
+        "入门条按钮“跳过 / 查看入门教程”在右侧，与 100% 左侧排布不同",
+        "prev_review 无旧结论（batch7_review=null）"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏无截断行；左列卡片列表无文字半行"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；未见文字消失、截断或布局跳动（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/BUILD-LOCKED-1280x720-150-night.png",
+      "sha256_from_list": "67ce8067b36ff3b4fce8e41559000a15f888d4d6f66f05541bf4b3b368e6f72d（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图，按 mockup.png 比",
+        "页面级 P1–P7 在；左列卡片无“可建造”；状态栏无“主题：…”段",
+        "左列“升压站”卡第二行“120 · 2×2”贴近列表视口下缘，字形完整，卡片底边被裁（无文字半行）",
+        "prev_review 无旧结论（batch7_review=null）"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏无截断行；左列末卡文字完整"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；未见文字消失或截断（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/BUILD-LOCKED-1920x1080-100-night.png",
+      "sha256_from_list": "78b40b82fcde7ab9f63733a2c208787e301cc8a29a97511f26ae6cce754c3421（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": [
+        "无同变体设计图（night），按 mockup-1920-100-day.png 比",
+        "页面级 P1–P7 在",
+        "左列多出分组标题“未解锁 · 14”；锁定卡写“900 · 2×2 · 需 T3-00”，设计为“900 · 2x2 · 未解锁”；锁定卡整体灰化（设计为正常亮度标题）",
+        "左列末卡（燃煤发电厂之后）只露上边框，设计露出下一卡标题上半",
+        "地图左右边缘为山林地貌（设计左侧森林、右侧河流），属地貌资源艺术差异",
+        "prev_review 无旧结论（batch7_review=null）"
+      ],
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏无截断行；左列卡片列表无文字半行"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；未见文字消失或截断（未读 before）"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

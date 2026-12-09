@@ -1,0 +1,210 @@
+{
+ "page": "LAY-08",
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/LAY-08/mockup.png（1280/100/day）",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/LAY-08/mockup-1920-100-day.png（1920/100/day）"
+ ],
+ "candidate_read": [],
+ "before_read_paths": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/LAY-08-1920x1080-125-day.png"
+ ],
+ "page_level_diff": "①设计为主界面（顶栏+左导航+地图+“收入与供电”右栏）上的“删除图纸确认”模态，产品背景为“布局草稿”全屏层（左建造列表+差额/图纸页签、中草稿地图、右草稿供电路径/预测产出/草稿最新预览）；②确认框正文“删除“演示布局”？删除后不能恢复。/只删除图纸文件，不改变游戏和草稿。”与设计“删除选中的本地图纸。/当前游戏布局不变；删除后图纸不可恢复。”不同；③确认框尺寸/位置与设计不同（1280 较设计矮且偏下，正文与按钮区间距较紧）；④标题/正文字重较设计轻、按钮“保留图纸”为金边焦点态（设计普通描边）；⑤1920@150 确认框右缘压住背景右栏左缘（仅 1920@150 两张）。以上均为既有差异。",
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/LAY-08-1280x720-100-day.png",
+   "sha256_from_list": "1eb8da6293741d9ccb8d737b2824fefe0f3943b227feb667a30c4ff4a7f9c12e（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照同变体 mockup.png。仍在：页面级差异 ①–④。已不在：差额页签内“差额表（当前预览，实际经营继/续；未应用）”两行标题句——现差额列表首屏为 2 整行数据“采购支出 0 金币 · 出售回收 0 金币”“净支出 0 金币”，其下到按钮行约 1 行空白，无半行；行数与 before（标题 2 行）相同，未减少，且现为实际数据行。模态两行文字完整。建造列表 4 卡完整，未见只露上边框。右栏草稿供电路径两排完整。",
+   "batch10_items": [
+    {"item": "A1 差额表", "verdict": "resolved", "note": "标题句不在列表内；2 整行，无半行；不比 before 少行"},
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏供电路径卡完整未被裁；建造列表不在整行规则范围"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "差额列表首屏末行完整，无半行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/LAY-08-1280x720-125-day.png",
+   "sha256_from_list": "89d2e33933ecc875a1f29eb0c57f22a6e841e233904f42ad354e49489d0ba8f6（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup.png）。仍在：页面级差异 ①–④。已不在：差额表标题句 2 行——现首屏 2 整行“采购支出 0 金币 · 出售回收 0 金币”“净支出 0 金币”，紧接按钮行，无半行；不比 before 少行。模态文字完整。右栏“草稿最新预览”卡末行“撤销新增”整行可见。建造列表 3 卡完整，第 3 卡下到“结束建造”间为空，未见只露上边框。",
+   "batch10_items": [
+    {"item": "A1 差额表", "verdict": "resolved", "note": "标题句移出；2 整行，无半行"},
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏卡未被裁"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/LAY-08-1280x720-150-day.png",
+   "sha256_from_list": "cb5b65dc51edbf876f91fbf8d68e150a90e2b0b5707ba5f6da09471381c47d72（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup.png）。仍在：页面级差异 ①–④。已不在：差额页签只显示 1 整行标题句“差额表（当前预览，实际经营”及其下约 1 行空白——现首屏 2 整行“采购支出 0 金币 · 出售回收 0”/“金币”，紧接按钮行，无半行（A1 目标达成；首条金额“0 金币”的单位被拆到第 2 行，“净支出”行不在首屏——属已知结果 R03 与已列需设计决定的 LAY-04 同源“0 金币”拆行，DiffTotals 未经 R3.cjk，既有）。仍在：左侧建造列表第 3 卡只露上边框、图标上部和半截“太阳”标题（建造列表末卡被裁，已列不在本批）。模态文字完整。顶部“布局草稿”层上方隐约露出底层顶栏“能源工厂”字形下半（与第九批记述无新增变化，未读 before 未能逐像素确认）。",
+   "batch10_items": [
+    {"item": "A1 差额表", "verdict": "resolved", "note": "1280@150 首屏 2 整行、无半行、标题句不在列表；首条金额单位拆行属已知/已列需设计决定"},
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏供电路径卡两排完整；建造列表不在本批"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "差额列表无半行"}
+   ],
+   "wrap_issues": [
+    "差额列表“采购支出 0 金币 · 出售回收 0”/“金币”：数字“0”与单位“金币”分在两行（§12 第 2 条；已列需设计决定/既有，D10 报告第 6 节第 3 项，minor）"
+   ],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-night/screens/LAY-08-1280x720-100-night.png",
+   "sha256_from_list": "36c045a7843a484b8f3c65f794f515203803ecbca6da3f8c16637feea394427e（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup.png 1280/100/day）。仍在：页面级差异 ①–④。与 1280@100 day 布局、文字一致（仅地图主题色）：已不在：差额表标题句；现 2 整行数据，其下约 1 行空白，无半行。",
+   "batch10_items": [
+    {"item": "A1 差额表", "verdict": "resolved", "note": "同 day"},
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏卡未被裁"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-night/screens/LAY-08-1280x720-125-night.png",
+   "sha256_from_list": "d0a6335b66b3a851c8305ec62e54b4b658decaf6e4e17ea1d0bbb46267cd96ef（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup.png）。仍在：页面级差异 ①–④。与 1280@125 day 一致（仅主题色）：已不在：差额表标题句；现 2 整行数据，无半行。",
+   "batch10_items": [
+    {"item": "A1 差额表", "verdict": "resolved", "note": "同 day"},
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏卡未被裁"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-night/screens/LAY-08-1280x720-150-night.png",
+   "sha256_from_list": "60e1216bec40e690f0f1dc359f5a3f6a9453236d16249831ad78d81b5a02eaf5（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup.png）。仍在：页面级差异 ①–④。与 1280@150 day 一致（仅主题色）。已不在：差额只 1 整行标题句及下方约 1 行空白——现 2 整行“采购支出 0 金币 · 出售回收 0”/“金币”，无半行（单位拆行同 day，已列需设计决定）。仍在：建造列表第 3 卡只露上部（不在本批）。",
+   "batch10_items": [
+    {"item": "A1 差额表", "verdict": "resolved", "note": "同 day"},
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏卡未被裁；建造列表不在本批"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行"}
+   ],
+   "wrap_issues": [
+    "差额列表“…出售回收 0”/“金币”：数字与单位分行（§12 第 2 条；已列需设计决定/既有，minor）"
+   ],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/LAY-08-1920x1080-100-day.png",
+   "sha256_from_list": "62edd22835444be13526f2d48f5c01abe4edc0fb985305d56b37ba7371fe54c2（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "对照同变体 mockup-1920-100-day.png。仍在：页面级差异 ①–④。已不在：差额列表内标题句“差额表（当前预览…未/应用）”。现差额首屏 6 整行：“采购支出 0 金币 · 出售回收 0 金币”“净支出 0 金币”“余额 992 金币 → 预计 992 金币”“退款按执行时寿命结算；当前预览，实际经营继”“续”“不能应用：草稿与当前布局相同，无需应用”，末行完整，其下约 1 行到按钮行，无半行；较 before 多出“不能应用…”行，未减少。“继/续”汉字间断行按 §12 不计；“续”为段末单字（E2 未实现，不计）。右栏草稿操作说明“…Enter 选中；左侧/选种类放置；中键或 Space+左键平移，滚轮缩放”第 1 行排满，无 ≥2 字行尾空白，Space+左键、Enter 未拆。建造列表 8 卡完整。",
+   "batch10_items": [
+    {"item": "A1 差额表", "verdict": "resolved", "note": "标题句移出；数据行增加，无半行"},
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏卡未被裁"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/LAY-08-1920x1080-125-day.png",
+   "sha256_from_list": "c91aa18dd7e7058f0f5a6b42750d4e9d565b9532b18ec953f4da8a9d6bf58ac6（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，对照 mockup-1920-100-day.png。仍在：页面级差异 ①–④。已读 before 核对：before 差额为标题句 2 行“差额表（当前预览，实际经营继续；未/应用）”+ 采购支出/净支出/余额 3 行，其下约 1 行空白；after 标题句已不在，6 整行“采购支出 0 金币 · 出售回收 0 金币”“净支出 0 金币”“余额 992 金币 → 预计 992 金币”“退款按执行时寿命结算；当前预览，实际经”“营继续”“不能应用：草稿与当前布局相同，无需应用”，末行完整、紧贴按钮行上方，无半行（“已不在：其后约 1 行空白”）。仍在：左侧建造列表第 7 卡在“结束建造”上方只露上边框（与 before 相同；建造列表末卡被裁，已列不在本批/需设计决定）。右栏说明“…Enter 选/中；左侧选种类放置；中键或 Space+左键平移，滚轮缩放”两行，汉字间断行不计，与 before 相同。其余目视与 before 无可辨差异。",
+   "batch10_items": [
+    {"item": "A1 差额表", "verdict": "resolved", "note": "before 3 数据行 → after 6 行（5 条），无半行"},
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏卡未被裁；建造列表末卡只露上边框为不在本批项，B1 未顺带改善（与 before 相同）"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-day/screens/LAY-08-1920x1080-150-day.png",
+   "sha256_from_list": "a5c9007744ef902af1188ab748583636a6bbdd23bea281a4c5bdaaa5bcf46fa5（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，对照 mockup-1920-100-day.png。仍在：页面级差异 ①–⑤（模态右缘压住背景右栏，“草稿最新预览/计划/当前余额/采购支出/出售回收/净支出/应用后预计余额/撤销新增/草稿共 8 台设备/单击…/Enter…/平移…”首字被遮）。已不在：差额只到“净支出 0 金币”、余额行整行不显示、下方约 1 行空白——现标题句已不在，首屏 5 整行“采购支出 0 金币 · 出售回收 0 金币”“净支出 0 金币”“余额 992 金币 → 预计 992 金币”“退款按执行时寿命结算；当前预览，实”“际经营继续”，末行完整、其下到按钮行约半行，无半行。右栏说明“…移动格光标、/Enter 选中；…中键或 Space+左键/平移，滚轮缩放”，行首“Enter”非禁则标点，Enter、Space+左键 未拆，无 ≥2 字行尾空白。建造列表 5 卡完整。未读 before。",
+   "batch10_items": [
+    {"item": "A1 差额表", "verdict": "resolved", "note": "数据行由 2 增至 5 行（余额行现可见），无半行"},
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏卡未被裁"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-night/screens/LAY-08-1920x1080-100-night.png",
+   "sha256_from_list": "1c1d5180e9b065090211b377202a5736b285bb97212307f160e8397bc2c56313（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。仍在：页面级差异 ①–④。与 1920@100 day 一致（仅主题色）：标题句已不在；差额 6 整行至“不能应用…”，末行完整，无半行；右栏说明无行尾空白。",
+   "batch10_items": [
+    {"item": "A1 差额表", "verdict": "resolved", "note": "同 day"},
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏卡未被裁"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-night/screens/LAY-08-1920x1080-125-night.png",
+   "sha256_from_list": "62c3ee61477ba2158b6da767952ef88205398cbfa352d136213999b1daac3b84（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，对照 mockup-1920-100-day.png。仍在：页面级差异 ①–④（布局草稿背景、确认框文案不同、正文与按钮区间距较紧）。与 1920@125 day 一致（仅主题色）。已不在：差额首屏 5 整行（标题 2 行 + 3 数据行）及其下约 1 行空白——现标题句不在，6 整行至“不能应用：草稿与当前布局相同，无需应用”，末行完整、无半行。右栏“草稿最新预览”卡底“撤销新增”灰字完整。仍在：建造列表第 7 卡在“结束建造”上方只露上边框（同 day，不在本批）。",
+   "batch10_items": [
+    {"item": "A1 差额表", "verdict": "resolved", "note": "同 day"},
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏卡未被裁；建造列表不在本批"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s4-shot-1920-night/screens/LAY-08-1920x1080-150-night.png",
+   "sha256_from_list": "717bc9af99bca8e135a569d8ff591b38571c6eebe3992cfc9321987b541e36c8（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，对照 mockup-1920-100-day.png。仍在：页面级差异（布局草稿背景、确认框文案不同）；仍在：确认框右缘压住背景右栏左缘（“草稿最新预览”“计划”“当前余额”“草稿共 8 台设备”“单击…”等行首字被遮）。与 1920@150 day 一致（仅主题色）。已不在：余额行整行隐藏及其下约 1 行空白——现 5 整行至“际经营继续”，末行完整，无半行。右栏说明 Enter、Space+左键 未拆，无行尾空白。未读 before。",
+   "batch10_items": [
+    {"item": "A1 差额表", "verdict": "resolved", "note": "同 day"},
+    {"item": "B1 卡片", "verdict": "not-applicable", "note": "右栏卡未被裁"},
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "无半行"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

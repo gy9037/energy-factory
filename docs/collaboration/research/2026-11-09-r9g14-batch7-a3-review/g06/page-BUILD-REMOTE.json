@@ -1,0 +1,26 @@
+{
+ "page": "BUILD-REMOTE",
+ "batch7_items": ["连带（无本页指定项）"],
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/BUILD-REMOTE/mockup.png（1280/100/day）"
+ ],
+ "design_note": "本组本页只有 1280 三行；无同变体设计图，全部对照 mockup.png（1280/100/day），注明夜间与 125/150% 无对应设计图。未读 1920 设计图（无 1920 行）。",
+ "before_read": ["suite-r3r9g14b6-r2 .../BUILD-REMOTE-1280x720-125-day.png"],
+ "before_compare_note": "第七批 1280@125 day 与第六批同位置目视无可分辨差异；hash 变化来源未由本人确认（推断：经营概况/收入标签加 cjk 连接符或 WORD_SMART，不改变可见排版）。",
+ "known_old_differences_source": "todo.json 中本页 batch5_page_json / batch4_page_json 均为 null；以下差异按设计图直接比对得出（非本批引入，推断）。",
+ "common_design_diffs": [
+  "D1 地图以 30% 缩放显示，地图四周为大片深灰空白，地图区远小于设计（设计地图铺满中栏）；地图美术不同（设计含湖泊/河流/房屋）。",
+  "D2 中栏底部多出“新手教程”引导卡（设计无），压缩地图区；“已购 8×8…”与“8 台设备…”浮签位置随之上移。",
+  "D3 右栏收入卡内容与设计不同：设计“售电收入 / © 待结算 / 首次经营结算后更新”，产品“当前收入 — /秒 / 累计收入 · 近60秒 © 0.00 / 等待首次结算 · 尚无收入记录”。",
+  "D4 底栏“主题：白天 · 演示布局”→ 100% 为“主题：夜晚 · 启动参数”，125/150% 无主题段。",
+  "D5 125/150% 卡头多第二行“已购 8×8 · 64 格 · 外围为永久地貌”（100% 在地图下方浮签）。",
+  "D6 供电路径节点间箭头明显小于设计；经营概况卡与收入卡下方有较大空白（125/150%）。"
+ ],
+ "c1_observation": "经营概况数值（8 台 / 售电优先 / 0 研究点）在 100% 与 125/150% 下目视笔画粗细相近，均略重于左侧标签，但 Regular 与 Medium 在该尺寸下本人无法可靠分辨，不强判。",
+ "rows": [
+  {"window":"1280x720","scale":125,"theme":"day","path":"/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/BUILD-REMOTE-1280x720-125-day.png","sha256_from_list":"f3b3e995fd1d27667a8733778efb54771d53e3c9f20f72fe9ad0b73786b03cc6（取自 todo.json，未由本人重算）","result":"FAIL","diff":"无同变体设计图，对照 mockup.png：仍在 D1、D2、D3、D4、D5、D6。","batch7_items":[{"item":"连带：B1 断行保护/WORD_SMART","status":"resolved","note":"收入卡、经营概况、教程卡未见拆词、行首标点；与第六批目视相同，无回退"},{"item":"C1（观察）","status":"observation","note":"见 c1_observation"}],"batch6_issues_status":[],"new_issues":["minor：收入卡“累计收入”行与“等待首次结算”行之间约一行空白、经营概况卡下方空白（第六批同，非本批引起，已对照 before）"],"before_read":true,"viewed":true},
+  {"window":"1280x720","scale":150,"theme":"day","path":"/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/BUILD-REMOTE-1280x720-150-day.png","sha256_from_list":"e9510e3fa9f21fb50dad9fa4ac38a6a90870f8eb48c0c17a81cd1a13e8cb3268（取自 todo.json，未由本人重算）","result":"FAIL","diff":"无同变体设计图，对照 mockup.png：仍在 D1、D2、D3、D4、D5、D6。","batch7_items":[{"item":"连带：B1 断行保护/WORD_SMART","status":"resolved","note":"未见拆词、行首标点、溢出"},{"item":"C1（观察）","status":"observation","note":"见 c1_observation"}],"batch6_issues_status":[],"new_issues":["minor：收入卡行间空白、经营概况卡下方空白（同 125%）"],"before_read":false,"viewed":true},
+  {"window":"1280x720","scale":100,"theme":"night","path":"/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/BUILD-REMOTE-1280x720-100-night.png","sha256_from_list":"a4d63f24bfc2011166fdfa4a0482ed2e6110cd488a2afb4995af7f344bbbac18（取自 todo.json，未由本人重算）","result":"FAIL","diff":"无夜间设计图，对照 mockup.png（日间）：仍在 D1、D2、D3、D4、D6。","batch7_items":[{"item":"连带：B1 断行保护/WORD_SMART","status":"resolved","note":"未见拆词、行首标点"},{"item":"C1（观察）","status":"observation","note":"100% 下经营概况数值与 125/150% 目视粗细相近；无法可靠区分 Medium/Regular"}],"batch6_issues_status":[],"new_issues":["minor：新手教程卡“跳过/查看入门教程”按钮下边距约 3px，贴近底栏分隔线（未对照 before，推断非本批引起）"],"before_read":false,"viewed":true}
+ ],
+ "counts": {"PASS":0,"FAIL":3,"PARTIAL":0,"not-viewed":0}
+}

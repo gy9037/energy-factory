@@ -1,0 +1,74 @@
+{
+ "group": "g11",
+ "page": "LAY-01",
+ "images": 12,
+ "counts": {"PASS": 0, "FAIL": 12, "PARTIAL": 0, "not-viewed": 0},
+ "items": [
+  {
+   "id": "A1",
+   "verdict": "resolved",
+   "paths": [
+    "…/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/LAY-01-1280x720-150-day.png",
+    "…/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-night/screens/LAY-01-1280x720-150-night.png",
+    "其余 10 张同页（见 page-LAY-01.json）"
+   ],
+   "reason": "12 张中差额列表内均不再有“差额表（当前预览，实际经营继续；未应用）”标题句。1280@150 day/night 首屏 2 整行（“采购支出 0 金币 · 出售回收 0” / “金币”），无半行（before 1 行标题句 + 约 1 行空白）。1280@100/125 首屏 2 整行数据（before 0 数据行）；1920@100/125/150 分别 6/6/5 整行（prev 记录约 6（含标题句）/5/4），均不少于 before、无半行。附带：1280@150 第二行“金币”与“0”拆行（§12 数字与单位分开），属 D10 §6-3 已列需设计决定/既有（DiffTotals 未经 R3.cjk），单列为 minor。首条金额：本页采购支出 0 在 1280@150 首行可见，不影响 R03 已知结论。"
+  },
+  {
+   "id": "B1",
+   "verdict": "not-in-group",
+   "paths": [],
+   "reason": "LAY-01 无 B1 重点复核位置（FLOW-CANCEL-REPAIR 不在本组）。本页右栏草稿供电路径卡在 12 张中均完整未被切，未见孤立上边框/假下边框/孤立箭头。左栏建造列表末卡问题（1280@150 第 3 卡半卡；1280@125、1920@125 末卡疑似只露顶边）与 prev 相同，属任务表“不在本批”，B1 未见顺带改善，照实记录。"
+  },
+  {
+   "id": "C1",
+   "verdict": "not-in-group",
+   "paths": [],
+   "reason": "LAY-01 无教程浮窗。"
+  },
+  {
+   "id": "D2",
+   "verdict": "not-in-group",
+   "paths": [],
+   "reason": "LAY-01 无 H02 帮助正文。"
+  },
+  {
+   "id": "整行规则",
+   "verdict": "resolved",
+   "paths": ["12 张全部"],
+   "reason": "差额列表首屏末行、右栏“草稿最新预览”末行“撤销新增”、右栏操作说明均为整行，未见只露上半/下半的文字行，无回退。左栏建造列表 1280@150 第 3 卡标题被横切为既有项（C2-R9g14B7-LAY01-BUILD-LIST-HALF-CARD-1280-150，不在本批），不计为回退。到底时首行：本组为静态首屏截图，无到底状态可验，未验证。"
+  }
+ ],
+ "prev_known": [
+  {"issue": "页面结构差异（全屏覆盖、无三张数卡、右栏内容不同、检查并应用位置等）", "variants": "全部 12 张", "status": "not-resolved"},
+  {"issue": "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（差额表末行半遮）", "variants": "1280@100 day/night、1920@100 day/night", "status": "resolved（第八批已不在，本批仍无半行）"},
+  {"issue": "“继 / 续”“未 / 应用）”汉字间断行（C2-R9g14B7-LAY01-WORD-SPLIT 等）", "variants": "1280 与 1920 各档", "status": "not-counted（按 §12 不计；标题句删除后此处断行已不在，1920 数据行内另有“继 / 续”“经 / 营”“实 / 际”同类断行，仍不计）"},
+  {"issue": "C2-R9g14B8-LAY01-DIFF-1LINE-GAP-1280-150（差额表 1 行 + 约 1 行空白）", "variants": "1280@150 day/night", "status": "resolved（现 2 整行紧接按钮行）"},
+  {"issue": "1920@125 差额表 5 行 + 约 1 行空白、1920@150 4 行 + 约 1 行空白（已列需设计决定）", "variants": "1920@125/150 day/night", "status": "resolved（现 6 / 5 整行，空白消失）"},
+  {"issue": "C2-R9g14B7-LAY01-BUILD-LIST-HALF-CARD-1280-150（左栏第 3 卡“太阳能电站”被截去下半）", "variants": "1280@150 day/night", "status": "not-resolved（不在本批）"},
+  {"issue": "左栏建造列表末卡仅露顶边（1280@125 第 4 卡、1920@125 第 7 卡）", "variants": "1280@125 day/night、1920@125 day/night", "status": "not-resolved（目视疑似仍在，像素级未确认；不在本批）"},
+  {"issue": "悬浮标签“风机底座 · 1×1”末端与 ✓ 相邻/叠压（G11-03 / s01-g17）", "variants": "1280@100/125 day 等", "status": "not-resolved（不在本批）"},
+  {"issue": "C2-R9g14B7-LAY01-NIGHT-TAG-CHECK-SHOWTHROUGH", "variants": "全部 night 6 张", "status": "not-resolved（不在本批）"},
+  {"issue": "C2-R9g14B6-G11-04（中栏“✓可规划 · 应用时核对条件”短文案）", "variants": "1280@150 day/night", "status": "not-resolved"},
+  {"issue": "悬浮标签字号未随 150% 放大", "variants": "1280@150、1920@150", "status": "not-resolved"}
+ ],
+ "new_issues": [
+  {
+   "id": "C2-R9g14B10-LAY01-DIFF-NUM-UNIT-SPLIT-1280-150",
+   "page": "LAY-01",
+   "variant": "1280x720@150 day、night",
+   "description": "差额列表首屏第 1 行“采购支出 0 金币 · 出售回收 0”，第 2 行“金币”：数字与单位分开（§12-(2)）。D10 §6-3 已就 LAY-04 列为需设计决定/既有（DiffTotals AUTOWRAP_ARBITRARY 未经 R3.cjk），LAY-01 同一控件同样出现，A1 删标题句后进入首屏可见。",
+   "severity": "minor",
+   "caused_by_batch10": "推断（换行方式既有；第十批 A1 使该行进入首屏可见）",
+   "note": "已列需设计决定/既有，不判为本批未修"
+  },
+  {
+   "id": "C2-R9g14B10-LAY01-OVERLAY-STATUSBAR-SHOWTHROUGH-1280-125",
+   "page": "LAY-01",
+   "variant": "1280x720@125 day、night（1280@150 似同，未细看）",
+   "description": "布局草稿覆盖层底部消息栏下方 y≈700–715 透出底层状态栏文字残影（“教程 帮助 通知历史”等），prev 未记录；本人未读 before 核对，像素级未确认。",
+   "severity": "minor",
+   "caused_by_batch10": "否（推断：页面结构既有，与本批改动区域无关）"
+  }
+ ]
+}

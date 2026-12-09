@@ -1,0 +1,116 @@
+{
+ "page": "FLOW-RECOVERY",
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/FLOW-RECOVERY/mockup-1920-100-day.png"
+ ],
+ "design_note": "只读了 mockup-1920-100-day.png（1920/100/day 同变体）；其余 5 个变体无同变体设计图，均以该图对照。mockup.png 未读（1280 唯一一行为 150/night，亦非同变体；为控上下文以 1920 设计图对照结构）。",
+ "before_read_list": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1920-day/screens/FLOW-RECOVERY-1920x1080-100-day.png",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s4-shot-1280-night/screens/FLOW-RECOVERY-1280x720-150-night.png"
+ ],
+ "common_design_diff": "弹窗结构与设计不一致：设计标题“离线结果 · 已计入存档”+ 两行说明 + 2×3 指标卡（有效时长/截断时长/金币变化/研究点 变化/维修 / 救助/热损坏，值“待回执”），产品为“离线经营结果（已计入存档）”标题 + 5 行纯文字清单，无指标卡，多“以上结果已经结算并保存…”句；弹窗尺寸/位置不同；右栏收入卡为“当前收入/累计收入 · 近60秒/已记录 0 秒 · 售电 24 电量/秒”，设计为“售电收入 · 待结算 / 首次经营结算后更新”；底栏为“离线经营结果已保存…”通知条与“离线结果”入口，设计为操作提示；地图工具条多缩放百分比。",
+ "rows": [
+  {
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/FLOW-RECOVERY-1280x720-150-night.png",
+   "sha256_from_list": "9e7a50b3f40899432de71fe1c46a2eeb3129b213714c77dd26ed30e0c2575f99（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。仍在：弹窗标题文案“离线经营结果（已计入存档）”vs 设计“离线结果 · 已计入存档”；仍在：5 行纯文字清单代替 2×3 指标卡、多“以上结果已经结算并保存…”句；仍在：底栏为通知条而非设计操作提示。与第八批 before 目视无可辨差异（已读 before 核对）；差异推断为地图动画小块，本人未能目视定位。",
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏被弹窗覆盖，可见的经营概况卡“8 台 / 售电优先 / 0 研究点”与收入卡残露部分与 before 相同，未见只露上半/下半的文字行；本图无可检查的滚动区首屏末行变化。"},
+    {"item": "断行 §12.2 四条；其他连带变化", "verdict": "resolved", "note": "弹窗 5 行、底栏通知均单行，无四类断行问题；未见文字消失、截断或布局跳动。"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-RECOVERY-1920x1080-100-day.png",
+   "sha256_from_list": "02c17e880659885d83aa45d88aa63ed27fbf5dd9ea693f03fbd75fbd418b023c（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "同变体设计图。仍在：标题文案不同、缺 2×3 指标卡改为纯文字清单、弹窗尺寸与位置不同（产品约 580–1340×393–686，设计约 535–1385×278–800）；仍在：右栏收入卡三行内容与设计“售电收入 · 待结算”不同；仍在：地图工具条左侧多“适配视口 · 81%”；仍在：底栏为通知条而非设计操作提示；顶栏数值层级与设计不同。与第八批 before 目视无可辨差异（已读 before 核对）。",
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏收入卡、供电路径、经营概况全部完整显示，无滚动截断；未见半行。"},
+    {"item": "断行 §12.2 四条；其他连带变化", "verdict": "resolved", "note": "弹窗正文、右栏、底栏均单行，无四类断行问题；无文字消失或布局跳动。"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-RECOVERY-1920x1080-125-day.png",
+   "sha256_from_list": "66573dc91c790a9dab0e43482acd0ddea8e73da5d14ac119f11c9ab9ce44e554（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。prev_review 为 batch7-or-earlier 且 batch7_review 为 null，无旧结论可对照。与设计差异同本页通用项：标题文案、纯文字清单代替指标卡、弹窗尺寸位置、右栏收入卡内容、底栏通知条、工具条“75%”。另见地图视口与工具条之间（约 y133–150）及地图下缘（约 y1012–1030）有深色空带，与同页 1920@125 night 第八批记录一致。before 未读。",
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏三卡完整显示，无滚动截断；未见半行。"},
+    {"item": "断行 §12.2 四条；其他连带变化", "verdict": "resolved", "note": "弹窗 5 行、右栏、底栏均单行，无四类断行问题；无文字消失或截断。"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/FLOW-RECOVERY-1920x1080-100-night.png",
+   "sha256_from_list": "224a12fcc9feceae45a3ee795eb4df98990fb3dbfc0c62e7773d9cece7387f36（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。仍在：弹窗内容结构（文本列表代替 3×2 统计卡）、标题文案、尺寸；仍在：底栏长提示条与“离线结果”入口；仍在：底层收入卡状态（当前收入/累计收入/已记录…）与设计不同。布局与同页 1920@100 day 一致，仅地图变暗、底栏“主题：夜晚 · 启动参数”。before 未读。",
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏完整显示，无滚动截断；未见半行。"},
+    {"item": "断行 §12.2 四条；其他连带变化", "verdict": "resolved", "note": "无四类断行问题；无文字消失或截断。"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/FLOW-RECOVERY-1920x1080-125-night.png",
+   "sha256_from_list": "070a97b931afb60b1f4bf35706205c07f0c24f13cd059224b98666fd7ccba9e6（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。仍在：弹窗标题/纯文字清单/缺指标卡等同 1920@100 各项；仍在：地图视口上下深色空带（约 y133–150、y1012–1030）。布局与同页 1920@125 day 一致。before 未读。",
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏完整显示，无滚动截断；未见半行。"},
+    {"item": "断行 §12.2 四条；其他连带变化", "verdict": "resolved", "note": "弹窗正文 5 行、右栏、底栏均单行，无四类断行问题。"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-night/screens/FLOW-RECOVERY-1920x1080-150-night.png",
+   "sha256_from_list": "aa2d65ba669c20e8a667b35938c7e4d0aa9e6d70a39810ec3c99d39acadc45ce（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（对照 mockup-1920-100-day.png）。prev_review 为 batch7-or-earlier 且 batch7_review 为 null，无旧结论可对照。与设计差异同本页通用项：标题文案、5 行纯文字清单代替指标卡、弹窗尺寸位置（约 461–1458×363–716）、右栏收入卡内容、底栏通知条、工具条“75%”。before 未读。",
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "右栏收入卡、供电路径、经营概况完整显示，无滚动截断；未见半行。"},
+    {"item": "断行 §12.2 四条；其他连带变化", "verdict": "resolved", "note": "弹窗 5 行、底栏通知均单行，无四类断行问题；无文字消失或截断。"}
+   ],
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

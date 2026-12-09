@@ -1,0 +1,67 @@
+{
+  "group": "g13",
+  "page": "LAY-04",
+  "items": [
+    {
+      "id": "A1",
+      "verdict": "resolved",
+      "paths": ["…/suite-r3r9g14b10-r2/jobs/r3s4-shot-1280-day/screens/LAY-04-1280x720-150-day.png", "…/r3s4-shot-1280-night/screens/LAY-04-1280x720-150-night.png", "以及本组其余 10 张"],
+      "reason": "12 张中差额列表均不再出现标题句“差额表（当前预览，实际经营继续；未应用）”；1280@150 day/night 首屏 2 整行、无半行（首条金额不可见为 R03 已知）；1280@100/125 各 2 整行（before 为标题句两行）；1920@100/125/150 为 6/6/5 整行，均多于 prev_review 所记 before 行数。附带：1280@150 第 1 行末“0”与第 2 行“金币”拆开（已列需设计决定/既有，见 new_issues）。"
+    },
+    {
+      "id": "B1",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "LAY-04 右栏“草稿供电路径”卡在 12 张中均完整，无被裁卡；建造列表不在本批（任务表“建造列表末卡被裁”）。照实记录：1920@125 day/night y≈680 仍露第 7 张卡上边框细条，1280@150 第 3 张卡仍被切下半，1280@100/125 结束建造按钮上方细横线仍在——B1 未顺带改善建造列表。"
+    },
+    {
+      "id": "C1",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "LAY-04 无教程浮窗。"
+    },
+    {
+      "id": "D2",
+      "verdict": "not-in-group",
+      "paths": [],
+      "reason": "本组无 H02。"
+    },
+    {
+      "id": "整行规则",
+      "verdict": "resolved",
+      "paths": ["本组 12 张"],
+      "reason": "差额列表首屏末行均为整行，无只露上半/下半的文字行；右栏各卡无半行。到底位置不在本组截图内（未验证）。建造列表 1280@150 第 3 卡被切属不在本批的既有项。"
+    }
+  ],
+  "prev_known": [
+    {"issue": "页面结构与设计不一致（无“图纸保存成功”模态，全屏布局草稿）— 12 行", "verdict": "not-resolved"},
+    {"issue": "1280@100 day/night、1920@100 day/night：第八批已不在的差额半行", "verdict": "resolved（仍不在，未回退）"},
+    {"issue": "1280@125 day/night：差额 2 整行为标题句", "verdict": "resolved（现为 2 行数据，标题句已移出）"},
+    {"issue": "1280@125 day/night：底部 y≈700–712 主界面底栏文字残影、“检查并应用…”右侧金色边角（既有）", "verdict": "not-resolved"},
+    {"issue": "1280@150 day/night：C2-R9g14B8-LAY04-1280-150-DIFF-ONE-LINE 差额首屏 1 行 + 1 行空白", "verdict": "resolved"},
+    {"issue": "1280@150 day/night：建造列表第 3 张卡被结束建造按钮切去下半（不在本批）", "verdict": "not-counted（不在本批；仍在）"},
+    {"issue": "1280@150 day/night：顶/底边缘主界面残影", "verdict": "not-resolved"},
+    {"issue": "1920@125 day：差额末行“余额…”后约 1 行空白（需设计决定）", "verdict": "resolved（现 6 行，末行贴按钮行）"},
+    {"issue": "1920@125 day：建造列表第 6 卡下方露第 7 卡上边框细条（需设计决定）", "verdict": "not-counted（建造列表不在本批；仍在，1920@125 night 同）"},
+    {"issue": "1920@150 day/night：差额首屏末行“净支出”、“余额…”整行隐藏、其下空白", "verdict": "resolved（现 5 行，至“际经营继续”）"},
+    {"issue": "汉字间断行（继/续、未/应用、左侧/选、Enter 选/中、左键/平移）", "verdict": "not-counted（§12 不计）"}
+  ],
+  "new_issues": [
+    {
+      "id": "C2-R9g14B10-LAY04-1280-150-DIFF-NUM-UNIT-SPLIT",
+      "page": "LAY-04",
+      "variant": "1280x720@150 day、night",
+      "description": "差额列表首屏“采购支出 0 金币 · 出售回收 0”/“金币”：数字 0 与单位“金币”跨行（§12 第 2 条）。已列需设计决定/既有（D10 report §6 第 3 项：DiffTotals 未经 R3.cjk，A1 后进入首屏可见）。",
+      "severity": "minor",
+      "caused_by_batch10": "确认（A1 删除标题句使该既有换行进入首屏可见；换行方式本身既有）"
+    },
+    {
+      "id": "C2-R9g14B10-LAY04-1280-BUILD-LIST-SLIVER",
+      "page": "LAY-04",
+      "variant": "1280x720@100 day/night（y≈426）、1280x720@125 day/night（y≈418）",
+      "description": "建造列表末张可见卡下方、结束建造按钮上方有一条细横线（推断为下一张卡上沿露边）。1280@100 day 已读 before，与 before 相同；属任务表“建造列表末卡被裁”不在本批。此前复验未记录，补记。",
+      "severity": "minor",
+      "caused_by_batch10": "否（1280@100 day 与 before 相同；125 为推断）"
+    }
+  ]
+}

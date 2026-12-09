@@ -1,0 +1,349 @@
+{
+  "reviewer": "Codex independent design_audit child agent",
+  "relationship": "未参与设计制作；只读审查；仅写本JSON记录",
+  "phase": "final-targeted-recheck",
+  "timestamp": "2026-10-30T10:48:53.981855+00:00",
+  "scope": [
+    "scene/portal/collect/assemble源码审查",
+    "当前产品formal_main选择/状态消费者与内容合同只读抽核",
+    "初版7张、修正版14次、最终版8张定点图像回检；不同轮次有重复，不代表全量目视",
+    "读取制作侧373条渲染报告及17项浏览器验证结果"
+  ],
+  "not_performed": [
+    "未全量373张目视；仅下列样本",
+    "未运行产品release",
+    "未进行浏览器审核持久化与导出交互实测"
+  ],
+  "visual_samples": [
+    "A-02",
+    "A-05",
+    "T-02",
+    "H03",
+    "SET-AUTO",
+    "LAY-01",
+    "BUILD-ALL"
+  ],
+  "inputs": {
+    "_authoring/scene.js": "b41678ed37502d67649ec44b0b147e6a1e2a7ab06c9c18a62eb0c9645460d90e",
+    "_authoring/scene.css": "f46f630e30d412848595d9c8b6a5fcf4c84a291f756d93f6884e346b752631da",
+    "_authoring/portal.js": "0aab51aeff00056d06f6d9e0e6139f8def43541dc8bec5bc16b537ef66db1aa8",
+    "_authoring/collect.py": "9666fd53047c2edf204d98f56ace93d6fb0309c288f0121c2cf80bf504a82608",
+    "_authoring/data.json": "ae7db6dae7cccd87a009efafd4a4361e0e667a8de7fa89e3d9568d5698d3eaa3"
+  },
+  "findings": [
+    {
+      "id": "IR-01",
+      "priority": "P1",
+      "status": "resolved-source-and-sample",
+      "title": "布局草稿画面为空场，与八台设备和差额表不一致",
+      "file": "_authoring/scene.js",
+      "line": 49,
+      "evidence": "已目视 LAY-01/mockup.png；只有背景，无设备；文字称八台设备位置从demo读取。",
+      "recommendation": "按demo坐标渲染8台建筑到草稿缩略图，并显示草稿编辑消费者。",
+      "recheck": "已目视修正后的 LAY-01：缩略图8台、差额表8台一致。"
+    },
+    {
+      "id": "IR-02",
+      "priority": "P1",
+      "status": "resolved-source-and-sample",
+      "title": "扩建确认没有新增区域高亮",
+      "file": "_authoring/scene.js",
+      "line": 48,
+      "evidence": "expansion()仅输出整场img；文字承诺E1地表高亮但没有overlay。",
+      "recommendation": "从fields.json zone 1生成明确软性高亮，费用/条件与区域相符。",
+      "recheck": "已目视 EXP-02：41格E1黄色区域明确显示；492C、980→488一致。"
+    },
+    {
+      "id": "IR-03",
+      "priority": "P1",
+      "status": "resolved-source-and-sample",
+      "title": "只读/故障/破产状态仍显示可用写操作与常态数据",
+      "file": "_authoring/scene.js",
+      "line": 27,
+      "evidence": "main/sidebar共享actions，无按readonly/halt/bankrupt禁用；破产仍980C和健康G1。产品formal_main:1330等按editable禁用扩建。",
+      "recommendation": "为状态设一致的展示fixture；只读/故障禁写，破产只允许查看与明确新一轮。",
+      "recheck": "已目视 A-08/A-10/A-11：写操作呈禁用，破产0C/耗尽/救助已使用一致。"
+    },
+    {
+      "id": "IR-04",
+      "priority": "P1",
+      "status": "resolved-source-and-sample",
+      "title": "未解锁页显示已解锁G1和放置按钮",
+      "file": "_authoring/scene.js",
+      "line": 24,
+      "evidence": "BUILD-LOCKED state locked触发buildMode，但sidebar固定G1且放置按钮可用。",
+      "recommendation": "选择真实未解锁设备如S1/G2，展示前置与禁用放置。",
+      "recheck": "已目视 BUILD-LOCKED：S1/T2-00且放置禁用。"
+    },
+    {
+      "id": "IR-05",
+      "priority": "P1",
+      "status": "resolved-source-and-sample",
+      "title": "首次新档开始引导后背景凭空出现8台设备",
+      "file": "_authoring/scene.js",
+      "line": 14,
+      "evidence": "T-02与TUT-01未归empty，已目视T-02截图背景本场8台/980C。",
+      "recommendation": "首次入口对应空场2000C；复看教程可以使用demo但明确场景差异。",
+      "recheck": "已目视 T-02：背景空场/0台/2000C；TUT-01同empty谓词来源已修正。"
+    },
+    {
+      "id": "IR-06",
+      "priority": "P1",
+      "status": "resolved-source-review",
+      "title": "覆盖表遗漏代码中的设备状态而整文件标covered",
+      "file": "_authoring/collect.py",
+      "line": 143,
+      "evidence": "formal_main:1690–1780包括寿命耗尽/超温/暂停/维修进度/自动维护/储能充放停止待结算/网络容量，当前页面清单无对应页且未not covered。",
+      "recommendation": "补状态页或逐项not covered，不能用B04图库替代消费者状态。",
+      "recheck": "已增加14个device-state设计卡，覆盖耗尽/超温/设备及场暂停/维修/自动维护/储能四态/容量/选中消失；逐张未全量目视，储能另列IR-14。"
+    },
+    {
+      "id": "IR-07",
+      "priority": "P2",
+      "status": "resolved-source-and-sample",
+      "title": "扩建完成场景币值和科技前提不一致",
+      "file": "_authoring/scene.js",
+      "line": 25,
+      "evidence": "expanded仅增加土地格数和去雾；顶栏仍980C，E1仍需T1-01。EXP-02则从980扣492。",
+      "recommendation": "一致使用已研究T1-01、488C、E1已购的扩建后fixture。",
+      "recheck": "最终EXP-03已目视488C、105格、E1已购41格、迷雾移除。"
+    },
+    {
+      "id": "IR-08",
+      "priority": "P2",
+      "status": "resolved-source-and-sample",
+      "title": "固定75%标签与按可用空间缩小的实际地图比例不符",
+      "file": "_authoring/scene.js",
+      "line": 64,
+      "evidence": "positionWorld会min(.75,width,height)缩放，main标签始终75%。",
+      "recommendation": "显示真实比例或明确标为适应初始区域提案。",
+      "recheck": "positionWorld按实际地图缩放更新百分比；已目视69/77/78%分别匹配布局。"
+    },
+    {
+      "id": "IR-09",
+      "priority": "P2",
+      "status": "resolved-source-and-sample",
+      "title": "设备空态标题资金与新档声明不一致",
+      "file": "_authoring/scene.js",
+      "line": 33,
+      "evidence": "DEV-EMPTY称新档空场，empty标记却不含mode empty，所以顶栏仍980C。",
+      "recommendation": "新档设备空态使用2000C/0台的统一fixture。",
+      "recheck": "最终DEV-EMPTY已目视2000C与新档无设备。"
+    },
+    {
+      "id": "IR-10",
+      "priority": "P2",
+      "status": "resolved-source-and-sample",
+      "title": "建造远景、移动与放置的特定效果没有画出",
+      "file": "_authoring/scene.js",
+      "line": 27,
+      "evidence": "remote仅fit，无聚合徽章；place只有占格边框，无待放建筑；move没有变化目标或原位ghost。",
+      "recommendation": "画出各自核心状态，或明确not covered。",
+      "recheck": "已目视 PLACE半透明新风机/MOVE原位淡化及新位置/REMOTE聚合8台徽章。"
+    },
+    {
+      "id": "IR-11",
+      "priority": "P3",
+      "status": "resolved-targeted-sample",
+      "title": "审查与开发说明烘进玩家界面",
+      "file": "_authoring/collect.py",
+      "line": 95,
+      "evidence": "离线/导入导出/升级等正文包括当前demo/formal UI未找到消费者/不代表授权，main侧栏包括demo t=0。",
+      "recommendation": "审查说明放设计卡；效果图只保留玩家所需语句。",
+      "recheck": "最终追加定点目视 EXP-04/mockup.png：已去掉“边界场景：”，400C余额、492C价格、92C缺额、科技尚未满足和不可用购买均清楚；此次不扩大审查范围。"
+    },
+    {
+      "id": "IR-12",
+      "priority": "P2",
+      "status": "resolved-source-and-sample",
+      "title": "空场供电路径显示全绿",
+      "file": "_authoring/scene.js",
+      "line": 22,
+      "evidence": "chain只有disconnected分支，empty仍全绿；已目视A-05。",
+      "recommendation": "空场区分待建路径与已连接路径。",
+      "recheck": "chain在empty状态显示notbuilt；T-02背景已见灰色链与等待建造。"
+    },
+    {
+      "id": "IR-13",
+      "priority": "P3",
+      "status": "resolved-source-review",
+      "title": "分类高亮及源码计数不准确",
+      "file": "_authoring/scene.js",
+      "line": 45,
+      "evidence": "分类页固定高亮全部；portal:28称29个UI模块，但实际总29文件含formal_main/session，UI27。",
+      "recommendation": "按当前分类高亮，使用动态实际计数。",
+      "recheck": "源码catalog按state高亮分类；coverage标题已明确27个UI模块。"
+    },
+    {
+      "id": "IR-14",
+      "priority": "P1",
+      "status": "resolved-source-and-sample",
+      "title": "储能充放电页面状态与数据不一致",
+      "file": "_authoring/scene.js",
+      "line": 45,
+      "evidence": "已目视 DEVICE-STORAGE-CHARGE：正在充电但速率/库存待实绩，地图仍无S1。产品formal_main:1762按本秒发布净流量才能称充电/放电；未发布是待下一秒。",
+      "recommendation": "为S1设明确合成边界fixture，展示合法库存与净速率并在HTML说明提案；待实绩只用于pending态。",
+      "recheck": "最终充电/放电/pending三张已目视：S1独立图、容量600E、300000mE库存、充放12E/s；pending为0mE/待结算。HTML说明为边界合成提案。"
+    },
+    {
+      "id": "IR-15",
+      "priority": "P2",
+      "status": "resolved-source-and-sample",
+      "title": "无效放置按钮仍可用",
+      "file": "_authoring/scene.js",
+      "line": 27,
+      "evidence": "BUILD-INVALID使用buildMode共用actions，未禁用放置。",
+      "recommendation": "无效放置在视觉上禁用确认，并显示错误原因。",
+      "recheck": "最终BUILD-INVALID已目视红色占用标记和不可用放置按钮。"
+    },
+    {
+      "id": "IR-16",
+      "priority": "P2",
+      "status": "resolved-source-and-sample",
+      "title": "扩建资金不足的余额与顶栏不一致",
+      "file": "_authoring/scene.js",
+      "line": 30,
+      "evidence": "EXP-04文案400C，顶栏共享980C。",
+      "recommendation": "不足资金fixture顶栏同步400C。",
+      "recheck": "最终EXP-04已目视顶栏400C、费用492C、缺92C与禁用购买。"
+    }
+  ],
+  "conclusion": "已报告16项审查发现均完成相应源码或定点图像回检，无尚未修正的已知审查问题。可交用户集中审核，状态仍为pending/review；不代表用户设计批准、全部页面完整覆盖或产品验收。未全量373图目视，未独立运行产品或浏览器交互；明确not covered项须保留。",
+  "recheck_at": "2026-10-30T13:56:40.826785+00:00",
+  "recheck_visual_samples": [
+    "LAY-01",
+    "EXP-02",
+    "A-08",
+    "A-10",
+    "A-11",
+    "BUILD-LOCKED",
+    "T-02",
+    "BUILD-PLACE",
+    "BUILD-MOVE",
+    "BUILD-REMOTE",
+    "DEVICE-STORAGE-CHARGE",
+    "DEVICE-REPAIRING",
+    "A-02/mockup-1280-150-night.png",
+    "A-05/mockup-1280-150-day.png"
+  ],
+  "machine_evidence_read": {
+    "render_rows": 373,
+    "render_failures": 0,
+    "verification": {
+      "checkedAt": "2026-10-30T13:54:34.064Z",
+      "files": {
+        "images": 373,
+        "assets": 868,
+        "missing": [],
+        "dimensionMismatch": [],
+        "hashMismatch": []
+      },
+      "protection": {
+        "checked": 147,
+        "changed": []
+      },
+      "browser": {
+        "errors": [],
+        "checks": [
+          {
+            "name": "no horizontal overflow 1280",
+            "ok": true
+          },
+          {
+            "name": "status persists after reload",
+            "ok": true
+          },
+          {
+            "name": "note exact after reload",
+            "ok": true
+          },
+          {
+            "name": "variants independent",
+            "ok": true
+          },
+          {
+            "name": "lightbox opens",
+            "ok": true
+          },
+          {
+            "name": "Esc closes lightbox",
+            "ok": true
+          },
+          {
+            "name": "keyboard variant navigation",
+            "ok": true
+          },
+          {
+            "name": "keyboard page navigation",
+            "ok": true
+          },
+          {
+            "name": "search ID matches",
+            "ok": true
+          },
+          {
+            "name": "confirmed filter",
+            "ok": true
+          },
+          {
+            "name": "UI assets all 46 in category",
+            "ok": true
+          },
+          {
+            "name": "export complete",
+            "ok": true
+          },
+          {
+            "name": "copy JSON",
+            "ok": true
+          },
+          {
+            "name": "import restores same version",
+            "ok": true
+          },
+          {
+            "name": "not covered present",
+            "ok": true
+          },
+          {
+            "name": "no horizontal overflow 1920",
+            "ok": true
+          },
+          {
+            "name": "all assets and images local HTTP 200",
+            "ok": true,
+            "data": {
+              "count": 1355,
+              "errors": []
+            }
+          }
+        ]
+      }
+    },
+    "ownership": "制作侧执行；独立审查读取记录及检查脚本，不冒称独立运行浏览器或全量目视"
+  },
+  "final_visual_samples": [
+    "DEVICE-STORAGE-CHARGE",
+    "DEVICE-STORAGE-DISCHARGE",
+    "DEVICE-STORAGE-PENDING",
+    "BUILD-INVALID",
+    "EXP-04",
+    "EXP-02",
+    "EXP-03",
+    "DEV-EMPTY"
+  ],
+  "final_input_sha256": {
+    "_authoring/scene.js": "bfb34ec5b48c1f496629d8da0c8271795b48e4e04d3f6c12237005bd349b93b5",
+    "_authoring/scene.css": "88998c71af74be7d23dd8f630df204dc01403c8f837a82a584cb12fc635a70c8",
+    "_authoring/portal.js": "d53d18b2806738020c1117dc0a1cbe05edae599954f297a98023be0bfa61a46a",
+    "_authoring/collect.py": "baea9ae82fa8a5efd8740db9fb25e1ee6eabd4b20391057ebe2582c6c403320b",
+    "_authoring/data.json": "b8e374476502616c0d71515e71f8b780bbb51faf803657d1900504c351f32040"
+  },
+  "final_copy_recheck": {
+    "at": "2026-10-30T13:59:58.210105+00:00",
+    "sample": "pages/EXP-04/mockup.png",
+    "sha256": "2a17a44b29043da4f7b29b2b61b436c69af547c3191b7fbdc0d6af8403d043c0",
+    "result": "pass",
+    "scope": "仅EXP-04目视；FLOW两页文案、H11与新增not-covered行由制作人报告，本次未另行复核"
+  }
+}

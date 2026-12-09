@@ -1,0 +1,71 @@
+{
+  "page": "ZH-G1-R0",
+  "design_read": [],
+  "design_note": "无设计图（design_dir 为 null），无法对照判一致，最高只能 PARTIAL。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R0-1280x720-100-day.png",
+      "sha256_from_list": "aaaf34fda9ea75589a988dd4ccb1e680eb571a39e6ba3278e58c61c8303dc5bc（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。可见变化（对照第七批同位置图）：右栏警示框文案由“…只升不降。超过 / 100 热量后，…寿命耗尽 / 会发生热损坏…”改为“…只升不降。热量超 / 过 100 后，每秒额外损失 10 秒寿命；寿命耗尽会 / 发生热损坏，热修更贵，修后暂停。”（W2 文案改动）；首行现排满，第七批“超过”后约 1 字行尾空白已不在。“超/过”“会/发”为汉字间断行，按 §12 不计。观察：警示框文字下方约 2 行高空白（y400–432），第七批同位置图同样存在（既有，非本批引起）。未见裁切/遮挡/溢出/内部值；标签“风机底座 · 1×1”内距正常。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "“100 后”未与“过”构成数字单位问题（“后”非单位）；“100”“10 秒”“600 秒”“24 电量/秒”“0 热量”未拆；无行首禁则标点；非段末行无 ≥2 字行尾空白。"}],
+      "wrap_issues": [],
+      "new_issues": [
+        {"id": "C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE", "desc": "超温风险警示框高度大于文字，文字下方约 2 行高空白（与 ZH-AGG 第七批记的“警示框下方空白”同类）", "severity": "minor", "caused_by_batch8": "否（确认：已读第七批 1280@100 day 同位置图，同样存在）；第七批该行未登记，此处补记"}
+      ],
+      "batch7_known": [],
+      "before_read": "已读：suite-r3r9g14b7-r2/jobs/r3s5-zh/screens/ZH-G1-R0-1280x720-100-day.png（判断文案变化与空白是否既有）",
+      "viewed": "yes"
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R0-1280x720-100-night.png",
+      "sha256_from_list": "6c8eae6657bc5b7b2cdaebcf26a37af5e717e090ec2867896d883db9242bf79e（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。与 1280 day 同构（夜间地图配色）：警示框“热量超 / 过 100 后…寿命耗尽会 / 发生热损坏…”，汉字间断行按 §12 不计；警示框下方空白（既有）。未见新问题。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "同 day。"}],
+      "wrap_issues": [],
+      "new_issues": [
+        {"id": "C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE", "desc": "同 1280 day", "severity": "minor", "caused_by_batch8": "否（推断，day 已确认）"}
+      ],
+      "batch7_known": [],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R0-1920x1080-100-day.png",
+      "sha256_from_list": "589705c039d07c289965976ed8c5a27b44a1a009e110e86247f70d1417ec8d9a（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。警示框改为“…只升不降。热量超过 100 / 后，每秒额外损失 10 秒寿命；寿命耗尽会发生热损坏，热 / 修更贵，修后暂停。”：首行以“100”收尾、次行以“后，”起（“后”非单位、非禁则标点），首行排满；按 §12 不计：“热 / 修”（第七批记的既有拆分）。观察：警示框文字下方约 2 行高空白（y415–450，推断与 1280 同为既有）。标签内距正常；未见裁切/遮挡/溢出。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "无四条断行问题。"}],
+      "wrap_issues": [],
+      "new_issues": [
+        {"id": "C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE", "desc": "同 1280 day（1920 约 y415–450）", "severity": "minor", "caused_by_batch8": "否（推断，1280 day 已确认既有；1920 旧图未读）"}
+      ],
+      "batch7_known": [
+        {"id": "“热/修”拆分（第七批 diff）", "status": "not-counted-under-§12"}
+      ],
+      "before_read": "未读",
+      "viewed": "yes"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s5-zh/screens/ZH-G1-R0-1920x1080-100-night.png",
+      "sha256_from_list": "bc1749d895392f6b8cb329a4902e571c8ac485dd84e0683ad637fc60d37f4c5c（取自 todo.json，未由本人重算）",
+      "result": "PARTIAL",
+      "diff": "无设计图。与 1920 day 同构；“热 / 修”按 §12 不计；警示框下方空白（既有，推断）。未见新问题。",
+      "batch8_items": [{"item": "W1/W2 断行", "verdict": "resolved", "note": "同 1920 day。"}],
+      "wrap_issues": [],
+      "new_issues": [
+        {"id": "C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE", "desc": "同 1920 day", "severity": "minor", "caused_by_batch8": "否（推断）"}
+      ],
+      "batch7_known": [
+        {"id": "“热/修”拆分（第七批 diff）", "status": "not-counted-under-§12"}
+      ],
+      "before_read": "未读",
+      "viewed": "yes"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "accepted": true,
+  "accepted_at": "2026-11-08T09:47:18Z",
+  "accepted_at_note": "UTC，取自 date -u 实际输出；session 以 launch.json 的 session_requested（c27b5afc-28f2-4bfe-a18b-4cb58422749f）为准，本文件不自报模型名",
+  "version": "R9d8-b07-20261108-v1",
+  "role": "R9d8 batch-07 修订轮设计执行者（接续 batch-06 设计会话 b9ed9c06）；非产品实现者、非独立审查者、非统筹",
+  "files_read_before_acceptance": [
+    {"path": "AGENTS.md", "note": "系统注入的项目规则"},
+    {"path": "research/2026-11-08-r9d8-batch06-independent-review/summary.md", "sha256": "641bf898de215dd3616b37001c73f92833c9fe4e5675f63a605590b4025106ae"},
+    {"path": "research/2026-11-08-r9d8-batch06-independent-review/review.json", "sha256": "2050981767087cf2ea50845630f9e98b5f281c8b62dc743623b216501de8bd0e"},
+    {"path": "decisions/2026-11-08-r9g14-followups-offscreen-render.md", "sha256": "83563b8aa656a972461092690fd6637186f25f6316c070ed022ab443e00c7d30", "note": "全文读取，重点第 4、5 节"},
+    {"path": "research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-06-claude-geometry-and-pending/report.md"},
+    {"path": "research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-06-claude-geometry-and-pending/CHANGES.md"},
+    {"path": "research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-06-claude-geometry-and-pending/prompt.txt"},
+    {"path": "research/2026-10-30-ui-design-pack/pending-design-r9d8/batch-06-claude-geometry-and-pending/prepare.py"}
+  ],
+  "files_to_read_after_acceptance": [
+    "B6 done.json、scene.js、scene.css、render.mjs",
+    "sources/R9d3.md（L45-L67 相关行）、sources/R9d4.md（§1.2 L51/L56、§4 关键数值角色）、sources/R9d.md（L45、L57）",
+    "product/energy-factory/src/formal/model/layout.gd:543-548（只读核对未解锁建筑草稿语义）"
+  ],
+  "scope_accepted": [
+    "复制 B6 设计源到 O，CHANGES.md 逐条记录差异",
+    "A：修审查 R01–R06，补负对照（部分裁剪、非 data-ink 溢出；PASS 同时检查 advance 和行数）",
+    "B：按统筹建议/用户决定落实待决项 B1–B7（DEV 筛选入滚动区对比方案并存、非矩形占地“L 形 · 3 格”、✓ 矢量化、逐座升级禁用+可见原因、热修金额关键数值角色、未解锁可入草稿保持、箭头槽跨缩放统一规则）",
+    "渲染：默认 3 张 → --all → DEV 对比方案 4 张（1280/1920 × 125/150 night）；每张 PNG Read 目视",
+    "交付 pages/、render-manifest.json、report.md、done.json（status=review）"
+  ],
+  "boundaries": [
+    "只用 node + Playwright headless Chromium（headless:true）离屏渲染，可用 python3",
+    "无可见浏览器、无 Godot/游戏、无 GUI 操作、无联网/npm install、无 git、不杀进程",
+    "只写 O；B6、B5、pages-r3、产品、release、A3 证据、tasks、decisions 均不改",
+    "不扩大 COVER125/150；不改字体 fallback（PingFangSC-Regular 400，font-synthesis:none）；不改经济、金额或文案语义；不从产品截图倒描",
+    "候选只标 review-candidate，不自批，不宣称 32 项几何 FAIL 已解决"
+  ]
+}

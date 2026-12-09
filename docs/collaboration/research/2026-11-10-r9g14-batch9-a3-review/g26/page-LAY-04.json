@@ -1,0 +1,111 @@
+{
+  "page": "LAY-04",
+  "design_refs_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/LAY-04/mockup.png（1280/100/day；本组各行均无同变体设计图）"
+  ],
+  "design_note": "设计图 mockup.png 为主界面上弹出“图纸保存成功”对话框；产品截图为全屏“布局草稿”面板（建造列表 / 草稿地图 / 草稿供电路径 / 预测产出 / 草稿最新预览 / 差额表），页面结构与设计图不一致（与历轮“仍在：页面结构差异”一致）。1920 设计图 mockup-1920-100-day.png 未读（每行差异已足以判 FAIL，节省上下文），1920 行以 mockup.png 与 prev_review 描述为参照。",
+  "rows": [
+    {
+      "window": "1280x720",
+      "scale": 125,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/LAY-04-1280x720-125-day.png",
+      "sha256_from_list": "62c0041da9db51b82e9eadcf174020630ea9f59badc620b89279e2cc22d79bc1（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：页面结构差异（设计为“图纸保存成功”对话框，产品为全屏布局草稿面板）。仍在：差额表首屏 2 整行“差额表（当前预览，实际经营继 / 续；未应用）”，紧接详情/载入/删除按钮行，无半行。仍在：底部状态行下方 y≈700–710 可见被布局草稿层下缘切去的主界面底栏文字残影，“检查并应用…”右侧露出金色边角（背景层，既有）。已读 before：目视与 before 无可辨差异（hash 差异推断为未可见的像素级差异）。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "差额表首屏 2 整行、右栏“草稿最新预览”末行“撤销新增”整行可见；未见只露上/下半的文字行；与 before 相同，无回退"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "“继/续”为汉字间断行（§12 不计）；无文字消失、截断或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720",
+      "scale": 150,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/LAY-04-1280x720-150-day.png",
+      "sha256_from_list": "cdf5604420f91928244ec9313b151b44024e29d5feb298ce266cad89f79d15f3（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：页面结构差异。仍在：建造列表第 3 张卡“太阳能电站”被“结束建造（Esc）”切去下半（建造列表，不在本批范围）。仍在：差额表首屏只显示 1 行“差额表（当前预览，实际经营”，其下约 1 行空白（C2-R9g14B8-LAY04-1280-150-DIFF-ONE-LINE，minor，已列需设计决定：差额表区域高度）；本批墨迹带规则未使第 2 行重新出现。仍在：顶/底边缘主界面残影。已读 before：目视与 before 无可辨差异。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "差额表首屏 1 整行，无半行；右栏“撤销新增”整行；与 before 相同"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四类断行问题；无新的文字消失、截断或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720",
+      "scale": 125,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/LAY-04-1280x720-125-night.png",
+      "sha256_from_list": "8145d18e0c49a3273e926485a27e2831ac0a541e92c6b236b3db3bb35eaa5afe（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：页面结构差异。仍在：差额表首屏 2 整行，无半行（同 1280@125 day）。仍在：底部主界面底栏文字残影（同 day）。before 未读；与本人已读的同缩放 day after/before 布局一致，未见回退迹象。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "差额表首屏 2 整行、右栏末行“撤销新增”整行，无半行"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四类断行问题；无文字消失、截断或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720",
+      "scale": 150,
+      "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-night/screens/LAY-04-1280x720-150-night.png",
+      "sha256_from_list": "1168dfb647e13cf9a9b079fc43a59bde15c00b309f9fc502ed510a10e638cd68（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup.png 为参照。仍在：页面结构差异。仍在：建造列表第 3 张卡被“结束建造（Esc）”切去下半（同 day）。仍在：差额表首屏 1 行 + 约 1 行空白（C2-R9g14B8-LAY04-1280-150-DIFF-ONE-LINE，minor，已列需设计决定：差额表区域高度）。before 未读；与本人已读的 1280@150 day after/before 布局一致。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "差额表 1 整行，无半行；右栏“撤销新增”整行"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四类断行问题；无文字消失、截断或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080",
+      "scale": 125,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/LAY-04-1920x1080-125-day.png",
+      "sha256_from_list": "f6db4b72c595d2de65be129862d5d939d5f01adff3341b84610b7f6307404239（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图；1920 设计图 mockup-1920-100-day.png 未读，以 mockup.png（1280/100/day）为结构参照。仍在：页面结构差异。仍在：差额表首屏末行“余额 992 金币 → 预计 992 金币”整行，其下约 1 行空白至按钮行（minor，已列需设计决定：差额表区域高度）。仍在：右栏说明“…Enter 选 / 中；…”为汉字间断行（§12 不计），“未 / 应用”（§12 不计）。建造列表第 6 张卡下方露出下一张卡上边框细条（y≈680，已列需设计决定：整块隐藏后卡片只露上边框）。before 未读。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "差额表首屏末行整行，无半行；右栏“撤销新增”整行；与 prev_review 描述一致"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "仅汉字间断行（不计）；无行尾空白 ≥2 字宽；无文字消失或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080",
+      "scale": 150,
+      "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/LAY-04-1920x1080-150-day.png",
+      "sha256_from_list": "537d15f93235c54aa68f455c8bb4f8225335b9e8d55924d849eabfbbb4ce4100（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图；1920 设计图未读，以 mockup.png 为结构参照。仍在：页面结构差异。仍在：差额表首屏末行“净支出 0 金币”整行，“余额…”行整行隐藏，其下约 1 行空白（minor，已列需设计决定：差额表区域高度）。仍在：右栏说明“…移动格光标、/ Enter 选中；…Space+左键 / 平移，滚轮缩放”——Enter 整词在行首（拉丁词未拆），“左键/平移”汉字间断行（§12 不计），无行尾空白 ≥2 字宽。before 未读。",
+      "batch9_items": [
+        {"item": "整行规则不回退", "verdict": "resolved", "note": "差额表首屏末行整行，无半行；右栏“撤销新增”整行"},
+        {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四类断行问题；无文字消失、截断或布局跳动"}
+      ],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

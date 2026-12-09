@@ -1,0 +1,39 @@
+{
+ "at": "2026-11-10T11:1x+0800",
+ "by": "OpenCode 统筹（claude-opus-5-5），未参与实现与复验；限定终验，不冒充第三方盲审",
+ "subject": {
+  "batch": "R9g14 第八批",
+  "head": "62537c908c4c00e57a8f8ede9c49d34880c18b10",
+  "base": "cb8dfb8a",
+  "suite": "suite-r3r9g14b8-r2 76105 checks 0 failures（已验证）"
+ },
+ "review": {
+  "dir": "research/2026-11-10-r9g14-batch8-a3-review",
+  "groups": 18,
+  "images_reviewed": 437,
+  "unchanged_carried_over": 710,
+  "cost_usd": 32.24,
+  "totals": {
+   "FAIL": 357,
+   "PARTIAL": 80,
+   "PASS": 0
+  },
+  "process_checks": {
+   "models": "全部 claude-opus-5-5，session 与请求一致（已验证）",
+   "every_row_hash_group_read": "437/437（统筹按 stream Read 记录独立核对，已验证）",
+   "bash_violation": "g11 调用 1 次 Bash（命令 true，无副作用），记违规",
+   "viewed_field_format": "410 行 viewed 写成 yes/read 等而非 true，格式问题；实际读图已由上条核实",
+   "g01": "首次启动撞 CLI 自动更新失败，10:02 新 session 1ec04c7a 补派完成"
+  }
+ },
+ "items": {
+  "W1_W2_wrap": "resolved：按第 12 节四条，437 张只 1 行记断行问题（EXP-03 底栏通知条行首句号，g06-01，不在本批范围）。SET-DAY/SET-NIGHT 状态行行尾空白已不在。",
+  "W3_help_copy": "partial：H01/H03/H04/H05/H10/H13 部分恢复设计原文，实现者保留 9 处改动列为需设计决定（D8 §6-4）。",
+  "B2_whole_lines": "resolved（主体）+ 1 处回退：半行文字在 LAY-01/02/04/07/08、12SLOT-draft、FLOW-*、ZH-* 均已消失。回退：FLOW-CANCEL-REPAIR 1280@150 day/night 的“维修进度 0% · 剩 10 秒”在第七批完整可见，本批整行隐藏（统筹亲自对照两图，已验证）。副作用（需设计决定 D8 §6-1/2）：1280@150 差额表首屏只剩 1 行、无金额；供电路径卡只露上边框/开口；空白 15–50px。",
+  "B2b_tutorial": "partial：首行裁切已不在；1920@150、1280@100 不再压右栏；1280@125/150 仍整窗居中压右栏和顶栏（实现者已列需设计决定 D8 §6-3）。新：FIRSTRUN-tutorial 1280@100 浮窗新位置压住地图标题，只露 2–3px 字形（minor）。"
+ },
+ "page_level": "357 张 FAIL 主要来自与原设计的页面级既有差异（结构、文案、字重等，A3 第 1 节口径），非本批范围。另 SYS-PROGRESS-DONE 1920@150 night 无弹窗（blocker 级，第七批同样，既有）。",
+ "new_issues": 22,
+ "conclusion": "第八批的修复目标基本达成（断行按新标准通过、半行文字消除），但未达到 A3 视觉验收标准（0 PASS），且有 1 处小回退。是否批准 SHA 62537c90 由用户决定；统筹建议：可以批准作为基线，回退项与需设计决定事项并入下一产品批次。",
+ "gates": "单独分账，不并入 580、538、180、204、108、132、216、1147、541；32 项几何 FAIL、性能 FAIL、原生、Windows、英文、真人首玩、公证、用户 SHA 批准等门槛均不变。"
+}

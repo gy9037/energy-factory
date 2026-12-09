@@ -1,0 +1,54 @@
+{
+ "at": "2026-11-09T10:25+0800",
+ "by": "OpenCode coordinator (claude-opus-5-5); limited final check; not executor, not blind third party",
+ "batch5_a3": {
+  "sessions": {
+   "g1": "b70af9da-ef02-4dcd-8cc7-41dc223683f2",
+   "g2": "dfcbabc2-956f-4a91-8e54-e224c2e54b5f",
+   "g3": "9ef1d3d6-151d-4f75-85cf-918cf18e6611"
+  },
+  "cost_usd": [
+   5.04,
+   4.81,
+   2.75
+  ],
+  "model_in_stream": "claude-opus-5-5",
+  "writes_outside": [],
+  "bash_calls": 0,
+  "pages_viewed": "216/216 actually Read or backed same-hash; 0 viewed-not-read",
+  "result": "0 PASS / 216 FAIL (page-level old diffs remain)",
+  "items": {
+   "1 help left-align": "partial: loose spacing gone on all 168 help shots; H05 next line starts with → (10 shots); H05 1280@150 first-line gap remains",
+   "2 H02 orphan / 购买": "partial: orphan and split gone; replaced by 4–5 char trailing gap at 150%",
+   "3 （不可用）": "resolved (EXP-04 matches design; amount placement needs design)",
+   "4 disabled coin @1920/100": "resolved"
+  },
+  "new_caused": [
+   "C2-R9g14B5-H05-LINE-START-ARROW",
+   "C2-R9g14B5-H02-150-TAIL-GAP",
+   "C2-R9g14B5-H10-150-TAIL-GAP (inferred)"
+  ],
+  "newly_recorded_preexisting_major": [
+   "H04-RP-VISIBLE",
+   "H11-RP-INTERNAL",
+   "H11-PARA3-MISSING",
+   "HELP-FOOTER-STACKED-LOCATE (H04/H09/H12/H13/H14; 1280@150 list cut)",
+   "EXP04-PAGE-LEVEL-VS-DESIGN"
+  ],
+  "newly_recorded_preexisting_minor": [
+   "H03-HEAT-UNIT-H",
+   "H10-EXTRA-SELECT-NOTE",
+   "H11-FOOTER-NO-LOCATE",
+   "H12-COPY-VS-MOCKUP (持久化尚未接入)",
+   "H14-EXTRA-PROGRESS-LINE"
+  ],
+  "coordinator_spot_check": [
+   "H05 1920@100 day",
+   "H13 1280@150 day",
+   "H04 1280@100 day"
+  ],
+  "spot_check_consistent": true,
+  "ledger": "separate; not merged into 580 / 538 / 180 / 204 / 108 / 132"
+ },
+ "gates": "all unchanged; commit 7beec04d local, not user-approved"
+}

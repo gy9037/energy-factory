@@ -1,0 +1,64 @@
+{
+ "group": "g19",
+ "scope_rows": 21,
+ "note": "静态目视复验；sha256 均取自 todo.json，未由本人重算。不代批准、不签门槛、不宣称视觉通过。",
+ "a_items": [
+  {"item": "A1", "status": "not-in-group", "reason": "本组无帮助页。"},
+  {"item": "A2", "status": "not-in-group", "reason": "本组无 H11。"},
+  {"item": "A3", "status": "not-in-group", "reason": "本组无帮助底栏。"},
+  {"item": "A4", "status": "not-in-group", "reason": "本组无帮助正文。"},
+  {"item": "A5", "status": "not-in-group", "reason": "本组无 H03/H10/H11/H12/H14。"},
+  {"item": "B1", "status": "partial",
+   "evidence": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/RES-DETAIL-1920x1080-125-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/RES-LOCKED-1920x1080-125-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/REG-LOCKED-1920x1080-100-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/REG-LOCKED-1920x1080-150-day.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/REG-DETAIL-1920x1080-100-day.png"
+   ],
+   "reason": "RES-DETAIL“倒/计时”、RES-LOCKED“显/示”已消除（resolved，4 行）；REG-LOCKED“11/0”已消除（“110 格”整体）；REG-DETAIL 1280@125“。64/格”数字孤悬已消除；REG-DETAIL/REG-LOCKED 行首孤立“。”已消除。但禁行首“。”后把前一字带下行，在 REG-DETAIL 1920@100（2 行）、REG-LOCKED 1920@100（2 行）、REG-LOCKED 1920@150（2 行）形成末行孤字“们。”/“来。”并拆开“它们”“搬过来”（任务表 A4/B1 均要求不得引入孤字/拆词）；REG-DETAIL/REG-LOCKED 1280@125 的地形卡正文被视口底边半遮，无法确认后续行。故 REG 两页 B1 判 partial，RES 两页 resolved，合计 partial。"},
+  {"item": "B2", "status": "not-in-group", "reason": "本组无 B2 指定页（12SLOT-draft、LAY-04、12SLOT-help、FLOW-CANCEL-REPAIR）。连带观察：ZH-AGG 右栏详情首屏末行（供电路径节点行）仍被按钮行半遮（第六批已存在），本批整行规则未覆盖到此处；REG-DETAIL/REG-LOCKED 1280@125 左栏地形卡正文被视口底边半遮（第六批已存在，非滚动区接入点）。"},
+  {"item": "B3", "status": "not-in-group", "reason": "本组无 LAY-01。连带观察：ZH-AGG 两张图中“风机底座 · 1×1”标签右内距已加宽、末字不贴边（day 对照 before：框右缘约 481→484 px），与 B3 改动一致。"},
+  {"item": "C1", "status": "not-in-group", "reason": "本组无指定页。顺带观察：SYS-PROGRESS-DONE 1280@100 与 1920@125 经营概况数值目视字重相近，分不出 Regular/Medium 差异，不强判。"}
+ ],
+ "b_batch6_issues": {
+  "count": 0,
+  "note": "本组 21 行的 batch6_issues 全部为空数组，无逐条处理项。"
+ },
+ "c_new_differences": [
+  {"id": "C2-R9g14B7-REG-DETAIL-1920-ORPHAN", "page": "REG-DETAIL", "variants": ["1920x1080@100 day", "1920x1080@100 night"],
+   "phenomenon": "地形与建设空间卡正文第二行只有“们。”，拆开“它们”（第六批为行首孤立“。”）",
+   "design_basis": "mockup-1920-100-day.png 该卡正文单行，无孤字；任务表 A4/B1“不得重新引入孤字或拆词”",
+   "severity": "minor", "caused_by_batch7": "day 确认（对照 before）；night 推断"},
+  {"id": "C2-R9g14B7-REG-LOCKED-1920-100-ORPHAN", "page": "REG-LOCKED", "variants": ["1920x1080@100 day", "1920x1080@100 night"],
+   "phenomenon": "地形与建设空间卡正文第二行只有“们。”，拆开“它们”",
+   "design_basis": "mockup-1920-100-day.png 该卡正文单行",
+   "severity": "minor", "caused_by_batch7": "推断（同 REG-DETAIL 已确认的机制；未读本页 1920@100 before）"},
+  {"id": "C2-R9g14B7-REG-LOCKED-1920-150-ORPHAN", "page": "REG-LOCKED", "variants": ["1920x1080@150 day", "1920x1080@150 night"],
+   "phenomenon": "“启用之后”卡正文第二行只有“来。”，拆开“搬过来”（第六批为行首孤立“。”）",
+   "design_basis": "无同变体设计图；设计 1920/100 该卡正文单行；任务表 A4/B1 禁孤字/拆词",
+   "severity": "minor", "caused_by_batch7": "day 确认（对照 before）；night 推断"},
+  {"id": "C2-R9g14B7-SYS-PROGRESS-EMPTY-ICON-OVERLAP", "page": "SYS-PROGRESS", "variants": ["1920x1080@125 night"],
+   "phenomenon": "成就段空状态图标压在“· 暂无”圆点与“暂”字上（图文重叠）",
+   "design_basis": "mockup-1920-100-day.png 为 A01–A06 列表，无此图标；A3 第 1 节第 4 条无遮挡",
+   "severity": "major", "caused_by_batch7": "否（确认：第六批同位置图已存在；本行 batch6_issues 未登记，补记）"},
+  {"id": "C2-R9g14B7-ZH-AGG-RIGHT-SCROLL-HALF-ROW", "page": "ZH-AGG", "variants": ["1280x720@100 day", "1280x720@100 night"],
+   "phenomenon": "右栏详情首屏末行（供电路径节点行）被“热修…”按钮行半遮，仅露顶部约 8 px",
+   "design_basis": "无设计图；A3 第 1 节第 4 条无裁切/遮挡；R9d4 首屏整行规则",
+   "severity": "major", "caused_by_batch7": "否（day 确认：第六批同位置图相同）；本批 B2 整行规则未覆盖"},
+  {"id": "C2-R9g14B7-ZH-AGG-WARN-WORD-SPLIT", "page": "ZH-AGG", "variants": ["1280x720@100 day", "1280x720@100 night"],
+   "phenomenon": "超温警示框“每秒额外损/失 10 秒寿命”拆开“损失”",
+   "design_basis": "无设计图；任务表 B1 拆词口径",
+   "severity": "minor", "caused_by_batch7": "否（day 确认：第六批同位置图相同）；“损失”不在词表"}
+ ],
+ "persisting_page_level_diffs_summary": {
+  "REG-DETAIL": "实绩调试行（t=9→10）、E1 前缀、文案/字重差异、1280@125 右栏滚动条与左栏地形卡被底边裁切",
+  "REG-LOCKED": "区域页签选中、多出未满足行、文案/字重差异、1280@125 右栏滚动条与左栏地形卡被底边裁切",
+  "SYS-PROGRESS-DONE": "“本地进度已保存”弹窗完全缺失（blocker 级，第六批已存在）",
+  "RES-DETAIL": "BACKCHIP、DETAIL-SPLIT、DETAIL-COPY、CARD-WEIGHT",
+  "RES-LOCKED": "EFFECTS-COPY、BACKCHIP、DETAIL-SPLIT、DETAIL-COPY、CARD-WEIGHT",
+  "FLOW-RECOVERY": "弹窗为文本列表而非 3×2 统计卡、标题/尺寸不同、底栏多出长提示条与“离线结果”入口",
+  "SYS-PROGRESS": "标题/图标、缺 A01–A06 列表与 H14 句、按钮组不同、空状态图标重叠",
+  "ZH-AGG": "右栏节点行半遮、“损/失”拆词、警示框空白"
+ }
+}

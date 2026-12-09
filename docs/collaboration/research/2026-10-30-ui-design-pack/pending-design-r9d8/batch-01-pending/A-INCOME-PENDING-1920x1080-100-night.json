@@ -1,0 +1,261 @@
+{
+  "version": "R9d8-contracts-20261105-v1",
+  "createdAt": "2026-11-05T07:26:36.052528+00:00",
+  "status": "review",
+  "kind": "component-design-contract-not-full-page-PNG",
+  "a3Index": 19,
+  "page": "A-INCOME-PENDING",
+  "window": [
+    1920,
+    1080
+  ],
+  "uiScale": 100,
+  "theme": "night",
+  "existingExactPNG": false,
+  "wholePageReferenceComplete": false,
+  "independentContractAcceptance": "pending",
+  "a3ResultUnchanged": "PARTIAL",
+  "auditSnapshotResult": "PARTIAL",
+  "a3Evidence": {
+    "path": "research/2026-10-30-ui-design-pack/acceptance-final-evidence/a3a/r9g6/main-192.json",
+    "sha256": "0c1564330f41c79968853cdcc2444f1d00b425ae4ef0379cdae84061e6ac5955",
+    "index": 19,
+    "actualImageSHA256": "2638369569666d40f5fa4706fadda4ee255b317ac7d728fea081597baf55bdb2",
+    "geometryUsedForDesign": false,
+    "imageViewed": false
+  },
+  "productRuntimeVerifiedByThisTask": false,
+  "userVisualApprovedTerrain": false,
+  "userVisualApprovedG1": false,
+  "sources": [
+    {
+      "source": "HANDOFF",
+      "path": "research/2026-10-30-ui-design-pack/HANDOFF.md",
+      "sha256": "8e3d79e2dd4e2c1fccf2a1ef7ab8e113a6839a1fdc97c95ddadeafb82f172437",
+      "section": "§1/2/6 income contract",
+      "line": 129
+    },
+    {
+      "source": "R9d3",
+      "path": "research/2026-10-30-ui-design-pack/r9-design-precheck-response.md",
+      "sha256": "99dfb0e64fd51edffdcb3e47af94f67a680671e4aef6f8e179bcecb5fef267c2",
+      "section": "§1/2",
+      "line": 59
+    },
+    {
+      "source": "R9d4",
+      "path": "research/2026-10-30-ui-design-pack/r9-design-a3-response.md",
+      "sha256": "d9d72c51f7df7b91185d430b121e9836ac4dcec004002a9135cb5b20461c2fa9",
+      "section": "§1/4",
+      "line": 34
+    },
+    {
+      "source": "DECISION_1103",
+      "path": "decisions/2026-11-03-r9g2-cover-and-600font.md",
+      "sha256": "62f44a2ec324999544bcfdb56b659a897978ebcde06c33f85fc67fe9ebcbf8b7",
+      "section": "§1/2",
+      "line": null
+    }
+  ],
+  "parents": [
+    {
+      "page": "A-INCOME-PENDING",
+      "variant": "A-INCOME-PENDING--1920-100-day--income1",
+      "path": "research/2026-10-30-ui-design-pack/pages-r3-income/A-INCOME-PENDING/mockup-1920-100-day.png",
+      "sha256": "677a2247e2a567727629c1e641b61f1a30218832e7100f93469caf8cca215203",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 100,
+      "theme": "day",
+      "role": "pending values/state only; not target theme/scale",
+      "wholeTargetReference": false
+    },
+    {
+      "page": "A-01",
+      "variant": "A-01--1920-100-night--income1",
+      "path": "research/2026-10-30-ui-design-pack/pages-r3-income/A-01/mockup-1920-100-night.png",
+      "sha256": "20dc202dec7e94e2859293ddee109d53876f114426d1d067f37a2aa2336673ab",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 100,
+      "theme": "night",
+      "role": "same-condition shared shell, typography hierarchy, art direction only; no earning data or notification inheritance",
+      "wholeTargetReference": false
+    },
+    {
+      "page": "A-05",
+      "variant": "A-05--1920-100-night--income1",
+      "path": "research/2026-10-30-ui-design-pack/pages-r3-income/A-05/mockup-1920-100-night.png",
+      "sha256": "1dbd258126e72e04674656c63df1a2575cc355e15da271a2005b4cfc5dbde4c0",
+      "size": [
+        1920,
+        1080
+      ],
+      "scale": 100,
+      "theme": "night",
+      "role": "tutorial component provenance only if real consumer active; never empty state/background/data",
+      "wholeTargetReference": false
+    }
+  ],
+  "componentRules": {
+    "income": {
+      "current": "—",
+      "unit": "/秒",
+      "total": "0.00",
+      "totalLabel": "累计收入 · 近60秒",
+      "recordedSeconds": 0,
+      "sold": null,
+      "message": "等待首次结算 · 尚无收入记录",
+      "balance": 980,
+      "clock": "06:00",
+      "money": "official coin icon + number, no C",
+      "fixture": "design snapshot: existing demo 8 devices / complete chain / no saved settlement record; not new empty save",
+      "runtimeBinding": "latest saved settlement income; window60 gross sales; UI reads true data, never hardcode fixture",
+      "prohibited": [
+        "copy A-01 1.20/12.00/992 or 已记录10秒",
+        "copy A-05 empty2000/尚未产生收入",
+        "turn unknown current into 0",
+        "turn accumulated income into wallet or lifetime income"
+      ]
+    },
+    "shell": {
+      "coordinateSystem": "window logical px; [x,y,w,h]",
+      "right": [
+        1550,
+        64,
+        370,
+        972
+      ],
+      "income": [
+        1564,
+        142,
+        343,
+        88
+      ],
+      "path": [
+        1564,
+        240,
+        343,
+        164
+      ],
+      "summary": [
+        1564,
+        414,
+        343,
+        164
+      ],
+      "actions": {
+        "y": 988,
+        "height": 35,
+        "innerX": 1564,
+        "innerWidth": 343,
+        "gap": 8,
+        "widthRule": "split remaining width; no ellipsis"
+      },
+      "toolbar": [
+        72,
+        64,
+        1478,
+        52
+      ],
+      "mapWithoutTutorial": [
+        72,
+        116,
+        1478,
+        920
+      ],
+      "tutorialIfConsumerActive": [
+        72,
+        920,
+        1478,
+        116
+      ],
+      "mapWithTutorial": [
+        72,
+        116,
+        1478,
+        804
+      ],
+      "toolButtons": {
+        "group": [
+          1324,
+          76,
+          214,
+          28
+        ],
+        "widths": [
+          30,
+          72,
+          30,
+          58
+        ],
+        "gap": 8
+      },
+      "minimumHeightRule": "R9d3 permits natural content growth for 16px text, subsequent cards flow downward; fixed bottom actions stay visible. No measured font-fit claim.",
+      "authority": "R9d3 §1.2, §2; 11-03 COVER scope must be checked separately"
+    },
+    "path": {
+      "sequence": [
+        "发电",
+        "升压",
+        "输电",
+        "降压",
+        "配电",
+        "接入"
+      ],
+      "arrangement": "3×2 snake, lower row right to left, continuous arrows",
+      "fixture": "structure complete; per-node health must use real states, not fabricated all-healthy from chain alone"
+    },
+    "summary": "Inherited component slots only; counts/world state real, does not introduce a fourth card",
+    "actions": [
+      "查看运营",
+      "扩建土地"
+    ],
+    "tutorial": {
+      "height": 116,
+      "conditional": "Only when real consumer is active; page ID or demo-8 alone does not prove consumer on/off.",
+      "title": "新手教程",
+      "body": "先建造风力发电机，再补齐供电路径。",
+      "note": "打开入门教程，了解建造与供电步骤。",
+      "buttons": [
+        "跳过",
+        "查看入门教程"
+      ],
+      "noGuide": "No fake 1/5 or automatic steps. Skip is not completion.",
+      "source": "R9d3 §2; R9d4 §1.3 high layout"
+    },
+    "theme": {
+      "ui": "same tokens",
+      "scene": "same-condition A-01 art only as direction; current v3/G1 composition remains separate candidate, not user approved"
+    },
+    "inheritanceProof": [
+      {
+        "from": "A-01",
+        "allow": "same default main kind and default state, both 8-device complete-chain fixtures",
+        "exclude": "income card contents, wallet/time, notifications, tutorial active state, camera overrides"
+      },
+      {
+        "from": "pending100day",
+        "allow": "waiting state values and current/total distinction; same page ID",
+        "exclude": "100% layout as high-scale geometry; day texture as night"
+      },
+      {
+        "from": "A-05",
+        "allow": "only shared tutorial consumer rules",
+        "exclude": "empty map/2000 balance/missing chain/full-page appearance"
+      }
+    ]
+  },
+  "uncovered": [
+    "No new matching full-page PNG; independent applicability review required; no automatic whole-page PASS",
+    "Production terrain/G1 final appearance remains unapproved; original R3 art is not current production pixel authority",
+    "No GUI/native font/ink or keyboard/runtime verification",
+    "Tutorial consumer active state not present in main-192 metadata: implementation must prove active/inactive; conditional geometry must not be used to pick convenient branch",
+    "11-03 COVER only measured manifest entries; pending page alias not automatically authorized. Require same-consumer V/T/E scope proof before applying."
+  ],
+  "acceptanceBoundary": "非设计者先审合同与继承适用性；统筹限定复核后供原A3使用。不得据本合同将PARTIAL/FAIL改PASS；布局、元素、样式、无裁切、中文语义、首屏动作六轴精确标准不变。"
+}

@@ -1,0 +1,47 @@
+{
+  "group": "g09",
+  "scope": "24 张（第八批 hash 与第七批不同）：T-08 ×4、A-08 ×1、A-11 ×5、BUILD-REMOTE ×1、SET-NIGHT ×6、STATE-OFFLINE ×3、STATE-STALE-LOCK ×2、A-07 ×2；全部实际 Read（无同 hash 重复行）",
+  "method": "仅 Read 目视 PNG；未重算 sha256；未读任何 before_path；像素位置均为目测估计",
+  "items": [
+    {
+      "item": "W1",
+      "verdict": "resolved",
+      "evidence": "全部 24 张可见正文按 §12.2 四条检查，无行首禁则标点/“×”/“→”、无数字与单位分开、无拉丁词/数字串拆开（“06:00–18:00”“8×8”“24 电量/秒”“600 秒”均完整）。仍存在的汉字间断行（A-11“保持可查/看。”“成就与图/纸保留。”、SET-NIGHT“（经营时/间）”、A-08 横幅“已/关闭后”）按 §12 不计。",
+      "paths": ["page-A-11.json 全部行", "page-SET-NIGHT.json 1280@125/150、1920@125/150", "page-A-08.json"]
+    },
+    {
+      "item": "W2",
+      "verdict": "resolved",
+      "evidence": "SET-NIGHT 6 个变体状态行：1280@100、1920@100 单行排完“…默认：界面 100%、主题自动（经营时间）”（句末“。”已去）；1280@125/150、1920@125/150 第 1 行排到“（经营时”贴近右缘，第 2 行“间）”。第七批 C2-R9g14B7-SETN-STATUS-TAIL 的 4–7 字行尾空白在 6 个变体均已不在。本组其他页无 ≥2 字非段末行尾空白。",
+      "paths": [
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/SET-NIGHT-1280x720-100-night.png",
+        "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/SET-NIGHT-1920x1080-150-night.png"
+      ],
+      "note": "设置状态行去掉句末“。”属实现者已列需设计决定（D8 §6 第 4 条），本组不判"
+    },
+    {"item": "W3", "verdict": "not-in-group", "evidence": "本组无帮助页"},
+    {"item": "B2", "verdict": "not-in-group", "evidence": "本组无差额表/右栏详情滚动区/帮助目录的被覆盖变体；右栏“经营概况”等为非滚动卡，均整行显示"},
+    {"item": "B2b", "verdict": "not-in-group", "evidence": "本组无 12SLOT-locate / 12SLOT-tutorial"}
+  ],
+  "batch7_known": [
+    {"page": "T-08", "variant": "1280@100 day", "issue": "页面级差异（标题“存档占用”、只读横幅、分隔线内缩、焦点描边、收入卡、顶栏只读、底栏消息条）", "status": "not-resolved"},
+    {"page": "A-11", "variant": "1920@125 day", "issue": "common_diffs_vs_design 全部；状态栏“自动跟经营时间”≠“演示布局”", "status": "not-resolved"},
+    {"page": "A-11", "variant": "1920@100 night", "issue": "common_diffs_vs_design 全部", "status": "not-resolved"},
+    {"page": "A-11", "variant": "1920@100 night", "issue": "红色卡末行孤字“看。”", "status": "not-counted-under-§12", "note": "仍在，段末单字"},
+    {"page": "A-11", "variant": "1920@100 night", "issue": "“成就与图/纸保留。”拆开“图纸”", "status": "not-counted-under-§12", "note": "仍在，汉字间断行"},
+    {"page": "BUILD-REMOTE", "variant": "1280@100 night", "issue": "D1、D2、D3、D4、D6 页面级差异", "status": "not-resolved"},
+    {"page": "BUILD-REMOTE", "variant": "1280@100 night", "issue": "minor：新手教程卡按钮下边距约 3px 贴近底栏分隔线", "status": "not-resolved", "note": "目测仍很小"},
+    {"page": "SET-NIGHT", "variant": "1280@100/125/150、1920@100/125/150 night", "issue": "C2-R9g14B7-SETN-STATUS-TAIL 状态说明首行 4–7 字行尾空白（含 s03 补查）", "status": "resolved"},
+    {"page": "SET-NIGHT", "variant": "6 个变体", "issue": "S1–S5、S7（1280@125/150 含 S6）页面级差异；1920@100 对话框比设计窄、矮", "status": "not-resolved"},
+    {"page": "STATE-OFFLINE", "variant": "1280@100 night", "issue": "Q1–Q5；状态栏提示字号大于同栏文字", "status": "not-resolved"},
+    {"page": "STATE-OFFLINE", "variant": "1920@125 day", "issue": "Q1–Q5", "status": "not-resolved"},
+    {"page": "STATE-OFFLINE", "variant": "1920@125 day", "issue": "C2-R9g14B7-G08-02 顶栏“0研究点”缺空格", "status": "not-resolved", "note": "目测间隙约 2px，未放大确认"},
+    {"page": "STATE-OFFLINE", "variant": "1920@125 day", "issue": "C2-R9g14B7-G08-04 地图视口上下深色空带", "status": "not-resolved"},
+    {"page": "STATE-OFFLINE", "variant": "1920@125 day", "issue": "C2-R9g14B7-G08-03 经营概况标题与首行间距过紧", "status": "not-resolved"},
+    {"page": "A-07", "variant": "1920@100 day", "issue": "中央模态替代右上非模态提示卡、收入卡、发电停机、底栏离线长条与“离线结果”入口、缩放徽标", "status": "not-resolved"},
+    {"page": "A-07", "variant": "1920@150 night", "issue": "同上（含底栏提示字号偏大）", "status": "not-resolved"}
+  ],
+  "new_issues": [],
+  "new_issues_note": "本组 24 张未发现由第八批改动引起的新差异（无文字消失、截断、布局跳动、新行首标点或新行尾空白）。未读 before_path，“与第七批相同”的判断基于第七批复验文字记录，不是逐像素对比。",
+  "statement": "本组结果由统筹与其他组合并核定；单独分账，不并入 580 图、538 FAIL、第一批 180、第二批 204、第三批 108、第四批 132、第五批 216、第六批 1147、第七批 541 的旧分账；所有发布门槛不受影响。不代批准，不宣称视觉通过。"
+}

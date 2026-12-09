@@ -1,0 +1,200 @@
+{
+ "purpose": "FT09 field terrain import (whole-field day composites; ART-N2/N3 v2 night composites for F01/F02)",
+ "generator": "docs/formal-art/field_import.py",
+ "source_root_relative_to_repo": "research",
+ "runtime_selection": "FT09-art-baseline-20261016/runtime-selection.json",
+ "runtime_selection_sha256": "211edad74765aa2f950ee8856df809c24f817e08fcd221e6765f0ca0adb0040d",
+ "baseline_sha256sums_sha256": "cdeb4ce8ee47fd876ab01f8a0ab4503a896f76a03f9274c8ed448dc43ca33750",
+ "night_delivery": "art-delivery-20261022-night",
+ "night_manifest_sha256": "952ba395ba9607e95cd7a5644ecf583df4a8204f14b27f765b08ce7ba4a2590c",
+ "night_sha256sums_sha256": "75e7c462ea04b973855e66e7bf511c21e08b16067b7798f8468876b85e9d8062",
+ "staging": "whitelisted ZIP members extracted to a temporary directory, verified, then removed",
+ "display": "whole image anchored at cell (0,0); size = grid x 100x75 art units x 0.96 x map zoom = the map rect",
+ "contract": "FT-01 v1.0.0 fields.json unchanged; the art mask proposals are not adopted (see docs/formal-art/F01-v006-mask-diff.md, docs/formal-art/F02-v009-mask-diff.md)",
+ "rollback": "remove the field from FIELDS / NIGHT in the generator and re-run, then delete its directory; a field without WHOLE falls back to B01 v004 per-cell terrain, a field without WHOLE_NIGHT draws its day composite in both themes",
+ "not_imported": [
+  "tiles/<F>/*.png and *-gutter.png (whole-PNG mode; never both)",
+  "sources/fields/<F>-whole-day.svg (provenance only, not a runtime resource)",
+  "tiles/<F>/tile-index.json (provenance only)",
+  "overlays/<F>-occupancy-day.*, overlays/<F>-mask-proposal.json (review-only, not runtime data)",
+  "sheets/, checks/, authoring/, layers/, sources/domains/",
+  "N2 F03-F06 night composites (no product day whole composite / no enabled field; not imported)",
+  "N2 night SVG sources (provenance only, not copied)",
+  "N3 12 thumbnail PNGs (research previews; the runtime thumbnail follows the art theme)",
+  "superseded A2/F01-whole-night-pilot.* (old A2, replaced by the v2 N2 composite)"
+ ],
+ "rights": "Energy Factory（reactor-idle）项目 / All rights reserved / internal use only / no third-party assets",
+ "fields": [
+  {
+   "field": "F01",
+   "version": "v006",
+   "render_mode": "whole native composite PNG (tiles not imported)",
+   "package_zip": "RI-P5-formal-art-draft/deliveries/FT09-B03-redraw-v006-grassland.zip",
+   "package_zip_sha256": "257144f30584523f9fdce40f8c87bb65a8c4e8a3d02d720f693e9cf098612ecf",
+   "manifest_sha256": "e038a8aed29fca5fee2a2693537739b9835c866e738a807087b09d0b4d25758b",
+   "zip_sha256sums_sha256": "4b797987afaced50956aec778d2a4f1db495c3b59c66735418b1e93c58372c5d",
+   "research_dir": "RI-P5-formal-art-draft/2026-10-15-ft09-b03-redraw-v006-grassland",
+   "source": "previews/fields/F01-whole-day.png",
+   "dest": "assets/formal/fields/F01-v006/F01-whole-day.png",
+   "sha256": "e3e0abe25e6c9e044f08bd47aafec06ba1e78b3201f980aee6ae08d054af9f28",
+   "bytes": 217509,
+   "png": {
+    "width": 1600,
+    "height": 900,
+    "bit_depth": 8,
+    "color_type": 2
+   },
+   "grid": [
+    16,
+    12
+   ],
+   "art_cell": [
+    100,
+    75
+   ],
+   "anchor": [
+    0,
+    0
+   ],
+   "themes": [
+    "day",
+    "night"
+   ],
+   "provenance_not_copied": {
+    "sources/fields/F01-whole-day.svg": "8c2f051d4c71388fe39bf872b87df0a4ae770eed3f2ee7a3a60ffa1fbfdf35af",
+    "tiles/F01/tile-index.json": "84bc97c0510d8298f02897ebdcf6a5174c89acaaaa983c739df8b93b1020fc06"
+   }
+  },
+  {
+   "field": "F02",
+   "version": "v009",
+   "render_mode": "whole native composite PNG (tiles not imported)",
+   "package_zip": "RI-P5-formal-art-draft/deliveries/FT09-B03-F02-grassy-relief-v009.zip",
+   "package_zip_sha256": "9760524acd31a8f0b553d93719a692d58e408fa30f89a207bd2c44ee255b85e7",
+   "manifest_sha256": "e51cbb81ccb50cc99149ccc721401121e1be391ba934b4c790f3191e322e150d",
+   "zip_sha256sums_sha256": "39355640d5e7f428dd6c1bdcb17c9c8090c590868fa831223f82499c62447280",
+   "research_dir": "RI-P5-formal-art-draft/2026-10-16-ft09-b03-f02-grassy-relief-v009",
+   "source": "previews/fields/F02-whole-day.png",
+   "dest": "assets/formal/fields/F02-v009/F02-whole-day.png",
+   "sha256": "f41553e1c400199003275c95600898410df02d1c31aea0f211c1383c765ad333",
+   "bytes": 292347,
+   "png": {
+    "width": 2000,
+    "height": 1200,
+    "bit_depth": 8,
+    "color_type": 2
+   },
+   "grid": [
+    20,
+    16
+   ],
+   "art_cell": [
+    100,
+    75
+   ],
+   "anchor": [
+    0,
+    0
+   ],
+   "themes": [
+    "day",
+    "night"
+   ],
+   "provenance_not_copied": {
+    "sources/fields/F02-whole-day.svg": "c5220abb9665103d735d5887c52dd6dff610d532059d0d9224b3d0a22b16c59a",
+    "tiles/F02/tile-index.json": "3ceae807f24382d7812878e23b7fab139d662a9a8564837b279db5e7408b71d3"
+   }
+  }
+ ],
+ "night": [
+  {
+   "field": "F01",
+   "source": "art-delivery-20261022-night/N2/F01-whole-night.png",
+   "delivery": "art-delivery-20261022-night",
+   "v2": true,
+   "manifest_sha256": "952ba395ba9607e95cd7a5644ecf583df4a8204f14b27f765b08ce7ba4a2590c",
+   "delivery_sha256sums_sha256": "75e7c462ea04b973855e66e7bf511c21e08b16067b7798f8468876b85e9d8062",
+   "method": "N2/N3 v2 (vector night recolour + warm random window/door lights; user choice 2026-10-22)",
+   "seed": "ART-N3-20261022-1802-warm-v1",
+   "probability": 0.45,
+   "lighting": {
+    "algorithm": "SHA256(seed|field|original_element_index), first 64 bits / 2^64, independent threshold 0.45; no quotas or forced lit buildings",
+    "lit": 3,
+    "total": 12,
+    "off": 9,
+    "fully_dark_buildings": 1,
+    "pools": 3,
+    "haloes": 3,
+    "pools_follow_only_enabled_openings": true
+   },
+   "derived_from_day_sha256": "e3e0abe25e6c9e044f08bd47aafec06ba1e78b3201f980aee6ae08d054af9f28",
+   "dest": "assets/formal/fields/F01-v006/F01-whole-night.png",
+   "sha256": "1a45786655cb82cad595dc564c9a7e9e5cab30aa95934698f92e73c8458e9900",
+   "bytes": 196771,
+   "png": {
+    "width": 1600,
+    "height": 900,
+    "bit_depth": 8,
+    "color_type": 2
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "provenance_not_copied": {
+    "N2/F01-whole-night.svg": "0da1c01063245c07d94bfe63a35cf9a2389d90ce7f990e29bf9635d3ebd5ff29"
+   },
+   "rights": "Energy Factory（reactor-idle）项目 / All rights reserved / internal use only / no third-party assets",
+   "replacement_plan": "re-run this generator against a new sealed N2/N3 delivery after review; never edit the day composites or the sealed research files; re-check rights before any release",
+   "superseded_old_a2": {
+    "delivery": "art-delivery-20261022",
+    "manifest_sha256": "b56dc70b837f7ea28826c5fb11cab36d1c851943795a35fb6ebb5f590ce3573e",
+    "member": "A2/F01-whole-night-pilot.png",
+    "sha256": "beb460036540bd8893e375c77447c1d7f528359fca01fdce83e23d6ca2a1cd76",
+    "bytes": 216451,
+    "role": "A recommended",
+    "replaced_by": "N2/F01-whole-night.png"
+   }
+  },
+  {
+   "field": "F02",
+   "source": "art-delivery-20261022-night/N2/F02-whole-night.png",
+   "delivery": "art-delivery-20261022-night",
+   "v2": true,
+   "manifest_sha256": "952ba395ba9607e95cd7a5644ecf583df4a8204f14b27f765b08ce7ba4a2590c",
+   "delivery_sha256sums_sha256": "75e7c462ea04b973855e66e7bf511c21e08b16067b7798f8468876b85e9d8062",
+   "method": "N2/N3 v2 (vector night recolour + warm random window/door lights; user choice 2026-10-22)",
+   "seed": "ART-N3-20261022-1802-warm-v1",
+   "probability": 0.45,
+   "lighting": {
+    "algorithm": "SHA256(seed|field|original_element_index), first 64 bits / 2^64, independent threshold 0.45; no quotas or forced lit buildings",
+    "lit": 2,
+    "total": 5,
+    "off": 3,
+    "fully_dark_buildings": 3,
+    "pools": 2,
+    "haloes": 2,
+    "pools_follow_only_enabled_openings": true
+   },
+   "derived_from_day_sha256": "f41553e1c400199003275c95600898410df02d1c31aea0f211c1383c765ad333",
+   "dest": "assets/formal/fields/F02-v009/F02-whole-night.png",
+   "sha256": "bfa5e27c67ad21582e3df5eba3f6d28fe0dcffdef6ee3bca49ca282985137564",
+   "bytes": 258518,
+   "png": {
+    "width": 2000,
+    "height": 1200,
+    "bit_depth": 8,
+    "color_type": 2
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "provenance_not_copied": {
+    "N2/F02-whole-night.svg": "e9bcb3c5522aa00efaaf91bfae082123803cdf191c852fd2b1d4ee68f2bea8f4"
+   },
+   "rights": "Energy Factory（reactor-idle）项目 / All rights reserved / internal use only / no third-party assets",
+   "replacement_plan": "re-run this generator against a new sealed N2/N3 delivery after review; never edit the day composites or the sealed research files; re-check rights before any release"
+  }
+ ]
+}

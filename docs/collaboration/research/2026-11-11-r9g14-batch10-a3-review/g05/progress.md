@@ -1,0 +1,21 @@
+# g05 progress
+
+- acceptance.json 已写；todo.json 已读（13 行：STATE-HALT 7、STATE-READONLY 1、STATE-STALE-LOCK 5）。
+- **page-STATE-HALT.json 已落盘：7/7 行，时间 unknown**（下列行笔记为草稿）
+- 读过设计图 STATE-HALT/mockup.png。
+- 行笔记 HALT 1280@125 day：viewed true，before 已读，目视与 before 无可辨差异；P1–P6 仍在；横幅单行；收入卡二三行空隙仍在；B1 路径卡完整；无 wrap 问题。FAIL。
+- 行笔记 HALT 1280@100 night：viewed true，未读 before；D1–D6 同构；路径卡完整；底栏通知条字号偏大（属 EXP-03 底栏通知条，不在本批）；无 wrap。FAIL。
+- 行笔记 HALT 1280@125 night：viewed true，未读 before；与 125 day 同构（收入卡空隙同）；路径卡完整；无 wrap。FAIL。
+- 读过设计图 STATE-HALT/mockup-1920-100-day.png。
+- 行笔记 HALT 1920@100 day：viewed true，未读 before；与同变体设计差异 D1–D6 仍在（横幅按钮最右、收入卡写法、底栏通知条、主题段、“适配视口 · 79%”）；字号层级较设计细；路径卡完整；无 wrap。FAIL。
+- 行笔记 HALT 1920@125 day：viewed true，未读 before；D1–D6 仍在；经营概况标题与“设备”行间距紧仍在；路径卡完整；无 wrap。FAIL。
+- 行笔记 HALT 1280@150 day：viewed true，未读 before；与 prev 描述一致（横幅“请重/试保存。”汉字间断行不计）；收入卡二三行空隙；路径卡完整两排；无 wrap 问题。FAIL。
+- 续做会话开始：acceptance-cont.json 已写；剩 STATE-READONLY、STATE-STALE-LOCK。
+- **page-STATE-READONLY.json 已落盘：1/1 行，时间 unknown**（FAIL，prev 差异全仍在，无 wrap）
+- 读过设计图 STATE-STALE-LOCK/mockup.png（标题“存档仍被占用”、正文“上次异常退出可能留下锁；确认其他窗口已关闭后再接管。”、“接管…”紧跟正文；收入卡“售电收入 待结算”；状态栏“主题：白天·演示布局 / 鼠标悬停查看…”；布局…禁用；无 75%）。
+- 行笔记 STALE 1280@100 day：viewed true；目视与 READONLY 1280@100 day 完全同构（横幅文案为只读文案“另一窗口可能正在使用这份存档…”，非设计的陈旧锁文案）；S1 横幅文案/按钮位、S2 收入卡、S3 状态栏大号带框提示与主题段、S4 布局…可用+75%、S5 地貌；路径卡完整；无 wrap。FAIL。
+- 行笔记 STALE 1280@150 day：viewed true，未读 before；S1–S5 仍在；横幅两行“…确认其他窗口已 / 关闭后可接管。”汉字间断行不计；“已购…”在地图标题下；状态栏无主题段；收入卡第二、三行间约一行空隙；路径卡两排完整、箭头很小（▸▾◂）；无 wrap。FAIL。
+- 行笔记 STALE 1280@100 night：viewed true，未读 before；与 100 day 同构，夜间地貌；状态栏主题段“主题：夜晚 · 启动参数”；“已购…”浮签在地图左下；路径卡完整；无 wrap。FAIL。
+- 行笔记 STALE 1280@125 night：viewed true，未读 before；S1–S5 仍在；横幅正文单行；“已购…”在地图标题下；状态栏无主题段；收入卡二三行间空隙；路径卡两排完整；无 wrap。FAIL。
+- **page-STATE-STALE-LOCK.json 已落盘：5/5 行，时间 unknown**（全 FAIL，无 wrap）。下一步 findings.json、summary.md。
+- **findings.json、summary.md 已落盘；g05 组完成（13/13）。**

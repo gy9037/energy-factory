@@ -1,0 +1,146 @@
+{
+  "page": "LAY-02",
+  "batch7_items_for_page": ["连带（无本页指定项；检查断行保护/整行规则/标签内距等通用改动是否带来回退）"],
+  "design_refs": {
+    "read": [
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/LAY-02/mockup.png（1280/100/day）",
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/LAY-02/mockup-1920-100-day.png"
+    ],
+    "note": "125/150 与 night 变体无同变体设计图，以同宽 100/day 设计图为参照。"
+  },
+  "old_diff_source": "todo.json 中 batch5_page_json 与 batch4_page_json 均为 null，无可引用的页面级旧差异 ID；以下为本人对照设计图观察。",
+  "page_level_diffs_observed": "仍在（页面结构，本批未涉及）：设计为常规主界面（顶栏、地图、右侧收入与供电）上方的紧凑确认框，标题“布局报价 · 二次确认”，正文两行“冻结报价：保留 8 台，购买 0 台，出售 0 台，净差额 0。/ 图纸与场地相同；确认前变化需重新报价。”；产品背景为 LAY-01 草稿全屏覆盖层，确认框标题“布局报价 · 二次确认（场地 F01）”，正文为 18 行逐台明细（本次报价、采购/出售/净收入/余额、本次报价计划、每台设备行、风险），框高约为设计的 2.5 倍，正文下方留大块空白；“Esc 返回”字号小于设计。确认框内文字未见折行、拆词或溢出。",
+  "regression_check_vs_batch6": "已对照 before_path 1920@100 day（第六批同位置）：目视无可见差异（字节不同推断来自不可见的连接符/渲染细节）；未见本批通用改动导致的新折行、溢出或截断。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-day/screens/LAY-02-1280x720-100-day.png",
+      "sha256_from_list": "bc0bdd68ae5e8917937c0264415b1eceb488626c42aaf5e6fc007051e15c4b50（未由本人重算）",
+      "result": "FAIL",
+      "diff": "设计：mockup.png（同变体）。仍在：页面结构差异（见 page_level_diffs_observed）。确认框正文完整，无折行问题。背景（被压暗）的差额表首屏第 3 行只露上半，被按钮行遮住；“继 / 续”拆词（与 LAY-01 同一组件）。",
+      "batch7_items": {
+        "连带": "无可见回退；确认框文字无拆词/行首标点；背景差额表半行与第六批相同（not-resolved，非本页指定项）"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（背景层可见，major 同 LAY-01；在本页为被遮罩的背景）"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1280-night/screens/LAY-02-1280x720-100-night.png",
+      "sha256_from_list": "f91ff0e2d2ba374812c18648d56549507c3156dfb3a54f31f4080385cb6b2209（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体（night）设计图，以 mockup.png 为参照。目视与 1280@100 day 相同（背景地图被确认框遮住大半，差异不明显）。仍在：同 1280@100 day。",
+      "batch7_items": {
+        "连带": "无可见回退"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（背景层）"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-02-1920x1080-100-day.png",
+      "sha256_from_list": "9521cd0cefa075ef34e061069dd326accaf0384e403fe35030c0ebe69aedb056（未由本人重算）",
+      "result": "FAIL",
+      "diff": "设计：mockup-1920-100-day.png（同变体）。仍在：页面结构差异。确认框正文完整。背景：差额表末行“续”只露上缘被按钮行遮住，“未 / 应用”“继 / 续”拆词；右栏提示“左侧选种 / 类放置”拆词（“种类”）。已对照 before_path（第六批同位置）：目视无差异。",
+      "batch7_items": {
+        "连带": "无可见回退（与第六批目视相同）"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（背景层）",
+        "C2-R9g14B7-LAY02-BG-WORD-SPLIT（minor，背景层，非本批引起，推断）：右栏提示“种 / 类”。"
+      ],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-02-1920x1080-125-day.png",
+      "sha256_from_list": "20dc2c15eac1909ff02fefb8fcc83d9fd9a7dcbb783c998fc7639dea9181c4fa（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：页面结构差异。确认框正文完整，无折行。背景差额表末行“退款按执行时寿命结算；当前预览，实际经”下半被按钮行遮住；“未 / 应用”拆词。",
+      "batch7_items": {
+        "连带": "无可见回退"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（背景层）"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-day/screens/LAY-02-1920x1080-150-day.png",
+      "sha256_from_list": "d5c44a17f70c3fd95f673ec17381c972cd7d44c573935707824d658ce25804e1（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。仍在：页面结构差异。确认框正文完整，无折行。背景差额表末行“余额 992 金币 → 预计 997 金币”下缘被按钮行切去；确认框遮住右栏左缘（背景，正常遮罩）。",
+      "batch7_items": {
+        "连带": "无可见回退"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（背景层）"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/LAY-02-1920x1080-100-night.png",
+      "sha256_from_list": "922dba7f9740eb5968a730c717c3607183c9cdf900964a1d2a3057cb5627a547（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体（night）设计图，以 mockup-1920-100-day.png 为参照。同 1920@100 day（夜间地图）。",
+      "batch7_items": {
+        "连带": "无可见回退"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（背景层）",
+        "C2-R9g14B7-LAY02-BG-WORD-SPLIT（minor，背景层）"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/LAY-02-1920x1080-125-night.png",
+      "sha256_from_list": "5ef23712eac857846072642a20aed60167fad8886158b0cdced0d0a2b5abeb91（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。同 1920@125 day（夜间地图）。",
+      "batch7_items": {
+        "连带": "无可见回退"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（背景层）"
+      ],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s4-shot-1920-night/screens/LAY-02-1920x1080-150-night.png",
+      "sha256_from_list": "79c40dd07d608088484c37ae00dab13b9908f4db77febd0c567e6213135fde6a（未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，以 mockup-1920-100-day.png 为参照。同 1920@150 day（夜间地图）。",
+      "batch7_items": {
+        "连带": "无可见回退"
+      },
+      "batch6_issues_status": [],
+      "new_issues": [
+        "C2-R9g14B7-LAY01-DIFF-TABLE-HALF-LINE（背景层）"
+      ],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

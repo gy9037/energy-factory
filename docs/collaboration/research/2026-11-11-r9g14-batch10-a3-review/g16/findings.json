@@ -1,0 +1,27 @@
+{
+  "group": "g16",
+  "items": [
+    {"id": "A1", "verdict": "not-in-group", "reason": "本组无差额表页面（FLOW-RECOVERY/H01/ZH-*）"},
+    {"id": "B1", "verdict": "resolved", "paths": [
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s5-zh/screens/ZH-AGG-1280x720-100-day.png",
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s5-zh/screens/ZH-AGG-1280x720-100-night.png"],
+      "reason": "本组唯一有被裁卡的是 ZH-AGG 1280@100 day/night 右栏“供电路径”卡：卡头（上边框+标题行）完整可见，节点两排整块隐藏，无孤立箭头，卡底开口、无假下边框/空卡底条；与 before（已读 day）比，可见底由约 y578 收到约 y572（标题墨迹下沿）。其余 17 张卡片未被裁切，B1 不适用。限定：只看首屏静态截图，滚动中途未验证（D10 §6 第 5 条已列）。"},
+    {"id": "C1", "verdict": "not-in-group", "reason": "本组无 1280@125/150 教程浮窗页面；ZH-* 页的“新手教程”为底部入门条，非 C1 浮窗"},
+    {"id": "D2", "verdict": "not-in-group", "reason": "本组帮助页只有 H01，不含 H02"},
+    {"id": "整行规则", "verdict": "resolved", "paths": ["本组 19 张全部"], "reason": "19 张中右栏、帮助目录/正文、弹窗均未见只露上半/下半的文字行，未回退（仅首屏静态截图，未看滚到底状态）"}
+  ],
+  "prev_known": [
+    {"issue": "FLOW-RECOVERY 与设计差异：标题文案、2×3 指标卡改为纯文字清单、弹窗尺寸位置、右栏收入卡内容、工具条“适配视口 · 81%/75%”、底栏通知条、顶栏层级", "rows": "FLOW-RECOVERY 1920@100/125/150 day、125/150 night", "verdict": "not-resolved"},
+    {"issue": "FLOW-RECOVERY 1920@125 地图视口上下深色空带（约 y133–150、y1012–1030）", "rows": "1920@125 day/night", "verdict": "not-resolved"},
+    {"issue": "H01 与设计差异：弹窗更窄、“只读”副题、未确认阅读提示行位置样式、正文下大面积空白、定位按钮文案、目录行距紧", "rows": "H01 1920@100 night", "verdict": "not-resolved"},
+    {"issue": "H01 目录全角“／”", "rows": "H01 1920@100 night", "verdict": "not-counted", "note": "§11 第 2 条已接受"},
+    {"issue": "C2-R9g14B8-ZH-AGG-PATH-CARD-OPEN-FRAME 供电路径卡节点整块隐藏只露上边框与左右竖边", "rows": "ZH-AGG 1280@100 day/night", "verdict": "resolved", "note": "按用户第 16 节 B1 已决口径：卡头完整显示、后续单位隐藏、卡底开口；竖边现止于标题墨迹下沿。节点行仍不可见属 B1 设计结果"},
+    {"issue": "ZH-AGG 警示框文字下方约 2 行高空白", "rows": "ZH-AGG 1280@100 day/night", "verdict": "not-resolved"},
+    {"issue": "C2-R9g14B8-ZH-G1-R0-WARN-BOX-TAIL-SPACE 警示框文字下方约 2 行/40 px 空白", "rows": "ZH-G1-R0 1920@100 night、ZH-G1-R1 1280@100 day、1920@100 night、ZH-G1-R2 1280@100 day、ZH-G1-R3 1280@100 night、1920@100 day/night", "verdict": "not-resolved"},
+    {"issue": "1280@150 警示框末行“查看风险详情”距框下沿约 2–3 px（既有）", "rows": "ZH-G1-R0/R1/R2/R3 1280@150 night", "verdict": "not-resolved"},
+    {"issue": "警示框“损/失”“热/修”“热量超/过”“寿命耗尽会/发生”汉字间断行", "rows": "ZH-* 多行", "verdict": "not-counted", "note": "§12 两汉字间断行不算问题"},
+    {"issue": "第七批右栏供电路径节点行被热修按钮行半遮", "rows": "ZH-AGG", "verdict": "resolved", "note": "第八批起已不在，本批仍不在"},
+    {"issue": "无设计图（ZH-* 全部行）", "rows": "ZH-AGG、ZH-G1-R0–R3 共 13 行", "verdict": "not-resolved", "note": "无设计图故不能判 PASS，记 PARTIAL"}
+  ],
+  "new_issues": []
+}

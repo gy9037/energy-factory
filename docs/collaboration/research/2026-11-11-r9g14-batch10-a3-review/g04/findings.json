@@ -1,0 +1,25 @@
+{
+  "group": "g04",
+  "pages": ["EXP-03", "STATE-BANKRUPT"],
+  "items": [
+    {"id": "A1", "verdict": "not-in-group", "paths": [], "reason": "本组无差额表页面。"},
+    {"id": "B1", "verdict": "not-in-group", "paths": [
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1920-day/screens/EXP-03-1920x1080-150-day.png"
+    ], "reason": "本组无被滚动区裁切的卡片。EXP-03 右栏供电路径卡在全部 12 张中两排完整、↓箭头与所属排同显；STATE-BANKRUPT 右栏卡完整。未见只露上边框、孤立箭头或假下边框，但本组不构成 B1 的有效复核（不含 FLOW-CANCEL-REPAIR 等被裁场景），故记 not-in-group；连带检查无回退。"},
+    {"id": "C1", "verdict": "not-in-group", "paths": [], "reason": "本组无教程浮窗。"},
+    {"id": "D2", "verdict": "not-in-group", "paths": [], "reason": "本组无 H02 帮助页。"},
+    {"id": "whole_line", "verdict": "resolved", "paths": [
+      "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1280-day/screens/EXP-03-1280x720-100-day.png"
+    ], "reason": "15 张中右栏/滚动区均未见半行文字，无回退。EXP-03 1280@100 day 底栏通知条第二行“。”被通知框下沿裁去下部，属既有不在本批项（EXP-03 底栏通知条），不计为整行规则回退。"}
+  ],
+  "prev_known": [
+    {"page": "EXP-03", "variant": "全部 12 张", "issue": "D1–D6 与设计图差异（缩放文字、收入卡结构、路径箭头、底栏通知条、地图标签、底图）", "verdict": "not-resolved"},
+    {"page": "EXP-03", "variant": "1280x720@100 day", "issue": "底栏通知条句号“。”单独折行到行首、第二行只露上部、通知框高出底栏（g06-01，不在本批）", "verdict": "not-resolved"},
+    {"page": "EXP-03", "variant": "1280@125/150 day、1280@125/150 night", "issue": "收入卡第二、三行之间空出约一行", "verdict": "not-resolved"},
+    {"page": "EXP-03", "variant": "1920@150 day/night", "issue": "底栏通知条文字上下内距约 1–2px", "verdict": "not-resolved"},
+    {"page": "STATE-BANKRUPT", "variant": "1280@125 day、1920@100 day/night", "issue": "common_diff_all_rows（横幅文案与字号、告警卡正文、状态卡行名/值、地图标签、底图、状态栏主题文案）", "verdict": "not-resolved"},
+    {"page": "STATE-BANKRUPT", "variant": "全部 3 张", "issue": "“设/备”“图/纸”汉字间断行", "verdict": "not-counted"}
+  ],
+  "new_issues": [],
+  "note": "本组 15 张目视均未发现新差异；1280@100 day 两组（EXP-03、STATE-BANKRUPT 1280@125）已读 before 核对，目视无可辨差异，hash 变化原因未能目视识别（推断为渲染像素细微差）。"
+}

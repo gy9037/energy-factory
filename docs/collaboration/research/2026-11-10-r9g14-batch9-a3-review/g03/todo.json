@@ -1,0 +1,502 @@
+{
+ "source": "research/2026-11-10-r9g14-claude-dev-batch9-exp04/screenshots.json（第九批 suite-r3r9g14b9）对 research/2026-11-09-r9g14-claude-dev-batch8-wrap/screenshots.json（第八批 suite-r3r9g14b8-r2）按位置 hash 不同",
+ "pages": [
+  {
+   "page": "BUILD-INVALID",
+   "images": 5,
+   "batch9_items": [
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/BUILD-INVALID",
+   "design_files": [
+    "mockup-1920-100-day.png",
+    "mockup.png"
+   ]
+  },
+  {
+   "page": "EXP-01",
+   "images": 12,
+   "batch9_items": [
+    "X2 1920 次要文字 14/16/18（1280 保持 12/14/16）",
+    "X5 红色原因行金额改金币图标+数值",
+    "X6 表格标签亮色 #deeaed 400",
+    "X1/X3/X4 不应变化（原因块保留、弹窗尺寸、状态行）",
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/EXP-01",
+   "design_files": [
+    "mockup-1920-100-day.png",
+    "mockup.png"
+   ]
+  },
+  {
+   "page": "EXP-02",
+   "images": 12,
+   "batch9_items": [
+    "X2 1920 次要文字 14/16/18（1280 保持 12/14/16）",
+    "X5 红色原因行金额改金币图标+数值",
+    "X6 表格标签亮色 #deeaed 400",
+    "X1/X3/X4 不应变化（原因块保留、弹窗尺寸、状态行）",
+    "整行规则不回退（R1 改为“墨迹带”判定，作用于所有整行滚动区）：滚动区首屏末行不得出现半行；原被隐藏的行重新出现属预期",
+    "断行 §12.2 四条；其他连带变化（文字消失、截断、布局跳动）"
+   ],
+   "design_dir": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/EXP-02",
+   "design_files": [
+    "mockup-1920-100-day.png",
+    "mockup.png"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "page": "BUILD-INVALID",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/BUILD-INVALID-1280x720-100-day.png",
+   "sha256": "0be709766c024e46c302b0d358e56c273dc6fd3c09b9b3241faef285dafe0014",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/BUILD-INVALID-1280x720-100-day.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": [
+     "同变体设计图 mockup.png",
+     "common_page_diffs_vs_design 适用各项（1280 无红色错误条；右栏出现滚动条）",
+     "本批可见变化：警告框由“…只升不降。超过 / 100 热量后，…寿命耗 / 尽…”（第七批）变为“…只升不降。热量 / 超过 100 后，每秒额外损失 10 秒寿命；寿命耗尽 / 会发生热损坏，热修更贵，修后暂停。”"
+    ],
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "警告框 3 行：行首无禁则标点/×/→；“100 后”“10 秒”未拆；无拉丁/数字串拆开；第 1、2 行行尾到框右缘，无 ≥2 字空白。“热量/超过”属汉字间断行，§12 不计"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "BUILD-INVALID",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/BUILD-INVALID-1280x720-100-night.png",
+   "sha256": "b1fe33e0304f7fb59f36d09c3276b0bc5f441c4b6174658c09955f8a42be33e6",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/BUILD-INVALID-1280x720-100-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": [
+     "无同变体设计图（night），按 mockup.png 判，夜间配色不计",
+     "与 1280@100 day 同（布局、警告框断行一致；底栏“主题：夜晚 · 启动参数”）"
+    ],
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "同 1280@100 day"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "BUILD-INVALID",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/BUILD-INVALID-1920x1080-100-night.png",
+   "sha256": "9f514a5ae75d5176ab05437f8272b2c42d2be70dc4a1d7744e8400e219616ef3",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/BUILD-INVALID-1920x1080-100-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": [
+     "无同变体设计图（night），按 mockup-1920-100-day.png 判",
+     "与 1920@100 day 同（断行一致；底栏“主题：夜晚 · 启动参数”）"
+    ],
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "同 1920@100 day"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "BUILD-INVALID",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/BUILD-INVALID-1920x1080-125-night.png",
+   "sha256": "70006d64a43b3b66bb1e7cada783f0e5943f7a4648a4b8b5ea6e1a500e38bce9",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/BUILD-INVALID-1920x1080-125-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": [
+     "无同变体设计图，按 mockup-1920-100-day.png 判",
+     "仍在：common_page_diffs_vs_design 全部各项",
+     "已不在：C2-R9g14B7-G10-02",
+     "按 §12 不计：C2-R9g14B7-G10-01",
+     "断行与 1920@125 day 相同"
+    ],
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "同 125 day"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "BUILD-INVALID",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/BUILD-INVALID-1920x1080-150-night.png",
+   "sha256": "fa6fa8d9ecc9570afe9b884190762df48fdd323044102df0089cee428feb47c2",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/BUILD-INVALID-1920x1080-150-night.png",
+   "prev_review": {
+    "source": "batch8-review",
+    "result": "FAIL",
+    "diff": [
+     "无同变体设计图，按 mockup-1920-100-day.png 判",
+     "仍在：common_page_diffs_vs_design 全部各项；左栏末卡被截半（同 150 day）；警告框小字号与下方空白（同 150 day）",
+     "已不在：C2-R9g14B7-G10-02",
+     "按 §12 不计：C2-R9g14B7-G10-01"
+    ],
+    "batch8_items": [
+     {
+      "item": "W1/W2",
+      "verdict": "resolved",
+      "note": "同 150 day"
+     }
+    ],
+    "wrap_issues": [],
+    "new_issues": []
+   }
+  },
+  {
+   "page": "EXP-01",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-01-1280x720-100-day.png",
+   "sha256": "9a69531f57f0914c86d15c730be7d836044749c1fdc5fb092f9ee00586e35337",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-01-1280x720-100-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-01",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-01-1280x720-125-day.png",
+   "sha256": "3610aff3322f2b6f2cb513e3ca732aafd7eec9d1b524db13d2f75f3b57904b42",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-01-1280x720-125-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-01",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-01-1280x720-150-day.png",
+   "sha256": "070058b976d2d264ed15bd3aacdcc19ff71c7b744b115eeba5bc106baac155a3",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-01-1280x720-150-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-01",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-01-1280x720-100-night.png",
+   "sha256": "af31a8bfd4e9ea9217a0b35fca5d1992f5d3d6ac1ecd9e6876e6ce3c8b0867d4",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-01-1280x720-100-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-01",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-01-1280x720-125-night.png",
+   "sha256": "9288907dc4750da61c1313b86c9b4c570793fe9f0759ebd88419314a8e866b3e",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-01-1280x720-125-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-01",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-01-1280x720-150-night.png",
+   "sha256": "a5d0152815c5e457a32c6c36e1b1ffa16ce7e6c8fed387869f215a8cbc005d54",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-01-1280x720-150-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-01",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-01-1920x1080-100-day.png",
+   "sha256": "0514a7090f10c7764756660e04b65eefd0901104eabad246427a1f269eb3e319",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-01-1920x1080-100-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-01",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-01-1920x1080-125-day.png",
+   "sha256": "498e4b7b92492b06450913816b476351f1d18501794c704e42d39cafbd72e0a0",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-01-1920x1080-125-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-01",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-01-1920x1080-150-day.png",
+   "sha256": "684a97f0ade00c2667cb052555ac4caacddad1d36f40c0de900100363e884748",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-01-1920x1080-150-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-01",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-01-1920x1080-100-night.png",
+   "sha256": "7d2a34cb4f4cf4eaf5ae42e762929f6b878a1a3cd9b2fc9c9628d6f52099a1d0",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-01-1920x1080-100-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-01",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-01-1920x1080-125-night.png",
+   "sha256": "930484cf8ee48515cd140c5a192fd79f8d3113811d0da475cc19837a3de4b1b6",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-01-1920x1080-125-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-01",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-01-1920x1080-150-night.png",
+   "sha256": "6ecde3c3508317a27b6bc9699f824e18dcd13c9199857aeb62bd22a6d09cdd92",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-01-1920x1080-150-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-02",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-02-1280x720-100-day.png",
+   "sha256": "298f4d417c5f2e0ec6bc610ff07bc12b411ed24dd328071c3c8e0cfb89c3f7a3",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-02-1280x720-100-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-02",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-02-1280x720-125-day.png",
+   "sha256": "f0d36defb53a5963ca2c62c7b16e4ad07d00518b11eeaced341bfef6118d1963",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-02-1280x720-125-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-02",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/EXP-02-1280x720-150-day.png",
+   "sha256": "5a88134e494b9a3953bea3d55372d508b6db100c79550c0460750ceb27e0ea10",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/EXP-02-1280x720-150-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-02",
+   "window": "1280x720",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-02-1280x720-100-night.png",
+   "sha256": "ddca54f9b42100f6fd1307659b8e1b7bf70f9129e6a297098ba3a9cbe7bf4a44",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-02-1280x720-100-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-02",
+   "window": "1280x720",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-02-1280x720-125-night.png",
+   "sha256": "93a7f4b35116f2d202ef6c5fcb2f767702e4273528011f21defdd424a6059727",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-02-1280x720-125-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-02",
+   "window": "1280x720",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/EXP-02-1280x720-150-night.png",
+   "sha256": "4c2d6c10ad102698e9d1c143d9ae2ec3f5540f18ccfa1036c2240b13418fc76e",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/EXP-02-1280x720-150-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-02",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-02-1920x1080-100-day.png",
+   "sha256": "e45ebe5af2785dd3e897c9a01180b1ac8c637a3ad75cbe3adc22259c76935ae5",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-02-1920x1080-100-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-02",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-02-1920x1080-125-day.png",
+   "sha256": "bd50e1654779fd2f7c3c85063f4babff02f4dcabccd3a1da8036b9dab3ee14cb",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-02-1920x1080-125-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-02",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/EXP-02-1920x1080-150-day.png",
+   "sha256": "40afc6d4890e3e12708eb93959d3d1dd0c6bba8bb516273f0016a0658a14fcf1",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/EXP-02-1920x1080-150-day.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-02",
+   "window": "1920x1080",
+   "scale": 100,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-02-1920x1080-100-night.png",
+   "sha256": "9fac958255d95346b43a912ae5d73ce3ce3fa9af34d6dc024c2158319d585455",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-02-1920x1080-100-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-02",
+   "window": "1920x1080",
+   "scale": 125,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-02-1920x1080-125-night.png",
+   "sha256": "8ca915e237f6a927d94eb552288da7a4b32e55f2d95efad897860f4545d5c1fa",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-02-1920x1080-125-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  },
+  {
+   "page": "EXP-02",
+   "window": "1920x1080",
+   "scale": 150,
+   "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/EXP-02-1920x1080-150-night.png",
+   "sha256": "fab1d4093d515d081396e32dc6b033be3ede47626d0627eb7f4dedab0006f155",
+   "before_path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/EXP-02-1920x1080-150-night.png",
+   "prev_review": {
+    "source": "batch7-or-earlier (第八批字节未变，沿用)",
+    "batch7_review": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "F01-01",
+    "name": "来源锁定",
+    "criteria": "fields.json SHA与交付相同；源画布、导出路径、制作版本、来源/工具、图层ID有记录；本清单初始均待验。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-02",
+    "name": "几何与初始区",
+    "criteria": "F01逻辑16×12；0格64；初始[2,2,8,8]，生产图初始矩形[400,300,800,600]；E1=41、E2=23、永久=64。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-03",
+    "name": "公共画布",
+    "criteria": "昼夜每层2000×1200；地图rect=[200,150,1600,900]；禁止auto-trim、自动居中和分层独立缩放。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-04",
+    "name": "逐格映射",
+    "criteria": "192个半开单元矩形；x向右/y向下；四角、中心、E1单格颈部与E2最上端单格逐一核对。原点偏差0源像素。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-05",
+    "name": "掩码精确",
+    "criteria": "初始／永久／E1／E2互斥且覆盖全画布；R8 PNG只有0/255，像素与逻辑SVG一一相同；昼夜共用。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-06",
+    "name": "图层完整",
+    "criteria": "day/night的base、permanent、E1、E2全部存在；base为不透明已清理地面；障碍层真实RGBA透明背景；上层/灯光若无则显式空数组。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-07",
+    "name": "方向回贴",
+    "criteria": "与R3连续地貌方向作同视口回贴：湖岸/山林连续，不铺重复碎石；不能以技术网格图替代美术成品；与确认稿有差异时记录为生产适配而非已批准改版。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-08",
+    "name": "移除范围",
+    "criteria": "初始、E1已购、E1+E2已购三个合法静态状态：只移除对应障碍及附属阴影/灯光，上层对象按owner移除；永久及未购区像素保持。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-09",
+    "name": "失败/重入",
+    "criteria": "未购／购买失败不清除；发布已购事实后才播工程；动画中退出/重入/切场景从已购事实重建，不再次扣款、不复生障碍。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-10",
+    "name": "昼夜配准",
+    "criteria": "同一对象ID/控制点/画布/坐标；灯光可变，地形边界不变；昼夜切换不能让可购边界或底座跳动。结构控制点误差≤1源像素，不用亮度差代替结构对齐。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-11",
+    "name": "接缝与alpha",
+    "criteria": "浅/深底和100/200%检查透明边缘，无黑白边、棋盘格、漏底、硬格状山体截断；连续地貌按E1/E2边界自然分解。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-12",
+    "name": "建筑与可用性",
+    "criteria": "空场与8设备demo分别核对；G1逻辑1×1且底座可见；永久树冠/工程尘土不挡合法格、选框、绿色✓；逻辑命中不取alpha。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-13",
+    "name": "视口矩阵",
+    "criteria": "1280×720/1920×1080 × UI100/125/150 × day/night；地图75/100/125/150及全场fit分别检查；UI比例不重复乘地图比例。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-14",
+    "name": "外围与镜头",
+    "criteria": "最大允许pan/fit下无纯色填边、黑边、重复接缝；永久外延不足则增加全层公共padding并更新manifest，或在既有镜头规则内限制露底；不得拉伸中央网格。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-15",
+    "name": "操作与持久边界",
+    "criteria": "对真实Commands/World.land检查可建集合；美术不新增桥/填河/解锁费用；按整扩建包原子购买，逐格掩码仅表现。",
+    "status": "not-tested-production-missing"
+  },
+  {
+    "id": "F01-16",
+    "name": "验收证据",
+    "criteria": "逻辑/文件检查+昼夜结构标记叠加+透明底检查+各购买状态合成+产品固定SHA截图；分别记录设计/技术/产品验收，缺一不标production-ready。",
+    "status": "not-tested-production-missing"
+  }
+]

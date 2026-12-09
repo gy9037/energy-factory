@@ -1,0 +1,252 @@
+{
+  "cooling": {
+    "cases": 2000,
+    "invariants_ok": true,
+    "max_abs_deviation_mH_vs_rational": 2.160475,
+    "max_deviation_per_round_mH": 1.450756,
+    "max_rounds": 3,
+    "rounds_le_C_plus_G": true,
+    "seed": 20261014
+  },
+  "cooling_adversarial": {
+    "cases": [
+      {
+        "bound": 20,
+        "edges": 56,
+        "rounds": 4,
+        "seed": 0
+      },
+      {
+        "bound": 20,
+        "edges": 49,
+        "rounds": 4,
+        "seed": 1
+      },
+      {
+        "bound": 20,
+        "edges": 44,
+        "rounds": 5,
+        "seed": 2
+      },
+      {
+        "bound": 20,
+        "edges": 61,
+        "rounds": 4,
+        "seed": 3
+      },
+      {
+        "bound": 20,
+        "edges": 48,
+        "rounds": 4,
+        "seed": 4
+      },
+      {
+        "bound": 20,
+        "edges": 49,
+        "rounds": 4,
+        "seed": 5
+      }
+    ],
+    "iterations": 15000,
+    "max_rounds": 5
+  },
+  "cooling_topologies": [
+    {
+      "C": 8,
+      "G": 8,
+      "case": "chain-8-rising",
+      "edges": 15,
+      "max_abs_deviation_mH": 0.69697,
+      "ok": true,
+      "rounds_int": 2,
+      "rounds_rational": 2
+    },
+    {
+      "C": 8,
+      "G": 8,
+      "case": "chain-8-random",
+      "edges": 15,
+      "max_abs_deviation_mH": 0.368647,
+      "ok": true,
+      "rounds_int": 2,
+      "rounds_rational": 2
+    },
+    {
+      "C": 32,
+      "G": 32,
+      "case": "chain-32-rising",
+      "edges": 63,
+      "max_abs_deviation_mH": 0.920998,
+      "ok": true,
+      "rounds_int": 2,
+      "rounds_rational": 2
+    },
+    {
+      "C": 32,
+      "G": 32,
+      "case": "chain-32-random",
+      "edges": 63,
+      "max_abs_deviation_mH": 1.122579,
+      "ok": true,
+      "rounds_int": 2,
+      "rounds_rational": 2
+    },
+    {
+      "C": 64,
+      "G": 64,
+      "case": "chain-64-rising",
+      "edges": 127,
+      "max_abs_deviation_mH": 0.920998,
+      "ok": true,
+      "rounds_int": 2,
+      "rounds_rational": 2
+    },
+    {
+      "C": 64,
+      "G": 64,
+      "case": "chain-64-random",
+      "edges": 127,
+      "max_abs_deviation_mH": 1.011991,
+      "ok": true,
+      "rounds_int": 2,
+      "rounds_rational": 2
+    },
+    {
+      "C": 468,
+      "G": 468,
+      "case": "checker-36x26-random",
+      "edges": 1810,
+      "max_abs_deviation_mH": 2.044369,
+      "ok": true,
+      "rounds_int": 1,
+      "rounds_rational": 1
+    },
+    {
+      "C": 468,
+      "G": 468,
+      "case": "checker-36x26-heavy",
+      "edges": 1810,
+      "max_abs_deviation_mH": 0.0,
+      "ok": true,
+      "rounds_int": 1,
+      "rounds_rational": 1
+    }
+  ],
+  "exactness_checks": 444,
+  "failure_count": 0,
+  "failures": [],
+  "field_buildable_cells": {
+    "F01": 128,
+    "F02": 210,
+    "F03": 246,
+    "F04": 250,
+    "F05": 358,
+    "F06": 693
+  },
+  "hashes": {
+    "../../2026-10-14-FT01-formal-content-contract-v1.0.0.md": "c8053d6d9979d04b8c3d24e5eb733b8b69b306002febc12355ffc933e5c52e6c",
+    "README.md": "e6ad94e9f90708e9c16fbdc450c455f57b300819c5e5b804837a0c5fad051948",
+    "SHA256SUMS": "5e927ab266c8dd4f581e625c5549f27562193e4a7cf5be111ea0449594a11a3d",
+    "author-content.py": "d0c6657aa0e1bb4a2ca77b4e3d5ce64ed59c2de8486a26c15e44d702b7fe2182",
+    "buildings.json": "d074de16fedec3d47231bde449a7b7856593363444204c41d8080d3a7450572f",
+    "checks.json": "42d3fc694f1d4eafb66f6e0b53cb11c706284665233ec149cad8c66521b8888b",
+    "economy-time.json": "03ad6824d352888b435e4a66906abf70455a7b155e2db1c8bd340e933a156ee5",
+    "fields.json": "bd4fbfd46cd50c8c5809ace18a9b88cf8c61c7a20dbbecbbe8c461c932d7ec12",
+    "reference-cases.json": "4f09c128f0f9a9db15b25c45d2a5093e11136e8affed71273724c8ea446f886d",
+    "render-contract.py": "557a5b222e59bfe6d4348088212d3ea64ca34cae22d2f42faca877debb393aa4",
+    "reproduction-check.json": "9f42f716b1bc6c8c56ddf056a5d669e73a28df5f240ae3a0502736cf30b444d6",
+    "technology.json": "5c5515d6f018ea64585e0ad1568a5d3b57af7512490e7ed40e4a0a212cee2980",
+    "validate-content.py": "a40dd89c2017a4fb42d459dd78c46b0afb29fe7c62f96bc152417113d8d0ceaa"
+  },
+  "int64": {
+    "all_fields_storage_bound_mE": 12441000000,
+    "apportion_headroom_x": 315,
+    "apportion_product_bound": 29272320000000000,
+    "field_flow_bound_mE": 1108800000,
+    "income_bound_microC_per_tick": 580290000,
+    "single_weight_bound_mE": 26400000,
+    "ticks_to_overflow_coins": 15894418371,
+    "years_to_overflow_coins_at_bound": 504.0
+  },
+  "max_devices_upper_bound": 1885,
+  "maxima_quantized": {
+    "cool_mH": 88000,
+    "demand_mE": 2400000,
+    "eff_milli": 220,
+    "gen_mE": 673200,
+    "gen_mE_per_cell": 112200,
+    "heat_mH": 44800,
+    "load_mE": 200000,
+    "net_mE": 200000,
+    "repair_C": 2400,
+    "service_mE": 1600000,
+    "store_cap_mE": 26400000,
+    "store_mE_per_cell": 6600000,
+    "store_rate_mE": 180000
+  },
+  "reference": {
+    "bootstrap_income_microC": 900000,
+    "bootstrap_ok": true,
+    "bootstrap_rp_microRP": 600000,
+    "energy_vectors": [
+      {
+        "id": "EV01",
+        "ok": true
+      },
+      {
+        "id": "EV02",
+        "ok": true
+      },
+      {
+        "id": "EV03",
+        "ok": true
+      },
+      {
+        "id": "EV04",
+        "ok": true
+      },
+      {
+        "id": "EV05",
+        "ok": true
+      },
+      {
+        "id": "EV06",
+        "ok": true
+      },
+      {
+        "id": "EV07",
+        "ok": true
+      },
+      {
+        "id": "EV08",
+        "ok": true
+      }
+    ],
+    "storage_feasibility_ok": true
+  },
+  "rotation_four_steps_close": true,
+  "scope": "FT-02 proposal author check; no game/product execution",
+  "tech_factor_values": {
+    "cooling_factor": [
+      "1",
+      "11/10"
+    ],
+    "generator_power_factor": [
+      "1",
+      "11/10"
+    ],
+    "network_factor": [
+      "1",
+      "11/10",
+      "5/4"
+    ],
+    "research_efficiency_factor": [
+      "1",
+      "11/10"
+    ],
+    "storage_capacity_factor": [
+      "1",
+      "11/10"
+    ]
+  }
+}

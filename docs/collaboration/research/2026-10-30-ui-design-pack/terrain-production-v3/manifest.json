@@ -1,0 +1,4846 @@
+{
+  "authoritativeLogic": "fields.json / World.land; NEVER infer collision or purchase from art alpha, color or cell-id texture",
+  "coordinates": {
+    "cellPx": [
+      100,
+      75
+    ],
+    "mapOriginPx": [
+      200,
+      150
+    ],
+    "paddingCells": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "rectConvention": "[left,top,width,height], half-open, x right/y down",
+    "runtimeScale": "use actual Vector2(basis.cell_size.x/100, basis.cell_size.y/75); nominal fixed zoom is 0.96 * map_zoom_pct / 100; fit may round axes; do not also multiply UI scale",
+    "drawOrigin": "basis.cell_pos(0,0) - Vector2(200,150) * runtimeScale",
+    "noAutoTrim": true
+  },
+  "nightMaterial": {
+    "method": "same exported day alpha buffer; sRGB matrix applied to RGB only",
+    "matrix3x4": [
+      [
+        0.24,
+        0.08,
+        0.02,
+        0.025
+      ],
+      [
+        0.06,
+        0.34,
+        0.02,
+        0.055
+      ],
+      [
+        0.08,
+        0.18,
+        0.3,
+        0.1
+      ]
+    ],
+    "lastColumnUnits": "normalized RGB offset",
+    "separateRepaint": false,
+    "lightLayers": []
+  },
+  "cellMaskContract": {
+    "idAtlas": "RGB packed little endian: id=R+256G+65536B; id=1+y*width+x; outside=0",
+    "localMask": "100x75 L8 white tile placed at mapping cell rect",
+    "sampling": "nearest, no mipmap, no sRGB conversion",
+    "role": "render/verification data only; not gameplay authority"
+  },
+  "schema": "ef-terrain-production/2",
+  "version": "terrain-production-v3",
+  "status": "review",
+  "createdAt": "2026-11-02T01:43:13.435008+00:00",
+  "sourceFieldsSha256": "7d24b70651d2a8a74ead3c2188af946e63965c73bad68eaf94193ca3cadfd0f2",
+  "sourceFieldsFile": "_authoring/fields.source.json",
+  "artScopeComplete": true,
+  "assetSetComplete": true,
+  "userVisualApproved": false,
+  "independentReview": {
+    "status": "pass-scoped",
+    "scope": "独立设计复核者 /root/design_audit；6张960px白天初始状态，未参与本轮资产制作；不覆盖夜间/清除后/产品运行，不等于统筹终验或用户批准",
+    "evidence": "independent-review.json"
+  },
+  "visualResult": "pass",
+  "productionReady": false,
+  "productIntegrated": false,
+  "productModifiedByThisTask": false,
+  "counts": {
+    "fields": 6,
+    "themes": 2,
+    "runtimePngLayers": 70,
+    "statePreviews": 46,
+    "maskAtlasesAndLocalMasks": 71,
+    "logicalCells": 2944,
+    "expansions": 17,
+    "authoringSourceFiles": 23,
+    "uniqueSourceImages": 16,
+    "listedAssets": 210
+  },
+  "fields": [
+    {
+      "id": "F01",
+      "name": "平原试验站",
+      "grid": [
+        16,
+        12
+      ],
+      "canvasPx": [
+        2000,
+        1200
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "initialRectCells": [
+        2,
+        2,
+        8,
+        8
+      ],
+      "initialRectPx": [
+        400,
+        300,
+        800,
+        600
+      ],
+      "initialCells": 64,
+      "mapping": "F01/mapping.json",
+      "objects": "F01/placements.json",
+      "masks": {
+        "F01-E1": "F01/masks/F01-E1.png",
+        "F01-E2": "F01/masks/F01-E2.png",
+        "cell-id": "F01/masks/cell-id.png",
+        "cell-local": "F01/masks/cell-local.png",
+        "forest": "F01/masks/forest.png",
+        "initial": "F01/masks/initial.png",
+        "mountain": "F01/masks/mountain.png",
+        "permanent-inner": "F01/masks/permanent-inner.png",
+        "permanent-outer": "F01/masks/permanent-outer.png",
+        "permanent": "F01/masks/permanent.png",
+        "water": "F01/masks/water.png"
+      },
+      "expansions": [
+        {
+          "id": "F01-E1",
+          "zone": "1",
+          "new_buildable_cells": 41,
+          "prerequisites": []
+        },
+        {
+          "id": "F01-E2",
+          "zone": "2",
+          "new_buildable_cells": 23,
+          "prerequisites": [
+            "F01-E1"
+          ]
+        }
+      ],
+      "themes": {
+        "day": {
+          "base": "F01/day/base-cleared.png",
+          "permanentOuter": "F01/day/permanent-outer.png",
+          "permanentInner": "F01/day/permanent-inner.png",
+          "obstacles": {
+            "F01-E1": "F01/day/F01-E1.png",
+            "F01-E2": "F01/day/F01-E2.png"
+          },
+          "overhang": [],
+          "lighting": [],
+          "statePreviews": [
+            "F01/states/day-stage-0.png",
+            "F01/states/day-stage-1.png",
+            "F01/states/day-stage-2.png"
+          ]
+        },
+        "night": {
+          "base": "F01/night/base-cleared.png",
+          "permanentOuter": "F01/night/permanent-outer.png",
+          "permanentInner": "F01/night/permanent-inner.png",
+          "obstacles": {
+            "F01-E1": "F01/night/F01-E1.png",
+            "F01-E2": "F01/night/F01-E2.png"
+          },
+          "overhang": [],
+          "lighting": [],
+          "statePreviews": [
+            "F01/states/night-stage-0.png",
+            "F01/states/night-stage-1.png",
+            "F01/states/night-stage-2.png"
+          ]
+        }
+      },
+      "registrationAnchors": [
+        [
+          200,
+          150
+        ],
+        [
+          1800,
+          150
+        ],
+        [
+          200,
+          1050
+        ],
+        [
+          1800,
+          1050
+        ]
+      ],
+      "profile": [
+        "连续整幅地面、永久外围与内部地貌",
+        "可移除自然群落为真alpha独立层，工程只移除该包，地面不换块。"
+      ],
+      "visualStatus": "pass-self-review"
+    },
+    {
+      "id": "F02",
+      "name": "河湾工厂",
+      "grid": [
+        20,
+        16
+      ],
+      "canvasPx": [
+        2400,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "initialRectCells": [
+        1,
+        4,
+        8,
+        8
+      ],
+      "initialRectPx": [
+        300,
+        450,
+        800,
+        600
+      ],
+      "initialCells": 64,
+      "mapping": "F02/mapping.json",
+      "objects": "F02/placements.json",
+      "masks": {
+        "F02-E1": "F02/masks/F02-E1.png",
+        "F02-E2": "F02/masks/F02-E2.png",
+        "F02-E3": "F02/masks/F02-E3.png",
+        "cell-id": "F02/masks/cell-id.png",
+        "cell-local": "F02/masks/cell-local.png",
+        "forest": "F02/masks/forest.png",
+        "initial": "F02/masks/initial.png",
+        "mountain": "F02/masks/mountain.png",
+        "permanent-inner": "F02/masks/permanent-inner.png",
+        "permanent-outer": "F02/masks/permanent-outer.png",
+        "permanent": "F02/masks/permanent.png",
+        "water": "F02/masks/water.png"
+      },
+      "expansions": [
+        {
+          "id": "F02-E1",
+          "zone": "1",
+          "new_buildable_cells": 71,
+          "prerequisites": []
+        },
+        {
+          "id": "F02-E2",
+          "zone": "2",
+          "new_buildable_cells": 56,
+          "prerequisites": [
+            "F02-E1"
+          ]
+        },
+        {
+          "id": "F02-E3",
+          "zone": "3",
+          "new_buildable_cells": 19,
+          "prerequisites": [
+            "F02-E2"
+          ]
+        }
+      ],
+      "themes": {
+        "day": {
+          "base": "F02/day/base-cleared.png",
+          "permanentOuter": "F02/day/permanent-outer.png",
+          "permanentInner": "F02/day/permanent-inner.png",
+          "obstacles": {
+            "F02-E1": "F02/day/F02-E1.png",
+            "F02-E2": "F02/day/F02-E2.png",
+            "F02-E3": "F02/day/F02-E3.png"
+          },
+          "overhang": [],
+          "lighting": [],
+          "statePreviews": [
+            "F02/states/day-stage-0.png",
+            "F02/states/day-stage-1.png",
+            "F02/states/day-stage-2.png",
+            "F02/states/day-stage-3.png"
+          ]
+        },
+        "night": {
+          "base": "F02/night/base-cleared.png",
+          "permanentOuter": "F02/night/permanent-outer.png",
+          "permanentInner": "F02/night/permanent-inner.png",
+          "obstacles": {
+            "F02-E1": "F02/night/F02-E1.png",
+            "F02-E2": "F02/night/F02-E2.png",
+            "F02-E3": "F02/night/F02-E3.png"
+          },
+          "overhang": [],
+          "lighting": [],
+          "statePreviews": [
+            "F02/states/night-stage-0.png",
+            "F02/states/night-stage-1.png",
+            "F02/states/night-stage-2.png",
+            "F02/states/night-stage-3.png"
+          ]
+        }
+      },
+      "registrationAnchors": [
+        [
+          200,
+          150
+        ],
+        [
+          2200,
+          150
+        ],
+        [
+          200,
+          1350
+        ],
+        [
+          2200,
+          1350
+        ]
+      ],
+      "profile": [
+        "连续整幅地面、永久外围与内部地貌",
+        "可移除自然群落为真alpha独立层，工程只移除该包，地面不换块。"
+      ],
+      "visualStatus": "pass-self-review"
+    },
+    {
+      "id": "F03",
+      "name": "林间台地",
+      "grid": [
+        24,
+        18
+      ],
+      "canvasPx": [
+        2800,
+        1650
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "initialRectCells": [
+        2,
+        2,
+        8,
+        6
+      ],
+      "initialRectPx": [
+        400,
+        300,
+        800,
+        450
+      ],
+      "initialCells": 48,
+      "mapping": "F03/mapping.json",
+      "objects": "F03/placements.json",
+      "masks": {
+        "F03-E1": "F03/masks/F03-E1.png",
+        "F03-E2": "F03/masks/F03-E2.png",
+        "F03-E3": "F03/masks/F03-E3.png",
+        "cell-id": "F03/masks/cell-id.png",
+        "cell-local": "F03/masks/cell-local.png",
+        "forest": "F03/masks/forest.png",
+        "initial": "F03/masks/initial.png",
+        "mountain": "F03/masks/mountain.png",
+        "permanent-inner": "F03/masks/permanent-inner.png",
+        "permanent-outer": "F03/masks/permanent-outer.png",
+        "permanent": "F03/masks/permanent.png",
+        "water": "F03/masks/water.png"
+      },
+      "expansions": [
+        {
+          "id": "F03-E1",
+          "zone": "1",
+          "new_buildable_cells": 56,
+          "prerequisites": []
+        },
+        {
+          "id": "F03-E2",
+          "zone": "2",
+          "new_buildable_cells": 82,
+          "prerequisites": [
+            "F03-E1"
+          ]
+        },
+        {
+          "id": "F03-E3",
+          "zone": "3",
+          "new_buildable_cells": 60,
+          "prerequisites": [
+            "F03-E2"
+          ]
+        }
+      ],
+      "themes": {
+        "day": {
+          "base": "F03/day/base-cleared.png",
+          "permanentOuter": "F03/day/permanent-outer.png",
+          "permanentInner": "F03/day/permanent-inner.png",
+          "obstacles": {
+            "F03-E1": "F03/day/F03-E1.png",
+            "F03-E2": "F03/day/F03-E2.png",
+            "F03-E3": "F03/day/F03-E3.png"
+          },
+          "overhang": [],
+          "lighting": [],
+          "statePreviews": [
+            "F03/states/day-stage-0.png",
+            "F03/states/day-stage-1.png",
+            "F03/states/day-stage-2.png",
+            "F03/states/day-stage-3.png"
+          ]
+        },
+        "night": {
+          "base": "F03/night/base-cleared.png",
+          "permanentOuter": "F03/night/permanent-outer.png",
+          "permanentInner": "F03/night/permanent-inner.png",
+          "obstacles": {
+            "F03-E1": "F03/night/F03-E1.png",
+            "F03-E2": "F03/night/F03-E2.png",
+            "F03-E3": "F03/night/F03-E3.png"
+          },
+          "overhang": [],
+          "lighting": [],
+          "statePreviews": [
+            "F03/states/night-stage-0.png",
+            "F03/states/night-stage-1.png",
+            "F03/states/night-stage-2.png",
+            "F03/states/night-stage-3.png"
+          ]
+        }
+      },
+      "registrationAnchors": [
+        [
+          200,
+          150
+        ],
+        [
+          2600,
+          150
+        ],
+        [
+          200,
+          1500
+        ],
+        [
+          2600,
+          1500
+        ]
+      ],
+      "profile": [
+        "连续整幅地面、永久外围与内部地貌",
+        "可移除自然群落为真alpha独立层，工程只移除该包，地面不换块。"
+      ],
+      "visualStatus": "pass-self-review"
+    },
+    {
+      "id": "F04",
+      "name": "峡谷厂区",
+      "grid": [
+        28,
+        16
+      ],
+      "canvasPx": [
+        3200,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "initialRectCells": [
+        2,
+        5,
+        8,
+        6
+      ],
+      "initialRectPx": [
+        400,
+        525,
+        800,
+        450
+      ],
+      "initialCells": 48,
+      "mapping": "F04/mapping.json",
+      "objects": "F04/placements.json",
+      "masks": {
+        "F04-E1": "F04/masks/F04-E1.png",
+        "F04-E2": "F04/masks/F04-E2.png",
+        "F04-E3": "F04/masks/F04-E3.png",
+        "cell-id": "F04/masks/cell-id.png",
+        "cell-local": "F04/masks/cell-local.png",
+        "forest": "F04/masks/forest.png",
+        "initial": "F04/masks/initial.png",
+        "mountain": "F04/masks/mountain.png",
+        "permanent-inner": "F04/masks/permanent-inner.png",
+        "permanent-outer": "F04/masks/permanent-outer.png",
+        "permanent": "F04/masks/permanent.png",
+        "water": "F04/masks/water.png"
+      },
+      "expansions": [
+        {
+          "id": "F04-E1",
+          "zone": "1",
+          "new_buildable_cells": 76,
+          "prerequisites": []
+        },
+        {
+          "id": "F04-E2",
+          "zone": "2",
+          "new_buildable_cells": 37,
+          "prerequisites": [
+            "F04-E1"
+          ]
+        },
+        {
+          "id": "F04-E3",
+          "zone": "3",
+          "new_buildable_cells": 89,
+          "prerequisites": [
+            "F04-E2"
+          ]
+        }
+      ],
+      "themes": {
+        "day": {
+          "base": "F04/day/base-cleared.png",
+          "permanentOuter": "F04/day/permanent-outer.png",
+          "permanentInner": "F04/day/permanent-inner.png",
+          "obstacles": {
+            "F04-E1": "F04/day/F04-E1.png",
+            "F04-E2": "F04/day/F04-E2.png",
+            "F04-E3": "F04/day/F04-E3.png"
+          },
+          "overhang": [],
+          "lighting": [],
+          "statePreviews": [
+            "F04/states/day-stage-0.png",
+            "F04/states/day-stage-1.png",
+            "F04/states/day-stage-2.png",
+            "F04/states/day-stage-3.png"
+          ]
+        },
+        "night": {
+          "base": "F04/night/base-cleared.png",
+          "permanentOuter": "F04/night/permanent-outer.png",
+          "permanentInner": "F04/night/permanent-inner.png",
+          "obstacles": {
+            "F04-E1": "F04/night/F04-E1.png",
+            "F04-E2": "F04/night/F04-E2.png",
+            "F04-E3": "F04/night/F04-E3.png"
+          },
+          "overhang": [],
+          "lighting": [],
+          "statePreviews": [
+            "F04/states/night-stage-0.png",
+            "F04/states/night-stage-1.png",
+            "F04/states/night-stage-2.png",
+            "F04/states/night-stage-3.png"
+          ]
+        }
+      },
+      "registrationAnchors": [
+        [
+          200,
+          150
+        ],
+        [
+          3000,
+          150
+        ],
+        [
+          200,
+          1350
+        ],
+        [
+          3000,
+          1350
+        ]
+      ],
+      "profile": [
+        "连续整幅地面、永久外围与内部地貌",
+        "可移除自然群落为真alpha独立层，工程只移除该包，地面不换块。"
+      ],
+      "visualStatus": "pass-self-review"
+    },
+    {
+      "id": "F05",
+      "name": "海岸工业区",
+      "grid": [
+        28,
+        22
+      ],
+      "canvasPx": [
+        3200,
+        1950
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "initialRectCells": [
+        2,
+        4,
+        10,
+        8
+      ],
+      "initialRectPx": [
+        400,
+        450,
+        1000,
+        600
+      ],
+      "initialCells": 80,
+      "mapping": "F05/mapping.json",
+      "objects": "F05/placements.json",
+      "masks": {
+        "F05-E1": "F05/masks/F05-E1.png",
+        "F05-E2": "F05/masks/F05-E2.png",
+        "F05-E3": "F05/masks/F05-E3.png",
+        "cell-id": "F05/masks/cell-id.png",
+        "cell-local": "F05/masks/cell-local.png",
+        "forest": "F05/masks/forest.png",
+        "initial": "F05/masks/initial.png",
+        "mountain": "F05/masks/mountain.png",
+        "permanent-inner": "F05/masks/permanent-inner.png",
+        "permanent-outer": "F05/masks/permanent-outer.png",
+        "permanent": "F05/masks/permanent.png",
+        "water": "F05/masks/water.png"
+      },
+      "expansions": [
+        {
+          "id": "F05-E1",
+          "zone": "1",
+          "new_buildable_cells": 122,
+          "prerequisites": []
+        },
+        {
+          "id": "F05-E2",
+          "zone": "2",
+          "new_buildable_cells": 111,
+          "prerequisites": [
+            "F05-E1"
+          ]
+        },
+        {
+          "id": "F05-E3",
+          "zone": "3",
+          "new_buildable_cells": 45,
+          "prerequisites": [
+            "F05-E2"
+          ]
+        }
+      ],
+      "themes": {
+        "day": {
+          "base": "F05/day/base-cleared.png",
+          "permanentOuter": "F05/day/permanent-outer.png",
+          "permanentInner": "F05/day/permanent-inner.png",
+          "obstacles": {
+            "F05-E1": "F05/day/F05-E1.png",
+            "F05-E2": "F05/day/F05-E2.png",
+            "F05-E3": "F05/day/F05-E3.png"
+          },
+          "overhang": [],
+          "lighting": [],
+          "statePreviews": [
+            "F05/states/day-stage-0.png",
+            "F05/states/day-stage-1.png",
+            "F05/states/day-stage-2.png",
+            "F05/states/day-stage-3.png"
+          ]
+        },
+        "night": {
+          "base": "F05/night/base-cleared.png",
+          "permanentOuter": "F05/night/permanent-outer.png",
+          "permanentInner": "F05/night/permanent-inner.png",
+          "obstacles": {
+            "F05-E1": "F05/night/F05-E1.png",
+            "F05-E2": "F05/night/F05-E2.png",
+            "F05-E3": "F05/night/F05-E3.png"
+          },
+          "overhang": [],
+          "lighting": [],
+          "statePreviews": [
+            "F05/states/night-stage-0.png",
+            "F05/states/night-stage-1.png",
+            "F05/states/night-stage-2.png",
+            "F05/states/night-stage-3.png"
+          ]
+        }
+      },
+      "registrationAnchors": [
+        [
+          200,
+          150
+        ],
+        [
+          3000,
+          150
+        ],
+        [
+          200,
+          1800
+        ],
+        [
+          3000,
+          1800
+        ]
+      ],
+      "profile": [
+        "连续整幅地面、永久外围与内部地貌",
+        "可移除自然群落为真alpha独立层，工程只移除该包，地面不换块。"
+      ],
+      "visualStatus": "pass-self-review"
+    },
+    {
+      "id": "F06",
+      "name": "综合基地",
+      "grid": [
+        36,
+        26
+      ],
+      "canvasPx": [
+        4000,
+        2250
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "initialRectCells": [
+        3,
+        8,
+        10,
+        10
+      ],
+      "initialRectPx": [
+        500,
+        750,
+        1000,
+        750
+      ],
+      "initialCells": 100,
+      "mapping": "F06/mapping.json",
+      "objects": "F06/placements.json",
+      "masks": {
+        "F06-E1": "F06/masks/F06-E1.png",
+        "F06-E2": "F06/masks/F06-E2.png",
+        "F06-E3": "F06/masks/F06-E3.png",
+        "cell-id": "F06/masks/cell-id.png",
+        "cell-local": "F06/masks/cell-local.png",
+        "forest": "F06/masks/forest.png",
+        "initial": "F06/masks/initial.png",
+        "mountain": "F06/masks/mountain.png",
+        "permanent-inner": "F06/masks/permanent-inner.png",
+        "permanent-outer": "F06/masks/permanent-outer.png",
+        "permanent": "F06/masks/permanent.png",
+        "water": "F06/masks/water.png"
+      },
+      "expansions": [
+        {
+          "id": "F06-E1",
+          "zone": "1",
+          "new_buildable_cells": 150,
+          "prerequisites": []
+        },
+        {
+          "id": "F06-E2",
+          "zone": "2",
+          "new_buildable_cells": 139,
+          "prerequisites": [
+            "F06-E1"
+          ]
+        },
+        {
+          "id": "F06-E3",
+          "zone": "3",
+          "new_buildable_cells": 304,
+          "prerequisites": [
+            "F06-E2"
+          ]
+        }
+      ],
+      "themes": {
+        "day": {
+          "base": "F06/day/base-cleared.png",
+          "permanentOuter": "F06/day/permanent-outer.png",
+          "permanentInner": "F06/day/permanent-inner.png",
+          "obstacles": {
+            "F06-E1": "F06/day/F06-E1.png",
+            "F06-E2": "F06/day/F06-E2.png",
+            "F06-E3": "F06/day/F06-E3.png"
+          },
+          "overhang": [],
+          "lighting": [],
+          "statePreviews": [
+            "F06/states/day-stage-0.png",
+            "F06/states/day-stage-1.png",
+            "F06/states/day-stage-2.png",
+            "F06/states/day-stage-3.png"
+          ]
+        },
+        "night": {
+          "base": "F06/night/base-cleared.png",
+          "permanentOuter": "F06/night/permanent-outer.png",
+          "permanentInner": "F06/night/permanent-inner.png",
+          "obstacles": {
+            "F06-E1": "F06/night/F06-E1.png",
+            "F06-E2": "F06/night/F06-E2.png",
+            "F06-E3": "F06/night/F06-E3.png"
+          },
+          "overhang": [],
+          "lighting": [],
+          "statePreviews": [
+            "F06/states/night-stage-0.png",
+            "F06/states/night-stage-1.png",
+            "F06/states/night-stage-2.png",
+            "F06/states/night-stage-3.png"
+          ]
+        }
+      },
+      "registrationAnchors": [
+        [
+          200,
+          150
+        ],
+        [
+          3800,
+          150
+        ],
+        [
+          200,
+          2100
+        ],
+        [
+          3800,
+          2100
+        ]
+      ],
+      "profile": [
+        "连续整幅地面、永久外围与内部地貌",
+        "可移除自然群落为真alpha独立层，工程只移除该包，地面不换块。"
+      ],
+      "visualStatus": "pass-self-review"
+    }
+  ],
+  "assets": [
+    {
+      "id": "F01-day-base-cleared",
+      "field": "F01",
+      "theme": "day",
+      "role": "clearable-ground",
+      "owner": null,
+      "file": "F01/day/base-cleared.png",
+      "composition": "F01/placements.json",
+      "canvasPx": [
+        2000,
+        1200
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "5f0562422ebd8c949d89286c4c5d05dc30730b3e46ae1d29ab2e3cd1bae5063d",
+      "bytes": 1860225,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F01-night-base-cleared",
+      "field": "F01",
+      "theme": "night",
+      "role": "clearable-ground",
+      "owner": null,
+      "file": "F01/night/base-cleared.png",
+      "composition": "F01/placements.json",
+      "canvasPx": [
+        2000,
+        1200
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "dc81b3104fdfd96ae02644cf4193904372c8ecb93547b23b58ef4b7a3b5ac396",
+      "bytes": 1393638,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F01-day-permanent-outer",
+      "field": "F01",
+      "theme": "day",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F01/day/permanent-outer.png",
+      "composition": "F01/placements.json",
+      "canvasPx": [
+        2000,
+        1200
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "fd4a3f66e8c0afa775751bd4088c9fc2fb00c72f62904dad29f8330a2996af4a",
+      "bytes": 2187013,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F01-night-permanent-outer",
+      "field": "F01",
+      "theme": "night",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F01/night/permanent-outer.png",
+      "composition": "F01/placements.json",
+      "canvasPx": [
+        2000,
+        1200
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "3d00cfea7a76441fddf5af65a23175246df7d53d70700ae5d0e3f642ce4b9f9e",
+      "bytes": 1691259,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F01-day-permanent-inner",
+      "field": "F01",
+      "theme": "day",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F01/day/permanent-inner.png",
+      "composition": "F01/placements.json",
+      "canvasPx": [
+        2000,
+        1200
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "30e798768e654186f899cd1848b2f65ad2d71fda886ed75d466bf1276784df28",
+      "bytes": 1040757,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F01-night-permanent-inner",
+      "field": "F01",
+      "theme": "night",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F01/night/permanent-inner.png",
+      "composition": "F01/placements.json",
+      "canvasPx": [
+        2000,
+        1200
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "77d025015c26498834b4eed148ec11d9986592aefee9f3d105850bd908b057ba",
+      "bytes": 800159,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F01-day-F01-E1",
+      "field": "F01",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F01-E1",
+      "file": "F01/day/F01-E1.png",
+      "composition": "F01/placements.json",
+      "canvasPx": [
+        2000,
+        1200
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "1ee2a426d40b28d08467036df0353eaeae17f40806d4fdaf0d4576581699a9e4",
+      "bytes": 118503,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F01-night-F01-E1",
+      "field": "F01",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F01-E1",
+      "file": "F01/night/F01-E1.png",
+      "composition": "F01/placements.json",
+      "canvasPx": [
+        2000,
+        1200
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "3fda36a93d37b21049b89a4a7c6b077bcb520724c98ac5b202ad7e6702204ce5",
+      "bytes": 111262,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F01-day-F01-E2",
+      "field": "F01",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F01-E2",
+      "file": "F01/day/F01-E2.png",
+      "composition": "F01/placements.json",
+      "canvasPx": [
+        2000,
+        1200
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "232e2e69d478e72374ee40ae20eb083a9a12f0cdd26dbae2692e1df9414be76e",
+      "bytes": 269955,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F01-night-F01-E2",
+      "field": "F01",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F01-E2",
+      "file": "F01/night/F01-E2.png",
+      "composition": "F01/placements.json",
+      "canvasPx": [
+        2000,
+        1200
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "af92792a32e0a6d828a43f9e2c9827dab1ed1b2130e5b83409b0b884507b7c79",
+      "bytes": 236268,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F01-mask-F01-E1",
+      "field": "F01",
+      "role": "mask",
+      "file": "F01/masks/F01-E1.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "mode": "L",
+      "sha256": "f6af246751722b523bd7a10170da124966f926ba4dccb185c49ca4468b175178",
+      "bytes": 3998,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F01-mask-F01-E2",
+      "field": "F01",
+      "role": "mask",
+      "file": "F01/masks/F01-E2.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "mode": "L",
+      "sha256": "b07710e2a7c8191ee73622951ea9e96b5dc660edc4bfd03d90c6a5cf3f426a36",
+      "bytes": 3686,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F01-mask-cell-id",
+      "field": "F01",
+      "role": "cell-id-atlas",
+      "file": "F01/masks/cell-id.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "mode": "RGB",
+      "sha256": "0bbcbace1b02b3f59652604339ff5ae45c052f394af34e82ae29e123e91ce319",
+      "bytes": 9557,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F01-mask-cell-local",
+      "field": "F01",
+      "role": "mask",
+      "file": "F01/masks/cell-local.png",
+      "pixelSize": [
+        100,
+        75
+      ],
+      "mode": "L",
+      "sha256": "fcdc7340e4d56a042cf3b3550f0196675fa15b3c68e7d6ff0c9c5970611917a8",
+      "bytes": 140,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F01-mask-forest",
+      "field": "F01",
+      "role": "mask",
+      "file": "F01/masks/forest.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "mode": "L",
+      "sha256": "bf5d1d6f299486dac4d45edf99d0166f788f005f9c93e135928b24f0ec1e8f5d",
+      "bytes": 2406,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F01-mask-initial",
+      "field": "F01",
+      "role": "mask",
+      "file": "F01/masks/initial.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "mode": "L",
+      "sha256": "1ee7800802c0c7d7252a7f62640d508f689896ec627c68bf8d08b99ecdb32bb8",
+      "bytes": 3663,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F01-mask-mountain",
+      "field": "F01",
+      "role": "mask",
+      "file": "F01/masks/mountain.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "mode": "L",
+      "sha256": "51bea453cafdd7b73d38d25d0176b552a1d18152d3a4cb4ac87d725e1ca931f1",
+      "bytes": 4318,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F01-mask-permanent-inner",
+      "field": "F01",
+      "role": "mask",
+      "file": "F01/masks/permanent-inner.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "mode": "L",
+      "sha256": "51bea453cafdd7b73d38d25d0176b552a1d18152d3a4cb4ac87d725e1ca931f1",
+      "bytes": 4318,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F01-mask-permanent-outer",
+      "field": "F01",
+      "role": "mask",
+      "file": "F01/masks/permanent-outer.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "mode": "L",
+      "sha256": "5f89ca4f8268491a7aa34caf7eab4f9143136e38b436df926987b3c4eda07d9f",
+      "bytes": 4900,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F01-mask-permanent",
+      "field": "F01",
+      "role": "mask",
+      "file": "F01/masks/permanent.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "mode": "L",
+      "sha256": "0ac05e23074a2c6516c021da579ab5e0066b2f99e98105ed72fe025a00bc2d45",
+      "bytes": 4923,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F01-mask-water",
+      "field": "F01",
+      "role": "mask",
+      "file": "F01/masks/water.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "mode": "L",
+      "sha256": "bf5d1d6f299486dac4d45edf99d0166f788f005f9c93e135928b24f0ec1e8f5d",
+      "bytes": 2406,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F01-preview-day-stage-0",
+      "field": "F01",
+      "role": "preview-only",
+      "file": "F01/states/day-stage-0.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "sha256": "ece46d6bcf22f5cae73bd6aae7ee696345f4ce679cf56c9d3b93b01cfeab47b8",
+      "bytes": 4952013,
+      "collisionSource": false
+    },
+    {
+      "id": "F01-preview-day-stage-1",
+      "field": "F01",
+      "role": "preview-only",
+      "file": "F01/states/day-stage-1.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "sha256": "a3850cea492a36433074009f3a2dc6e65d683de32835c5e3f5cfb30c206c5e0f",
+      "bytes": 4934874,
+      "collisionSource": false
+    },
+    {
+      "id": "F01-preview-day-stage-2",
+      "field": "F01",
+      "role": "preview-only",
+      "file": "F01/states/day-stage-2.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "sha256": "39a9be0c494aa34014e019400c4d4d52ae393d4471ab009981be6077c444c5d8",
+      "bytes": 4874413,
+      "collisionSource": false
+    },
+    {
+      "id": "F01-preview-night-stage-0",
+      "field": "F01",
+      "role": "preview-only",
+      "file": "F01/states/night-stage-0.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "sha256": "d4fbb139c0eeb4dffaef5642fd94f185a96665badea084182daa37f518408a62",
+      "bytes": 3752024,
+      "collisionSource": false
+    },
+    {
+      "id": "F01-preview-night-stage-1",
+      "field": "F01",
+      "role": "preview-only",
+      "file": "F01/states/night-stage-1.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "sha256": "2fc445c4153528a65263f3f14241cae2f7a8016dbf4712eba714c7af1561d026",
+      "bytes": 3734746,
+      "collisionSource": false
+    },
+    {
+      "id": "F01-preview-night-stage-2",
+      "field": "F01",
+      "role": "preview-only",
+      "file": "F01/states/night-stage-2.png",
+      "pixelSize": [
+        2000,
+        1200
+      ],
+      "sha256": "0712de10e1c9fc3cf622b455265b8d3efa21bf448dff642f77ac134da991b09a",
+      "bytes": 3676076,
+      "collisionSource": false
+    },
+    {
+      "id": "F02-day-base-cleared",
+      "field": "F02",
+      "theme": "day",
+      "role": "clearable-ground",
+      "owner": null,
+      "file": "F02/day/base-cleared.png",
+      "composition": "F02/placements.json",
+      "canvasPx": [
+        2400,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "f9e2d9e55688a2626a15024308e9c41c55ef8f9f680da13ac25b544db5cd5107",
+      "bytes": 2670441,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F02-night-base-cleared",
+      "field": "F02",
+      "theme": "night",
+      "role": "clearable-ground",
+      "owner": null,
+      "file": "F02/night/base-cleared.png",
+      "composition": "F02/placements.json",
+      "canvasPx": [
+        2400,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "2ea69b9f0fc36ecb675959b6e003906a61da35218b6a99981b52b3c307281611",
+      "bytes": 1963832,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F02-day-permanent-outer",
+      "field": "F02",
+      "theme": "day",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F02/day/permanent-outer.png",
+      "composition": "F02/placements.json",
+      "canvasPx": [
+        2400,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "c01d7ebb9fbaf5411f3996a1567779e97b6899afc292ba12315a1f6712d4ee65",
+      "bytes": 2600121,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F02-night-permanent-outer",
+      "field": "F02",
+      "theme": "night",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F02/night/permanent-outer.png",
+      "composition": "F02/placements.json",
+      "canvasPx": [
+        2400,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "6ff171b9da40de12415e1e33e22206f8dfda90bde86aa0405a86feaf987f278b",
+      "bytes": 2007464,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F02-day-permanent-inner",
+      "field": "F02",
+      "theme": "day",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F02/day/permanent-inner.png",
+      "composition": "F02/placements.json",
+      "canvasPx": [
+        2400,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "c0df21d594cdd9ff37ff53d7e5113a75dce810082909770153c5b35b11a81072",
+      "bytes": 1834028,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F02-night-permanent-inner",
+      "field": "F02",
+      "theme": "night",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F02/night/permanent-inner.png",
+      "composition": "F02/placements.json",
+      "canvasPx": [
+        2400,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "2c5c4b2e9773c018d5a0101e5edeacae655fd3b9985b6d39d250982175b9f199",
+      "bytes": 1415218,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F02-day-F02-E1",
+      "field": "F02",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F02-E1",
+      "file": "F02/day/F02-E1.png",
+      "composition": "F02/placements.json",
+      "canvasPx": [
+        2400,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "d37e46f42aeaf42b82041c1205d3cbd520359f3a13d06f66bacea301271ca8e7",
+      "bytes": 218816,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F02-night-F02-E1",
+      "field": "F02",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F02-E1",
+      "file": "F02/night/F02-E1.png",
+      "composition": "F02/placements.json",
+      "canvasPx": [
+        2400,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "ac0a26cb3a540b0a9291eaf9e62039ae35cccd563d96870c5af71a3fc1967058",
+      "bytes": 200374,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F02-day-F02-E2",
+      "field": "F02",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F02-E2",
+      "file": "F02/day/F02-E2.png",
+      "composition": "F02/placements.json",
+      "canvasPx": [
+        2400,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "f71d3e950ec480b1eeb05b98c4c56d8833f3b88b5db7b5d1865cd813064ca1ed",
+      "bytes": 352455,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F02-night-F02-E2",
+      "field": "F02",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F02-E2",
+      "file": "F02/night/F02-E2.png",
+      "composition": "F02/placements.json",
+      "canvasPx": [
+        2400,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "4b8cd9310be1dabb41f22b9072b66efa4f1ad9faf47fdb24c96842490d7b1a08",
+      "bytes": 313942,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F02-day-F02-E3",
+      "field": "F02",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F02-E3",
+      "file": "F02/day/F02-E3.png",
+      "composition": "F02/placements.json",
+      "canvasPx": [
+        2400,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "2bd3622d75ece58f00bee9bf4921905805be7d3eb04cf2024032b5a719c67c6b",
+      "bytes": 95802,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F02-night-F02-E3",
+      "field": "F02",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F02-E3",
+      "file": "F02/night/F02-E3.png",
+      "composition": "F02/placements.json",
+      "canvasPx": [
+        2400,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "c30361a05d28fd5368298d31ecb0f7c3695a4ccd15834462a71e3d185df7a705",
+      "bytes": 94276,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F02-mask-F02-E1",
+      "field": "F02",
+      "role": "mask",
+      "file": "F02/masks/F02-E1.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "b5681fdeb36b23d14020f6653db11467eceebd62294e7a1c3d7766270951891c",
+      "bytes": 5950,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F02-mask-F02-E2",
+      "field": "F02",
+      "role": "mask",
+      "file": "F02/masks/F02-E2.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "8b80237d2db1a61b827260783251e389785ffd5302f351f051f405b83f43f483",
+      "bytes": 5952,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F02-mask-F02-E3",
+      "field": "F02",
+      "role": "mask",
+      "file": "F02/masks/F02-E3.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "89710d73142f6b6aefea237c1cfcd64e85d8e96deb7083dc9182e9be4ec904f7",
+      "bytes": 5588,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F02-mask-cell-id",
+      "field": "F02",
+      "role": "cell-id-atlas",
+      "file": "F02/masks/cell-id.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "mode": "RGB",
+      "sha256": "4244223ca82cca8c552dc6e278f1a9fa1595eee18a0a077452d6e3441772df44",
+      "bytes": 14015,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F02-mask-cell-local",
+      "field": "F02",
+      "role": "mask",
+      "file": "F02/masks/cell-local.png",
+      "pixelSize": [
+        100,
+        75
+      ],
+      "mode": "L",
+      "sha256": "fcdc7340e4d56a042cf3b3550f0196675fa15b3c68e7d6ff0c9c5970611917a8",
+      "bytes": 140,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F02-mask-forest",
+      "field": "F02",
+      "role": "mask",
+      "file": "F02/masks/forest.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "0a097847132bc2790fb2149659913dff1fbba59f10d1c0c20ea5c1fc705eef41",
+      "bytes": 3570,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F02-mask-initial",
+      "field": "F02",
+      "role": "mask",
+      "file": "F02/masks/initial.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "e4f0ad717a6b7ecafb913c8fb9154c5141ba1a7833b538e7fb4411fd97c1643d",
+      "bytes": 4895,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F02-mask-mountain",
+      "field": "F02",
+      "role": "mask",
+      "file": "F02/masks/mountain.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "ba1fd5db1bc06efc314c954b35188602b0ad8d0035a70fa74b8a5bb115421cb8",
+      "bytes": 6238,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F02-mask-permanent-inner",
+      "field": "F02",
+      "role": "mask",
+      "file": "F02/masks/permanent-inner.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "91404c6524740291d286d1ab3d0a89a4f1d3509229b74ecb00e0e6ce390f068c",
+      "bytes": 6305,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F02-mask-permanent-outer",
+      "field": "F02",
+      "role": "mask",
+      "file": "F02/masks/permanent-outer.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "6a500703607afada35866a476e57cc9a55e0c47ed9b52fd1eb8857a786a2242c",
+      "bytes": 6850,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F02-mask-permanent",
+      "field": "F02",
+      "role": "mask",
+      "file": "F02/masks/permanent.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "533713275eb218443bf397c4b464f58a7787a3ae9e84a8be46419dcd31320cd7",
+      "bytes": 6935,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F02-mask-water",
+      "field": "F02",
+      "role": "mask",
+      "file": "F02/masks/water.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "b33dbda34bdb352a8608a6a7f7d55219b5bf3f336d87d75d59ccca58e9c98636",
+      "bytes": 5913,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F02-preview-day-stage-0",
+      "field": "F02",
+      "role": "preview-only",
+      "file": "F02/states/day-stage-0.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "sha256": "462a46b4f6ce0574f12513a4fa0675669b443cf2e92ff3059fdd14096e6eff0a",
+      "bytes": 6953249,
+      "collisionSource": false
+    },
+    {
+      "id": "F02-preview-day-stage-1",
+      "field": "F02",
+      "role": "preview-only",
+      "file": "F02/states/day-stage-1.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "sha256": "0ed63d1ba0332a514dac9f9b405a18562bbb5a2049b6b42c7edcf1b98fdb5d1b",
+      "bytes": 6904899,
+      "collisionSource": false
+    },
+    {
+      "id": "F02-preview-day-stage-2",
+      "field": "F02",
+      "role": "preview-only",
+      "file": "F02/states/day-stage-2.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "sha256": "4c2eaec09cb3d2042cb383dbf0fd9a008df7c4cdeec2e4999ddbaf10b8068c55",
+      "bytes": 6807571,
+      "collisionSource": false
+    },
+    {
+      "id": "F02-preview-day-stage-3",
+      "field": "F02",
+      "role": "preview-only",
+      "file": "F02/states/day-stage-3.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "sha256": "0418d24485036905b84f876dd50cb037ba397c95a4e5e9f924390db7485486c1",
+      "bytes": 6797664,
+      "collisionSource": false
+    },
+    {
+      "id": "F02-preview-night-stage-0",
+      "field": "F02",
+      "role": "preview-only",
+      "file": "F02/states/night-stage-0.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "sha256": "55969cbd7876aaeff0cbb57d7065483c5462e53c7aa5b75b99846a79ced21d23",
+      "bytes": 5225379,
+      "collisionSource": false
+    },
+    {
+      "id": "F02-preview-night-stage-1",
+      "field": "F02",
+      "role": "preview-only",
+      "file": "F02/states/night-stage-1.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "sha256": "57fa767ff5e329e1e48d7a5b0a06a3463f8e1da6e9f3b41e12ec02efdf235c06",
+      "bytes": 5179244,
+      "collisionSource": false
+    },
+    {
+      "id": "F02-preview-night-stage-2",
+      "field": "F02",
+      "role": "preview-only",
+      "file": "F02/states/night-stage-2.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "sha256": "1b57792b62b5fb7b80f9a309196065067760b10d9460aee07c7528047459f6c4",
+      "bytes": 5089481,
+      "collisionSource": false
+    },
+    {
+      "id": "F02-preview-night-stage-3",
+      "field": "F02",
+      "role": "preview-only",
+      "file": "F02/states/night-stage-3.png",
+      "pixelSize": [
+        2400,
+        1500
+      ],
+      "sha256": "1607de8198d0b6f59e17e131be554bb1444e9e218add2c822b3af51ee95f81cf",
+      "bytes": 5079694,
+      "collisionSource": false
+    },
+    {
+      "id": "F03-day-base-cleared",
+      "field": "F03",
+      "theme": "day",
+      "role": "clearable-ground",
+      "owner": null,
+      "file": "F03/day/base-cleared.png",
+      "composition": "F03/placements.json",
+      "canvasPx": [
+        2800,
+        1650
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "954dbd094dd974a2460a83d729d1fa2f1c31912b285ca8fca737fd6d358c992f",
+      "bytes": 2959479,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F03-night-base-cleared",
+      "field": "F03",
+      "theme": "night",
+      "role": "clearable-ground",
+      "owner": null,
+      "file": "F03/night/base-cleared.png",
+      "composition": "F03/placements.json",
+      "canvasPx": [
+        2800,
+        1650
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "84f0e49945270119e3263e05aa0946e6705042d363d0616b8224b84511ad3eb7",
+      "bytes": 2168862,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F03-day-permanent-outer",
+      "field": "F03",
+      "theme": "day",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F03/day/permanent-outer.png",
+      "composition": "F03/placements.json",
+      "canvasPx": [
+        2800,
+        1650
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "b582b1b8a3351da0187b82617e7f8bab9737599545ce2e92035f26be90d1f652",
+      "bytes": 2746171,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F03-night-permanent-outer",
+      "field": "F03",
+      "theme": "night",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F03/night/permanent-outer.png",
+      "composition": "F03/placements.json",
+      "canvasPx": [
+        2800,
+        1650
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "86a7a747bea6e32127bcc2d1793daba9909a04ce5d8315b3a48f59715803cceb",
+      "bytes": 2111516,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F03-day-permanent-inner",
+      "field": "F03",
+      "theme": "day",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F03/day/permanent-inner.png",
+      "composition": "F03/placements.json",
+      "canvasPx": [
+        2800,
+        1650
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "a730eb4a5ddb17bb96f73ed58c75f9249447de92348b8cf67bc87ef612c8c05d",
+      "bytes": 2816122,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F03-night-permanent-inner",
+      "field": "F03",
+      "theme": "night",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F03/night/permanent-inner.png",
+      "composition": "F03/placements.json",
+      "canvasPx": [
+        2800,
+        1650
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "db3892e49b76c44460ec3ef50c8c831e138d0dead33c851927fb23269c375944",
+      "bytes": 2137899,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F03-day-F03-E1",
+      "field": "F03",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F03-E1",
+      "file": "F03/day/F03-E1.png",
+      "composition": "F03/placements.json",
+      "canvasPx": [
+        2800,
+        1650
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "16c640d0e8d58879f93bcd98f422cc9aeec6e642449087486bad83d7689f3406",
+      "bytes": 131110,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F03-night-F03-E1",
+      "field": "F03",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F03-E1",
+      "file": "F03/night/F03-E1.png",
+      "composition": "F03/placements.json",
+      "canvasPx": [
+        2800,
+        1650
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "a06497fafdad0c13411232fde8d3f01e92ace1cc8ef7bae90f40b72372348c7d",
+      "bytes": 127100,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F03-day-F03-E2",
+      "field": "F03",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F03-E2",
+      "file": "F03/day/F03-E2.png",
+      "composition": "F03/placements.json",
+      "canvasPx": [
+        2800,
+        1650
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "a09d9b67f8dd2dc8e0c105898c44e1060883b4c51a89e097c987d4032ccfdaea",
+      "bytes": 147044,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F03-night-F03-E2",
+      "field": "F03",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F03-E2",
+      "file": "F03/night/F03-E2.png",
+      "composition": "F03/placements.json",
+      "canvasPx": [
+        2800,
+        1650
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "e8be497dd07c0832140592d54d7a0f059ccc9a74c4d03e93d90183f19e4ceb2b",
+      "bytes": 141149,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F03-day-F03-E3",
+      "field": "F03",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F03-E3",
+      "file": "F03/day/F03-E3.png",
+      "composition": "F03/placements.json",
+      "canvasPx": [
+        2800,
+        1650
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "a71eb267940f234991febbb5abea2bb396f53b00ed79ae0ecfd770f7360e1c7f",
+      "bytes": 185045,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F03-night-F03-E3",
+      "field": "F03",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F03-E3",
+      "file": "F03/night/F03-E3.png",
+      "composition": "F03/placements.json",
+      "canvasPx": [
+        2800,
+        1650
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "43e9f4ea8f982db58d7c26ab734d289e48c2a9fe0090b46f74796b6fd1587c83",
+      "bytes": 173022,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F03-mask-F03-E1",
+      "field": "F03",
+      "role": "mask",
+      "file": "F03/masks/F03-E1.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "mode": "L",
+      "sha256": "25bfa3266c2d00b8deba2424d27e3ebb6393767c9acf312f7150398539db81ec",
+      "bytes": 6415,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F03-mask-F03-E2",
+      "field": "F03",
+      "role": "mask",
+      "file": "F03/masks/F03-E2.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "mode": "L",
+      "sha256": "7a54a2f450a227be2647d63c3dbf1cb677cffc6d11a8c34864bf80e58f5887cb",
+      "bytes": 6937,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F03-mask-F03-E3",
+      "field": "F03",
+      "role": "mask",
+      "file": "F03/masks/F03-E3.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "mode": "L",
+      "sha256": "75e1744a887a3bd06af0a89178c08f37444e65b2221015b5ff2973abe26acf00",
+      "bytes": 6903,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F03-mask-cell-id",
+      "field": "F03",
+      "role": "cell-id-atlas",
+      "file": "F03/masks/cell-id.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "mode": "RGB",
+      "sha256": "0a5f89414b6a05f8e0b58bdc20c86e23076a38eb82e5da8913c8f4b298da66e0",
+      "bytes": 17814,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F03-mask-cell-local",
+      "field": "F03",
+      "role": "mask",
+      "file": "F03/masks/cell-local.png",
+      "pixelSize": [
+        100,
+        75
+      ],
+      "mode": "L",
+      "sha256": "fcdc7340e4d56a042cf3b3550f0196675fa15b3c68e7d6ff0c9c5970611917a8",
+      "bytes": 140,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F03-mask-forest",
+      "field": "F03",
+      "role": "mask",
+      "file": "F03/masks/forest.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "mode": "L",
+      "sha256": "369d0e8cfe63bbdfceba7fbddaf7c0afa457453f477ecc7755e3662850e3d18e",
+      "bytes": 7251,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F03-mask-initial",
+      "field": "F03",
+      "role": "mask",
+      "file": "F03/masks/initial.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "mode": "L",
+      "sha256": "9c06f0d68cf58846f6c79cda36d601e0d7a19e04cbf743ad50b05cf4aaa1e0bb",
+      "bytes": 5551,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F03-mask-mountain",
+      "field": "F03",
+      "role": "mask",
+      "file": "F03/masks/mountain.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "mode": "L",
+      "sha256": "4edcebe784b02bbadd672553316b64f8c2eff71700d80115f18719d42fee4404",
+      "bytes": 7512,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F03-mask-permanent-inner",
+      "field": "F03",
+      "role": "mask",
+      "file": "F03/masks/permanent-inner.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "mode": "L",
+      "sha256": "7b7ba37addfe10d497a21fde3043f2faf09b109c3d40ee74a4403280f3d14b96",
+      "bytes": 7582,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F03-mask-permanent-outer",
+      "field": "F03",
+      "role": "mask",
+      "file": "F03/masks/permanent-outer.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "mode": "L",
+      "sha256": "33e846395a1b23234e3f6e3a39d1ed01985455a3e9e95ab0443381e10d49e814",
+      "bytes": 8141,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F03-mask-permanent",
+      "field": "F03",
+      "role": "mask",
+      "file": "F03/masks/permanent.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "mode": "L",
+      "sha256": "3d811faac49209286e7096ba00dcc9ef3bade267cf01ee04f749fb7956e182c0",
+      "bytes": 8216,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F03-mask-water",
+      "field": "F03",
+      "role": "mask",
+      "file": "F03/masks/water.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "mode": "L",
+      "sha256": "f38010c2dbca7ea629defa033304e513651656e775183f67b45c2bd31112be9d",
+      "bytes": 4558,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F03-preview-day-stage-0",
+      "field": "F03",
+      "role": "preview-only",
+      "file": "F03/states/day-stage-0.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "sha256": "f2f9154c81531ce9803013cfb61e788be913cf5447bd5fd026a94a96dd2c148c",
+      "bytes": 8229174,
+      "collisionSource": false
+    },
+    {
+      "id": "F03-preview-day-stage-1",
+      "field": "F03",
+      "role": "preview-only",
+      "file": "F03/states/day-stage-1.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "sha256": "eae884d9f880a7965aae1150f1c505cb2b4324dca69d7eccdd1058baf37b12bc",
+      "bytes": 8214350,
+      "collisionSource": false
+    },
+    {
+      "id": "F03-preview-day-stage-2",
+      "field": "F03",
+      "role": "preview-only",
+      "file": "F03/states/day-stage-2.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "sha256": "f3c59988955adaff59b07a46689989f67497a6f8a5bbb3ddec339f920508f5bd",
+      "bytes": 8191946,
+      "collisionSource": false
+    },
+    {
+      "id": "F03-preview-day-stage-3",
+      "field": "F03",
+      "role": "preview-only",
+      "file": "F03/states/day-stage-3.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "sha256": "9c99712fd4aed457afa43d0f29d0a673a857b6b7fbc627213b7c2750aaff455a",
+      "bytes": 8158138,
+      "collisionSource": false
+    },
+    {
+      "id": "F03-preview-night-stage-0",
+      "field": "F03",
+      "role": "preview-only",
+      "file": "F03/states/night-stage-0.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "sha256": "b3a7b10385c663b159c67d13c04ed9d90b90946f78b81b4ce32402dacac4042d",
+      "bytes": 6117657,
+      "collisionSource": false
+    },
+    {
+      "id": "F03-preview-night-stage-1",
+      "field": "F03",
+      "role": "preview-only",
+      "file": "F03/states/night-stage-1.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "sha256": "7cf2063c0aa57e517e3febdfcdb5f5c694546ef4b7019b74cc4275e37b2aa8f1",
+      "bytes": 6103990,
+      "collisionSource": false
+    },
+    {
+      "id": "F03-preview-night-stage-2",
+      "field": "F03",
+      "role": "preview-only",
+      "file": "F03/states/night-stage-2.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "sha256": "0bbf8faf3de564f5b18e15da683b041cca66e9e906d2165660a4d10d036417ad",
+      "bytes": 6083452,
+      "collisionSource": false
+    },
+    {
+      "id": "F03-preview-night-stage-3",
+      "field": "F03",
+      "role": "preview-only",
+      "file": "F03/states/night-stage-3.png",
+      "pixelSize": [
+        2800,
+        1650
+      ],
+      "sha256": "f44bd26bbb8046b2a1b710a4d0744f2e31c3f73cfaaf33656bc821beff097d5c",
+      "bytes": 6051426,
+      "collisionSource": false
+    },
+    {
+      "id": "F04-day-base-cleared",
+      "field": "F04",
+      "theme": "day",
+      "role": "clearable-ground",
+      "owner": null,
+      "file": "F04/day/base-cleared.png",
+      "composition": "F04/placements.json",
+      "canvasPx": [
+        3200,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "026e5110f51bffb9b7cd94e86972e3623f2ed1d207882ff5539ea492eef379d5",
+      "bytes": 3123064,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F04-night-base-cleared",
+      "field": "F04",
+      "theme": "night",
+      "role": "clearable-ground",
+      "owner": null,
+      "file": "F04/night/base-cleared.png",
+      "composition": "F04/placements.json",
+      "canvasPx": [
+        3200,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "9c24b30823637df1a35215cb5d8ff6dddc9e3264f554cb97933d3eeb40731bcb",
+      "bytes": 2358989,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F04-day-permanent-outer",
+      "field": "F04",
+      "theme": "day",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F04/day/permanent-outer.png",
+      "composition": "F04/placements.json",
+      "canvasPx": [
+        3200,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "522492520e776943229aa8e6fbe52dfc952e7f12ee9689ef27112b9f6cfb6b8b",
+      "bytes": 3396201,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F04-night-permanent-outer",
+      "field": "F04",
+      "theme": "night",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F04/night/permanent-outer.png",
+      "composition": "F04/placements.json",
+      "canvasPx": [
+        3200,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "13bb17d2ad257344b70560a7f94b5268c8e38ee8e02499fb80ef172648a0b85f",
+      "bytes": 2648955,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F04-day-permanent-inner",
+      "field": "F04",
+      "theme": "day",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F04/day/permanent-inner.png",
+      "composition": "F04/placements.json",
+      "canvasPx": [
+        3200,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "61d6a2348be6de6b8265b5d892d00f9d43d4321477b9a06c998e21391193853c",
+      "bytes": 3548411,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F04-night-permanent-inner",
+      "field": "F04",
+      "theme": "night",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F04/night/permanent-inner.png",
+      "composition": "F04/placements.json",
+      "canvasPx": [
+        3200,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "dd2fa57c4986afac2c6c84b0ab62402c4e86174350b8f413eb4352dc51d1d3db",
+      "bytes": 2767750,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F04-day-F04-E1",
+      "field": "F04",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F04-E1",
+      "file": "F04/day/F04-E1.png",
+      "composition": "F04/placements.json",
+      "canvasPx": [
+        3200,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "cfb89cfe1c2aceae544401f6de5334b0b9c3f36492ce80442d97c2fa61f9f036",
+      "bytes": 141398,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F04-night-F04-E1",
+      "field": "F04",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F04-E1",
+      "file": "F04/night/F04-E1.png",
+      "composition": "F04/placements.json",
+      "canvasPx": [
+        3200,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "8883b91cf2ff2aaf360307284f0d446fef3261e1890df4af5933bcaa37ee1700",
+      "bytes": 137366,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F04-day-F04-E2",
+      "field": "F04",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F04-E2",
+      "file": "F04/day/F04-E2.png",
+      "composition": "F04/placements.json",
+      "canvasPx": [
+        3200,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "880400e439b1569c16cb325be258fad84ab59f29d827c9cd2cac49149cd74c59",
+      "bytes": 282183,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F04-night-F04-E2",
+      "field": "F04",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F04-E2",
+      "file": "F04/night/F04-E2.png",
+      "composition": "F04/placements.json",
+      "canvasPx": [
+        3200,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "9f50db0cb87a82b32d8eecd10cdc845849bfd3f31f06b0b860f521b595f66f16",
+      "bytes": 260384,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F04-day-F04-E3",
+      "field": "F04",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F04-E3",
+      "file": "F04/day/F04-E3.png",
+      "composition": "F04/placements.json",
+      "canvasPx": [
+        3200,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "1c34d362b024f4b1d2a511762e1668af717b61e6362b2942e0d6e8f376fca712",
+      "bytes": 776806,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F04-night-F04-E3",
+      "field": "F04",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F04-E3",
+      "file": "F04/night/F04-E3.png",
+      "composition": "F04/placements.json",
+      "canvasPx": [
+        3200,
+        1500
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "d21b4f8e588ccbf15f54b619cb99d25b6edeef076d86ffc41bd5dbbecfe3ab5d",
+      "bytes": 680918,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F04-mask-F04-E1",
+      "field": "F04",
+      "role": "mask",
+      "file": "F04/masks/F04-E1.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "9459f8ef7d344bc5cbdcb9c53f789bfdb17a58579269d38ae090e804c2957f7c",
+      "bytes": 6571,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F04-mask-F04-E2",
+      "field": "F04",
+      "role": "mask",
+      "file": "F04/masks/F04-E2.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "0897aef5ea47bd5f767c4f29b2cc59e355e83d65b29afa74d0cabdd3fa209da2",
+      "bytes": 6065,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F04-mask-F04-E3",
+      "field": "F04",
+      "role": "mask",
+      "file": "F04/masks/F04-E3.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "f2b4c2dfc9c080f749be9977d662102b081473464a1d8764f114fa18a320678a",
+      "bytes": 6705,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F04-mask-cell-id",
+      "field": "F04",
+      "role": "cell-id-atlas",
+      "file": "F04/masks/cell-id.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "mode": "RGB",
+      "sha256": "dfd731b61343af1c6b7374fe7c9578966284c6c5c15738a725bdd210620fe3ba",
+      "bytes": 17745,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F04-mask-cell-local",
+      "field": "F04",
+      "role": "mask",
+      "file": "F04/masks/cell-local.png",
+      "pixelSize": [
+        100,
+        75
+      ],
+      "mode": "L",
+      "sha256": "fcdc7340e4d56a042cf3b3550f0196675fa15b3c68e7d6ff0c9c5970611917a8",
+      "bytes": 140,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F04-mask-forest",
+      "field": "F04",
+      "role": "mask",
+      "file": "F04/masks/forest.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "28e99c8eed7163b9fd8f4e44a3b09ee84a0a6fac7a6b2880fadcfc53d36cc123",
+      "bytes": 4733,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F04-mask-initial",
+      "field": "F04",
+      "role": "mask",
+      "file": "F04/masks/initial.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "df64a43ae0d2373f8430f3afbd1d1ec63212342a328176b155c0c193d79e02e2",
+      "bytes": 5721,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F04-mask-mountain",
+      "field": "F04",
+      "role": "mask",
+      "file": "F04/masks/mountain.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "12787dadc34bca39777e21390b212dca9d9261b15b47642e9653a49f2f7b0835",
+      "bytes": 7387,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F04-mask-permanent-inner",
+      "field": "F04",
+      "role": "mask",
+      "file": "F04/masks/permanent-inner.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "12787dadc34bca39777e21390b212dca9d9261b15b47642e9653a49f2f7b0835",
+      "bytes": 7387,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F04-mask-permanent-outer",
+      "field": "F04",
+      "role": "mask",
+      "file": "F04/masks/permanent-outer.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "12ea9200b04084ca194106f84feb4f147f55e4c7c23534de43807ed1742c2437",
+      "bytes": 7972,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F04-mask-permanent",
+      "field": "F04",
+      "role": "mask",
+      "file": "F04/masks/permanent.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "156895ee2a289f3670a2cf147d35fbffe0702099fad335a6a247cc3cb0223362",
+      "bytes": 8013,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F04-mask-water",
+      "field": "F04",
+      "role": "mask",
+      "file": "F04/masks/water.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "mode": "L",
+      "sha256": "28e99c8eed7163b9fd8f4e44a3b09ee84a0a6fac7a6b2880fadcfc53d36cc123",
+      "bytes": 4733,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F04-preview-day-stage-0",
+      "field": "F04",
+      "role": "preview-only",
+      "file": "F04/states/day-stage-0.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "sha256": "6dba067c419fdafbefde6ac1424a2d203bf9253e52392f5fb262407758c36d34",
+      "bytes": 10190078,
+      "collisionSource": false
+    },
+    {
+      "id": "F04-preview-day-stage-1",
+      "field": "F04",
+      "role": "preview-only",
+      "file": "F04/states/day-stage-1.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "sha256": "760595b079909180b539999d18a16f88177793fbb24212d5454860682506ae41",
+      "bytes": 10165517,
+      "collisionSource": false
+    },
+    {
+      "id": "F04-preview-day-stage-2",
+      "field": "F04",
+      "role": "preview-only",
+      "file": "F04/states/day-stage-2.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "sha256": "c85f12bc3563685419ac7afa658d18355e8e37a335c6f9bb9b6ed31367d18814",
+      "bytes": 10065752,
+      "collisionSource": false
+    },
+    {
+      "id": "F04-preview-day-stage-3",
+      "field": "F04",
+      "role": "preview-only",
+      "file": "F04/states/day-stage-3.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "sha256": "87bb798162d921046bc5934413c36eb5a5b56ab9830cfc71243da00410924a17",
+      "bytes": 9729290,
+      "collisionSource": false
+    },
+    {
+      "id": "F04-preview-night-stage-0",
+      "field": "F04",
+      "role": "preview-only",
+      "file": "F04/states/night-stage-0.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "sha256": "250255a5faa09080f8d1d0ba6e9c28b01a8b5912c8d5d80c4137c29503b4d887",
+      "bytes": 7838974,
+      "collisionSource": false
+    },
+    {
+      "id": "F04-preview-night-stage-1",
+      "field": "F04",
+      "role": "preview-only",
+      "file": "F04/states/night-stage-1.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "sha256": "7392706e04ecc908489d672042ecc1ef2864c5e13ab5afda55004db901ee469c",
+      "bytes": 7815315,
+      "collisionSource": false
+    },
+    {
+      "id": "F04-preview-night-stage-2",
+      "field": "F04",
+      "role": "preview-only",
+      "file": "F04/states/night-stage-2.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "sha256": "ef322eda35a3bb244e00af3403a0c5f7fd0d6fc915379af5c82dec5c2f4c0660",
+      "bytes": 7721533,
+      "collisionSource": false
+    },
+    {
+      "id": "F04-preview-night-stage-3",
+      "field": "F04",
+      "role": "preview-only",
+      "file": "F04/states/night-stage-3.png",
+      "pixelSize": [
+        3200,
+        1500
+      ],
+      "sha256": "0fae455d0fc1e02d98953646acc8588ea846e75dafbdd5ac901456981f7f68ee",
+      "bytes": 7410652,
+      "collisionSource": false
+    },
+    {
+      "id": "F05-day-base-cleared",
+      "field": "F05",
+      "theme": "day",
+      "role": "clearable-ground",
+      "owner": null,
+      "file": "F05/day/base-cleared.png",
+      "composition": "F05/placements.json",
+      "canvasPx": [
+        3200,
+        1950
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "6c386c33004536875aa78cf4b67e0063192f561a9252a92e2194608681cb1a30",
+      "bytes": 5018237,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F05-night-base-cleared",
+      "field": "F05",
+      "theme": "night",
+      "role": "clearable-ground",
+      "owner": null,
+      "file": "F05/night/base-cleared.png",
+      "composition": "F05/placements.json",
+      "canvasPx": [
+        3200,
+        1950
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "f51f40d05cd123bc0759ad25db93ae83363cd354999e82d2b21dc9dd94f835c7",
+      "bytes": 3792671,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F05-day-permanent-outer",
+      "field": "F05",
+      "theme": "day",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F05/day/permanent-outer.png",
+      "composition": "F05/placements.json",
+      "canvasPx": [
+        3200,
+        1950
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "d714411e8745a953a9ab7d9e2291be33fe455f5d655454bfcf5a4d052669e93d",
+      "bytes": 3603054,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F05-night-permanent-outer",
+      "field": "F05",
+      "theme": "night",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F05/night/permanent-outer.png",
+      "composition": "F05/placements.json",
+      "canvasPx": [
+        3200,
+        1950
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "48a1e2e29abddfc4c2b130ac334659483628106dd6c51b0e0380a614418d1105",
+      "bytes": 2809106,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F05-day-permanent-inner",
+      "field": "F05",
+      "theme": "day",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F05/day/permanent-inner.png",
+      "composition": "F05/placements.json",
+      "canvasPx": [
+        3200,
+        1950
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "834e6b156ba9cabc70c1484fb73a3aa91506c386a654c2a9a41df1fcfb56a082",
+      "bytes": 4370269,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F05-night-permanent-inner",
+      "field": "F05",
+      "theme": "night",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F05/night/permanent-inner.png",
+      "composition": "F05/placements.json",
+      "canvasPx": [
+        3200,
+        1950
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "8118980dba1c05b220744fef858c337bf8609a0c4758250a341f7a119cbfe891",
+      "bytes": 3397896,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F05-day-F05-E1",
+      "field": "F05",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F05-E1",
+      "file": "F05/day/F05-E1.png",
+      "composition": "F05/placements.json",
+      "canvasPx": [
+        3200,
+        1950
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "bee011aafa09fe79a7270f27168496d39ea7676e4b5e9c8239dd957fe2761f90",
+      "bytes": 255701,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F05-night-F05-E1",
+      "field": "F05",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F05-E1",
+      "file": "F05/night/F05-E1.png",
+      "composition": "F05/placements.json",
+      "canvasPx": [
+        3200,
+        1950
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "2a144e8c37f82fd8da7bde8c2ef57f8030a4621b67d28bcb7c39b608b1a4b7a9",
+      "bytes": 238884,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F05-day-F05-E2",
+      "field": "F05",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F05-E2",
+      "file": "F05/day/F05-E2.png",
+      "composition": "F05/placements.json",
+      "canvasPx": [
+        3200,
+        1950
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "77010d6e60af8630771eaaa279dda3e13487406483a2b458964612fe4c7f00ff",
+      "bytes": 203019,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F05-night-F05-E2",
+      "field": "F05",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F05-E2",
+      "file": "F05/night/F05-E2.png",
+      "composition": "F05/placements.json",
+      "canvasPx": [
+        3200,
+        1950
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "d5d255ada8f978a9700c4906cc09fab8abf3db82ec2c1e47a99aa2ca3b63e04d",
+      "bytes": 192008,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F05-day-F05-E3",
+      "field": "F05",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F05-E3",
+      "file": "F05/day/F05-E3.png",
+      "composition": "F05/placements.json",
+      "canvasPx": [
+        3200,
+        1950
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "cbe054df24acd64454b864af6ddd12896f649d4e671f9fbc44b2a94cc4fca1f1",
+      "bytes": 291392,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F05-night-F05-E3",
+      "field": "F05",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F05-E3",
+      "file": "F05/night/F05-E3.png",
+      "composition": "F05/placements.json",
+      "canvasPx": [
+        3200,
+        1950
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "d3dd953804904204c542716c09562ff984ebda9d3c0cc65dabf92ce4d17b2df4",
+      "bytes": 274114,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F05-mask-F05-E1",
+      "field": "F05",
+      "role": "mask",
+      "file": "F05/masks/F05-E1.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "mode": "L",
+      "sha256": "3f717d03eff7ae8c9507143dddbce7e8640f20c24c3487b6e58f561251f1c20b",
+      "bytes": 8626,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F05-mask-F05-E2",
+      "field": "F05",
+      "role": "mask",
+      "file": "F05/masks/F05-E2.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "mode": "L",
+      "sha256": "37ea84913533068ac2a79fcdddc92553230fc3e75c5fe85821df200cf52b834c",
+      "bytes": 9460,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F05-mask-F05-E3",
+      "field": "F05",
+      "role": "mask",
+      "file": "F05/masks/F05-E3.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "mode": "L",
+      "sha256": "e4f6eb2619078c20125b0fc074b402184e24591f9f74f014b917bd6b47bda635",
+      "bytes": 8990,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F05-mask-cell-id",
+      "field": "F05",
+      "role": "cell-id-atlas",
+      "file": "F05/masks/cell-id.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "mode": "RGB",
+      "sha256": "abb8f1a97b5d10584891825e348dc551c9fd2e6a1b424bb183d4228ee02eacaa",
+      "bytes": 23340,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F05-mask-cell-local",
+      "field": "F05",
+      "role": "mask",
+      "file": "F05/masks/cell-local.png",
+      "pixelSize": [
+        100,
+        75
+      ],
+      "mode": "L",
+      "sha256": "fcdc7340e4d56a042cf3b3550f0196675fa15b3c68e7d6ff0c9c5970611917a8",
+      "bytes": 140,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F05-mask-forest",
+      "field": "F05",
+      "role": "mask",
+      "file": "F05/masks/forest.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "mode": "L",
+      "sha256": "92d1769fe87cf2ac1a1afb5329d715784606c0a5703050fa52c55bf48a2ceae7",
+      "bytes": 6129,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F05-mask-initial",
+      "field": "F05",
+      "role": "mask",
+      "file": "F05/masks/initial.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "mode": "L",
+      "sha256": "5a4bc02ec48a67effbfbc6fc8301b24e621b907291ed146ff543ea0be255d6c4",
+      "bytes": 7438,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F05-mask-mountain",
+      "field": "F05",
+      "role": "mask",
+      "file": "F05/masks/mountain.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "mode": "L",
+      "sha256": "d58ae8d09ee1632125666c76768c75cb97432b3d2c952f8c1900db529b43e655",
+      "bytes": 9736,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F05-mask-permanent-inner",
+      "field": "F05",
+      "role": "mask",
+      "file": "F05/masks/permanent-inner.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "mode": "L",
+      "sha256": "7db64c3cd17ffdf18d3a8a86ce529682fa1ff8d60fea18cc5aaea91ffe703422",
+      "bytes": 9794,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F05-mask-permanent-outer",
+      "field": "F05",
+      "role": "mask",
+      "file": "F05/masks/permanent-outer.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "mode": "L",
+      "sha256": "8004e2da6528f82e90bb3d8bbe7ba6561f3c6ff251082f3fbcf157bbeec655b7",
+      "bytes": 10332,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F05-mask-permanent",
+      "field": "F05",
+      "role": "mask",
+      "file": "F05/masks/permanent.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "mode": "L",
+      "sha256": "761294df6498c9128840c52c25fb4891073f14aed7f57c6ece3926c153c3c412",
+      "bytes": 10421,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F05-mask-water",
+      "field": "F05",
+      "role": "mask",
+      "file": "F05/masks/water.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "mode": "L",
+      "sha256": "27252051d89d33c92fb400cc201640e06c6f8653a8edeeaa63065a0189f8d1cf",
+      "bytes": 9442,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F05-preview-day-stage-0",
+      "field": "F05",
+      "role": "preview-only",
+      "file": "F05/states/day-stage-0.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "sha256": "90072e6480112048b78511092ed73a59e2f736372854b60ac4f01581576935a6",
+      "bytes": 12656111,
+      "collisionSource": false
+    },
+    {
+      "id": "F05-preview-day-stage-1",
+      "field": "F05",
+      "role": "preview-only",
+      "file": "F05/states/day-stage-1.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "sha256": "4e9e28902b330b2f67f9633e22d4cd56ff2afce25b7a7c34f9d5eb523f6360f0",
+      "bytes": 12618590,
+      "collisionSource": false
+    },
+    {
+      "id": "F05-preview-day-stage-2",
+      "field": "F05",
+      "role": "preview-only",
+      "file": "F05/states/day-stage-2.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "sha256": "d04dfba6ed72ca969cf04e58cd465bcf5958f4658d2d1f06badd52db9212ccd2",
+      "bytes": 12602130,
+      "collisionSource": false
+    },
+    {
+      "id": "F05-preview-day-stage-3",
+      "field": "F05",
+      "role": "preview-only",
+      "file": "F05/states/day-stage-3.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "sha256": "1319107253ca424b412fc859cd90307946ca415d50e24459a023d79edf1a2cf1",
+      "bytes": 12517184,
+      "collisionSource": false
+    },
+    {
+      "id": "F05-preview-night-stage-0",
+      "field": "F05",
+      "role": "preview-only",
+      "file": "F05/states/night-stage-0.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "sha256": "cb65817265511d27fb64ade82d4b51b233623c581c54a6b71b7f053135395da5",
+      "bytes": 9616161,
+      "collisionSource": false
+    },
+    {
+      "id": "F05-preview-night-stage-1",
+      "field": "F05",
+      "role": "preview-only",
+      "file": "F05/states/night-stage-1.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "sha256": "0332c8d1316d8b988d8f1f561ab164f3f48ede04a49a00adf68e987a995cc4f3",
+      "bytes": 9580992,
+      "collisionSource": false
+    },
+    {
+      "id": "F05-preview-night-stage-2",
+      "field": "F05",
+      "role": "preview-only",
+      "file": "F05/states/night-stage-2.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "sha256": "1d80e37d480d5f87b837a42ac21f51b5edaaa18a0914bcdb231710d67b1cdab3",
+      "bytes": 9564841,
+      "collisionSource": false
+    },
+    {
+      "id": "F05-preview-night-stage-3",
+      "field": "F05",
+      "role": "preview-only",
+      "file": "F05/states/night-stage-3.png",
+      "pixelSize": [
+        3200,
+        1950
+      ],
+      "sha256": "20b881c5747442e62ef0f2ddba47b731f1baf7a0d84ec5cc2c2a8f2e4c7c25ea",
+      "bytes": 9479209,
+      "collisionSource": false
+    },
+    {
+      "id": "F06-day-base-cleared",
+      "field": "F06",
+      "theme": "day",
+      "role": "clearable-ground",
+      "owner": null,
+      "file": "F06/day/base-cleared.png",
+      "composition": "F06/placements.json",
+      "canvasPx": [
+        4000,
+        2250
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "79eb22c37af4356f072aada80e0fb2b54196d5523cea35eb7e8b7ac8dfc08502",
+      "bytes": 8117152,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F06-night-base-cleared",
+      "field": "F06",
+      "theme": "night",
+      "role": "clearable-ground",
+      "owner": null,
+      "file": "F06/night/base-cleared.png",
+      "composition": "F06/placements.json",
+      "canvasPx": [
+        4000,
+        2250
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "666410fccbfdb47154a60220a33b81e3bec0b975c6856d523ef3ff711bbc7987",
+      "bytes": 6107921,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F06-day-permanent-outer",
+      "field": "F06",
+      "theme": "day",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F06/day/permanent-outer.png",
+      "composition": "F06/placements.json",
+      "canvasPx": [
+        4000,
+        2250
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "83271f8ae0b795fad97fa51f1cb4879047efd3e844f49c63065a1a6f583a6096",
+      "bytes": 4069673,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F06-night-permanent-outer",
+      "field": "F06",
+      "theme": "night",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F06/night/permanent-outer.png",
+      "composition": "F06/placements.json",
+      "canvasPx": [
+        4000,
+        2250
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "dad95230b825c493877d6ca036ca12e348e0b802496bb8fc354453d79570ed53",
+      "bytes": 3161811,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F06-day-permanent-inner",
+      "field": "F06",
+      "theme": "day",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F06/day/permanent-inner.png",
+      "composition": "F06/placements.json",
+      "canvasPx": [
+        4000,
+        2250
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "a82dc2736816e2f0c845aefc750cfe0f924e8807f7e14b97a412af91c95d2e26",
+      "bytes": 3902273,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F06-night-permanent-inner",
+      "field": "F06",
+      "theme": "night",
+      "role": "permanent",
+      "owner": "permanent",
+      "file": "F06/night/permanent-inner.png",
+      "composition": "F06/placements.json",
+      "canvasPx": [
+        4000,
+        2250
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "ea5157bc96d4eb9f10b1e1226aeae4e2382c6e6b3a97484053670d64dc23c118",
+      "bytes": 3038941,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F06-day-F06-E1",
+      "field": "F06",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F06-E1",
+      "file": "F06/day/F06-E1.png",
+      "composition": "F06/placements.json",
+      "canvasPx": [
+        4000,
+        2250
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "0893e85bf256d6c6855653a561bd244f1a75cd3f363da9a9e508d70bc02e79d0",
+      "bytes": 322694,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F06-night-F06-E1",
+      "field": "F06",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F06-E1",
+      "file": "F06/night/F06-E1.png",
+      "composition": "F06/placements.json",
+      "canvasPx": [
+        4000,
+        2250
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "a17ca2bf5c6ceb433c8a91fbf01fce758ea93d21c40417e4b1ae0a6b62373ecf",
+      "bytes": 303006,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F06-day-F06-E2",
+      "field": "F06",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F06-E2",
+      "file": "F06/day/F06-E2.png",
+      "composition": "F06/placements.json",
+      "canvasPx": [
+        4000,
+        2250
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "856d83211dcad21be5eb436091c0f3952c8e448e58b1a924be7472b85c4bebad",
+      "bytes": 287450,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F06-night-F06-E2",
+      "field": "F06",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F06-E2",
+      "file": "F06/night/F06-E2.png",
+      "composition": "F06/placements.json",
+      "canvasPx": [
+        4000,
+        2250
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "af306d31f4f3df2d476982be7aa8ce5f699064896889ce76f553dfe54dde700c",
+      "bytes": 275195,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F06-day-F06-E3",
+      "field": "F06",
+      "theme": "day",
+      "role": "removable-obstacle",
+      "owner": "F06-E3",
+      "file": "F06/day/F06-E3.png",
+      "composition": "F06/placements.json",
+      "canvasPx": [
+        4000,
+        2250
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "37a65b58c4e853553b76da22d285e404c060b0a67883002a8b0966b9eea68804",
+      "bytes": 2146956,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F06-night-F06-E3",
+      "field": "F06",
+      "theme": "night",
+      "role": "removable-obstacle",
+      "owner": "F06-E3",
+      "file": "F06/night/F06-E3.png",
+      "composition": "F06/placements.json",
+      "canvasPx": [
+        4000,
+        2250
+      ],
+      "mapOriginPx": [
+        200,
+        150
+      ],
+      "cellPx": [
+        100,
+        75
+      ],
+      "sha256": "8af6dbfed7482f7ac8f1757ac89295c80c76da42d783750eff86f84fbfbb3511",
+      "bytes": 1794670,
+      "alpha": "RGBA",
+      "collisionSource": false
+    },
+    {
+      "id": "F06-mask-F06-E1",
+      "field": "F06",
+      "role": "mask",
+      "file": "F06/masks/F06-E1.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "mode": "L",
+      "sha256": "7e8f68484639da312fa2973e461c70b80dbb8c1643466c243e920b3003e439e9",
+      "bytes": 11954,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F06-mask-F06-E2",
+      "field": "F06",
+      "role": "mask",
+      "file": "F06/masks/F06-E2.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "mode": "L",
+      "sha256": "6d70de586c7dfb100b5578687522ced769f2748ff3ddb663a29ae7fd31abab8a",
+      "bytes": 13085,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F06-mask-F06-E3",
+      "field": "F06",
+      "role": "mask",
+      "file": "F06/masks/F06-E3.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "mode": "L",
+      "sha256": "c116adf94bd22ae0c31165cb62aca5115dc7a01c471a8ede0b099ffec6d96979",
+      "bytes": 13024,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F06-mask-cell-id",
+      "field": "F06",
+      "role": "cell-id-atlas",
+      "file": "F06/masks/cell-id.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "mode": "RGB",
+      "sha256": "7a8ac673141c5448f41ec3067c49569052299a7838ffa25ceee26790e5bab79a",
+      "bytes": 33036,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F06-mask-cell-local",
+      "field": "F06",
+      "role": "mask",
+      "file": "F06/masks/cell-local.png",
+      "pixelSize": [
+        100,
+        75
+      ],
+      "mode": "L",
+      "sha256": "fcdc7340e4d56a042cf3b3550f0196675fa15b3c68e7d6ff0c9c5970611917a8",
+      "bytes": 140,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F06-mask-forest",
+      "field": "F06",
+      "role": "mask",
+      "file": "F06/masks/forest.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "mode": "L",
+      "sha256": "70fadf68176d9892efbfe5eb7530dd8a247f222c6b2c90ca32bb0f28c9baf315",
+      "bytes": 8817,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F06-mask-initial",
+      "field": "F06",
+      "role": "mask",
+      "file": "F06/masks/initial.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "mode": "L",
+      "sha256": "5e5ab59649db50bf59367a2213b321133c12a94714557534086c213392d05ed3",
+      "bytes": 10522,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F06-mask-mountain",
+      "field": "F06",
+      "role": "mask",
+      "file": "F06/masks/mountain.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "mode": "L",
+      "sha256": "6acb90f1d4b8123788cf3abc58d21203b88244b3ec46ef5ca281dca3340a83a7",
+      "bytes": 13274,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F06-mask-permanent-inner",
+      "field": "F06",
+      "role": "mask",
+      "file": "F06/masks/permanent-inner.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "mode": "L",
+      "sha256": "93536e8dcb73ef59a922bdfd4ba242de78ea10b57a4f9fee313ae156125666fd",
+      "bytes": 13383,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F06-mask-permanent-outer",
+      "field": "F06",
+      "role": "mask",
+      "file": "F06/masks/permanent-outer.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "mode": "L",
+      "sha256": "d7d06fe4efbbd709e749ae197cc07ea461eaf545c7f9c92e4b27ea8705cd6d2a",
+      "bytes": 13899,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F06-mask-permanent",
+      "field": "F06",
+      "role": "mask",
+      "file": "F06/masks/permanent.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "mode": "L",
+      "sha256": "a8b96a26884a195b1ed9296fba21671af45b2421c0070ff0086c2d6b8dc013fe",
+      "bytes": 14023,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F06-mask-water",
+      "field": "F06",
+      "role": "mask",
+      "file": "F06/masks/water.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "mode": "L",
+      "sha256": "9f4256ccd51ba960e7c011f0088c5cd186030c04beb52535dbf1cfefea92b749",
+      "bytes": 12963,
+      "filter": "nearest",
+      "mipmaps": false,
+      "sRGB": false,
+      "collisionSource": false,
+      "authoritativeSource": "fields.source.json; mask is derived evidence only"
+    },
+    {
+      "id": "F06-preview-day-stage-0",
+      "field": "F06",
+      "role": "preview-only",
+      "file": "F06/states/day-stage-0.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "sha256": "62e814873f48d389e9047f3b3b82ce88b6ca0f5fcbe736419618b74138b93472",
+      "bytes": 16331984,
+      "collisionSource": false
+    },
+    {
+      "id": "F06-preview-day-stage-1",
+      "field": "F06",
+      "role": "preview-only",
+      "file": "F06/states/day-stage-1.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "sha256": "74eac3126a42562e938419655b99f43582f1b7efeb7d405900a5690f1fecd9f4",
+      "bytes": 16278896,
+      "collisionSource": false
+    },
+    {
+      "id": "F06-preview-day-stage-2",
+      "field": "F06",
+      "role": "preview-only",
+      "file": "F06/states/day-stage-2.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "sha256": "8e57985bf5a505ac8f8f835bad8e5c023fdce9559d9616e2cbbdf902793df578",
+      "bytes": 16243815,
+      "collisionSource": false
+    },
+    {
+      "id": "F06-preview-day-stage-3",
+      "field": "F06",
+      "role": "preview-only",
+      "file": "F06/states/day-stage-3.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "sha256": "1b86b5e9c30a1d8fedbb06416a605fc3fd230aa7fec583a123df894df2a15a37",
+      "bytes": 15415626,
+      "collisionSource": false
+    },
+    {
+      "id": "F06-preview-night-stage-0",
+      "field": "F06",
+      "role": "preview-only",
+      "file": "F06/states/night-stage-0.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "sha256": "a0ac728d3af8f80816efa0aa67e94c6bdaea88b6ce6b4c9060eb97b27821e5fb",
+      "bytes": 12383061,
+      "collisionSource": false
+    },
+    {
+      "id": "F06-preview-night-stage-1",
+      "field": "F06",
+      "role": "preview-only",
+      "file": "F06/states/night-stage-1.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "sha256": "f5dd98b35495f8d57a8e687c1a75be6718813983169475f6a42e11d6e926f499",
+      "bytes": 12335832,
+      "collisionSource": false
+    },
+    {
+      "id": "F06-preview-night-stage-2",
+      "field": "F06",
+      "role": "preview-only",
+      "file": "F06/states/night-stage-2.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "sha256": "01fbd460b05e3eca504dd929df22585fae3b20e61a76f4446b534813943d840c",
+      "bytes": 12302901,
+      "collisionSource": false
+    },
+    {
+      "id": "F06-preview-night-stage-3",
+      "field": "F06",
+      "role": "preview-only",
+      "file": "F06/states/night-stage-3.png",
+      "pixelSize": [
+        4000,
+        2250
+      ],
+      "sha256": "a464bf715a1d1a4b5e1e1711b287ae78d8c0fed4ce19f93df060c201a3df084a",
+      "bytes": 11593503,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F01-sources-clean-day.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F01/sources/clean-day.png",
+      "pixelSize": [
+        1619,
+        971
+      ],
+      "mode": "RGB",
+      "sha256": "53be4d349c95748af419f045afdadea8cdfa430322792221555685f9019315f5",
+      "bytes": 2443990,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F01-sources-forest-mass-final.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F01/sources/forest-mass-final.png",
+      "pixelSize": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "sha256": "5a4e4f105b248329ff49d0564ce7fd1e0c24229e9295342fd74f7ecad4c9efab",
+      "bytes": 1585252,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F01-sources-permanent-fringe.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F01/sources/permanent-fringe.png",
+      "pixelSize": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "40ce0dd6a643b57e3d237daf053693b2f6679bffb5eff01a90bf6698e8e91fc8",
+      "bytes": 2357905,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F01-sources-shrubs-top-final.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F01/sources/shrubs-top-final.png",
+      "pixelSize": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256": "978cfbf4634a4691fc37e964d85a01d0897a9e254ee374b160e656e1405019ab",
+      "bytes": 859489,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F02-sources-clean-day.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F02/sources/clean-day.png",
+      "pixelSize": [
+        1586,
+        992
+      ],
+      "mode": "RGB",
+      "sha256": "c07dc82e6a1115c73b91a56b7caee1ed26e70e9ece84da39356fbd2093f1993c",
+      "bytes": 2508222,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F02-sources-wetland-groups.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F02/sources/wetland-groups.png",
+      "pixelSize": [
+        1586,
+        992
+      ],
+      "mode": "RGBA",
+      "sha256": "0ead87fc509386d1cada26b6786f6a5d7effe53dc2c0999fe9f54729fb1a2a40",
+      "bytes": 1171223,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F03-sources-clean-day.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F03/sources/clean-day.png",
+      "pixelSize": [
+        1633,
+        963
+      ],
+      "mode": "RGB",
+      "sha256": "a7e21a381d4cc4f0f8720e8ddd130c071bbe1ac99949913e770f1a587c33e9c3",
+      "bytes": 2428088,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F03-sources-permanent-fringe.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F03/sources/permanent-fringe.png",
+      "pixelSize": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "40ce0dd6a643b57e3d237daf053693b2f6679bffb5eff01a90bf6698e8e91fc8",
+      "bytes": 2357905,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F03-sources-wetland-groups.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F03/sources/wetland-groups.png",
+      "pixelSize": [
+        1586,
+        992
+      ],
+      "mode": "RGBA",
+      "sha256": "0ead87fc509386d1cada26b6786f6a5d7effe53dc2c0999fe9f54729fb1a2a40",
+      "bytes": 1171223,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F04-sources-F04-E1.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F04/sources/F04-E1.png",
+      "pixelSize": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256": "1241d78c2f89dc5db007f9e5b91c691cd03fbae86d60df22028dec13f0c8bb01",
+      "bytes": 935690,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F04-sources-F04-E2.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F04/sources/F04-E2.png",
+      "pixelSize": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "sha256": "fdb2980e0e6f02ea04fbabb6b63aaad14af96afe005cd62b2de77a9d3b24865b",
+      "bytes": 1116005,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F04-sources-F04-E3.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F04/sources/F04-E3.png",
+      "pixelSize": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "sha256": "6ddb4635dc91efb1d29457c508ed499694bc64aabcec0dc40cdf62147e99d760",
+      "bytes": 1437969,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F04-sources-clean-day.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F04/sources/clean-day.png",
+      "pixelSize": [
+        1831,
+        859
+      ],
+      "mode": "RGB",
+      "sha256": "dbfaa29fff43fcb74271da64dc10eb757572a6a5499913f1dee86b37136964a4",
+      "bytes": 2917087,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F05-sources-F05-E3.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F05/sources/F05-E3.png",
+      "pixelSize": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "fdc4b63f94ba6769a82e29eb67b228f365c31d853182d3f23c5f1263ad195fc0",
+      "bytes": 1847597,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F05-sources-clean-day.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F05/sources/clean-day.png",
+      "pixelSize": [
+        1606,
+        979
+      ],
+      "mode": "RGB",
+      "sha256": "478858c01dcd3adcd63d76f169a8d3b3bcefd2dd69a6b1e4ab87bde836c508fd",
+      "bytes": 3047906,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F05-sources-permanent-knolls.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F05/sources/permanent-knolls.png",
+      "pixelSize": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256": "534c8d69f4fde8748c28ba6d46bfbc868c2b7fc30b7cfc125bce29ad46bd2af3",
+      "bytes": 1139447,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F05-sources-wetland-groups.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F05/sources/wetland-groups.png",
+      "pixelSize": [
+        1586,
+        992
+      ],
+      "mode": "RGBA",
+      "sha256": "0ead87fc509386d1cada26b6786f6a5d7effe53dc2c0999fe9f54729fb1a2a40",
+      "bytes": 1171223,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F06-sources-F06-E3.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F06/sources/F06-E3.png",
+      "pixelSize": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "sha256": "c9f0b4ba602903d3ce32356a36b8d3de24bdbd29b642e2c7d69cd1b24da4f800",
+      "bytes": 2195940,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F06-sources-clean-day.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F06/sources/clean-day.png",
+      "pixelSize": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256": "2c62be20c1e66917a53f29e77978d201760f40494ea0d61829062e9b9387ef09",
+      "bytes": 2753109,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F06-sources-permanent-fringe.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F06/sources/permanent-fringe.png",
+      "pixelSize": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "40ce0dd6a643b57e3d237daf053693b2f6679bffb5eff01a90bf6698e8e91fc8",
+      "bytes": 2357905,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F06-sources-permanent-knolls.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F06/sources/permanent-knolls.png",
+      "pixelSize": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256": "534c8d69f4fde8748c28ba6d46bfbc868c2b7fc30b7cfc125bce29ad46bd2af3",
+      "bytes": 1139447,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F06-sources-shrubs-transition.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F06/sources/shrubs-transition.png",
+      "pixelSize": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256": "978cfbf4634a4691fc37e964d85a01d0897a9e254ee374b160e656e1405019ab",
+      "bytes": 859489,
+      "collisionSource": false
+    },
+    {
+      "id": "source-F06-sources-wetland-groups.png",
+      "role": "authoring-source / not-runtime",
+      "file": "F06/sources/wetland-groups.png",
+      "pixelSize": [
+        1586,
+        992
+      ],
+      "mode": "RGBA",
+      "sha256": "0ead87fc509386d1cada26b6786f6a5d7effe53dc2c0999fe9f54729fb1a2a40",
+      "bytes": 1171223,
+      "collisionSource": false
+    }
+  ],
+  "ownership": {
+    "purchaseUnit": "entire expansion ID atomically",
+    "placementSource": "Fxx/placements.json; sourceRect and targetRect are exact raster registration, not logical collision",
+    "clearRule": "after authoritative purchase success, fade/hide ONLY the corresponding obstacle layer; never replace/erase the ground",
+    "failedPurchase": "no clear",
+    "restore": "from authoritative purchased IDs; no art-local persistence",
+    "noDeletionFromBitmap": true,
+    "visualDensity": "natural groups have organic empty gaps; neither grass nor an empty pixel implies buildable land"
+  },
+  "baseConsumerContract": {
+    "base-cleared": "RGBA ground in initial+all expansion logic areas, not individually full-canvas opaque",
+    "permanent-outer": "permanent exterior from the same full clean raster",
+    "permanent-inner": "permanent interior from the same raster, including permanent knolls/forest connectors",
+    "composition": "base + permanentOuter + permanentInner reconstructs the opaque continuous clean landscape exactly; all 3 always retained",
+    "obstacles": "whole natural alpha silhouettes with soft root contact shadows, safe positions; no rectangular ground carpets; no final owner clipping of crowns",
+    "order": [
+      "base-cleared",
+      "permanent-outer",
+      "permanent-inner",
+      "unbought expansion layers"
+    ]
+  },
+  "matteExtraction": "No chroma key or dark matte extraction. True alpha imagegen sources; export removes alpha<=8/255 speckles, leaves sources unchanged. Source rectangles bound entire visible groups; no per-cell foliage cutting.",
+  "knownBoundaries": [
+    "Design exports only; no product run/build performed",
+    "Self visual review and independent thumbnail review are not user approval",
+    "Real 1280/1920 ×100/125/150 ×day/night, cameras, G1 occlusion, expansion failure/reentry and performance must be tested by implementation on a fixed product SHA",
+    "Native UI product code, content, economy and save files unchanged by this task",
+    "Two-cell exterior must be consumed with actual GridBasis; no promise of unlimited panning"
+  ],
+  "excluded": [
+    "v1/v2 are rejected historical comparisons, not current runtime assets",
+    "Old whole maps, guide images, QA grids and screenshots never determine collision or clearing",
+    "Unused trials in sources/ are excluded from manifest; consume only runtime role entries",
+    "The main Chinese embedded offline R3 file is an older UI snapshot, not this terrain package"
+  ],
+  "registration": "registration.json",
+  "sourceProvenance": "_authoring/generation-record.json",
+  "compositionSource": "_authoring/render.mjs",
+  "verification": "verification.json",
+  "acceptance": "acceptance-checklist.json"
+}

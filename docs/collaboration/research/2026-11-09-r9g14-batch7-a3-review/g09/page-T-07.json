@@ -1,0 +1,155 @@
+{
+ "page": "T-07",
+ "batch7_items": ["B1", "C1"],
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/T-07/mockup.png（1280/100/day；1280 各行用它，无同变体设计图）",
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/T-07/mockup-1920-100-day.png（1920 各行用它，无同变体设计图）"
+ ],
+ "before_read": [
+  "suite-r3r9g14b6-r2/jobs/r3s1-shot-1280-day/screens/T-07-1280x720-125-day.png",
+  "suite-r3r9g14b6-r2/jobs/r3s1-shot-1920-day/screens/T-07-1920x1080-125-day.png"
+ ],
+ "page_level_old_diffs_basis": "todo.json 中 batch5_page_json / batch4_page_json 均为 null，无页面级旧差异文件；以下“仍在”为本人对照设计图所见、非本批范围的页面级差异（无编号，简述）。",
+ "page_level_diffs_vs_design": [
+  "D1 地图右上“离线报告可查看”卡（含“查看离线报告”按钮）缺失；离线结果改在底栏滚动提示条与“离线结果”链接中呈现",
+  "D2 引导卡文案/结构不同：设计“新手引导 · 1/5 / 先接通一条完整供电路径 / 开始操作引导”，实际“新手教程 / 先建造风力发电机，再补齐供电路径。/ 查看入门教程”；1280 下按钮在卡片右侧，设计在左下",
+  "D3 收入卡：设计中性卡“售电收入 © 待结算 / 首次经营结算后更新”，实际为红色告警卡“当前收入 0.00/秒 · 累计收入 · 近60秒 · 缺失环节说明”（fixture 状态不同可解释部分，但卡片格式与设计不同）",
+  "D4 1280：“已购 8×8 · 64 格 · 外围为永久地貌”从地图左下浮标移到标题下副行；地图标题栏多出“75%”缩放读数",
+  "D5 底栏左侧：设计“供电链完整 主题：白天 · 演示布局 · 操作提示”，实际“缺少 5 个环节 主题… + 离线消息条 + 离线结果链接”",
+  "D6 地图/设备数为真实 fixture（2 台 vs 设计 8 台），属允许差异，不计"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/T-07-1280x720-125-day.png",
+   "sha256_from_list": "80cddbfc3e420caf3cb95270cb8bc9426045dad3ba193b109bb3b008d177f45b（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：D1 离线报告卡缺失；D2 引导卡文案与按钮位置；D3 收入卡格式；D4 已购信息位置与 75% 读数；D5 底栏内容。无同变体设计图，按 mockup.png（1280/100/day）比。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "第六批旧图为“…用户缺失 · 当前售 / 电为 0”（售/电拆开）；本图为“…用户缺失 · 当前 / 售电为 0”，在词间断开，首行行尾无明显空白。"},
+    {"item": "C1", "status": "not-in-group", "note": "本组无 T-07 100% 变体（100% 图字节未变，不在本轮），无法目视比较 100% 与 125/150%。本图经营概况数值（2 台/售电优先/0 研究点）粗细与第六批同变体一致，目视为偏粗字重。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/T-07-1280x720-150-day.png",
+   "sha256_from_list": "55f2eeccafda67176ea5f1daf89fdb54d10c567b373edc1018b9c598dd15e39a（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：D1–D5（同上）。无同变体设计图，按 mockup.png 比。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "收入卡说明为“…用户缺失 · / 当前售电为 0”，“当前”“售电”均未拆开。"},
+    {"item": "C1", "status": "not-in-group", "note": "无 100% 变体对照；本图数值目视为偏粗字重。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-T07-SEP-TAIL", "severity": "minor", "desc": "收入卡说明首行以分隔符“·”结尾，其后行尾空白目测约 2 字宽（估计，未测量）；“当前售电为 0”整体换到次行。"}
+   ],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/T-07-1280x720-125-night.png",
+   "sha256_from_list": "3c002edc4a91d6ff1b9d8ebaec45df593f5b070e11c78b3900431e52992a6c73（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：D1–D5。无夜间/125 设计图，按 mockup.png（day）比结构。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "与 1280@125 day 相同：“当前 / 售电为 0”词间断开。"},
+    {"item": "C1", "status": "not-in-group", "note": "无 100% 变体对照。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-night/screens/T-07-1280x720-150-night.png",
+   "sha256_from_list": "81a2fce5655e735eead662d20c490e810a4c06f71b07b0804d54c64ac9c9e5ab（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：D1–D5。无同变体设计图。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "“…用户缺失 · / 当前售电为 0”，未拆词。"},
+    {"item": "C1", "status": "not-in-group", "note": "无 100% 变体对照。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-T07-SEP-TAIL", "severity": "minor", "desc": "同 1280@150 day：首行以“·”结尾，行尾空白目测约 2 字宽（估计）。"}
+   ],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/T-07-1920x1080-125-day.png",
+   "sha256_from_list": "30a44b998cd90ec1322273fe4a01c9079815332fa13ed3ad7aaf470808901649（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：D1 离线报告卡缺失；D2 引导卡文案；D3 收入卡格式；D5 底栏内容；1920 下“已购…”浮标位置与设计一致。无同变体设计图，按 mockup-1920-100-day.png 比。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "第六批旧图为“…用户缺失 · 当 / 前售电为 0”（当/前拆开）；本图为“…用户缺失 · / 当前售电为 0”，拆词消除。"},
+    {"item": "C1", "status": "not-in-group", "note": "无 100% 变体对照；数值字重与第六批同变体目视一致。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-T07-SEP-TAIL", "severity": "minor", "desc": "拆词消除后首行以“·”结尾，“·”后行尾空白目测约 2 字宽（第六批该处行尾只余约 1 字）；推断由本批“当前”连接保护引起。"}
+   ],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "day",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-day/screens/T-07-1920x1080-150-day.png",
+   "sha256_from_list": "299d03ca3f49910dc62cd50f62cb59280db4f618388fbbbe3eca4132d4398566（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：D1、D2、D3、D5。无同变体设计图，按 mockup-1920-100-day.png 比。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "“…用户缺失 · / 当前售电为 0”，未拆词。"},
+    {"item": "C1", "status": "not-in-group", "note": "无 100% 变体对照。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-T07-SEP-TAIL", "severity": "minor", "desc": "首行以“·”结尾，行尾空白目测约 2 字宽（估计）。"}
+   ],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/T-07-1920x1080-125-night.png",
+   "sha256_from_list": "f2f216115d0371bffd380d02644388712c745b4fbd9fcb7935a0deb013c2367b（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：D1、D2、D3、D5。无同变体设计图。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "同 1920@125 day，“当前售电为 0”整体在次行。"},
+    {"item": "C1", "status": "not-in-group", "note": "无 100% 变体对照。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-T07-SEP-TAIL", "severity": "minor", "desc": "首行以“·”结尾，行尾空白目测约 2 字宽（估计）。"}
+   ],
+   "before_read": false,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/T-07-1920x1080-150-night.png",
+   "sha256_from_list": "a1e00d90ecaf1306f6d546826f9305b58416d982d29f445f3cf1fc0b495e088b（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "仍在：D1、D2、D3、D5。无同变体设计图。",
+   "batch7_items": [
+    {"item": "B1", "status": "resolved", "note": "“…用户缺失 · / 当前售电为 0”，未拆词。"},
+    {"item": "C1", "status": "not-in-group", "note": "无 100% 变体对照。"}
+   ],
+   "batch6_issues_status": [],
+   "new_issues": [
+    {"id": "C2-R9g14B7-T07-SEP-TAIL", "severity": "minor", "desc": "首行以“·”结尾，行尾空白目测约 2 字宽（估计）。"}
+   ],
+   "before_read": false,
+   "viewed": true
+  }
+ ]
+}

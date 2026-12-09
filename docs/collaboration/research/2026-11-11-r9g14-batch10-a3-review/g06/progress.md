@@ -1,0 +1,13 @@
+# g06 progress
+- acceptance.json 已写（unknown）
+- T-06 完成 12/12 行（unknown）→ page-T-06.json
+- cont3: acceptance-cont3.json 已写（unknown）
+- cont3: row-T-08-1280x720-100-day.json（unknown）
+- cont3: row-T-08-1280x720-100-night.json（unknown）
+- cont3: row-T-08-1920x1080-100-day.json（unknown；已读 T-08 mockup-1920-100-day.png）
+- cont3: row-T-08-1920x1080-150-day.json（unknown）
+- cont3: row-T-08-1920x1080-100-night.json（unknown）；T-08 5/5 行 → page-T-08.json（已写）
+- cont3: row-A-03-1280x720-100-night.json（unknown；已读 before 核对）；A-03 1/1 → page-A-03.json（已写）
+- cont3: row-A-08-1280x720-100-night.json（unknown）
+- cont3: row-A-08-1920x1080-125-night.json（unknown；已读同变体设计图核对）；A-08 2/2 → page-A-08.json（已写）
+- cont3: findings.json、summary.md 已写；g06 全组完成（20/20）

@@ -1,0 +1,727 @@
+{
+  "version": "terrain-production-v3",
+  "checks": [
+    {
+      "id": "F01-01",
+      "field": "F01",
+      "name": "固定逻辑/逐格ID",
+      "status": "pass-asset",
+      "criteria": "71 masks + 6 mapping 与v1/v2逐字节相同，2944格全核对",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F01-02",
+      "field": "F01",
+      "name": "原点/两轴配准",
+      "status": "pass-asset",
+      "criteria": "共享画布，原点200,150；单格100×75；按实际GridBasis两轴映射",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F01-03",
+      "field": "F01",
+      "name": "完整alpha/无跨包清除",
+      "status": "pass-asset",
+      "criteria": "70层尺寸和昼夜alpha；每包正alpha不越界；34次昼夜购买差异不跨owner",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F01-04",
+      "field": "F01",
+      "name": "公共地面无接缝",
+      "status": "pass-asset",
+      "criteria": "三张基础层精确重建全清理底图；46状态均完全不透明",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F01-05",
+      "field": "F01",
+      "name": "永久/可清除分离",
+      "status": "pass-asset",
+      "criteria": "整组障碍独立alpha；永久外圈/内部保持；无草地底板随购买消失",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F01-06",
+      "field": "F01",
+      "name": "初始/部分/全清视觉",
+      "status": "pass-self-review",
+      "criteria": "以visual-review实际看图清单为准；无规则色带、裁半树冠、重复石块铺排",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F01-07",
+      "field": "F01",
+      "name": "夜晚视觉",
+      "status": "pass-self-review",
+      "criteria": "同几何仅RGB材质变化，alpha完全一致；逐图看夜景记录",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F01-08",
+      "field": "F01",
+      "name": "F05海侧陆地承托",
+      "status": "pass-self-review",
+      "criteria": "树木在连续干燥陆地上，沙滩与海水有自然过渡；非F05复核其对应地貌边缘",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F01-09",
+      "field": "F01",
+      "name": "来源与可重做性",
+      "status": "pass-asset",
+      "criteria": "sourceRect/targetRect、源PNG、生成提示词、renderer与hash均交接",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F01-10",
+      "field": "F01",
+      "name": "1280/1920和100/125/150产品矩阵",
+      "status": "not-run-product",
+      "criteria": "固定产品SHA的真实截图；HTML自适应验证不能代替产品",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F01-11",
+      "field": "F01",
+      "name": "购买/失败/重入",
+      "status": "not-run-product",
+      "criteria": "提交成功才清除；失败不删；重入按现有存档事实恢复",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F01-12",
+      "field": "F01",
+      "name": "G1/选中/建造遮挡",
+      "status": "not-run-product",
+      "criteria": "建筑1×1底座、命中、选框与绿勾；地貌不得挡住有效操作",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F01-13",
+      "field": "F01",
+      "name": "镜头fit/pan/外围",
+      "status": "not-run-product",
+      "criteria": "实际GridBasis缩放；最远镜头无露底；不足统一扩画布，不能纯色补边",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F01-14",
+      "field": "F01",
+      "name": "GPU/内存/加载",
+      "status": "not-run-product",
+      "criteria": "按产品平台测PNG加载和显存峰值，按需加载地图",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F01-15",
+      "field": "F01",
+      "name": "用户视觉批准",
+      "status": "pending-user-visual",
+      "criteria": "中文UI批准不自动继承给新地貌；仅最终合格候选供用户评定",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F02-01",
+      "field": "F02",
+      "name": "固定逻辑/逐格ID",
+      "status": "pass-asset",
+      "criteria": "71 masks + 6 mapping 与v1/v2逐字节相同，2944格全核对",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F02-02",
+      "field": "F02",
+      "name": "原点/两轴配准",
+      "status": "pass-asset",
+      "criteria": "共享画布，原点200,150；单格100×75；按实际GridBasis两轴映射",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F02-03",
+      "field": "F02",
+      "name": "完整alpha/无跨包清除",
+      "status": "pass-asset",
+      "criteria": "70层尺寸和昼夜alpha；每包正alpha不越界；34次昼夜购买差异不跨owner",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F02-04",
+      "field": "F02",
+      "name": "公共地面无接缝",
+      "status": "pass-asset",
+      "criteria": "三张基础层精确重建全清理底图；46状态均完全不透明",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F02-05",
+      "field": "F02",
+      "name": "永久/可清除分离",
+      "status": "pass-asset",
+      "criteria": "整组障碍独立alpha；永久外圈/内部保持；无草地底板随购买消失",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F02-06",
+      "field": "F02",
+      "name": "初始/部分/全清视觉",
+      "status": "pass-self-review",
+      "criteria": "以visual-review实际看图清单为准；无规则色带、裁半树冠、重复石块铺排",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F02-07",
+      "field": "F02",
+      "name": "夜晚视觉",
+      "status": "pass-self-review",
+      "criteria": "同几何仅RGB材质变化，alpha完全一致；逐图看夜景记录",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F02-08",
+      "field": "F02",
+      "name": "F05海侧陆地承托",
+      "status": "pass-self-review",
+      "criteria": "树木在连续干燥陆地上，沙滩与海水有自然过渡；非F05复核其对应地貌边缘",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F02-09",
+      "field": "F02",
+      "name": "来源与可重做性",
+      "status": "pass-asset",
+      "criteria": "sourceRect/targetRect、源PNG、生成提示词、renderer与hash均交接",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F02-10",
+      "field": "F02",
+      "name": "1280/1920和100/125/150产品矩阵",
+      "status": "not-run-product",
+      "criteria": "固定产品SHA的真实截图；HTML自适应验证不能代替产品",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F02-11",
+      "field": "F02",
+      "name": "购买/失败/重入",
+      "status": "not-run-product",
+      "criteria": "提交成功才清除；失败不删；重入按现有存档事实恢复",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F02-12",
+      "field": "F02",
+      "name": "G1/选中/建造遮挡",
+      "status": "not-run-product",
+      "criteria": "建筑1×1底座、命中、选框与绿勾；地貌不得挡住有效操作",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F02-13",
+      "field": "F02",
+      "name": "镜头fit/pan/外围",
+      "status": "not-run-product",
+      "criteria": "实际GridBasis缩放；最远镜头无露底；不足统一扩画布，不能纯色补边",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F02-14",
+      "field": "F02",
+      "name": "GPU/内存/加载",
+      "status": "not-run-product",
+      "criteria": "按产品平台测PNG加载和显存峰值，按需加载地图",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F02-15",
+      "field": "F02",
+      "name": "用户视觉批准",
+      "status": "pending-user-visual",
+      "criteria": "中文UI批准不自动继承给新地貌；仅最终合格候选供用户评定",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F03-01",
+      "field": "F03",
+      "name": "固定逻辑/逐格ID",
+      "status": "pass-asset",
+      "criteria": "71 masks + 6 mapping 与v1/v2逐字节相同，2944格全核对",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F03-02",
+      "field": "F03",
+      "name": "原点/两轴配准",
+      "status": "pass-asset",
+      "criteria": "共享画布，原点200,150；单格100×75；按实际GridBasis两轴映射",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F03-03",
+      "field": "F03",
+      "name": "完整alpha/无跨包清除",
+      "status": "pass-asset",
+      "criteria": "70层尺寸和昼夜alpha；每包正alpha不越界；34次昼夜购买差异不跨owner",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F03-04",
+      "field": "F03",
+      "name": "公共地面无接缝",
+      "status": "pass-asset",
+      "criteria": "三张基础层精确重建全清理底图；46状态均完全不透明",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F03-05",
+      "field": "F03",
+      "name": "永久/可清除分离",
+      "status": "pass-asset",
+      "criteria": "整组障碍独立alpha；永久外圈/内部保持；无草地底板随购买消失",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F03-06",
+      "field": "F03",
+      "name": "初始/部分/全清视觉",
+      "status": "pass-self-review",
+      "criteria": "以visual-review实际看图清单为准；无规则色带、裁半树冠、重复石块铺排",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F03-07",
+      "field": "F03",
+      "name": "夜晚视觉",
+      "status": "pass-self-review",
+      "criteria": "同几何仅RGB材质变化，alpha完全一致；逐图看夜景记录",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F03-08",
+      "field": "F03",
+      "name": "F05海侧陆地承托",
+      "status": "pass-self-review",
+      "criteria": "树木在连续干燥陆地上，沙滩与海水有自然过渡；非F05复核其对应地貌边缘",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F03-09",
+      "field": "F03",
+      "name": "来源与可重做性",
+      "status": "pass-asset",
+      "criteria": "sourceRect/targetRect、源PNG、生成提示词、renderer与hash均交接",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F03-10",
+      "field": "F03",
+      "name": "1280/1920和100/125/150产品矩阵",
+      "status": "not-run-product",
+      "criteria": "固定产品SHA的真实截图；HTML自适应验证不能代替产品",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F03-11",
+      "field": "F03",
+      "name": "购买/失败/重入",
+      "status": "not-run-product",
+      "criteria": "提交成功才清除；失败不删；重入按现有存档事实恢复",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F03-12",
+      "field": "F03",
+      "name": "G1/选中/建造遮挡",
+      "status": "not-run-product",
+      "criteria": "建筑1×1底座、命中、选框与绿勾；地貌不得挡住有效操作",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F03-13",
+      "field": "F03",
+      "name": "镜头fit/pan/外围",
+      "status": "not-run-product",
+      "criteria": "实际GridBasis缩放；最远镜头无露底；不足统一扩画布，不能纯色补边",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F03-14",
+      "field": "F03",
+      "name": "GPU/内存/加载",
+      "status": "not-run-product",
+      "criteria": "按产品平台测PNG加载和显存峰值，按需加载地图",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F03-15",
+      "field": "F03",
+      "name": "用户视觉批准",
+      "status": "pending-user-visual",
+      "criteria": "中文UI批准不自动继承给新地貌；仅最终合格候选供用户评定",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F04-01",
+      "field": "F04",
+      "name": "固定逻辑/逐格ID",
+      "status": "pass-asset",
+      "criteria": "71 masks + 6 mapping 与v1/v2逐字节相同，2944格全核对",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F04-02",
+      "field": "F04",
+      "name": "原点/两轴配准",
+      "status": "pass-asset",
+      "criteria": "共享画布，原点200,150；单格100×75；按实际GridBasis两轴映射",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F04-03",
+      "field": "F04",
+      "name": "完整alpha/无跨包清除",
+      "status": "pass-asset",
+      "criteria": "70层尺寸和昼夜alpha；每包正alpha不越界；34次昼夜购买差异不跨owner",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F04-04",
+      "field": "F04",
+      "name": "公共地面无接缝",
+      "status": "pass-asset",
+      "criteria": "三张基础层精确重建全清理底图；46状态均完全不透明",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F04-05",
+      "field": "F04",
+      "name": "永久/可清除分离",
+      "status": "pass-asset",
+      "criteria": "整组障碍独立alpha；永久外圈/内部保持；无草地底板随购买消失",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F04-06",
+      "field": "F04",
+      "name": "初始/部分/全清视觉",
+      "status": "pass-self-review",
+      "criteria": "以visual-review实际看图清单为准；无规则色带、裁半树冠、重复石块铺排",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F04-07",
+      "field": "F04",
+      "name": "夜晚视觉",
+      "status": "pass-self-review",
+      "criteria": "同几何仅RGB材质变化，alpha完全一致；逐图看夜景记录",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F04-08",
+      "field": "F04",
+      "name": "F05海侧陆地承托",
+      "status": "pass-self-review",
+      "criteria": "树木在连续干燥陆地上，沙滩与海水有自然过渡；非F05复核其对应地貌边缘",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F04-09",
+      "field": "F04",
+      "name": "来源与可重做性",
+      "status": "pass-asset",
+      "criteria": "sourceRect/targetRect、源PNG、生成提示词、renderer与hash均交接",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F04-10",
+      "field": "F04",
+      "name": "1280/1920和100/125/150产品矩阵",
+      "status": "not-run-product",
+      "criteria": "固定产品SHA的真实截图；HTML自适应验证不能代替产品",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F04-11",
+      "field": "F04",
+      "name": "购买/失败/重入",
+      "status": "not-run-product",
+      "criteria": "提交成功才清除；失败不删；重入按现有存档事实恢复",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F04-12",
+      "field": "F04",
+      "name": "G1/选中/建造遮挡",
+      "status": "not-run-product",
+      "criteria": "建筑1×1底座、命中、选框与绿勾；地貌不得挡住有效操作",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F04-13",
+      "field": "F04",
+      "name": "镜头fit/pan/外围",
+      "status": "not-run-product",
+      "criteria": "实际GridBasis缩放；最远镜头无露底；不足统一扩画布，不能纯色补边",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F04-14",
+      "field": "F04",
+      "name": "GPU/内存/加载",
+      "status": "not-run-product",
+      "criteria": "按产品平台测PNG加载和显存峰值，按需加载地图",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F04-15",
+      "field": "F04",
+      "name": "用户视觉批准",
+      "status": "pending-user-visual",
+      "criteria": "中文UI批准不自动继承给新地貌；仅最终合格候选供用户评定",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F05-01",
+      "field": "F05",
+      "name": "固定逻辑/逐格ID",
+      "status": "pass-asset",
+      "criteria": "71 masks + 6 mapping 与v1/v2逐字节相同，2944格全核对",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F05-02",
+      "field": "F05",
+      "name": "原点/两轴配准",
+      "status": "pass-asset",
+      "criteria": "共享画布，原点200,150；单格100×75；按实际GridBasis两轴映射",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F05-03",
+      "field": "F05",
+      "name": "完整alpha/无跨包清除",
+      "status": "pass-asset",
+      "criteria": "70层尺寸和昼夜alpha；每包正alpha不越界；34次昼夜购买差异不跨owner",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F05-04",
+      "field": "F05",
+      "name": "公共地面无接缝",
+      "status": "pass-asset",
+      "criteria": "三张基础层精确重建全清理底图；46状态均完全不透明",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F05-05",
+      "field": "F05",
+      "name": "永久/可清除分离",
+      "status": "pass-asset",
+      "criteria": "整组障碍独立alpha；永久外圈/内部保持；无草地底板随购买消失",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F05-06",
+      "field": "F05",
+      "name": "初始/部分/全清视觉",
+      "status": "pass-self-review",
+      "criteria": "以visual-review实际看图清单为准；无规则色带、裁半树冠、重复石块铺排",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F05-07",
+      "field": "F05",
+      "name": "夜晚视觉",
+      "status": "pass-self-review",
+      "criteria": "同几何仅RGB材质变化，alpha完全一致；逐图看夜景记录",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F05-08",
+      "field": "F05",
+      "name": "F05海侧陆地承托",
+      "status": "pass-self-review",
+      "criteria": "树木在连续干燥陆地上，沙滩与海水有自然过渡；非F05复核其对应地貌边缘",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F05-09",
+      "field": "F05",
+      "name": "来源与可重做性",
+      "status": "pass-asset",
+      "criteria": "sourceRect/targetRect、源PNG、生成提示词、renderer与hash均交接",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F05-10",
+      "field": "F05",
+      "name": "1280/1920和100/125/150产品矩阵",
+      "status": "not-run-product",
+      "criteria": "固定产品SHA的真实截图；HTML自适应验证不能代替产品",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F05-11",
+      "field": "F05",
+      "name": "购买/失败/重入",
+      "status": "not-run-product",
+      "criteria": "提交成功才清除；失败不删；重入按现有存档事实恢复",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F05-12",
+      "field": "F05",
+      "name": "G1/选中/建造遮挡",
+      "status": "not-run-product",
+      "criteria": "建筑1×1底座、命中、选框与绿勾；地貌不得挡住有效操作",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F05-13",
+      "field": "F05",
+      "name": "镜头fit/pan/外围",
+      "status": "not-run-product",
+      "criteria": "实际GridBasis缩放；最远镜头无露底；不足统一扩画布，不能纯色补边",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F05-14",
+      "field": "F05",
+      "name": "GPU/内存/加载",
+      "status": "not-run-product",
+      "criteria": "按产品平台测PNG加载和显存峰值，按需加载地图",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F05-15",
+      "field": "F05",
+      "name": "用户视觉批准",
+      "status": "pending-user-visual",
+      "criteria": "中文UI批准不自动继承给新地貌；仅最终合格候选供用户评定",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F06-01",
+      "field": "F06",
+      "name": "固定逻辑/逐格ID",
+      "status": "pass-asset",
+      "criteria": "71 masks + 6 mapping 与v1/v2逐字节相同，2944格全核对",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F06-02",
+      "field": "F06",
+      "name": "原点/两轴配准",
+      "status": "pass-asset",
+      "criteria": "共享画布，原点200,150；单格100×75；按实际GridBasis两轴映射",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F06-03",
+      "field": "F06",
+      "name": "完整alpha/无跨包清除",
+      "status": "pass-asset",
+      "criteria": "70层尺寸和昼夜alpha；每包正alpha不越界；34次昼夜购买差异不跨owner",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F06-04",
+      "field": "F06",
+      "name": "公共地面无接缝",
+      "status": "pass-asset",
+      "criteria": "三张基础层精确重建全清理底图；46状态均完全不透明",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F06-05",
+      "field": "F06",
+      "name": "永久/可清除分离",
+      "status": "pass-asset",
+      "criteria": "整组障碍独立alpha；永久外圈/内部保持；无草地底板随购买消失",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F06-06",
+      "field": "F06",
+      "name": "初始/部分/全清视觉",
+      "status": "pass-self-review",
+      "criteria": "以visual-review实际看图清单为准；无规则色带、裁半树冠、重复石块铺排",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F06-07",
+      "field": "F06",
+      "name": "夜晚视觉",
+      "status": "pass-self-review",
+      "criteria": "同几何仅RGB材质变化，alpha完全一致；逐图看夜景记录",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F06-08",
+      "field": "F06",
+      "name": "F05海侧陆地承托",
+      "status": "pass-self-review",
+      "criteria": "树木在连续干燥陆地上，沙滩与海水有自然过渡；非F05复核其对应地貌边缘",
+      "evidence": "visual-review.json"
+    },
+    {
+      "id": "F06-09",
+      "field": "F06",
+      "name": "来源与可重做性",
+      "status": "pass-asset",
+      "criteria": "sourceRect/targetRect、源PNG、生成提示词、renderer与hash均交接",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "F06-10",
+      "field": "F06",
+      "name": "1280/1920和100/125/150产品矩阵",
+      "status": "not-run-product",
+      "criteria": "固定产品SHA的真实截图；HTML自适应验证不能代替产品",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F06-11",
+      "field": "F06",
+      "name": "购买/失败/重入",
+      "status": "not-run-product",
+      "criteria": "提交成功才清除；失败不删；重入按现有存档事实恢复",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F06-12",
+      "field": "F06",
+      "name": "G1/选中/建造遮挡",
+      "status": "not-run-product",
+      "criteria": "建筑1×1底座、命中、选框与绿勾；地貌不得挡住有效操作",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F06-13",
+      "field": "F06",
+      "name": "镜头fit/pan/外围",
+      "status": "not-run-product",
+      "criteria": "实际GridBasis缩放；最远镜头无露底；不足统一扩画布，不能纯色补边",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F06-14",
+      "field": "F06",
+      "name": "GPU/内存/加载",
+      "status": "not-run-product",
+      "criteria": "按产品平台测PNG加载和显存峰值，按需加载地图",
+      "evidence": "待对应真实验收证据"
+    },
+    {
+      "id": "F06-15",
+      "field": "F06",
+      "name": "用户视觉批准",
+      "status": "pending-user-visual",
+      "criteria": "中文UI批准不自动继承给新地貌；仅最终合格候选供用户评定",
+      "evidence": "待对应真实验收证据"
+    }
+  ],
+  "productionReady": false,
+  "f01Acceptance": "F01-01..F01-15; asset, visual and runtime are distinct gates"
+}

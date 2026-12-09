@@ -1,0 +1,69 @@
+{
+  "page": "STATE-HALT",
+  "batch7_items_for_page": ["连带（无本页指定项）"],
+  "design_images_read": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-HALT/mockup.png (1280/100/day; 无同变体设计图，用于 1280@125 day、1280@150 day)",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/STATE-HALT/mockup-1920-100-day.png (1920/100/day; 无同变体设计图，用于 1920@125 night)"
+  ],
+  "page_level_old_diffs_source": "todo.json batch5_page_json / batch4_page_json 均为 null；以下页面级差异为本人对照设计图所见，不来自既有页面级清单。",
+  "page_level_diffs_observed": [
+    "P1 故障横幅正文与设计不同：设计“本次操作尚未保存，重试成功前保持暂停。”；产品“保存故障：写入失败（注入）。地图停在保存失败之前的状态，时间暂停；所有操作已暂停，请重试保存。”，其中“（注入）”属测试/调试性质字样（A3 第 1 节第 4 条）。",
+    "P2 “重试保存”按钮位置：设计紧跟横幅文字右侧（左半部）；产品靠横幅最右端，1280 下按钮更大、两行高。",
+    "P3 右栏收入卡：设计为“售电收入 / © 待结算 / 首次经营结算后更新”；产品为“当前收入 1.20/秒、累计收入·近60秒 12.00、已记录 10 秒·售电 24 电量/秒”三行结构（可能是状态数值差异，但卡片结构/行数不同）。",
+    "P4 地图头部：产品多出“75%”缩放读数；1280 下“已购 8×8·64 格·外围为永久地貌”放在标题下方而非设计的地图左下角浮签。",
+    "P5 底部状态栏：设计“主题：白天·演示布局  鼠标悬停查看·M 移动·R 旋转·Esc 返回”；产品为一个长条提示“未改为科研优先：保存故障中，所有操作已暂停，请先重试保存”（1920 前面另有“主题：夜晚·启动参数”）。",
+    "P6 供电路径箭头：设计为明显箭头；产品为很小的三角/短线，层次弱。",
+    "P7 地形/地貌美术与设计整图差异（v3 资源，A3 允许的艺术差异，仅记录）。"
+  ],
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/STATE-HALT-1280x720-125-day.png",
+      "sha256_from_list": "0e3356ba5b826a87903352a3e951e24b6125a2ec692b91e463251b815b086d1d（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：P1 横幅正文不同且含“（注入）”；P2 重试按钮位置；P3 收入卡结构不同；P4 多“75%”、已购信息位置不同；P5 状态栏内容不同；P6 供电路径箭头弱。对照 mockup.png（1280/100/day，无同变体）。",
+      "batch7_items": [
+        {"item": "连带（B1 断行保护/WORD_SMART、B2 整行、B3 标签内距）", "judgement": "no visible regression", "note": "横幅正文单行显示完整；右栏、底栏、状态栏无新截断/溢出。本页无 B1–B3 指定位置。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1280-day/screens/STATE-HALT-1280x720-150-day.png",
+      "sha256_from_list": "5acdbfb412fcb66fa2bcb9431d05d6dd2a32cdfe2e896bae74bfbd78eef0144b（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：P1–P6（同上）。横幅正文折为两行，第二行仅“试保存。”，且“重试”被拆为“请重 / 试保存。”。对照 mockup.png（1280/100/day，无同变体）。",
+      "batch7_items": [
+        {"item": "连带（B1 断行保护）", "judgement": "not-resolved（本页横幅文字未纳入断行保护）", "note": "“重试”拆词在第六批同位置图中已存在（已对照 before），非本批回退；本批词表不含“重试”，横幅标签可能未接 R3.cjk（推断）。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"id": "C2-R9g14B7-G08-01", "desc": "故障横幅正文“…请重/试保存。”拆词（“重试”跨行），末行仅 4 字，行尾/末行不齐", "severity": "minor", "caused_by_batch7": "否（已验证：第六批同位置图同样拆分；第六批复验未记）"}
+      ],
+      "before_read": true,
+      "before_note": "对照 suite-r3r9g14b6-r2 STATE-HALT-1280x720-150-day.png：目视与第七批无可辨差异（hash 不同的原因不可见）。",
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b7-r2/jobs/r3s1-shot-1920-night/screens/STATE-HALT-1920x1080-125-night.png",
+      "sha256_from_list": "8fbd215cd931af1819f9028466e772ebe67edc5d8c62e9b45c896c913d64d67c（来自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "仍在：P1–P6（同上；本变体已购浮签位于地图左下，与设计一致）。顶栏研究点芯片显示“0研究点”（数字与单位无空格），设计及 1280 变体为“0 研究点”。经营概况标题与第一行“设备”间距明显小于设计。对照 mockup-1920-100-day.png（无同变体，且设计为 day）。",
+      "batch7_items": [
+        {"item": "连带（B1/B2/B3、C1）", "judgement": "no visible regression", "note": "已对照第六批同位置图，目视无差异。"}
+      ],
+      "batch6_issues_status": [],
+      "new_issues": [
+        {"id": "C2-R9g14B7-G08-02", "desc": "1920@125 顶栏研究点芯片“0研究点”缺数字与单位间空格（设计“0 研究点”）", "severity": "minor", "caused_by_batch7": "否（已验证：第六批同位置图相同）"},
+        {"id": "C2-R9g14B7-G08-03", "desc": "1920@125 经营概况标题与“设备”行间距过紧（设计有明显间隔）", "severity": "minor", "caused_by_batch7": "否（已验证：第六批同位置图相同）"}
+      ],
+      "before_read": true,
+      "before_note": "对照 suite-r3r9g14b6-r2 STATE-HALT-1920x1080-125-night.png：目视无可辨差异。",
+      "viewed": true
+    }
+  ]
+}

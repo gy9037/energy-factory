@@ -1,0 +1,43 @@
+{
+  "scope": "R9g14 第四批（commit 57d43e62，据 D4/report.md 与任务文件，本人未核对仓库）A3 静态复验 g1 组：DEV-EMPTY、DEV-DETAIL、A-02、A-03，O/todo.json 48 行（46 个不同 hash）",
+  "path_prefix": "S = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b4/jobs/",
+  "coverage": {
+    "rows": 48, "actually_read": 46, "same_hash_rows": 2, "not_viewed": 0,
+    "note": "same-hash 两行为 DEV-EMPTY 1280@125/150 night（与对应 day 清单 hash 相同）。sha256 照 todo.json 抄写，未由本人重算。另读第三批旧图 2 张作对照（不在被验行内）：suite-r3r9g14b3 的 DEV-EMPTY 1280@150 day、A-02 1920@100 day。"
+  },
+  "design_ref_note": "DEV-EMPTY、DEV-DETAIL 只读 mockup.png 与 mockup-1920-100-day.png（其余 10 行“无同变体设计图”，未列目录核实）。A-02 读 8 张同变体设计图，A-03 读 6 张 day 同变体设计图；A-02 4 行、A-03 6 行 night 同变体设计图为节省上下文未读，以同缩放 day 图参照，见各 page 文件。",
+
+  "a_batch4_items": [
+    {"no": 1, "id": "C2-R9g14B3-DEV-EMPTY-AMOUNT-BOLD", "verdict": "resolved",
+     "images": ["S/r3s4-shot-1280-day/screens/DEV-EMPTY-1280x720-100-day.png", "S/r3s4-shot-1280-day/screens/DEV-EMPTY-1280x720-150-day.png", "S/r3s4-shot-1920-day/screens/DEV-EMPTY-1920x1080-100-day.png", "S/r3s4-shot-1920-day/screens/DEV-EMPTY-1920x1080-150-day.png", "DEV-EMPTY 其余 8 行（含 2 行 same-hash）", "对照旧图 suite-r3r9g14b3/jobs/r3s4-shot-1280-day/screens/DEV-EMPTY-1280x720-150-day.png"],
+     "reason": "12/12 张正文“（[金币图标] 360，1×1）”中的“360”“1×1”目视为常规字重，笔画粗细与同句中文一致；与第三批同变体旧图对照，旧图数字明显加粗，新图已变常规。数字字宽正常（未见偏窄/偏宽），基线与中文对齐，未见上下错位；金币图标尺寸、琥珀色、基线位置与旧图一致；正文仍单行居中、未截断。“1×1）。”中“）”与“。”之间的空隙在旧图中同样存在，不是本批引起。本项判 resolved 只针对“正文金额字重”这一点；DEV-EMPTY 页面整体仍 FAIL（见旧差异）。副作用核对：DEV-DETAIL 值行、A-02 右栏设备参数/价格/卡片、A-03 参数格数字均未受影响（逐页见 page 文件）；DEV-DETAIL 1920 完整详情卡内数字改为常规，属 D4 声明的预期变化，字形、基线正常。字重为目视判断，未做像素测量。"},
+    {"no": 2, "id": "C2-R9g14B3-GOLD-BTN-COIN-LOW-CONTRAST", "verdict": "not-in-group", "images": [], "reason": "属 g3。本组截图中没有金色 PriceButton。"},
+    {"no": 3, "id": "C2-R9g14B3-H05-LEVEL-CHAIN-RAGGED", "verdict": "not-in-group", "images": [], "reason": "属 g2（H02/H05）。"},
+    {"no": 4, "id": "残余内部代号（RES 解锁清单 / 热修确认）", "verdict": "not-in-group", "images": [], "reason": "属 g2/g3。本组页面中未见 G1/C2/S1 kind 代号；DEV-DETAIL 完整详情“资格 T1-01 / T4-01”属已登记的 RESIDUAL-TECH-WORDING，不是本项点名位置。"},
+    {"no": 5, "id": "禁用态补证（FLOW-REPAIR-DISABLED）", "verdict": "not-in-group", "images": [], "reason": "属 g3。"}
+  ],
+
+  "b_new_differences": [
+    {"id": "C2-R9g14B4-A03-DAY-SELECT-BOX-FAINT", "page": "A-03",
+     "variants": "day 6 张（1280/1920 × 100/125/150）",
+     "observed": "地图上风机底座的黄色选中框在 day 变体中几乎看不到（只有悬停标签“风机底座 · 1×1”），night 变体中黄框清楚可见。",
+     "design_basis": "pages-r3/A-03 mockup.png、mockup-1280-125/150-day、mockup-1920-100/125/150-day：风机底座外均有明显的黄色选中框；A3 第 1 节第 2/3 条（选中态）。",
+     "severity": "minor",
+     "caused_by_batch4": "否（推断）：本批未改地图绘制；D4 声明 A-03 1280@150、1920@100/150 与第三批逐字节相同。本人未读第三批 A-03 旧图逐一对照，未核实。此前复验是否已有同类记录未查到，故按新 id 登记，统筹可合并到旧 id。"}
+  ],
+
+  "c_old_differences_still_present": [
+    "DEV-EMPTY：仍在 C2-R9g14B2-DEV-EMPTY-EXTRA-FILTER-BAR、DEV-EMPTY-BODY-WORDING（“本场” vs “新档空场”）、常规字重标题/空态标题、实线框 vs 虚线框、STATUSBAR-THEME-MISSING-125-150 同类、NIGHT-BYTE-IDENTICAL 同类（12/12）",
+    "DEV-DETAIL：仍在 C2-R9g14B2-DEV-DETAIL-PANEL-CONTENT 非代号部分、DEV-UPGRADE-VALUE-ORPHAN-CHAR（1280@125“良”孤字、1280@150 截断）、DEV-NAV-BUILD-NOT-ACTIVE、V1 DEV-LIST 同类、C2-R9g14B3-DEV-DETAIL-FULLCARD-SCROLL-CUT（1920@150）、C2-R9g14B3-DEV-FULLCARD-RESIDUAL-TECH-WORDING、STATUSBAR-THEME-MISSING-125-150 同类（12/12）",
+    "A-02：仍在 V1 A-02 (a)–(g) 同类、C2-R9g14B2-A02-PRICE-SUB-STYLE、C2-R9g14B2-A02-CARD-THOUSANDS、1280@125/150“查看风险详情”焦点描边压字、STATUSBAR-THEME-MISSING-125-150 同类（12/12）",
+    "A-03：仍在 C2-R9g14B2-A03-SUBTITLE-SIZE、V2/g1 记录的按钮文案/设备详情链接/缩放文字/底栏主题文案/CARD-WEIGHT、1280@125/150 底座占地与参数布局、STATUSBAR-THEME-MISSING-125-150 同类（12/12）",
+    "四页页内其他拉丁/数字（F01、2,000、Esc、筛选计数、值行数字）仍为 600 字重——D4 §4-1 全局字重需设计决定，本批不改，不算本批回归",
+    "32 项 LAY/DEV 首屏几何 FAIL（不展开）"
+  ],
+  "observations_not_judged": [
+    "DEV-DETAIL night 变体设备图标为去饱和蓝灰色（同 V3/g1 观察），无夜间设计图，未判定。",
+    "DEV-EMPTY“1×1）。”全角右括号与句号间空隙偏大，设计较紧；第三批旧图同样存在，非本批引起，未单列。"
+  ],
+  "process_note": "开工前本人误触发一次 Bash 调用（命令仅为 echo，不读写任何文件），违反了“不要使用 Bash”的要求，如实记录；其后只用 Read/Write。",
+  "limits": "静态截图目视，没有运行引擎/GUI/产品；sha256 未重算；字重、尺寸为目视估计；部分 night 同变体设计图未读；不批准任何事项，不签任何门槛，不宣称视觉通过。"
+}

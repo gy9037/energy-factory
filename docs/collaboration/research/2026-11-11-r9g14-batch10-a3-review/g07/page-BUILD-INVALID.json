@@ -1,0 +1,32 @@
+{
+ "page": "BUILD-INVALID",
+ "design_read": ["pages-r3/BUILD-INVALID/mockup-1920-100-day.png（两行均无同变体设计图，按此图结构对照）"],
+ "candidate_read": [],
+ "page_note": "页面级差异（2 行均在）：地图标题区两行（“F01 平原试验站 / 已购 8×8 · 64 格 · 外围为永久地貌”，设计为单行标题 + 地图左下徽标）；地图底部多“新手教程”入门条（设计无）；右栏多橙色超温警告框（设计无）；设备参数列名“寿命”（设计“剩余寿命”）、数值/单位排法不同；工具条多“75%”；左列多“未解锁 · 14”分组标题、锁定卡写“需 T3-00/需 T4-00”（设计“未解锁”）；左列底注“滚动查看全部建筑”（设计“两行卡片 · 列表可滚动”）；状态栏多“D3 · 可建地 · #2 C1”；地图为山地/森林版（艺术差异）；放置预览与提示位置不同（状态差异）。注：设计图左列末卡同样只露上部（设计自身示意滚动列表被裁），建造列表末卡被裁属任务表“不在本批”。",
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1280-night/screens/BUILD-INVALID-1280x720-100-night.png",
+   "sha256_from_list": "bfd63a1ea6d1117359b383baa0dc4190460033f3317170da2b5e1f2e4a565dee（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图（night），按 mockup-1920-100-day.png 结构对照，夜间配色不计。仍在：结构差异（两行地图头、入门条、警告框、右栏滚动条）；底栏“主题：夜晚 · 启动参数”。仍在：警告框断行（“热量 / 超过 100 后……寿命耗尽 / 会发生热损坏……”），汉字间断行按 §12 不计；警告框下方约 1.5 行空白（minor，既有）。仍在（既有、不在本批）：左列末卡“降压变电站”卡头完整，次行“120 · 2×2 · 可建造”被列表下沿截去下半。已读 before：与 before 目视无可辨差异（推断差异为地图动画小块）。",
+   "batch10_items": {"B1": "not-applicable（右栏供电路径卡完整；左列建造列表末卡卡头完整、次行被截属“不在本批：建造列表末卡被裁”，与 before 相同，未改善也未回退）", "whole_lines": "resolved（右栏无半行；建造列表末卡次行半截为既有不在本批项）", "A1": "not-applicable", "C1": "not-applicable", "D2": "not-applicable"},
+   "wrap_issues": [],
+   "new_issues": [],
+   "before_read": true,
+   "viewed": true
+  },
+  {
+   "window": "1920x1080", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b10-r2/jobs/r3s1-shot-1920-night/screens/BUILD-INVALID-1920x1080-125-night.png",
+   "sha256_from_list": "171ca7acdeb68bb9e0bde0c9874fe3fd3032d53a45271a68e997d7c84426b73a（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": "无同变体设计图，按 mockup-1920-100-day.png 对照。仍在：页面级差异全部（两行地图头、入门条、警告框、红色错误条“与已有设备 #2 重叠”等）。仍在（既有、不在本批）：左栏末卡“太阳能电站”次行“3,600 · 3×2 · 需 T4-00”只露上部。已不在：C2-R9g14B7-G10-02（沿用上一轮结论，本图未见）。警告框“热量超过 / 100 后”“发生热 / 损坏”为可接受断行。观察（既有，before 同样存在）：红色错误条左端图标被条左边缘截去大半，只见细小残形（x≈1538）。已读 before：目视无可辨差异。",
+   "batch10_items": {"B1": "not-applicable（右栏卡完整；建造列表末卡属不在本批，与 before 相同）", "whole_lines": "resolved（右栏无半行；建造列表末卡为既有）", "A1": "not-applicable", "C1": "not-applicable", "D2": "not-applicable"},
+   "wrap_issues": [],
+   "new_issues": ["观察（minor，既有：before 同样存在，非本批引起）：红色错误条左端图标被截，只露细小残形"],
+   "before_read": true,
+   "viewed": true
+  }
+ ]
+}

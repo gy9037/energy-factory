@@ -1,0 +1,128 @@
+{
+  "page": "A-02",
+  "design": "已读 2 张设计图：mockup.png（1280/100/day）、mockup-1920-100-day.png。其余同变体设计图（mockup-1280-125-day 等）因每页上限 2 张未读；1280 其他变体以 mockup.png、1920 其他变体以 mockup-1920-100-day.png 为参照（非同变体处已注明）。",
+  "batch8_items": ["W1/W2 断行（§12.2 四条）"],
+  "page_level_note": "设计图右栏设备参数无橙色风险警告框，“剩余寿命”带小号单位；左栏底“两行卡片 · 列表可滚动”；地图左下角“已购 8×8 · 64 格 · 外围为永久地貌”角标；顶栏 06:00/980。产品与之页面级差异（第七批已记）全部仍在，故本页各变体仍 FAIL；本批只改警告框文案。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/A-02-1280x720-100-day.png",
+      "sha256_from_list": "229bddea01d759dd7379bfae64a58806fb70b4abcf5a06229d5446953570e1a1（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup.png 对照。仍在：右栏风险警告框（设计无）、设备参数样式/“寿命”vs“剩余寿命”/“+1”、地图副行与 75%（设计为左下角标）、悬停标签“风机底座 · 1×1”、底栏 C6 与主题文案“自动跟经营时间”、价格副行样式、卡片标题常规字重、“滚动查看全部建筑”vs“两行卡片 · 列表可滚动”、顶栏 06:09/992（状态差）。变化：警告框文案改为“…只升不降。热量超 / 过 100 后，每秒额外损失 10 秒寿命；寿命耗尽会 / 发生热损坏，热修更贵，修后暂停。”——第七批“超过 / 100 热量后”已不在；“超/过”“会/发生”为汉字间断行按 §12 不计；三行均满宽，无行尾空白。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "警告框无 §12.2 四条问题；“100”不再与单位分离（文案已改为“热量超过 100 后”）。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/A-02-1280x720-125-day.png",
+      "sha256_from_list": "d78d72117995d7361c0673a134188b950d9dbcaa5aaef0142655b071ff6d773a（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图读取（存在 mockup-1280-125-day.png，因上限未读；以 mockup.png 为参照）。仍在：设备参数三行 key/value、短警告框“无相邻散热：超温加速寿命损失 / 超温耗尽寿命将发生热损坏。”（设计无）、“查看风险详情”焦点描边压字（描边穿过“查”字）、“绿勾表示可建位置”、卡片副行缺“可建造”、底栏无主题段、价格副行样式、地图副行与 75%、悬停标签、底栏 C6。与第七批同位置图（已读）目视无可辨差异，hash 变化原因未能目视确定（推断为不可见像素差）。短警告框首行“…寿命损失”后约 5 字宽空白：两行为两个独立句（显式换行，首行无句末标点、次行另起），按段末行不计（推断；与第七批相同）。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "本变体为短警告框，无 §12.2 问题；与第七批目视相同，无回退。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "A-02-1280x720-125-day.png（第七批）",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/A-02-1280x720-100-night.png",
+      "sha256_from_list": "73e8ac5e5bda582d9fa946773408b7cf11692508a66daf95b3285b6eca5a7176（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图读取（以 mockup.png 为参照）。仍在：同 1280/100/day 各页面级差异；夜间地貌色调（艺术差异）；底栏“主题：夜晚 · 启动参数”。变化：警告框同 day 新文案“…热量超 / 过 100 后，…寿命耗尽会 / 发生热损坏，热修更贵，修后暂停。”，汉字间断行按 §12 不计，无行尾空白。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "同 day。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/A-02-1280x720-150-night.png",
+      "sha256_from_list": "bdbd8de8c18cef0ddd3ad52dc7cae0126c4ac6e04f7d7f7cbb1bd61bffb0d6a8（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图读取（以 mockup.png 为参照）。仍在：同 1280/125/day 一类差异——三行 key/value 参数、短警告框（设计无）、“查看风险详情”焦点描边压字、“绿勾表示可建位置”、卡片副行缺“可建造”、底栏无主题段、地图副行与 75%、悬停标签；夜间艺术差异。短警告框两句为显式换行（同 1280@125）。未见本批引起的变化或回退（未读 before）。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/A-02-1920x1080-100-day.png",
+      "sha256_from_list": "c82d0f2b89ebb30cdb246d7f566797fecdb6ceff7e287c0a5df36df4370516fc（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup-1920-100-day.png 对照。仍在：右栏风险警告框（设计无）、设备参数样式/“寿命”/“+1”、地图副行与“适配视口 · 81%”（设计为左下角标）、悬停标签、底栏 C6 与主题文案、价格副行样式、千分位与“未解锁 · 14”分组（设计为“未解锁”副行）、卡片标题常规字重、“滚动查看全部建筑”vs“两行卡片 · 列表可滚动”。变化：警告框为“…只升不降。热量超过 100 / 后，每秒额外损失 10 秒寿命；寿命耗尽会发生热损坏，热 / 修更贵，修后暂停。”。按 §12 不计：“热/修”汉字间断行（C2-R9g14B7-A02-WARN-HEATFIX-SPLIT）。“100 / 后”非数字单位拆开（“后”非单位），次行首为汉字，均合规；行尾满宽无空白。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "无 §12.2 问题。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/A-02-1920x1080-125-day.png",
+      "sha256_from_list": "6cbfc3ded9ef2d9aa1d11d5a612700b953a7f7619cc9481ada63cc523cb66a67（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图读取（以 mockup-1920-100-day.png 为参照）。仍在：同 1920/100/day 各页面级差异（地图 75%）。已不在：警告框首行“超过”后约 2 em 行尾空白——现为“…只升不降。热量超过 / 100 后，每秒额外损失 10 秒寿命；寿命耗尽会发生热 / 损坏，热修更贵，修后暂停。”，首行满宽。按 §12 不计：“发/生”已不再出现；现“热/损坏”为汉字间断行。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "C2-R9g14B7-A02-WARN-WRAP-1920-125-150 的行尾空白已消除；剩余汉字间断行按 §12 不计。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读（第七批 diff 已描述行尾空白，现已消失）",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-day/screens/A-02-1920x1080-150-day.png",
+      "sha256_from_list": "3562db4f08282fb2424c6c757ff97cbc3de477df5e6a17d0c7795ea37c254777（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图读取（以 mockup-1920-100-day.png 为参照）。仍在：同 1920/100/day 各页面级差异；左栏 8 张已解锁卡 + “未解锁 · 14” + 第 1 张未解锁卡“太阳能阵列”只露上部（建造列表不在 B2 接入范围，第七批已记“1 张未解锁”）。已不在：警告框首行“超过”后约 2–2.5 em 行尾空白——现“…只升不降。热量超过 / 100 后，每秒额外损失 10 秒寿命；寿命耗尽会发生热 / 损坏，热修更贵，修后暂停。”，首行满宽。“发/生”已不在；“热/损坏”按 §12 不计。警告框下方约 2 行空白为框固定高度（与第七批同类，推断既有）。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "行尾空白已消除。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/A-02-1920x1080-100-night.png",
+      "sha256_from_list": "37ba348e96cb5a70b1aed081e109c8979797b2611f2dd944fb3f954148857c3c（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图读取（以 mockup-1920-100-day.png 为参照）。仍在：同 1920/100/day；夜间艺术差异；底栏“主题：夜晚 · 启动参数”。警告框同 day 新文案，“热/修”按 §12 不计，无行尾空白。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "同 day。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/A-02-1920x1080-125-night.png",
+      "sha256_from_list": "bc7a976b5295c17de37011b2989d9081f238be3defe947b228b6c328941ef0d9（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图读取。仍在：同 1920/125/day 页面级差异；夜间艺术差异。已不在：首行“超过”后行尾空白、“发/生”。现“热量超过 / 100 后…发生热 / 损坏…”，“热/损坏”按 §12 不计。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "同 1920/125/day。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1920-night/screens/A-02-1920x1080-150-night.png",
+      "sha256_from_list": "d687e077f43985285dff54cb0c4836c71530d25b2131299c36e9cce56aede42e（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图读取。仍在：同 1920/150/day 页面级差异（含未解锁首卡只露上部）；夜间艺术差异。已不在：首行行尾空白、“发/生”。现“热量超过 / 100 后…发生热 / 损坏…”，按 §12 不计。",
+      "batch8_items": [{"item": "W1/W2", "verdict": "resolved", "note": "同 1920/150/day。"}],
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": "未读",
+      "viewed": "已 Read"
+    }
+  ]
+}

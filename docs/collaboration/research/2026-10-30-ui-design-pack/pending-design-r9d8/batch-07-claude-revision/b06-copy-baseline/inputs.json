@@ -1,0 +1,2475 @@
+{
+  "version": "R9d8-b06-20261108-v1",
+  "status": "review-candidate; geometry proposal; not approved",
+  "derivedFrom": "R9d8-b05-20261106-v1 (batch-05-geometry-and-pending, unchanged)",
+  "icons": {
+    "icon-clock": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-cbf3dfd1f48f-efui-icon-clock.svg",
+    "icon-help": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-7a8d4bda022d-efui-icon-help.svg",
+    "button-hover": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-e1a05a7cba0a-efui-button-hover.svg",
+    "resource-strip": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-c256846a86cc-efui-resource-strip.svg",
+    "icon-error": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-47e133c3f34d-efui-icon-error.svg",
+    "button-pressed": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-76d742a169f7-efui-button-pressed.svg",
+    "page-header": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-fddf3cccb1fb-efui-page-header.svg",
+    "button-disabled": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-e8dab4a786ec-efui-button-disabled.svg",
+    "icon-coins": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-28b01b9c0bcf-efui-icon-coins.svg",
+    "step-skipped": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-8a72ba68f579-efui-step-skipped.svg",
+    "icon-back": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-ad4594cf227c-efui-icon-back.svg",
+    "icon-notifications": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-228ec526ddd8-efui-icon-notifications.svg",
+    "notice-warning": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-7e0b49c67ffd-efui-notice-warning.svg",
+    "resource-chip": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-668fdb004175-efui-resource-chip.svg",
+    "icon-tech": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-8dbf294fa35e-efui-icon-tech.svg",
+    "notice-neutral": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-7cf3b6ff58e9-efui-notice-neutral.svg",
+    "icon-save": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-efc4d259cd5d-efui-icon-save.svg",
+    "panel": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-8ebacc86e9bc-efui-panel.svg",
+    "icon-operations": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-ed2e8bc5bd12-efui-icon-operations.svg",
+    "step-current": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-54ffc1da79ae-efui-step-current.svg",
+    "icon-settings": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-e27950c370bf-efui-icon-settings.svg",
+    "icon-rp": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-4023fe1cf9db-efui-icon-rp.svg",
+    "icon-info": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-3cc644a6a5c5-efui-icon-info.svg",
+    "button-normal": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-77ca85ffa2c0-efui-button-normal.svg",
+    "icon-warning": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-480ce99d87d9-efui-icon-warning.svg",
+    "icon-land": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-907673d3ed0d-efui-icon-land.svg",
+    "icon-energy": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-4d6167e025b6-efui-icon-energy.svg",
+    "icon-check": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-4d97f0a50651-efui-icon-check.svg",
+    "card-inset": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-6e7cc920729e-efui-card-inset.svg",
+    "icon-lock": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-3a2cca392447-efui-icon-lock.svg",
+    "dialog": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-9a27173416b5-efui-dialog.svg",
+    "step-pending": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-0659dd05da67-efui-step-pending.svg",
+    "notice-info": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-2b9affe7d215-efui-notice-info.svg",
+    "card": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-4f38746ae94c-efui-card.svg",
+    "icon-devices": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-385db72b0ef2-efui-icon-devices.svg",
+    "icon-tutorial": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-1c0b061dfa54-efui-icon-tutorial.svg",
+    "divider": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-0120fddbae1f-efui-divider.svg",
+    "notice-success": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-71bb3e77b8b2-efui-notice-success.svg",
+    "icon-chevron": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-10275ec280fd-efui-icon-chevron.svg",
+    "button-focus": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-e88ca9ec3bb4-efui-button-focus.svg",
+    "icon-empty": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-1c76668aa4b8-efui-icon-empty.svg",
+    "notice-error": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-ce94037c4562-efui-notice-error.svg",
+    "icon-region": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-ffc68728bc55-efui-icon-region.svg",
+    "icon-research": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-3df86c0fd395-efui-icon-research.svg",
+    "icon-achievement": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-0a37a8a68dda-efui-icon-achievement.svg",
+    "selection": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI%E7%BB%84%E4%BB%B6/AS-9a3cf8aace24-efui-selection.svg"
+  },
+  "menus": {
+    "G1": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-5f31e76f9ed9-G1-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-7c6d09c8e99e-G1-menu-B-32-night.svg"
+    },
+    "G2": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-0cfdb703eb8f-G2-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-69ad3f1554ef-G2-menu-B-32-night.svg"
+    },
+    "G3": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-20fd1e219e93-G3-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-dec49523654d-G3-menu-B-32-night.svg"
+    },
+    "G4": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-3421600bed2d-G4-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-916fc955fd88-G4-menu-B-32-night.svg"
+    },
+    "G5": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-74f2d082f20e-G5-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-ae6d1ce7f9ec-G5-menu-B-32-night.svg"
+    },
+    "G6": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-9fb94dcead28-G6-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-2b06b5ca6f8b-G6-menu-B-32-night.svg"
+    },
+    "C1": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-edae20355299-C1-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-d36fb2ff3e18-C1-menu-B-32-night.svg"
+    },
+    "C2": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-a60b7503f29f-C2-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-104197dc9895-C2-menu-B-32-night.svg"
+    },
+    "C3": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-60d51d34be7b-C3-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-9e95bafb3ac4-C3-menu-B-32-night.svg"
+    },
+    "S1": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-599fcc5e72f9-S1-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-6de5517a326e-S1-menu-B-32-night.svg"
+    },
+    "S2": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-7b36c25b07a0-S2-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-e83e1f42ae73-S2-menu-B-32-night.svg"
+    },
+    "S3": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-d93e1e8f24e3-S3-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-916f82908cd6-S3-menu-B-32-night.svg"
+    },
+    "U1": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-485b1c9be0ac-U1-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-ac68c2814b21-U1-menu-B-32-night.svg"
+    },
+    "U2": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-61d937663827-U2-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-a36529009f80-U2-menu-B-32-night.svg"
+    },
+    "U3": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-343c5da7fb9b-U3-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-eae72e58223a-U3-menu-B-32-night.svg"
+    },
+    "R1": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-e3433a6b799f-R1-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-a7fd709a7e86-R1-menu-B-32-night.svg"
+    },
+    "R2": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-6340a2973a08-R2-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-080568af775d-R2-menu-B-32-night.svg"
+    },
+    "R3": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-1e8456d839b8-R3-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-ced473f3b339-R3-menu-B-32-night.svg"
+    },
+    "N1": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-55df2e24aaf8-N1-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-5899e877450b-N1-menu-B-32-night.svg"
+    },
+    "N2": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-3e73e8d86109-N2-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-e4fd967b7053-N2-menu-B-32-night.svg"
+    },
+    "N3": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-3514e9302632-N3-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-81c44cbd862a-N3-menu-B-32-night.svg"
+    },
+    "N4": {
+      "day": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-c564930f3f94-N4-menu-B-32-day.svg",
+      "night": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E8%8F%9C%E5%8D%95/AS-ef729bbf7e29-N4-menu-B-32-night.svg"
+    }
+  },
+  "sprites": {
+    "G1": {
+      "day": {
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/g1-lower-v1/assets/buildings/g1-r0-day-v004.svg",
+        "geom": [
+          124,
+          321,
+          12,
+          181.5
+        ],
+        "base": [
+          62,
+          219
+        ]
+      },
+      "night": {
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/g1-lower-v1/assets/buildings/g1-r0-night-v004.svg",
+        "geom": [
+          124,
+          321,
+          12,
+          181.5
+        ],
+        "base": [
+          62,
+          219
+        ]
+      }
+    },
+    "G2": {
+      "day": {
+        "file": "assets/建筑场景/AS-f2d54f2ed3c0-G2-r0-day-v005-proposal.svg",
+        "geom": [
+          224,
+          210,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E5%9C%BA%E6%99%AF/AS-f2d54f2ed3c0-G2-r0-day-v005-proposal.svg"
+      },
+      "night": {
+        "file": "assets/建筑场景/AS-077fc698af92-G2-r0-night-v005-a1.svg",
+        "geom": [
+          224,
+          210,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E5%9C%BA%E6%99%AF/AS-077fc698af92-G2-r0-night-v005-a1.svg"
+      }
+    },
+    "G3": {
+      "day": {
+        "file": "assets/建筑场景/AS-a8e3a60c0d81-G3-r0-day-v005-proposal.svg",
+        "geom": [
+          324,
+          210,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E5%9C%BA%E6%99%AF/AS-a8e3a60c0d81-G3-r0-day-v005-proposal.svg"
+      },
+      "night": {
+        "file": "assets/建筑场景/AS-4fbe9ee221e0-G3-r0-night-v005-a1.svg",
+        "geom": [
+          324,
+          210,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E5%9C%BA%E6%99%AF/AS-4fbe9ee221e0-G3-r0-night-v005-a1.svg"
+      }
+    },
+    "G4": {
+      "day": {
+        "file": "assets/旧版及地形/AS-b1b41d7b97f9-g4-r0-day-v004.svg",
+        "geom": [
+          224,
+          192,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-b1b41d7b97f9-g4-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-ad29cf6e7f3a-g4-r0-night-v004.svg",
+        "geom": [
+          224,
+          192,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-ad29cf6e7f3a-g4-r0-night-v004.svg"
+      }
+    },
+    "G5": {
+      "day": {
+        "file": "assets/旧版及地形/AS-c9cde1ec7c6e-g5-r0-day-v004.svg",
+        "geom": [
+          324,
+          192,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-c9cde1ec7c6e-g5-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-be427bd23f51-g5-r0-night-v004.svg",
+        "geom": [
+          324,
+          192,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-be427bd23f51-g5-r0-night-v004.svg"
+      }
+    },
+    "G6": {
+      "day": {
+        "file": "assets/旧版及地形/AS-24cebe648408-g6-r0-day-v004.svg",
+        "geom": [
+          224,
+          192,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-24cebe648408-g6-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-c9461b10bc58-g6-r0-night-v004.svg",
+        "geom": [
+          224,
+          192,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-c9461b10bc58-g6-r0-night-v004.svg"
+      }
+    },
+    "C1": {
+      "day": {
+        "file": "assets/建筑场景/AS-a6ec2359f870-C1-r0-day-v005-proposal.svg",
+        "geom": [
+          124,
+          135,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E5%9C%BA%E6%99%AF/AS-a6ec2359f870-C1-r0-day-v005-proposal.svg"
+      },
+      "night": {
+        "file": "assets/建筑场景/AS-0af7597b71be-C1-r0-night-v005-a1.svg",
+        "geom": [
+          124,
+          135,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E5%9C%BA%E6%99%AF/AS-0af7597b71be-C1-r0-night-v005-a1.svg"
+      }
+    },
+    "C2": {
+      "day": {
+        "file": "assets/旧版及地形/AS-fb7dd9520696-c2-r0-day-v004.svg",
+        "geom": [
+          124,
+          267,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-fb7dd9520696-c2-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-b3c107f6dcdc-c2-r0-night-v004.svg",
+        "geom": [
+          124,
+          267,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-b3c107f6dcdc-c2-r0-night-v004.svg"
+      }
+    },
+    "C3": {
+      "day": {
+        "file": "assets/建筑场景/AS-c8435f6a4d65-C3-r0-day-v005-proposal.svg",
+        "geom": [
+          324,
+          210,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E5%9C%BA%E6%99%AF/AS-c8435f6a4d65-C3-r0-day-v005-proposal.svg"
+      },
+      "night": {
+        "file": "assets/建筑场景/AS-2b8f2b4bd0f5-C3-r0-night-v005-a1.svg",
+        "geom": [
+          324,
+          210,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E5%9C%BA%E6%99%AF/AS-2b8f2b4bd0f5-C3-r0-night-v005-a1.svg"
+      }
+    },
+    "S1": {
+      "day": {
+        "file": "assets/建筑场景/AS-6f2ac9977def-S1-r0-day-v005-proposal.svg",
+        "geom": [
+          124,
+          135,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E5%9C%BA%E6%99%AF/AS-6f2ac9977def-S1-r0-day-v005-proposal.svg"
+      },
+      "night": {
+        "file": "assets/建筑场景/AS-76874b4b3fe1-S1-r0-night-v005-a1.svg",
+        "geom": [
+          124,
+          135,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E5%BB%BA%E7%AD%91%E5%9C%BA%E6%99%AF/AS-76874b4b3fe1-S1-r0-night-v005-a1.svg"
+      }
+    },
+    "S2": {
+      "day": {
+        "file": "assets/旧版及地形/AS-3c902a8f9eeb-s2-r0-day-v004.svg",
+        "geom": [
+          224,
+          192,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-3c902a8f9eeb-s2-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-8fa7ac69b9d0-s2-r0-night-v004.svg",
+        "geom": [
+          224,
+          192,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-8fa7ac69b9d0-s2-r0-night-v004.svg"
+      }
+    },
+    "S3": {
+      "day": {
+        "file": "assets/旧版及地形/AS-f18b9e7050c3-s3-r0-day-v004.svg",
+        "geom": [
+          124,
+          342,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-f18b9e7050c3-s3-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-0636c3c77f91-s3-r0-night-v004.svg",
+        "geom": [
+          124,
+          342,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-0636c3c77f91-s3-r0-night-v004.svg"
+      }
+    },
+    "U1": {
+      "day": {
+        "file": "assets/旧版及地形/AS-e582333bbfcb-u1-r0-day-v004.svg",
+        "geom": [
+          124,
+          117,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-e582333bbfcb-u1-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-f9948f8ff82e-u1-r0-night-v004.svg",
+        "geom": [
+          124,
+          117,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-f9948f8ff82e-u1-r0-night-v004.svg"
+      }
+    },
+    "U2": {
+      "day": {
+        "file": "assets/旧版及地形/AS-ba71f4f145cc-u2-r0-day-v004.svg",
+        "geom": [
+          124,
+          267,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-ba71f4f145cc-u2-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-ec61daa82800-u2-r0-night-v004.svg",
+        "geom": [
+          124,
+          267,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-ec61daa82800-u2-r0-night-v004.svg"
+      }
+    },
+    "U3": {
+      "day": {
+        "file": "assets/旧版及地形/AS-cddd38e3bccb-u3-r0-day-v004.svg",
+        "geom": [
+          324,
+          192,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-cddd38e3bccb-u3-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-162bdb9ff3e5-u3-r0-night-v004.svg",
+        "geom": [
+          324,
+          192,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-162bdb9ff3e5-u3-r0-night-v004.svg"
+      }
+    },
+    "R1": {
+      "day": {
+        "file": "assets/旧版及地形/AS-4aac26bf5fb3-r1-r0-day-v004.svg",
+        "geom": [
+          124,
+          117,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-4aac26bf5fb3-r1-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-659a09468e31-r1-r0-night-v004.svg",
+        "geom": [
+          124,
+          117,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-659a09468e31-r1-r0-night-v004.svg"
+      }
+    },
+    "R2": {
+      "day": {
+        "file": "assets/旧版及地形/AS-7cd1bed17630-r2-r0-day-v004.svg",
+        "geom": [
+          224,
+          192,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-7cd1bed17630-r2-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-d23cb3e13776-r2-r0-night-v004.svg",
+        "geom": [
+          224,
+          192,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-d23cb3e13776-r2-r0-night-v004.svg"
+      }
+    },
+    "R3": {
+      "day": {
+        "file": "assets/旧版及地形/AS-81a6a6b4671e-r3-r0-day-v004.svg",
+        "geom": [
+          324,
+          192,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-81a6a6b4671e-r3-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-dcb6ec35058d-r3-r0-night-v004.svg",
+        "geom": [
+          324,
+          192,
+          12,
+          30,
+          20,
+          37
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-dcb6ec35058d-r3-r0-night-v004.svg"
+      }
+    },
+    "N1": {
+      "day": {
+        "file": "assets/旧版及地形/AS-6673ae6a7d3a-n1-r0-day-v004.svg",
+        "geom": [
+          224,
+          192,
+          12,
+          30,
+          20,
+          112
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-6673ae6a7d3a-n1-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-ed7d72887a0b-n1-r0-night-v004.svg",
+        "geom": [
+          224,
+          192,
+          12,
+          30,
+          20,
+          112
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-ed7d72887a0b-n1-r0-night-v004.svg"
+      }
+    },
+    "N2": {
+      "day": {
+        "file": "assets/旧版及地形/AS-df873d1e0aaf-n2-r0-day-v004.svg",
+        "geom": [
+          124,
+          192,
+          12,
+          30,
+          20,
+          112
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-df873d1e0aaf-n2-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-4613c4f5e9f1-n2-r0-night-v004.svg",
+        "geom": [
+          124,
+          192,
+          12,
+          30,
+          20,
+          112
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-4613c4f5e9f1-n2-r0-night-v004.svg"
+      }
+    },
+    "N3": {
+      "day": {
+        "file": "assets/旧版及地形/AS-54c52cd03866-n3-r0-day-v004.svg",
+        "geom": [
+          224,
+          192,
+          12,
+          30,
+          20,
+          112
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-54c52cd03866-n3-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-b69e7bc3dedc-n3-r0-night-v004.svg",
+        "geom": [
+          224,
+          192,
+          12,
+          30,
+          20,
+          112
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-b69e7bc3dedc-n3-r0-night-v004.svg"
+      }
+    },
+    "N4": {
+      "day": {
+        "file": "assets/旧版及地形/AS-575b66426286-n4-r0-day-v004.svg",
+        "geom": [
+          124,
+          267,
+          12,
+          30,
+          20,
+          112
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-575b66426286-n4-r0-day-v004.svg"
+      },
+      "night": {
+        "file": "assets/旧版及地形/AS-a0cb24272149-n4-r0-night-v004.svg",
+        "geom": [
+          124,
+          267,
+          12,
+          30,
+          20,
+          112
+        ],
+        "url": "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/%E6%97%A7%E7%89%88%E5%8F%8A%E5%9C%B0%E5%BD%A2/AS-a0cb24272149-n4-r0-night-v004.svg"
+      }
+    }
+  },
+  "terrain": {
+    "day": [
+      "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/base-cleared.png",
+      "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/permanent-outer.png",
+      "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/permanent-inner.png",
+      "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/F01-E1.png",
+      "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/F01-E2.png"
+    ],
+    "night": [
+      "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/base-cleared.png",
+      "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/permanent-outer.png",
+      "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/permanent-inner.png",
+      "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/F01-E1.png",
+      "file:///Users/guoyong/AI%E5%BC%80%E5%8F%91%E9%A1%B9%E7%9B%AE/Idea%20Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/F01-E2.png"
+    ]
+  },
+  "buildings": [
+    {
+      "id": "G1",
+      "name": "风力发电机",
+      "role": "generator",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ]
+      ],
+      "shape_name": "one",
+      "purchase_C": 360,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "power_E_s": "24",
+        "heat_H_s": "1",
+        "dispatch": "constant"
+      },
+      "upgrades": {
+        "0_to_1_C": 288,
+        "1_to_2_C": 576,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": 600,
+        "normal_C_L0": 45,
+        "thermal_C_L0": 120,
+        "normal_duration_s": 5,
+        "thermal_duration_s": 10
+      }
+    },
+    {
+      "id": "G2",
+      "name": "太阳能阵列",
+      "role": "generator",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "square4",
+      "purchase_C": 900,
+      "unlock": "T3-00",
+      "parameters_L0": {
+        "power_E_s": "84",
+        "heat_H_s": "0",
+        "dispatch": "sun"
+      },
+      "upgrades": {
+        "0_to_1_C": 720,
+        "1_to_2_C": 1440,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": 1800,
+        "normal_C_L0": 55,
+        "thermal_C_L0": 150,
+        "normal_duration_s": 5,
+        "thermal_duration_s": 10
+      }
+    },
+    {
+      "id": "G3",
+      "name": "太阳能电站",
+      "role": "generator",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "shape_name": "rect6",
+      "purchase_C": 3600,
+      "unlock": "T4-00",
+      "parameters_L0": {
+        "power_E_s": "300",
+        "heat_H_s": "0",
+        "dispatch": "sun"
+      },
+      "upgrades": {
+        "0_to_1_C": 2880,
+        "1_to_2_C": 5760,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": 2400,
+        "normal_C_L0": 160,
+        "thermal_C_L0": 420,
+        "normal_duration_s": 5,
+        "thermal_duration_s": 10
+      }
+    },
+    {
+      "id": "G4",
+      "name": "燃煤发电厂",
+      "role": "generator",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "L3",
+      "purchase_C": 1400,
+      "unlock": "T2-00",
+      "parameters_L0": {
+        "power_E_s": "96",
+        "heat_H_s": "8",
+        "dispatch": "constant"
+      },
+      "upgrades": {
+        "0_to_1_C": 1120,
+        "1_to_2_C": 2240,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": 900,
+        "normal_C_L0": 150,
+        "thermal_C_L0": 420,
+        "normal_duration_s": 5,
+        "thermal_duration_s": 10
+      }
+    },
+    {
+      "id": "G5",
+      "name": "大型燃煤电厂",
+      "role": "generator",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "shape_name": "rect6",
+      "purchase_C": 6800,
+      "unlock": "T5-00",
+      "parameters_L0": {
+        "power_E_s": "360",
+        "heat_H_s": "28",
+        "dispatch": "constant"
+      },
+      "upgrades": {
+        "0_to_1_C": 5440,
+        "1_to_2_C": 10880,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": 1200,
+        "normal_C_L0": 600,
+        "thermal_C_L0": 1600,
+        "normal_duration_s": 5,
+        "thermal_duration_s": 10
+      }
+    },
+    {
+      "id": "G6",
+      "name": "燃气发电厂",
+      "role": "generator",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "square4",
+      "purchase_C": 4000,
+      "unlock": "T5-00",
+      "parameters_L0": {
+        "power_E_s": "140",
+        "heat_H_s": "6",
+        "dispatch": "residual_after_storage"
+      },
+      "upgrades": {
+        "0_to_1_C": 3200,
+        "1_to_2_C": 6400,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": 600,
+        "normal_C_L0": 240,
+        "thermal_C_L0": 660,
+        "normal_duration_s": 5,
+        "thermal_duration_s": 10
+      }
+    },
+    {
+      "id": "C1",
+      "name": "散热风扇",
+      "role": "cooler",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ]
+      ],
+      "shape_name": "one",
+      "purchase_C": 50,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "cooling_H_s": "3"
+      },
+      "upgrades": {
+        "0_to_1_C": 40,
+        "1_to_2_C": 80,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "C2",
+      "name": "散热器组",
+      "role": "cooler",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "shape_name": "v3",
+      "purchase_C": 500,
+      "unlock": "T2-00",
+      "parameters_L0": {
+        "cooling_H_s": "12"
+      },
+      "upgrades": {
+        "0_to_1_C": 400,
+        "1_to_2_C": 800,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "C3",
+      "name": "冷却塔",
+      "role": "cooler",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "T4",
+      "purchase_C": 1600,
+      "unlock": "T4-00",
+      "parameters_L0": {
+        "cooling_H_s": "40"
+      },
+      "upgrades": {
+        "0_to_1_C": 1280,
+        "1_to_2_C": 2560,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "S1",
+      "name": "储能电池柜",
+      "role": "storage",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ]
+      ],
+      "shape_name": "one",
+      "purchase_C": 300,
+      "unlock": "T2-00",
+      "parameters_L0": {
+        "capacity_E": "600",
+        "charge_E_s": "12",
+        "discharge_E_s": "12"
+      },
+      "upgrades": {
+        "0_to_1_C": 240,
+        "1_to_2_C": 480,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "S2",
+      "name": "储能电站",
+      "role": "storage",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "square4",
+      "purchase_C": 2400,
+      "unlock": "T3-00",
+      "parameters_L0": {
+        "capacity_E": "12000",
+        "charge_E_s": "40",
+        "discharge_E_s": "30"
+      },
+      "upgrades": {
+        "0_to_1_C": 1920,
+        "1_to_2_C": 3840,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "S3",
+      "name": "快充储能站",
+      "role": "storage",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "shape_name": "v4",
+      "purchase_C": 3200,
+      "unlock": "T4-00",
+      "parameters_L0": {
+        "capacity_E": "6000",
+        "charge_E_s": "120",
+        "discharge_E_s": "120"
+      },
+      "upgrades": {
+        "0_to_1_C": 2560,
+        "1_to_2_C": 5120,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "U1",
+      "name": "居民供电接入站",
+      "role": "customer",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ]
+      ],
+      "shape_name": "one",
+      "purchase_C": 70,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "service_E_s": "60",
+        "customer_class": "resident"
+      },
+      "upgrades": {
+        "0_to_1_C": 56,
+        "1_to_2_C": 112,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "U2",
+      "name": "商业供电接入站",
+      "role": "customer",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "shape_name": "v3",
+      "purchase_C": 900,
+      "unlock": "T3-00",
+      "parameters_L0": {
+        "service_E_s": "240",
+        "customer_class": "commercial"
+      },
+      "upgrades": {
+        "0_to_1_C": 720,
+        "1_to_2_C": 1440,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "U3",
+      "name": "工业供电接入站",
+      "role": "customer",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "shape_name": "rect6",
+      "purchase_C": 2800,
+      "unlock": "T4-00",
+      "parameters_L0": {
+        "service_E_s": "800",
+        "customer_class": "industrial"
+      },
+      "upgrades": {
+        "0_to_1_C": 2240,
+        "1_to_2_C": 4480,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "R1",
+      "name": "研究室",
+      "role": "research",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ]
+      ],
+      "shape_name": "one",
+      "purchase_C": 140,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "load_E_s": "6",
+        "efficiency_RP_E": "0.10"
+      },
+      "upgrades": {
+        "0_to_1_C": 112,
+        "1_to_2_C": 224,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "R2",
+      "name": "研究中心",
+      "role": "research",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "L3",
+      "purchase_C": 1800,
+      "unlock": "T3-00",
+      "parameters_L0": {
+        "load_E_s": "24",
+        "efficiency_RP_E": "0.15"
+      },
+      "upgrades": {
+        "0_to_1_C": 1440,
+        "1_to_2_C": 2880,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "R3",
+      "name": "实验基地",
+      "role": "research",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "shape_name": "rect6",
+      "purchase_C": 6400,
+      "unlock": "T4-00",
+      "parameters_L0": {
+        "load_E_s": "100",
+        "efficiency_RP_E": "0.20"
+      },
+      "upgrades": {
+        "0_to_1_C": 5120,
+        "1_to_2_C": 10240,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "N1",
+      "name": "升压站",
+      "role": "network",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "square4",
+      "purchase_C": 120,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "throughput_E_s": "80",
+        "stage": "step_up"
+      },
+      "upgrades": {
+        "0_to_1_C": 96,
+        "1_to_2_C": 192,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "N2",
+      "name": "输电塔",
+      "role": "network",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "shape_name": "v2",
+      "purchase_C": 80,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "throughput_E_s": "80",
+        "stage": "transmission"
+      },
+      "upgrades": {
+        "0_to_1_C": 64,
+        "1_to_2_C": 128,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "N3",
+      "name": "降压变电站",
+      "role": "network",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shape_name": "square4",
+      "purchase_C": 120,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "throughput_E_s": "80",
+        "stage": "step_down"
+      },
+      "upgrades": {
+        "0_to_1_C": 96,
+        "1_to_2_C": 192,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    },
+    {
+      "id": "N4",
+      "name": "配电站",
+      "role": "network",
+      "footprint_r0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "shape_name": "v3",
+      "purchase_C": 80,
+      "unlock": "T1-00",
+      "parameters_L0": {
+        "throughput_E_s": "80",
+        "stage": "distribution"
+      },
+      "upgrades": {
+        "0_to_1_C": 64,
+        "1_to_2_C": 128,
+        "level1_requires": "T1-01",
+        "level2_requires": "T4-01"
+      },
+      "maintenance": {
+        "life_running_s": null,
+        "normal_C_L0": 0,
+        "thermal_C_L0": 0,
+        "normal_duration_s": 0,
+        "thermal_duration_s": 0
+      }
+    }
+  ],
+  "devices": [
+    {
+      "id": 1,
+      "kind": "G1",
+      "field": "F01",
+      "x": 2,
+      "y": 2,
+      "rot": 0,
+      "level": 0,
+      "paid_C": 360,
+      "gen_on": true,
+      "heat_mH": 0,
+      "life_ms": 600000,
+      "status": "ok",
+      "expired_t": null,
+      "repair": null,
+      "carry_heat": null,
+      "carry_life": null,
+      "stock_mE": null
+    },
+    {
+      "id": 2,
+      "kind": "C1",
+      "field": "F01",
+      "x": 3,
+      "y": 2,
+      "rot": 0,
+      "level": 0,
+      "paid_C": 50,
+      "gen_on": null,
+      "heat_mH": null,
+      "life_ms": null,
+      "status": null,
+      "expired_t": null,
+      "repair": null,
+      "carry_heat": null,
+      "carry_life": null,
+      "stock_mE": null
+    },
+    {
+      "id": 3,
+      "kind": "N1",
+      "field": "F01",
+      "x": 4,
+      "y": 2,
+      "rot": 0,
+      "level": 0,
+      "paid_C": 120,
+      "gen_on": null,
+      "heat_mH": null,
+      "life_ms": null,
+      "status": null,
+      "expired_t": null,
+      "repair": null,
+      "carry_heat": null,
+      "carry_life": null,
+      "stock_mE": null
+    },
+    {
+      "id": 4,
+      "kind": "N2",
+      "field": "F01",
+      "x": 6,
+      "y": 2,
+      "rot": 0,
+      "level": 0,
+      "paid_C": 80,
+      "gen_on": null,
+      "heat_mH": null,
+      "life_ms": null,
+      "status": null,
+      "expired_t": null,
+      "repair": null,
+      "carry_heat": null,
+      "carry_life": null,
+      "stock_mE": null
+    },
+    {
+      "id": 5,
+      "kind": "N3",
+      "field": "F01",
+      "x": 7,
+      "y": 2,
+      "rot": 0,
+      "level": 0,
+      "paid_C": 120,
+      "gen_on": null,
+      "heat_mH": null,
+      "life_ms": null,
+      "status": null,
+      "expired_t": null,
+      "repair": null,
+      "carry_heat": null,
+      "carry_life": null,
+      "stock_mE": null
+    },
+    {
+      "id": 6,
+      "kind": "N4",
+      "field": "F01",
+      "x": 4,
+      "y": 5,
+      "rot": 0,
+      "level": 0,
+      "paid_C": 80,
+      "gen_on": null,
+      "heat_mH": null,
+      "life_ms": null,
+      "status": null,
+      "expired_t": null,
+      "repair": null,
+      "carry_heat": null,
+      "carry_life": null,
+      "stock_mE": null
+    },
+    {
+      "id": 7,
+      "kind": "U1",
+      "field": "F01",
+      "x": 6,
+      "y": 5,
+      "rot": 0,
+      "level": 0,
+      "paid_C": 70,
+      "gen_on": null,
+      "heat_mH": null,
+      "life_ms": null,
+      "status": null,
+      "expired_t": null,
+      "repair": null,
+      "carry_heat": null,
+      "carry_life": null,
+      "stock_mE": null
+    },
+    {
+      "id": 8,
+      "kind": "R1",
+      "field": "F01",
+      "x": 7,
+      "y": 5,
+      "rot": 0,
+      "level": 0,
+      "paid_C": 140,
+      "gen_on": null,
+      "heat_mH": null,
+      "life_ms": null,
+      "status": null,
+      "expired_t": null,
+      "repair": null,
+      "carry_heat": null,
+      "carry_life": null,
+      "stock_mE": null
+    }
+  ],
+  "font": {
+    "family": "PingFang SC",
+    "postscript": "PingFangSC-Regular",
+    "file": "/System/Library/AssetsV2/com_apple_MobileAsset_Font7/3419f2a427639ad8c8e139149a287865a90fa17e.asset/AssetData/PingFang.ttc",
+    "sha256": "6bccdb1a967b2ae7e856927eb559591b2ce05656b0d4ad2764b9c9429f12c0b7",
+    "weight": 400,
+    "productFontChange": false
+  },
+  "clock": "06:00",
+  "balance": 980,
+  "pending": {
+    "current": null,
+    "total": 0,
+    "n": 0,
+    "sold": null,
+    "kind": "waiting",
+    "balance": 980,
+    "clock": "06:00",
+    "message": "等待首次结算 · 尚无收入记录"
+  },
+  "assets": {
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-cbf3dfd1f48f-efui-icon-clock.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-cbf3dfd1f48f-efui-icon-clock.svg",
+      "sha256": "e0d8b8319a9c2fb38e760aafdeb29cca7110dcfb7a5bd5ced0a900cfec2fc1ab"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-7a8d4bda022d-efui-icon-help.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-7a8d4bda022d-efui-icon-help.svg",
+      "sha256": "ec37868a1f6223c23e1722879a536f8c26c4c0eda914dd9c956639d9b5a1561f"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-e1a05a7cba0a-efui-button-hover.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-e1a05a7cba0a-efui-button-hover.svg",
+      "sha256": "79d49517835f8202a9108cf9ac9eba996936389343e9f4edcb911d346e4771e9"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-c256846a86cc-efui-resource-strip.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-c256846a86cc-efui-resource-strip.svg",
+      "sha256": "c0d6c9889474fb929790759bedbba980af299a0b4dd92342a60b8ff2f98cbd21"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-47e133c3f34d-efui-icon-error.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-47e133c3f34d-efui-icon-error.svg",
+      "sha256": "38aaf49e24f02f7f629536946c6e0cbc7e304a68a1a582f43723f100088b682f"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-76d742a169f7-efui-button-pressed.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-76d742a169f7-efui-button-pressed.svg",
+      "sha256": "146e1f114b553f38110099971935387dea03f8be6b3097211f794c45ea2486c1"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-fddf3cccb1fb-efui-page-header.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-fddf3cccb1fb-efui-page-header.svg",
+      "sha256": "4e9d3afde3e56044d7baaa25e3c806089485b928922367541c3df84d2934675d"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-e8dab4a786ec-efui-button-disabled.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-e8dab4a786ec-efui-button-disabled.svg",
+      "sha256": "10c154256796ce14461c0fa4f83b87ccc6cf5f99b20496d3aa1b8cccb07353d0"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-28b01b9c0bcf-efui-icon-coins.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-28b01b9c0bcf-efui-icon-coins.svg",
+      "sha256": "e94257ee9fb381610eccd5678d41fbb9c1cb2ada658b7b754c222961b937a446"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-8a72ba68f579-efui-step-skipped.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-8a72ba68f579-efui-step-skipped.svg",
+      "sha256": "42d79aad84f229601e28d95d96809f0f158e398cf0dd2c7433644718a6d2d84e"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-ad4594cf227c-efui-icon-back.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-ad4594cf227c-efui-icon-back.svg",
+      "sha256": "77dda3c116f6efb6d0d4fc064cc1684cf55027d297afcf2b14f68bba53c800f2"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-228ec526ddd8-efui-icon-notifications.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-228ec526ddd8-efui-icon-notifications.svg",
+      "sha256": "20ad41c9a4abbe91e0cac61fe48706cb0332612c758373fc16186477e30c2852"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-7e0b49c67ffd-efui-notice-warning.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-7e0b49c67ffd-efui-notice-warning.svg",
+      "sha256": "10b76bd4b839173e634e1eaa9cedde7f5a1cf5fb4de206e6a22b6deb16dd6195"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-668fdb004175-efui-resource-chip.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-668fdb004175-efui-resource-chip.svg",
+      "sha256": "dc4f65ef8b4b17fadbd1de4f5d9eb769cab1a6229419b03666b503ccdbc514ca"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-8dbf294fa35e-efui-icon-tech.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-8dbf294fa35e-efui-icon-tech.svg",
+      "sha256": "f1d60e2c3bd58fc4b761620e7daaf203fec246685b91395a9b1c5f84902d7843"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-7cf3b6ff58e9-efui-notice-neutral.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-7cf3b6ff58e9-efui-notice-neutral.svg",
+      "sha256": "9660a78813487191b5ccd0954c5a33c80a1c0d4aac26f6d1f42458c0916473dd"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-efc4d259cd5d-efui-icon-save.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-efc4d259cd5d-efui-icon-save.svg",
+      "sha256": "cdb33ba82e17b50a91181f8cbb76dbbe6d1ef67cb343ba66ea977de7b64707a1"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-8ebacc86e9bc-efui-panel.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-8ebacc86e9bc-efui-panel.svg",
+      "sha256": "30d5554e67fc0415b044bc2e6cc07185838c3c9ea429437a665c523b06a054d0"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-ed2e8bc5bd12-efui-icon-operations.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-ed2e8bc5bd12-efui-icon-operations.svg",
+      "sha256": "8472c58bf6117283aca37f5eb368059c2f4615aaea9bd9ab549aafd5e357caa3"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-54ffc1da79ae-efui-step-current.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-54ffc1da79ae-efui-step-current.svg",
+      "sha256": "66f3861db6779097e12f4b43c55c3ec3dc4f0e2f0d83efa8732c1f11df677763"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-e27950c370bf-efui-icon-settings.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-e27950c370bf-efui-icon-settings.svg",
+      "sha256": "8ad8264f8fc02a51041b28274bfe86dbb108017496621f506b95dc31a41128a9"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-4023fe1cf9db-efui-icon-rp.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-4023fe1cf9db-efui-icon-rp.svg",
+      "sha256": "bb39307bc3f56d2706c9eff6e06af9ab513ba89e44c80f15ffe1dc51c920dfd7"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-3cc644a6a5c5-efui-icon-info.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-3cc644a6a5c5-efui-icon-info.svg",
+      "sha256": "2cbb168278892bd3cf01178ad09b44b97cde0196738ee9a99edc30a05164c54b"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-77ca85ffa2c0-efui-button-normal.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-77ca85ffa2c0-efui-button-normal.svg",
+      "sha256": "f3fcef2fd4a817218a79fbb79ef742a03dcfb2c526e17a8acd9dad29ffa7985a"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-480ce99d87d9-efui-icon-warning.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-480ce99d87d9-efui-icon-warning.svg",
+      "sha256": "7408f95df81ffae42af9529514a101d060b6ec8795eb0b358622edabdee88e77"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-907673d3ed0d-efui-icon-land.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-907673d3ed0d-efui-icon-land.svg",
+      "sha256": "f8a6ade94e7995ae2313829c7f413e8fd64c3ca0b4ad293566694f5ca728984f"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-4d6167e025b6-efui-icon-energy.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-4d6167e025b6-efui-icon-energy.svg",
+      "sha256": "9d45b0e317ea136b6c248d19ab3ebfd97e2660476b312a0bf99fcb1a3e6dd83b"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-4d97f0a50651-efui-icon-check.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-4d97f0a50651-efui-icon-check.svg",
+      "sha256": "03606b05a2030a62e5bc4ad70a5eae2e327b988bd3c014d03869b198c80eb459"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-6e7cc920729e-efui-card-inset.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-6e7cc920729e-efui-card-inset.svg",
+      "sha256": "c27eb40e23c5c04bc3e8b352cfef07d491d312a958f53d8a801a4c3ab6fafe83"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-3a2cca392447-efui-icon-lock.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-3a2cca392447-efui-icon-lock.svg",
+      "sha256": "effc07c99550d53f9c616c7fd823f1bf9cce9a722f1086f2ba204b2b53e8aa2b"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-9a27173416b5-efui-dialog.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-9a27173416b5-efui-dialog.svg",
+      "sha256": "5742764d266de2f93ca9972122177407428885867e9a21326a4058cd3513cd33"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-0659dd05da67-efui-step-pending.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-0659dd05da67-efui-step-pending.svg",
+      "sha256": "fe4dc8d5393f28619f87351f9e95c120b5900d3821ab45d3320e92c536a1f86e"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-2b9affe7d215-efui-notice-info.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-2b9affe7d215-efui-notice-info.svg",
+      "sha256": "34066847ac430377d5b780286d4c9b7bf571002dfddc3d6f41c0eeb9a40c273a"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-4f38746ae94c-efui-card.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-4f38746ae94c-efui-card.svg",
+      "sha256": "a17f271cb946e7ecc6b85a8d90364abe5c16c730a1c06b4dd95627f52f594a4b"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-385db72b0ef2-efui-icon-devices.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-385db72b0ef2-efui-icon-devices.svg",
+      "sha256": "b025cae03eddcc76e38c998aa5d096845fd28b1f934e9164a6377d1fb9778be0"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-1c0b061dfa54-efui-icon-tutorial.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-1c0b061dfa54-efui-icon-tutorial.svg",
+      "sha256": "a05c20755135684d4b95028e2e3fded51268313e88984fba1ce4e215456fae09"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-0120fddbae1f-efui-divider.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-0120fddbae1f-efui-divider.svg",
+      "sha256": "b5700a61997d07231e595e89abe47a6dfce61feaca21743238869b39c24f5216"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-71bb3e77b8b2-efui-notice-success.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-71bb3e77b8b2-efui-notice-success.svg",
+      "sha256": "af0c772021a078c197f41c264f1cd2a2f6df622b2015864d5cd9289b9e43a4e2"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-10275ec280fd-efui-icon-chevron.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-10275ec280fd-efui-icon-chevron.svg",
+      "sha256": "7bc7cd07e98a24ad96d3f1d9937da6fa1791d9af1186b6cbec2f8eafda8ab3cb"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-e88ca9ec3bb4-efui-button-focus.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-e88ca9ec3bb4-efui-button-focus.svg",
+      "sha256": "1a4a0cdd26e695a6b5d3b4a33a006bb57027824b1036fe6c6bc9e53c8589ec9e"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-1c76668aa4b8-efui-icon-empty.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-1c76668aa4b8-efui-icon-empty.svg",
+      "sha256": "d92c1bc7481811b52be4069b524422082482f31a5cdc7abbdfd3d6720b800ce4"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-ce94037c4562-efui-notice-error.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-ce94037c4562-efui-notice-error.svg",
+      "sha256": "f337b65943b6d2cd7a6c73fd42df818291ba83fac11461929431c1bee0f60185"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-ffc68728bc55-efui-icon-region.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-ffc68728bc55-efui-icon-region.svg",
+      "sha256": "2e8a3c05a585ccfcb6c0547e8c7830ae12bc4a15bba5e4ce90c03d4331b4b065"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-3df86c0fd395-efui-icon-research.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-3df86c0fd395-efui-icon-research.svg",
+      "sha256": "83a31252902bbcca635805c1c924a6d0b77e53a60e99cf461a03c838a5d7f01c"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-0a37a8a68dda-efui-icon-achievement.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-0a37a8a68dda-efui-icon-achievement.svg",
+      "sha256": "bed4108e46331591a146d7e4ec7b58a92975e328c324ec7ac845106df6e1f969"
+    },
+    "research/2026-10-30-ui-design-pack/assets/UI组件/AS-9a3cf8aace24-efui-selection.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/UI组件/AS-9a3cf8aace24-efui-selection.svg",
+      "sha256": "be176978de344de941b992fb9a651a362a959178f1c9d5fd8613d23e519ae1b2"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-5f31e76f9ed9-G1-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-5f31e76f9ed9-G1-menu-B-32-day.svg",
+      "sha256": "f20e36cce436ee8ecd01111279c2196c0e156eba462ec17b50d2136de861c449"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-7c6d09c8e99e-G1-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-7c6d09c8e99e-G1-menu-B-32-night.svg",
+      "sha256": "bfe9159f04708759c378db50e6dc23cdda98e7b80979935fbf90abe98dd46780"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-0cfdb703eb8f-G2-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-0cfdb703eb8f-G2-menu-B-32-day.svg",
+      "sha256": "90fa95c8964d5e6010a61209c6f14e90a6efd35b33ce7692a9772e9828fe73c6"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-69ad3f1554ef-G2-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-69ad3f1554ef-G2-menu-B-32-night.svg",
+      "sha256": "c57e96913a833c8ca681d9f81bef449ca69faebb8aaebf644271f0451e7de745"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-20fd1e219e93-G3-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-20fd1e219e93-G3-menu-B-32-day.svg",
+      "sha256": "c51473e8342c1b81f159999555f6984abf2d552d2cc44b1a44a8bf73ff8bc307"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-dec49523654d-G3-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-dec49523654d-G3-menu-B-32-night.svg",
+      "sha256": "51d4a146e46374e0513e609d70d118ea5b73da9857cc0c016b3c94495e58df3f"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-3421600bed2d-G4-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-3421600bed2d-G4-menu-B-32-day.svg",
+      "sha256": "82dbdfd58cc6bc32a2d0017c4edc494979555a5f7a6272dde4be55b340fbe881"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-916fc955fd88-G4-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-916fc955fd88-G4-menu-B-32-night.svg",
+      "sha256": "f6d630de35aa9bca62ad1e932ea7f6c4c851b18847619aa90703343bad865f79"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-74f2d082f20e-G5-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-74f2d082f20e-G5-menu-B-32-day.svg",
+      "sha256": "b563ae34eb1b3036fb7fdfc3449e852145d833076441f688d198011486202596"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-ae6d1ce7f9ec-G5-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-ae6d1ce7f9ec-G5-menu-B-32-night.svg",
+      "sha256": "20534a7bd6d5204b4c75ffcc60f6422adcd18653d9a717dd43fc0f64248e8728"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-9fb94dcead28-G6-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-9fb94dcead28-G6-menu-B-32-day.svg",
+      "sha256": "66a12550e07eaa968871ad3a62a337887cde2b874c891549c467c4830f128677"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-2b06b5ca6f8b-G6-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-2b06b5ca6f8b-G6-menu-B-32-night.svg",
+      "sha256": "3ed64a502c6b4c272a49476fb196abe3ba44a1bfb77d7fabe7b339e57bdda243"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-edae20355299-C1-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-edae20355299-C1-menu-B-32-day.svg",
+      "sha256": "4663b1d1500318ac3578706088625e8cc7a4579015775a6b474ab09f5d73acc8"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-d36fb2ff3e18-C1-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-d36fb2ff3e18-C1-menu-B-32-night.svg",
+      "sha256": "2b175acf21e2539dbb7701084043eb132febda99e2c911f3c093c8cae3f3d6a3"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-a60b7503f29f-C2-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-a60b7503f29f-C2-menu-B-32-day.svg",
+      "sha256": "889e1305f6791a8806a5bb15ad7a0d96ff9ff50461ca92136cda3d4b34e2a6c1"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-104197dc9895-C2-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-104197dc9895-C2-menu-B-32-night.svg",
+      "sha256": "c784bbefffe623130b471b30cc0b4224957cd0cf324e5c97450cf6195a4b0ef6"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-60d51d34be7b-C3-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-60d51d34be7b-C3-menu-B-32-day.svg",
+      "sha256": "d2f76daf0c6ebdfae3a4999ee90fee199992cddf4524ba509775ba6def6778fa"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-9e95bafb3ac4-C3-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-9e95bafb3ac4-C3-menu-B-32-night.svg",
+      "sha256": "ade451b3339cab6ab9a412059a4af9741b5c0bc171956aba2ba66faee42e2d4e"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-599fcc5e72f9-S1-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-599fcc5e72f9-S1-menu-B-32-day.svg",
+      "sha256": "18b6097561488bb22c6415da24030a8db8c482a45ca72d4bd076ba2c79743f2a"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-6de5517a326e-S1-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-6de5517a326e-S1-menu-B-32-night.svg",
+      "sha256": "1878571f34ba89f8a4e673dad0725df0a0edfe964fa4ee304bc756b769cdf04d"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-7b36c25b07a0-S2-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-7b36c25b07a0-S2-menu-B-32-day.svg",
+      "sha256": "b1f9540e706e8d38771b1d14748bbfcedfbe1d22b8b179bff12ebce6fc721cba"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-e83e1f42ae73-S2-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-e83e1f42ae73-S2-menu-B-32-night.svg",
+      "sha256": "87f487535b0e8f68e016dab499ab5fb0962a585443ed95e33781d4295e613d5e"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-d93e1e8f24e3-S3-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-d93e1e8f24e3-S3-menu-B-32-day.svg",
+      "sha256": "5ea6cdbae4b15abb28c07af4fe385c8621b366fd733e70a4a103a73ab2c53fee"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-916f82908cd6-S3-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-916f82908cd6-S3-menu-B-32-night.svg",
+      "sha256": "95a3fd83248049375a94c9b4b5a040a3a038f96f55766edda37360b2cb0199ab"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-485b1c9be0ac-U1-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-485b1c9be0ac-U1-menu-B-32-day.svg",
+      "sha256": "47c15a3538d2eb61b64949106b392d3a5b5af0607b9d6feed462f6a784cc5847"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-ac68c2814b21-U1-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-ac68c2814b21-U1-menu-B-32-night.svg",
+      "sha256": "64d26869d2c2439c8253b5d64bfbff5e89692193fae61336d08109fb9d91e1c2"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-61d937663827-U2-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-61d937663827-U2-menu-B-32-day.svg",
+      "sha256": "a12a3760b839ac07516aca7976e4746425bc2c5ad0431fbb6bec4e40453fd7e8"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-a36529009f80-U2-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-a36529009f80-U2-menu-B-32-night.svg",
+      "sha256": "e2d3aacf6263abecb15f220b6934acdcd2818451c96127fac0746ff9f30f811d"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-343c5da7fb9b-U3-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-343c5da7fb9b-U3-menu-B-32-day.svg",
+      "sha256": "a892c083aaf33060bed368d1ebbdd5626d41fcd2e22d935cc1cf4857183bc344"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-eae72e58223a-U3-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-eae72e58223a-U3-menu-B-32-night.svg",
+      "sha256": "6c409744cc5628fa9928819fd38ce05d5161e6813af44303d9f688976bd0af62"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-e3433a6b799f-R1-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-e3433a6b799f-R1-menu-B-32-day.svg",
+      "sha256": "03931b40fd97364ef0d248ee989aad3dba07e651d1260fa9c5b8f9b3c327b85b"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-a7fd709a7e86-R1-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-a7fd709a7e86-R1-menu-B-32-night.svg",
+      "sha256": "d74fd2d553a611fcdb31f42bdf463ad416f5bd5afa36fc3caca10eecf6bf7c45"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-6340a2973a08-R2-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-6340a2973a08-R2-menu-B-32-day.svg",
+      "sha256": "cc795092e3bb2cc473e057d942a7f2b8757f520828b13c1eb7474f566db5806d"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-080568af775d-R2-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-080568af775d-R2-menu-B-32-night.svg",
+      "sha256": "9872a473393271bd1ca3f0bd5365b97484e64e7fec58312c7bb1699bd9316873"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-1e8456d839b8-R3-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-1e8456d839b8-R3-menu-B-32-day.svg",
+      "sha256": "086e4c7684f1dfdc9488c78c48be35064c011f4db325ed0ce351e2a38ce6f11d"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-ced473f3b339-R3-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-ced473f3b339-R3-menu-B-32-night.svg",
+      "sha256": "7622d5888b23bc72e19b9035789a9e2c459daf45286a0d2fb64bfefbdc290428"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-55df2e24aaf8-N1-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-55df2e24aaf8-N1-menu-B-32-day.svg",
+      "sha256": "7769d2c8ca83cf832ee7c3f9a82fd0450dd82fdf533a66beb718290a72fb5c16"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-5899e877450b-N1-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-5899e877450b-N1-menu-B-32-night.svg",
+      "sha256": "d6df9264b1443cf034c605ce13582f1b9152b539fa3093aab6b4fa11cb1f99ae"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-3e73e8d86109-N2-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-3e73e8d86109-N2-menu-B-32-day.svg",
+      "sha256": "38ca4a9ee2f6054637fcec7ddcbc348c1e57871ea883a9805510f1f474154438"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-e4fd967b7053-N2-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-e4fd967b7053-N2-menu-B-32-night.svg",
+      "sha256": "85dd92b6e058c5dc54230257e100be5daaf83391acd8d294b0c50cec734c2e5e"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-3514e9302632-N3-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-3514e9302632-N3-menu-B-32-day.svg",
+      "sha256": "d0246b9c82a027d1df522f03bf2c45343aaf5419816140e455eba5e54eff2363"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-81c44cbd862a-N3-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-81c44cbd862a-N3-menu-B-32-night.svg",
+      "sha256": "fcb8360b9a86e0844935dc2938793f48d767dc30651599a5d54934b243031dc2"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-c564930f3f94-N4-menu-B-32-day.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-c564930f3f94-N4-menu-B-32-day.svg",
+      "sha256": "c3124ec501545d9d23c30db44741f897228e5dedd6ae233c4bc7ac57a8744bf4"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-ef729bbf7e29-N4-menu-B-32-night.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑菜单/AS-ef729bbf7e29-N4-menu-B-32-night.svg",
+      "sha256": "0f9b93b10ce4ce34c19fca6000c4993a4fe1bb47d476d3146435c930fa344efe"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-f105e9b0cfff-g1-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-f105e9b0cfff-g1-r0-day-v004.svg",
+      "sha256": "9e419ff7df4044c59306f9ca65ea52026a4e648daa7b8e33909bc83d3e733d44"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-950bb80e6d0e-g1-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-950bb80e6d0e-g1-r0-night-v004.svg",
+      "sha256": "726c7d06911f1746751e65cdeb3bede35c5633afdb79798b5bfa80cb7977ba52"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑场景/AS-f2d54f2ed3c0-G2-r0-day-v005-proposal.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑场景/AS-f2d54f2ed3c0-G2-r0-day-v005-proposal.svg",
+      "sha256": "9eec34a07921548dd602fdd3045ee83ffc2bac7420cc8329e96811f3da75ed70"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑场景/AS-077fc698af92-G2-r0-night-v005-a1.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑场景/AS-077fc698af92-G2-r0-night-v005-a1.svg",
+      "sha256": "76ed8b7f6423899a4377a2bff14b81f7c353abcd84473034dc090275f85164cb"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑场景/AS-a8e3a60c0d81-G3-r0-day-v005-proposal.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑场景/AS-a8e3a60c0d81-G3-r0-day-v005-proposal.svg",
+      "sha256": "38d032c60dbe78058b4c13498182f21de56c20a52ecf186820ab53c359922ff9"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑场景/AS-4fbe9ee221e0-G3-r0-night-v005-a1.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑场景/AS-4fbe9ee221e0-G3-r0-night-v005-a1.svg",
+      "sha256": "b2864d378dbf6c6c06d06e916de9fd71be5556d05a3b1f1246997043b6059da5"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-b1b41d7b97f9-g4-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-b1b41d7b97f9-g4-r0-day-v004.svg",
+      "sha256": "58bdac63346822b479bda80502e1555ca7438cf465ff8623fa193cc113602df8"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-ad29cf6e7f3a-g4-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-ad29cf6e7f3a-g4-r0-night-v004.svg",
+      "sha256": "2aaacbe15808a778cf051a55af3bed32449520540219621ecd15ba5fabb95975"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-c9cde1ec7c6e-g5-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-c9cde1ec7c6e-g5-r0-day-v004.svg",
+      "sha256": "1e8829afee3ed6213641b07711d4a7e62c55da7a419c5263a45319d0923d48d1"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-be427bd23f51-g5-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-be427bd23f51-g5-r0-night-v004.svg",
+      "sha256": "dfeaf39c5edfa0c48b2bf1a68b25885a9dca9111279d9cfb54bc8d225cdfcd7e"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-24cebe648408-g6-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-24cebe648408-g6-r0-day-v004.svg",
+      "sha256": "b5c4892220d77200c128790a10762c0db005258afef5195e71a70d0dbabc71ba"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-c9461b10bc58-g6-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-c9461b10bc58-g6-r0-night-v004.svg",
+      "sha256": "8fc072ab7835b2f6f022e52632ee14a2fb59dbf9c11f0687446e031af7b36fec"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑场景/AS-a6ec2359f870-C1-r0-day-v005-proposal.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑场景/AS-a6ec2359f870-C1-r0-day-v005-proposal.svg",
+      "sha256": "840b7395f56661f2d6937ad5ea5620197db9563726f548c91a2d2466d803628a"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑场景/AS-0af7597b71be-C1-r0-night-v005-a1.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑场景/AS-0af7597b71be-C1-r0-night-v005-a1.svg",
+      "sha256": "4e7cfe2d882d234efaca9bc227a8771416da4ab078fb4bc7923af68ea8222120"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-fb7dd9520696-c2-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-fb7dd9520696-c2-r0-day-v004.svg",
+      "sha256": "42a8ed13834adc28440b96a9608e38bf302efe7c66be2b80fd91d7026a2fd72e"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-b3c107f6dcdc-c2-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-b3c107f6dcdc-c2-r0-night-v004.svg",
+      "sha256": "20a2d57a5d077b5419d1e62bd28de80d85cd2e7586c240673b96c413368326ef"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑场景/AS-c8435f6a4d65-C3-r0-day-v005-proposal.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑场景/AS-c8435f6a4d65-C3-r0-day-v005-proposal.svg",
+      "sha256": "5d480037cfaf5db82efd31aa27bf83e72c52072907fae5627b194af75f040718"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑场景/AS-2b8f2b4bd0f5-C3-r0-night-v005-a1.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑场景/AS-2b8f2b4bd0f5-C3-r0-night-v005-a1.svg",
+      "sha256": "d43bee7222f5dc5b55293a45ae4f89071302a137f437ddbc45523a6b2835512b"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑场景/AS-6f2ac9977def-S1-r0-day-v005-proposal.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑场景/AS-6f2ac9977def-S1-r0-day-v005-proposal.svg",
+      "sha256": "50924e79cbddac67109fdc8cb7497f6ce946aa4a69d61de49259c0181fd4e7dc"
+    },
+    "research/2026-10-30-ui-design-pack/assets/建筑场景/AS-76874b4b3fe1-S1-r0-night-v005-a1.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/建筑场景/AS-76874b4b3fe1-S1-r0-night-v005-a1.svg",
+      "sha256": "2ecdf6dd7584da595ed276ca4095fa18f639c2a51a898a1a0174ad6ba469f441"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-3c902a8f9eeb-s2-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-3c902a8f9eeb-s2-r0-day-v004.svg",
+      "sha256": "650a1a894cf5e0e47f929adae1b1997566b8b0561fa9be608fdd93888843d94a"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-8fa7ac69b9d0-s2-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-8fa7ac69b9d0-s2-r0-night-v004.svg",
+      "sha256": "fac01d7b681b3a56c1dbd5ccb6c10d8cf537cf7121872e268ee1e85b095ac45a"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-f18b9e7050c3-s3-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-f18b9e7050c3-s3-r0-day-v004.svg",
+      "sha256": "dcf3122427c446f67fc0a472f0407d4b945a1685f8f85a43b3e54adfc659ee82"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-0636c3c77f91-s3-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-0636c3c77f91-s3-r0-night-v004.svg",
+      "sha256": "bc1640694cbca2024e515c9dbf1ca0264683e4d271c53db77e3db6cc77da3627"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-e582333bbfcb-u1-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-e582333bbfcb-u1-r0-day-v004.svg",
+      "sha256": "89202ae87146299624d99d7632e51e2fd74f12ced57fb4f8692a7359c65633f4"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-f9948f8ff82e-u1-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-f9948f8ff82e-u1-r0-night-v004.svg",
+      "sha256": "2cfb95217f4a71f9fe6bc5ff902047764de078f5529ac362329095f3e2644128"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-ba71f4f145cc-u2-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-ba71f4f145cc-u2-r0-day-v004.svg",
+      "sha256": "afa5be2a7aeb2aceaa16b2fdd5cab1e2950128a6dc2fe34b89e3bee866fd9a19"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-ec61daa82800-u2-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-ec61daa82800-u2-r0-night-v004.svg",
+      "sha256": "5d86c10139ba69aca3a5e33505a961f85beaba7c1d0dc17c48983c3b21fc918e"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-cddd38e3bccb-u3-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-cddd38e3bccb-u3-r0-day-v004.svg",
+      "sha256": "81942f98ff92579bee14fa83ebce9c02f752ac2f8795ce0484e4a4c5cdeb3d95"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-162bdb9ff3e5-u3-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-162bdb9ff3e5-u3-r0-night-v004.svg",
+      "sha256": "720b4ca381135f0face71fe0c6250ee728492dac86df95aacacb918145a61c3c"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-4aac26bf5fb3-r1-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-4aac26bf5fb3-r1-r0-day-v004.svg",
+      "sha256": "f2136ed001a7a90631f1ac2ded8bd04bdeaf370a9b1614489604a49501a67594"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-659a09468e31-r1-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-659a09468e31-r1-r0-night-v004.svg",
+      "sha256": "7b6f2f5b856d407740ecce52503eb61208d464b1ef6b55f349dfc36cc2593240"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-7cd1bed17630-r2-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-7cd1bed17630-r2-r0-day-v004.svg",
+      "sha256": "abace2e5e8d9bee79074047770f488d01cfd6a9f488a226438ff77200dfdd9ef"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-d23cb3e13776-r2-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-d23cb3e13776-r2-r0-night-v004.svg",
+      "sha256": "07f74d94799c233fa03aad8a9f976f61eaf847a0d04bdca4a03b09097eb18ef4"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-81a6a6b4671e-r3-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-81a6a6b4671e-r3-r0-day-v004.svg",
+      "sha256": "91fc90b4ee79feff26f6ee4b0734e32df58c49a8077aa2c7759c3d4da02c3647"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-dcb6ec35058d-r3-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-dcb6ec35058d-r3-r0-night-v004.svg",
+      "sha256": "0ecf45a4d7e6c12d341ea346e103a21f1dbc336be721df3a0add14fda6f8e1f5"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-6673ae6a7d3a-n1-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-6673ae6a7d3a-n1-r0-day-v004.svg",
+      "sha256": "dda881346ddc1c8886dd76824b6b65f06a80a68f87715c917174a368dfa3b465"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-ed7d72887a0b-n1-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-ed7d72887a0b-n1-r0-night-v004.svg",
+      "sha256": "2b0b655c3afcf23a08fa644044f73fb6b1bedeea4409fcd6ca4f8ef8ec042f0c"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-df873d1e0aaf-n2-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-df873d1e0aaf-n2-r0-day-v004.svg",
+      "sha256": "8728b7108f2e0536cd80280509683f90f379f79a019618d1c6ba84a805f9ad28"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-4613c4f5e9f1-n2-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-4613c4f5e9f1-n2-r0-night-v004.svg",
+      "sha256": "edb56eb3d70ac6a9cea04dfd8d4c10d33cca4d68fba13e15af637b17225f12b2"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-54c52cd03866-n3-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-54c52cd03866-n3-r0-day-v004.svg",
+      "sha256": "73c55e71bda2fc6b9a474e13dc56f7b4d1eaeac8d1fabbe0a358b15d2882cfef"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-b69e7bc3dedc-n3-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-b69e7bc3dedc-n3-r0-night-v004.svg",
+      "sha256": "c6b9e3ab45e24163e92c91c6b8c3b688097cfbad196847a96c538a2ca93c2fc7"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-575b66426286-n4-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-575b66426286-n4-r0-day-v004.svg",
+      "sha256": "89661bf7b8d819dff62e67ca302c6c55f673837271143f4791941b02e2f2a40d"
+    },
+    "research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-a0cb24272149-n4-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/assets/旧版及地形/AS-a0cb24272149-n4-r0-night-v004.svg",
+      "sha256": "984e453ad937e0a2471d41a8f4c356bb6a5507ab46e839cc0ffc29fc2045cbe5"
+    },
+    "research/2026-10-30-ui-design-pack/g1-lower-v1/assets/buildings/g1-r0-day-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/g1-lower-v1/assets/buildings/g1-r0-day-v004.svg",
+      "sha256": "38df3ceeb86c9dfcfe08b82a001d8fbb877e8cff4007b3212d19e708d23ed528"
+    },
+    "research/2026-10-30-ui-design-pack/g1-lower-v1/assets/buildings/g1-r0-night-v004.svg": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/g1-lower-v1/assets/buildings/g1-r0-night-v004.svg",
+      "sha256": "fb69b6b1df862648ba627076370aafc4a6f64309b1d63947532e95df09ad9fb2"
+    },
+    "research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/base-cleared.png": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/base-cleared.png",
+      "sha256": "5f0562422ebd8c949d89286c4c5d05dc30730b3e46ae1d29ab2e3cd1bae5063d"
+    },
+    "research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/permanent-outer.png": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/permanent-outer.png",
+      "sha256": "fd4a3f66e8c0afa775751bd4088c9fc2fb00c72f62904dad29f8330a2996af4a"
+    },
+    "research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/permanent-inner.png": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/permanent-inner.png",
+      "sha256": "30e798768e654186f899cd1848b2f65ad2d71fda886ed75d466bf1276784df28"
+    },
+    "research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/F01-E1.png": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/F01-E1.png",
+      "sha256": "1ee2a426d40b28d08467036df0353eaeae17f40806d4fdaf0d4576581699a9e4"
+    },
+    "research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/F01-E2.png": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/day/F01-E2.png",
+      "sha256": "232e2e69d478e72374ee40ae20eb083a9a12f0cdd26dbae2692e1df9414be76e"
+    },
+    "research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/base-cleared.png": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/base-cleared.png",
+      "sha256": "dc81b3104fdfd96ae02644cf4193904372c8ecb93547b23b58ef4b7a3b5ac396"
+    },
+    "research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/permanent-outer.png": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/permanent-outer.png",
+      "sha256": "3d00cfea7a76441fddf5af65a23175246df7d53d70700ae5d0e3f642ce4b9f9e"
+    },
+    "research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/permanent-inner.png": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/permanent-inner.png",
+      "sha256": "77d025015c26498834b4eed148ec11d9986592aefee9f3d105850bd908b057ba"
+    },
+    "research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/F01-E1.png": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/F01-E1.png",
+      "sha256": "3fda36a93d37b21049b89a4a7c6b077bcb520724c98ac5b202ad7e6702204ce5"
+    },
+    "research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/F01-E2.png": {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/F01/night/F01-E2.png",
+      "sha256": "af92792a32e0a6d828a43f9e2c9827dab1ed1b2130e5b83409b0b884507b7c79"
+    }
+  },
+  "sources": [
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/r9-design-decisions.md",
+      "sha256": "95333140bd5b5f9415c65003ff1b76e2de4a922be3a5b5574b0af8632eebaeb6"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/r9-design-precheck-response.md",
+      "sha256": "99dfb0e64fd51edffdcb3e47af94f67a680671e4aef6f8e179bcecb5fef267c2"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/r9-design-a3-response.md",
+      "sha256": "d9d72c51f7df7b91185d430b121e9836ac4dcec004002a9135cb5b20461c2fa9"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/r9-design-addendum.md",
+      "sha256": "c9f238846572512fe29d655074be938aee6944864587845e26c4f182ef03ceb3"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/r9d5-decision-evidence.md",
+      "sha256": "df604dead830b1f6f5ea9fe5a83c556843be756785c61441d969d0e401cfb86b"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/_authoring/data.json",
+      "sha256": "76a06d5d67ff18e0a9584f2ebdc41877b55a55b61a4bc1f6def0b7067eb596a1"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/_authoring/scene.css",
+      "sha256": "88998c71af74be7d23dd8f630df204dc01403c8f837a82a584cb12fc635a70c8"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/_authoring/revision.css",
+      "sha256": "209233e454993bb82a7fa3bac6b78840c858304ebd6f823c5211e54217f04577"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/_authoring/revision3.css",
+      "sha256": "268cad6f8f8addc763338556ee9376cfbfc1733c1a197f2dd54f32d18083ab19"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/g1-lower-v1/manifest.json",
+      "sha256": "e48d48c681188cf88683ea75695929dfe67a741923cbe8ced8c3ac884aa676b3"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/terrain-production-v3/manifest.json",
+      "sha256": "4510f08ed4cdecb3611e2d3906ba8023287de600ba7e4e0b97e35b09c84c0549"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/r9g11-geometry-request.md",
+      "sha256": "b74d8ce96962d005cd03f97b1bf536bc7ab1505ec7193457945b78ab15b9f2d3"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-11-06-r9g11-independent-static-review.md",
+      "sha256": "45933801be84fdc5cfc57df860d6c9979df51bd5afe24e58b998d6b49abad8da"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/r9g11/geometry-request.json",
+      "sha256": "0abf76e17d1078acf3c746d02b7d8e72c4c67425035303053f35dca8c47393f0"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/DEV-ALERT/mockup.png",
+      "sha256": "11c1597a6efb3d905cff1fe27a95b2697c2eebbc287de9b92e6e6eb09cb3595f"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3-income/A-01/mockup-1280-100-night.png",
+      "sha256": "e7a6d612684b9697ed91556b45aabf541b8a23d51773d45456b8ed25d1e9ddef"
+    },
+    {
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3-income/A-INCOME-PENDING/mockup.png",
+      "sha256": "9b71dbaef2f078bf21be58c7bf228dcfc90b9475054c605152752f426273611d"
+    },
+    {
+      "path": "/System/Library/AssetsV2/com_apple_MobileAsset_Font7/3419f2a427639ad8c8e139149a287865a90fa17e.asset/AssetData/PingFang.ttc",
+      "sha256": "6bccdb1a967b2ae7e856927eb559591b2ce05656b0d4ad2764b9c9429f12c0b7"
+    }
+  ],
+  "userApprovedTerrain": false,
+  "userApprovedG1": false,
+  "mapCell": [
+    72,
+    54
+  ],
+  "mapSourceScale": 0.72,
+  "producer": "HTML/CSS/real existing SVG and PNG layers, offscreen Chromium; no product screenshot raster used"
+}

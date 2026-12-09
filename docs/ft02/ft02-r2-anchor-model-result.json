@@ -1,0 +1,2357 @@
+{
+ "scope": "Author logic model of proposed FT-02 v1.0.2 §9.2/§9.4/§10; not product code, not a platform clock test, not independent test",
+ "script_sha256": "7dca6e3851334a96823d28605db185e370871f66e0b358502306a12fa4982852",
+ "params": {
+  "BATCH": 3600,
+  "LONG_FRAME_US": 5000000,
+  "DRIFT_MS": 2000,
+  "SAVE_EVERY": 15,
+  "A0": 1791900000000
+ },
+ "cases": [
+  {
+   "case": "unit_0ms",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 0,
+   "d_mono": "进程未运行",
+   "ticks": 0,
+   "anchor_after_ms": 1791900000000,
+   "anchor_delta_ms": 0,
+   "effective_ms": 0,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 0,
+   "mode": "ONLINE",
+   "commits": 0,
+   "tick_calls": 0,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "unit_999ms",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 999,
+   "d_mono": "进程未运行",
+   "ticks": 0,
+   "anchor_after_ms": 1791900000000,
+   "anchor_delta_ms": 0,
+   "effective_ms": 0,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 0,
+   "mode": "ONLINE",
+   "commits": 0,
+   "tick_calls": 0,
+   "calc_last_open": [
+    {
+     "gap_ms": 999,
+     "cap_ms": 28800000,
+     "credit_ms": 999,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 999
+    }
+   ]
+  },
+  {
+   "case": "unit_1000ms",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 1000,
+   "d_mono": "进程未运行",
+   "ticks": 1,
+   "anchor_after_ms": 1791900001000,
+   "anchor_delta_ms": 1000,
+   "effective_ms": 1000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 1000000,
+   "mode": "ONLINE",
+   "commits": 2,
+   "tick_calls": 1,
+   "calc_last_open": [
+    {
+     "gap_ms": 1000,
+     "cap_ms": 28800000,
+     "credit_ms": 1000,
+     "truncated_ms": 0,
+     "ticks": 1,
+     "applied_ms": 1000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "unit_1999ms",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 1999,
+   "d_mono": "进程未运行",
+   "ticks": 1,
+   "anchor_after_ms": 1791900001000,
+   "anchor_delta_ms": 1000,
+   "effective_ms": 1000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 1000000,
+   "mode": "ONLINE",
+   "commits": 2,
+   "tick_calls": 1,
+   "calc_last_open": [
+    {
+     "gap_ms": 1999,
+     "cap_ms": 28800000,
+     "credit_ms": 1999,
+     "truncated_ms": 0,
+     "ticks": 1,
+     "applied_ms": 1000,
+     "remainder_ms": 999
+    },
+    {
+     "gap_ms": 999,
+     "cap_ms": 28800000,
+     "credit_ms": 999,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 999
+    }
+   ]
+  },
+  {
+   "case": "unit_1999ms_then_+1ms_reopen",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 2000,
+   "d_mono": "进程未运行",
+   "ticks": 2,
+   "anchor_after_ms": 1791900002000,
+   "anchor_delta_ms": 2000,
+   "effective_ms": 2000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 2001000,
+   "mode": "ONLINE",
+   "commits": 5,
+   "tick_calls": 1,
+   "calc_last_open": [
+    {
+     "gap_ms": 1000,
+     "cap_ms": 28800000,
+     "credit_ms": 1000,
+     "truncated_ms": 0,
+     "ticks": 1,
+     "applied_ms": 1000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "note": "999 ms remainder kept in wall-anchor, credited next time, not lost or doubled"
+  },
+  {
+   "case": "cap_8h_gap_cap-1ms",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 28799999,
+   "d_mono": "进程未运行",
+   "ticks": 28799,
+   "anchor_after_ms": 1791928799000,
+   "anchor_delta_ms": 28799000,
+   "effective_ms": 28799000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 28885394000,
+   "mode": "ONLINE",
+   "commits": 9,
+   "tick_calls": 28799,
+   "calc_last_open": [
+    {
+     "gap_ms": 28799999,
+     "cap_ms": 28800000,
+     "credit_ms": 28799999,
+     "truncated_ms": 0,
+     "ticks": 28799,
+     "applied_ms": 28799000,
+     "remainder_ms": 999
+    },
+    {
+     "gap_ms": 999,
+     "cap_ms": 28800000,
+     "credit_ms": 999,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 999
+    }
+   ]
+  },
+  {
+   "case": "cap_8h_gap_cap+0ms",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 28800000,
+   "d_mono": "进程未运行",
+   "ticks": 28800,
+   "anchor_after_ms": 1791928800000,
+   "anchor_delta_ms": 28800000,
+   "effective_ms": 28800000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 28886395000,
+   "mode": "ONLINE",
+   "commits": 9,
+   "tick_calls": 28800,
+   "calc_last_open": [
+    {
+     "gap_ms": 28800000,
+     "cap_ms": 28800000,
+     "credit_ms": 28800000,
+     "truncated_ms": 0,
+     "ticks": 28800,
+     "applied_ms": 28800000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "cap_8h_gap_cap+1ms",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 28800001,
+   "d_mono": "进程未运行",
+   "ticks": 28800,
+   "anchor_after_ms": 1791928800001,
+   "anchor_delta_ms": 28800001,
+   "effective_ms": 28800000,
+   "truncated_ms": 1,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 28886395000,
+   "mode": "ONLINE",
+   "commits": 9,
+   "tick_calls": 28800,
+   "calc_last_open": [
+    {
+     "gap_ms": 28800001,
+     "cap_ms": 28800000,
+     "credit_ms": 28800000,
+     "truncated_ms": 1,
+     "ticks": 28800,
+     "applied_ms": 28800000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "cap_16h_gap_cap-1ms",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 57599999,
+   "d_mono": "进程未运行",
+   "ticks": 57599,
+   "anchor_after_ms": 1791957599000,
+   "anchor_delta_ms": 57599000,
+   "effective_ms": 57599000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 57771791000,
+   "mode": "ONLINE",
+   "commits": 17,
+   "tick_calls": 57599,
+   "calc_last_open": [
+    {
+     "gap_ms": 57599999,
+     "cap_ms": 57600000,
+     "credit_ms": 57599999,
+     "truncated_ms": 0,
+     "ticks": 57599,
+     "applied_ms": 57599000,
+     "remainder_ms": 999
+    },
+    {
+     "gap_ms": 999,
+     "cap_ms": 57600000,
+     "credit_ms": 999,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 999
+    }
+   ]
+  },
+  {
+   "case": "cap_16h_gap_cap+0ms",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 57600000,
+   "d_mono": "进程未运行",
+   "ticks": 57600,
+   "anchor_after_ms": 1791957600000,
+   "anchor_delta_ms": 57600000,
+   "effective_ms": 57600000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 57772794000,
+   "mode": "ONLINE",
+   "commits": 17,
+   "tick_calls": 57600,
+   "calc_last_open": [
+    {
+     "gap_ms": 57600000,
+     "cap_ms": 57600000,
+     "credit_ms": 57600000,
+     "truncated_ms": 0,
+     "ticks": 57600,
+     "applied_ms": 57600000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 57600000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "cap_16h_gap_cap+1ms",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 57600001,
+   "d_mono": "进程未运行",
+   "ticks": 57600,
+   "anchor_after_ms": 1791957600001,
+   "anchor_delta_ms": 57600001,
+   "effective_ms": 57600000,
+   "truncated_ms": 1,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 57772794000,
+   "mode": "ONLINE",
+   "commits": 17,
+   "tick_calls": 57600,
+   "calc_last_open": [
+    {
+     "gap_ms": 57600001,
+     "cap_ms": 57600000,
+     "credit_ms": 57600000,
+     "truncated_ms": 1,
+     "ticks": 57600,
+     "applied_ms": 57600000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 57600000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "cap_24h_gap_cap-1ms",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 86399999,
+   "d_mono": "进程未运行",
+   "ticks": 86399,
+   "anchor_after_ms": 1791986399000,
+   "anchor_delta_ms": 86399000,
+   "effective_ms": 86399000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 86658192000,
+   "mode": "ONLINE",
+   "commits": 25,
+   "tick_calls": 86399,
+   "calc_last_open": [
+    {
+     "gap_ms": 86399999,
+     "cap_ms": 86400000,
+     "credit_ms": 86399999,
+     "truncated_ms": 0,
+     "ticks": 86399,
+     "applied_ms": 86399000,
+     "remainder_ms": 999
+    },
+    {
+     "gap_ms": 999,
+     "cap_ms": 86400000,
+     "credit_ms": 999,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 999
+    }
+   ]
+  },
+  {
+   "case": "cap_24h_gap_cap+0ms",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 86400000,
+   "d_mono": "进程未运行",
+   "ticks": 86400,
+   "anchor_after_ms": 1791986400000,
+   "anchor_delta_ms": 86400000,
+   "effective_ms": 86400000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 86659197000,
+   "mode": "ONLINE",
+   "commits": 25,
+   "tick_calls": 86400,
+   "calc_last_open": [
+    {
+     "gap_ms": 86400000,
+     "cap_ms": 86400000,
+     "credit_ms": 86400000,
+     "truncated_ms": 0,
+     "ticks": 86400,
+     "applied_ms": 86400000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 86400000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "cap_24h_gap_cap+1ms",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 86400001,
+   "d_mono": "进程未运行",
+   "ticks": 86400,
+   "anchor_after_ms": 1791986400001,
+   "anchor_delta_ms": 86400001,
+   "effective_ms": 86400000,
+   "truncated_ms": 1,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 86659197000,
+   "mode": "ONLINE",
+   "commits": 25,
+   "tick_calls": 86400,
+   "calc_last_open": [
+    {
+     "gap_ms": 86400001,
+     "cap_ms": 86400000,
+     "credit_ms": 86400000,
+     "truncated_ms": 1,
+     "ticks": 86400,
+     "applied_ms": 86400000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 86400000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "base_cap_8h_gap_8h",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 28800000,
+   "d_mono": "进程未运行",
+   "ticks": 28800,
+   "anchor_after_ms": 1791928800000,
+   "anchor_delta_ms": 28800000,
+   "effective_ms": 28800000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 28886395000,
+   "mode": "ONLINE",
+   "commits": 9,
+   "tick_calls": 28800,
+   "calc_last_open": [
+    {
+     "gap_ms": 28800000,
+     "cap_ms": 28800000,
+     "credit_ms": 28800000,
+     "truncated_ms": 0,
+     "ticks": 28800,
+     "applied_ms": 28800000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "base_cap_8h_gap_16h",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 57600000,
+   "d_mono": "进程未运行",
+   "ticks": 28800,
+   "anchor_after_ms": 1791957600000,
+   "anchor_delta_ms": 57600000,
+   "effective_ms": 28800000,
+   "truncated_ms": 28800000,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 28886395000,
+   "mode": "ONLINE",
+   "commits": 9,
+   "tick_calls": 28800,
+   "calc_last_open": [
+    {
+     "gap_ms": 57600000,
+     "cap_ms": 28800000,
+     "credit_ms": 28800000,
+     "truncated_ms": 28800000,
+     "ticks": 28800,
+     "applied_ms": 28800000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "base_cap_8h_gap_24h",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 86400000,
+   "d_mono": "进程未运行",
+   "ticks": 28800,
+   "anchor_after_ms": 1791986400000,
+   "anchor_delta_ms": 86400000,
+   "effective_ms": 28800000,
+   "truncated_ms": 57600000,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 28886395000,
+   "mode": "ONLINE",
+   "commits": 9,
+   "tick_calls": 28800,
+   "calc_last_open": [
+    {
+     "gap_ms": 86400000,
+     "cap_ms": 28800000,
+     "credit_ms": 28800000,
+     "truncated_ms": 57600000,
+     "ticks": 28800,
+     "applied_ms": 28800000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "online_10s_frames",
+   "anchor_in_ms": 1791900010000,
+   "d_wall_ms": 0,
+   "d_mono": 0,
+   "ticks": 11,
+   "anchor_after_ms": 1791900011000,
+   "anchor_delta_ms": 11000,
+   "effective_ms": 0,
+   "truncated_ms": 0,
+   "online_ticks": 11,
+   "rebase_ms": 0,
+   "coins_delta_uC": 11027000,
+   "mode": "ONLINE",
+   "commits": 1,
+   "tick_calls": 11,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "online_stall_3s_both_clocks",
+   "anchor_in_ms": 1791900010000,
+   "d_wall_ms": 3000,
+   "d_mono": 3000000,
+   "ticks": 14,
+   "anchor_after_ms": 1791900014000,
+   "anchor_delta_ms": 14000,
+   "effective_ms": 0,
+   "truncated_ms": 0,
+   "online_ticks": 14,
+   "rebase_ms": 0,
+   "coins_delta_uC": 14042000,
+   "mode": "ONLINE",
+   "commits": 1,
+   "tick_calls": 14,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "sleep_both_clocks_+9h",
+   "anchor_in_ms": 1791900010000,
+   "d_wall_ms": 32400000,
+   "d_mono": 32400000000,
+   "ticks": 28811,
+   "anchor_after_ms": 1791932411000,
+   "anchor_delta_ms": 32411000,
+   "effective_ms": 28800000,
+   "truncated_ms": 3600000,
+   "online_ticks": 11,
+   "rebase_ms": 0,
+   "coins_delta_uC": 28897430000,
+   "mode": "ONLINE",
+   "commits": 10,
+   "tick_calls": 28811,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 32400000,
+     "cap_ms": 28800000,
+     "credit_ms": 28800000,
+     "truncated_ms": 3600000,
+     "ticks": 28800,
+     "applied_ms": 28800000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "sleep_wall_only_+9h_mono_paused",
+   "anchor_in_ms": 1791900010000,
+   "d_wall_ms": 32400000,
+   "d_mono": 16000,
+   "ticks": 28811,
+   "anchor_after_ms": 1791932411000,
+   "anchor_delta_ms": 32411000,
+   "effective_ms": 28800000,
+   "truncated_ms": 3600000,
+   "online_ticks": 11,
+   "rebase_ms": 0,
+   "coins_delta_uC": 28897430000,
+   "mode": "ONLINE",
+   "commits": 10,
+   "tick_calls": 28811,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 32400000,
+     "cap_ms": 28800000,
+     "credit_ms": 28800000,
+     "truncated_ms": 3600000,
+     "ticks": 28800,
+     "applied_ms": 28800000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "wall_jump_forward_2h",
+   "anchor_in_ms": 1791900010000,
+   "d_wall_ms": 7200000,
+   "d_mono": 16000,
+   "ticks": 7211,
+   "anchor_after_ms": 1791907211000,
+   "anchor_delta_ms": 7211000,
+   "effective_ms": 7200000,
+   "truncated_ms": 0,
+   "online_ticks": 11,
+   "rebase_ms": 0,
+   "coins_delta_uC": 7232630000,
+   "mode": "ONLINE",
+   "commits": 4,
+   "tick_calls": 7211,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 7200000,
+     "cap_ms": 28800000,
+     "credit_ms": 7200000,
+     "truncated_ms": 0,
+     "ticks": 7200,
+     "applied_ms": 7200000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "mono_only_anomaly_+5h",
+   "anchor_in_ms": 1791900010000,
+   "d_wall_ms": 16,
+   "d_mono": 18000000000,
+   "ticks": 11,
+   "anchor_after_ms": 1791900011000,
+   "anchor_delta_ms": 11000,
+   "effective_ms": 0,
+   "truncated_ms": 0,
+   "online_ticks": 11,
+   "rebase_ms": 0,
+   "coins_delta_uC": 11027000,
+   "mode": "ONLINE",
+   "commits": 1,
+   "tick_calls": 11,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 16,
+     "cap_ms": 28800000,
+     "credit_ms": 16,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 16
+    }
+   ]
+  },
+  {
+   "case": "resume_signal_no_delta",
+   "anchor_in_ms": 1791900010000,
+   "d_wall_ms": 16,
+   "d_mono": 16000,
+   "ticks": 11,
+   "anchor_after_ms": 1791900011000,
+   "anchor_delta_ms": 11000,
+   "effective_ms": 0,
+   "truncated_ms": 0,
+   "online_ticks": 11,
+   "rebase_ms": 0,
+   "coins_delta_uC": 11027000,
+   "mode": "ONLINE",
+   "commits": 1,
+   "tick_calls": 11,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 16,
+     "cap_ms": 28800000,
+     "credit_ms": 16,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 16
+    }
+   ]
+  },
+  {
+   "case": "wall_rollback_-2h",
+   "anchor_in_ms": 1791900010000,
+   "d_wall_ms": -7200000,
+   "d_mono": 16000,
+   "ticks": 11,
+   "anchor_after_ms": 1791900011000,
+   "anchor_delta_ms": 11000,
+   "effective_ms": 0,
+   "truncated_ms": 0,
+   "online_ticks": 11,
+   "rebase_ms": 0,
+   "coins_delta_uC": 11027000,
+   "mode": "ONLINE",
+   "commits": 1,
+   "tick_calls": 11,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "rollback_-2h_then_closed_1h_then_2h",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": "-2h,+1h,+2h",
+   "d_mono": "16ms",
+   "ticks": 3615,
+   "anchor_after_ms": 1791903615000,
+   "anchor_delta_ms": 3615000,
+   "effective_ms": 3600000,
+   "truncated_ms": 0,
+   "online_ticks": 15,
+   "rebase_ms": 0,
+   "coins_delta_uC": 3625839000,
+   "mode": "ONLINE",
+   "commits": 5,
+   "tick_calls": 3600,
+   "calc_last_open": [
+    {
+     "gap_ms": 3600000,
+     "cap_ms": 28800000,
+     "credit_ms": 3600000,
+     "truncated_ms": 0,
+     "ticks": 3600,
+     "applied_ms": 3600000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "ticks_after_1h_reopen": 0,
+   "note": "rollback is never re-credited; it reduces later offline credit by up to the rollback amount"
+  },
+  {
+   "case": "C0_commit_fail_then_crash_reopen_+10min",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 33000000,
+   "d_mono": "进程未运行",
+   "ticks": 28800,
+   "anchor_after_ms": 1791933000000,
+   "anchor_delta_ms": 33000000,
+   "effective_ms": 28800000,
+   "truncated_ms": 4200000,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 28886395000,
+   "mode": "ONLINE",
+   "commits": 9,
+   "tick_calls": 28800,
+   "calc_last_open": [
+    {
+     "gap_ms": 33000000,
+     "cap_ms": 28800000,
+     "credit_ms": 28800000,
+     "truncated_ms": 4200000,
+     "ticks": 28800,
+     "applied_ms": 28800000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ]
+  },
+  {
+   "case": "C0_commit_fail_retry_same_candidate_+10min",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 33000000,
+   "d_mono": "进程未运行",
+   "ticks": 29400,
+   "anchor_after_ms": 1791933000000,
+   "anchor_delta_ms": 33000000,
+   "effective_ms": 29400000,
+   "truncated_ms": 3600000,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 29488200000,
+   "mode": "ONLINE",
+   "commits": 11,
+   "tick_calls": 29400,
+   "calc_last_open": [
+    {
+     "gap_ms": 32400000,
+     "cap_ms": 28800000,
+     "credit_ms": 28800000,
+     "truncated_ms": 3600000,
+     "ticks": 28800,
+     "applied_ms": 28800000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 600000,
+     "cap_ms": 28800000,
+     "credit_ms": 600000,
+     "truncated_ms": 0,
+     "ticks": 600,
+     "applied_ms": 600000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "retry_candidate_fixed": true
+  },
+  {
+   "case": "batch2_commit_fail_retry",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 10800000,
+   "d_mono": "进程未运行",
+   "ticks": 10800,
+   "anchor_after_ms": 1791910800000,
+   "anchor_delta_ms": 10800000,
+   "effective_ms": 10800000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 10832397000,
+   "mode": "ONLINE",
+   "commits": 4,
+   "tick_calls": 10800,
+   "calc_last_open": [
+    {
+     "gap_ms": 10800000,
+     "cap_ms": 28800000,
+     "credit_ms": 10800000,
+     "truncated_ms": 0,
+     "ticks": 10800,
+     "applied_ms": 10800000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "report_while_halted": {
+    "ticks": 3600,
+    "coins": 3610795000
+   },
+   "tick_calls_before_retry": 7200,
+   "recomputed_ticks": 0
+  },
+  {
+   "case": "kill_before_batch1_commit_reopen_+5s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 10805000,
+   "d_mono": "进程未运行",
+   "ticks": 10805,
+   "anchor_after_ms": 1791910805000,
+   "anchor_delta_ms": 10805000,
+   "effective_ms": 10805000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 10837409000,
+   "mode": "ONLINE",
+   "commits": 6,
+   "tick_calls": 10805,
+   "calc_last_open": [
+    {
+     "gap_ms": 5000,
+     "cap_ms": 28800000,
+     "credit_ms": 5000,
+     "truncated_ms": 0,
+     "ticks": 5,
+     "applied_ms": 5000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "recomputed_after_crash": 3600
+  },
+  {
+   "case": "kill_before_batch2_commit_reopen_+5s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 10805000,
+   "d_mono": "进程未运行",
+   "ticks": 10805,
+   "anchor_after_ms": 1791910805000,
+   "anchor_delta_ms": 10805000,
+   "effective_ms": 10805000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 10837409000,
+   "mode": "ONLINE",
+   "commits": 6,
+   "tick_calls": 7205,
+   "calc_last_open": [
+    {
+     "gap_ms": 5000,
+     "cap_ms": 28800000,
+     "credit_ms": 5000,
+     "truncated_ms": 0,
+     "ticks": 5,
+     "applied_ms": 5000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "recomputed_after_crash": 3600
+  },
+  {
+   "case": "kill_before_batch3_commit_reopen_+5s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 10805000,
+   "d_mono": "进程未运行",
+   "ticks": 10805,
+   "anchor_after_ms": 1791910805000,
+   "anchor_delta_ms": 10805000,
+   "effective_ms": 10805000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 10837409000,
+   "mode": "ONLINE",
+   "commits": 6,
+   "tick_calls": 3605,
+   "calc_last_open": [
+    {
+     "gap_ms": 5000,
+     "cap_ms": 28800000,
+     "credit_ms": 5000,
+     "truncated_ms": 0,
+     "ticks": 5,
+     "applied_ms": 5000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "recomputed_after_crash": 3600
+  },
+  {
+   "case": "kill_after_batch1_commit_reopen_+5s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 10805000,
+   "d_mono": "进程未运行",
+   "ticks": 10805,
+   "anchor_after_ms": 1791910805000,
+   "anchor_delta_ms": 10805000,
+   "effective_ms": 10805000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 10837409000,
+   "mode": "ONLINE",
+   "commits": 6,
+   "tick_calls": 7205,
+   "calc_last_open": [
+    {
+     "gap_ms": 5000,
+     "cap_ms": 28800000,
+     "credit_ms": 5000,
+     "truncated_ms": 0,
+     "ticks": 5,
+     "applied_ms": 5000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "recomputed_after_crash": 0
+  },
+  {
+   "case": "kill_after_batch2_commit_reopen_+5s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 10805000,
+   "d_mono": "进程未运行",
+   "ticks": 10805,
+   "anchor_after_ms": 1791910805000,
+   "anchor_delta_ms": 10805000,
+   "effective_ms": 10805000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 10837409000,
+   "mode": "ONLINE",
+   "commits": 6,
+   "tick_calls": 3605,
+   "calc_last_open": [
+    {
+     "gap_ms": 5000,
+     "cap_ms": 28800000,
+     "credit_ms": 5000,
+     "truncated_ms": 0,
+     "ticks": 5,
+     "applied_ms": 5000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "recomputed_after_crash": 0
+  },
+  {
+   "case": "kill_after_batch3_commit_reopen_+5s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 10805000,
+   "d_mono": "进程未运行",
+   "ticks": 10805,
+   "anchor_after_ms": 1791910805000,
+   "anchor_delta_ms": 10805000,
+   "effective_ms": 10805000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 10837409000,
+   "mode": "ONLINE",
+   "commits": 6,
+   "tick_calls": 5,
+   "calc_last_open": [
+    {
+     "gap_ms": 5000,
+     "cap_ms": 28800000,
+     "credit_ms": 5000,
+     "truncated_ms": 0,
+     "ticks": 5,
+     "applied_ms": 5000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "recomputed_after_crash": 0
+  },
+  {
+   "case": "kill_after_C0_reopen_+1h",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 36000000,
+   "d_mono": "进程未运行",
+   "ticks": 32400,
+   "anchor_after_ms": 1791936000000,
+   "anchor_delta_ms": 36000000,
+   "effective_ms": 32400000,
+   "truncated_ms": 3600000,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 32497194000,
+   "mode": "ONLINE",
+   "commits": 11,
+   "tick_calls": 32400,
+   "calc_last_open": [
+    {
+     "gap_ms": 3600000,
+     "cap_ms": 28800000,
+     "credit_ms": 3600000,
+     "truncated_ms": 0,
+     "ticks": 3600,
+     "applied_ms": 3600000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "note": "fixed job target 28800 finished first, then the new 1 h gap is its own recovery"
+  },
+  {
+   "case": "repeated_recovery_x4",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 7200030,
+   "d_mono": "进程未运行",
+   "ticks": 7200,
+   "anchor_after_ms": 1791907200000,
+   "anchor_delta_ms": 7200000,
+   "effective_ms": 7200000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 7221594000,
+   "mode": "ONLINE",
+   "commits": 7,
+   "tick_calls": 0,
+   "calc_last_open": [
+    {
+     "gap_ms": 30,
+     "cap_ms": 28800000,
+     "credit_ms": 30,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 30
+    }
+   ]
+  },
+  {
+   "case": "online_20s_kill_unsaved_reopen",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 20500,
+   "d_mono": "进程被杀",
+   "ticks": 20,
+   "anchor_after_ms": 1791900020000,
+   "anchor_delta_ms": 20000,
+   "effective_ms": 5000,
+   "truncated_ms": 0,
+   "online_ticks": 15,
+   "rebase_ms": 0,
+   "coins_delta_uC": 20057000,
+   "mode": "ONLINE",
+   "commits": 3,
+   "tick_calls": 5,
+   "calc_last_open": [
+    {
+     "gap_ms": 5500,
+     "cap_ms": 28800000,
+     "credit_ms": 5500,
+     "truncated_ms": 0,
+     "ticks": 5,
+     "applied_ms": 5000,
+     "remainder_ms": 500
+    },
+    {
+     "gap_ms": 500,
+     "cap_ms": 28800000,
+     "credit_ms": 500,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 500
+    }
+   ],
+   "disk_t_at_kill": 15
+  },
+  {
+   "case": "bankrupt_left_9h_load_new_round_then_10s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 32410000,
+   "d_mono": "进程未运行",
+   "ticks": 10,
+   "anchor_after_ms": 1791932410000,
+   "anchor_delta_ms": 32410000,
+   "effective_ms": 10000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 32400000,
+   "coins_delta_uC": null,
+   "mode": "ONLINE",
+   "commits": 4,
+   "tick_calls": 10,
+   "calc_last_open": [
+    {
+     "gap_ms": 10000,
+     "cap_ms": 28800000,
+     "credit_ms": 10000,
+     "truncated_ms": 0,
+     "ticks": 10,
+     "applied_ms": 10000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "new_round_anchor_ms": 1791932400000,
+   "new_round_anchor_equals_now": true
+  },
+  {
+   "case": "new_round_save_fail_retry_after_1h",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 36005000,
+   "d_mono": "进程未运行",
+   "ticks": 5,
+   "anchor_after_ms": 1791936005000,
+   "anchor_delta_ms": 36005000,
+   "effective_ms": 5000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 36000000,
+   "coins_delta_uC": null,
+   "mode": "ONLINE",
+   "commits": 4,
+   "tick_calls": 5,
+   "calc_last_open": [
+    {
+     "gap_ms": 5000,
+     "cap_ms": 28800000,
+     "credit_ms": 5000,
+     "truncated_ms": 0,
+     "ticks": 5,
+     "applied_ms": 5000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "retry_anchor_ms": 1791936000000,
+   "retry_anchor_is_retry_time": true
+  },
+  {
+   "case": "new_round_save_fail_then_crash_reopen",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 36000000,
+   "d_mono": "进程未运行",
+   "ticks": 0,
+   "anchor_after_ms": 1791900000000,
+   "anchor_delta_ms": 0,
+   "effective_ms": 0,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 0,
+   "mode": "BANKRUPT",
+   "commits": 0,
+   "tick_calls": 0,
+   "calc_last_open": [],
+   "mode_after_reopen": "BANKRUPT"
+  },
+  {
+   "case": "bankrupt_during_catchup_then_+2h",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 18000000,
+   "d_mono": "进程未运行",
+   "ticks": 5001,
+   "anchor_after_ms": 1791905001000,
+   "anchor_delta_ms": 5001000,
+   "effective_ms": 5001000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 5015997000,
+   "mode": "BANKRUPT",
+   "commits": 3,
+   "tick_calls": 0,
+   "calc_last_open": [],
+   "last_report": {
+    "bankrupt": 1,
+    "coins": 5015997000,
+    "credit": 10800000,
+    "dropped_ticks": 5799,
+    "job": 1,
+    "ticks": 5001,
+    "trunc": 0
+   }
+  },
+  {
+   "case": "new_round_with_wall_1h_behind_anchor",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": -3600000,
+   "d_mono": "进程未运行",
+   "ticks": 0,
+   "anchor_after_ms": 1791900000000,
+   "anchor_delta_ms": 0,
+   "effective_ms": 0,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": null,
+   "mode": "ONLINE",
+   "commits": 1,
+   "tick_calls": 0,
+   "calc_last_open": [],
+   "anchor_not_decreased": true
+  },
+  {
+   "case": "online_3600s_vs_offline_3600s",
+   "online": {
+    "t": 3600,
+    "coins": 5610795000,
+    "chain": 120567015263061608
+   },
+   "offline": {
+    "t": 3600,
+    "coins": 5610795000,
+    "chain": 120567015263061608
+   },
+   "equal": true
+  },
+  {
+   "case": "ir02_online_periodic_save_fail_t15_retry_+10s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 25000,
+   "d_mono": "16ms 帧 + 10 s 停在 HALTED",
+   "ticks": 25,
+   "anchor_after_ms": 1791900025000,
+   "anchor_delta_ms": 25000,
+   "effective_ms": 10000,
+   "truncated_ms": 0,
+   "online_ticks": 15,
+   "rebase_ms": 0,
+   "coins_delta_uC": 25069000,
+   "mode": "ONLINE",
+   "commits": 4,
+   "tick_calls": 25,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 10000,
+     "cap_ms": 28800000,
+     "credit_ms": 10000,
+     "truncated_ms": 0,
+     "ticks": 10,
+     "applied_ms": 10000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "at_halt": {
+    "live_t": 14,
+    "live_coins_uC": 2014042000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 15,
+    "candidate_bankrupt": 0,
+    "candidate_repairs": 0,
+    "candidate_round": 0,
+    "pending_kind": "periodic",
+    "disk_t": 0,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 14,
+     "coins": 2014042000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 2
+   },
+   "retry_payload_equal": true,
+   "retry_seq": 3,
+   "note": "retry commits t=15 unchanged, then recovery credits the 10 s halted"
+  },
+  {
+   "case": "ir02_online_periodic_save_fail_t15_then_crash_reopen_+10s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 25000,
+   "d_mono": "进程被杀",
+   "ticks": 25,
+   "anchor_after_ms": 1791900025000,
+   "anchor_delta_ms": 25000,
+   "effective_ms": 25000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 25069000,
+   "mode": "ONLINE",
+   "commits": 3,
+   "tick_calls": 25,
+   "calc_last_open": [
+    {
+     "gap_ms": 25000,
+     "cap_ms": 28800000,
+     "credit_ms": 25000,
+     "truncated_ms": 0,
+     "ticks": 25,
+     "applied_ms": 25000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "at_halt": {
+    "live_t": 14,
+    "live_coins_uC": 2014042000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 15,
+    "candidate_bankrupt": 0,
+    "candidate_repairs": 0,
+    "candidate_round": 0,
+    "pending_kind": "periodic",
+    "disk_t": 0,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 14,
+     "coins": 2014042000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 2
+   },
+   "mode_after_reopen": "ONLINE",
+   "note": "memory (t=14) and candidate (t=15) dropped; disk t=0; 25 s re-credited offline"
+  },
+  {
+   "case": "ir02_online_bankrupt_event_save_fail_retry_+5s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 15000,
+   "d_mono": "16ms 帧 + 5 s 停在 HALTED",
+   "ticks": 8,
+   "anchor_after_ms": 1791900008000,
+   "anchor_delta_ms": 8000,
+   "effective_ms": 0,
+   "truncated_ms": 0,
+   "online_ticks": 8,
+   "rebase_ms": 0,
+   "coins_delta_uC": 8021000,
+   "mode": "BANKRUPT",
+   "commits": 1,
+   "tick_calls": 0,
+   "calc_last_open": [],
+   "at_halt": {
+    "live_t": 7,
+    "live_coins_uC": 2007021000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 8,
+    "candidate_bankrupt": 1,
+    "candidate_repairs": 0,
+    "candidate_round": 0,
+    "pending_kind": "event",
+    "disk_t": 0,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 7,
+     "coins": 2007021000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 2
+   },
+   "mode_after_retry": "BANKRUPT"
+  },
+  {
+   "case": "ir02_online_bankrupt_event_save_fail_then_crash_reopen_+5s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 15000,
+   "d_mono": "进程被杀",
+   "ticks": 8,
+   "anchor_after_ms": 1791900008000,
+   "anchor_delta_ms": 8000,
+   "effective_ms": 8000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 8021000,
+   "mode": "BANKRUPT",
+   "commits": 2,
+   "tick_calls": 8,
+   "calc_last_open": [
+    {
+     "gap_ms": 15000,
+     "cap_ms": 28800000,
+     "credit_ms": 15000,
+     "truncated_ms": 0,
+     "ticks": 15,
+     "applied_ms": 15000,
+     "remainder_ms": 0
+    }
+   ],
+   "at_halt": {
+    "live_t": 7,
+    "live_coins_uC": 2007021000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 8,
+    "candidate_bankrupt": 1,
+    "candidate_repairs": 0,
+    "candidate_round": 0,
+    "pending_kind": "event",
+    "disk_t": 0,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 7,
+     "coins": 2007021000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 2
+   },
+   "mode_after_reopen": "BANKRUPT"
+  },
+  {
+   "case": "ir02_online_repair_event_save_fail_retry_+5s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 16000,
+   "d_mono": "16ms 帧 + 5 s 停在 HALTED",
+   "ticks": 16,
+   "anchor_after_ms": 1791900016000,
+   "anchor_delta_ms": 16000,
+   "effective_ms": 7000,
+   "truncated_ms": 0,
+   "online_ticks": 9,
+   "rebase_ms": 0,
+   "coins_delta_uC": 16043000,
+   "mode": "ONLINE",
+   "commits": 4,
+   "tick_calls": 16,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 7000,
+     "cap_ms": 28800000,
+     "credit_ms": 7000,
+     "truncated_ms": 0,
+     "ticks": 7,
+     "applied_ms": 7000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "at_halt": {
+    "live_t": 7,
+    "live_coins_uC": 2007021000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 8,
+    "candidate_bankrupt": 0,
+    "candidate_repairs": 1,
+    "candidate_round": 0,
+    "pending_kind": "event",
+    "disk_t": 0,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 7,
+     "coins": 2007021000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 2
+   },
+   "mode_after_retry": "ONLINE"
+  },
+  {
+   "case": "ir02_online_repair_event_save_fail_then_crash_reopen_+5s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 15000,
+   "d_mono": "进程被杀",
+   "ticks": 15,
+   "anchor_after_ms": 1791900015000,
+   "anchor_delta_ms": 15000,
+   "effective_ms": 15000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 15042000,
+   "mode": "ONLINE",
+   "commits": 3,
+   "tick_calls": 15,
+   "calc_last_open": [
+    {
+     "gap_ms": 15000,
+     "cap_ms": 28800000,
+     "credit_ms": 15000,
+     "truncated_ms": 0,
+     "ticks": 15,
+     "applied_ms": 15000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "at_halt": {
+    "live_t": 7,
+    "live_coins_uC": 2007021000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 8,
+    "candidate_bankrupt": 0,
+    "candidate_repairs": 1,
+    "candidate_round": 0,
+    "pending_kind": "event",
+    "disk_t": 0,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 7,
+     "coins": 2007021000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 2
+   },
+   "mode_after_reopen": "ONLINE"
+  },
+  {
+   "case": "ir04_online_manual_new_round_save_fail_retry_+1h",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 3620000,
+   "d_mono": "16ms 帧 + 1 h 停在 HALTED",
+   "ticks": 20,
+   "anchor_after_ms": 1791903620000,
+   "anchor_delta_ms": 3620000,
+   "effective_ms": 0,
+   "truncated_ms": 0,
+   "online_ticks": 20,
+   "rebase_ms": 3600000,
+   "coins_delta_uC": null,
+   "mode": "ONLINE",
+   "commits": 3,
+   "tick_calls": 20,
+   "calc_last_open": [
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "at_halt": {
+    "live_t": 20,
+    "live_coins_uC": 2020057000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 20,
+    "candidate_bankrupt": 0,
+    "candidate_repairs": 0,
+    "candidate_round": 1,
+    "pending_kind": "new_round",
+    "disk_t": 15,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 20,
+     "coins": 2020057000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 3
+   },
+   "retry_anchor_ms": 1791903620000,
+   "round_after_retry": 1
+  },
+  {
+   "case": "ir04_online_manual_new_round_save_fail_then_crash_reopen_+1h",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 3620000,
+   "d_mono": "进程被杀",
+   "ticks": 3620,
+   "anchor_after_ms": 1791903620000,
+   "anchor_delta_ms": 3620000,
+   "effective_ms": 3605000,
+   "truncated_ms": 0,
+   "online_ticks": 15,
+   "rebase_ms": 0,
+   "coins_delta_uC": 3630857000,
+   "mode": "ONLINE",
+   "commits": 5,
+   "tick_calls": 3605,
+   "calc_last_open": [
+    {
+     "gap_ms": 3605000,
+     "cap_ms": 28800000,
+     "credit_ms": 3605000,
+     "truncated_ms": 0,
+     "ticks": 3605,
+     "applied_ms": 3605000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "at_halt": {
+    "live_t": 20,
+    "live_coins_uC": 2020057000,
+    "live_bankrupt": 0,
+    "live_repairs": 0,
+    "live_round": 0,
+    "candidate_t": 20,
+    "candidate_bankrupt": 0,
+    "candidate_repairs": 0,
+    "candidate_round": 1,
+    "pending_kind": "new_round",
+    "disk_t": 15,
+    "disk_round": 0,
+    "mode": "HALTED",
+    "display": {
+     "source": "memory",
+     "t": 20,
+     "coins": 2020057000,
+     "round": 0,
+     "bankrupt": 0,
+     "repairs": 0,
+     "footer": "保存故障·重试"
+    },
+    "failed_seq": 3
+   },
+   "mode_after_reopen": "ONLINE",
+   "round_after_reopen": 0
+  },
+  {
+   "case": "ir03_valid_mid_job_t3600",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "valid",
+   "reasons": []
+  },
+  {
+   "case": "ir03_valid_finished_job_report",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "valid",
+   "reasons": []
+  },
+  {
+   "case": "ir03_valid_bankrupt_report",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "valid",
+   "reasons": []
+  },
+  {
+   "case": "ir03_reviewer_job_target86400_credit1000_next_job2",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "target_t - start_t != credit // 1000",
+   "reasons": [
+    "target_t - start_t != credit // 1000"
+   ]
+  },
+  {
+   "case": "ir03_reviewer_job_exact_next_job1",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "target_t - start_t != credit // 1000",
+   "reasons": [
+    "job != next_job - 1",
+    "target_t - start_t != credit // 1000"
+   ]
+  },
+  {
+   "case": "ir03_job_credit_over_cap",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "credit not in [1000, cap_ms]",
+   "reasons": [
+    "credit not in [1000, cap_ms]"
+   ]
+  },
+  {
+   "case": "ir03_job_zero_tick_credit999",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "credit not in [1000, cap_ms]",
+   "reasons": [
+    "credit not in [1000, cap_ms]"
+   ]
+  },
+  {
+   "case": "ir03_job_c0_gap_mismatch",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "wall0 - start_anchor != credit + trunc",
+   "reasons": [
+    "wall0 - start_anchor != credit + trunc"
+   ]
+  },
+  {
+   "case": "ir03_job_trunc_without_full_credit",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "trunc > 0 but credit != cap_ms",
+   "reasons": [
+    "trunc > 0 but credit != cap_ms"
+   ]
+  },
+  {
+   "case": "ir03_job_rep_ticks_mismatch",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "rep_ticks != t - start_t",
+   "reasons": [
+    "rep_ticks != t - start_t"
+   ]
+  },
+  {
+   "case": "ir03_job_number_not_next_job_minus_1",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "job != next_job - 1",
+   "reasons": [
+    "job != next_job - 1"
+   ]
+  },
+  {
+   "case": "ir03_job_anchor_identity",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "job anchor identity",
+   "reasons": [
+    "job anchor identity"
+   ]
+  },
+  {
+   "case": "ir03_job_t_beyond_target",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "t not in [start_t, target_t]",
+   "reasons": [
+    "t not in [start_t, target_t]",
+    "rep_ticks != t - start_t",
+    "job anchor identity"
+   ]
+  },
+  {
+   "case": "ir03_job_negative_trunc",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "job int range trunc",
+   "reasons": [
+    "job int range trunc"
+   ]
+  },
+  {
+   "case": "ir03_job_float_credit",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "job int range credit",
+   "reasons": [
+    "job int range credit"
+   ]
+  },
+  {
+   "case": "ir03_job_bool_rep_ticks",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "job int range rep_ticks",
+   "reasons": [
+    "job int range rep_ticks"
+   ]
+  },
+  {
+   "case": "ir03_job_missing_key_wall0",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "job keys",
+   "reasons": [
+    "job keys"
+   ]
+  },
+  {
+   "case": "ir03_job_extra_key",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "job keys",
+   "reasons": [
+    "job keys"
+   ]
+  },
+  {
+   "case": "ir03_bankrupt_save_with_job",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "bankrupt save holds a job",
+   "reasons": [
+    "bankrupt save holds a job"
+   ]
+  },
+  {
+   "case": "ir03_negative_t",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "int range t",
+   "reasons": [
+    "int range t"
+   ]
+  },
+  {
+   "case": "ir03_report_ticks_plus_dropped_mismatch",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "report ticks + dropped != credit // 1000",
+   "reasons": [
+    "report ticks + dropped != credit // 1000"
+   ]
+  },
+  {
+   "case": "ir03_report_dropped_without_bankrupt",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "report dropped ticks without bankrupt",
+   "reasons": [
+    "report dropped ticks without bankrupt"
+   ]
+  },
+  {
+   "case": "ir03_report_job_not_below_next_job",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "report job >= next_job",
+   "reasons": [
+    "report job >= next_job"
+   ]
+  },
+  {
+   "case": "ir03_report_job_not_below_running_job",
+   "group": "IR-03",
+   "hash_ok": true,
+   "verdict": "invalid",
+   "expected_reason": "report job >= running job",
+   "reasons": [
+    "report job >= running job"
+   ]
+  },
+  {
+   "case": "ir03_hash_valid_bad_job_on_top_fallback_reopen_+1s",
+   "anchor_in_ms": 1791900000000,
+   "d_wall_ms": 1000,
+   "d_mono": "进程未运行",
+   "ticks": 1,
+   "anchor_after_ms": 1791900001000,
+   "anchor_delta_ms": 1000,
+   "effective_ms": 1000,
+   "truncated_ms": 0,
+   "online_ticks": 0,
+   "rebase_ms": 0,
+   "coins_delta_uC": 1000000,
+   "mode": "ONLINE",
+   "commits": 3,
+   "tick_calls": 1,
+   "calc_last_open": [
+    {
+     "gap_ms": 1000,
+     "cap_ms": 28800000,
+     "credit_ms": 1000,
+     "truncated_ms": 0,
+     "ticks": 1,
+     "applied_ms": 1000,
+     "remainder_ms": 0
+    },
+    {
+     "gap_ms": 0,
+     "cap_ms": 28800000,
+     "credit_ms": 0,
+     "truncated_ms": 0,
+     "ticks": 0,
+     "applied_ms": 0,
+     "remainder_ms": 0
+    }
+   ],
+   "quarantined": [
+    {
+     "seq": 2,
+     "reasons": [
+      "target_t - start_t != credit // 1000"
+     ]
+    }
+   ],
+   "note": "the bad job (credit 1000, target 86400) is never run; real gap 1000 ms -> 1 tick"
+  }
+ ],
+ "failures": [],
+ "ok": true
+}

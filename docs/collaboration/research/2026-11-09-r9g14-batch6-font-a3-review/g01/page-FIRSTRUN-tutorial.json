@@ -1,0 +1,20 @@
+{
+  "page": "FIRSTRUN-tutorial",
+  "sha256_note": "sha256_from_list 抄自 todo.json，未由本人重算",
+  "before_compared": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b5/jobs/firstrun-shot/screens/firstrun-1280x720-tutorial.png",
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b5/jobs/firstrun-shot/screens/firstrun-1920x1080-tutorial.png"
+  ],
+  "before_reason": "按钮“复看/从这里开始/跳过此步/关闭”文字几乎贴满按钮边框，怀疑换字体后变宽；对照后确认第五批同样贴边，不是本轮引起。",
+  "page_observations": [
+    "未见缺字/回退字形。教程列表 8 行、说明行“引导只给建议，不锁建造；…也不改动游戏。”均单行完整，行数与第五批一致。",
+    "按钮内边距很紧（文字几乎贴边），与第五批相同，非换字体引起，不记 font-issue。",
+    "层次变化（推断为换字体所致，非缺陷）：第五批中“TUT-01…TUT-08”、“0 / 8”等拉丁/数字因旧主题字面 Open Sans SemiBold 而显得加粗，本批统一为 Regular，编号不再比中文标题突出；列表整体更均匀，但 ID 与标题之间的视觉强调消失。是否需要恢复强调属设计决定，此处只记录。",
+    "符号：信息行“已完成 0／8 · 已跳过 0 · 已阅读帮助 0／14”分隔点由第五批的窄点变为全角，“／”为全角形，行明显变宽变松（§5-1），仍在对话框内。",
+    "底部提示条“已从 TUT-01 首次供电 开始引导（教程进度已保存）”在提示条内，与第五批相同。"
+  ],
+  "rows": [
+    {"window": "1280x720", "scale": 100, "theme": "day", "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/firstrun-shot/screens/firstrun-1280x720-tutorial.png", "sha256_from_list": "30e363fad3a73c4e873123b7a8093d7a846a500f9e5540d9284dc2d0c50934de（未由本人重算）", "result": "font-ok", "issues": [], "observations": ["按钮文字贴边（第五批同样，非本轮）", "TUT 编号不再加粗（旧 SemiBold 拉丁效应消失）", "信息行·／变宽偏松"], "before_read": true, "viewed": true},
+    {"window": "1920x1080", "scale": 100, "theme": "day", "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b6-r2/jobs/firstrun-shot/screens/firstrun-1920x1080-tutorial.png", "sha256_from_list": "df712e3d58df93f2842da06491f60a87b8cd5d26cd60dbfe4852b4289c38d33d（未由本人重算）", "result": "font-ok", "issues": [], "observations": ["同 1280：按钮贴边为既有；编号不再加粗；信息行偏松"], "before_read": true, "viewed": true}
+  ]
+}

@@ -1,0 +1,10 @@
+PASS A_unguarded_v101_argv A1 link alias -> U                   -> SPAWNED exit=0  protected_diff=['~Library/Application Support/EnergyFactoryFormalF1/godot.log']
+PASS A_unguarded_v101_argv A2 absent subdir of U                -> SPAWNED exit=0  protected_diff=['+Library/Application Support/EnergyFactoryFormalF1/run1', '+Library/Application Support/EnergyFactoryFormalF1/run1/godot.log', '~Library/Application Support/EnergyFactoryFormalF1']
+PASS A_unguarded_v101_argv A3 godot.log link -> U/victim.txt    -> SPAWNED exit=0  protected_diff=['~Library/Application Support/EnergyFactoryFormalF1/victim.txt']
+   A: $T/home/.../EnergyFactoryFormalF1/godot.log first bytes now: b'Godot Engine v4.7.'
+   A: $T/home/.../EnergyFactoryFormalF1/victim.txt first bytes now: b'Godot Engine v4.7.'
+PASS B_guarded A1 link alias -> U                   -> REJECT overlaps protected dir $T/home/Library/Application Support/EnergyFactoryFormalF1 protected_diff=[]
+PASS B_guarded A2 absent subdir of U                -> REJECT overlaps protected dir $T/home/Library/Application Support/EnergyFactoryFormalF1 protected_diff=[]
+PASS B_guarded A3 godot.log link -> U/victim.txt    -> REJECT godot.log is a link protected_diff=[]
+PASS B_guarded B4 control: safe absent dir          -> SPAWNED exit=0 vdir_log_regular_with_probe_line=True  protected_diff=[]
+engine-demo: ALL PASS

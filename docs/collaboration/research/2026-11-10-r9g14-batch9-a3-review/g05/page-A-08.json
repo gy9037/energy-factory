@@ -1,0 +1,54 @@
+{
+ "page": "A-08",
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/A-08/mockup-1280-100-night.png（与 1280/100/night 同变体；1280/125/night 有 mockup-1280-125-night.png 但未读，按本页 2 张上限只读 1 张，对 125 以 100 night 结构比）"
+ ],
+ "before_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/A-08-1280x720-100-night.png"
+ ],
+ "common_diff_vs_design": [
+  "M1 横幅标题“另一窗口可能正在使用这份存档”，设计为“另一窗口正在使用这份存档”；正文“当前仅可查看地图和帮助，不能建造或保存。若是上次异常退出留下的锁，确认其他窗口已关闭后可接管。”，设计为“当前仅可查看地图和帮助，不能建造或保存。关闭另一窗口后可接管。”",
+  "M2 “接管此存档…”按钮在横幅最右，设计紧跟正文",
+  "M3 收入卡为“当前收入 —/秒 · 累计收入 近60秒 0.00 · 等待首次结算 · 尚无收入记录”，设计为“售电收入 待结算 / 首次经营结算后更新”",
+  "M4 底栏多出只读消息条“另一个窗口可能正在使用此存档（写锁已存在），本次只读”；主题段“夜晚 · 启动参数”≠设计“手动夜晚 · 演示布局”",
+  "M5 顶栏“只读”带锁图标；工具条多出 75%",
+  "允许差异：v3 地貌与夜间艺术"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 100, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/A-08-1280x720-100-night.png",
+   "sha256_from_list": "13693cfab9b97128a7781ac588b4f6e005c199a75d15e093f47464f11a3001f1（取自 todo.json，未由本人重算；与 STATE-STALE-LOCK 1280/100/night 同 hash）",
+   "result": "FAIL",
+   "diff": [
+    "prev_review 无具体结论（batch7_review 为 null）；对照 mockup-1280-100-night.png（同变体）",
+    "M1–M5 可见",
+    "本图与 STATE-STALE-LOCK 1280/100/night 字节相同（同一只读状态画面）；A-08 设计与 STATE-STALE-LOCK 设计文案不同（M1），产品两页共用同一画面——推断为既有，before 同样如此（已读 before：画面与本图目视一致）",
+    "目视与 before 无可辨差异（已读 before 核对）"
+   ],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无半行"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "横幅正文单行，无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": true,
+   "viewed": "same-hash-as:/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/STATE-STALE-LOCK-1280x720-100-night.png"
+  },
+  {
+   "window": "1280x720", "scale": 125, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/A-08-1280x720-125-night.png",
+   "sha256_from_list": "03c12a1031d257d5dfcc604325f52e95a87f84ca684aa88db2e77c41bfaf0fe1（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": [
+    "prev_review 无具体结论；未读同变体 mockup-1280-125-night.png，以 mockup-1280-100-night.png 结构比",
+    "M1–M5 可见；状态栏无主题段；“已购 8×8 · 64 格 · 外围为永久地貌”在地图标题下（设计在地图左下浮签）",
+    "收入卡第二、三行间约一行空隙（同 STATE-HALT/STALE-LOCK 125，推断既有）",
+    "目视未见文字消失、截断或布局跳动（未读本行 before）"
+   ],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "not-applicable", "note": "无半行；经营概况卡“研究点”后留白"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "横幅正文单行，无四条断行问题"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": false, "viewed": true
+  }
+ ]
+}

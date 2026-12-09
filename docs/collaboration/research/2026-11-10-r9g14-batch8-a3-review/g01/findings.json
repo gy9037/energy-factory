@@ -1,0 +1,85 @@
+{
+  "group": "g01",
+  "scope": "A1-build（5）、A1-fit（2）、A1-selected（2）、FIRSTRUN-tutorial（1），共 10 张，全部实际 Read；无 same-hash 复用。四页均无设计图。",
+  "items": [
+    {
+      "item": "W1 去掉防拆词词表",
+      "verdict": "resolved",
+      "evidence": [
+        "a1-1920x1080@100-build.png",
+        "a1-1920x1080@125-build.png",
+        "a1-1920x1080@150-build.png",
+        "a1-1280x720@100-build.png"
+      ],
+      "reason": "风险说明现在可在汉字间断行（“热量超/过”“会/发生”“热/修”“热/损坏”），数字与单位“10 秒”未拆，无行首禁则标点、无“×”“→”行首。本组可见范围内未发现 §12.2 四条问题。"
+    },
+    {
+      "item": "W2 行尾空白（A1-build 风险说明）",
+      "verdict": "resolved",
+      "evidence": [
+        "a1-1920x1080@125-build.png",
+        "a1-1920x1080@150-build.png"
+      ],
+      "reason": "文案改为“热量超过 100 后”；1920@125/150 首行现以“热量超过”结束，距框右内缘不足 1 字，第七批约 2–2.5 字行尾空白已不在。其余行均排满或为段末。SET-*/12SLOT-settings/STATE-BANKRUPT/REG-*/草稿说明不在本组。"
+    },
+    {"item": "W3 帮助页文案恢复", "verdict": "not-in-group", "evidence": [], "reason": "本组无帮助页 H01–H14 图。"},
+    {"item": "B2 滚动区首屏末行", "verdict": "not-in-group", "evidence": [], "reason": "本组无任务表 B2 清单变体（12SLOT-draft、LAY-01/04、FLOW-CANCEL-REPAIR、ZH-AGG、ZH-G1BADGE-SELECTED-R0）。旁证：A1-selected 1280@125/150 右栏详情滚动区与 FIRSTRUN 教程列表均无被切行（内容放得下，非判定依据）。建造列表末卡被截为既有现象，不在 B2 清单（D8 report §5 已列）。"},
+    {"item": "B2b 12SLOT-locate / 12SLOT-tutorial 教程浮窗", "verdict": "not-in-group", "evidence": ["firstrun-1280x720-tutorial.png（旁证）"], "reason": "本组无 12SLOT-locate/12SLOT-tutorial 图。旁证：同一浮窗组件在 FIRSTRUN 1280@100 已改到导航栏与右栏之间，不再压右栏（对照第七批图确认）；但带来地图标题被压、露字形残边（见 new_issues）。"}
+  ],
+  "batch7_known": [
+    {
+      "id": "C2-R9g14B7-A1BUILD-WARN-SPLIT（1920@100，“热/修更贵”）",
+      "verdict": "not-counted-under-§12",
+      "path": "a1-1920x1080@100-build.png",
+      "reason": "现仍断为“…热 / 修更贵…”，属汉字间断行，§12 不计。"
+    },
+    {
+      "id": "C2-R9g14B7-A1BUILD-WARN-TAILGAP（1920@125，首行“超过”后约 2.5 字空白）",
+      "verdict": "resolved",
+      "path": "a1-1920x1080@125-build.png",
+      "reason": "首行现为“…热量超过”，排满框宽。"
+    },
+    {
+      "id": "C2-R9g14B7-A1BUILD-WARN-SPLIT（1920@125，“会发/生热损坏”）",
+      "verdict": "not-counted-under-§12",
+      "path": "a1-1920x1080@125-build.png",
+      "reason": "现断为“发生热 / 损坏”，汉字间断行，§12 不计（原“发/生”位置已不在）。"
+    },
+    {
+      "id": "C2-R9g14B7-A1BUILD-WARN-TAILGAP（1920@150，首行“超过”后约 2–2.5 字空白）",
+      "verdict": "resolved",
+      "path": "a1-1920x1080@150-build.png",
+      "reason": "首行排满。"
+    },
+    {
+      "id": "C2-R9g14B7-A1BUILD-WARN-SPLIT（1920@150，“会发/生热损坏”）",
+      "verdict": "not-counted-under-§12",
+      "path": "a1-1920x1080@150-build.png",
+      "reason": "现断为“热 / 损坏”，汉字间断行，§12 不计。"
+    },
+    {
+      "id": "（观察，非编号）A1-build 1920@150 说明框下部较大空白",
+      "verdict": "not-resolved",
+      "path": "a1-1920x1080@150-build.png",
+      "reason": "仍在，约 2 行空白；非本批项。"
+    },
+    {
+      "id": "（观察，非编号）A1-build 1280@100 建造列表末卡被截",
+      "verdict": "not-resolved",
+      "path": "a1-1280x720@100-build.png",
+      "reason": "仍在；不在本批 B2 清单，D8 report §5 已列为未接入整行规则的滚动区。"
+    }
+  ],
+  "new_issues": [
+    {
+      "id": "C2-R9g14B8-FIRSTRUN-TUT-TITLE-SLIVER",
+      "page": "FIRSTRUN-tutorial",
+      "variant": "1280x720@100 day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/firstrun-shot/screens/firstrun-1280x720-tutorial.png",
+      "phenomenon": "教程浮窗改到导航栏与右栏之间（x≈78–937）后，压住地图标题“F01 平原试验站”；标题在浮窗上边框上方只露约 2–3 px 字形残边，呈半露文字。第七批同位置该标题完整显示于浮窗左侧。",
+      "design_basis": "无设计图；依据 A3 第 1 节第 4 条（无裁切、遮挡）",
+      "severity": "minor",
+      "caused_by_batch8": "确认（对照第七批 before 图；浮窗位置变化来自本批 B2b，D8 report §2 B2b 与 §6 第 3 条已列浮窗位置需设计决定）"
+    }
+  ]
+}

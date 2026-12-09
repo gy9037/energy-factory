@@ -1,0 +1,149 @@
+{
+ "status": "review-candidate（设计者不自批；需用户/PM 决定）",
+ "version": "R9d8-b12-20261110-v1",
+ "pathsRelativeTo": "R = /Users/guoyong/AI开发项目/Idea Lab/reactor-idle（示意图路径相对 O）",
+ "id": "b",
+ "topic": "整块隐藏后卡片只露上边框/开口（右栏详情、1920@150 第二排节点卡）",
+ "current": {
+  "product": "第八批整行规则把文字行与“小叶卡”（≤2 行的路径节点卡）当单位，卡片背景/边框不计单位（D8 §6-2；r3_style.gd:427 `_leaf_chip`）。FLOW-CANCEL-REPAIR 1280@100：“供电路径”卡标题被整行隐藏，卡上边框露出约 10px；1920@150：路径卡第二排节点被隐藏，竖向箭头和卡体开口露出，下方空 15–50px",
+  "screenshots": [
+   "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1280-day/screens/FLOW-CANCEL-REPAIR-1280x720-100-day.png",
+   "product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s4-shot-1920-day/screens/FLOW-CANCEL-REPAIR-1920x1080-150-day.png"
+  ]
+ },
+ "options": [
+  {
+   "id": "B0",
+   "name": "接受现状",
+   "rule": "卡背景/边框不计单位；只看文字行与小叶卡",
+   "pros": [
+    "不改代码"
+   ],
+   "cons": [
+    "露出无内容的卡边或孤立箭头，读起来像渲染残片",
+    "与“不显示被裁半行”的初衷不一致"
+   ],
+   "measured": {
+    "E1": {
+     "viewport": [
+      20,
+      60,
+      320,
+      85
+     ],
+     "cardTop": 132,
+     "clipEdge": 144,
+     "peekingFramePx": 12,
+     "blankBelowLastUnitPx": 12
+    },
+    "E2": {
+     "viewport": [
+      20,
+      60,
+      456,
+      186
+     ],
+     "cardTop": 125,
+     "clipEdge": 245,
+     "peekingFramePx": 0,
+     "blankBelowLastUnitPx": 29
+    }
+   }
+  },
+  {
+   "id": "B1",
+   "name": "卡头为整体单位（推荐）",
+   "rule": "（1）卡的上边框 + 上内边距 + 标题行合为一个单位“卡头”；卡头完整放得下才画这张卡（含边框与背景），否则整卡从首屏隐藏；（2）卡内其余行（文字行、节点排）按原整行规则逐个判定；（3）连接装饰（竖箭头、横箭头）归属其后的一排，随那一排显示或隐藏；（4）卡被滚动区裁断时，卡体止于最后一个可见单位的下沿，下边开口、不画假下边框；（5）卡背景本身不是单位，不单独露出；（6）滚动区底部空白 ≤ 一个单位高，按 §7(b)5 接受（滚动条可见）",
+   "pros": [
+    "不再露出空卡边/孤立箭头",
+    "能显示的标题与首排照常显示，空白不变大",
+    "规则只依赖现有单位判定，易断言（卡头矩形 ⊆ 可见区，或整卡不可见）"
+   ],
+   "cons": [
+    "产品需把“卡头”加入整行判定，并处理箭头归属",
+    "卡底开口的观感需在 Godot 复看"
+   ],
+   "measured": {
+    "E1": {
+     "viewport": [
+      368,
+      60,
+      320,
+      85
+     ],
+     "cardTop": 132,
+     "clipEdge": 144,
+     "peekingFramePx": 0,
+     "blankBelowLastUnitPx": 12
+    },
+    "E2": {
+     "viewport": [
+      504,
+      60,
+      456,
+      186
+     ],
+     "cardTop": 125,
+     "clipEdge": 245,
+     "peekingFramePx": 0,
+     "blankBelowLastUnitPx": 25
+    }
+   }
+  },
+  {
+   "id": "B2",
+   "name": "整卡单位",
+   "rule": "卡片整体放得下才显示，否则整卡隐藏",
+   "pros": [
+    "规则最简单"
+   ],
+   "cons": [
+    "E2 中本可显示的标题+首排也被隐藏，空白从 29 变为 120px",
+    "比可视区高的卡永远无法满足，需另设例外"
+   ],
+   "measured": {
+    "E1": {
+     "viewport": [
+      716,
+      60,
+      320,
+      85
+     ],
+     "cardTop": 132,
+     "clipEdge": 144,
+     "peekingFramePx": 0,
+     "blankBelowLastUnitPx": 12
+    },
+    "E2": {
+     "viewport": [
+      988,
+      60,
+      456,
+      186
+     ],
+     "cardTop": 125,
+     "clipEdge": 245,
+     "peekingFramePx": 0,
+     "blankBelowLastUnitPx": 120
+    }
+   }
+  }
+ ],
+ "basis": [
+  "decisions/2026-11-08-r9g14-followups-offscreen-render.md:75（§7(b)5 整行规则保留；滚动条可见，首屏空带接受）",
+  "decisions/2026-11-08-r9g14-followups-offscreen-render.md:125（§12.3 B2 滚动区首屏末行被遮）",
+  "research/2026-11-09-r9g14-claude-dev-batch8-wrap/report.md:40（whole_line_boxes 小叶卡整体为单位）",
+  "research/2026-11-09-r9g14-claude-dev-batch8-wrap/report.md:187（§6-2）",
+  "research/2026-11-10-r9g14-claude-dev-batch9-exp04/report.md:32-33（R1 按字形墨迹带判定整行）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:51（主界面路径卡：标题 y8/h28，上下两排节点，竖箭头槽 y96/h12）",
+  "research/2026-10-30-ui-design-pack/pending-design-r9d8/sources/R9d4.md:100（草稿路径卡同结构）"
+ ],
+ "recommendation": "B1",
+ "why": "B1 去掉露边与孤立箭头，同时不像 B2 那样把本可显示的内容一起藏掉；判定口径可以写成断言：每张卡要么卡头完整在可见区内，要么整卡不可见；箭头与其后一排同显同隐。",
+ "mockups": [
+  "proposals/b/b-E1-schematic.png",
+  "proposals/b/b-E2-schematic.png"
+ ],
+ "note": "本体系没有选中设备右栏（selection panel）页，所以是局部示意，不是整页设计稿；文字行为占位，路径卡结构按 R9d4.md:51，节点状态“健康”（§8.3）。E1 模拟 1280@100（宽 304，正文 14/21），E2 模拟 1920@150（宽 440，正文 20/28）。",
+ "mark": "示意几何为本批实测（Chromium 局部示意）；与产品截图的对应为推断"
+}

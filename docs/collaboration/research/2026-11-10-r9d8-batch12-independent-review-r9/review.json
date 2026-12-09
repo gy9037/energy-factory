@@ -1,0 +1,77 @@
+{
+  "subject": "R9d8 batch-12 (R9d8-b12-20261110-v1)",
+  "reviewer": "independent static reviewer r9 (relay)",
+  "method": "Read/Glob/Grep/Write only; no commands, no rendering, no hash recompute",
+  "status": "complete",
+  "overall": "accept-candidate-for-coordinator (with R03, R04, R05, R06, R07 to be resolved in user/PM decision and implementation spec; R08 record only)",
+  "issues": {
+    "R9d8-B12-R01": "EXP-k colour #ff8a7a vs section 13.5 -> resolved by user section 15",
+    "R9d8-B12-R02": "P9 described as unapproved but approved as baseline in section 15 (fact conflict in task prompt; no verdict change)",
+    "R9d8-B12-R03": "A1 does not show amount on 1280@150 first screen; report.md:256-259 user list does not say so plainly -> must be stated in user decision",
+    "R9d8-B12-R04": "B1 '卡头 as whole unit' implementation ambiguities (header height numeric, open-bottom drawing, non-first-screen scroll, horizontal arrows)",
+    "R9d8-B12-R05": "c basis cites R9d3.md:88 loosely (clause is about offline card, not tutorial panel)",
+    "R9d8-B12-R06": "d H02 alt1 has ~0 right margin at 920/18 in Chromium; Godot probe must check tails and line-start punctuation",
+    "R9d8-B12-R07": "E2 rule scope (help only vs all R3.cjk) and edge cases unstated; new typesetting rule needs adoption",
+    "R9d8-B12-R08": "ps-log.txt contains full desktop process list / home path (privacy hygiene, record only)"
+  },
+  "png_reads_r9": 2,
+  "inherited": {
+    "items": [
+      {"item": "1.EXP-m status line body+2, Medium; expansion_dialog.gd:343-344", "source": "r2 (re-grep r7)", "verdict": "PASS"},
+      {"item": "1.EXP-b2/d2/g2/j consistent with decisions section 13", "source": "r2-r5", "verdict": "PASS"},
+      {"item": "1.EXP-k #ff8a7a vs section 13.5 #efb5a6 = R9d8-B12-R01", "source": "r2-r5, r7, r8", "verdict": "RESOLVED by user decision section 15 (decisions :150, r9 re-read). Process note: should originally have been a user-confirmation item; deviation originated in coordinator prompt.txt:37 (r3/r4)."},
+      {"item": "1.diff-json keyRectChanged {} on 6 pages; only status font size + reason colour changed", "source": "r2", "verdict": "supports claim"},
+      {"item": "1.byteIdentical 3 comparison pages (recorded sha = B11)", "source": "r2, spot r3/r5", "verdict": "supported by recorded values; not recomputed"},
+      {"item": "1.V11 R04-R08 handling", "source": "r2 (R05 re-grep r8)", "verdict": "handled"},
+      {"item": "1.selftest 20/20 same check names as B11; selftest.html hash identical", "source": "r2", "verdict": "PASS-candidate with limit (render.mjs residual diff not verified)"},
+      {"item": "1.images B12 EXP-04 1280@100/125/150 PASS-candidate", "source": "r3"},
+      {"item": "1.images B12 EXP-04 1920@100/125/150 PASS-candidate", "source": "r4"},
+      {"item": "1.images B11 1280@100 / 1920@100 reference; P9 EXP-04 1280@100 PASS-candidate", "source": "r3, r5"},
+      {"item": "R9d8-B12-R02 fact conflict: P9 described as unapproved but section 15 approved a500c270 as baseline", "source": "r7", "verdict": "r9 re-read decisions :145-151: confirmed"},
+      {"item": "2a A1 does not show amount at 1280@150 first screen; R9d8-B12-R03", "source": "r7"},
+      {"item": "2b B1 implementability ambiguities (i)-(iv); E2 schematic PASS-candidate; R9d8-B12-R04", "source": "r7, r8 addendum"},
+      {"item": "2c C1 schematic PASS-candidate; C1 closer to rules than C2; R9d3.md:88 loose citation R9d8-B12-R05", "source": "r8"}
+    ],
+    "r9_spot_check": {"claim": "decisions section 15 confirms #ff8a7a and R01 user-decided; approves a500c270", "result": "match (decisions :145-151 read directly)"},
+    "redo": "none",
+    "not_read": "P9 1920@100 EXP-04 product screenshot (not read by any relay reviewer to completion)"
+  },
+  "items": {
+    "2d": {
+      "current_state_check": "help_panel.gd:57 H02 contains '列是 A–Z 和 AA–AJ，行从 1 起' (Grep) = proposal.json:57 product text. data.json design originals found: '之后是 AA' :19451, '不保存钱' :19724, '只表示“导览已阅”' :19919, TUT-08 '只表示导览已阅' :18308/:28242 -> W3-5 and W3-9 justifications verified.",
+      "semantics": "W2 1-5 and W3 2-9: rewrites keep facts, numbers, formulas and rounding (H10 formula order changed only; H05 rounding still scoped to the upgrade price). Agree 'accept'. W3-1 H02: '和' does weaken 'A–Z first, then AA–AJ' ordering, but loss is mild (column naming order is conventional); designer's alt1 '列依次是 A–Z、AA–AJ' restores order without changing meaning. Agree D2 keeps original semantics.",
+      "mockup": {"png": "proposals/d/d-H02-920-18.png", "verdict": "PASS-candidate (as schematic)", "reason": "four labelled rows design/product/alt1/alt2 at 920/18; footer 'Chromium 示意（字体同产品思源 Regular）；断行为 Chromium 近似，最终以产品 Godot 实测为准'. alt1 fits on one line but its final '起。' reaches the right edge of the 920 box (margin ~0), so a 0.1 em Godot difference could wrap '。' or '起。' -> fragile; designer already conditions D2 on Godot probe with fallback to product text (proposal :59)."},
+      "pros_cons": "Fair. D1 con (H02 order) and D3 con (conflicts with section 12.3 line-end blank) correctly stated; D8 W3 Godot values cited, not recomputed by r9.",
+      "recommendation_opinion": "Agree D2, low stakes; acceptable alternative is D1 if the Godot probe is not run. Fallback rule in proposal :59 is adequate.",
+      "issue": "R9d8-B12-R06 (minor): alt1 margin near zero at 920/18 in Chromium; the Godot probe must check both 'no >=2 em tail' and 'no line-start punctuation / no 1-char last line', not only tails.",
+      "mark": "text checks verified (Grep); semantic judgement = reviewer inference; line-end values = designer Chromium measurement, not re-run"
+    },
+    "2e": {
+      "current_state_check": "D8 report :87, :90, :190 confirm H04 '赚。' and H05 '整。' single-char paragraph ends at Godot 920/18, recorded as 'section 12.2 不计'. D8 :128-129 additionally shows the product test 'b5 帮助六宽度无段末单字' still fails on exactly these two cases -> an existing product expectation favours fixing (supports E2; designer did not cite this).",
+      "mockup": {"png": "proposals/e/e-E-H04-widow-W900.png", "verdict": "PASS-candidate (as schematic)", "reason": "two labelled rows (现状 / E2, 宽 900/18): '赚。' alone -> '少赚。'; footer states Chromium does not reproduce at 920 and 900px is the first Chromium width that reproduces, '不是产品宽度'. Substitution is clearly disclosed, not misleading. Visible side effect: line 2 gains ~1 em tail after '你' (consistent with E2 con)."},
+      "E2_preconditions": "Mostly sufficient (product 14 pages x six widths re-test stated in cons :28; mark :90 'Chromium 演示，待产品实测'). Gaps: (i) rule scope 'R3.cjk 对每段末尾' would apply to every R3.cjk text (status lines, buttons, cards), not only help pages; scope should be stated (help body only vs all); (ii) behaviour when paragraph ends in digit/Latin/closing quote not defined; (iii) re-test acceptance criteria should include no new >=2 em tails AND no new line-start forbidden punctuation, consistent with section 12.2; (iv) it is a new typesetting rule beyond section 12.2 -> needs user/PM adoption, not a pure design fix. Product already uses U+2060 in help_panel.gd:57, so technically implementable (inference).",
+      "semantics": "E2 changes no text; E3 reverts to batch-7 wording (D8 :87 shows '科研也不会让你少⁠赚' was the batch-7 text) -> churn; con fairly stated.",
+      "recommendation_opinion": "Agree E2 (or E1 if user prefers zero change, since section 12.2 explicitly excludes these). Choice is low stakes.",
+      "issue": "R9d8-B12-R07: E2 rule scope and edge cases (i)-(iii) unstated; must be fixed before product implementation.",
+      "mark": "D8 lines verified (Grep); visual verified; Godot effect = inference"
+    },
+    "3_boundaries": {
+      "writes_outside_O": "done.json:95 'none'; cannot be proven by static reading (no filesystem audit). Indirect: B11 hash lists b11-source-hashes.txt and -end.txt have identical recorded sha256 dba50f72... (done.json:163,167) -> supports '175 files unchanged' as recorded, not recomputed. Status: recorded / not independently verified.",
+      "all_new_pngs_viewed": "done.json:61-91 lists 27 PNGs (9 pages + 18 proposals) = report.md:228 '18 张方案图'. Self-declaration only; r9 cannot verify that the designer viewed them. 2 deleted invalid e PNGs (done.json:55) are disclosed.",
+      "tmp": "done.json:96 tmpUsed false; Grep '/tmp' in ps-log.txt: no hit. Recorded, consistent.",
+      "selftest_attempt0": "ps-log.txt:99 NOTE 'shell timeout command absent (exit 127), node not started; rerun without wrapper (render.mjs has internal 300s TOTAL_MS)'; runs-selftest0-notimeoutcmd.stderr.txt listed (done.json:571). Correctly recorded as not-started, not as failure. Verified (text).",
+      "ps_log_filter": "ps-log.txt:98/:148 'headless/playwright/godot filter:' sections empty before/after selftest1 -> no residual headless/Godot processes in sampled entries. Verified for sampled lines :90-151 only.",
+      "font_mismatch_de": "done.json:92 and report.md:86-87: d/e 5 PNGs each 1 counted mismatch attributed to off-screen preload node (CDP attributes child 600 span to 400 parent), 'not visible text'. Plausible explanation; r9 did not open render-manifest per-node records -> inference. In d/e images read by r9 (d-H02-920-18, e-H04-W900) visible text is Regular only; no visible fallback glyphs.",
+      "EXP-m_weight_wording": "done.json:20 says 'status body+2 600'; report.md:47 '字重 600（Medium）'; CSS 600 maps to SourceHanSansCN-Medium face (report.md:87). Consistent with section 13.4 'Medium'; wording only.",
+      "privacy_note": "R9d8-B12-R08 (minor, record only): ps-log.txt contains full desktop process list of the user's machine (Chrome, WPS, cloud-drive, Codex plugin paths, home path). AGENTS.md asks logs to remove credentials and personal information; no credentials seen in sampled lines. Suggest future ps-log keep only the filtered section.",
+      "verdict": "accept as recorded (self-declared items not independently provable)"
+    },
+    "4_notDone": [
+      {"item": "Godot measurement of every proposal (Chromium only; probes needed for D2 H02 alt and E2)", "opinion": "accept as known limitation; must be closed by product probe before adoption (see R06, R07)"},
+      {"item": "scene.js / render.mjs header comments still say b11", "opinion": "accept as known limitation (cosmetic; version in render.mjs VERSION and inputs.json); fix in next design batch"},
+      {"item": "EXP-04 dual-condition state, night variants, 1920 global type scale, 32 geometry FAIL, D8 section 6-6 legacy items out of scope", "opinion": "accept as known limitation; 1920 global type scale interacts with EXP-d2 (section 13.2) -> user/design decision later"},
+      {"item": "PM confirmation R06 (title pack id)", "opinion": "needs PM decision (still open)"},
+      {"item": "PM confirmation section 13.5 colour wording #efb5a6 -> #ff8a7a", "opinion": "closed by user decision section 15 (decisions :150); done.json should be read as superseded"}
+    ]
+  }
+}

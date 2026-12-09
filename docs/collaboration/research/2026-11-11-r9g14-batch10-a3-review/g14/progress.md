@@ -1,0 +1,26 @@
+# g14 progress
+
+- acceptance.json 已写（unknown）。待做：LAY-07（12 行）。
+- 已读设计 mockup.png（1280/100/day）。
+- 草稿行笔记（page-LAY-07.json 未落盘前的中间记录）：
+  - r1 1280@100 day viewed=true：FAIL；仍在页面级差异①–④（背景为布局草稿页、文案不同、主按钮“覆盖草稿并载入”≠“载入到草稿”、弹窗尺寸/遮罩）；A1 resolved：差额列表 2 整行“采购支出 0 金币 · 出售回收 5 金币/净收入 5 金币”，标题句不在，无半行，不少行；B1 n/a（右栏路径卡完整，建造列表 4 整卡）；无断行问题。
+- 续做会话（acceptance-cont.json）：r1 重读确认同上笔记；差额列表下约 1 行空白后按钮行；右栏路径卡 2 排完整、建造列表末卡“燃煤发电厂”卡头完整、底部被列表底裁（开口，未见假下边框）。
+- 续做会话 2（acceptance-cont2.json）：
+  - r1 1280@100 day viewed=true（本会话重读）：同上；右栏差额卡末行“撤销新增”整行；建造列表末卡燃煤发电厂底部裁切处可见卡框底线？——卡框 y≈418 与列表底接近，判为卡完整/近底，无孤立边框。FAIL（①–④）。
+  - r2 1280@125 day viewed=true：FAIL ①–④；仍在：模态压背景建造列表右缘与右栏左缘（遮罩背景）。A1 resolved：差额列表 2 整行“采购支出 0 金币 · 出售回收 5 金币/净收入 5 金币”，无标题句、无半行，紧接按钮行。B1：路径卡 2 排完整（箭头所属排可见）；建造列表 3 整卡（太阳能电站卡底在列表底内），无只露上边框。右栏末行“撤销新增”整行。无断行问题。
+- 续做会话 3（acceptance-cont3.json）：确认无 row/page 文件，逐张重做并落盘 row-*.json。
+  - row-LAY-07-1280x720-100-day.json 已落盘（FAIL；1/12；unknown）
+  - row-LAY-07-1280x720-125-day.json 已落盘（FAIL；2/12；unknown）
+  - row-LAY-07-1280x720-150-day.json 已落盘（FAIL；3/12；读了 before 1280@150 day；unknown）
+  - row-LAY-07-1280x720-100-night.json 已落盘（FAIL；4/12；unknown）
+  - row-LAY-07-1280x720-125-night.json 已落盘（FAIL；5/12；unknown）
+  - row-LAY-07-1280x720-150-night.json 已落盘（FAIL；6/12；unknown）
+  - row-LAY-07-1920x1080-100-day.json 已落盘（FAIL；7/12；unknown）
+  - row-LAY-07-1920x1080-125-day.json 已落盘（FAIL；8/12；unknown）
+  - row-LAY-07-1920x1080-150-day.json 已落盘（FAIL；9/12；unknown）
+  - row-LAY-07-1920x1080-100-night.json 已落盘（FAIL；10/12；unknown）
+  - row-LAY-07-1920x1080-125-night.json 已落盘（FAIL；11/12；unknown）
+  - row-LAY-07-1920x1080-150-night.json 已落盘（FAIL；12/12；unknown）。下一步：page-LAY-07.json、findings.json、summary.md。
+  - page-LAY-07.json 已落盘（12 行，全部 FAIL）。下一步 findings.json、summary.md。
+  - findings.json 已落盘。下一步 summary.md。
+  - summary.md 已落盘。g14 组完成（12/12 FAIL），停止。

@@ -1,0 +1,29 @@
+{
+ "at": "2026-11-10T20:20+0800",
+ "by": "OpenCode 统筹（claude-opus-5-5），未参与设计与审查；事后限定复核，不冒充第三方盲审",
+ "subject": "R9d8 batch-12（d67c5b15，R9d8-b12-20261110-v1）独立审查接力 r2–r9",
+ "review_chain": {
+  "interrupted_499": [
+   "d5c6701c(r1 仅回执)",
+   "e30c64fc r2",
+   "c697d04b r3",
+   "0361a4e2 r4",
+   "71991a11 r5",
+   "70c084d6 r7",
+   "f1dfd583 r8"
+  ],
+  "terminated_by_coordinator_shell": "6656089f r6（仅回执与 2 次 Grep）",
+  "final": "0895a3eb r9 exit 0，summary.md 已写",
+  "models": "全部 claude-opus-5-5，session 与请求一致（已验证）",
+  "bash": "r2–r9 共 0 次（已验证；r1 d5c6701c 1 次 true 已记）",
+  "writes": "r7/r8/r9 只写各自 O 目录（已验证；r7 一条路径经 ../../ 归一后仍在 O 内）；B11/B12 自 18:15 起无文件变动（已验证）"
+ },
+ "coordinator_spot_checks": {
+  "R03": "batch-12 proposals/a/proposal.json:37 firstEntryAmountVisible=false（已验证）",
+  "R05": "sources/R9d3.md:88 原文针对离线卡不能盖右栏（已验证）",
+  "R07": "D8 report.md:128-129 b5 帮助无段末单字用例恰在 H04“赚。”/H05“整。”失败（已验证）"
+ },
+ "conclusion": "审查结论 accept-candidate-for-coordinator 可采信：第 1 项 EXP-04 回改 7 张 PASS-candidate、FAIL 0；第 2 项 a–e 方案完整，未见偷改已批规则；R01 已由 §15 关闭，R02 为事实冲突（P9 已获批），R03–R07 需在用户决定/实现规格写清，R08 只记录。batch-12 仍未批准接入产品；a–e 待用户决定。",
+ "limits": "未读 P9 1920 产品图、c/d/e 的 P9 产品截图及若干对照示意图；hash 未重算；接力审查非单一审查者。",
+ "gates": "不改变 32 项几何 FAIL、性能、原生、Windows、英文、真人首玩、公证、A3 及用户 SHA 批准门槛。"
+}

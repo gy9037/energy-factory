@@ -1,0 +1,83 @@
+{
+ "group": "g16",
+ "pages": ["LAY-08", "REG-DETAIL", "REG-LOCKED"],
+ "images": 32,
+ "viewed": 32,
+ "counts": {"PASS": 0, "FAIL": 32, "PARTIAL": 0, "not-viewed": 0},
+ "note": "所有 hash 互不相同，32 张均单独 Read。sha256 取自 todo.json，未由本人重算。结论为静态目视，不代批准、不签门槛、不宣称视觉通过。",
+ "items": [
+  {
+   "item": "W1",
+   "judgement": "resolved",
+   "evidence": [
+    "LAY-08-1920x1080-150-day.png（“Enter”“Space+左键”整词，无拆）",
+    "REG-LOCKED-1920x1080-100-day.png（“110 格”“T2-00”未拆）",
+    "REG-DETAIL-1920x1080-100-day.png"
+   ],
+   "reason": "本组 32 张可见正文、说明、状态行中未见行首禁则标点或“×”“→”、数字与单位分开、拉丁词/数字串拆开；汉字间断行（“继/续”“未/应用”“它/们”“搬过/来”“也/不会”）按 §12 不计。"
+  },
+  {
+   "item": "W2",
+   "judgement": "resolved",
+   "evidence": [
+    "REG-DETAIL-1280x720-100-day.png、REG-LOCKED-1280x720-100-day.png（地形说明新文案“扩建分 N 段，按顺序逐块开放。”）",
+    "LAY-08-1920x1080-100-day.png、LAY-08-1920x1080-150-day.png（草稿操作说明新文案“也可用方向键…”）"
+   ],
+   "reason": "地形说明与草稿操作说明的新文案在所看变体中第 1 行均排到右缘附近，未见 ≥2 字行尾空白；1280@125 地形卡首行“。”后余白目测约 1.5 字（<2 字，且该行本身被视口裁去下半，为既有不在本批问题）。文案改动偏离设计原文，实现者已列需设计决定（D8 §6-4）。"
+  },
+  {
+   "item": "W3",
+   "judgement": "not-in-group",
+   "evidence": [],
+   "reason": "本组无帮助页。"
+  },
+  {
+   "item": "B2",
+   "judgement": "resolved",
+   "evidence": [
+    "LAY-08-1280x720-100-day.png / -night（第七批第 3 行只露上半 → 现 2 整行）",
+    "LAY-08-1920x1080-100-day.png / -night（第七批末行“续”被遮 → 末行整行）",
+    "LAY-08-1920x1080-125-day.png / -night（末行下半被遮 → 5 整行）",
+    "LAY-08-1920x1080-150-day.png / -night（“余额…”下半被遮 → 整行隐藏，4 整行）",
+    "LAY-08-1280x720-150-day.png / -night（1 整行 + 约 1 行空白）"
+   ],
+   "reason": "LAY-08 背景差额表 12 个变体首屏末行均完整或整行不显示，未见半行。隐藏末行后下方留约半行到一行空白；1280@150 只余 1 行、约 29–30px 空白（第七批该变体第 2 行目视完整，现被隐藏）——minor，实现者已列需设计决定（D8 §6-1），不判本批未修。REG-DETAIL/REG-LOCKED 1280@125 左栏地形卡被视口底边半遮不是 B2 接入点（D8 §5 已列不在本批），不计入 B2。"
+  },
+  {
+   "item": "B2b",
+   "judgement": "not-in-group",
+   "evidence": [],
+   "reason": "本组无 12SLOT-locate / 12SLOT-tutorial。"
+  }
+ ],
+ "batch7_known": [
+  {"source": "LAY-08 全部 12 行 main", "issue": "页面级差异 ①–④（1920@150 另 ⑤ 模态压右栏首字）", "status": "not-resolved", "note": "不在本批范围，仍在"},
+  {"source": "LAY-08 1280@100 day/night main", "issue": "背景差额表第 3 行只露上半", "status": "resolved"},
+  {"source": "LAY-08 1920@100 day/night main", "issue": "背景差额表末行“续”被按钮行遮", "status": "resolved"},
+  {"source": "LAY-08 1920@100 day/night main", "issue": "背景“未/应用”“继/续”“种/类”断行", "status": "not-counted-under-§12"},
+  {"source": "LAY-08 1920@125 day/night main", "issue": "背景差额表末行下半被按钮行遮", "status": "resolved"},
+  {"source": "LAY-08 1920@150 day/night main", "issue": "背景差额表末行“余额 992 金币 → 预计 992 金币”下半被遮", "status": "resolved", "note": "该行现整行隐藏"},
+  {"source": "LAY-08 1920@150 day main", "issue": "右栏 Enter 整词换行（行尾空白）", "status": "resolved", "note": "现“…光标、/Enter 选中；…”第 1 行排满，Enter 未拆"},
+  {"source": "REG-DETAIL 1280@125 day/night、1920@100 day/night main", "issue": "实绩调试行、E1 前缀、副行/地形正文文案、字重、（1280@125）右栏滚动条", "status": "not-resolved", "note": "不在本批范围，仍在"},
+  {"source": "REG-DETAIL 1280@125 day/night main", "issue": "左栏地形卡正文第一行被视口底边裁去下半、第二行不可见", "status": "not-resolved", "note": "D8 §5 已列不在本批（非滚动区接入点）"},
+  {"source": "REG-DETAIL 1920@100 day/night C2-R9g14B7-REG-DETAIL-1920-ORPHAN / supplement C2-R9g14B6-REG-DETAIL-01", "issue": "地形卡末行孤字“们。”（拆开“它们”）", "status": "not-counted-under-§12", "note": "现象仍在，但为汉字间断行 + 段末单字"},
+  {"source": "REG-LOCKED 1280@125 day/night、1920@100/150 day/night main", "issue": "区域页签选中、未满足行、按钮/正文文案、字重、（1280@125）右栏滚动条、（1920）左卡结构", "status": "not-resolved", "note": "不在本批范围，仍在"},
+  {"source": "REG-LOCKED 1280@125 day/night main", "issue": "左栏地形卡首行被底边裁去下半", "status": "not-resolved", "note": "D8 §5 已列不在本批"},
+  {"source": "REG-LOCKED 1280@125 day main", "issue": "“启用之后”断在“也/不会”", "status": "not-counted-under-§12"},
+  {"source": "REG-LOCKED 1280@125 day/night supplement C2-R9g14B6-g13-01", "issue": "首行末“。11”（110 拆开）", "status": "resolved", "note": "第七批已 resolved，本批仍无“11”残段（下一行在视口外，推断）"},
+  {"source": "REG-LOCKED 1920@100 day/night C2-R9g14B7-REG-LOCKED-1920-100-ORPHAN", "issue": "地形卡末行孤字“们。”", "status": "not-counted-under-§12", "note": "现象仍在"},
+  {"source": "REG-LOCKED 1920@150 day/night C2-R9g14B7-REG-LOCKED-1920-150-ORPHAN / supplement C2-R9g14B6-g13-02", "issue": "“启用之后”末行孤字“来。”（拆开“搬过来”），第 1 行约 1 字余白", "status": "not-counted-under-§12", "note": "现象仍在；余白 <2 字"}
+ ],
+ "new_issues": [
+  {
+   "id": "C2-R9g14B8-LAY-08-1280-150-DIFF-ONE-LINE",
+   "page": "LAY-08",
+   "variants": ["1280x720@150 day", "1280x720@150 night"],
+   "observation": "背景差额页签首屏只显示 1 整行“差额表（当前预览，实际经营”，其下到按钮行约 1 行（约 30px）空白；第七批同变体第 2 行“继续；未应用）”目视完整显示，本批按整行规则隐藏。",
+   "design_basis": "设计图 LAY-08 无布局草稿弹窗背景（页面级差异 ①），无直接对应；按 A3 §1 第 4 条（留白/首屏信息）记录。",
+   "severity": "minor",
+   "caused_by_batch8": "确认（day 对照 before suite-r3r9g14b7-r2 LAY-08-1280x720-150-day.png；night 推断）",
+   "note": "实现者已列需设计决定（D8 §6-1），不判本批未修。"
+  }
+ ]
+}

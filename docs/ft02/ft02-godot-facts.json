@@ -1,0 +1,57 @@
+{
+  "scope": "FT-02 proposal: engine facts the save/time contract depends on. Probe run + read-only source reading; not a product run.",
+  "engine": {
+    "version_banner": "Godot Engine v4.7.2.stable.official.ed1daf0bf",
+    "tag": "4.7.2-stable",
+    "commit": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "binary_sha256": "c7cccbf8fb143e34e02fd6521e09be2c2b974f0d5db080b19071c9c570718ccf"
+  },
+  "probe": {
+    "script": "docs/ft02/ft02_godot_probe.gd copied verbatim to /tmp/ft02-probe/ft02_godot_probe.gd (sha256 2a547ef970159a5e8973f305e544e36d703e970c30c537095a45cc302b8903d1 both)",
+    "project": "/tmp/ft02-probe (config/custom_user_dir_name FT02ProbeTmp)",
+    "argv": "--headless --path /tmp/ft02-probe --script ft02_godot_probe.gd  (HOME=/tmp/godot-home)",
+    "exit_code": 0,
+    "stderr": "",
+    "output": [
+      "stringify={\"v\":9007199254740993,\"w\":123}",
+      "parsed v type=3 value=9007199254740992.0 exact=false",
+      "parsed w type=3 TYPE_INT=2 TYPE_FLOAT=3",
+      "string kept=1.30 float=0.9 typeof y=3",
+      "var_to_bytes exact=true",
+      "to_int exact=true roundtrip=true is_valid_int=true",
+      "to_int int64max=9223372036854775807 overflow=-9223372036854775808 junk=12 junk_valid=false plus_valid=true",
+      "sha256(abc)=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "ticks_usec=250283 unix=1791961657.21908"
+    ],
+    "conclusions": [
+      "JSON.stringify writes int64 exactly, but JSON.parse_string returns every number as float (TYPE_FLOAT=3); integers above 2^53 lose precision.",
+      "Decimal strings survive JSON as strings; String.to_int parses 9007199254740993 exactly.",
+      "String.to_int is not a validator: 2^63 wraps to -2^63 and '12a' yields 12 without error; is_valid_int accepts '+5'. A strict reader must require is_valid_int() and str(s.to_int()) == s.",
+      "var_to_bytes/bytes_to_var round-trips int64 exactly.",
+      "HashingContext SHA-256 matches the FIPS 180-2 'abc' test vector."
+    ]
+  },
+  "source_reading": {
+    "origin": "raw files of tag 4.7.2-stable fetched to /tmp/gsrc (read only)",
+    "files_sha256": {
+      "core/io/file_access.h": "af758291657da9a3f454e6783923d8633e3e2b2516295cf0f5331394a6bca9fd",
+      "core/io/file_access.cpp": "4059251adffe2fa633572ee917578f78abfb8e813f4cf3f19578366d8a8d5ca5",
+      "drivers/unix/file_access_unix.cpp": "06a957f49525afd96a7563dd653583867d738763d38c39f5b17c874a9a298dcd",
+      "drivers/unix/dir_access_unix.cpp": "07aeda127111457212a2b9cd859c246a901c2c6c60f89dcfc435125aea298598",
+      "drivers/windows/file_access_windows.cpp": "edf1a55501f5b55e6e7ccc2e07e271f3016c557e973fb182c2a40cbb7f9f7139",
+      "drivers/windows/dir_access_windows.cpp": "5dfc05882fb39e5e8bb10ea89ef97d5fc44299d70811cc13eaacaadb2d6a0730",
+      "editor/editor_node.cpp": "ca8e106bffb9501c82cacc196075dfa968a7b9a44130bb84af357202215e3ca6",
+      "main/main.cpp": "1831257f5c8eb0707d278f04b21b1e4b3ba863f8dca5cab36022d4b19e36b8c1"
+    },
+    "facts": [
+      {"ref": "file_access.h:145", "fact": "FileAccess::backup_save defaults to false."},
+      {"ref": "editor_node.cpp:8428", "fact": "Only the editor turns backup_save on (safe_save_on_backup_then_rename); exported games write in place unless the game implements its own temp+rename."},
+      {"ref": "file_access_unix.cpp:329-331", "fact": "FileAccessUnix::flush is fflush only; no fsync/F_FULLFSYNC anywhere in the file."},
+      {"ref": "file_access_windows.cpp:375-378", "fact": "FileAccessWindows::flush is fflush only; no FlushFileBuffers."},
+      {"ref": "dir_access_unix.cpp:401-421", "fact": "DirAccessUnix::rename is ::rename (atomic replace on one filesystem); EXDEV falls back to copy+remove."},
+      {"ref": "dir_access_windows.cpp:306-346", "fact": "DirAccessWindows::rename to an existing different name does remove(new_path) then MoveFileW: NOT an atomic replace; a crash between them leaves no file at new_path."},
+      {"ref": "main.cpp:2261", "fact": "OS::ensure_user_data_dir() runs at every startup: the app's default user dir is created even when all game files go to --verification-dir."},
+      {"ref": "main.cpp:2317,2325-2342", "fact": "debug/file_logging/enable_file_logging.pc defaults to true, writing logs under the user dir unless the engine arg --log-file <path> overrides it (main.cpp:1517)."}
+    ]
+  }
+}

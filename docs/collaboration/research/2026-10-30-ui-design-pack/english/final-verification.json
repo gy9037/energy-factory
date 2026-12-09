@@ -1,0 +1,159 @@
+{
+  "revision": "EN-final1",
+  "designRevision": "EN-R3-income1-1+startup1+remaining1",
+  "checkedAt": "2026-11-01T05:42:17.140913+00:00",
+  "status": "review",
+  "selfCheck": "pass within stated design scope",
+  "independentReview": false,
+  "scope": {
+    "originalPages": 149,
+    "originalVariants": 419,
+    "D5AddedPages": 6,
+    "D5AddedVariants": 12,
+    "D7RevisedPages": 8,
+    "D7RevisedVariants": 15,
+    "D7AddsUniquePages": 0,
+    "uniquePages": 155,
+    "uniqueVariants": 431,
+    "P0": 50,
+    "P1": 105
+  },
+  "checks": {
+    "files": {
+      "cases": 431,
+      "passed": 431,
+      "sameChineseIDsDimensionsScaleTheme": true,
+      "latestDeliveryHashMatched": true,
+      "evidence": "english/final-files-qa.json"
+    },
+    "layout": {
+      "cases": 455,
+      "deliveredVariants": 431,
+      "additionalStartup125and150PercentCases": 24,
+      "failures": 0,
+      "checks": [
+        "Remaining Chinese text",
+        "horizontal text overflow and active ellipsis",
+        "broken image decoding",
+        "modal/stage/footer viewport bounds",
+        "footer and draft action viewport bounds",
+        "startup expanded diagnostic horizontal layout and footer visibility"
+      ],
+      "scrollPolicy": "Long bodies/lists may scroll; not all content must be simultaneously visible. DOM bounds are not full image visual acceptance.",
+      "evidence": "english/final-layout-qa.json"
+    },
+    "portal": {
+      "pageEntries": 155,
+      "failures": 0,
+      "coverageRows": 156,
+      "currentVariantIDs": 431,
+      "downloadAndClipboardJSONMatch": true,
+      "reviewPersistence": true,
+      "historicalReviewRetained": true,
+      "isolatedBrowserContext": true,
+      "userReviewDataChanged": false,
+      "oneCurrentReviewImageAtATime": true,
+      "offlineFolderEntry": {
+        "page": "START-CONTENT · English design",
+        "broken": 0
+      },
+      "evidence": "english/final-portal-qa.json"
+    },
+    "links": {
+      "htmlFiles": 13,
+      "uniqueReferences": 2013,
+      "checkedLocal": 2007,
+      "failures": 0,
+      "externalReferences": 0,
+      "includes": "English HTML/specs, dynamic portal links, 893 asset manifest entries, English/Chinese paired image files; scene image decode is separately checked in all layout cases.",
+      "evidence": "english/final-links-qa.json"
+    },
+    "coverage": {
+      "manifestMatchesEmbeddedPortal": true,
+      "uniqueIDSetMatchesChinese": true,
+      "coveredPageIDs": 155,
+      "missingRequestedPageIDs": 0,
+      "classification": "134 existing page/state designs; 21 proposal/direction/archived pages",
+      "productImplementedClaim": false,
+      "uncoveredBoundaries": [
+        {
+          "scope": "Other B layout pages and states",
+          "state": "not covered",
+          "reason": "Only B-01 direction was requested; no invented counterparts."
+        },
+        {
+          "scope": "Native import/export file picker",
+          "state": "not covered",
+          "reason": "Only pre/post selection designs; native operating-system dialogs and file contracts remain separate."
+        },
+        {
+          "scope": "Reduced motion, window mode and key remapping",
+          "state": "not covered",
+          "reason": "No additional feature design authorized."
+        },
+        {
+          "scope": "Production terrain removal layers, all fields and nights",
+          "state": "not delivered",
+          "reason": "Whole-field images are direction references; production masks and pixel registration require separate work."
+        },
+        {
+          "scope": "English product integration and actual screenshots",
+          "state": "not verified",
+          "reason": "Design HTML only; no product runs or source changes."
+        }
+      ]
+    }
+  },
+  "visualInspection": {
+    "fullVisualAudit": false,
+    "currentTurnSamples": [
+      {
+        "id": "A-01",
+        "file": "pages-en/A-01/mockup-1920-150-day.png",
+        "result": "Navigation, income, functional path, three overview cards and footer readable at 150%."
+      },
+      {
+        "id": "H03",
+        "file": "pages-en/H03/mockup.png",
+        "result": "Full long-form paragraphs wrap naturally; help navigation and footer visible."
+      },
+      {
+        "id": "START-ALL-INVALID",
+        "file": "pages-en/START-ALL-INVALID/mockup.png",
+        "result": "Neutral shell, complete recovery copy and three actions visible."
+      },
+      {
+        "id": "FLOW-IMPORT-ERROR",
+        "file": "pages-en/FLOW-IMPORT-ERROR/mockup.png",
+        "result": "Cause, preserved-progress statement and retry actions visible; no false runtime evidence."
+      }
+    ],
+    "priorScopedVisualEvidence": [
+      "english/verification.json",
+      "english/startup-verification.json",
+      "english/remaining-verification.json"
+    ],
+    "nonSampledVariants": "Text/DOM/file checks only in this final round; not all 431 images visually reviewed."
+  },
+  "changes": [
+    "Explicit proposal classifications and uncovered boundaries in manifest/coverage/review export",
+    "New English HANDOFF.html; project HANDOFF retains six blocks",
+    "Portal links point to current final evidence; earlier evidence remains historical",
+    "Design audit and task records only; 431 image hashes unchanged"
+  ],
+  "testCorrection": "First portal run injected an old review into localStorage without reloading its in-memory state; isolated fixture corrected with reload. Subsequent 155-page portal run passed. No product defect or user review record was changed.",
+  "actualRuntimeScreenshots": 0,
+  "productRun": false,
+  "productModified": false,
+  "productIntegrated": false,
+  "productAccepted": false,
+  "imageFilesModifiedThisRound": 0,
+  "reviewKeysChangedThisRound": false,
+  "next": [
+    "User English design review",
+    "Separately authorized implementation and real runtime verification",
+    "Independent acceptance where required"
+  ],
+  "commit": null,
+  "PR": null
+}

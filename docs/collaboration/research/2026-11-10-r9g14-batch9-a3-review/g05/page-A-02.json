@@ -1,0 +1,34 @@
+{
+ "page": "A-02",
+ "design_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/research/2026-10-30-ui-design-pack/pages-r3/A-02/mockup-1280-150-night.png（同变体）"
+ ],
+ "before_read": [
+  "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-night/screens/A-02-1280x720-150-night.png"
+ ],
+ "rows": [
+  {
+   "window": "1280x720", "scale": 150, "theme": "night",
+   "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/A-02-1280x720-150-night.png",
+   "sha256_from_list": "57327793315cb52688c5ca98ccb173ba4f07aaf66836bed0fd52c969322adb53（取自 todo.json，未由本人重算）",
+   "result": "FAIL",
+   "diff": [
+    "本轮已读同变体设计图 mockup-1280-150-night.png（上一轮以 mockup.png 为参照）",
+    "仍在：设备参数为三行 key/value（设计为三列“额定出力 / 热量 / 剩余寿命”大数值）；“寿命”≠设计“剩余寿命”；热量值“+1 热量/秒”≠设计“1 热量/秒”",
+    "仍在：多出短警告框“无相邻散热：超温加速寿命损失 / 超温耗尽寿命将发生热损坏。”（设计无）；两句为显式换行",
+    "仍在：“查看风险详情”焦点描边压字（描边穿过“查”字左侧）",
+    "仍在：底座占地说明为“绿勾表示可建位置”，设计为“✓ 标记可建空位 / 叶轮可超出底座”",
+    "仍在：卡片副行缺“可建造”（“360 · 1×1”≠设计“360 · 1×1 · 可建造”）；左栏底部为“滚动查看全部建筑”，设计“两行卡片 · 列表可滚动”",
+    "仍在：底栏无主题段（为“C6 · 可建地 · 鼠标悬停查看…”），设计“主题：手动夜晚 · 演示布局”；顶栏多“已保存”",
+    "仍在：地图副行“已购 8×8 · 64 格 · 外围为永久地貌”在标题下（设计为地图左下浮签）、工具条 75%、地图悬停标签“风机底座 · 1×1”",
+    "仍在：夜间地貌艺术差异（允许）",
+    "目视与 before 无可辨差异（已读 before 核对；推断差异为地图动画小块）"
+   ],
+   "batch9_items": [
+    {"item": "整行规则不回退", "verdict": "resolved", "note": "左栏建造列表首屏末张卡“升压站 / 120 · 2×2”两行文字完整，卡片下边框被列表裁切（卡片非文字行，设计同样露出下一张卡上半）；右栏无半行文字；与 before 一致"},
+    {"item": "断行 §12.2 / 连带变化", "verdict": "resolved", "note": "无四条断行问题；无文字消失或截断"}
+   ],
+   "wrap_issues": [], "new_issues": [], "before_read": true, "viewed": true
+  }
+ ]
+}

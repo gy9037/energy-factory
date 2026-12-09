@@ -1,0 +1,94 @@
+{
+  "page": "A-INCOME-PENDING",
+  "design": "设计目录 pages-r3-income/A-INCOME-PENDING；读 mockup.png（1280/100/day）与 mockup-1920-100-day.png（1920@100 day 同变体）。其余变体无同变体设计图：1280 各张按 mockup.png 判，1920@125 day 与 1920 night 各张按 mockup-1920-100-day.png 判，注明“无同变体设计图”。",
+  "before_read_list": [
+    "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b8-r2/jobs/r3s1-shot-1280-day/screens/A-INCOME-PENDING-1280x720-125-day.png"
+  ],
+  "page_note": "common_page_diffs_vs_design（本人对照两张设计图确认）：产品地图下方多出“新手教程”横幅（先建造风力发电机，再补齐供电路径。/ 打开入门教程…/ 跳过 / 查看入门教程），设计无；产品有缩放标签（75% / 适配视口 · 79%），设计无；状态栏主题段：设计“主题：白天 · 演示布局 · 首次结算前”，产品“主题：白天 · 自动跟经营时间”/“主题：夜晚 · 启动参数”/1280@125·150 无主题段；收入卡“当前收入 / 累计收入 · 近60秒 / 等待首次结算 · 尚无收入记录”在 1920 与 1280@125/150 中字号大于设计（设计为小字说明层级）；顶栏“0 研究点”数字与单位同字号同色，设计数字加粗 + 单位灰小字；1280@125/150 “已购 8×8 …”在场地标题下方副行，设计为地图左下角徽章；地图美术不同（设计有湖泊、河流、房屋）。本页无整行滚动区首屏末行可检。",
+  "rows": [
+    {
+      "window": "1280x720", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/A-INCOME-PENDING-1280x720-125-day.png",
+      "sha256_from_list": "82d3f4f044a2e52d8afecacfd467219d662d9804dea0ae3536e54db4055b275b（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，按 mockup.png（1280/100/day）判。仍在：common_page_diffs_vs_design 全部各项；仍在：经营概况数值目视加粗（Medium，按 §11.3 已定）。另见：收入卡“累计收入”行与“等待首次结算”行之间约 25px 空白（before 相同，非本批，minor 观察）。读 before（第八批同位置）对照：目视与 before 无可辨差异。",
+      "batch9_items": {"整行规则不回退": "not-applicable", "断行与连带变化": "resolved（可见正文均单行，无四条问题；目视与 before 无可辨差异）"},
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": true,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 150, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-day/screens/A-INCOME-PENDING-1280x720-150-day.png",
+      "sha256_from_list": "441769726d9e3ca0ca85ea6b0519c90a5db50f117c8dec72cc840417c03849e5（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，按 mockup.png（1280/100/day）判。仍在：common_page_diffs_vs_design 全部各项；仍在：150% 下教程横幅与右栏卡片与 125% 尺寸几乎相同（缩放层级不明显，推断既有）。可见文字均单行。未读 before；未见文字消失、截断或布局跳动。",
+      "batch9_items": {"整行规则不回退": "not-applicable", "断行与连带变化": "resolved"},
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1280x720", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1280-night/screens/A-INCOME-PENDING-1280x720-100-night.png",
+      "sha256_from_list": "440fa9ab1837908b20ea98f7507dd81dfb08c252cada83645f1e31ab8a35d7ca（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（night），按 mockup.png（1280/100/day）判，夜间配色差异不计。仍在：教程横幅多出、75% 缩放标签、底栏“主题：夜晚 · 启动参数”与设计不同；场地标签在地图左下角与设计一致；经营概况卡底部空白较 125/150 小。可见文字均单行。未读 before；未见文字消失、截断或布局跳动。",
+      "batch9_items": {"整行规则不回退": "not-applicable", "断行与连带变化": "resolved"},
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/A-INCOME-PENDING-1920x1080-100-day.png",
+      "sha256_from_list": "86142ef7ea0d4b86a07073774e0a50163bd48b6d764a948ecec676db4483ead8（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "同变体设计图 mockup-1920-100-day.png。仍在：教程横幅多出（地图底部约 115px）、“适配视口 · 79%”标签、底栏“主题：白天 · 自动跟经营时间”≠设计“演示布局 · 首次结算前”；仍在：当前收入卡“当前收入/累计收入/等待首次结算”字号大于设计；仍在：顶栏“0 研究点”数字与单位同字号同色（推断既有）。可见文字均单行。未读 before；未见文字消失、截断或布局跳动。",
+      "batch9_items": {"整行规则不回退": "not-applicable", "断行与连带变化": "resolved"},
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 125, "theme": "day",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-day/screens/A-INCOME-PENDING-1920x1080-125-day.png",
+      "sha256_from_list": "828111e479b4bf8cea724a6d11d909b5883ced046ccb91e0393ecd18340c0cb8（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，按 mockup-1920-100-day.png 判。prev 为 batch7-or-earlier 且无结论。页面级差异同 page_note：教程横幅多出、75% 标签、底栏“主题：白天 · 自动跟经营时间”、收入卡字号层级、“0 研究点”层级。可见文字均单行。未读 before；未见文字消失、截断或布局跳动。",
+      "batch9_items": {"整行规则不回退": "not-applicable", "断行与连带变化": "resolved"},
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 100, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/A-INCOME-PENDING-1920x1080-100-night.png",
+      "sha256_from_list": "ed32aac87f7c8052e0b0aa7dc25a9826a5f021a9b285a1dcda368a3e0352839c（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图（night），按 mockup-1920-100-day.png 判，夜间配色差异不计。prev 为 batch7-or-earlier 且无结论。页面级差异同 page_note；底栏“主题：夜晚 · 启动参数”。布局与 1920@100 day 相同。未读 before；未见文字消失、截断或布局跳动。",
+      "batch9_items": {"整行规则不回退": "not-applicable", "断行与连带变化": "resolved"},
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    },
+    {
+      "window": "1920x1080", "scale": 150, "theme": "night",
+      "path": "/Users/guoyong/AI开发项目/Idea Lab/reactor-idle/product/energy-factory-art-p2-r2/docs/verification/evidence/ui-layout/r3s1/suite-r3r9g14b9/jobs/r3s1-shot-1920-night/screens/A-INCOME-PENDING-1920x1080-150-night.png",
+      "sha256_from_list": "bd0a9fbf8c6e57cdd46d91b0ac611e600437f89ef10be10d9a7b8d431d8ce2f4（取自 todo.json，未由本人重算）",
+      "result": "FAIL",
+      "diff": "无同变体设计图，按 mockup-1920-100-day.png 结构判（prev 第七批按 mockup.png 判）。仍在：页面级差异 common_diffs_vs_design 全部（教程横幅、75% 标签、收入卡字号层级、“0 研究点”层级、地图美术）；状态栏“主题：夜晚 · 启动参数”。未读 before；未见文字消失、截断或布局跳动。",
+      "batch9_items": {"整行规则不回退": "not-applicable", "断行与连带变化": "resolved"},
+      "wrap_issues": [],
+      "new_issues": [],
+      "before_read": false,
+      "viewed": true
+    }
+  ]
+}

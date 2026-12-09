@@ -1,0 +1,29 @@
+{
+  "group": "g14",
+  "note": "本组 75 行全部 font-ok；以下均为 minor 观察类问题，未定为 font-issue。不判定页面整体 PASS/FAIL。",
+  "findings": [
+    {
+      "id": "C2-R9g14B6-g14-01",
+      "page": "全组（ZH-AGG、ZH-G1-R0~R3、ZH-G1BADGE-*、ZH-T06-long/short）",
+      "variants": "全部 75 张；对照点：ZH-AGG 1280@100 day、ZH-G1BADGE-EDGE-BOTTOM-R0 1280@100 day",
+      "phenomenon": "思源 CN 中全角“·”“×”为 1 em：顶栏“第 1 天 · 06:00 早高峰”、副标题“已建设 · 运行中/热损坏”、场地标签“风机底座 · 1×1”、底部“已购 8×8 · 64 格 · 外围为永久地貌”、底座占地方框“1×1”、热修按钮“（© 120 · 10 秒）”、状态栏分隔、T06 标题“旧档 · 保留备份开新局”等整体明显变松；“1×1”“8×8”字距尤其松。本组未见因此溢出、截断或碰撞（EDGE-BOTTOM 头部大字号行加宽约 25px 仍在缩放按钮左侧）。实现者已列为需设计决定项（report.md §5 第 1 项）。",
+      "severity": "minor",
+      "before_compared": true,
+      "caused_by_font": "确认（与第五批旧图对照，旧图“·”“×”为窄形）"
+    },
+    {
+      "id": "C2-R9g14B6-g14-02",
+      "page": "ZH-AGG、ZH-G1-R0~R3、ZH-G1BADGE-*（1280@100 为主）",
+      "variants": "1280x720@100 day/night；1920@100",
+      "phenomenon": "Medium（面板标题、卡片小标题、数值如“24 电量/秒”“8 台”、主按钮）与 Regular 正文在 12–15px 下差别较小，层次偏弱但仍可分辨、不影响读取；150% 下更清楚。旧图中数字/拉丁为 SemiBold 而中文较细，新图中文与数字字重统一。",
+      "severity": "minor",
+      "before_compared": true,
+      "caused_by_font": "确认（字重角色由合成/系统字面改为 Medium 500；观察项，不定 font-issue）"
+    }
+  ],
+  "not_counted_preexisting": [
+    "ZH-AGG / ZH-G1BADGE-SELECTED-R0：右侧详情滚动区底部“供电路径”芯片被裁、“热修…”“设备详情…”“布局…”省略号——第五批旧图同样存在。",
+    "ZH-G1BADGE-EDGE-BOTTOM-R0：场地头部第二行字号大于标题——旧图同样。",
+    "ZH-T06-long 1280@125：滚动视口顶部半行被裁；ZH-T06 底部状态栏输入框文字贴下沿——旧图同样。"
+  ]
+}
