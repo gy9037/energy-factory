@@ -1,0 +1,155 @@
+name: Deploy Web (GitHub Pages)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      export_mode:
+        description: "Godot export mode (release or debug)"
+        required: false
+        default: "release"
+        type: choice
+        options:
+          - release
+          - debug
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: "4.7.2-stable"
+  GODOT_EDITOR_ZIP: "Godot_v4.7.2-stable_linux.x86_64.zip"
+  GODOT_EDITOR_SHA512: "9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65"
+  GODOT_TEMPLATES_TPZ: "Godot_v4.7.2-stable_export_templates.tpz"
+  GODOT_TEMPLATES_SHA512: "ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079"
+  EXPORT_PRESET_NAME: "Web"
+  EXPORT_OUTPUT_DIR: "builds/formal-f1/web"
+  EXPORT_OUTPUT_PATH: "builds/formal-f1/web/index.html"
+
+jobs:
+  build:
+    name: Export Web (nothreads)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run FT-03 static gates
+        run: python3 tests/formal/ft03_gates.py
+
+      - name: Restore Godot ${{ env.GODOT_VERSION }} Linux editor & Web template cache
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .tools/godot-4.7.2-stable-linux
+            .tools/export-templates/templates/web_nothreads_debug.zip
+            .tools/export-templates/templates/web_nothreads_release.zip
+          key: godot-web-linux-${{ env.GODOT_VERSION }}-v1
+
+      - name: Download Godot ${{ env.GODOT_VERSION }} Linux editor and Web export templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .tools/godot-4.7.2-stable-linux .tools/export-templates/templates /tmp/godot-dl
+
+          EDITOR_URL="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${GODOT_EDITOR_ZIP}"
+          TEMPLATES_URL="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${GODOT_TEMPLATES_TPZ}"
+
+          echo "Downloading Godot Linux editor: ${EDITOR_URL}"
+          curl -fSL --retry 5 --retry-delay 5 --retry-all-errors \
+            -o "/tmp/godot-dl/${GODOT_EDITOR_ZIP}" "${EDITOR_URL}"
+          echo "${GODOT_EDITOR_SHA512}  /tmp/godot-dl/${GODOT_EDITOR_ZIP}" | sha512sum -c -
+          unzip -q -o "/tmp/godot-dl/${GODOT_EDITOR_ZIP}" -d .tools/godot-4.7.2-stable-linux
+          rm -f "/tmp/godot-dl/${GODOT_EDITOR_ZIP}"
+
+          echo "Downloading Godot export templates: ${TEMPLATES_URL}"
+          curl -fSL --retry 5 --retry-delay 5 --retry-all-errors \
+            -o "/tmp/godot-dl/${GODOT_TEMPLATES_TPZ}" "${TEMPLATES_URL}"
+          echo "${GODOT_TEMPLATES_SHA512}  /tmp/godot-dl/${GODOT_TEMPLATES_TPZ}" | sha512sum -c -
+          unzip -q -o "/tmp/godot-dl/${GODOT_TEMPLATES_TPZ}" \
+            "templates/web_nothreads_debug.zip" \
+            "templates/web_nothreads_release.zip" \
+            -d .tools/export-templates
+          rm -rf /tmp/godot-dl
+
+      - name: Verify Godot toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_BIN=".tools/godot-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64"
+          test -f "${GODOT_BIN}"
+          chmod +x "${GODOT_BIN}"
+          test -s ".tools/export-templates/templates/web_nothreads_debug.zip"
+          test -s ".tools/export-templates/templates/web_nothreads_release.zip"
+          "${GODOT_BIN}" --version
+
+      - name: Import project resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_BIN=".tools/godot-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64"
+          "${GODOT_BIN}" --headless --path . --import --quit 2>&1 | tee /tmp/godot-import.log
+          if grep -qE "SCRIPT ERROR|Parse Error|Compile Error" /tmp/godot-import.log; then
+            grep -E "SCRIPT ERROR|Parse Error|Compile Error|at: GDScript::reload" /tmp/godot-import.log
+            exit 1
+          fi
+
+      - name: Export Web package
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_BIN=".tools/godot-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64"
+          EXPORT_MODE="${{ inputs.export_mode || 'release' }}"
+          mkdir -p "${EXPORT_OUTPUT_DIR}"
+
+          if [ "${EXPORT_MODE}" = "debug" ]; then
+            EXPORT_FLAG="--export-debug"
+          else
+            EXPORT_FLAG="--export-release"
+          fi
+
+          echo "Running: ${GODOT_BIN} --headless --path . ${EXPORT_FLAG} \"${EXPORT_PRESET_NAME}\" \"${EXPORT_OUTPUT_PATH}\""
+          "${GODOT_BIN}" --headless --path . "${EXPORT_FLAG}" "${EXPORT_PRESET_NAME}" "${EXPORT_OUTPUT_PATH}"
+
+      - name: Verify exported Web bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "${EXPORT_OUTPUT_PATH}"
+          test -s "${EXPORT_OUTPUT_DIR}/index.js"
+          test -s "${EXPORT_OUTPUT_DIR}/index.wasm"
+          test -s "${EXPORT_OUTPUT_DIR}/index.pck"
+          touch "${EXPORT_OUTPUT_DIR}/.nojekyll"
+          ls -lh "${EXPORT_OUTPUT_DIR}"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ env.EXPORT_OUTPUT_DIR }}
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
