@@ -33,12 +33,14 @@ const TXN_KEYS := ["field", "nonce", "quote_key", "result", "t", "v"]
 const TXN_RESULT_KEYS := ["bought", "moved", "net_C", "ok", "sold"]
 
 
-static func new_world(cat, wall_ms: int) -> Dictionary:
+## The two-argument form preserves the original activated-field model fixtures.
+## Session.start supplies false for every genuinely new player save.
+static func new_world(cat, wall_ms: int, first_field_enabled: bool = true) -> Dictionary:
 	var parts: Dictionary = Progress.default_world_parts(cat, 1)
 	var fl: Array = []
 	for fid in cat.field_order:
 		fl.append({
-			"id": fid, "enabled": fid == "F01", "expansions_bought": [], "paused": false,
+			"id": fid, "enabled": first_field_enabled and fid == "F01", "expansions_bought": [], "paused": false,
 			"priority": cat.initial_priority, "auto_maint": false, "field_rev": 0,
 			"ach": parts["ach"].duplicate(true),
 		})
@@ -215,8 +217,13 @@ static func validate(cat, w: Dictionary) -> Array:
 			for p in cat.expansions[eid]["prereqs"]:
 				if bought.find(p) < 0 or bought.find(p) > j:
 					bad.append(fid + " expansion order " + str(eid))
-		if fid == "F01" and not f["enabled"]:
-			bad.append("F01 disabled")
+	if not field_rec(w, "F01").get("enabled", false):
+		# Time, save generations and tutorial preferences can advance before the free unlock.
+		if w["round_index"] != 1 or w["next_device_id"] != 1 or not w["devices"].is_empty() or w["researched"] != ["T1-00"]:
+			bad.append("progress before F01 activation")
+		for field in w["fields"]:
+			if field["enabled"] or field["field_rev"] != 0 or not field["expansions_bought"].is_empty():
+				bad.append("field progress before F01 activation")
 	var ids := {}
 	var last_id := 0
 	for d in w["devices"]:
