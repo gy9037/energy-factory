@@ -6,6 +6,8 @@ extends Control
 ## the map zoom only (Q-09 proposal, PM to confirm). FT-10 S adds a session-only settings panel
 ## (ui scale / theme; no settings file and no persistence — U2=A).
 
+const NavigationProgress = preload("res://src/formal/ui/navigation_progress.gd")
+const TaskSystem = preload("res://src/formal/ui/task_system.gd")
 const Session = preload("res://src/formal/session/session.gd")
 const SaveRoot = preload("res://src/formal/save/save_root.gd")
 const World = preload("res://src/formal/model/world.gd")
@@ -214,6 +216,15 @@ var _settings_source = null
 var _settings_restore := false
 ## UI-LAYOUT-A workbench parts (LayoutSpec columns; see _build_ui / _relayout).
 var nav_rail: PanelContainer
+var navigation_state: Dictionary = NavigationProgress.default_state()
+var navigation_pages: Dictionary = navigation_state["pages"]
+var navigation_root := ""
+var navigation_notices: PackedStringArray = []
+var _newly_unlocked_pages := {}
+var _task_eval: Dictionary = {}
+var _reward_pending := false
+var _guide_highlight: Control
+var _guide_pulse_t := 0.0
 var nav_build_btn: Button
 ## The build column is open (collapsed by default); also open while a kind is being built.
 var build_open := false
@@ -315,6 +326,9 @@ func _process(dt: float) -> void:
 		_refresh_save()
 		layout_dlg.refresh_status()
 	_busy = busy
+	_guide_pulse_t += dt * 4.5
+	if _guide_highlight != null:
+		_guide_highlight.queue_redraw()
 	_command_results()
 	if _information_recovery_pending and not information.visible and not confirm.visible and not layout_dlg.visible and not dialog.visible:
 		_information_recovery_pending=false
@@ -324,6 +338,7 @@ func _process(dt: float) -> void:
 	var recovered := false
 	for records in session.take_recoveries():
 		recovered = true
+		navigation_state["offline_settled"] = true
 		if recovery_results.visible:
 			recovery_records.append_array(records)
 		else:
@@ -435,6 +450,7 @@ func _refresh_unread() -> void:
 		waiting.append(completion_label.text)
 	if _offline_toast_text != "":
 		waiting.append("离线报告可查看：" + _offline_toast_text)
+	waiting.append_array(navigation_notices)
 	unread_notice = "\n".join(waiting)
 	var dot: Control = top_notify_btn.get_node_or_null("UnreadDot")
 	if dot == null:
@@ -462,7 +478,12 @@ func _open_history() -> void:
 	if information != null and information.visible:
 		information.close_all()
 	var saved: Dictionary = session.saved_history()
-	history.open("history", "通知历史 · 成就与教程进度", history_lines(saved), "关闭")
+	var lines := history_lines(saved)
+	if not navigation_notices.is_empty():
+		lines = navigation_notices + PackedStringArray([""]) + lines
+		navigation_notices.clear()
+		_refresh_unread()
+	history.open("history", "通知历史 · 成就与教程进度", lines, "关闭")
 	# R3 S4 (SYS-PROGRESS): saved counts as two stat cards; one close action (the back button is the same).
 	history.set_stats([["本地成就（已保存）", "%d / %d" % [saved["achievements"].size(), Progress.ACH_IDS.size()]],
 		["经营教程（已保存完成）", "%d / %d" % [saved["tutorials"].size(), Progress.TUT_IDS.size()]]])
@@ -542,6 +563,13 @@ func boot(a: PackedStringArray) -> void:
 	if input != null and building_kind() != "":
 		input.end_build()
 	args = a
+	navigation_state = NavigationProgress.default_state()
+	navigation_pages = navigation_state["pages"]
+	navigation_root = ""
+	navigation_notices.clear()
+	_newly_unlocked_pages.clear()
+	_task_eval = {}
+	_reward_pending = false
 	var pct := 100
 	var scale_src := "默认"
 	var theme_src := "自动（经营时间）"
@@ -1040,8 +1068,8 @@ func _build_ui() -> void:
 	nv.add_child(rail_gap)
 	rail_tutorial_btn = Button.new()
 	rail_tutorial_btn.name = "RailTutorial"
-	rail_tutorial_btn.text = "教程"
-	rail_tutorial_btn.tooltip_text = "打开教程（快捷键 T）"
+	rail_tutorial_btn.text = "任务"
+	rail_tutorial_btn.tooltip_text = "打开任务与新手主线（快捷键 T）"
 	rail_tutorial_btn.focus_mode = Control.FOCUS_NONE
 	rail_tutorial_btn.pressed.connect(_open_tutorial)
 	nv.add_child(rail_tutorial_btn)
@@ -1348,7 +1376,7 @@ func _build_ui() -> void:
 	# (it is a MapStack row, not a HUD card over the map). Copy: 查看入门教程 / 跳过 + what it opens (no
 	# GUIDE highlight promise).
 	map_stack.add_child(tutorial_card)
-	map_stack.move_child(tutorial_card, map_area.get_index() + 1)
+	map_stack.move_child(tutorial_card, map_area.get_index())
 	var tcv := VBoxContainer.new()
 	tcv.add_theme_constant_override("separation", 4)
 	tutorial_card.add_child(tcv)
@@ -1371,15 +1399,15 @@ func _build_ui() -> void:
 	tcv.add_child(tc)
 	tc.add_theme_constant_override("separation", 8)
 	tutorial_btns = tc
-	for entry in [["TutorialSkip", "跳过", ["skip_all", ""]], ["TutorialStart", "查看入门教程", ["resume_step", "TUT-01"]]]:
+	for entry in [["TutorialSkip", "跳过引导"], ["TutorialStart", "查看任务"]]:
 		var b := Button.new()
 		b.name = entry[0]
 		b.text = entry[1]
 		b.focus_mode = Control.FOCUS_NONE
 		if entry[0] == "TutorialStart":
-			b.pressed.connect(_tutorial_start)
+			b.pressed.connect(_open_tutorial)
 		else:
-			b.pressed.connect(_tutorial_action.bindv(entry[2]))
+			b.pressed.connect(_skip_guide)
 		tc.add_child(b)
 	# Toasts (top-right of the map): offline result and completions; closed only by their own buttons.
 	toast_stack = VBoxContainer.new()
@@ -1698,6 +1726,12 @@ func _build_ui() -> void:
 	help_panel.name = "HelpPanel"
 	add_child(help_panel)
 	help_panel.anchor_requested.connect(func(a): _help_locate(a))
+	_guide_highlight = Control.new()
+	_guide_highlight.name = "GuideHighlight"
+	_guide_highlight.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_guide_highlight.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_guide_highlight.draw.connect(_draw_guide_highlight)
+	add_child(_guide_highlight)
 	help_panel.seen_requested.connect(func(hid): _tutorial_action("seen_help", hid))
 	help_panel.closed.connect(_help_returned)
 	settings_panel = SettingsPanel.new()
@@ -1727,6 +1761,10 @@ func _tool_btn(n: String, t: String, tip: String, cb: Callable) -> Button:
 
 ## Open / collapse the build column (collapsed by default). Collapsing ends a running build.
 func set_build_open(v: bool) -> void:
+	if v and (not navigation_pages.has("build") or (session != null and not session.world.is_empty() and not World.field_rec(session.world, "F01").get("enabled", false))):
+		notice = "请先点击左侧「区域」免费解锁并进入首个场地 F01，再开始建造。"
+		_refresh_status()
+		return
 	build_open = v
 	if not v:
 		locked_kind = ""
@@ -1779,11 +1817,13 @@ func _relayout() -> void:
 	get_node("Root/TopBar/TopRow").add_theme_constant_override("h_separation", 8 if compact else roundi(12 * ui_scale))
 	get_node("Root/StatusBar").custom_minimum_size.y = m["status"]
 	nav_rail.visible = has_world
+	nav_build_btn.visible = navigation_pages.has("build")
+	for page in information_buttons:
+		information_buttons[page].visible = navigation_pages.has(page)
 	nav_rail.custom_minimum_size.x = m["nav"]
-	# R3: 教程 / 设置 at the rail foot when all seven items fit the body height (they stay reachable from
-	# the status bar / top bar when they do not, e.g. 1280x720 at 125 / 150 %).
 	var item_h: float = nav_build_btn.get_combined_minimum_size().y
-	var rail_need: float = 7 * item_h + 6 * 6 + 16 * ui_scale
+	var rail_items := navigation_pages.size() + 2
+	var rail_need: float = rail_items * item_h + (rail_items - 1) * 6 + 16 * ui_scale
 	for b in [rail_tutorial_btn, rail_settings_btn]:
 		b.visible = has_world and rail_need <= r["nav"].size.y
 	nav_rail.size_flags_horizontal = Control.SIZE_FILL
@@ -1963,7 +2003,9 @@ func _refresh_map_chips() -> void:
 	var w: Dictionary = session.world
 	var cells: int = World.land_cells(cat, w, fid)
 	var bought: Array = World.field_rec(w, fid)["expansions_bought"]
-	if bought.is_empty():
+	if not World.field_rec(w, fid)["enabled"]:
+		land_chip.text = "区域未解锁"
+	elif bought.is_empty():
 		var rows: Array = cat.fields[fid]["rows"]
 		var lo := Vector2i(999, 999)
 		var hi := Vector2i(-1, -1)
@@ -2163,6 +2205,9 @@ func _switch_field(f: String) -> void:
 
 ## 本场目标: the recommended tutorial step's goal, else the chain state of this field.
 func _goal_text(miss: Array) -> String:
+	var cur = _task_eval.get("current_step")
+	if cur != null:
+		return "新手引导 · 第 %d/5 步：%s\n%s" % [cur["step"], cur["title"], cur["guide"]]
 	var v: Dictionary = session.tutorial_view()
 	if v["ok"] and v["recommended"] != null and TutorialPanel.GOALS.has(v["recommended"]):
 		return "本场目标 · %s\n%s" % [completion_name(v["recommended"]), TutorialPanel.GOALS[v["recommended"]]]
@@ -2175,9 +2220,12 @@ func _goal_text(miss: Array) -> String:
 ## dismissed (only their own ×, 知道了 or 跳过 dismiss them); they come back when the state ends.
 func _refresh_hud_cards() -> void:
 	var calm: bool = not inspector_detail()
-	# R3 S1b: the docked strip stays while building / selecting (it is not over the map; hiding it would
-	# resize the map under the pointer). Toasts still hide in those states.
-	tutorial_card.visible = _tut_offered
+	var cur = _task_eval.get("current_step")
+	if cur != null:
+		tutorial_card_title.text = "新手引导 · 第 %d/5 步：%s" % [cur["step"], cur["title"]]
+		tutorial_card_label.text = cur["guide"]
+		tutorial_card_note.text = "完成奖励：%s（可随时自由操作或跳过）" % TaskSystem.reward_text(cur)
+	tutorial_card.visible = _tut_offered and cur != null
 	offline_toast_label.text = _offline_toast_text
 	# R9g-2 (R9d4 §1.3, A3a A-01): no notice card floats over the map (it covered the land / devices, and a docked
 	# strip shrank the map below the initial land). The existing 通知 entry shows the unread state instead; the
@@ -2305,8 +2353,10 @@ func _refresh_footer() -> void:
 	var over: bool = session.state == "bankrupt"
 	footer_left_btn.text = "查看帮助" if over else "查看运营"
 	footer_left_btn.tooltip_text = "打开帮助" if over else "打开运营页"
+	footer_left_btn.visible = over or navigation_pages.has("operations")
 	footer_left_btn.disabled = false
 	if over:
+		footer_right_btn.visible = true
 		footer_right_btn.text = "开始新一轮…"
 		footer_right_btn.tooltip_text = "确认后开始新一轮（会先说明清除与保留项）"
 		footer_right_btn.disabled = round_btn.disabled
@@ -2314,6 +2364,7 @@ func _refresh_footer() -> void:
 	var eid := _next_expansion()
 	footer_right_btn.text = "扩建土地" if eid != "" else "已全部扩建"
 	footer_right_btn.tooltip_text = ("查看下一块扩建土地 %s（确认框显示费用和前置）" % eid) if eid != "" else "本场扩建土地已全部购买"
+	footer_right_btn.visible = navigation_pages.has("build")
 	footer_right_btn.disabled = eid == "" or not editable()
 
 
@@ -2352,6 +2403,8 @@ func _refresh() -> void:
 		return
 	var st: String = session.state
 	var has_world: bool = not session.world.is_empty()
+	_update_navigation()
+	_task_eval = TaskSystem.evaluate(cat, session.world, navigation_state) if has_world else {}
 	view.build_mode = building_kind() != ""
 	view.build_kind = building_kind()
 	view.build_rot = input.rot
@@ -2388,7 +2441,7 @@ func _refresh() -> void:
 	recovery_btn.disabled = recovery_records.is_empty()
 	recovery_btn.visible = not recovery_records.is_empty()
 	# Opens in every state with a world: outside READY it is a read-only view of the draft.
-	layout_btn.visible = has_world
+	layout_btn.visible = has_world and navigation_pages.has("build")
 	layout_btn.disabled = not has_world
 	history_btn.visible = has_world
 	tutorial_btn.visible = has_world
@@ -2423,6 +2476,9 @@ func _refresh() -> void:
 		var pr: String = World.field_rec(w, fid)["priority"]
 		prio_btn.text = "科研优先（改为售电）" if pr == "research" else "售电优先（改为科研）"
 		prio_btn.disabled = not editable()
+		research_btn.visible = navigation_pages.has("research")
+		for control in [field_gen_btn, prio_btn, auto_btn]:
+			control.visible = navigation_pages.has("operations")
 		research_btn.disabled = not editable()
 		var bought: Array = World.field_rec(w, fid)["expansions_bought"]
 		for b in exp_box.get_children():
@@ -2464,6 +2520,8 @@ func _refresh() -> void:
 	layout_dlg.refresh_status()
 	if information!=null: information.invalidate()
 	_refresh_tutorial()
+	_claim_completed_tasks()
+	_refresh_rail_badges()
 	_refresh_settings_panel()
 	# R3: auto theme follows the operating clock as the world advances (also polled once a second).
 	if _theme_mode_now() == "auto" and auto_theme() != view.art_theme:
@@ -2586,6 +2644,13 @@ func _refresh_panel() -> void:
 	_panel_rows = []
 	_fill_panel()
 	panel.show_states(_panel_rows)
+	if not navigation_pages.has("devices"):
+		panel.detail_btn.visible = false
+		panel.warn_link.visible = false
+	if not navigation_pages.has("research"):
+		panel.research_btn.visible = false
+	elif locked_kind != "" and not NavigationProgress.research_visible(cat, session.world["researched"], cat.kinds[locked_kind]["unlock"]):
+		panel.research_btn.visible = false
 	if overlay != null:
 		overlay.selected = selected
 		overlay.queue_redraw()
@@ -3141,6 +3206,7 @@ func _set_locked_kind(k: String) -> void:
 
 
 func _on_kind(k: String) -> void:
+	if not navigation_pages.has("build") or not World.field_rec(session.world, "F01").get("enabled", false): return
 	locked_kind = ""
 	menu.locked_open = ""
 	build_open = true
@@ -3156,6 +3222,7 @@ func _on_move_btn() -> void:
 
 
 func _open_expansion(eid: String) -> void:
+	if not navigation_pages.has("build"): return
 	if input.st != input.IDLE and input.st != input.BUILD:
 		return
 	if input.st == input.BUILD:
@@ -3175,6 +3242,7 @@ func _on_fog_click(eid: String) -> void:
 ## FT-07 layout modal over the whole window: the map input of the main view is ended first; the
 ## world keeps running underneath and nothing is paused.
 func _open_layout() -> void:
+	if not navigation_pages.has("build"): return
 	if session == null or session.world.is_empty() or layout_dlg.visible or information.visible:
 		return
 	if building_kind() != "":
@@ -3186,7 +3254,199 @@ func _open_layout() -> void:
 	_refresh()
 
 
+func entered_region() -> void:
+	if not navigation_pages.has("build"):
+		navigation_pages["build"] = true
+		NavigationProgress.remember(session.store, navigation_state)
+
+
+func visited_devices() -> void:
+	if not navigation_state.get("devices_visited", false):
+		navigation_state["devices_visited"] = true
+		NavigationProgress.remember(session.store, navigation_state)
+
+
+func _skip_guide() -> void:
+	navigation_state["guide_skipped"] = true
+	NavigationProgress.remember(session.store, navigation_state)
+	_tut_card_dismissed = true
+	notice = "已跳过新手引导，可随时在左侧「任务」中查看步骤与奖励。"
+	_refresh()
+
+
+func _update_navigation() -> void:
+	var w: Dictionary = session.world
+	if w.is_empty():
+		return
+	if navigation_root != session.root:
+		navigation_root = session.root
+		navigation_state = NavigationProgress.restore(navigation_root)
+		navigation_pages = navigation_state["pages"]
+	if not World.field_rec(w, "F01").get("enabled", false):
+		navigation_pages.clear()
+		navigation_pages["region"] = true
+		navigation_pages["build"] = true
+		return
+	var before := navigation_pages.size()
+	var complete: Array = w["tutorial"].get("completed", [])
+	var has_sold: bool = "TUT-01" in complete or w["researched"].size() > 1 or Dec.parse(w["rp_uRP"])["v"] > 0
+	var enabled_fields := 0
+	var any_auto: bool = "T2-01" in w["researched"]
+	var life_drop: bool = "TUT-02" in complete
+	for f in w["fields"]:
+		if f["enabled"]:
+			enabled_fields += 1
+		if f.get("auto_maint", false):
+			any_auto = true
+		var ach: Dictionary = f.get("ach", {})
+		if ach.get("a02_sold", false) or str(ach.get("sale_uC", "0")) != "0":
+			has_sold = true
+	for d in w["devices"]:
+		var kd: Dictionary = cat.kinds[d["kind"]]
+		if kd["role"] == "generator" and d["life_ms"] != null and int(d["life_ms"]) < int(kd["life_running_s"]) * 1000:
+			life_drop = true
+		if d["status"] in ["normal_expired", "heat_broken"] or d["repair"] != null:
+			life_drop = true
+	var discovered: PackedStringArray = []
+	if has_sold and not navigation_pages.has("research"):
+		navigation_pages["research"] = true
+		_newly_unlocked_pages["research"] = true
+		discovered.append("「研究」入口已开放！可查看并研究首项科技。")
+	if (w["devices"].size() >= 3 or life_drop) and not navigation_pages.has("devices"):
+		navigation_pages["devices"] = true
+		_newly_unlocked_pages["devices"] = true
+		discovered.append("「设备」入口已开放！可集中查看设备运行与耐久状态。")
+	var ops_trigger: bool = enabled_fields >= 2 or any_auto or navigation_state.get("offline_settled", false) or not recovery_records.is_empty() or session.state == "bankrupt"
+	if ops_trigger and not navigation_pages.has("operations"):
+		navigation_pages["operations"] = true
+		_newly_unlocked_pages["operations"] = true
+		discovered.append("「运营」入口已开放！可查看场地收支与自动维护设置。")
+	if navigation_pages.size() != before:
+		NavigationProgress.remember(session.store, navigation_state)
+	if not discovered.is_empty():
+		navigation_notices.append_array(discovered)
+		notice = " ".join(discovered)
+
+
+func _claim_completed_tasks() -> void:
+	if session == null or session.state != "ready" or _reward_pending or _task_eval.is_empty():
+		return
+	if not World.field_rec(session.world, "F01").get("enabled", false):
+		return
+	for row in _task_eval.get("main", []) + _task_eval.get("goals", []):
+		if row["done"] and not row.get("claimed", false):
+			var tid: String = row["id"]
+			var cc := int(row.get("reward_C", 0))
+			var rp := int(row.get("reward_RP", 0))
+			navigation_state["claimed"][tid] = true
+			NavigationProgress.remember(session.store, navigation_state)
+			if cc > 0 or rp > 0:
+				_reward_pending = true
+				var res: Dictionary = session.submit("task_reward", [cc, rp])
+				_after(res, "任务奖励", func(x: Dictionary) -> void:
+					_reward_pending = false
+					if x["ok"]:
+						notice = "任务完成「%s」：获得 %s！" % [row["title"], TaskSystem.reward_text(row)]
+						_refresh())
+			break
+
+
+func _refresh_rail_badges() -> void:
+	var inc := int(_task_eval.get("incomplete_count", 0))
+	if rail_tutorial_btn != null:
+		rail_tutorial_btn.text = ("任务 (%d)" % inc) if inc > 0 else "任务"
+	for page in information_buttons:
+		var btn: Button = information_buttons[page]
+		var new_dot: Control = btn.get_node_or_null("NewUnlockDot")
+		if new_dot == null:
+			new_dot = Panel.new()
+			new_dot.name = "NewUnlockDot"
+			new_dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color("#ffca28")
+			sb.set_corner_radius_all(4)
+			new_dot.add_theme_stylebox_override("panel", sb)
+			new_dot.size = Vector2(8, 8)
+			btn.add_child(new_dot)
+		new_dot.position = Vector2(maxf(btn.size.x - 12, 0), 4)
+		new_dot.visible = _newly_unlocked_pages.has(page)
+
+
+func _current_guide_target() -> Control:
+	if not tutorial_card.visible or _task_eval.is_empty():
+		return null
+	if tutorial_panel.visible or settings_panel.visible or history.visible or help_panel.visible or layout_dlg.visible or dialog.visible:
+		return null
+	var cur = _task_eval.get("current_step")
+	if cur == null:
+		return null
+	match cur["id"]:
+		"STEP_1":
+			if information.visible and information.page == "region":
+				if information.confirmation.visible:
+					return information.confirmation.ok_btn
+				return information.region_cards["F01"]["button"]
+			return information_buttons.get("region")
+		"STEP_2":
+			if information.visible:
+				return information.back
+			if building_kind() != "":
+				return null
+			if not build_open:
+				return nav_build_btn
+			if not _task_eval.get("has_gen", false):
+				return menu._buttons.get("G1")
+			return menu._buttons.get("C1")
+		"STEP_3":
+			if information.visible:
+				return information.back
+			if building_kind() != "":
+				return null
+			if not build_open:
+				return nav_build_btn
+			var miss: Array = _task_eval.get("missing_chain", [])
+			if not miss.is_empty():
+				return menu._buttons.get(miss[0])
+			return null
+		"STEP_4":
+			if information.visible and information.page == "research":
+				if information.confirmation.visible:
+					return information.confirmation.ok_btn
+				if information.research_cards.has("T1-01"):
+					return information.research_cards["T1-01"]["button"]
+			if not _task_eval.get("has_research_dev", false) and Dec.parse(session.world["rp_uRP"])["v"] == 0:
+				if building_kind() != "":
+					return null
+				if not build_open:
+					return nav_build_btn
+				return menu._buttons.get("R1")
+			return information_buttons.get("research")
+		"STEP_5":
+			if information.visible:
+				return null
+			if navigation_pages.has("devices") and not navigation_state.get("devices_visited", false):
+				return information_buttons.get("devices")
+			if navigation_pages.has("operations"):
+				return information_buttons.get("operations")
+			return information_buttons.get("region")
+	return null
+
+
+func _draw_guide_highlight() -> void:
+	var target := _current_guide_target()
+	if target == null or not is_instance_valid(target) or not target.is_visible_in_tree():
+		return
+	var rect := target.get_global_rect().grow(3.0)
+	var alpha := 0.55 + 0.45 * sin(_guide_pulse_t)
+	_guide_highlight.draw_rect(rect.grow(2.0), Color(1.0, 0.84, 0.25, alpha * 0.30), false, 4.0)
+	_guide_highlight.draw_rect(rect, Color(1.0, 0.84, 0.25, alpha), false, 2.5)
+
+
 func _open_information(page: String) -> void:
+	if not navigation_pages.has(page): return
+	_newly_unlocked_pages.erase(page)
+	if page == "devices":
+		visited_devices()
 	if session==null or session.world.is_empty() or layout_dlg.visible or dialog.visible or confirm.visible or recovery_results.visible: return
 	if building_kind()!="": input.end_build()
 	input.focus_lost()
@@ -3558,7 +3818,7 @@ func _fill_research() -> void:
 	pm.clear()
 	research_ids.clear()
 	for nid in cat.node_order:
-		if nid in session.world["researched"]:
+		if nid in session.world["researched"] or not NavigationProgress.research_visible(cat, session.world["researched"], nid):
 			continue
 		var n: Dictionary = cat.nodes[nid]
 		var why: Array = Tech.research_reasons(cat, session.world, nid)
@@ -3605,14 +3865,15 @@ func _refresh_tutorial() -> void:
 	var v: Dictionary = session.tutorial_view()
 	_tut_legacy = _tut_legacy or v["legacy"]
 	_tut_offered = session.state == "ready" and v["ok"] and fid == "F01" and not _tut_legacy and not _tut_card_dismissed \
-		and not _tut_pending and v["guided"] == false and v["completed"].is_empty() and v["skipped"].is_empty() and v["seen_help"].is_empty()
+		and not navigation_state.get("guide_skipped", false) and not _task_eval.get("main_done", false)
 	_refresh_hud_cards()
-	# R3 S1b: a flat 教程 link; the recommendation is in its tooltip.
-	tutorial_btn.text = "教程"
-	tutorial_btn.tooltip_text = ("推荐：%s（快捷键 T）" % completion_name(v["recommended"])) if v["ok"] and v["recommended"] != null else "打开教程（快捷键 T）"
+	var inc := int(_task_eval.get("incomplete_count", 0))
+	tutorial_btn.text = ("任务 (%d)" % inc) if inc > 0 else "任务"
+	tutorial_btn.tooltip_text = "打开任务与新手主线（快捷键 T）"
 	if tutorial_panel.visible:
 		tutorial_panel.tour = tutorial_tour()
 		tutorial_panel.refresh(v, _tutorial_blocked())
+		tutorial_panel.refresh_tasks(_task_eval)
 	if help_panel.visible:
 		help_panel.refresh(v, _tutorial_blocked())
 
@@ -3665,6 +3926,7 @@ func _open_tutorial() -> void:
 		input.end_build()
 	input.focus_lost()
 	tutorial_panel.tour = tutorial_tour()
+	tutorial_panel.refresh_tasks(_task_eval)
 	tutorial_panel.open(session.tutorial_view(), _tutorial_blocked())
 	_refresh_tutorial()
 
@@ -3887,6 +4149,7 @@ func resolve_anchor(a: String) -> Dictionary:
 		return _not_found("SETTINGS_NOT_WIRED", s)
 	if m.get_string(8) != "":
 		var k := "layout/" + m.get_string(8)
+		if not navigation_pages.has("build"): return _not_found("NOT_ON_PAGE", k)
 		if k == "layout/confirm" and not (layout_dlg.visible and layout_dlg.ask.visible and layout_dlg.ask.tag == "apply"):
 			return _not_found("NO_APPLY_CONFIRM")
 		return {"ok": true, "page": "layout", "key": k}
@@ -3894,17 +4157,23 @@ func resolve_anchor(a: String) -> Dictionary:
 		var nid := m.get_string(4)
 		if not cat.nodes.has(nid):
 			return _not_found("TECH_UNKNOWN", nid)
+		if not navigation_pages.has("research") or not NavigationProgress.research_visible(cat, w["researched"], nid):
+			return _not_found("NOT_ON_PAGE", nid)
 		return {"ok": true, "page": "research", "key": "page/research/" + nid}
 	var f := m.get_string(1) + m.get_string(2) + m.get_string(5)
 	if not f in cat.field_order:
 		return _not_found("FIELD_UNKNOWN", f)
 	if m.get_string(1) != "":
+		var quote: Dictionary = session.field_enable_quote(f)
+		if not quote["enabled"] and not quote["ok"]: return _not_found("NOT_ON_PAGE", f)
 		return {"ok": true, "page": "region", "key": "page/region/" + f}
 	if m.get_string(2) != "":
+		if not navigation_pages.has("operations"): return _not_found("NOT_ON_PAGE", a)
 		if not World.field_rec(w, f)["enabled"]:
 			return _not_found("FIELD_NOT_ENABLED", f)
 		return {"ok": true, "page": "operations", "field": f,
 			"key": {"flow": "page/operations/flow", "cash": "page/operations/events/latest", "risk": "page/operations/risks"}[m.get_string(3)]}
+	if not navigation_pages.has("devices"): return _not_found("NOT_ON_PAGE", a)
 	var id := int(m.get_string(6))
 	var act := m.get_string(7)
 	var d: Dictionary = World.device(w, id)
