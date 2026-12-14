@@ -29,6 +29,10 @@ func _main(out: String) -> void:
 func pages() -> void:
 	cur="FT08 Stage B pages"
 	var dir := layout_save("ft08-pages")
+	var nf := FileAccess.open(dir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+	if nf != null:
+		nf.store_string("region\nbuild\nresearch\ndevices\noperations\nguide_skipped\nclaimed:STEP_1\nclaimed:STEP_2\nclaimed:STEP_3\nclaimed:STEP_4\nclaimed:STEP_5")
+		nf.close()
 	await mount(dir,Vector2i(1280,720),150)
 	sv.render_target_update_mode=SubViewport.UPDATE_ALWAYS
 	m._open_information("region")
@@ -83,6 +87,7 @@ func natural_f02() -> void:
 	s.wall_clock=func(): return anchor
 	s.mono_clock=func(): return 1000000
 	s.start(PackedStringArray(["--verification-dir="+dir]))
+	ok("natural enable F01",s.submit("enable_field",["F01"])["ok"])
 	var rc: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(Catalog.DEFAULT_DIR.path_join("reference-cases.json")))
 	for b in rc["bootstrap_F01"]: ok("natural build "+b["kind"],s.submit("build",["F01",b["kind"],int(b["anchor"][0]),int(b["anchor"][1]),int(b["rotation"])])["ok"])
 	ok("natural research priority",s.submit("priority",["F01","research"])["ok"])

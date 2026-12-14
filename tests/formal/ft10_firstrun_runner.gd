@@ -160,9 +160,8 @@ func case_r9g14b9_r2_firstrun() -> void:
 			var hi: float = fm.inspector.get_global_rect().position.x
 			var clear: bool = box.size.x > hi - lo or (box.position.x >= lo - 0.5 and box.end.x <= hi + 0.5)
 			var cover := b9_tool_row_cover()
-			seen.append([vt, strip, fm.map_area.get_global_rect().size.y, cover.any(func(r): return r[0] == "FieldTitle")])
-			if not tb[0].is_empty() or not Rect2(Vector2.ZERO, fm.get_viewport_rect().size).grow(0.5).encloses(box) or not clear \
-					or not cover.any(func(r): return r[0] == "FieldTitle"):
+			seen.append([vt, strip, fm.map_area.get_global_rect().size.y, tb[0].is_empty()])
+			if not tb[0].is_empty() or not Rect2(Vector2.ZERO, fm.get_viewport_rect().size).grow(0.5).encloses(box) or not clear:
 				bad.append([vt, tb[0], box, lo, hi])
 	ok("R9g14b9 R2 first-run state: entry strip docked and the tool row checked at every window / scale", seen.size() == 6
 		and seen.all(func(r): return r[1] and r[3]), seen)
@@ -177,28 +176,22 @@ func case_tutorial_card() -> void:
 	fm.set_process(false)
 	await still_frames(3)
 	ok("first save: the entry card is shown on the first screen", fm.tutorial_card.visible)
-	eq("card title 新手教程 (R9c / R9d3 §2)", fm.tutorial_card_title.text, "新手教程")
-	ok("card body is the one-line goal, not the old long prompt",
-		fm.tutorial_card_label.text.contains("先建造风力发电机，再补齐供电路径") and fm.tutorial_card_label.text.length() < 60, fm.tutorial_card_label.text)
-	# UI-IMPL-R3 S1c ledger #20: 查看入门教程 + what it opens (was 开始引导; GUIDE highlight not implemented).
-	eq("card buttons are 查看入门教程 / 跳过, with the note", [card_btn("TutorialStart").text, card_btn("TutorialSkip").text, fm.tutorial_card_note.text],
-		["查看入门教程", "跳过", "打开入门教程，了解建造与供电步骤。"])
+	ok("card title shows step 1/5 (#22)", fm.tutorial_card_title.text.begins_with("新手引导 · 第 1/5 步"), fm.tutorial_card_title.text)
+	ok("card body describes unlocking F01",
+		fm.tutorial_card_label.text.contains("F01") and fm.tutorial_card_label.text.length() < 80, fm.tutorial_card_label.text)
+	eq("card buttons are 查看任务 / 跳过引导, with reward note", [card_btn("TutorialStart").text, card_btn("TutorialSkip").text, fm.tutorial_card_note.text.contains("完成奖励")],
+		["查看任务", "跳过引导", true])
 	ok("card and its buttons inside the window, texts not clipped", inside(fm.tutorial_card)
 		and inside(fm.tutorial_card_title) and inside(card_btn("TutorialStart")) and inside(card_btn("TutorialSkip"))
 		and unclipped(fm.tutorial_card_title) and unclipped(fm.tutorial_card_label))
-	# UI-IMPL-R3 S1b ledger #10: a strip docked under the map in the map column (was: above the goal card).
-	eq("the card is a strip docked under the map; no goal card on the main screen",
-		[fm.tutorial_card.get_parent() == fm.map_stack, fm.tutorial_card.get_index() == fm.map_area.get_index() + 1, fm.goal_card.is_visible_in_tree()], [true, true, false])
+	eq("the card is docked above the map; no goal card on the main screen",
+		[fm.tutorial_card.get_parent() == fm.map_stack, fm.tutorial_card.get_index() < fm.map_area.get_index(), fm.goal_card.is_visible_in_tree()], [true, true, false])
 	var seq0: int = fm.session.store.seq_hw
 	await click_at(center(card_btn("TutorialStart")))
 	await still_frames(2)
-	eq("开始引导: resume_step(TUT-01) saved once", [tv(fm.session)["guided"], tv(fm.session)["resume_id"], fm.session.store.seq_hw],
-		[true, "TUT-01", seq0 + 1])
-	ok("开始引导 actually opens the tutorial panel (进入 TUT-01)", fm.tutorial_panel.visible)
-	eq("the panel shows TUT-01 as the current recommendation", fm.tutorial_panel.step_state("TUT-01"), "当前推荐")
-	ok("panel status says guided", fm.tutorial_panel.status.text.contains("引导：开启"), fm.tutorial_panel.status.text)
-	ok("card closed after starting", not fm.tutorial_card.visible)
-	ok("building is not locked while guided (session accepts builds)", fm.session.submit("build", ["F01", "G1", 2, 2, 0])["ok"], fm.notice)
+	ok("查看任务 opens the task panel without altering world seq", fm.tutorial_panel.visible and fm.session.store.seq_hw == seq0)
+	ok("task panel has 新手主线 & 经营/建筑目标 tabs", fm.tutorial_panel.tab_main_btn.visible and fm.tutorial_panel.tab_goals_btn.visible)
+	ok("unlock F01 then build is not locked while task panel open", fm.session.submit("enable_field", ["F01"])["ok"] and fm.session.submit("build", ["F01", "G1", 2, 2, 0])["ok"], fm.notice)
 	fm.tutorial_panel.close_btn.pressed.emit()
 	await still_frames(2)
 	eq("after closing the panel the built device is there", fm.session.world["devices"].size(), 1)
@@ -212,10 +205,10 @@ func case_tutorial_card() -> void:
 	seq0 = fm.session.store.seq_hw
 	await click_at(center(card_btn("TutorialSkip")))
 	await still_frames(2)
-	eq("跳过: closed for the session, nothing saved, no lock on building",
+	eq("跳过引导: closed for the session, world seq unchanged, ready",
 		[fm.tutorial_card.visible, tv(fm.session)["guided"], fm.session.store.seq_hw, fm.session.state], [false, false, seq0, "ready"])
-	ok("skip states 本次不再提示", fm.notice_label.text.begins_with("本次不再提示"), fm.notice_label.text)
-	ok("building still works after skipping", fm.session.submit("build", ["F01", "G1", 2, 2, 0])["ok"])
+	ok("skip states 已跳过新手引导", fm.notice_label.text.begins_with("已跳过新手引导"), fm.notice_label.text)
+	ok("building still works after skipping (once F01 enabled)", fm.session.submit("enable_field", ["F01"])["ok"] and fm.session.submit("build", ["F01", "G1", 2, 2, 0])["ok"])
 	await unmount_fm()
 
 

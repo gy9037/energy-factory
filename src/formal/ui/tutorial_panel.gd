@@ -24,6 +24,7 @@ signal locate_requested(anchor: String)
 signal closed
 
 const Progress = preload("res://src/formal/model/progress.gd")
+const TaskSystem = preload("res://src/formal/ui/task_system.gd")
 const Reasons = preload("res://src/formal/ui/reasons.gd")
 const UIArt = preload("res://src/formal/ui/ui_art.gd")
 const R3 = preload("res://src/formal/ui/r3_style.gd")
@@ -60,6 +61,12 @@ var blocked := ""
 ## The step under review (UI only), "" for none.
 var review_id := ""
 var title: Label
+var task_tab := "main"
+var tab_main_btn: Button
+var tab_goals_btn: Button
+var task_main_box: VBoxContainer
+var task_goals_box: VBoxContainer
+var task_rows := {}
 var status: Label
 var rows := {}
 var review_title: Label
@@ -118,8 +125,16 @@ func _ready() -> void:
 	box.add_child(v)
 	title = Label.new()
 	title.name = "Title"
-	title.text = "教程"
+	title.text = "任务"
 	v.add_child(title)
+	var th := HBoxContainer.new()
+	th.name = "TaskTabs"
+	th.add_theme_constant_override("separation", 8)
+	v.add_child(th)
+	tab_main_btn = _button(th, "TabMain", "新手主线", func(): _switch_task_tab("main"))
+	tab_main_btn.toggle_mode = true
+	tab_goals_btn = _button(th, "TabGoals", "经营/建筑目标", func(): _switch_task_tab("goals"))
+	tab_goals_btn.toggle_mode = true
 	scroll = ScrollContainer.new()
 	scroll.name = "Scroll"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -133,6 +148,21 @@ func _ready() -> void:
 	body.add_theme_constant_override("separation", 0)
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(body)
+	task_main_box = VBoxContainer.new()
+	task_main_box.name = "TaskMainBox"
+	task_main_box.add_theme_constant_override("separation", 6)
+	body.add_child(task_main_box)
+	task_goals_box = VBoxContainer.new()
+	task_goals_box.name = "TaskGoalsBox"
+	task_goals_box.add_theme_constant_override("separation", 6)
+	task_goals_box.visible = false
+	body.add_child(task_goals_box)
+	for t in TaskSystem.MAIN_TASKS:
+		_add_task_row(task_main_box, t)
+	for g in TaskSystem.GOAL_TASKS:
+		_add_task_row(task_goals_box, g)
+	var legacy_sep := _wrap(body, "LegacyTutHeader")
+	legacy_sep.text = "── 进阶经营教程与帮助索引 ──"
 	status = _wrap(body, "Status")
 	_wrap(body, "Note").text = "引导只给建议，不锁建造；复看只读，不会重置进度、不改变引导，也不改动游戏。"
 	# The review sits above the steps so it is in view at 1280x720 @150%.
@@ -312,6 +342,95 @@ func close() -> void:
 		visible = false
 		review_id = ""
 		closed.emit()
+
+
+func _add_task_row(parent: Node, t: Dictionary) -> void:
+	var p := PanelContainer.new()
+	p.name = "Task_" + t["id"]
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color("#182028")
+	sb.set_border_width_all(1)
+	sb.border_color = Color("#344454")
+	sb.set_corner_radius_all(4)
+	sb.content_margin_left = 10
+	sb.content_margin_right = 10
+	sb.content_margin_top = 6
+	sb.content_margin_bottom = 6
+	p.add_theme_stylebox_override("panel", sb)
+	parent.add_child(p)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 2)
+	p.add_child(vb)
+	var top := HBoxContainer.new()
+	vb.add_child(top)
+	var tl := _wrap(top, "TaskTitle")
+	var st := Label.new()
+	st.name = "TaskState"
+	top.add_child(st)
+	var desc := _wrap(vb, "TaskDesc")
+	var rew := _wrap(vb, "TaskReward")
+	task_rows[t["id"]] = {"panel": p, "style": sb, "title": tl, "state": st, "desc": desc, "reward": rew}
+
+
+func _switch_task_tab(tab: String) -> void:
+	task_tab = tab
+	tab_main_btn.button_pressed = tab == "main"
+	tab_goals_btn.button_pressed = tab == "goals"
+	task_main_box.visible = tab == "main"
+	task_goals_box.visible = tab == "goals"
+
+
+func refresh_tasks(eval: Dictionary) -> void:
+	var cur = eval.get("current_step")
+	var cur_id: String = cur["id"] if cur != null else ""
+	var main_done := 0
+	var main_arr: Array = eval.get("main", [])
+	for r in main_arr:
+		if r["done"]:
+			main_done += 1
+		var row: Dictionary = task_rows.get(r["id"], {})
+		if row.is_empty():
+			continue
+		var active: bool = r["id"] == cur_id
+		row["title"].text = "第 %d/5 步 · %s" % [r["step"], r["title"]]
+		row["desc"].text = r["desc"]
+		row["reward"].text = "启动奖励：" + TaskSystem.reward_text(r)
+		var sb: StyleBoxFlat = row["style"]
+		if r["done"]:
+			row["state"].text = "已完成 · 已领奖" if r.get("claimed", false) else "已完成"
+			row["state"].add_theme_color_override("font_color", R3.TONE_TEXT["ok"])
+			sb.border_color = Color("#3a6e4c")
+		elif active:
+			row["state"].text = "当前目标"
+			row["state"].add_theme_color_override("font_color", R3.C_GOLD)
+			sb.border_color = Color("#efb864")
+		else:
+			row["state"].text = "待解锁"
+			row["state"].add_theme_color_override("font_color", Color("#9aa7b4"))
+			sb.border_color = Color("#344454")
+	var goal_done := 0
+	var goal_arr: Array = eval.get("goals", [])
+	for g in goal_arr:
+		if g["done"]:
+			goal_done += 1
+		var row: Dictionary = task_rows.get(g["id"], {})
+		if row.is_empty():
+			continue
+		row["title"].text = g["title"]
+		row["desc"].text = g["desc"]
+		row["reward"].text = "目标奖励：" + TaskSystem.reward_text(g)
+		var sb: StyleBoxFlat = row["style"]
+		if g["done"]:
+			row["state"].text = "已完成 · 已领奖" if g.get("claimed", false) else "已完成"
+			row["state"].add_theme_color_override("font_color", R3.TONE_TEXT["ok"])
+			sb.border_color = Color("#3a6e4c")
+		else:
+			row["state"].text = "进行中"
+			row["state"].add_theme_color_override("font_color", Color("#b8c4d0"))
+			sb.border_color = Color("#344454")
+	tab_main_btn.text = "新手主线 (%d/%d)" % [main_done, main_arr.size()]
+	tab_goals_btn.text = "经营/建筑目标 (%d/%d)" % [goal_done, goal_arr.size()]
+	_switch_task_tab(task_tab)
 
 
 func restore_focus() -> void:
