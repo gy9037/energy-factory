@@ -487,15 +487,16 @@ func t09(scratch: String) -> void:
 	eq("shutdown removes lock", files_of(d), ["world-1.json"])
 	s = start_session(d)
 	eq("reopen loads world-1 unchanged", [s.state, s.message, s.world.get("seq"), FileAccess.get_sha256(d.path_join("world-1.json")) == w1, files_of(d)], ["ready", "已加载存档", 1, true, ["world-1.json", "writer.lock/owner.json"]])
-	# Commands commit generations; keep 3.
+	# The free first activation is a committed command too. Then place four devices.
+	eq("first field unlock commits generation 2", s.submit("enable_field", ["F01"])["ok"] and s.world["seq"] == 2, true)
 	for b in [["F01", "G1", 2, 2, 0], ["F01", "C1", 3, 3, 0], ["F01", "N2", 6, 2, 0], ["F01", "N1", 4, 2, 0]]:
 		s.submit("build", b)
-	eq("4 commands -> seq 5, keeps world-3..5", [s.world["seq"], files_of(d)], [5, ["world-3.json", "world-4.json", "world-5.json", "writer.lock/owner.json"]])
+	eq("unlock + 4 placements -> seq 6, keeps world-4..6", [s.world["seq"], files_of(d)], [6, ["world-4.json", "world-5.json", "world-6.json", "writer.lock/owner.json"]])
 	var illegal: Dictionary = s.submit("build", ["F01", "C1", 2, 2, 0])
-	eq("illegal command: no save", [illegal["ok"], codes(illegal["reasons"]), s.world["seq"], files_of(d).size()], [false, ["OCCUPIED:1"], 5, 4])
+	eq("illegal command: no save", [illegal["ok"], codes(illegal["reasons"]), s.world["seq"], files_of(d).size()], [false, ["OCCUPIED:1"], 6, 4])
 	s.shutdown()
 	s = start_session(d)
-	eq("reopen after commands: 4 devices", [s.world["seq"], s.world["devices"].size(), coins_C(s.world)], [5, 4, 2000 - 360 - 50 - 80 - 120])
+	eq("reopen after commands: 4 devices", [s.world["seq"], s.world["devices"].size(), coins_C(s.world)], [6, 4, 2000 - 360 - 50 - 80 - 120])
 
 	# Fault injection: write / readback / rename(absent) -> halted, world unchanged, retry works.
 	for fk in [["write", true], ["readback", true], ["rename", "absent"], ["rename", "other"]]:
@@ -533,8 +534,8 @@ func t09(scratch: String) -> void:
 	# Bad highest generation -> fall back + quarantine; next seq above the bad one.
 	d = fresh(scratch, "fallback")
 	s = start_session(d)
+	s.submit("enable_field", ["F01"])
 	s.submit("build", ["F01", "G1", 2, 2, 0])
-	s.submit("build", ["F01", "C1", 3, 3, 0])
 	s.shutdown()
 	write_raw(d.path_join("world-3.json"), "{\"payload\": \"x\", \"sha256\": \"0\"}")
 	s = start_session(d)
@@ -1059,7 +1060,7 @@ func r01_links(scratch: String) -> void:
 	s = start_session(d)
 	var ready_first: bool = s.state == "ready" and s.world.get("seq") == 1
 	ok("setup: world-2.json -> outside file after open", ln_s(out.path_join("valid.json"), d.path_join("world-2.json")))
-	r = s.submit("build", build)
+	r = s.submit("enable_field", ["F01"])
 	var r2: Dictionary = s.submit("build", ["F01", "C1", 6, 6, 0])
 	var c1: Array = codes(r["reasons"])
 	eq("link at commit target: save refused, session read-only, world unchanged, next command refused",
@@ -1073,8 +1074,8 @@ func r01_links(scratch: String) -> void:
 	d = base.path_join("cleanup")
 	DirAccess.make_dir_recursive_absolute(d)
 	s = start_session(d)
+	s.submit("enable_field", ["F01"])
 	s.submit("build", ["F01", "G1", 2, 2, 0])
-	s.submit("build", ["F01", "C1", 3, 3, 0])
 	var three: bool = s.world.get("seq") == 3 and s.state == "ready"
 	DirAccess.remove_absolute(d.path_join("world-1.json"))
 	ok("setup: world-1.json replaced by a link before the 4th commit", ln_s(out.path_join("valid.json"), d.path_join("world-1.json")))

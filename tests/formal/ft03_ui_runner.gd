@@ -169,6 +169,18 @@ func coins() -> int:
 func snap() -> String:
 	return JSON.stringify([m.session.world["seq"], m.session.world["devices"], m.session.world["coins_uC"]])
 
+func _seed_nav_claimed(dir: String) -> void:
+	DirAccess.make_dir_recursive_absolute(dir)
+	var lines := PackedStringArray([
+		"region", "build", "research", "devices", "operations",
+		"guide_skipped", "devices_visited", "offline_settled",
+		"claimed:STEP_1", "claimed:STEP_2", "claimed:STEP_3", "claimed:STEP_4", "claimed:STEP_5",
+		"claimed:GOAL_DEVICES_5", "claimed:GOAL_TECH_2", "claimed:GOAL_COINS_3000", "claimed:GOAL_FIELD_2", "claimed:GOAL_AUTO_MAINT",
+	])
+	var f := FileAccess.open(dir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+	if f != null:
+		f.store_string("\n".join(lines))
+
 
 ## View-local centre of cell c -> viewport position. The initial 100 % view centres the 8x8 initial land,
 ## which is one row taller than the map area at 1280x720 (the top row sits under the header), so pan the
@@ -381,8 +393,8 @@ func t10_views() -> void:
 				cy = ob.y == mr0.position.y + cs.y or ob.y + ms.y == mr0.end.y - cs.y
 			# UI-LAYOUT-A D7: the main map opens at 75 % (zi 0); the layout draft keeps 100 %.
 			if ws == Vector2i(1920, 1080) and pct == 100:
-				ok(tag + " approved COVER keeps terrain and initial extent inside their bounds", v.basis.zoom_pct() > 75 and v.camera_model.get("fits", false) and v.terrain_rect().encloses(Rect2(v.map_rect()).grow(2)), v.camera_model)
-				eq(tag + " COVER explicitly displays actual percentage", v.initial_fit_note, "适配视口 · %d%%" % v.basis.zoom_pct())
+				ok(tag + " approved COVER keeps terrain and initial extent inside their bounds", v.basis.zoom_pct() >= 75 and v.camera_model.get("fits", false) and v.terrain_rect().encloses(Rect2(v.map_rect()).grow(2)), v.camera_model)
+				eq(tag + " COVER explicitly displays actual percentage", v.initial_fit_note, "" if v.basis.zi == 0 else "适配视口 · %d%%" % v.basis.zoom_pct())
 			else:
 				ok(tag + " initial view: 75 % (D7), initial land centred (or clamped at one empty cell)", v.basis.zi == 0 and cx and cy, "zi=%d land=%s map=%s origin=%s" % [v.basis.zi, str(land_c), str(map_c), str(ob)])
 			metrics["initial_view_" + tag] = {"origin": [ob.x, ob.y], "land_centre": [land_c.x, land_c.y], "map_centre": [map_c.x, map_c.y]}
@@ -486,9 +498,13 @@ func t10_grid(tag: String, v) -> void:
 func t11() -> void:
 	cur = "T-11"
 	var dir := fresh("t11-input")
+	_seed_nav_claimed(dir)
 	await mount(dir, WINDOWS[0], 100)
 	if not ok("new save ready with 2000 C", m.session.state == "ready" and coins() == 2000, m.session.message):
 		return
+	ok("unlock F01 before build", m.session.submit("enable_field", ["F01"])["ok"], "")
+	await frames(2)
+	var c0 := coins()
 	var inp = m.input
 	# Build mode persists until Esc.
 	m.menu.button("G1").pressed.emit()
@@ -504,7 +520,7 @@ func t11() -> void:
 	eq("choosing another kind keeps BUILD with the new kind", [st(), inp.build_kind], ["BUILD", "C1"])
 	await click(cpt(Vector2i(7, 7)))
 	ok("C1 built at H8", dev(2).get("x") == 7 and dev(2).get("y") == 7, str(dev(2)))
-	eq("coins after G1 + C1", coins(), 2000 - 360 - 50)
+	eq("coins after G1 + C1", coins(), c0 - 360 - 50)
 	tap(KEY_ESCAPE)
 	ok("Esc ends build mode and clears the preview", st() == "IDLE" and m.preview.is_empty(), st())
 	var g0: Vector2i = World.placed_cells(cat, "G1", 2, 2, 0)[0]
@@ -817,6 +833,7 @@ func t_dialog_buy() -> void:
 	var w: Dictionary = MakeSave.write(cat, PackedStringArray(["--verification-dir=" + dir]), "expansion")
 	if not ok("expansion preset save written to the verification dir", w["ok"], w.get("error", "")):
 		return
+	_seed_nav_claimed(dir)
 	await mount(dir, WINDOWS[0], 125)
 	if not ok("expansion save ready", m.session.state == "ready", m.session.message):
 		return
@@ -851,6 +868,7 @@ func t_session_ui() -> void:
 	var w: Dictionary = MakeSave.write(cat, PackedStringArray(["--verification-dir=" + dir]), "layout")
 	if not ok("layout preset save written", w["ok"], w.get("error", "")):
 		return
+	_seed_nav_claimed(dir)
 	await mount(dir, WINDOWS[0], 100)
 	if not ok("layout save ready, clocks pinned (no tick on load)", m.session.state == "ready" and m.session.world["t"] == 0, m.session.message):
 		return

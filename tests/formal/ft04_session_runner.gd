@@ -767,10 +767,11 @@ func case_new_save() -> void:
 	var d := fresh("s07")
 	var s = open(d)
 	eq("new save online", [s.state, s.message, s.last_saved_seq], ["ready", "新档已创建", 1])
+	ok("enable F01", s.submit("enable_field", ["F01"])["ok"], "")
 	for b in bootstrap():
 		var rb: Dictionary = s.submit("build", b)
 		ok("build %s at (%d,%d)" % [b[1], b[2], b[3]], rb["ok"], rb)
-	eq("8 facilities, 8 saves", [s.world["devices"].size(), s.last_saved_seq], [8, 9])
+	eq("8 facilities, 9 saves", [s.world["devices"].size(), s.last_saved_seq], [8, 10])
 	eq("coins 2000 - 1020 C", coins(s.world), 980 * 1000000)
 	var r: Dictionary = s.submit("research", ["T1-01"])
 	eq("research without RP refused", r["reasons"], [{"code": "RP_SHORT", "arg": 120}])
@@ -792,7 +793,10 @@ func case_new_save() -> void:
 	eq("command saved at once", [disk(d)["t"], disk(d)["researched"].has("T1-01")], [n, true])
 	r = s.submit("buy_expansion", ["F01", "F01-E1"])
 	ok("buy F01-E1", r["ok"], r)
-	var wr := ref(Commands.set_priority(boot_world(A0), "F01", "research")["world"], n)
+	var wb0: Dictionary = Commands.enable_field(cat, World.new_world(cat, A0, false), "F01")["world"]
+	for b in bootstrap():
+		wb0 = Commands.build(cat, wb0, b[0], b[1], b[2], b[3], b[4])["world"]
+	var wr := ref(Commands.set_priority(wb0, "F01", "research")["world"], n)
 	# FT-10 T2: each command candidate also gets its one progress call, as the Session does (buy_expansion now
 	# records its TUT-04 land mark there).
 	var wb: Dictionary = wr

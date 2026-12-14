@@ -196,7 +196,7 @@ func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -
 				_to("blocked", "无法创建新档：" + store.ro_reason if store.ro_reason != "" \
 					else "存档目录被另一个窗口占用，无法创建新档")
 				return
-			var w := World.new_world(cat, wall_clock.call())
+			var w := World.new_world(cat, wall_clock.call(), false)
 			var c: Dictionary = store.commit(w)
 			if not c["ok"]:
 				if store.ro_reason != "":
@@ -278,6 +278,8 @@ func submit(cmd: String, a: Array) -> Dictionary:
 		return {"ok": false, "reasons": [_refusal()]}
 	if cmd == "tutorial":
 		return _tutorial(a)
+	if cmd == "task_reward":
+		return _task_reward(a)
 	if _queuing():
 		return _enqueue({"kind": "submit", "cmd": cmd, "a": a.duplicate(true)}, {"ok": false, "reasons": []})
 	var res: Dictionary
@@ -331,6 +333,30 @@ func submit(cmd: String, a: Array) -> Dictionary:
 ## candidate of memory (Progress "tutorial": only world.tutorial changes, a legacy world becomes v1),
 ## World.validate and a real commit; a failed save is HALTED with the candidate frozen for retry() like any
 ## other. No observation capture: no CashEvent, no field_rev, coins / RP / t / anchor unchanged.
+func _task_reward(a: Array) -> Dictionary:
+	if not World.field_rec(world, "F01").get("enabled", false):
+		return {"ok": false, "reasons": [_r("FIELD_NOT_ENABLED", "F01")]}
+	var coins_c := int(a[0]) if a.size() >= 1 else 0
+	var rp_rp := int(a[1]) if a.size() >= 2 else 0
+	if coins_c <= 0 and rp_rp <= 0:
+		return {"ok": false, "reasons": [_r("BAD_REWARD", "empty")]}
+	if _queuing():
+		return _enqueue({"kind": "submit", "cmd": "task_reward", "a": a.duplicate(true)}, {"ok": false, "reasons": []})
+	var cand: Dictionary = world.duplicate(true)
+	cand["coins_uC"] = Dec.fmt(mini(World.MONEY_ABS, Dec.parse(cand["coins_uC"])["v"] + coins_c * Dec.UC_PER_C))
+	cand["rp_uRP"] = Dec.fmt(mini(World.MONEY_ABS, Dec.parse(cand["rp_uRP"])["v"] + rp_rp * 1000000))
+	var bad := World.validate(cat, cand)
+	if not bad.is_empty():
+		_fault("内部校验失败：" + str(bad[0]))
+		return {"ok": false, "reasons": [_r("INVARIANT", str(bad[0]))]}
+	var c := _save(cand)
+	if not c["ok"]:
+		return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}
+	if state == "ready":
+		_to("ready", "任务奖励已保存（第 %d 代）" % c["seq"])
+	return {"ok": true, "reasons": []}
+
+
 func _tutorial(a: Array) -> Dictionary:
 	var act = a[0] if a.size() == 2 else null
 	var sub = a[1] if a.size() == 2 else null
