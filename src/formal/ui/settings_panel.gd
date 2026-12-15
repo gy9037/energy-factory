@@ -10,6 +10,7 @@ extends Control
 signal scale_requested(pct: int)
 signal theme_requested(mode: String)
 signal defaults_requested
+signal reset_save_requested
 signal closed
 
 const SCALES := [100, 125, 150]
@@ -37,6 +38,7 @@ var theme_buttons := {}
 var lang_buttons := {}
 var status: Label
 var not_wired: Label
+var reset_save_btn: Button
 var defaults_btn: Button
 var close_btn: Button
 var _muted: Array = []
@@ -147,7 +149,10 @@ func _ready() -> void:
 	not_wired = _wrap(v, "NotWired", NOT_WIRED)
 	not_wired.modulate = Color(1, 1, 1, 0.72)
 	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 8)
 	v.add_child(hb)
+	reset_save_btn = _button(hb, "ResetSave", "重置存档（从头开始）", func(): reset_save_requested.emit())
+	reset_save_btn.tooltip_text = "清空当前全部经营进度、蓝图、任务/引导进度及目录内历史备份，从全新存档重新开始（需二次确认）"
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(spacer)
@@ -205,6 +210,8 @@ func _fit() -> void:
 		skin.heading(l, scale_)
 	note_box.add_theme_stylebox_override("panel", skin.flat(Color("#4a3a22"), Color("#a07a3e"), scale_, 6, Vector4(12, 10, 12, 10)))
 	note.add_theme_color_override("font_color", Color("#f5d28a"))
+	if reset_save_btn != null:
+		_style_danger(reset_save_btn, scale_)
 	for c in _secondary:
 		c.visible = true
 	_fit_height.call_deferred()
@@ -287,3 +294,14 @@ func close() -> void:
 	if visible:
 		visible = false
 		closed.emit()
+static func _style_danger(b: Button, s: float) -> void:
+	var skin := preload("res://src/formal/ui/r3_style.gd")
+	var n := skin.flat(Color("#4d2326"), Color("#c95a5f"), s, 6, Vector4(12, 5, 12, 5))
+	var h := skin.flat(Color("#632b30"), Color("#e06d72"), s, 6, Vector4(12, 5, 12, 5))
+	var p := skin.flat(Color("#3b1a1d"), Color("#c95a5f"), s, 6, Vector4(12, 5, 12, 5))
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("pressed", p)
+	b.add_theme_stylebox_override("focus", h)
+	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(k, Color("#ffd6d6"))
