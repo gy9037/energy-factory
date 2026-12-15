@@ -180,3 +180,42 @@ static func _archive_web_contents(root: String, dst: String) -> Dictionary:
 			return {"ok": false, "backup": dst, "error": "无法把存档目录改名为备份目录"}
 		moved.append(name)
 	return {"ok": true, "backup": dst, "error": ""}
+## Thoroughly clear all save files and subdirectories inside <root> without deleting <root> itself
+## (safe on both desktop filesystems and Web IDBFS /userfs mount). Caller must release writer.lock first.
+static func reset_save_dir(root: String) -> Dictionary:
+	if root.is_empty():
+		return {"ok": false, "error": "存档目录路径为空"}
+	if not DirAccess.dir_exists_absolute(root):
+		var mk := DirAccess.make_dir_recursive_absolute(root)
+		if mk != OK:
+			return {"ok": false, "error": "无法创建存档目录（错误 %d）" % mk}
+		return {"ok": true, "error": ""}
+	var err := _clear_dir_contents(root)
+	if err != "":
+		return {"ok": false, "error": err}
+	return {"ok": true, "error": ""}
+
+
+static func _clear_dir_contents(dir_path: String) -> String:
+	var da := DirAccess.open(dir_path)
+	if da == null:
+		return "无法打开存档目录：" + dir_path.get_file()
+	for f in da.get_files():
+		var fp := dir_path.path_join(f)
+		var e := DirAccess.remove_absolute(fp)
+		if e != OK:
+			return "无法删除存档文件 %s（错误 %d）" % [f, e]
+	for sub in da.get_directories():
+		var sp := dir_path.path_join(sub)
+		if not _is_web() and da.is_link(sp):
+			var el := DirAccess.remove_absolute(sp)
+			if el != OK:
+				return "无法移除链接 %s（错误 %d）" % [sub, el]
+			continue
+		var sub_err := _clear_dir_contents(sp)
+		if sub_err != "":
+			return sub_err
+		var ed := DirAccess.remove_absolute(sp)
+		if ed != OK:
+			return "无法删除子目录 %s（错误 %d）" % [sub, ed]
+	return ""
