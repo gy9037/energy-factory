@@ -11,10 +11,16 @@ static func default_state() -> Dictionary:
 	return {
 		"pages": {"region": true, "build": true},
 		"guide_skipped": false,
+		"onboarding_started": false,
+		"onboarding_done": false,
 		"devices_visited": false,
 		"offline_settled": false,
 		"claimed": {},
 	}
+
+
+static func exists(root_path: String) -> bool:
+	return not root_path.is_empty() and Store.member_kind(root_path, PREFS) == "plain"
 
 
 static func restore(root_path: String) -> Dictionary:
@@ -30,6 +36,10 @@ static func restore(root_path: String) -> Dictionary:
 			st["pages"][line] = true
 		elif line == "guide_skipped":
 			st["guide_skipped"] = true
+		elif line == "onboarding_started":
+			st["onboarding_started"] = true
+		elif line == "onboarding_done":
+			st["onboarding_done"] = true
 		elif line == "devices_visited":
 			st["devices_visited"] = true
 		elif line == "offline_settled":
@@ -58,6 +68,10 @@ static func remember(store, st: Dictionary) -> void:
 			lines.append(page)
 	if st.get("guide_skipped", false):
 		lines.append("guide_skipped")
+	if st.get("onboarding_started", false):
+		lines.append("onboarding_started")
+	if st.get("onboarding_done", false):
+		lines.append("onboarding_done")
 	if st.get("devices_visited", false):
 		lines.append("devices_visited")
 	if st.get("offline_settled", false):
