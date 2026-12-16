@@ -1740,6 +1740,7 @@ func _build_ui() -> void:
 	settings_panel.scale_requested.connect(_on_settings_scale)
 	settings_panel.theme_requested.connect(_on_settings_theme)
 	settings_panel.defaults_requested.connect(_on_settings_defaults)
+	settings_panel.reset_save_requested.connect(_on_settings_reset_save)
 	settings_panel.closed.connect(_settings_returned)
 	settings_panel.visibility_changed.connect(_on_layer_shown.bind(settings_panel))
 
@@ -3767,6 +3768,21 @@ func _fill_confirm() -> void:
 			lines.append("接管失败仍保持只读，不丢弃当前文件。")
 			confirm.open(tag, "存档占用 · 接管确认", lines, "已关闭其他窗口，接管")
 			confirm.cancel_btn.text = "保持只读"
+		"reset_save":
+			var chk: Dictionary = session.can_reset_save() if session != null else {"ok": false, "reason": "存档会话尚未就绪，暂时无法重置。"}
+			if not chk["ok"]:
+				lines.append(String(chk["reason"]))
+				lines.append("本次不会修改或删除任何存档文件。")
+				confirm.open(tag, "重置存档（从头开始）", lines, "确认重置并从头开始")
+				confirm.ok_btn.disabled = true
+			else:
+				lines.append("将彻底清空以下游戏存档数据并立即从全新存档重新开始：")
+				lines.append("• 当前全部经营进度、设备、金币、科技、研究点、蓝图（blueprints/）与异常隔离文件（quarantine/）")
+				lines.append("• 任务与新手引导/左侧栏解锁进度（navigation-progress.txt）")
+				lines.append("• 当前存档目录内的游戏历史备份目录（backup-YYYYMMDD-HHMMSS）")
+				lines.append("此操作不可撤销；不会删除目录内的非游戏文件，也不会影响本次会话的界面缩放与主题设置。")
+				lines.append("重置后将回到全新首次进入状态（F01 未解锁、初始金币，并重新展示第 1 步新手引导）。")
+				confirm.open(tag, "重置存档（从头开始）", lines, "确认重置并从头开始")
 
 
 func _on_confirm(tag: String) -> void:
@@ -3804,6 +3820,8 @@ func _on_confirm(tag: String) -> void:
 			_archive_and_new_run()
 		"takeover":
 			_on_takeover()
+		"reset_save":
+			_reset_save_and_restart()
 
 
 func _on_priority() -> void:
@@ -4307,7 +4325,7 @@ func _refresh_settings_panel() -> void:
 func _open_settings() -> void:
 	if settings_panel == null or settings_panel.visible:
 		return
-	if session == null or session.world.is_empty() or _top_modal() != null:
+	if session == null or (session.world.is_empty() and session.state != "blocked") or _top_modal() != null:
 		return
 	if input == null or input.st != input.IDLE:
 		return
@@ -4350,6 +4368,64 @@ func _on_settings_defaults() -> void:
 	_apply_theme()
 	_refresh()
 	_refresh_settings_panel()
+
+
+func _on_settings_reset_save() -> void:
+	if session == null or session.root.is_empty():
+		return
+	_open_confirm({"tag": "reset_save"})
+
+
+func _reset_save_and_restart() -> void:
+	if session == null or session.root.is_empty():
+		return
+	var chk: Dictionary = session.can_reset_save()
+	if not chk["ok"]:
+		notice = String(chk["reason"])
+		_refresh()
+		return
+	if input != null and building_kind() != "":
+		input.end_build()
+	set_build_open(false)
+	for layer in [settings_panel, information, tutorial_panel, help_panel, history, dialog, layout_dlg, recovery_results]:
+		if layer != null and layer.visible:
+			layer.close()
+	_settings_source = null
+	_settings_restore = false
+	var had_conn: bool = session.changed.is_connected(_on_session)
+	if had_conn:
+		session.changed.disconnect(_on_session)
+	var r: Dictionary = session.reset_to_fresh_world()
+	if had_conn and not session.changed.is_connected(_on_session):
+		session.changed.connect(_on_session)
+	if not r["ok"]:
+		notice = "重置存档失败：" + String(r["error"])
+		_on_session()
+		return
+	fid = "F01"
+	selected = 0
+	preview = {}
+	preview_reasons = []
+	navigation_state = NavigationProgress.default_state()
+	navigation_pages = navigation_state["pages"]
+	navigation_root = ""
+	navigation_notices.clear()
+	_newly_unlocked_pages.clear()
+	_task_eval = {}
+	_reward_pending = false
+	_tut_card_dismissed = false
+	_tut_pending = false
+	_tut_legacy = false
+	recovery_records.clear()
+	_offline_toast_text = ""
+	completion_shown = {"achievements": [], "tutorials": []}
+	if not r.get("cleanup_ok", true):
+		notice = "新档已创建，但旧备份/暂存清理未完成（仍有残留：%s）：%s" % [String(r.get("stage_name", "")), String(r.get("cleanup_error", ""))]
+	else:
+		notice = "存档已重置，已从全新初始状态开始。"
+	_on_session()
+	_apply_theme()
+	view.grab_focus()
 
 
 ## return_to_source for settings: the focus goes back to the control that had it when the panel opened
