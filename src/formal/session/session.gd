@@ -1295,3 +1295,110 @@ func shutdown() -> void:
 		if c["ok"]:
 			_published(c)
 	store.close()
+
+
+## Checks whether this session currently owns the exclusive writer.lock for a safe reset.
+func can_reset_save() -> Dictionary:
+	if cat == null or eco == null or root.is_empty() or store == null:
+		return {"ok": false, "reason": "存档会话尚未就绪，暂时无法重置。"}
+	if store.ro_reason != "":
+		return {"ok": false, "reason": "当前存档目录处于只读状态（%s），暂时无法重置。" % store.ro_reason}
+	if not store.locked or not store._lock_is_mine():
+		store.locked = false
+		lock_conflict = true
+		return {"ok": false, "reason": "当前存档目录正被其他窗口占用，请先关闭其他游戏窗口或完成接管后再重置。"}
+	return {"ok": true, "reason": ""}
+
+
+## Atomic, lock-holding save reset:
+## 1) Keeps writer.lock held continuously (never releases lock before cleaning).
+## 2) Moves only whitelisted game-owned entries into a temporary staging dir while verifying lock ownership.
+## 3) Commits a fresh world-1.json under the same held lock; on any stage or commit failure, rolls back all
+##    staged entries so existing save data is preserved intact.
+## 4) Purges the staging dir only after world-1.json is durably committed, then resets in-memory session state.
+func reset_to_fresh_world(fault_hook: Callable = Callable()) -> Dictionary:
+	var chk := can_reset_save()
+	if not chk["ok"]:
+		return {"ok": false, "error": chk["reason"]}
+	var stage_name := ".reset-staging-%s-%d" % [store.token.substr(0, 8), WorldStore._now_ms()]
+	var suffix := 0
+	while DirAccess.dir_exists_absolute(root.path_join(stage_name)):
+		suffix += 1
+		stage_name = ".reset-staging-%s-%d-%d" % [store.token.substr(0, 8), WorldStore._now_ms(), suffix]
+	var check_lock := func() -> bool:
+		return store != null and store._lock_is_mine()
+	var staged := SaveRoot.stage_reset_entries(root, stage_name, check_lock, fault_hook)
+	if not staged["ok"]:
+		if staged.get("lock_lost", false) or not check_lock.call():
+			store.locked = false
+			lock_conflict = true
+		return {"ok": false, "error": staged["error"]}
+	var prev_seq_hw: int = store.seq_hw
+	var prev_good_seqs: Dictionary = store.good_seqs.duplicate(true)
+	store.seq_hw = 0
+	store.good_seqs = {}
+	var fresh := World.new_world(cat, wall_clock.call(), false)
+	var c: Dictionary = store.commit(fresh)
+	if not c["ok"]:
+		store.seq_hw = prev_seq_hw
+		store.good_seqs = prev_good_seqs
+		if not check_lock.call():
+			store.locked = false
+			lock_conflict = true
+			return {"ok": false, "error": "写入全新存档时写锁已被其他窗口接管，已立即中止清理与回滚（原暂存数据保留在 %s）" % staged["stage_name"]}
+		var leftover_pending := root.path_join("world-1.json.pending")
+		if FileAccess.file_exists(leftover_pending) and WorldStore.member_kind(root, "world-1.json.pending") == "plain":
+			if not check_lock.call():
+				store.locked = false
+				lock_conflict = true
+				return {"ok": false, "error": "写锁已被其他窗口接管，已中止删除 pending 与回滚（原暂存数据保留在 %s）" % staged["stage_name"]}
+			DirAccess.remove_absolute(leftover_pending)
+		var rb := SaveRoot.rollback_reset_stage(root, staged["stage_name"], staged["moved"], check_lock)
+		if rb.get("lock_lost", false):
+			store.locked = false
+			lock_conflict = true
+			return {"ok": false, "error": "回滚过程中写锁已被其他窗口接管，已立即中止回滚（原暂存数据保留在 %s）" % staged["stage_name"]}
+		var err_msg := "写入全新存档失败（%s）" % c["error"]
+		if not rb["ok"]:
+			err_msg += "；部分旧档回滚失败，暂存于 %s" % staged["stage_name"]
+		else:
+			err_msg += "，已回滚保留原存档"
+		return {"ok": false, "error": err_msg}
+	SaveRoot.purge_reset_stage(root, staged["stage_name"], check_lock)
+	# Reset all in-memory session state cleanly while keeping the same store & held writer.lock.
+	observations = Observations.new()
+	_obs_pending = {}; _obs_batch = {}; _obs_before = {}; _obs_new_round = false
+	operating = OperatingStep.new()
+	_job_kind = ""
+	_job_w = {}
+	_queue = []
+	_queue_results = []
+	_draining = false
+	pending = {}
+	pending_new_round = false
+	layout_issued = {}
+	layout_pending = {}
+	_trusted = false
+	_batch = {}
+	_batch_before = {}
+	_batch_stop = 0
+	_batch_rep = {}
+	resume_hint = false
+	report_new = false
+	last_step = {}
+	_saving_step = {}
+	_batch_step = {}
+	_recovery_reports = []
+	_completed_recoveries = []
+	_saved_earned = []
+	_achievements = []
+	_saved_completed = []
+	_tutorials = []
+	_bridge = {}
+	_blueprints = null
+	notes = []
+	lock_conflict = false
+	world = {}
+	_published(c)
+	_resume("存档已重置")
+	return {"ok": true, "error": ""}
