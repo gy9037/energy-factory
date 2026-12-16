@@ -8,6 +8,7 @@ extends Control
 
 const NavigationProgress = preload("res://src/formal/ui/navigation_progress.gd")
 const TaskSystem = preload("res://src/formal/ui/task_system.gd")
+const OnboardingGuide = preload("res://src/formal/ui/onboarding_guide.gd")
 const Session = preload("res://src/formal/session/session.gd")
 const SaveRoot = preload("res://src/formal/save/save_root.gd")
 const World = preload("res://src/formal/model/world.gd")
@@ -224,6 +225,7 @@ var _newly_unlocked_pages := {}
 var _task_eval: Dictionary = {}
 var _reward_pending := false
 var _guide_highlight: Control
+var onboarding_guide: Control
 var _guide_pulse_t := 0.0
 var nav_build_btn: Button
 ## The build column is open (collapsed by default); also open while a kind is being built.
@@ -327,8 +329,8 @@ func _process(dt: float) -> void:
 		layout_dlg.refresh_status()
 	_busy = busy
 	_guide_pulse_t += dt * 4.5
-	if _guide_highlight != null:
-		_guide_highlight.queue_redraw()
+	if onboarding_guide != null:
+		onboarding_guide.tick(dt)
 	_command_results()
 	if _information_recovery_pending and not information.visible and not confirm.visible and not layout_dlg.visible and not dialog.visible:
 		_information_recovery_pending=false
@@ -569,6 +571,8 @@ func boot(a: PackedStringArray) -> void:
 	navigation_notices.clear()
 	_newly_unlocked_pages.clear()
 	_task_eval = {}
+	if onboarding_guide != null:
+		onboarding_guide.reset_state()
 	_reward_pending = false
 	var pct := 100
 	var scale_src := "默认"
@@ -1726,12 +1730,17 @@ func _build_ui() -> void:
 	help_panel.name = "HelpPanel"
 	add_child(help_panel)
 	help_panel.anchor_requested.connect(func(a): _help_locate(a))
-	_guide_highlight = Control.new()
-	_guide_highlight.name = "GuideHighlight"
-	_guide_highlight.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_guide_highlight.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_guide_highlight.draw.connect(_draw_guide_highlight)
-	add_child(_guide_highlight)
+	onboarding_guide = OnboardingGuide.new()
+	onboarding_guide.skip_requested.connect(_skip_guide)
+	onboarding_guide.finish_requested.connect(_finish_guide)
+	add_child(onboarding_guide)
+	_guide_highlight = onboarding_guide
+	var sync_og := func():
+		if onboarding_guide != null:
+			onboarding_guide.sync(self, _task_eval)
+	for obs_layer in [information, information.confirmation, dialog, confirm, history, tutorial_panel, recovery_results, help_panel]:
+		if obs_layer != null:
+			obs_layer.visibility_changed.connect(sync_og)
 	help_panel.seen_requested.connect(func(hid): _tutorial_action("seen_help", hid))
 	help_panel.closed.connect(_help_returned)
 	settings_panel = SettingsPanel.new()
@@ -1743,6 +1752,9 @@ func _build_ui() -> void:
 	settings_panel.reset_save_requested.connect(_on_settings_reset_save)
 	settings_panel.closed.connect(_settings_returned)
 	settings_panel.visibility_changed.connect(_on_layer_shown.bind(settings_panel))
+	settings_panel.visibility_changed.connect(func():
+		if onboarding_guide != null:
+			onboarding_guide.sync(self, _task_eval))
 
 
 func _tool_btn(n: String, t: String, tip: String, cb: Callable) -> Button:
@@ -2208,7 +2220,7 @@ func _switch_field(f: String) -> void:
 func _goal_text(miss: Array) -> String:
 	var cur = _task_eval.get("current_step")
 	if cur != null:
-		return "新手引导 · 第 %d/5 步：%s\n%s" % [cur["step"], cur["title"], cur["guide"]]
+		return "新手引导 · 第 %d/%d 步：%s\n%s" % [cur["step"], TaskSystem.MAIN_TASKS.size(), cur["title"], cur["guide"]]
 	var v: Dictionary = session.tutorial_view()
 	if v["ok"] and v["recommended"] != null and TutorialPanel.GOALS.has(v["recommended"]):
 		return "本场目标 · %s\n%s" % [completion_name(v["recommended"]), TutorialPanel.GOALS[v["recommended"]]]
@@ -2223,10 +2235,10 @@ func _refresh_hud_cards() -> void:
 	var calm: bool = not inspector_detail()
 	var cur = _task_eval.get("current_step")
 	if cur != null:
-		tutorial_card_title.text = "新手引导 · 第 %d/5 步：%s" % [cur["step"], cur["title"]]
+		tutorial_card_title.text = "新手引导 · 第 %d/4 步：%s" % [cur["step"], cur["title"]]
 		tutorial_card_label.text = cur["guide"]
 		tutorial_card_note.text = "完成奖励：%s（可随时自由操作或跳过）" % TaskSystem.reward_text(cur)
-	tutorial_card.visible = _tut_offered and cur != null
+	tutorial_card.visible = false
 	offline_toast_label.text = _offline_toast_text
 	# R9g-2 (R9d4 §1.3, A3a A-01): no notice card floats over the map (it covered the land / devices, and a docked
 	# strip shrank the map below the initial land). The existing 通知 entry shows the unread state instead; the
@@ -3271,7 +3283,19 @@ func _skip_guide() -> void:
 	navigation_state["guide_skipped"] = true
 	NavigationProgress.remember(session.store, navigation_state)
 	_tut_card_dismissed = true
+	if onboarding_guide != null:
+		onboarding_guide.reset_state()
 	notice = "已跳过新手引导，可随时在左侧「任务」中查看步骤与奖励。"
+	_refresh()
+
+
+func _finish_guide() -> void:
+	navigation_state["onboarding_done"] = true
+	NavigationProgress.remember(session.store, navigation_state)
+	_tut_card_dismissed = true
+	if onboarding_guide != null:
+		onboarding_guide.reset_state()
+	notice = "已正式接管电厂！后续长期目标可在左侧「任务」面板查看。"
 	_refresh()
 
 
@@ -3281,8 +3305,23 @@ func _update_navigation() -> void:
 		return
 	if navigation_root != session.root:
 		navigation_root = session.root
+		var nav_existed: bool = NavigationProgress.exists(navigation_root)
 		navigation_state = NavigationProgress.restore(navigation_root)
 		navigation_pages = navigation_state["pages"]
+		if not nav_existed and cat != null:
+			# Existing progressed save missing navigation-progress.txt: silently mark already-satisfied tasks as
+			# claimed so we never re-grant historical rewards or trigger cascading coin-threshold goals.
+			var init_eval: Dictionary = TaskSystem.evaluate(cat, w, navigation_state)
+			var backfilled := false
+			for row in init_eval.get("main", []) + init_eval.get("goals", []):
+				if row.get("done", false):
+					navigation_state["claimed"][row["id"]] = true
+					backfilled = true
+			if init_eval.get("main_done", false):
+				navigation_state["onboarding_done"] = true
+				backfilled = true
+			if backfilled:
+				NavigationProgress.remember(session.store, navigation_state)
 	if not World.field_rec(w, "F01").get("enabled", false):
 		navigation_pages.clear()
 		navigation_pages["region"] = true
@@ -3375,6 +3414,12 @@ func _refresh_rail_badges() -> void:
 
 
 func _current_guide_target() -> Control:
+	if onboarding_guide != null and onboarding_guide.visible and onboarding_guide.active:
+		return onboarding_guide.target_control
+	return null
+
+
+func _legacy_current_guide_target_unused() -> Control:
 	if not tutorial_card.visible or _task_eval.is_empty():
 		return null
 	if tutorial_panel.visible or settings_panel.visible or history.visible or help_panel.visible or layout_dlg.visible or dialog.visible:
@@ -3454,6 +3499,8 @@ func _open_information(page: String) -> void:
 	input.focus_lost()
 	_information_source_key = "map/page/" + page
 	information.open(self,page)
+	if onboarding_guide != null:
+		onboarding_guide.sync(self, _task_eval)
 
 
 func _information_source():
@@ -3886,6 +3933,8 @@ func _refresh_tutorial() -> void:
 	_tut_offered = session.state == "ready" and v["ok"] and fid == "F01" and not _tut_legacy and not _tut_card_dismissed \
 		and not navigation_state.get("guide_skipped", false) and not _task_eval.get("main_done", false)
 	_refresh_hud_cards()
+	if onboarding_guide != null:
+		onboarding_guide.sync(self, _task_eval)
 	var inc := int(_task_eval.get("incomplete_count", 0))
 	tutorial_btn.text = ("任务 (%d)" % inc) if inc > 0 else "任务"
 	tutorial_btn.tooltip_text = "打开任务与新手主线（快捷键 T）"
@@ -3971,6 +4020,19 @@ func _tutorial_action(act: String, sub: String) -> void:
 		var codes: Array = x["reasons"].map(func(e): return e["code"])
 		if act == "skip_all" and (x["ok"] or codes == ["TUTORIAL_NO_CHANGE"]):
 			_tut_card_dismissed = true
+			navigation_state["guide_skipped"] = true
+			NavigationProgress.remember(session.store, navigation_state)
+			if onboarding_guide != null:
+				onboarding_guide.reset_state()
+		elif act == "resume_step" and (x["ok"] or codes == ["TUTORIAL_NO_CHANGE"]):
+			_tut_card_dismissed = false
+			navigation_state["guide_skipped"] = false
+			navigation_state["onboarding_done"] = false
+			navigation_state["onboarding_started"] = true
+			NavigationProgress.remember(session.store, navigation_state)
+			if onboarding_guide != null:
+				onboarding_guide.force_resume()
+				onboarding_guide.sync(self, _task_eval)
 		notice = _tutorial_result(act, sub, x, codes)
 		tutorial_panel.show_result(notice)
 		help_panel.show_result(notice))
@@ -4414,6 +4476,8 @@ func _reset_save_and_restart() -> void:
 	_task_eval = {}
 	_reward_pending = false
 	_tut_card_dismissed = false
+	if onboarding_guide != null:
+		onboarding_guide.reset_state()
 	_tut_pending = false
 	_tut_legacy = false
 	recovery_records.clear()
