@@ -180,3 +180,213 @@ static func _archive_web_contents(root: String, dst: String) -> Dictionary:
 			return {"ok": false, "backup": dst, "error": "无法把存档目录改名为备份目录"}
 		moved.append(name)
 	return {"ok": true, "backup": dst, "error": ""}
+## Whitelist of game-owned top-level entries inside <root> that a full save reset may remove.
+## Strictly validates BOTH exact game-generated name format AND entry type (file vs directory).
+## writer.lock is NEVER included here (it must stay held by the resetting writer throughout).
+static func _is_digits(s: String) -> bool:
+	if s.is_empty():
+		return false
+	for ch in s:
+		if ch < "0" or ch > "9":
+			return false
+	return true
+
+
+static func _is_world_save_filename(name: String) -> bool:
+	if not name.begins_with("world-"):
+		return false
+	var stem := ""
+	if name.ends_with(".json"):
+		stem = name.substr(6, name.length() - 11)
+	elif name.ends_with(".json.pending"):
+		stem = name.substr(6, name.length() - 19)
+	else:
+		return false
+	return _is_digits(stem) and not stem.begins_with("0")
+
+
+static func _is_game_backup_dirname(name: String) -> bool:
+	if not name.begins_with("backup-"):
+		return false
+	var parts := name.substr(7).split("-", true)
+	if parts.size() != 2 and parts.size() != 3:
+		return false
+	if parts[0].length() != 8 or not _is_digits(parts[0]):
+		return false
+	if parts[1].length() != 6 or not _is_digits(parts[1]):
+		return false
+	if parts.size() == 3 and (not _is_digits(parts[2]) or parts[2].begins_with("0")):
+		return false
+	return true
+
+
+static func _is_reset_staging_dirname(name: String) -> bool:
+	if not name.begins_with(".reset-staging-"):
+		return false
+	var parts := name.substr(15).split("-", true)
+	if parts.size() != 2 and parts.size() != 3:
+		return false
+	if parts[0].length() < 8:
+		return false
+	for ch in parts[0]:
+		if not ((ch >= "0" and ch <= "9") or (ch >= "a" and ch <= "f")):
+			return false
+	if not _is_digits(parts[1]):
+		return false
+	if parts.size() == 3 and not _is_digits(parts[2]):
+		return false
+	return true
+
+
+static func is_game_reset_entry(name: String, is_dir: bool) -> bool:
+	if name == "writer.lock" or name == "" or name == "." or name == "..":
+		return false
+	if is_dir:
+		return name in ["quarantine", "blueprints"] or _is_game_backup_dirname(name) or _is_reset_staging_dirname(name)
+	return name in ["navigation-progress.txt", "navigation-progress.txt.pending"] or _is_world_save_filename(name)
+
+
+## Phase 1 of atomic save reset: move only whitelisted game-owned entries into <root>/<stage_name>/
+## while continuously verifying lock ownership via check_lock. Never touches writer.lock or non-game
+## files/directories (including lookalike names like world-notes.json or backup-personal/).
+## If lock ownership is lost mid-staging, IMMEDIATELY aborts WITHOUT rolling back so we never
+## overwrite or delete data written by the new lock holder.
+static func stage_reset_entries(root: String, stage_name: String, check_lock: Callable = Callable(), fault_hook: Callable = Callable()) -> Dictionary:
+	if root.is_empty():
+		return {"ok": false, "lock_lost": false, "stage_name": "", "moved": [], "error": "存档目录路径为空"}
+	if not _is_reset_staging_dirname(stage_name):
+		return {"ok": false, "lock_lost": false, "stage_name": "", "moved": [], "error": "暂存目录名无效"}
+	if check_lock.is_valid() and not check_lock.call():
+		return {"ok": false, "lock_lost": true, "stage_name": "", "moved": [], "error": "写锁已不属于当前窗口，已中止重置"}
+	if not DirAccess.dir_exists_absolute(root):
+		var mk := DirAccess.make_dir_recursive_absolute(root)
+		if mk != OK:
+			return {"ok": false, "lock_lost": false, "stage_name": "", "moved": [], "error": "无法创建存档目录（错误 %d）" % mk}
+		return {"ok": true, "lock_lost": false, "stage_name": "", "moved": [], "error": ""}
+	var da := DirAccess.open(root)
+	if da == null:
+		return {"ok": false, "lock_lost": false, "stage_name": "", "moved": [], "error": "无法打开存档目录"}
+	da.include_hidden = true
+	var targets: Array = []
+	for name in Array(da.get_files()):
+		if is_game_reset_entry(name, false):
+			targets.append(name)
+	for name in Array(da.get_directories()):
+		if name == stage_name:
+			continue
+		if is_game_reset_entry(name, true):
+			targets.append(name)
+	targets.sort()
+	if not _is_web():
+		for name in targets:
+			if da.is_link(root.path_join(name)):
+				return {"ok": false, "lock_lost": false, "stage_name": "", "moved": [], "error": "存档目录内发现链接（%s），拒绝移动或删除" % name}
+	if targets.is_empty():
+		return {"ok": true, "lock_lost": false, "stage_name": "", "moved": [], "error": ""}
+	if check_lock.is_valid() and not check_lock.call():
+		return {"ok": false, "lock_lost": true, "stage_name": "", "moved": [], "error": "写锁已不属于当前窗口，已中止重置"}
+	var stage_dir := root.path_join(stage_name)
+	if DirAccess.make_dir_absolute(stage_dir) != OK:
+		return {"ok": false, "lock_lost": false, "stage_name": "", "moved": [], "error": "无法创建重置暂存目录"}
+	var moved: Array = []
+	for name in targets:
+		if check_lock.is_valid() and not check_lock.call():
+			return {"ok": false, "lock_lost": true, "stage_name": stage_name, "moved": moved, "error": "写锁已被其他窗口接管，已立即中止重置与回滚（已暂存数据保留在 %s）" % stage_name}
+		if fault_hook.is_valid() and fault_hook.call(name):
+			var rb := rollback_reset_stage(root, stage_name, moved, check_lock)
+			if rb.get("lock_lost", false):
+				return {"ok": false, "lock_lost": true, "stage_name": stage_name, "moved": moved, "error": "写锁已被其他窗口接管，已立即中止回滚（已暂存数据保留在 %s）" % stage_name}
+			return {"ok": false, "lock_lost": false, "stage_name": "", "moved": [], "error": "暂存旧存档条目 %s 失败（故障注入），已回滚保留原存档" % name}
+		var err := DirAccess.rename_absolute(root.path_join(name), stage_dir.path_join(name))
+		if err != OK:
+			var rb2 := rollback_reset_stage(root, stage_name, moved, check_lock)
+			if rb2.get("lock_lost", false):
+				return {"ok": false, "lock_lost": true, "stage_name": stage_name, "moved": moved, "error": "写锁已被其他窗口接管，已立即中止回滚（已暂存数据保留在 %s）" % stage_name}
+			return {"ok": false, "lock_lost": false, "stage_name": "", "moved": [], "error": "无法暂存旧存档条目 %s（错误 %d），已回滚保留原存档" % [name, err]}
+		moved.append(name)
+	return {"ok": true, "lock_lost": false, "stage_name": stage_name, "moved": moved, "error": ""}
+
+
+## Rollback helper: before EVERY rename or directory removal, re-verify lock ownership via check_lock.
+## If lock ownership is lost at any point, immediately abort so the new lock holder's files are untouched.
+static func rollback_reset_stage(root: String, stage_name: String, moved: Array, check_lock: Callable = Callable()) -> Dictionary:
+	if stage_name.is_empty():
+		return {"ok": true, "lock_lost": false, "failed": []}
+	var stage_dir := root.path_join(stage_name)
+	var failed: Array = []
+	for i in range(moved.size() - 1, -1, -1):
+		if check_lock.is_valid() and not check_lock.call():
+			return {"ok": false, "lock_lost": true, "failed": moved.slice(0, i + 1)}
+		var name: String = moved[i]
+		var src := stage_dir.path_join(name)
+		var dst := root.path_join(name)
+		if not FileAccess.file_exists(src) and not DirAccess.dir_exists_absolute(src):
+			continue
+		if DirAccess.rename_absolute(src, dst) != OK:
+			failed.append(name)
+	if failed.is_empty() and DirAccess.dir_exists_absolute(stage_dir):
+		if check_lock.is_valid() and not check_lock.call():
+			return {"ok": false, "lock_lost": true, "failed": []}
+		DirAccess.remove_absolute(stage_dir)
+	return {"ok": failed.is_empty(), "lock_lost": false, "failed": failed}
+
+
+## Phase 2 cleanup (called ONLY after fresh world-1.json is durably committed): recursively remove
+## <root>/<stage_name> (including hidden dotfiles/subdirs) and verify no residue remains on disk.
+static func purge_reset_stage(root: String, stage_name: String, check_lock: Callable = Callable(), purge_fault_hook: Callable = Callable()) -> Dictionary:
+	if stage_name.is_empty():
+		return {"ok": true, "error": ""}
+	if not _is_reset_staging_dirname(stage_name):
+		return {"ok": false, "error": "非法暂存目录名"}
+	if check_lock.is_valid() and not check_lock.call():
+		return {"ok": false, "error": "写锁已被其他窗口接管，已中止清理暂存目录"}
+	var stage_dir := root.path_join(stage_name)
+	if not DirAccess.dir_exists_absolute(stage_dir):
+		return {"ok": true, "error": ""}
+	var err := _clear_dir_contents(stage_dir, check_lock, purge_fault_hook)
+	if err != "":
+		return {"ok": false, "error": err}
+	if check_lock.is_valid() and not check_lock.call():
+		return {"ok": false, "error": "写锁已被其他窗口接管，已中止删除暂存目录"}
+	var ed := DirAccess.remove_absolute(stage_dir)
+	if ed != OK or DirAccess.dir_exists_absolute(stage_dir):
+		return {"ok": false, "error": "无法删除暂存目录 %s（错误 %d，仍有残留）" % [stage_name, ed]}
+	return {"ok": true, "error": ""}
+
+
+static func _clear_dir_contents(dir_path: String, check_lock: Callable = Callable(), purge_fault_hook: Callable = Callable()) -> String:
+	if check_lock.is_valid() and not check_lock.call():
+		return "写锁已被其他窗口接管，已中止清理"
+	var da := DirAccess.open(dir_path)
+	if da == null:
+		return "无法打开存档目录：" + dir_path.get_file()
+	da.include_hidden = true
+	for f in da.get_files():
+		if check_lock.is_valid() and not check_lock.call():
+			return "写锁已被其他窗口接管，已中止清理"
+		if purge_fault_hook.is_valid() and purge_fault_hook.call(dir_path.path_join(f)):
+			return "删除旧文件 %s 失败（故障注入）" % f
+		var fp := dir_path.path_join(f)
+		var e := DirAccess.remove_absolute(fp)
+		if e != OK:
+			return "无法删除存档文件 %s（错误 %d）" % [f, e]
+	for sub in da.get_directories():
+		if check_lock.is_valid() and not check_lock.call():
+			return "写锁已被其他窗口接管，已中止清理"
+		var sp := dir_path.path_join(sub)
+		if purge_fault_hook.is_valid() and purge_fault_hook.call(sp):
+			return "删除子目录 %s 失败（故障注入）" % sub
+		if not _is_web() and da.is_link(sp):
+			var el := DirAccess.remove_absolute(sp)
+			if el != OK:
+				return "无法移除链接 %s（错误 %d）" % [sub, el]
+			continue
+		var sub_err := _clear_dir_contents(sp, check_lock, purge_fault_hook)
+		if sub_err != "":
+			return sub_err
+		if check_lock.is_valid() and not check_lock.call():
+			return "写锁已被其他窗口接管，已中止清理"
+		var ed := DirAccess.remove_absolute(sp)
+		if ed != OK or DirAccess.dir_exists_absolute(sp):
+			return "无法删除子目录 %s（错误 %d）" % [sub, ed]
+	return ""
