@@ -1,54 +1,51 @@
 extends RefCounted
-## Issue #22: 5-step onboarding mainline + business/building goals with lightweight rewards.
+## Issue #22: 4-act onboarding mainline + long-term business/building goals with lightweight rewards.
 
 const World = preload("res://src/formal/model/world.gd")
 const Dec = preload("res://src/formal/model/dec.gd")
+
+const CHAIN_KINDS := ["N1", "N2", "N3", "N4", "U1"]
 
 const MAIN_TASKS := [
 	{
 		"id": "STEP_1",
 		"step": 1,
-		"title": "开启首块场地",
-		"guide": "点击左侧「区域」→ 免费解锁 F01 并点击「进入区域」，获得初始建设用地。",
-		"desc": "免费解锁并进入首个经营场地 F01，开启电力建设。",
+		"act": 1,
+		"title": "第 1 幕：接班复电",
+		"guide": "打开左侧「区域」，免费解锁并启用首块经营场地 F01。",
+		"desc": "免费解锁并启用首个经营场地 F01，开启电厂复电。",
 		"reward_C": 120,
 		"reward_RP": 0,
 	},
 	{
 		"id": "STEP_2",
 		"step": 2,
-		"title": "建造发电与散热",
-		"guide": "点左侧「建造」→ 在绿标格放置风力发电机（G1），并在紧邻发电机的格子放置散热器（C1）防止过热停机。",
-		"desc": "在场地内建成至少 1 台发电机与 1 台紧邻散热器，保证稳定运行。",
+		"act": 2,
+		"title": "第 2 幕：点火与降温",
+		"guide": "建造首台风力发电机（G1），升温提醒后放置散热风扇（C1）稳定温度。",
+		"desc": "在场地内建成至少 1 台发电机与 1 台散热器，避免过热停机。",
 		"reward_C": 150,
 		"reward_RP": 0,
 	},
 	{
 		"id": "STEP_3",
 		"step": 3,
-		"title": "接通供电链",
-		"guide": "依次补齐升压/输电/降压/配电/用户（N1→N2→N3→N4→U1），查看右侧「供电路径」缺口，直到产出第一笔金币。",
+		"act": 3,
+		"title": "第 3 幕：接通首条供电链",
+		"guide": "依次补齐升压/输电/降压/配电/用户（N1→N2→N3→N4→U1），产出首笔电费并解锁「研究」。",
 		"desc": "完成完整供电链路并成功产出首笔金币或研究点收益。",
 		"reward_C": 200,
-		"reward_RP": 5,
+		"reward_RP": 120,
 	},
 	{
 		"id": "STEP_4",
 		"step": 4,
-		"title": "完成首次研究",
-		"guide": "左侧「研究」已开放！可建造研究站（R1）积累研究点，再点「研究」完成首个科技（推荐 T1-01）。",
-		"desc": "积累研究点并在「研究」面板完成任意 1 项新科技。",
-		"reward_C": 250,
-		"reward_RP": 8,
-	},
-	{
-		"id": "STEP_5",
-		"step": 5,
-		"title": "认识设备与拓展",
-		"guide": "打开左侧「设备」查看运行与耐久状态，或在「区域」/「运营」开启第 2 场地与自动维护即可毕业。",
-		"desc": "查看「设备」管理页，或开启第 2 块场地 / 自动维护。",
+		"act": 4,
+		"title": "第 4 幕：首次研究与接管",
+		"guide": "打开已解锁的「研究」面板，完成首个科技（推荐 T1-01），正式接管电厂。",
+		"desc": "在「研究」面板完成任意 1 项新科技，完成老陈交接。",
 		"reward_C": 300,
-		"reward_RP": 10,
+		"reward_RP": 15,
 	},
 ]
 
@@ -102,26 +99,45 @@ static func reward_text(t: Dictionary) -> String:
 
 static func evaluate(cat, w: Dictionary, nav_state: Dictionary) -> Dictionary:
 	if w.is_empty() or cat == null:
-		return {"main": [], "goals": [], "current_step": null, "incomplete_count": 0, "main_done": false}
+		return {
+			"main": [],
+			"goals": [],
+			"current_step": null,
+			"incomplete_count": 0,
+			"main_done": false,
+			"f01_on": false,
+			"has_gen": false,
+			"has_cooler": false,
+			"has_research_dev": false,
+			"has_sold": false,
+			"has_researched": false,
+			"missing_chain": CHAIN_KINDS.duplicate(),
+			"first_gen_cell": Vector2i(-1, -1),
+			"first_gen_id": 0,
+		}
 	var f01 := World.field_rec(w, "F01")
 	var f01_on: bool = f01.get("enabled", false)
 	var has_gen := false
 	var has_cooler := false
 	var has_research_dev := false
+	var first_gen_cell := Vector2i(-1, -1)
+	var first_gen_id := 0
 	var missing_chain: Array = []
-	var want_chain := ["N1", "N2", "N3", "N4", "U1"]
 	var built_kinds := {}
 	for d in w["devices"]:
 		var k: String = d["kind"]
 		built_kinds[k] = true
 		var role: String = cat.kinds[k]["role"]
 		if role == "generator":
+			if not has_gen:
+				first_gen_cell = Vector2i(int(d["x"]), int(d["y"]))
+				first_gen_id = int(d["id"])
 			has_gen = true
 		elif role == "cooler":
 			has_cooler = true
 		elif role == "research":
 			has_research_dev = true
-	for k in want_chain:
+	for k in CHAIN_KINDS:
 		if not built_kinds.has(k):
 			missing_chain.append(k)
 
@@ -136,17 +152,18 @@ static func evaluate(cat, w: Dictionary, nav_state: Dictionary) -> Dictionary:
 		var ach: Dictionary = f.get("ach", {})
 		if ach.get("a02_sold", false) or str(ach.get("sale_uC", "0")) != "0":
 			has_sold = true
-	if "TUT-01" in w["tutorial"].get("completed", []) or Dec.parse(w["rp_uRP"])["v"] > 0 or w["researched"].size() > 1:
+	var has_researched: bool = w["researched"].size() > 1
+	if "TUT-01" in w["tutorial"].get("completed", []) or Dec.parse(w["rp_uRP"])["v"] > 0 or has_researched:
 		has_sold = true
 
 	var step_done := {
 		"STEP_1": f01_on,
 		"STEP_2": f01_on and has_gen and has_cooler,
 		"STEP_3": f01_on and has_sold,
-		"STEP_4": f01_on and w["researched"].size() > 1,
-		"STEP_5": f01_on and (nav_state.get("devices_visited", false) or enabled_fields >= 2 or any_auto_maint),
+		"STEP_4": f01_on and has_researched,
 	}
 
+	var claimed_map: Dictionary = World.claimed_rewards_map(w) if w.has("claimed_rewards") else nav_state.get("claimed", {})
 	var main_rows: Array = []
 	var current_step = null
 	var incomplete := 0
@@ -154,7 +171,7 @@ static func evaluate(cat, w: Dictionary, nav_state: Dictionary) -> Dictionary:
 		var done: bool = step_done[t["id"]]
 		var row: Dictionary = t.duplicate(true)
 		row["done"] = done
-		row["claimed"] = nav_state.get("claimed", {}).has(t["id"])
+		row["claimed"] = claimed_map.has(t["id"])
 		if not done:
 			incomplete += 1
 			if current_step == null:
@@ -174,7 +191,7 @@ static func evaluate(cat, w: Dictionary, nav_state: Dictionary) -> Dictionary:
 		var done: bool = goal_done[g["id"]]
 		var row: Dictionary = g.duplicate(true)
 		row["done"] = done
-		row["claimed"] = nav_state.get("claimed", {}).has(g["id"])
+		row["claimed"] = claimed_map.has(g["id"])
 		if not done:
 			incomplete += 1
 		goal_rows.append(row)
@@ -185,8 +202,227 @@ static func evaluate(cat, w: Dictionary, nav_state: Dictionary) -> Dictionary:
 		"current_step": current_step,
 		"incomplete_count": incomplete,
 		"main_done": current_step == null,
+		"f01_on": f01_on,
 		"has_gen": has_gen,
 		"has_cooler": has_cooler,
 		"has_research_dev": has_research_dev,
+		"has_sold": has_sold,
+		"has_researched": has_researched,
 		"missing_chain": missing_chain,
+		"first_gen_cell": first_gen_cell,
+		"first_gen_id": first_gen_id,
 	}
+
+
+const SALE_CAP_UC := 1000000
+const MAX_PRICE_UC_PER_E := 100000 # 0.10 C/E strictly above max 0.075 * 1.10 = 0.0825 C/E
+
+
+## Enumerate all legal original purchase prices P (level-0 unlocked catalog buildings)
+## that could produce a pure single-building sale refund R = -net_C.
+## Non-generators refund floor(P / 10) == R; generators refund 0 <= R <= floor(P / 10) (life-depreciated).
+static func _candidate_losses_for_refund(cat, researched: Array, refund_c: int, elapsed_s: int) -> Array:
+	var losses := {}
+	for k in cat.kinds:
+		var kd: Dictionary = cat.kinds[k]
+		if not (kd.get("unlock", "T1-00") in researched):
+			continue
+		var price_c: int = int(kd.get("purchase_C", 0))
+		var max_ref: int = price_c / 10
+		if kd.get("role", "") == "generator":
+			var life_s: int = int(kd.get("life_running_s", 0))
+			var min_ref := 0
+			if life_s > 0:
+				var min_rem_s: int = maxi(0, life_s - maxi(0, elapsed_s))
+				min_ref = (price_c * min_rem_s) / (10 * life_s)
+			if refund_c >= min_ref and refund_c <= max_ref:
+				losses[price_c - refund_c] = true
+		else:
+			if refund_c == max_ref:
+				losses[price_c - refund_c] = true
+	var out: Array = losses.keys()
+	out.sort()
+	return out
+
+
+## Maximum unlocked generator output (E/s) from catalog data, used only for a sound
+## upper bound on power-sale income when field.ach.sale_uC has saturated at SALE_CAP_UC.
+const GEN_POWER_L0_E_S := {
+	"G1": 24,
+	"G2": 84,
+	"G3": 300,
+	"G4": 96,
+	"G5": 360,
+	"G6": 140,
+}
+
+
+static func _max_unlocked_gen_power_E_s(cat, researched: Array) -> int:
+	var max_p := 24
+	if cat != null:
+		for k in cat.kinds:
+			var kd: Dictionary = cat.kinds[k]
+			if kd.get("role", "") == "generator" and (kd.get("unlock", "T1-00") in researched):
+				var pv: int = int(GEN_POWER_L0_E_S.get(k, 360))
+				if pv > max_p:
+					max_p = pv
+	return max_p
+
+
+## Compute coin-conservation bounds for round-1 baseline saves lacking world.claimed_rewards:
+## gross_uC(L) = coins_uC + spent_uC + L * UC_PER_C - 2000 * UC_PER_C == reward_sum_uC + actual_sale_uC,
+## where sale_lo_uC <= actual_sale_uC <= sale_hi_uC (exact equality when no field saturated SALE_CAP_UC).
+static func _conservation_context(cat, w: Dictionary) -> Dictionary:
+	if int(w.get("round_index", 1)) != 1:
+		return {"ok": false}
+	var researched: Array = w.get("researched", ["T1-00"])
+	var spent_uC := 0
+	var present_gens := 0
+	for d in w.get("devices", []):
+		if int(d.get("level", 0)) > 0 or d.get("repair") != null:
+			return {"ok": false}
+		spent_uC += int(d.get("paid_C", 0)) * Dec.UC_PER_C
+		if cat.kinds.has(d["kind"]) and cat.kinds[d["kind"]].get("role", "") == "generator":
+			present_gens += 1
+	var sale_lo_uC := 0
+	var any_saturated := false
+	for f in w.get("fields", []):
+		var fid: String = f["id"]
+		if f.get("enabled", false) and cat.fields.has(fid):
+			spent_uC += int(cat.fields[fid].get("activation_C", 0)) * Dec.UC_PER_C
+		for eid in f.get("expansions_bought", []):
+			if cat.expansions.has(eid):
+				spent_uC += int(cat.expansions[eid].get("cost_C", 0)) * Dec.UC_PER_C
+		var sv: int = Dec.parse(str(f.get("ach", {}).get("sale_uC", "0")))["v"]
+		sale_lo_uC += sv
+		if sv >= SALE_CAP_UC:
+			any_saturated = true
+
+	var loss_combos: Array = [0]
+	var sold_count := 0
+	for txn in w.get("layout_txn_log", []):
+		if typeof(txn) != TYPE_DICTIONARY:
+			continue
+		var res = txn.get("result", {})
+		if typeof(res) != TYPE_DICTIONARY or not bool(res.get("ok", false)):
+			continue
+		var sold_arr: Array = res.get("sold", [])
+		var bought_arr: Array = res.get("bought", [])
+		if sold_arr.is_empty():
+			continue
+		if not bought_arr.is_empty() or sold_arr.size() != 1:
+			return {"ok": false}
+		sold_count += 1
+		if sold_count > 8:
+			return {"ok": false}
+		var net_c := int(str(res.get("net_C", "0")))
+		if net_c > 0:
+			return {"ok": false}
+		var cand_losses := _candidate_losses_for_refund(cat, researched, -net_c, int(w.get("t", 0)))
+		if cand_losses.is_empty():
+			return {"ok": false}
+		var next_map := {}
+		for prev_l in loss_combos:
+			for cl in cand_losses:
+				next_map[int(prev_l) + int(cl)] = true
+		loss_combos = next_map.keys()
+		if loss_combos.size() > 256:
+			return {"ok": false}
+
+	var sale_hi_uC := sale_lo_uC
+	if any_saturated:
+		var t_s: int = maxi(1, int(w.get("t", 0)))
+		var max_gens: int = maxi(1, present_gens + sold_count)
+		var max_p: int = _max_unlocked_gen_power_E_s(cat, researched)
+		sale_hi_uC = maxi(sale_lo_uC, t_s * max_gens * max_p * MAX_PRICE_UC_PER_E)
+
+	return {
+		"ok": true,
+		"base_gross_uC": World.coins_uC(w) + spent_uC - 2000 * Dec.UC_PER_C,
+		"loss_combos": loss_combos,
+		"sale_lo_uC": sale_lo_uC,
+		"sale_hi_uC": sale_hi_uC,
+		"sold_count": sold_count,
+	}
+
+
+## Authoritative historical claimed-reward inference for baseline/pre-fix2 saves lacking world.claimed_rewards.
+## Uses exact integer uC coin conservation + candidate purchase-cost enumeration (supporting worn generator
+## refunds and early post-sale accounting) instead of heuristics.
+static func legacy_inferred_claimed_ids(cat, w: Dictionary, nav_state: Dictionary) -> Array:
+	var init_eval: Dictionary = evaluate(cat, w, nav_state)
+	var f01_on: bool = init_eval.get("f01_on", false)
+	var has_sold: bool = init_eval.get("has_sold", false)
+	var has_researched: bool = init_eval.get("has_researched", false)
+
+	var mandatory := {}
+	var reward_by_id := {}
+	for row in init_eval.get("main", []) + init_eval.get("goals", []):
+		var tid: String = row["id"]
+		reward_by_id[tid] = int(row.get("reward_C", 0))
+		if row.get("done", false):
+			mandatory[tid] = true
+	# A valid power sale requires a complete 6-device chain (G->N1->N2->N3->N4->U),
+	# mathematically guaranteeing GOAL_DEVICES_5 (>= 5 simultaneous devices) was already satisfied.
+	if has_sold:
+		mandatory["GOAL_DEVICES_5"] = true
+
+	var nav_union := mandatory.duplicate()
+	for tid in reward_by_id:
+		if nav_state.get("claimed", {}).has(tid):
+			nav_union[tid] = true
+	var nav_sorted: Array = nav_union.keys()
+	nav_sorted.sort()
+
+	var ctx := _conservation_context(cat, w)
+	if not ctx.get("ok", false):
+		return nav_sorted
+
+	var sold_count: int = int(ctx["sold_count"])
+	var optional: Array = []
+	if f01_on and not mandatory.has("STEP_2") and (sold_count > 0):
+		optional.append("STEP_2")
+	if not mandatory.has("GOAL_DEVICES_5") and (w.get("devices", []).size() + sold_count >= 5):
+		optional.append("GOAL_DEVICES_5")
+	if not mandatory.has("GOAL_COINS_3000") and (has_sold or has_researched):
+		optional.append("GOAL_COINS_3000")
+	if not mandatory.has("GOAL_AUTO_MAINT") and ("T2-01" in w.get("researched", [])):
+		optional.append("GOAL_AUTO_MAINT")
+
+	var mandatory_c := 0
+	for tid in mandatory:
+		mandatory_c += int(reward_by_id.get(tid, 0))
+
+	var base_gross_uC: int = int(ctx["base_gross_uC"])
+	var sale_lo_uC: int = int(ctx["sale_lo_uC"])
+	var sale_hi_uC: int = int(ctx["sale_hi_uC"])
+	var loss_combos: Array = ctx["loss_combos"]
+
+	var valid_map := {} # canonical key -> sorted Array of task ids
+	var opt_n: int = optional.size()
+	for mask in range(1 << opt_n):
+		var add_c := 0
+		var subset: Array = mandatory.keys()
+		for i in range(opt_n):
+			if (mask & (1 << i)) != 0:
+				var oid: String = optional[i]
+				subset.append(oid)
+				add_c += int(reward_by_id.get(oid, 0))
+		var total_reward_uC: int = (mandatory_c + add_c) * Dec.UC_PER_C
+		var matched := false
+		for loss_c in loss_combos:
+			var implied_sale_uC: int = base_gross_uC + int(loss_c) * Dec.UC_PER_C - total_reward_uC
+			if implied_sale_uC >= sale_lo_uC and implied_sale_uC <= sale_hi_uC:
+				matched = true
+				break
+		if matched:
+			subset.sort()
+			valid_map[",".join(subset)] = subset
+
+	if valid_map.size() == 1:
+		return valid_map.values()[0]
+	if valid_map.size() > 1:
+		var nav_key := ",".join(nav_sorted)
+		if valid_map.has(nav_key):
+			return valid_map[nav_key]
+	return nav_sorted
