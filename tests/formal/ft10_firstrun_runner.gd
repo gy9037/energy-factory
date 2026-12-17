@@ -147,8 +147,8 @@ func case_r9g14b9_r2_firstrun() -> void:
 			await mount_fm(d, win, pct)
 			fm.set_process(false)
 			await still_frames(3)
-			var strip: bool = fm.tutorial_card.is_visible_in_tree()
-			await click_at(center(card_btn("TutorialStart")))
+			var strip: bool = fm.onboarding_guide.is_visible_in_tree()
+			fm.rail_tutorial_btn.pressed.emit()
 			await still_frames(2)
 			var vt := "%dx%d@%d" % [win.x, win.y, pct]
 			if not fm.tutorial_panel.is_visible_in_tree():
@@ -175,19 +175,19 @@ func case_tutorial_card() -> void:
 	await mount_fm(d, Vector2i(1280, 720), 100)
 	fm.set_process(false)
 	await still_frames(3)
-	ok("first save: the entry card is shown on the first screen", fm.tutorial_card.visible)
-	ok("card title shows step 1/5 (#22)", fm.tutorial_card_title.text.begins_with("新手引导 · 第 1/5 步"), fm.tutorial_card_title.text)
-	ok("card body describes unlocking F01",
-		fm.tutorial_card_label.text.contains("F01") and fm.tutorial_card_label.text.length() < 80, fm.tutorial_card_label.text)
-	eq("card buttons are 查看任务 / 跳过引导, with reward note", [card_btn("TutorialStart").text, card_btn("TutorialSkip").text, fm.tutorial_card_note.text.contains("完成奖励")],
-		["查看任务", "跳过引导", true])
-	ok("card and its buttons inside the window, texts not clipped", inside(fm.tutorial_card)
-		and inside(fm.tutorial_card_title) and inside(card_btn("TutorialStart")) and inside(card_btn("TutorialSkip"))
-		and unclipped(fm.tutorial_card_title) and unclipped(fm.tutorial_card_label))
-	eq("the card is docked above the map; no goal card on the main screen",
-		[fm.tutorial_card.get_parent() == fm.map_stack, fm.tutorial_card.get_index() < fm.map_area.get_index(), fm.goal_card.is_visible_in_tree()], [true, true, false])
+	ok("first save: Old Chen radio spotlight guide shown on first screen (top strip removed)", fm.onboarding_guide.visible and not fm.tutorial_card.visible)
+	ok("radio title shows Old Chen act 1/4 (#22)", fm.onboarding_guide.title_label.text.contains("老陈") and fm.onboarding_guide.title_label.text.contains("1/4"), fm.onboarding_guide.title_label.text)
+	ok("radio body is concise and guides region unlock",
+		fm.onboarding_guide.body_label.text.contains("区域") and fm.onboarding_guide.body_label.text.length() < 80, fm.onboarding_guide.body_label.text)
+	eq("radio card has 跳过引导 button and hint", [fm.onboarding_guide.skip_btn.text, not fm.onboarding_guide.hint_label.text.is_empty()],
+		["跳过引导", true])
+	ok("radio card and skip button inside the window, texts not clipped", inside(fm.onboarding_guide.radio_card)
+		and inside(fm.onboarding_guide.title_label) and inside(fm.onboarding_guide.skip_btn)
+		and unclipped(fm.onboarding_guide.title_label) and unclipped(fm.onboarding_guide.body_label))
+	eq("no goal card on the main screen and spotlight hole active",
+		[fm.onboarding_guide.has_hole, fm.goal_card.is_visible_in_tree()], [true, false])
 	var seq0: int = fm.session.store.seq_hw
-	await click_at(center(card_btn("TutorialStart")))
+	fm.rail_tutorial_btn.pressed.emit()
 	await still_frames(2)
 	ok("查看任务 opens the task panel without altering world seq", fm.tutorial_panel.visible and fm.session.store.seq_hw == seq0)
 	ok("task panel has 新手主线 & 经营/建筑目标 tabs", fm.tutorial_panel.tab_main_btn.visible and fm.tutorial_panel.tab_goals_btn.visible)
@@ -203,10 +203,11 @@ func case_tutorial_card() -> void:
 	fm.set_process(false)
 	await still_frames(3)
 	seq0 = fm.session.store.seq_hw
-	await click_at(center(card_btn("TutorialSkip")))
+	await click_at(center(fm.onboarding_guide.skip_btn))
 	await still_frames(2)
-	eq("跳过引导: closed for the session, world seq unchanged, ready",
-		[fm.tutorial_card.visible, tv(fm.session)["guided"], fm.session.store.seq_hw, fm.session.state], [false, false, seq0, "ready"])
+	eq("跳过引导: closed & persisted atomically to world.onboarding.skipped, ready",
+		[fm.onboarding_guide.visible, tv(fm.session)["guided"], fm.session.world.get("onboarding", {}).get("skipped", false), fm.session.store.seq_hw, fm.session.state],
+		[false, false, true, seq0 + 1, "ready"])
 	ok("skip states 已跳过新手引导", fm.notice_label.text.begins_with("已跳过新手引导"), fm.notice_label.text)
 	ok("building still works after skipping (once F01 enabled)", fm.session.submit("enable_field", ["F01"])["ok"] and fm.session.submit("build", ["F01", "G1", 2, 2, 0])["ok"])
 	await unmount_fm()

@@ -378,6 +378,15 @@ func button(k: String) -> Button:
 	return _buttons.get(k)
 
 
+func ensure_kind_visible(k: String) -> Button:
+	if r3 and filter != "all":
+		set_filter("all")
+	var b: Button = _buttons.get(k)
+	if b != null and _scroll != null and is_instance_valid(b):
+		_scroll.ensure_control_visible.call_deferred(b)
+	return b
+
+
 ## UI-LAYOUT-A two-line card: "[▶ ]G1 风力发电机" / "360 C · 1x3 · 24 E/s" (price, footprint box at
 ## rotation 0, the L0 output of its role at the researched tech; read only from the catalog / economy).
 func card_text(k: String, active: bool) -> String:
