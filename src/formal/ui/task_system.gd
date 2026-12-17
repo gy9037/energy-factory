@@ -1,54 +1,51 @@
 extends RefCounted
-## Issue #22: 5-step onboarding mainline + business/building goals with lightweight rewards.
+## Issue #22: 4-act onboarding mainline + long-term business/building goals with lightweight rewards.
 
 const World = preload("res://src/formal/model/world.gd")
 const Dec = preload("res://src/formal/model/dec.gd")
+
+const CHAIN_KINDS := ["N1", "N2", "N3", "N4", "U1"]
 
 const MAIN_TASKS := [
 	{
 		"id": "STEP_1",
 		"step": 1,
-		"title": "开启首块场地",
-		"guide": "点击左侧「区域」→ 免费解锁 F01 并点击「进入区域」，获得初始建设用地。",
-		"desc": "免费解锁并进入首个经营场地 F01，开启电力建设。",
+		"act": 1,
+		"title": "第 1 幕：接班复电",
+		"guide": "打开左侧「区域」，免费解锁并启用首块经营场地 F01。",
+		"desc": "免费解锁并启用首个经营场地 F01，开启电厂复电。",
 		"reward_C": 120,
 		"reward_RP": 0,
 	},
 	{
 		"id": "STEP_2",
 		"step": 2,
-		"title": "建造发电与散热",
-		"guide": "点左侧「建造」→ 在绿标格放置风力发电机（G1），并在紧邻发电机的格子放置散热器（C1）防止过热停机。",
-		"desc": "在场地内建成至少 1 台发电机与 1 台紧邻散热器，保证稳定运行。",
+		"act": 2,
+		"title": "第 2 幕：点火与降温",
+		"guide": "建造首台风力发电机（G1），升温提醒后放置散热风扇（C1）稳定温度。",
+		"desc": "在场地内建成至少 1 台发电机与 1 台散热器，避免过热停机。",
 		"reward_C": 150,
 		"reward_RP": 0,
 	},
 	{
 		"id": "STEP_3",
 		"step": 3,
-		"title": "接通供电链",
-		"guide": "依次补齐升压/输电/降压/配电/用户（N1→N2→N3→N4→U1），查看右侧「供电路径」缺口，直到产出第一笔金币。",
+		"act": 3,
+		"title": "第 3 幕：接通首条供电链",
+		"guide": "依次补齐升压/输电/降压/配电/用户（N1→N2→N3→N4→U1），产出首笔电费并解锁「研究」。",
 		"desc": "完成完整供电链路并成功产出首笔金币或研究点收益。",
 		"reward_C": 200,
-		"reward_RP": 5,
+		"reward_RP": 120,
 	},
 	{
 		"id": "STEP_4",
 		"step": 4,
-		"title": "完成首次研究",
-		"guide": "左侧「研究」已开放！可建造研究站（R1）积累研究点，再点「研究」完成首个科技（推荐 T1-01）。",
-		"desc": "积累研究点并在「研究」面板完成任意 1 项新科技。",
-		"reward_C": 250,
-		"reward_RP": 8,
-	},
-	{
-		"id": "STEP_5",
-		"step": 5,
-		"title": "认识设备与拓展",
-		"guide": "打开左侧「设备」查看运行与耐久状态，或在「区域」/「运营」开启第 2 场地与自动维护即可毕业。",
-		"desc": "查看「设备」管理页，或开启第 2 块场地 / 自动维护。",
+		"act": 4,
+		"title": "第 4 幕：首次研究与接管",
+		"guide": "打开已解锁的「研究」面板，完成首个科技（推荐 T1-01），正式接管电厂。",
+		"desc": "在「研究」面板完成任意 1 项新科技，完成老陈交接。",
 		"reward_C": 300,
-		"reward_RP": 10,
+		"reward_RP": 15,
 	},
 ]
 
@@ -102,26 +99,45 @@ static func reward_text(t: Dictionary) -> String:
 
 static func evaluate(cat, w: Dictionary, nav_state: Dictionary) -> Dictionary:
 	if w.is_empty() or cat == null:
-		return {"main": [], "goals": [], "current_step": null, "incomplete_count": 0, "main_done": false}
+		return {
+			"main": [],
+			"goals": [],
+			"current_step": null,
+			"incomplete_count": 0,
+			"main_done": false,
+			"f01_on": false,
+			"has_gen": false,
+			"has_cooler": false,
+			"has_research_dev": false,
+			"has_sold": false,
+			"has_researched": false,
+			"missing_chain": CHAIN_KINDS.duplicate(),
+			"first_gen_cell": Vector2i(-1, -1),
+			"first_gen_id": 0,
+		}
 	var f01 := World.field_rec(w, "F01")
 	var f01_on: bool = f01.get("enabled", false)
 	var has_gen := false
 	var has_cooler := false
 	var has_research_dev := false
+	var first_gen_cell := Vector2i(-1, -1)
+	var first_gen_id := 0
 	var missing_chain: Array = []
-	var want_chain := ["N1", "N2", "N3", "N4", "U1"]
 	var built_kinds := {}
 	for d in w["devices"]:
 		var k: String = d["kind"]
 		built_kinds[k] = true
 		var role: String = cat.kinds[k]["role"]
 		if role == "generator":
+			if not has_gen:
+				first_gen_cell = Vector2i(int(d["x"]), int(d["y"]))
+				first_gen_id = int(d["id"])
 			has_gen = true
 		elif role == "cooler":
 			has_cooler = true
 		elif role == "research":
 			has_research_dev = true
-	for k in want_chain:
+	for k in CHAIN_KINDS:
 		if not built_kinds.has(k):
 			missing_chain.append(k)
 
@@ -136,17 +152,18 @@ static func evaluate(cat, w: Dictionary, nav_state: Dictionary) -> Dictionary:
 		var ach: Dictionary = f.get("ach", {})
 		if ach.get("a02_sold", false) or str(ach.get("sale_uC", "0")) != "0":
 			has_sold = true
-	if "TUT-01" in w["tutorial"].get("completed", []) or Dec.parse(w["rp_uRP"])["v"] > 0 or w["researched"].size() > 1:
+	var has_researched: bool = w["researched"].size() > 1
+	if "TUT-01" in w["tutorial"].get("completed", []) or Dec.parse(w["rp_uRP"])["v"] > 0 or has_researched:
 		has_sold = true
 
 	var step_done := {
 		"STEP_1": f01_on,
 		"STEP_2": f01_on and has_gen and has_cooler,
 		"STEP_3": f01_on and has_sold,
-		"STEP_4": f01_on and w["researched"].size() > 1,
-		"STEP_5": f01_on and (nav_state.get("devices_visited", false) or enabled_fields >= 2 or any_auto_maint),
+		"STEP_4": f01_on and has_researched,
 	}
 
+	var claimed_map: Dictionary = World.claimed_rewards_map(w) if w.has("claimed_rewards") else nav_state.get("claimed", {})
 	var main_rows: Array = []
 	var current_step = null
 	var incomplete := 0
@@ -154,7 +171,7 @@ static func evaluate(cat, w: Dictionary, nav_state: Dictionary) -> Dictionary:
 		var done: bool = step_done[t["id"]]
 		var row: Dictionary = t.duplicate(true)
 		row["done"] = done
-		row["claimed"] = nav_state.get("claimed", {}).has(t["id"])
+		row["claimed"] = claimed_map.has(t["id"])
 		if not done:
 			incomplete += 1
 			if current_step == null:
@@ -174,7 +191,7 @@ static func evaluate(cat, w: Dictionary, nav_state: Dictionary) -> Dictionary:
 		var done: bool = goal_done[g["id"]]
 		var row: Dictionary = g.duplicate(true)
 		row["done"] = done
-		row["claimed"] = nav_state.get("claimed", {}).has(g["id"])
+		row["claimed"] = claimed_map.has(g["id"])
 		if not done:
 			incomplete += 1
 		goal_rows.append(row)
@@ -185,8 +202,73 @@ static func evaluate(cat, w: Dictionary, nav_state: Dictionary) -> Dictionary:
 		"current_step": current_step,
 		"incomplete_count": incomplete,
 		"main_done": current_step == null,
+		"f01_on": f01_on,
 		"has_gen": has_gen,
 		"has_cooler": has_cooler,
 		"has_research_dev": has_research_dev,
+		"has_sold": has_sold,
+		"has_researched": has_researched,
 		"missing_chain": missing_chain,
+		"first_gen_cell": first_gen_cell,
+		"first_gen_id": first_gen_id,
 	}
+
+
+## Infer historically claimed task IDs for baseline/pre-fix2 saves lacking world.claimed_rewards:
+## 1) Any currently satisfied main/goal task or valid nav_state claimed entry.
+## 2) Monotonic mainline progression: reaching STEP_3/STEP_4/sale/research implies prior STEP_1..STEP_2.
+## 3) Historical built-and-sold-C1 detection on main saves (never falsely flags single-G1 saves):
+##    either an exact C1 single-sale receipt (sold=1, bought=[], net_C="-5") or total wealth
+##    (coins + paid_C) > 2120 C before any power sale alongside a committed sold-device receipt.
+static func legacy_inferred_claimed_ids(cat, w: Dictionary, nav_state: Dictionary) -> Array:
+	var init_eval: Dictionary = evaluate(cat, w, nav_state)
+	var claimed := {}
+	for row in init_eval.get("main", []) + init_eval.get("goals", []):
+		var tid: String = row["id"]
+		if row.get("done", false) or nav_state.get("claimed", {}).has(tid):
+			claimed[tid] = true
+	var f01_on: bool = init_eval.get("f01_on", false)
+	var has_gen: bool = init_eval.get("has_gen", false)
+	var has_cooler: bool = init_eval.get("has_cooler", false)
+	var has_sold: bool = init_eval.get("has_sold", false)
+	var has_researched: bool = init_eval.get("has_researched", false)
+	# Monotonic mainline progression
+	if claimed.has("STEP_4") or has_researched:
+		claimed["STEP_1"] = true
+		claimed["STEP_2"] = true
+		claimed["STEP_3"] = true
+		if has_researched and f01_on:
+			claimed["STEP_4"] = true
+	elif claimed.has("STEP_3") or has_sold:
+		claimed["STEP_1"] = true
+		claimed["STEP_2"] = true
+		if has_sold and f01_on:
+			claimed["STEP_3"] = true
+	elif claimed.has("STEP_2"):
+		claimed["STEP_1"] = true
+	# Built-and-sold-C1 detection on baseline saves (before first power sale)
+	if f01_on and has_gen and not has_cooler and not claimed.has("STEP_2"):
+		var has_sold_txn := false
+		var has_c1_sale_receipt := false
+		for txn in w.get("layout_txn_log", []):
+			if typeof(txn) != TYPE_DICTIONARY:
+				continue
+			var res = txn.get("result", {})
+			if typeof(res) != TYPE_DICTIONARY or not bool(res.get("ok", false)):
+				continue
+			var sold_arr: Array = res.get("sold", [])
+			var bought_arr: Array = res.get("bought", [])
+			if not sold_arr.is_empty():
+				has_sold_txn = true
+				if sold_arr.size() == 1 and bought_arr.is_empty() and str(res.get("net_C", "")) == "-5":
+					has_c1_sale_receipt = true
+		var wealth_uC: int = World.coins_uC(w)
+		for d in w.get("devices", []):
+			wealth_uC += int(d.get("paid_C", 0)) * Dec.UC_PER_C
+		var base_plus_step1_uC: int = (2000 + 120) * Dec.UC_PER_C
+		if has_c1_sale_receipt or (has_sold_txn and wealth_uC > base_plus_step1_uC):
+			claimed["STEP_1"] = true
+			claimed["STEP_2"] = true
+	var out: Array = claimed.keys()
+	out.sort()
+	return out
