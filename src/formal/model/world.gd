@@ -54,7 +54,46 @@ static func new_world(cat, wall_ms: int, first_field_enabled: bool = true) -> Di
 		"researched": ["T1-00"], "achievements": parts["achievements"], "tutorial": parts["tutorial"],
 		"first_aid_used": 0, "bankrupt": 0,
 		"next_device_id": 1, "fields": fl, "devices": [], "layout_txn_log": [],
+		"onboarding": default_onboarding(), "claimed_rewards": [],
 	}
+
+
+static func default_onboarding() -> Dictionary:
+	return {
+		"v": 1,
+		"started": false,
+		"done": false,
+		"skipped": false,
+		"legacy": false,
+		"resume_id": "",
+	}
+
+
+static func is_legacy_world(w: Dictionary) -> bool:
+	if w.is_empty():
+		return false
+	if w.has("onboarding") and typeof(w["onboarding"]) == TYPE_DICTIONARY:
+		return bool(w["onboarding"].get("legacy", false))
+	# No "onboarding" field => baseline/pre-redesign save. Any player progress marks it legacy.
+	var f01 := field_rec(w, "F01")
+	if f01.get("enabled", false):
+		return true
+	if w.get("devices", []).size() > 0:
+		return true
+	if w.get("researched", []).size() > 1:
+		return true
+	if not w.get("tutorial", {}).get("completed", []).is_empty():
+		return true
+	if int(w.get("seq", 1)) > 1:
+		return true
+	return false
+
+
+static func claimed_rewards_map(w: Dictionary) -> Dictionary:
+	var out := {}
+	for tid in w.get("claimed_rewards", []):
+		out[String(tid)] = true
+	return out
 
 
 ## New device row with FT-01 §1 initial values for its role.
@@ -255,6 +294,27 @@ static func validate(cat, w: Dictionary) -> Array:
 				if g.has(key):
 					bad.append("overlap %d/%d at %s" % [g[key], d["id"], str(c)])
 				g[key] = d["id"]
+	if w.has("onboarding"):
+		var ob = w["onboarding"]
+		if typeof(ob) != TYPE_DICTIONARY or int(ob.get("v", 0)) != 1:
+			bad.append("onboarding shape")
+		else:
+			for bk in ["started", "done", "skipped", "legacy"]:
+				if typeof(ob.get(bk)) != TYPE_BOOL:
+					bad.append("onboarding " + bk)
+			if typeof(ob.get("resume_id", "")) != TYPE_STRING:
+				bad.append("onboarding resume_id")
+	if w.has("claimed_rewards"):
+		var cr = w["claimed_rewards"]
+		if typeof(cr) != TYPE_ARRAY:
+			bad.append("claimed_rewards type")
+		else:
+			var seen_cr := {}
+			for tid in cr:
+				if typeof(tid) != TYPE_STRING or String(tid).is_empty() or seen_cr.has(tid):
+					bad.append("claimed_rewards item")
+					break
+				seen_cr[tid] = true
 	# FT-06 progress sub-protocols (v1 or the narrow legacy shapes), after every other rule.
 	bad.append_array(Progress.validate(cat, w))
 	return bad
