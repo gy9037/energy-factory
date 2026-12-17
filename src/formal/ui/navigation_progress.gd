@@ -11,10 +11,16 @@ static func default_state() -> Dictionary:
 	return {
 		"pages": {"region": true, "build": true},
 		"guide_skipped": false,
+		"onboarding_started": false,
+		"onboarding_done": false,
 		"devices_visited": false,
 		"offline_settled": false,
 		"claimed": {},
 	}
+
+
+static func exists(root_path: String) -> bool:
+	return not root_path.is_empty() and Store.member_kind(root_path, PREFS) == "plain"
 
 
 static func restore(root_path: String) -> Dictionary:
@@ -30,6 +36,10 @@ static func restore(root_path: String) -> Dictionary:
 			st["pages"][line] = true
 		elif line == "guide_skipped":
 			st["guide_skipped"] = true
+		elif line == "onboarding_started":
+			st["onboarding_started"] = true
+		elif line == "onboarding_done":
+			st["onboarding_done"] = true
 		elif line == "devices_visited":
 			st["devices_visited"] = true
 		elif line == "offline_settled":
@@ -41,16 +51,18 @@ static func restore(root_path: String) -> Dictionary:
 	return st
 
 
-static func remember(store, st: Dictionary) -> void:
+static func remember(store, st: Dictionary) -> Dictionary:
 	if not store or not store._lock_is_mine():
-		return
+		return {"ok": false, "error": "lock_not_held"}
 	var target: String = store.root.path_join(PREFS)
 	var pending: String = target + ".pending"
-	if Store.member_kind(store.root, PREFS) not in ["plain", "absent"] or Store.member_kind(store.root, PREFS + ".pending") not in ["plain", "absent"]:
-		return
+	var k_target: String = Store.member_kind(store.root, PREFS)
+	var k_pending: String = Store.member_kind(store.root, PREFS + ".pending")
+	if k_target not in ["plain", "absent"] or k_pending not in ["plain", "absent"]:
+		return {"ok": false, "error": "invalid_member_kind:%s/%s" % [k_target, k_pending]}
 	var file := FileAccess.open(pending, FileAccess.WRITE)
 	if file == null:
-		return
+		return {"ok": false, "error": "open_failed:%d" % FileAccess.get_open_error()}
 	var lines: PackedStringArray = []
 	var pages: Dictionary = st.get("pages", {})
 	for page in PAGES:
@@ -58,6 +70,10 @@ static func remember(store, st: Dictionary) -> void:
 			lines.append(page)
 	if st.get("guide_skipped", false):
 		lines.append("guide_skipped")
+	if st.get("onboarding_started", false):
+		lines.append("onboarding_started")
+	if st.get("onboarding_done", false):
+		lines.append("onboarding_done")
 	if st.get("devices_visited", false):
 		lines.append("devices_visited")
 	if st.get("offline_settled", false):
@@ -68,10 +84,16 @@ static func remember(store, st: Dictionary) -> void:
 		lines.append("claimed:" + str(tid))
 	file.store_string("\n".join(lines))
 	file.flush()
-	var written := file.get_error() == OK
+	var f_err := file.get_error()
 	file.close()
-	if written and store._lock_is_mine():
-		DirAccess.rename_absolute(pending, target)
+	if f_err != OK:
+		return {"ok": false, "error": "write_error:%d" % f_err}
+	if not store._lock_is_mine():
+		return {"ok": false, "error": "lock_lost"}
+	var rn_err := DirAccess.rename_absolute(pending, target)
+	if rn_err != OK:
+		return {"ok": false, "error": "rename_failed:%d" % rn_err}
+	return {"ok": true, "error": ""}
 
 
 static func prerequisites_met(node: Dictionary, researched: Array) -> bool:
