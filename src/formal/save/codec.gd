@@ -16,6 +16,7 @@ const WORLD_KEYS := ["achievements", "bankrupt", "catalog_sha256", "catchup", "c
 	"devices", "fields", "first_aid_used", "format", "last_report", "layout_txn_log", "next_device_id",
 	"next_job", "researched", "round_index", "rp_uRP", "rules", "schema", "seq", "t", "tutorial",
 	"wall_consumed_ms"]
+const OPTIONAL_WORLD_KEYS := ["claimed_rewards", "onboarding"]
 const FIELD_KEYS := ["ach", "auto_maint", "enabled", "expansions_bought", "field_rev", "id", "paused",
 	"priority"]
 
@@ -94,9 +95,13 @@ static func decode(cat, bytes: PackedByteArray) -> Dictionary:
 	# classified future before any v1 or schema-1 rule runs (generation selection keeps the original).
 	if Progress.classify(cat, p) == "future":
 		return _res("future", "存档进度来自更新版本（PROGRESS_FUTURE）")
-	var keys: Array = p.keys()
-	keys.sort()
-	if keys != WORLD_KEYS:
+	var req_keys: Array = []
+	for k in p.keys():
+		if k in OPTIONAL_WORLD_KEYS:
+			continue
+		req_keys.append(k)
+	req_keys.sort()
+	if req_keys != WORLD_KEYS:
 		return _res("invalid", "payload 字段集不符")
 	if typeof(p["fields"]) != TYPE_ARRAY:
 		return _res("invalid", "fields 不是数组")
