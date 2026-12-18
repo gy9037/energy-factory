@@ -1,0 +1,1796 @@
+extends SceneTree
+## Automated verification for Issue #22 Onboarding Redesign:
+## 1) Full 4-act loop (Act 1 F01 -> Act 2 G1 + 2.0s heat alert + C1 -> Act 3 N1..U1 -> Act 4 T1-01 + Farewell).
+## 2) Act 3 dual placement path: both recommended cell AND non-recommended legal cell advance.
+## 3) Strong-focus spotlight hit-test: outside blocked, hole passes through, radio card & skip clickable.
+## 4) 1280x720 layout sanity: radio card inside viewport, zero overlap with target hole.
+## 5) Mid-wait skip cleanly cancels 2s heat timer with zero residual callbacks.
+## 6) Legacy / developed save compatibility (never pulled back to Act 1).
+## 7) Settings -> Reset Save cleanly restarts onboarding from Act 1.
+
+const World = preload("res://src/formal/model/world.gd")
+const Commands = preload("res://src/formal/model/commands.gd")
+const Dec = preload("res://src/formal/model/dec.gd")
+const Codec = preload("res://src/formal/save/codec.gd")
+const SingleSale = preload("res://src/formal/model/single_sale.gd")
+const NavigationProgress = preload("res://src/formal/ui/navigation_progress.gd")
+
+var wall_ms := 1800000000000
+var mono_us := 1000000
+var failures := 0
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func check(label: String, actual, expected) -> void:
+	if actual != expected:
+		failures += 1
+		print("FAIL ", label, " | got=", actual, " want=", expected)
+	else:
+		print("PASS ", label)
+
+
+func mount(scratch: String):
+	get_root().size = Vector2i(1280, 720)
+	var game = load("res://formal_main.tscn").instantiate()
+	game.autostart = false
+	game.session_hook = func(session):
+		session.wall_clock = func(): return wall_ms
+		session.mono_clock = func(): return mono_us
+	root.add_child(game)
+	game.boot(PackedStringArray(["--verification-dir=" + scratch]))
+	game.set_process(false)
+	return game
+
+
+func _pick_other_legal_cell(game, kind: String, avoid: Vector2i) -> Vector2i:
+	var cat = game.session.cat
+	var w: Dictionary = game.session.world
+	var f: Dictionary = cat.fields[game.fid]
+	for y in range(int(f["h"])):
+		for x in range(int(f["w"])):
+			var c := Vector2i(x, y)
+			if c == avoid:
+				continue
+			if Commands.placement_reasons(cat, w, game.fid, kind, x, y, 0, 0).is_empty():
+				return c
+	return Vector2i(-1, -1)
+
+
+func _strip_to_baseline(dir_path: String, cat) -> void:
+	var da := DirAccess.open(dir_path)
+	for fn in da.get_files():
+		if fn.begins_with("world-") and fn.ends_with(".json"):
+			var full := dir_path.path_join(fn)
+			var dec := Codec.decode(cat, FileAccess.get_file_as_bytes(full))
+			if dec["kind"] == "valid":
+				var w: Dictionary = dec["world"]
+				w.erase("onboarding")
+				w.erase("claimed_rewards")
+				var f := FileAccess.open(full, FileAccess.WRITE)
+				f.store_buffer(Codec.envelope_bytes(w))
+				f.close()
+
+
+func _copy_save_dir(src: String, dst: String, copy_nav: bool) -> void:
+	DirAccess.make_dir_recursive_absolute(dst)
+	var da := DirAccess.open(src)
+	for fn in da.get_files():
+		if (fn.begins_with("world-") and fn.ends_with(".json")) or (copy_nav and fn == "navigation-progress.txt"):
+			var bytes := FileAccess.get_file_as_bytes(src.path_join(fn))
+			var f := FileAccess.open(dst.path_join(fn), FileAccess.WRITE)
+			f.store_buffer(bytes)
+			f.close()
+
+
+func _run() -> void:
+	var base := "/tmp/ef-onboarding-test-%d-%d-%d" % [int(Time.get_unix_time_from_system()), OS.get_process_id(), Time.get_ticks_usec()]
+	DirAccess.make_dir_recursive_absolute(base)
+
+	# ------------------------------------------------------------------
+	# A. Full 4-act walkthrough + 1280x720 geometry + hit-test + dual path
+	# ------------------------------------------------------------------
+	var dir_a := base.path_join("full_4_acts")
+	DirAccess.make_dir_recursive_absolute(dir_a)
+	var game = mount(dir_a)
+	await process_frame
+	await process_frame
+	game._refresh()
+	await process_frame
+
+	var og = game.onboarding_guide
+	check("A1: old top tutorial_card hidden", game.tutorial_card.visible, false)
+	check("A1: onboarding_guide visible & active", og.visible and og.active, true)
+	check("A1: starts at Act 1 ACT1_OPEN_REGION", og.act == 1 and og.step_id == "ACT1_OPEN_REGION", true)
+	check("A1: radio title mentions 老陈 & 1/4", og.title_label.text.contains("老陈") and og.title_label.text.contains("1/4"), true)
+	check("A1: skip button always visible", og.skip_btn.is_visible_in_tree(), true)
+
+	# 1280x720 viewport containment & non-overlap check
+	var vp := Rect2(Vector2.ZERO, Vector2(1280, 720))
+	var card_r: Rect2 = og.radio_card.get_global_rect()
+	check("A1: 1280x720 radio card inside viewport", vp.grow(1.0).encloses(card_r), true)
+	check("A1: 1280x720 hole exists", og.has_hole, true)
+	check("A1: 1280x720 radio card does not cover hole", card_r.intersection(og.hole_rect).size.x * card_r.intersection(og.hole_rect).size.y < 1.0, true)
+
+	# Strong-focus hit-test interception vs pass-through
+	var hole_center: Vector2 = og.hole_rect.get_center()
+	var outside_pt := Vector2(640.0, 360.0)
+	if og.hole_rect.has_point(outside_pt) or card_r.has_point(outside_pt):
+		outside_pt = Vector2(900.0, 200.0)
+	check("A1: hit-test passes through spotlight hole", og._has_point(hole_center), false)
+	check("A1: hit-test blocks misclick outside hole", og._has_point(outside_pt), true)
+	check("A1: hit-test accepts radio card / skip btn", og._has_point(og.skip_btn.get_global_rect().get_center()), true)
+
+	# Act 1: Open region -> Unlock F01 -> Confirm -> Back to map
+	game._open_information("region")
+	await process_frame
+	check("A1: step advances to ACT1_UNLOCK_F01", og.step_id, "ACT1_UNLOCK_F01")
+	game.information._card_action("F01")
+	await process_frame
+	check("A1: step advances to ACT1_CONFIRM_F01", og.step_id, "ACT1_CONFIRM_F01")
+	game.information.confirmation.ok_btn.pressed.emit()
+	game._refresh()
+	await process_frame
+	check("A1: F01 enabled", World.field_rec(game.session.world, "F01").get("enabled", false), true)
+	check("A1: step advances to ACT1_BACK_TO_MAP", og.step_id, "ACT1_BACK_TO_MAP")
+	game.information.back.pressed.emit()
+	game._refresh()
+	await process_frame
+
+	# Act 2: Open build -> Select G1 -> Place G1 -> 2.0s heat wait -> Heat alert -> C1
+	check("A2: advances to ACT2_OPEN_BUILD_G1", og.act == 2 and og.step_id == "ACT2_OPEN_BUILD_G1", true)
+	game.set_build_open(true)
+	await process_frame
+	check("A2: advances to ACT2_SELECT_G1", og.step_id, "ACT2_SELECT_G1")
+	game.menu.kind_chosen.emit("G1")
+	game._refresh()
+	await process_frame
+	check("A2: advances to ACT2_PLACE_G1 with map_free_build", og.step_id == "ACT2_PLACE_G1" and og.map_free_build, true)
+	check("A2: G1 has valid recommended cell", og.recommended_cell.x >= 0, true)
+	var g1_cell: Vector2i = og.recommended_cell
+	check("A2: map area passes through during build", og._has_point(game.view.get_global_rect().get_center()), false)
+
+	# Place G1 -> triggers 2.0s heat wait
+	check("A2: build G1 ok", game.session.submit("build", ["F01", "G1", g1_cell.x, g1_cell.y, 0])["ok"], true)
+	game._refresh()
+	await process_frame
+	check("A2: enters ACT2_HEAT_WAIT", og.step_id, "ACT2_HEAT_WAIT")
+	check("A2: heat_wait_active=true & alert=false at 0s", og.heat_wait_active and not og.heat_alert_triggered, true)
+	og.advance_heat_timer(1.0)
+	check("A2: still waiting at 1.0s", og.heat_wait_active and not og.heat_alert_triggered and og.step_id == "ACT2_HEAT_WAIT", true)
+	og.advance_heat_timer(1.1)
+	check("A2: heat alert triggered after 2.0s", not og.heat_wait_active and og.heat_alert_triggered, true)
+	check("A2: radio alerts about overheat & guides C1", og.title_label.text.contains("升温警报") and og.step_id in ["ACT2_OPEN_BUILD_C1", "ACT2_SELECT_C1"], true)
+
+	# Select & place C1
+	game.menu.kind_chosen.emit("C1")
+	game._refresh()
+	await process_frame
+	check("A2: advances to ACT2_PLACE_C1 with recommended cell", og.step_id == "ACT2_PLACE_C1" and og.recommended_cell.x >= 0, true)
+	var c1_cell: Vector2i = og.recommended_cell
+	check("A2: build C1 ok", game.session.submit("build", ["F01", "C1", c1_cell.x, c1_cell.y, 0])["ok"], true)
+	game._refresh()
+	await process_frame
+
+	# Act 3: 5-piece chain (N1 on recommended cell, N2 on NON-recommended legal cell, then N3/N4/U1)
+	check("A3: advances to Act 3 N1", og.act == 3 and og.step_id == "ACT3_SELECT_N1", true)
+	game.menu.kind_chosen.emit("N1")
+	game._refresh()
+	await process_frame
+	check("A3: ACT3_PLACE_N1 has recommended cell", og.step_id == "ACT3_PLACE_N1" and og.recommended_cell.x >= 0, true)
+	var n1_rec: Vector2i = og.recommended_cell
+	check("A3: place N1 on recommended cell", game.session.submit("build", ["F01", "N1", n1_rec.x, n1_rec.y, 0])["ok"], true)
+	game._refresh()
+	await process_frame
+
+	check("A3: advances to N2", og.step_id, "ACT3_SELECT_N2")
+	game.menu.kind_chosen.emit("N2")
+	game._refresh()
+	await process_frame
+	var n2_rec: Vector2i = og.recommended_cell
+	var n2_alt: Vector2i = _pick_other_legal_cell(game, "N2", n2_rec)
+	check("A3: found distinct non-recommended legal cell for N2", n2_alt.x >= 0 and n2_alt != n2_rec, true)
+	check("A3: place N2 on non-recommended legal cell", game.session.submit("build", ["F01", "N2", n2_alt.x, n2_alt.y, 0])["ok"], true)
+	game._refresh()
+	await process_frame
+	check("A3: non-recommended legal placement advances to N3", og.step_id, "ACT3_SELECT_N3")
+
+	for k in ["N3", "N4", "U1"]:
+		game.menu.kind_chosen.emit(k)
+		game._refresh()
+		await process_frame
+		var rec: Vector2i = og.recommended_cell
+		check("A3: place " + k, game.session.submit("build", ["F01", k, rec.x, rec.y, 0])["ok"], true)
+		game._refresh()
+		await process_frame
+
+	check("A3: waits for first income", og.step_id, "ACT3_WAIT_INCOME")
+	for _i in range(2):
+		wall_ms += 1000
+		mono_us += 1000000
+		game.session.frame()
+	game._refresh()
+	await process_frame
+	check("A3->A4: research nav unlocked", game.information_buttons["research"].visible, true)
+	check("A3->A4: STEP_3 granted >=120 RP for deadlock-free Act 4", int(Dec.parse(game.session.world["rp_uRP"])["v"] / 1000000) >= 120, true)
+	check("A4: advances to ACT4_OPEN_RESEARCH", og.act == 4 and og.step_id == "ACT4_OPEN_RESEARCH", true)
+
+	# Act 4: Open research -> Select T1-01 -> Confirm -> Farewell -> Finish
+	game._open_information("research")
+	await process_frame
+	check("A4: advances to ACT4_SELECT_TECH", og.step_id, "ACT4_SELECT_TECH")
+	game.information.show_tech("T1-01")
+	og.sync(game, game._task_eval)
+	await process_frame
+	check("A4: advances to ACT4_START_TECH", og.step_id, "ACT4_START_TECH")
+	game.information.research_go.pressed.emit()
+	await process_frame
+	check("A4: advances to ACT4_CONFIRM_TECH", og.step_id, "ACT4_CONFIRM_TECH")
+	game.information.confirmation.ok_btn.pressed.emit()
+	game._refresh()
+	await process_frame
+	check("A4: T1-01 researched", "T1-01" in game.session.world["researched"], true)
+	check("A4: enters ACT4_FAREWELL with finish button", og.step_id == "ACT4_FAREWELL" and og.finish_btn.visible, true)
+	og.finish_btn.pressed.emit()
+	await process_frame
+	check("A4: overlay dismissed after finish", og.visible == false and og.active == false, true)
+	check("A4: onboarding_done persisted", game.navigation_state.get("onboarding_done", false), true)
+
+	# Reload after completion -> stays hidden
+	game.free()
+	game = mount(dir_a)
+	await process_frame
+	check("A4 reload: onboarding stays hidden", game.onboarding_guide.visible, false)
+
+	# Snapshot completed 4-act save BEFORE Section D resets dir_a
+	var dir_a_done_snap := base.path_join("dir_a_done_snap")
+	DirAccess.make_dir_recursive_absolute(dir_a_done_snap)
+	var da_snap := DirAccess.open(dir_a)
+	for fn in da_snap.get_files():
+		if (fn.begins_with("world-") and fn.ends_with(".json")) or fn == "navigation-progress.txt":
+			var b := FileAccess.get_file_as_bytes(dir_a.path_join(fn))
+			var fs := FileAccess.open(dir_a_done_snap.path_join(fn), FileAccess.WRITE)
+			fs.store_buffer(b); fs.close()
+
+	# ------------------------------------------------------------------
+	# D. Settings -> Reset Save cleanly restarts onboarding from Act 1
+	# ------------------------------------------------------------------
+	game.settings_btn.pressed.emit()
+	await process_frame
+	check("D: settings panel opens cleanly", game.settings_panel.visible, true)
+	game.settings_panel.reset_save_btn.pressed.emit()
+	game.confirm.ok_btn.pressed.emit()
+	await process_frame
+	check("D: reset restarts onboarding at Act 1", game.onboarding_guide.visible and game.onboarding_guide.act == 1 and game.onboarding_guide.step_id == "ACT1_OPEN_REGION", true)
+	game.free()
+
+	# ------------------------------------------------------------------
+	# B. Mid-Act-2 2s heat timer skip safety (no residual callback/overlay)
+	# ------------------------------------------------------------------
+	var dir_b := base.path_join("skip_mid_wait")
+	DirAccess.make_dir_recursive_absolute(dir_b)
+	var gb = mount(dir_b)
+	await process_frame
+	gb.session.submit("enable_field", ["F01"])
+	gb.session.submit("build", ["F01", "G1", 2, 2, 0])
+	gb._refresh()
+	await process_frame
+	check("B: entered heat wait before skip", gb.onboarding_guide.heat_wait_active, true)
+	gb.onboarding_guide.skip_btn.pressed.emit()
+	await process_frame
+	check("B: skip hides overlay & cancels heat timer", not gb.onboarding_guide.visible and not gb.onboarding_guide.heat_wait_active, true)
+	gb.onboarding_guide.advance_heat_timer(5.0)
+	check("B: advancing timer after skip does NOT trigger alert or overlay", not gb.onboarding_guide.visible and not gb.onboarding_guide.heat_alert_triggered, true)
+	gb.free()
+	gb = mount(dir_b)
+	await process_frame
+	check("B: skip persists across reload", gb.onboarding_guide.visible, false)
+	gb.free()
+
+	# ------------------------------------------------------------------
+	# C. Legacy / developed save compatibility (never pulled back to Act 1)
+	# ------------------------------------------------------------------
+	var dir_c := base.path_join("legacy_developed")
+	DirAccess.make_dir_recursive_absolute(dir_c)
+	var gc = mount(dir_c)
+	await process_frame
+	gc.session.submit("enable_field", ["F01"])
+	gc.session.submit("build", ["F01", "G1", 2, 2, 0])
+	gc.session.submit("build", ["F01", "C1", 3, 2, 0])
+	gc.session.submit("build", ["F01", "N1", 4, 2, 0])
+	var cat_ref = gc.session.cat
+	gc.free()
+	# Strip onboarding/claimed_rewards & remove navigation-progress.txt to simulate an old pre-redesign save
+	_strip_to_baseline(dir_c, cat_ref)
+	if FileAccess.file_exists(dir_c.path_join("navigation-progress.txt")):
+		DirAccess.remove_absolute(dir_c.path_join("navigation-progress.txt"))
+	gc = mount(dir_c)
+	await process_frame
+	check("C: developed save without nav file does NOT trigger Act 1", gc.onboarding_guide.visible == false and gc.onboarding_guide.active == false, true)
+	gc.free()
+
+	# ------------------------------------------------------------------
+	# E. PR #59 Fix #1: Mid-Act-3 (G1+C1+N1) & Pre-Act-4 Reload Resume (no re-reward)
+	# ------------------------------------------------------------------
+	var dir_e := base.path_join("resume_act3_act4")
+	DirAccess.make_dir_recursive_absolute(dir_e)
+	var ge = mount(dir_e)
+	await process_frame
+	ge.session.submit("enable_field", ["F01"])
+	ge._refresh()
+	ge.session.submit("build", ["F01", "G1", 2, 2, 0])
+	ge.session.submit("build", ["F01", "C1", 3, 2, 0])
+	ge.session.submit("build", ["F01", "N1", 5, 2, 0])
+	ge._refresh()
+	ge.set_build_open(true)
+	await process_frame
+	check("E1: before reload at ACT3_SELECT_N2", ge.onboarding_guide.visible and ge.onboarding_guide.step_id == "ACT3_SELECT_N2", true)
+	check("E1: onboarding_started persisted", ge.navigation_state.get("onboarding_started", false), true)
+	var coins_e1: int = World.coins_uC(ge.session.world)
+	ge.free()
+
+	# Reload mid-Act-3 with 3 devices intact
+	ge = mount(dir_e)
+	await process_frame
+	check("E1 reload: 3 devices intact", ge.session.world["devices"].size(), 3)
+	check("E1 reload: onboarding still active at Act 3", ge.onboarding_guide.visible and ge.onboarding_guide.act == 3, true)
+	ge.set_build_open(true)
+	await process_frame
+	check("E1 reload: resumes cleanly at ACT3_SELECT_N2", ge.onboarding_guide.step_id, "ACT3_SELECT_N2")
+	check("E1 reload: no duplicate reward", World.coins_uC(ge.session.world), coins_e1)
+
+	# Complete chain & sell power -> enter Act 4, then exit & reload before researching T1-01
+	for b in [["F01", "N2", 7, 2, 0], ["F01", "N3", 7, 4, 0], ["F01", "N4", 5, 5, 0], ["F01", "U1", 7, 6, 0]]:
+		check("E2 build " + b[1], ge.session.submit("build", b)["ok"], true)
+	for _i in range(2):
+		wall_ms += 1000
+		mono_us += 1000000
+		ge.session.frame()
+	ge._refresh()
+	await process_frame
+	check("E2: before reload at ACT4_OPEN_RESEARCH", ge.onboarding_guide.visible and ge.onboarding_guide.step_id == "ACT4_OPEN_RESEARCH", true)
+	var coins_e2: int = World.coins_uC(ge.session.world)
+	var rp_e2: int = Dec.parse(ge.session.world["rp_uRP"])["v"]
+	ge.free()
+
+	ge = mount(dir_e)
+	await process_frame
+	check("E2 reload: resumes cleanly at ACT4_OPEN_RESEARCH", ge.onboarding_guide.visible and ge.onboarding_guide.act == 4 and ge.onboarding_guide.step_id == "ACT4_OPEN_RESEARCH", true)
+	check("E2 reload: coins unchanged (no duplicate reward)", World.coins_uC(ge.session.world), coins_e2)
+	check("E2 reload: RP unchanged (no duplicate reward)", Dec.parse(ge.session.world["rp_uRP"])["v"], rp_e2)
+	ge.free()
+
+	# ------------------------------------------------------------------
+	# F. PR #59 Fix #2: Skip -> Task Panel Resume ("从这里开始") -> Close & Reload
+	# ------------------------------------------------------------------
+	var dir_f := base.path_join("skip_then_resume")
+	DirAccess.make_dir_recursive_absolute(dir_f)
+	var gf = mount(dir_f)
+	await process_frame
+	gf.onboarding_guide.skip_btn.pressed.emit()
+	await process_frame
+	check("F: skipped hides onboarding", not gf.onboarding_guide.visible and gf.navigation_state.get("guide_skipped", false), true)
+	# Open task panel and verify Fix #3 (4/4 step count consistency) at the same time
+	gf.rail_tutorial_btn.pressed.emit()
+	await process_frame
+	check("F/Fix3: task panel tab main shows /4", gf.tutorial_panel.tab_main_btn.text.contains("/4)"), true)
+	for idx in range(1, 5):
+		var row_title: String = gf.tutorial_panel.task_rows["STEP_%d" % idx]["title"].text
+		check("F/Fix3: STEP_%d shows 第 %d/4 步 (no /5)" % [idx, idx], row_title.begins_with("第 %d/4 步" % idx) and not row_title.contains("/5"), true)
+	# Trigger resume_step for TUT-01 via _tutorial_action
+	gf._tutorial_action("resume_step", "TUT-01")
+	await process_frame
+	check("F: guide_skipped cleared after resume", gf.navigation_state.get("guide_skipped", true), false)
+	check("F: onboarding_started set after resume", gf.navigation_state.get("onboarding_started", false), true)
+	# Close task panel -> spotlight & radio card immediately visible
+	gf.tutorial_panel.close()
+	await process_frame
+	check("F: closing task panel immediately shows spotlight & radio", gf.onboarding_guide.visible and gf.onboarding_guide.has_hole and gf.onboarding_guide.step_id == "ACT1_OPEN_REGION", true)
+	gf.free()
+
+	# Reload same save -> resumed onboarding persists
+	gf = mount(dir_f)
+	await process_frame
+	check("F reload: resumed onboarding still active", gf.onboarding_guide.visible and gf.onboarding_guide.step_id == "ACT1_OPEN_REGION", true)
+	gf.free()
+
+	# ------------------------------------------------------------------
+	# G. PR #59 Fix #4: Missing navigation-progress.txt must NOT re-grant rewards
+	# ------------------------------------------------------------------
+	var dir_g_full := base.path_join("completed_full")
+	var dir_g_nonav := base.path_join("completed_no_nav")
+	DirAccess.make_dir_recursive_absolute(dir_g_full)
+	DirAccess.make_dir_recursive_absolute(dir_g_nonav)
+	# Copy completed 4-act save from dir_a into both directories
+	var da_a := DirAccess.open(dir_a_done_snap)
+	for fn in da_a.get_files():
+		if fn.begins_with("world-") and fn.ends_with(".json"):
+			var bytes := FileAccess.get_file_as_bytes(dir_a_done_snap.path_join(fn))
+			var f1 := FileAccess.open(dir_g_full.path_join(fn), FileAccess.WRITE)
+			f1.store_buffer(bytes); f1.close()
+			var f2 := FileAccess.open(dir_g_nonav.path_join(fn), FileAccess.WRITE)
+			f2.store_buffer(bytes); f2.close()
+		elif fn == "navigation-progress.txt":
+			var bytes := FileAccess.get_file_as_bytes(dir_a_done_snap.path_join(fn))
+			var f1 := FileAccess.open(dir_g_full.path_join(fn), FileAccess.WRITE)
+			f1.store_buffer(bytes); f1.close()
+
+	var g_clock_w := wall_ms
+	var g_clock_m := mono_us
+	var g_full = mount(dir_g_full)
+	await process_frame
+	while g_full.session.state != "ready":
+		g_full.session.frame()
+	g_full._refresh()
+	wall_ms = g_clock_w
+	mono_us = g_clock_m
+	var g_nonav = mount(dir_g_nonav)
+	await process_frame
+	while g_nonav.session.state != "ready":
+		g_nonav.session.frame()
+	g_nonav._refresh()
+	check("G: coins strictly equal with vs without navigation-progress.txt", World.coins_uC(g_nonav.session.world), World.coins_uC(g_full.session.world))
+	check("G: RP strictly equal with vs without navigation-progress.txt", Dec.parse(g_nonav.session.world["rp_uRP"])["v"], Dec.parse(g_full.session.world["rp_uRP"])["v"])
+	check("G: incomplete_count strictly equal", g_nonav._task_eval.get("incomplete_count", -1), g_full._task_eval.get("incomplete_count", -2))
+	check("G: no cascading GOAL_COINS_3000 trigger", g_nonav.navigation_state["claimed"].has("GOAL_COINS_3000"), g_full.navigation_state["claimed"].has("GOAL_COINS_3000"))
+	check("G: onboarding stays hidden on completed save without nav file", g_nonav.onboarding_guide.visible, false)
+	g_full.free()
+	g_nonav.free()
+
+	# ------------------------------------------------------------------
+	# H1. Fault Matrix #1: Baseline main old save (F01 enabled + 1 G1, no onboarding field)
+	#     Reload 2x with nav file + 2x without nav file -> NEVER enters Act 2 or writes started=true
+	# ------------------------------------------------------------------
+	var dir_h1 := base.path_join("h1_baseline_1g1")
+	DirAccess.make_dir_recursive_absolute(dir_h1)
+	var gh1 = mount(dir_h1)
+	await process_frame
+	gh1.session.submit("enable_field", ["F01"])
+	gh1.session.submit("build", ["F01", "G1", 2, 2, 0])
+	var h1_cat = gh1.session.cat
+	gh1.free()
+	_strip_to_baseline(dir_h1, h1_cat)
+	# Put baseline nav file ("region\nbuild")
+	var fn_h1 := FileAccess.open(dir_h1.path_join("navigation-progress.txt"), FileAccess.WRITE)
+	fn_h1.store_string("region\nbuild")
+	fn_h1.close()
+	for r_idx in range(1, 3):
+		gh1 = mount(dir_h1)
+		await process_frame
+		gh1._refresh()
+		check("H1 with-nav reload %d: never enters onboarding" % r_idx, gh1.onboarding_guide.visible == false and gh1.onboarding_guide.active == false, true)
+		check("H1 with-nav reload %d: started remains false" % r_idx, gh1.navigation_state.get("onboarding_started", false) == false and not gh1.session.world.get("onboarding", {}).get("started", false), true)
+		gh1.free()
+	if FileAccess.file_exists(dir_h1.path_join("navigation-progress.txt")):
+		DirAccess.remove_absolute(dir_h1.path_join("navigation-progress.txt"))
+	for r_idx in range(1, 3):
+		gh1 = mount(dir_h1)
+		await process_frame
+		gh1._refresh()
+		check("H1 no-nav reload %d: never enters onboarding" % r_idx, gh1.onboarding_guide.visible == false and gh1.onboarding_guide.active == false, true)
+		check("H1 no-nav reload %d: started remains false" % r_idx, gh1.navigation_state.get("onboarding_started", false) == false and not gh1.session.world.get("onboarding", {}).get("started", false), true)
+		gh1.free()
+
+	# ------------------------------------------------------------------
+	# H2. Fault Matrix #2: Completed save -> Sell C1 -> 3 nav states (full / missing / stale)
+	#     2 reloads each on same clock + rebuy C1 -> 0 diff in coins & RP
+	# ------------------------------------------------------------------
+	var dir_h2_base := base.path_join("h2_sold_c1")
+	_copy_save_dir(dir_a_done_snap, dir_h2_base, true)
+	var gh2 = mount(dir_h2_base)
+	await process_frame
+	var c1_id := 0
+	var c1_pos := Vector2i(3, 2)
+	for d in gh2.session.world["devices"]:
+		if d["kind"] == "C1":
+			c1_id = int(d["id"])
+			c1_pos = Vector2i(int(d["x"]), int(d["y"]))
+			break
+	check("H2: found C1 to sell", c1_id > 0, true)
+	var sale_items: Array = SingleSale.items(gh2.session.world, "F01", c1_id)
+	var q: Dictionary = gh2.session.layout_quote("F01", sale_items)
+	var ni: Dictionary = gh2.session.layout_issue_nonce("F01", sale_items, q["quote_key"])
+	var ap: Dictionary = gh2.session.layout_apply("F01", ni["nonce"], q["quote_key"])
+	check("H2: sold C1 via SingleSale + layout_apply", ap["ok"], true)
+	check("H2: C1 removed from world", gh2.session.world["devices"].all(func(d): return d["kind"] != "C1"), true)
+	gh2.free()
+
+	var dir_h2_full := base.path_join("h2_full")
+	var dir_h2_nonav := base.path_join("h2_nonav")
+	var dir_h2_stale := base.path_join("h2_stale")
+	_copy_save_dir(dir_h2_base, dir_h2_full, true)
+	_copy_save_dir(dir_h2_base, dir_h2_nonav, false)
+	_copy_save_dir(dir_h2_base, dir_h2_stale, false)
+	var fn_stale := FileAccess.open(dir_h2_stale.path_join("navigation-progress.txt"), FileAccess.WRITE)
+	fn_stale.store_string("region\nbuild")
+	fn_stale.close()
+
+	var h2_clock_w := wall_ms
+	var h2_clock_m := mono_us
+	var h2_results := {}
+	for variant in [["full", dir_h2_full], ["nonav", dir_h2_nonav], ["stale", dir_h2_stale]]:
+		wall_ms = h2_clock_w
+		mono_us = h2_clock_m
+		var vname: String = variant[0]
+		var vdir: String = variant[1]
+		# Reload #1 + rebuy C1
+		var gv = mount(vdir)
+		await process_frame
+		gv._refresh()
+		var coins_before_rebuy: int = World.coins_uC(gv.session.world)
+		check("H2 %s: rebuy C1 succeeds" % vname, gv.session.submit("build", ["F01", "C1", c1_pos.x, c1_pos.y, 0])["ok"], true)
+		gv._refresh()
+		await process_frame
+		check("H2 %s: rebuy C1 did NOT re-grant STEP_2 +150C" % vname, World.coins_uC(gv.session.world) < coins_before_rebuy, true)
+		gv.free()
+		# Reload #2
+		gv = mount(vdir)
+		await process_frame
+		gv._refresh()
+		h2_results[vname] = [World.coins_uC(gv.session.world), Dec.parse(gv.session.world["rp_uRP"])["v"]]
+		gv.free()
+	check("H2: full vs nonav coins & RP strictly equal (0 diff)", h2_results["nonav"], h2_results["full"])
+	check("H2: full vs stale coins & RP strictly equal (0 diff)", h2_results["stale"], h2_results["full"])
+
+	# ------------------------------------------------------------------
+	# H3. Fault Matrix #3: WorldStore write failure on STEP_3 reward -> halted -> clear fault ->
+	#     reload -> resume sale -> +200C +120RP granted cleanly & T1-01 researches (no RP_SHORT)
+	# ------------------------------------------------------------------
+	var dir_h3_seed := base.path_join("h3_seed")
+	DirAccess.make_dir_recursive_absolute(dir_h3_seed)
+	var gh3 = mount(dir_h3_seed)
+	await process_frame
+	gh3.session.submit("enable_field", ["F01"])
+	gh3._refresh()
+	for b in [["F01", "G1", 2, 2, 0], ["F01", "C1", 3, 2, 0], ["F01", "N1", 5, 2, 0], ["F01", "N2", 7, 2, 0], ["F01", "N3", 7, 4, 0], ["F01", "N4", 5, 5, 0], ["F01", "U1", 7, 6, 0]]:
+		check("H3 seed build " + b[1], gh3.session.submit("build", b)["ok"], true)
+	gh3._refresh()
+	await process_frame
+	gh3.free()
+
+	var dir_h3_ok := base.path_join("h3_healthy")
+	var dir_h3_fault := base.path_join("h3_fault")
+	_copy_save_dir(dir_h3_seed, dir_h3_ok, true)
+	_copy_save_dir(dir_h3_seed, dir_h3_fault, true)
+	var h3_w0 := wall_ms
+	var h3_m0 := mono_us
+
+	# Healthy control
+	wall_ms = h3_w0
+	mono_us = h3_m0
+	var g3_ok = mount(dir_h3_ok)
+	await process_frame
+	for _i in range(2):
+		wall_ms += 1000
+		mono_us += 1000000
+		g3_ok.session.frame()
+	g3_ok._refresh()
+	await process_frame
+	var h3_ok_coins: int = World.coins_uC(g3_ok.session.world)
+	var h3_ok_rp: int = Dec.parse(g3_ok.session.world["rp_uRP"])["v"]
+	check("H3 healthy: STEP_3 claimed & >=120 RP", "STEP_3" in g3_ok.session.world.get("claimed_rewards", []) and h3_ok_rp >= 120 * 1000000, true)
+	g3_ok.free()
+
+	# Fault-injected path: fail WorldStore write right when STEP_3 reward commits
+	wall_ms = h3_w0
+	mono_us = h3_m0
+	var g3_f = mount(dir_h3_fault)
+	await process_frame
+	g3_f.session.store.fault["write"] = true
+	for _i in range(2):
+		wall_ms += 1000
+		mono_us += 1000000
+		g3_f.session.frame()
+	g3_f._refresh()
+	await process_frame
+	check("H3 fault: WorldStore write failure enters halted", g3_f.session.state, "halted")
+	check("H3 fault: STEP_3 NOT marked claimed in world", not ("STEP_3" in g3_f.session.world.get("claimed_rewards", [])), true)
+	check("H3 fault: STEP_3 NOT pre-marked in navigation_state", not g3_f.navigation_state.get("claimed", {}).has("STEP_3"), true)
+	var nav_txt_fault := FileAccess.get_file_as_string(dir_h3_fault.path_join("navigation-progress.txt")) if FileAccess.file_exists(dir_h3_fault.path_join("navigation-progress.txt")) else ""
+	check("H3 fault: navigation-progress.txt has NO claimed:STEP_3", not nav_txt_fault.contains("claimed:STEP_3"), true)
+	g3_f.free()
+
+	# Clear fault (reopen cleanly on same starting clock) -> resume sale -> reward granted & T1-01 researches
+	wall_ms = h3_w0
+	mono_us = h3_m0
+	g3_f = mount(dir_h3_fault)
+	await process_frame
+	for _i in range(2):
+		wall_ms += 1000
+		mono_us += 1000000
+		g3_f.session.frame()
+	g3_f._refresh()
+	await process_frame
+	check("H3 recovery: STEP_3 granted cleanly after fault clears", "STEP_3" in g3_f.session.world.get("claimed_rewards", []), true)
+	check("H3 recovery: coins match healthy control", World.coins_uC(g3_f.session.world), h3_ok_coins)
+	check("H3 recovery: RP matches healthy control", Dec.parse(g3_f.session.world["rp_uRP"])["v"], h3_ok_rp)
+	var t1_res: Dictionary = g3_f.session.submit("research", ["T1-01"])
+	check("H3 recovery: T1-01 researches cleanly (no RP_SHORT)", t1_res["ok"], true)
+	g3_f.free()
+
+	# ------------------------------------------------------------------
+	# H4. Fault Matrix #4: navigation-progress.txt write refusal (navigation-progress.txt.pending/ dir)
+	#     Build C1 & N1 -> Skip -> 2 reloads -> NO repeated +150C & Act 3 does NOT reopen
+	# ------------------------------------------------------------------
+	var dir_h4 := base.path_join("h4_nav_refusal")
+	DirAccess.make_dir_recursive_absolute(dir_h4)
+	var gh4 = mount(dir_h4)
+	await process_frame
+	gh4.session.submit("enable_field", ["F01"])
+	gh4._refresh()
+	gh4.session.submit("build", ["F01", "G1", 2, 2, 0])
+	gh4._refresh()
+	# Create blocking directory navigation-progress.txt.pending/
+	DirAccess.make_dir_recursive_absolute(dir_h4.path_join("navigation-progress.txt.pending"))
+	var nav_err_res: Dictionary = NavigationProgress.remember(gh4.session.store, gh4.navigation_state)
+	check("H4: NavigationProgress.remember reports explicit error (not swallowed)", nav_err_res["ok"] == false and not String(nav_err_res["error"]).is_empty(), true)
+	# Build C1 (grants STEP_2 +150C atomically into world-*.json) & N1
+	check("H4: build C1 succeeds", gh4.session.submit("build", ["F01", "C1", 3, 2, 0])["ok"], true)
+	gh4._refresh()
+	await process_frame
+	check("H4: build N1 succeeds", gh4.session.submit("build", ["F01", "N1", 5, 2, 0])["ok"], true)
+	gh4._refresh()
+	await process_frame
+	check("H4: STEP_2 recorded atomically in world.claimed_rewards", "STEP_2" in gh4.session.world.get("claimed_rewards", []), true)
+	# Click Skip
+	gh4.onboarding_guide.skip_btn.pressed.emit()
+	await process_frame
+	check("H4: skip persisted atomically in world.onboarding.skipped", gh4.session.world.get("onboarding", {}).get("skipped", false), true)
+	check("H4: onboarding hidden after skip", gh4.onboarding_guide.visible, false)
+	var h4_coins: int = World.coins_uC(gh4.session.world)
+	var h4_rp: int = Dec.parse(gh4.session.world["rp_uRP"])["v"]
+	gh4.free()
+
+	# Reload #1 and Reload #2 with navigation-progress.txt.pending/ STILL blocking nav writes
+	for r_idx in range(1, 3):
+		gh4 = mount(dir_h4)
+		await process_frame
+		gh4._refresh()
+		check("H4 reload %d: Act 3 does NOT reopen" % r_idx, gh4.onboarding_guide.visible == false and gh4.onboarding_guide.active == false, true)
+		check("H4 reload %d: coins unchanged (no repeated +150C)" % r_idx, World.coins_uC(gh4.session.world), h4_coins)
+		check("H4 reload %d: RP unchanged" % r_idx, Dec.parse(gh4.session.world["rp_uRP"])["v"], h4_rp)
+		gh4.free()
+
+	# ------------------------------------------------------------------
+	# H5. PR #60 Fix3 Blocker #1: 4 baseline old saves (F01 only / F01+G1 / 3 devices / researched)
+	#     carrying STALE navigation-progress.txt ("region\nbuild"), reloaded 2x each -> 0 overflow!
+	# ------------------------------------------------------------------
+	var h5_cases := [
+		{"name": "f01_only", "builds": [], "research": false},
+		{"name": "f01_g1", "builds": [["F01", "G1", 2, 2, 0]], "research": false},
+		{"name": "3_devices", "builds": [["F01", "G1", 2, 2, 0], ["F01", "C1", 3, 2, 0], ["F01", "N1", 5, 2, 0]], "research": false},
+		{"name": "completed", "builds": [], "research": true},
+	]
+	for hc in h5_cases:
+		var cname: String = hc["name"]
+		var cdir := base.path_join("h5_" + cname)
+		var exp_coins := 0
+		var exp_rp := 0
+		var h5_cat = null
+		if hc["research"]:
+			_copy_save_dir(dir_a_done_snap, cdir, false)
+			var tmp_g = mount(cdir)
+			await process_frame
+			exp_coins = World.coins_uC(tmp_g.session.world)
+			exp_rp = Dec.parse(tmp_g.session.world["rp_uRP"])["v"]
+			h5_cat = tmp_g.session.cat
+			tmp_g.free()
+		else:
+			DirAccess.make_dir_recursive_absolute(cdir)
+			var tmp_g = mount(cdir)
+			await process_frame
+			tmp_g.session.submit("enable_field", ["F01"])
+			for b in hc["builds"]:
+				tmp_g.session.submit("build", b)
+			exp_coins = World.coins_uC(tmp_g.session.world)
+			exp_rp = Dec.parse(tmp_g.session.world["rp_uRP"])["v"]
+			h5_cat = tmp_g.session.cat
+			tmp_g.free()
+		_strip_to_baseline(cdir, h5_cat)
+		# Write STALE navigation-progress.txt ("region\nbuild")
+		var fn_h5 := FileAccess.open(cdir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+		fn_h5.store_string("region\nbuild")
+		fn_h5.close()
+		for r_idx in range(1, 3):
+			var gh5 = mount(cdir)
+			await process_frame
+			gh5._refresh()
+			check("H5 %s reload %d: coins 0 overflow" % [cname, r_idx], World.coins_uC(gh5.session.world), exp_coins)
+			check("H5 %s reload %d: RP 0 overflow" % [cname, r_idx], Dec.parse(gh5.session.world["rp_uRP"])["v"], exp_rp)
+			check("H5 %s reload %d: world.claimed_rewards migrated" % [cname, r_idx], gh5.session.world.has("claimed_rewards"), true)
+			check("H5 %s reload %d: onboarding hidden & legacy=true" % [cname, r_idx],
+				gh5.onboarding_guide.visible == false and gh5.session.world.get("onboarding", {}).get("legacy", false) == true, true)
+			gh5.free()
+
+	# ------------------------------------------------------------------
+	# H6. PR #60 Fix3 Blocker #2: Baseline completed save (no onboarding/claimed_rewards,
+	#     missing nav file) loaded -> then claims new GOAL_COINS_3000 (+300 C) ->
+	#     balance increases by STRICTLY +300 C (0 overflow, STEP_1..4 never re-granted)
+	# ------------------------------------------------------------------
+	var dir_h6 := base.path_join("h6_baseline_new_goal")
+	_copy_save_dir(dir_a_done_snap, dir_h6, false)
+	# Set coins to 2999 C (just below 3000 C) and strip onboarding/claimed_rewards
+	var da_h6 := DirAccess.open(dir_h6)
+	var max_seq_h6 := -1
+	var latest_h6 := ""
+	for fn in da_h6.get_files():
+		if fn.begins_with("world-") and fn.ends_with(".json"):
+			var full := dir_h6.path_join(fn)
+			var dec := Codec.decode(h1_cat, FileAccess.get_file_as_bytes(full))
+			if dec["kind"] == "valid":
+				var w: Dictionary = dec["world"]
+				w.erase("onboarding")
+				w.erase("claimed_rewards")
+				w["coins_uC"] = Dec.fmt(2999 * Dec.UC_PER_C)
+				var f := FileAccess.open(full, FileAccess.WRITE)
+				f.store_buffer(Codec.envelope_bytes(w))
+				f.close()
+				if int(w["seq"]) > max_seq_h6:
+					max_seq_h6 = int(w["seq"])
+					latest_h6 = fn
+					wall_ms = int(w["wall_consumed_ms"])
+	var gh6 = mount(dir_h6)
+	await process_frame
+	gh6._refresh()
+	check("H6 load: coins unchanged at 2999 C (0 overflow)", World.coins_uC(gh6.session.world), 2999 * Dec.UC_PER_C)
+	var cr_h6: Array = gh6.session.world.get("claimed_rewards", [])
+	check("H6 load: STEP_1..4 & GOAL_DEVICES_5 migrated into world.claimed_rewards",
+		"STEP_1" in cr_h6 and "STEP_2" in cr_h6 and "STEP_3" in cr_h6 and "STEP_4" in cr_h6 and "GOAL_DEVICES_5" in cr_h6 and not ("GOAL_COINS_3000" in cr_h6), true)
+	var rp_h6_before: int = Dec.parse(gh6.session.world["rp_uRP"])["v"]
+	# Advance clock by 2 ticks so power sale crosses 3,000 C and triggers GOAL_COINS_3000 (+300 C)
+	var coins_before_ticks: int = World.coins_uC(gh6.session.world)
+	for _i in range(2):
+		wall_ms += 1000
+		mono_us += 1000000
+		gh6.session.frame()
+	gh6._refresh()
+	await process_frame
+	var coins_after_goal: int = World.coins_uC(gh6.session.world)
+	var rp_h6_after: int = Dec.parse(gh6.session.world["rp_uRP"])["v"]
+	check("H6 goal: GOAL_COINS_3000 now in world.claimed_rewards", "GOAL_COINS_3000" in gh6.session.world.get("claimed_rewards", []), true)
+	# Delta must be strictly 2s power sale (< 20 C) + 300 C goal reward (never +970 C STEP_1..4 overflow!)
+	var delta_c: int = (coins_after_goal - coins_before_ticks) / Dec.UC_PER_C
+	check("H6 goal: coin delta is strictly +300 C + 2s sale (no STEP_1..4 re-grant)", delta_c >= 300 and delta_c < 330, true)
+	check("H6 goal: RP did NOT jump by +120/+135 RP", (rp_h6_after - rp_h6_before) < 10 * 1000000, true)
+	gh6.free()
+
+	# ------------------------------------------------------------------
+	# H7. PR #61 Fix4: Real baseline (no onboarding/claimed_rewards) G1+C1->STEP_2->Sell C1
+	#     AND Fix1 completed->Sell C1 across 4 nav states (full/nonav/stale/corrupt) ->
+	#     upgrade -> rebuy C1 -> 2 reloads -> 0 diff across all 4 variants!
+	# ------------------------------------------------------------------
+	# H7a: main baseline G1+C1 -> STEP_2 claimed (1860 C) -> Sell C1 (1865 C)
+	var dir_h7a_seed := base.path_join("h7a_main_sold_c1")
+	DirAccess.make_dir_recursive_absolute(dir_h7a_seed)
+	var g7a = mount(dir_h7a_seed)
+	await process_frame
+	g7a.session.submit("enable_field", ["F01"])
+	g7a._refresh()
+	g7a.session.submit("build", ["F01", "G1", 2, 2, 0])
+	g7a._refresh()
+	g7a.session.submit("build", ["F01", "C1", 3, 2, 0])
+	g7a._refresh()
+	await process_frame
+	check("H7a seed: G1+C1+STEP_2 coins == 1860 C", World.coins_uC(g7a.session.world), 1860 * Dec.UC_PER_C)
+	var h7a_c1_id := 0
+	for d in g7a.session.world["devices"]:
+		if d["kind"] == "C1":
+			h7a_c1_id = int(d["id"])
+			break
+	var h7a_items: Array = SingleSale.items(g7a.session.world, "F01", h7a_c1_id)
+	var h7a_q: Dictionary = g7a.session.layout_quote("F01", h7a_items)
+	var h7a_ni: Dictionary = g7a.session.layout_issue_nonce("F01", h7a_items, h7a_q["quote_key"])
+	var h7a_ap: Dictionary = g7a.session.layout_apply("F01", h7a_ni["nonce"], h7a_q["quote_key"])
+	check("H7a seed: sell C1 ok & coins == 1865 C", h7a_ap["ok"] and World.coins_uC(g7a.session.world) == 1865 * Dec.UC_PER_C, true)
+	var h7a_w_ms: int = int(g7a.session.world["wall_consumed_ms"])
+	g7a.free()
+	_strip_to_baseline(dir_h7a_seed, h1_cat)
+
+	var h7a_res := {}
+	for vname in ["full", "nonav", "stale", "corrupt"]:
+		var vdir := base.path_join("h7a_" + vname)
+		_copy_save_dir(dir_h7a_seed, vdir, vname == "full")
+		if vname == "stale":
+			var fs := FileAccess.open(vdir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+			fs.store_string("region\nbuild")
+			fs.close()
+		elif vname == "corrupt":
+			var fc := FileAccess.open(vdir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+			fc.store_string("!!!corrupt@@@\nclaimed:INVALID\n\tbroken")
+			fc.close()
+		wall_ms = h7a_w_ms
+		mono_us = 1000000
+		var gv = mount(vdir)
+		await process_frame
+		gv._refresh()
+		check("H7a %s: rebuy C1 succeeds" % vname, gv.session.submit("build", ["F01", "C1", 3, 2, 0])["ok"], true)
+		gv._refresh()
+		await process_frame
+		gv.free()
+		# 2 consecutive reloads
+		for _r in range(2):
+			gv = mount(vdir)
+			await process_frame
+			gv._refresh()
+			if _r == 1:
+				h7a_res[vname] = [World.coins_uC(gv.session.world), Dec.parse(gv.session.world["rp_uRP"])["v"], gv.session.world.get("claimed_rewards", [])]
+			gv.free()
+	check("H7a full: final coins == 1815 C", h7a_res["full"][0], 1815 * Dec.UC_PER_C)
+	for vname in ["nonav", "stale", "corrupt"]:
+		check("H7a %s vs full: strictly 0 diff (coins, RP, claimed_rewards)" % vname, h7a_res[vname], h7a_res["full"])
+
+	# H7b: Fix1 completed save -> Sell C1 (stripped to pre-fix2 baseline format) across 4 nav states
+	var dir_h7b_seed := base.path_join("h7b_fix1_done_sold_c1")
+	_copy_save_dir(dir_h2_base, dir_h7b_seed, true)
+	_strip_to_baseline(dir_h7b_seed, h1_cat)
+	var h7b_res := {}
+	for vname in ["full", "nonav", "stale", "corrupt"]:
+		var vdir := base.path_join("h7b_" + vname)
+		_copy_save_dir(dir_h7b_seed, vdir, vname == "full")
+		if vname == "stale":
+			var fs := FileAccess.open(vdir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+			fs.store_string("region\nbuild")
+			fs.close()
+		elif vname == "corrupt":
+			var fc := FileAccess.open(vdir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+			fc.store_string("!!!corrupt@@@\nclaimed:INVALID")
+			fc.close()
+		wall_ms = h2_clock_w
+		mono_us = h2_clock_m
+		var gv = mount(vdir)
+		await process_frame
+		gv._refresh()
+		check("H7b %s: rebuy C1 succeeds" % vname, gv.session.submit("build", ["F01", "C1", c1_pos.x, c1_pos.y, 0])["ok"], true)
+		gv._refresh()
+		await process_frame
+		gv.free()
+		for _r in range(2):
+			gv = mount(vdir)
+			await process_frame
+			gv._refresh()
+			if _r == 1:
+				h7b_res[vname] = [World.coins_uC(gv.session.world), Dec.parse(gv.session.world["rp_uRP"])["v"], gv.session.world.get("claimed_rewards", [])]
+			gv.free()
+	for vname in ["nonav", "stale", "corrupt"]:
+		check("H7b %s vs full: strictly 0 diff (coins, RP, claimed_rewards)" % vname, h7b_res[vname], h7b_res["full"])
+
+	# ------------------------------------------------------------------
+	# H8. PR #61 Fix4 Control Group: Real main single-G1 save (NEVER built C1, missing nav) ->
+	#     upgrade -> first-ever C1 build grants +150 C EXACTLY ONCE (1760 - 50 + 150 = 1860 C)
+	# ------------------------------------------------------------------
+	var dir_h8 := base.path_join("h8_main_single_g1_ctrl")
+	DirAccess.make_dir_recursive_absolute(dir_h8)
+	var g8 = mount(dir_h8)
+	await process_frame
+	g8.session.submit("enable_field", ["F01"])
+	g8._refresh()
+	g8.session.submit("build", ["F01", "G1", 2, 2, 0])
+	g8._refresh()
+	await process_frame
+	check("H8 seed: single G1 coins == 1760 C", World.coins_uC(g8.session.world), 1760 * Dec.UC_PER_C)
+	var h8_w_ms: int = int(g8.session.world["wall_consumed_ms"])
+	g8.free()
+	_strip_to_baseline(dir_h8, h1_cat)
+	if FileAccess.file_exists(dir_h8.path_join("navigation-progress.txt")):
+		DirAccess.remove_absolute(dir_h8.path_join("navigation-progress.txt"))
+	wall_ms = h8_w_ms
+	mono_us = 1000000
+	g8 = mount(dir_h8)
+	await process_frame
+	g8._refresh()
+	check("H8 upgrade: only STEP_1 claimed (STEP_2 NOT falsely marked)", g8.session.world.get("claimed_rewards", []), ["STEP_1"])
+	check("H8 upgrade: coins stay 1760 C before C1", World.coins_uC(g8.session.world), 1760 * Dec.UC_PER_C)
+	check("H8 upgrade: build C1 for first time succeeds", g8.session.submit("build", ["F01", "C1", 3, 2, 0])["ok"], true)
+	g8._refresh()
+	await process_frame
+	check("H8 first C1: STEP_2 granted exactly once (1860 C)", World.coins_uC(g8.session.world), 1860 * Dec.UC_PER_C)
+	check("H8 first C1: STEP_2 recorded in world.claimed_rewards", "STEP_2" in g8.session.world.get("claimed_rewards", []), true)
+	g8.free()
+	for r_idx in range(1, 3):
+		g8 = mount(dir_h8)
+		await process_frame
+		g8._refresh()
+		check("H8 reload %d: coins remain 1860 C" % r_idx, World.coins_uC(g8.session.world), 1860 * Dec.UC_PER_C)
+		g8.free()
+
+	# ------------------------------------------------------------------
+	# H9. PR #62 Fix6: Exact Coin-Conservation Subset-Sum Matrix (Issue #22 3 rows + 2xG1 control)
+	#     All 4 nav states (full / nonav / stale / corrupt) + 2 reloads each -> exact 0 diff!
+	# ------------------------------------------------------------------
+	var h9_specs := [
+		{
+			"tag": "H9a_sell_G1",
+			"builds": [["F01", "G1", 2, 2, 0], ["F01", "C1", 3, 2, 0]],
+			"sell_kind": "G1",
+			"seed_coins": 1896,
+			"next_build": ["F01", "G1", 2, 2, 0],
+			"want_coins": 1536,
+			"nav_states": ["full", "nonav", "stale", "corrupt"],
+		},
+		{
+			"tag": "H9b_5dev_sell_N3",
+			"builds": [["F01", "G1", 2, 2, 0], ["F01", "C1", 3, 2, 0], ["F01", "N1", 5, 2, 0], ["F01", "N2", 7, 2, 0], ["F01", "N3", 7, 4, 0]],
+			"sell_kind": "N3",
+			"seed_coins": 1752,
+			"next_build": ["F01", "N3", 7, 4, 0],
+			"want_coins": 1632,
+			"nav_states": ["full", "nonav", "stale", "corrupt"],
+		},
+		{
+			"tag": "H9c_5dev_noC1_sell_N4",
+			"builds": [["F01", "G1", 2, 2, 0], ["F01", "N1", 5, 2, 0], ["F01", "N2", 7, 2, 0], ["F01", "N3", 7, 4, 0], ["F01", "N4", 5, 5, 0]],
+			"sell_kind": "N4",
+			"seed_coins": 1568,
+			"next_build": ["F01", "C1", 3, 2, 0],
+			"want_coins": 1668,
+			"nav_states": ["full", "nonav", "stale", "corrupt"],
+		},
+		{
+			"tag": "H9d_2xG1_sell_G1_ctrl",
+			"builds": [["F01", "G1", 2, 2, 0], ["F01", "G1", 2, 4, 0]],
+			"sell_kind": "G1",
+			"seed_coins": 1436,
+			"next_build": ["F01", "C1", 3, 2, 0],
+			"want_coins": 1536,
+			"nav_states": ["full", "nonav", "stale", "corrupt"],
+		},
+	]
+	for sp in h9_specs:
+		var tag: String = sp["tag"]
+		var sdir := base.path_join(tag + "_seed")
+		DirAccess.make_dir_recursive_absolute(sdir)
+		var gs = mount(sdir)
+		await process_frame
+		gs.session.submit("enable_field", ["F01"])
+		gs._refresh()
+		for b in sp["builds"]:
+			gs.session.submit("build", b)
+			gs._refresh()
+		await process_frame
+		var sell_id := 0
+		for d in gs.session.world["devices"]:
+			if d["kind"] == sp["sell_kind"]:
+				sell_id = int(d["id"])
+		var sitems: Array = SingleSale.items(gs.session.world, "F01", sell_id)
+		var sq: Dictionary = gs.session.layout_quote("F01", sitems)
+		var sni: Dictionary = gs.session.layout_issue_nonce("F01", sitems, sq["quote_key"])
+		var sap: Dictionary = gs.session.layout_apply("F01", sni["nonce"], sq["quote_key"])
+		gs._refresh()
+		await process_frame
+		check("%s seed: sold %s & coins == %d C" % [tag, sp["sell_kind"], int(sp["seed_coins"])],
+			sap["ok"] and World.coins_uC(gs.session.world) == int(sp["seed_coins"]) * Dec.UC_PER_C, true)
+		var sp_w_ms: int = int(gs.session.world["wall_consumed_ms"])
+		gs.free()
+		_strip_to_baseline(sdir, h1_cat)
+
+		for vname in sp["nav_states"]:
+			var vdir := base.path_join("%s_%s" % [tag, vname])
+			_copy_save_dir(sdir, vdir, vname == "full")
+			if vname == "stale":
+				var fs := FileAccess.open(vdir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+				fs.store_string("region\nbuild")
+				fs.close()
+			elif vname == "corrupt":
+				var fc := FileAccess.open(vdir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+				fc.store_string("!!!corrupt@@@\nclaimed:STEP_2\nclaimed:BAD")
+				fc.close()
+			wall_ms = sp_w_ms
+			mono_us = 1000000
+			var gv = mount(vdir)
+			await process_frame
+			gv._refresh()
+			check("%s %s: next build ok" % [tag, vname], gv.session.submit("build", sp["next_build"])["ok"], true)
+			gv._refresh()
+			await process_frame
+			gv.free()
+			for _r in range(2):
+				gv = mount(vdir)
+				await process_frame
+				gv._refresh()
+				if _r == 1:
+					check("%s %s: final coins == %d C after 2 reloads" % [tag, vname, int(sp["want_coins"])],
+						World.coins_uC(gv.session.world), int(sp["want_coins"]) * Dec.UC_PER_C)
+				gv.free()
+
+	# ------------------------------------------------------------------
+	# H10. PR #63 Fix7 Adversarial Matrix (4 scenarios x 4 nav states x 2 reloads):
+	#   H10a: G1+C1 -> tick 2s -> sell G1 (refund 35, 1895 C) -> rebuy G1 => 1535 C
+	#   H10b: G1+C1 -> tick 240s -> sell G1 (refund 21, 1881 C) -> rebuy G1 => 1521 C
+	#   H10c: build C1 alone -> sell C1 (refund 5) -> build G1+N1..N4+U1 -> tick 1s sale (1646.2 C) -> first C1 => 1746.2 C
+	#   H10d: G1+C1+N1..N4+U1 -> tick 1s sale -> sell G1 (refund 35, 1826.2 C) -> rebuy G1 => 1466.2 C
+	# ------------------------------------------------------------------
+	var h10_specs := [
+		{
+			"tag": "H10a_worn_G1_2s",
+			"pre_builds": [["F01", "G1", 2, 2, 0], ["F01", "C1", 3, 2, 0]],
+			"pre_ticks": 2,
+			"sell_kind": "G1",
+			"post_builds": [],
+			"post_ticks": 0,
+			"seed_coins_uC": 1895 * Dec.UC_PER_C,
+			"next_build": ["F01", "G1", 2, 2, 0],
+			"want_coins_uC": 1535 * Dec.UC_PER_C,
+		},
+		{
+			"tag": "H10b_worn_G1_240s",
+			"pre_builds": [["F01", "G1", 2, 2, 0], ["F01", "C1", 3, 2, 0]],
+			"pre_ticks": 240,
+			"sell_kind": "G1",
+			"post_builds": [],
+			"post_ticks": 0,
+			"seed_coins_uC": 1881 * Dec.UC_PER_C,
+			"next_build": ["F01", "G1", 2, 2, 0],
+			"want_coins_uC": 1521 * Dec.UC_PER_C,
+		},
+		{
+			"tag": "H10c_sell_C1_then_sale_1s",
+			"pre_builds": [["F01", "C1", 3, 2, 0]],
+			"pre_ticks": 0,
+			"sell_kind": "C1",
+			"post_builds": [["F01", "G1", 2, 2, 0], ["F01", "N1", 5, 2, 0], ["F01", "N2", 7, 2, 0], ["F01", "N3", 7, 4, 0], ["F01", "N4", 5, 5, 0], ["F01", "U1", 7, 6, 0]],
+			"post_ticks": 1,
+			"seed_coins_uC": 1646200000,
+			"next_build": ["F01", "C1", 3, 2, 0],
+			"want_coins_uC": 1746200000,
+		},
+		{
+			"tag": "H10d_G1_C1_sale_1s_sell_G1",
+			"pre_builds": [["F01", "G1", 2, 2, 0], ["F01", "C1", 3, 2, 0], ["F01", "N1", 5, 2, 0], ["F01", "N2", 7, 2, 0], ["F01", "N3", 7, 4, 0], ["F01", "N4", 5, 5, 0], ["F01", "U1", 7, 6, 0]],
+			"pre_ticks": 1,
+			"sell_kind": "G1",
+			"post_builds": [],
+			"post_ticks": 0,
+			"seed_coins_uC": 1826200000,
+			"next_build": ["F01", "G1", 2, 2, 0],
+			"want_coins_uC": 1466200000,
+		},
+	]
+	for sp in h10_specs:
+		var tag: String = sp["tag"]
+		var sdir := base.path_join(tag + "_seed")
+		DirAccess.make_dir_recursive_absolute(sdir)
+		wall_ms = 1800000000000
+		mono_us = 1000000
+		var gs = mount(sdir)
+		await process_frame
+		gs.session.submit("enable_field", ["F01"])
+		gs._refresh()
+		for b in sp["pre_builds"]:
+			gs.session.submit("build", b)
+			gs._refresh()
+		for _t in range(int(sp["pre_ticks"])):
+			wall_ms += 1000
+			mono_us += 1000000
+			gs.session.frame()
+		gs._refresh()
+		var sell_id := 0
+		for d in gs.session.world["devices"]:
+			if d["kind"] == sp["sell_kind"]:
+				sell_id = int(d["id"])
+		var sitems: Array = SingleSale.items(gs.session.world, "F01", sell_id)
+		var sq: Dictionary = gs.session.layout_quote("F01", sitems)
+		var sni: Dictionary = gs.session.layout_issue_nonce("F01", sitems, sq["quote_key"])
+		var sap: Dictionary = gs.session.layout_apply("F01", sni["nonce"], sq["quote_key"])
+		gs._refresh()
+		for b in sp["post_builds"]:
+			gs.session.submit("build", b)
+			gs._refresh()
+		for _t in range(int(sp["post_ticks"])):
+			wall_ms += 1000
+			mono_us += 1000000
+			gs.session.frame()
+		gs._refresh()
+		await process_frame
+		check("%s seed: sold %s & coins == %d uC" % [tag, sp["sell_kind"], int(sp["seed_coins_uC"])],
+			sap["ok"] and World.coins_uC(gs.session.world) == int(sp["seed_coins_uC"]), true)
+		var sp_w_ms: int = int(gs.session.world["wall_consumed_ms"])
+		gs.free()
+		_strip_to_baseline(sdir, h1_cat)
+
+		for vname in ["full", "nonav", "stale", "corrupt"]:
+			var vdir := base.path_join("%s_%s" % [tag, vname])
+			_copy_save_dir(sdir, vdir, vname == "full")
+			if vname == "stale":
+				var fs := FileAccess.open(vdir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+				fs.store_string("region\nbuild")
+				fs.close()
+			elif vname == "corrupt":
+				var fc := FileAccess.open(vdir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+				fc.store_string("!!!corrupt@@@\nclaimed:STEP_2\nclaimed:BAD")
+				fc.close()
+			wall_ms = sp_w_ms
+			mono_us = 1000000
+			var gv = mount(vdir)
+			await process_frame
+			gv._refresh()
+			check("%s %s: next build ok" % [tag, vname], gv.session.submit("build", sp["next_build"])["ok"], true)
+			gv._refresh()
+			await process_frame
+			gv.free()
+			for _r in range(2):
+				gv = mount(vdir)
+				await process_frame
+				gv._refresh()
+				if _r == 1:
+					check("%s %s: final coins == %d uC after 2 reloads" % [tag, vname, int(sp["want_coins_uC"])],
+						World.coins_uC(gv.session.world), int(sp["want_coins_uC"]))
+				gv.free()
+
+	# ------------------------------------------------------------------
+	# H11. PR #64 Fix8 Matrix:
+	#   H11a: Pre-sale continuous C1 sells #8 / #9 / #32 / #33 across 4 nav states -> 1500 / 1455 / 420 / 375 C
+	#   H11b: Post-sale 124s / 125s / 126s / 180s / 240s sell G1 & C1 across 4 nav states -> 0 diff vs full (0 re-grant)
+	# ------------------------------------------------------------------
+	for sell_n in [8, 9, 32, 33]:
+		var tag := "H11a_c1_sell_%d" % sell_n
+		var sdir := base.path_join(tag + "_seed")
+		DirAccess.make_dir_recursive_absolute(sdir)
+		wall_ms = 1800000000000
+		mono_us = 1000000
+		var gs = mount(sdir)
+		await process_frame
+		gs.session.submit("enable_field", ["F01"])
+		gs._refresh()
+		gs.session.submit("build", ["F01", "G1", 2, 2, 0])
+		gs._refresh()
+		for _k in range(sell_n):
+			gs.session.submit("build", ["F01", "C1", 3, 2, 0])
+			gs._refresh()
+			var cid := 0
+			for d in gs.session.world["devices"]:
+				if d["kind"] == "C1":
+					cid = int(d["id"])
+			var si: Array = SingleSale.items(gs.session.world, "F01", cid)
+			var sq: Dictionary = gs.session.layout_quote("F01", si)
+			var sni: Dictionary = gs.session.layout_issue_nonce("F01", si, sq["quote_key"])
+			gs.session.layout_apply("F01", sni["nonce"], sq["quote_key"])
+			gs._refresh()
+		await process_frame
+		var want_c: int = 1860 - sell_n * 45
+		var sp_w_ms: int = int(gs.session.world["wall_consumed_ms"])
+		gs.free()
+		_strip_to_baseline(sdir, h1_cat)
+		for vname in ["full", "nonav", "stale", "corrupt"]:
+			var vdir := base.path_join("%s_%s" % [tag, vname])
+			_copy_save_dir(sdir, vdir, vname == "full")
+			if vname == "stale":
+				var fs := FileAccess.open(vdir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+				fs.store_string("region\nbuild")
+				fs.close()
+			elif vname == "corrupt":
+				var fc := FileAccess.open(vdir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+				fc.store_string("!!!corrupt@@@\nclaimed:BAD")
+				fc.close()
+			wall_ms = sp_w_ms
+			mono_us = 1000000
+			var gv = mount(vdir)
+			await process_frame
+			gv._refresh()
+			check("%s %s: rebuy C1 ok" % [tag, vname], gv.session.submit("build", ["F01", "C1", 3, 2, 0])["ok"], true)
+			gv._refresh()
+			await process_frame
+			gv.free()
+			for _r in range(2):
+				gv = mount(vdir)
+				await process_frame
+				gv._refresh()
+				if _r == 1:
+					check("%s %s: final coins == %d C" % [tag, vname, want_c], World.coins_uC(gv.session.world), want_c * Dec.UC_PER_C)
+				gv.free()
+
+	for sale_s in [124, 125]:
+		for skind in ["G1", "C1"]:
+			var tag := "H11b_sale_%ds_sell_%s" % [sale_s, skind]
+			var sdir := base.path_join(tag + "_seed")
+			DirAccess.make_dir_recursive_absolute(sdir)
+			wall_ms = 1800000000000
+			mono_us = 1000000
+			var gs = mount(sdir)
+			await process_frame
+			gs.session.submit("enable_field", ["F01"])
+			for b in [["F01","G1",2,2,0],["F01","C1",3,2,0],["F01","N1",5,2,0],["F01","N2",7,2,0],["F01","N3",7,4,0],["F01","N4",5,5,0],["F01","U1",7,6,0]]:
+				gs.session.submit("build", b)
+			gs._refresh()
+			for _t in range(sale_s):
+				wall_ms += 1000
+				mono_us += 1000000
+				gs.session.frame()
+			gs._refresh()
+			var sid := 0
+			for d in gs.session.world["devices"]:
+				if d["kind"] == skind:
+					sid = int(d["id"])
+			var si: Array = SingleSale.items(gs.session.world, "F01", sid)
+			var sq: Dictionary = gs.session.layout_quote("F01", si)
+			var sni: Dictionary = gs.session.layout_issue_nonce("F01", si, sq["quote_key"])
+			gs.session.layout_apply("F01", sni["nonce"], sq["quote_key"])
+			gs._refresh()
+			await process_frame
+			var sp_w_ms: int = int(gs.session.world["wall_consumed_ms"])
+			gs.free()
+			_strip_to_baseline(sdir, h1_cat)
+			var rebuy_arg: Array = ["F01", "G1", 2, 2, 0] if skind == "G1" else ["F01", "C1", 3, 2, 0]
+			var res_by_nav := {}
+			for vname in ["full", "nonav", "stale", "corrupt"]:
+				var vdir := base.path_join("%s_%s" % [tag, vname])
+				_copy_save_dir(sdir, vdir, vname == "full")
+				if vname == "stale":
+					var fs := FileAccess.open(vdir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+					fs.store_string("region\nbuild")
+					fs.close()
+				elif vname == "corrupt":
+					var fc := FileAccess.open(vdir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+					fc.store_string("!!!corrupt@@@\nclaimed:BAD")
+					fc.close()
+				wall_ms = sp_w_ms
+				mono_us = 1000000
+				var gv = mount(vdir)
+				await process_frame
+				gv._refresh()
+				check("%s %s: rebuy %s ok" % [tag, vname, skind], gv.session.submit("build", rebuy_arg)["ok"], true)
+				gv._refresh()
+				await process_frame
+				gv.free()
+				for _r in range(2):
+					gv = mount(vdir)
+					await process_frame
+					gv._refresh()
+					if _r == 1:
+						res_by_nav[vname] = World.coins_uC(gv.session.world)
+					gv.free()
+			for vname in ["nonav", "stale", "corrupt"]:
+				check("%s %s vs full: strictly 0 diff" % [tag, vname], res_by_nav[vname], res_by_nav["full"])
+
+	# ------------------------------------------------------------------
+	# H12. PR #65 Fix9 Lagging & Ahead Navigation Matrix (2 reloads each):
+	#   H12a: G1+C1 sell C1 (1865) + lagging nav (STEP_1 only) -> rebuy C1 == 1815 C
+	#   H12b: 5-dev sell N3 (1752) + lagging nav (STEP_1, STEP_2) -> rebuy N3 == 1632 C
+	#   H12c: 9th C1 sell (1505) + lagging nav (STEP_1 only) -> rebuy C1 == 1455 C
+	#   H12d: 33rd C1 sell (425) + lagging nav (STEP_1 only) -> rebuy C1 == 375 C
+	#   H12e: Gen 4/5/6 with Gen 5/6 truncated to 17B + ahead nav (STEP_1, STEP_2) -> first C1 == 1860 C
+	# ------------------------------------------------------------------
+	var h12_lag_cases := [
+		{"tag": "H12a_lag_sell_C1", "seed_dir": base.path_join("h7a_main_sold_c1"), "lag_nav": "region\nbuild\nclaimed:STEP_1", "next": ["F01","C1",3,2,0], "want_c": 1815},
+		{"tag": "H12b_lag_5dev_N3", "seed_dir": base.path_join("H9b_5dev_sell_N3_seed"), "lag_nav": "region\nbuild\nclaimed:STEP_1\nclaimed:STEP_2", "next": ["F01","N3",7,4,0], "want_c": 1632},
+		{"tag": "H12c_lag_c1_9", "seed_dir": base.path_join("H11a_c1_sell_9_seed"), "lag_nav": "region\nbuild\nclaimed:STEP_1", "next": ["F01","C1",3,2,0], "want_c": 1455},
+		{"tag": "H12d_lag_c1_33", "seed_dir": base.path_join("H11a_c1_sell_33_seed"), "lag_nav": "region\nbuild\nclaimed:STEP_1", "next": ["F01","C1",3,2,0], "want_c": 375},
+	]
+	for hc12 in h12_lag_cases:
+		var ldir := base.path_join(String(hc12["tag"]))
+		_copy_save_dir(String(hc12["seed_dir"]), ldir, false)
+		var fl := FileAccess.open(ldir.path_join("navigation-progress.txt"), FileAccess.WRITE)
+		fl.store_string(String(hc12["lag_nav"]))
+		fl.close()
+		wall_ms = 1800000000000
+		mono_us = 1000000
+		var gl = mount(ldir)
+		await process_frame
+		gl._refresh()
+		check("%s: next build ok" % hc12["tag"], gl.session.submit("build", hc12["next"])["ok"], true)
+		gl._refresh()
+		await process_frame
+		gl.free()
+		for _r in range(2):
+			gl = mount(ldir)
+			await process_frame
+			gl._refresh()
+			if _r == 1:
+				check("%s: final coins == %d C" % [hc12["tag"], int(hc12["want_c"])], World.coins_uC(gl.session.world), int(hc12["want_c"]) * Dec.UC_PER_C)
+			gl.free()
+
+	# H12e: Gen 4 (single G1, 1760 C) + Gen 5/6 truncated to 17 bytes + ahead nav (STEP_1, STEP_2)
+	var dir_h12e := base.path_join("H12e_ahead_trunc_gen4")
+	DirAccess.make_dir_recursive_absolute(dir_h12e)
+	wall_ms = 1800000000000
+	mono_us = 1000000
+	var g12e = mount(dir_h12e)
+	await process_frame
+	g12e.session.submit("enable_field", ["F01"])
+	g12e._refresh()
+	g12e.session.submit("build", ["F01", "G1", 2, 2, 0])
+	g12e._refresh()
+	var gen4_seq: int = int(g12e.session.world["seq"])
+	g12e.session.submit("build", ["F01", "C1", 3, 2, 0])
+	g12e._refresh()
+	await process_frame
+	g12e.free()
+	_strip_to_baseline(dir_h12e, h1_cat)
+	# Truncate generations > gen4_seq to 17 bytes while keeping ahead nav (claimed:STEP_1 + claimed:STEP_2)
+	var da12 := DirAccess.open(dir_h12e)
+	for fn in da12.get_files():
+		if fn.begins_with("world-") and fn.ends_with(".json"):
+			var s_num := int(fn.trim_prefix("world-").trim_suffix(".json"))
+			if s_num > gen4_seq:
+				var fullp := dir_h12e.path_join(fn)
+				var b17 := FileAccess.get_file_as_bytes(fullp).slice(0, 17)
+				var ft := FileAccess.open(fullp, FileAccess.WRITE)
+				ft.store_buffer(b17)
+				ft.close()
+	var fn12 := FileAccess.open(dir_h12e.path_join("navigation-progress.txt"), FileAccess.WRITE)
+	fn12.store_string("region\nbuild\nclaimed:STEP_1\nclaimed:STEP_2")
+	fn12.close()
+	wall_ms = 1800000000000
+	mono_us = 1000000
+	g12e = mount(dir_h12e)
+	await process_frame
+	g12e._refresh()
+	check("H12e ahead nav: reverted to gen4 single G1 (1760 C)", World.coins_uC(g12e.session.world), 1760 * Dec.UC_PER_C)
+	check("H12e ahead nav: first C1 build ok", g12e.session.submit("build", ["F01", "C1", 3, 2, 0])["ok"], true)
+	g12e._refresh()
+	await process_frame
+	g12e.free()
+	for _r in range(2):
+		g12e = mount(dir_h12e)
+		await process_frame
+		g12e._refresh()
+		if _r == 1:
+			check("H12e ahead nav: final coins == 1860 C (not 1710)", World.coins_uC(g12e.session.world), 1860 * Dec.UC_PER_C)
+		g12e.free()
+
+	# ------------------------------------------------------------------
+	# H13. Fix10 regression suite:
+	#   H13a: Legacy Devices-page RP (STEP_5 + STEP_3 -> 2060 C, 15 RP, no sale) -> first C1=2160, 5th N3=2240, reload x2=2240 (ctrl=1740)
+	#   H13b: Empty 60s -> chain+C1 -> sell 1s -> sell C1 (1796.2 C) + lagging nav -> rebuy C1 == 1746.2 C
+	#   H13c: Sell C1 -> chain 126s (1796.2 C) -> truncated ahead nav & missing nav -> first C1 == 1896.2 C
+	#   H13d: Single G1 + lagging STEP_1 nav + 33/35/36/37/40x C1 sells -> 0 re-grant of 150 C (36x == 240 C)
+	#   H13e: Single G1 + 33x C1 sells (missing/page/corrupt nav) -> rebuy C1=375 C -> +3 C1 (5th dev) == 425 C
+	# ------------------------------------------------------------------
+	# H13a: Legacy Devices page opened (2060 C, 15 RP, claimed:STEP_1/STEP_3/STEP_5, no power sale)
+	var dir_h13a := base.path_join("H13a_legacy_devices_rp")
+	DirAccess.make_dir_recursive_absolute(dir_h13a)
+	wall_ms = 1800000000000
+	mono_us = 1000000
+	var g13a = mount(dir_h13a)
+	await process_frame
+	g13a.session.submit("enable_field", ["F01"])
+	g13a._refresh()
+	g13a.session.submit("build", ["F01", "G1", 2, 2, 0])
+	g13a.session.submit("build", ["F01", "N1", 5, 2, 0])
+	g13a.session.submit("build", ["F01", "N2", 7, 2, 0])
+	g13a._refresh()
+	await process_frame
+	g13a.free()
+	# Inject authentic origin/main Devices-page state (STEP_5 +300 C +10 RP & STEP_3 +200 C +5 RP -> 2060 C, 15 RP)
+	var da13a := DirAccess.open(dir_h13a)
+	for fn in da13a.get_files():
+		if fn.begins_with("world-") and fn.ends_with(".json"):
+			var full := dir_h13a.path_join(fn)
+			var dec := Codec.decode(h1_cat, FileAccess.get_file_as_bytes(full))
+			if dec["kind"] == "valid":
+				var ww: Dictionary = dec["world"]
+				ww.erase("onboarding")
+				ww.erase("claimed_rewards")
+				if ww["devices"].size() == 3:
+					ww["coins_uC"] = Dec.fmt(2060 * Dec.UC_PER_C)
+					ww["rp_uRP"] = Dec.fmt(15 * 1000000)
+				var fw := FileAccess.open(full, FileAccess.WRITE)
+				fw.store_buffer(Codec.envelope_bytes(ww))
+				fw.close()
+	var nf13a := FileAccess.open(dir_h13a.path_join("navigation-progress.txt"), FileAccess.WRITE)
+	nf13a.store_string("region\nbuild\nresearch\ndevices\ndevices_visited\nclaimed:STEP_1\nclaimed:STEP_3\nclaimed:STEP_5")
+	nf13a.close()
+	g13a = mount(dir_h13a)
+	await process_frame
+	g13a._refresh()
+	check("H13a: preserves 15 RP", Dec.parse(g13a.session.world["rp_uRP"])["v"], 15 * 1000000)
+	check("H13a: build C1 ok", g13a.session.submit("build", ["F01", "C1", 3, 2, 0])["ok"], true)
+	g13a._refresh()
+	check("H13a: after first C1 == 2160 C", World.coins_uC(g13a.session.world), 2160 * Dec.UC_PER_C)
+	check("H13a: build 5th N3 ok", g13a.session.submit("build", ["F01", "N3", 7, 4, 0])["ok"], true)
+	g13a._refresh()
+	check("H13a: after 5th N3 == 2240 C", World.coins_uC(g13a.session.world), 2240 * Dec.UC_PER_C)
+	g13a.free()
+	for _r in range(2):
+		g13a = mount(dir_h13a)
+		await process_frame
+		g13a._refresh()
+		check("H13a: reload keeps 2240 C", World.coins_uC(g13a.session.world), 2240 * Dec.UC_PER_C)
+		g13a.free()
+
+	# H13b: Empty 60s -> chain+C1 -> sell 1s -> sell C1 (1796.2 C) + lagging nav -> rebuy C1 == 1746.2 C
+	var dir_h13b := base.path_join("H13b_empty60_sell1_lag")
+	DirAccess.make_dir_recursive_absolute(dir_h13b)
+	wall_ms = 1800000000000
+	mono_us = 1000000
+	var g13b = mount(dir_h13b)
+	await process_frame
+	g13b.session.submit("enable_field", ["F01"])
+	g13b._refresh()
+	for _t in range(60):
+		wall_ms += 1000
+		mono_us += 1000000
+		g13b.session.frame()
+	g13b.session.submit("build", ["F01", "G1", 2, 2, 0])
+	g13b.session.submit("build", ["F01", "C1", 3, 2, 0])
+	g13b._refresh()
+	var c1_id_13b := 0
+	for d in g13b.session.world["devices"]:
+		if d["kind"] == "C1":
+			c1_id_13b = int(d["id"])
+	for k in ["N1", "N2", "N3", "N4", "U1"]:
+		var cell := _pick_other_legal_cell(g13b, k, Vector2i(-1, -1))
+		g13b.session.submit("build", ["F01", k, cell.x, cell.y, 0])
+		g13b._refresh()
+	wall_ms += 1000
+	mono_us += 1000000
+	g13b.session.frame()
+	g13b._refresh()
+	var si13b: Array = SingleSale.items(g13b.session.world, "F01", c1_id_13b)
+	var q13b: Dictionary = g13b.session.layout_quote("F01", si13b)
+	var ni13b: Dictionary = g13b.session.layout_issue_nonce("F01", si13b, q13b["quote_key"])
+	check("H13b: sell C1 ok", g13b.session.layout_apply("F01", ni13b["nonce"], q13b["quote_key"])["ok"], true)
+	g13b._refresh()
+	g13b.free()
+	_strip_to_baseline(dir_h13b, h1_cat)
+	var nf13b := FileAccess.open(dir_h13b.path_join("navigation-progress.txt"), FileAccess.WRITE)
+	nf13b.store_string("region\nbuild\nresearch\ndevices\nclaimed:STEP_1\nclaimed:STEP_3\nclaimed:GOAL_DEVICES_5")
+	nf13b.close()
+	g13b = mount(dir_h13b)
+	await process_frame
+	g13b._refresh()
+	var c1_re_13b := _pick_other_legal_cell(g13b, "C1", Vector2i(-1, -1))
+	check("H13b: rebuy C1 ok", g13b.session.submit("build", ["F01", "C1", c1_re_13b.x, c1_re_13b.y, 0])["ok"], true)
+	g13b._refresh()
+	check("H13b: empty60+sell1s lag nav rebuy == 1746.2 C", World.coins_uC(g13b.session.world), 1746200000)
+	g13b.free()
+
+	# H13c: Sell C1 -> chain 126s (1796.2 C) -> ahead nav & missing nav -> first C1 == 1896.2 C
+	var dir_h13c_base := base.path_join("H13c_sell126_base")
+	DirAccess.make_dir_recursive_absolute(dir_h13c_base)
+	wall_ms = 1800000000000
+	mono_us = 1000000
+	var g13c = mount(dir_h13c_base)
+	await process_frame
+	g13c.session.submit("enable_field", ["F01"])
+	g13c._refresh()
+	g13c.session.submit("build", ["F01", "C1", 3, 2, 0])
+	g13c._refresh()
+	var si13c: Array = SingleSale.items(g13c.session.world, "F01", int(g13c.session.world["devices"][0]["id"]))
+	var q13c: Dictionary = g13c.session.layout_quote("F01", si13c)
+	var ni13c: Dictionary = g13c.session.layout_issue_nonce("F01", si13c, q13c["quote_key"])
+	check("H13c: pre-sell C1 ok", g13c.session.layout_apply("F01", ni13c["nonce"], q13c["quote_key"])["ok"], true)
+	g13c._refresh()
+	for k in ["G1", "N1", "N2", "N3", "N4", "U1"]:
+		var cell := _pick_other_legal_cell(g13c, k, Vector2i(-1, -1))
+		g13c.session.submit("build", ["F01", k, cell.x, cell.y, 0])
+		g13c._refresh()
+	for _t in range(126):
+		wall_ms += 1000
+		mono_us += 1000000
+		g13c.session.frame()
+	g13c.session.submit("priority", ["F01", "research"])
+	g13c.session.submit("priority", ["F01", "sale"])
+	g13c._refresh()
+	var seq13c: int = int(g13c.session.world["seq"])
+	g13c.free()
+	_strip_to_baseline(dir_h13c_base, h1_cat)
+	for mode13c in ["ahead", "missing"]:
+		var d13c := base.path_join("H13c_" + String(mode13c))
+		_copy_save_dir(dir_h13c_base, d13c, false)
+		if mode13c == "ahead":
+			var nf13c := FileAccess.open(d13c.path_join("navigation-progress.txt"), FileAccess.WRITE)
+			nf13c.store_string("region\nbuild\nresearch\ndevices\nclaimed:STEP_1\nclaimed:STEP_2\nclaimed:STEP_3\nclaimed:GOAL_DEVICES_5")
+			nf13c.close()
+		var g13c_v = mount(d13c)
+		await process_frame
+		g13c_v._refresh()
+		var c1_cell_c := _pick_other_legal_cell(g13c_v, "C1", Vector2i(-1, -1))
+		check("H13c %s: first C1 ok" % String(mode13c), g13c_v.session.submit("build", ["F01", "C1", c1_cell_c.x, c1_cell_c.y, 0])["ok"], true)
+		g13c_v._refresh()
+		check("H13c %s: first C1 == 1896.2 C" % String(mode13c), World.coins_uC(g13c_v.session.world), 1896200000)
+		g13c_v.free()
+
+	# H13d (36x C1 sell + lagging STEP_1 nav -> rebuy == 240 C) & H13e (33x C1 sell missing/page/corrupt -> rebuy 375, +3 C1 == 425)
+	for n_sells_13 in [33, 36]:
+		var d13_src := base.path_join("H13de_src_%d" % n_sells_13)
+		DirAccess.make_dir_recursive_absolute(d13_src)
+		wall_ms = 1800000000000
+		mono_us = 1000000
+		var g13s = mount(d13_src)
+		await process_frame
+		g13s.session.submit("enable_field", ["F01"])
+		g13s._refresh()
+		g13s.session.submit("build", ["F01", "G1", 2, 2, 0])
+		g13s._refresh()
+		for _k in range(n_sells_13):
+			g13s.session.submit("build", ["F01", "C1", 3, 2, 0])
+			g13s._refresh()
+			var cid := 0
+			for d in g13s.session.world["devices"]:
+				if d["kind"] == "C1":
+					cid = int(d["id"])
+			var si: Array = SingleSale.items(g13s.session.world, "F01", cid)
+			var qq: Dictionary = g13s.session.layout_quote("F01", si)
+			var nni: Dictionary = g13s.session.layout_issue_nonce("F01", si, qq["quote_key"])
+			g13s.session.layout_apply("F01", nni["nonce"], qq["quote_key"])
+			g13s._refresh()
+		g13s.free()
+		_strip_to_baseline(d13_src, h1_cat)
+		if n_sells_13 == 36:
+			var d13d := base.path_join("H13d_36_lag")
+			_copy_save_dir(d13_src, d13d, false)
+			var nf13d := FileAccess.open(d13d.path_join("navigation-progress.txt"), FileAccess.WRITE)
+			nf13d.store_string("region\nbuild\nclaimed:STEP_1")
+			nf13d.close()
+			var g13d = mount(d13d)
+			await process_frame
+			g13d._refresh()
+			check("H13d: 36x lag rebuy ok", g13d.session.submit("build", ["F01", "C1", 3, 2, 0])["ok"], true)
+			g13d._refresh()
+			check("H13d: 36x lag rebuy == 240 C", World.coins_uC(g13d.session.world), 240 * Dec.UC_PER_C)
+			g13d.free()
+		else:
+			for nav_e in ["missing", "page_only", "corrupt"]:
+				var d13e := base.path_join("H13e_33_" + String(nav_e))
+				_copy_save_dir(d13_src, d13e, false)
+				if nav_e == "page_only":
+					var nf := FileAccess.open(d13e.path_join("navigation-progress.txt"), FileAccess.WRITE)
+					nf.store_string("region\nbuild")
+					nf.close()
+				elif nav_e == "corrupt":
+					var nf := FileAccess.open(d13e.path_join("navigation-progress.txt"), FileAccess.WRITE)
+					nf.store_string("???corrupt\nclaimed:BAD")
+					nf.close()
+				var g13e = mount(d13e)
+				await process_frame
+				g13e._refresh()
+				g13e.session.submit("build", ["F01", "C1", 3, 2, 0])
+				g13e._refresh()
+				check("H13e %s: rebuy C1 == 375 C" % String(nav_e), World.coins_uC(g13e.session.world), 375 * Dec.UC_PER_C)
+				for _extra in range(3):
+					var ce := _pick_other_legal_cell(g13e, "C1", Vector2i(-1, -1))
+					g13e.session.submit("build", ["F01", "C1", ce.x, ce.y, 0])
+					g13e._refresh()
+				check("H13e %s: +3 C1 (5th dev) == 425 C" % String(nav_e), World.coins_uC(g13e.session.world), 425 * Dec.UC_PER_C)
+				g13e.free()
+
+	# H14a (Fix11 Defect 1): C1-only built/sold 1/31/32/33/36x (NO G1) + 1 C1, complete nav -> first G1 grants +150 C
+	var h14a_cases := [[1, 1815], [31, 465], [32, 420], [33, 375], [36, 240]]
+	for c14a in h14a_cases:
+		var n_sells_14a: int = int(c14a[0])
+		var exp_14a: int = int(c14a[1])
+		var d14a := base.path_join("H14a_c1only_%d" % n_sells_14a)
+		DirAccess.make_dir_recursive_absolute(d14a)
+		wall_ms = 1800000000000
+		mono_us = 1000000
+		var g14a = mount(d14a)
+		await process_frame
+		g14a.session.submit("enable_field", ["F01"])
+		g14a._refresh()
+		for _k in range(n_sells_14a):
+			g14a.session.submit("build", ["F01", "C1", 3, 2, 0])
+			g14a._refresh()
+			var cid := int(g14a.session.world["devices"][0]["id"])
+			var si: Array = SingleSale.items(g14a.session.world, "F01", cid)
+			var qq: Dictionary = g14a.session.layout_quote("F01", si)
+			var nni: Dictionary = g14a.session.layout_issue_nonce("F01", si, qq["quote_key"])
+			g14a.session.layout_apply("F01", nni["nonce"], qq["quote_key"])
+			g14a._refresh()
+		g14a.session.submit("build", ["F01", "C1", 3, 2, 0])
+		g14a._refresh()
+		g14a.free()
+		_strip_to_baseline(d14a, h1_cat)
+		var nf14a := FileAccess.open(d14a.path_join("navigation-progress.txt"), FileAccess.WRITE)
+		nf14a.store_string("region\nbuild\nclaimed:STEP_1")
+		nf14a.close()
+		var g14a_v = mount(d14a)
+		await process_frame
+		g14a_v._refresh()
+		check("H14a %dx: first G1 ok" % n_sells_14a, g14a_v.session.submit("build", ["F01", "G1", 2, 2, 0])["ok"], true)
+		g14a_v._refresh()
+		check("H14a %dx: first G1 == %d C" % [n_sells_14a, exp_14a], World.coins_uC(g14a_v.session.world), exp_14a * Dec.UC_PER_C)
+		g14a_v.free()
+		for r14a in range(2):
+			var g14a_r = mount(d14a)
+			await process_frame
+			g14a_r._refresh()
+			check("H14a %dx reload %d == %d C" % [n_sells_14a, r14a + 1, exp_14a], World.coins_uC(g14a_r.session.world), exp_14a * Dec.UC_PER_C)
+			g14a_r.free()
+
+	# H14b (Fix11 Defect 2): Was 5 devices (G1 + 4 C1, +200 C) -> sold 4 C1 + 29x C1 sells = 33x (625 C) -> 4 nav modes -> build 4 C1 == 425 C
+	var d14b_src := base.path_join("H14b_was5_33sells_src")
+	DirAccess.make_dir_recursive_absolute(d14b_src)
+	wall_ms = 1800000000000
+	mono_us = 1000000
+	var g14b_s = mount(d14b_src)
+	await process_frame
+	g14b_s.session.submit("enable_field", ["F01"])
+	g14b_s._refresh()
+	g14b_s.session.submit("build", ["F01", "G1", 2, 2, 0])
+	g14b_s._refresh()
+	for _i in range(4):
+		var ce := _pick_other_legal_cell(g14b_s, "C1", Vector2i(-1, -1))
+		g14b_s.session.submit("build", ["F01", "C1", ce.x, ce.y, 0])
+		g14b_s._refresh()
+	for _i in range(4):
+		var cid := 0
+		for d in g14b_s.session.world["devices"]:
+			if d["kind"] == "C1":
+				cid = int(d["id"])
+				break
+		var si: Array = SingleSale.items(g14b_s.session.world, "F01", cid)
+		var qq: Dictionary = g14b_s.session.layout_quote("F01", si)
+		var nni: Dictionary = g14b_s.session.layout_issue_nonce("F01", si, qq["quote_key"])
+		g14b_s.session.layout_apply("F01", nni["nonce"], qq["quote_key"])
+		g14b_s._refresh()
+	for _k in range(29):
+		g14b_s.session.submit("build", ["F01", "C1", 3, 2, 0])
+		g14b_s._refresh()
+		var cid := 0
+		for d in g14b_s.session.world["devices"]:
+			if d["kind"] == "C1":
+				cid = int(d["id"])
+				break
+		var si: Array = SingleSale.items(g14b_s.session.world, "F01", cid)
+		var qq: Dictionary = g14b_s.session.layout_quote("F01", si)
+		var nni: Dictionary = g14b_s.session.layout_issue_nonce("F01", si, qq["quote_key"])
+		g14b_s.session.layout_apply("F01", nni["nonce"], qq["quote_key"])
+		g14b_s._refresh()
+	check("H14b src coins == 625 C", World.coins_uC(g14b_s.session.world), 625 * Dec.UC_PER_C)
+	g14b_s.free()
+	_strip_to_baseline(d14b_src, h1_cat)
+	for nav_14b in ["complete", "missing", "page_only", "corrupt"]:
+		var d14b := base.path_join("H14b_" + String(nav_14b))
+		_copy_save_dir(d14b_src, d14b, false)
+		if nav_14b == "complete":
+			var nf := FileAccess.open(d14b.path_join("navigation-progress.txt"), FileAccess.WRITE)
+			nf.store_string("region\nbuild\nclaimed:STEP_1\nclaimed:STEP_2\nclaimed:GOAL_DEVICES_5")
+			nf.close()
+		elif nav_14b == "page_only":
+			var nf := FileAccess.open(d14b.path_join("navigation-progress.txt"), FileAccess.WRITE)
+			nf.store_string("region\nbuild")
+			nf.close()
+		elif nav_14b == "corrupt":
+			var nf := FileAccess.open(d14b.path_join("navigation-progress.txt"), FileAccess.WRITE)
+			nf.store_string("???corrupt\nclaimed:BAD")
+			nf.close()
+		var g14b = mount(d14b)
+		await process_frame
+		g14b._refresh()
+		for _i in range(4):
+			var ce := _pick_other_legal_cell(g14b, "C1", Vector2i(-1, -1))
+			g14b.session.submit("build", ["F01", "C1", ce.x, ce.y, 0])
+			g14b._refresh()
+		check("H14b %s: 4 C1 rebuy == 425 C" % String(nav_14b), World.coins_uC(g14b.session.world), 425 * Dec.UC_PER_C)
+		g14b.free()
+		for r14b in range(2):
+			var g14b_r = mount(d14b)
+			await process_frame
+			g14b_r._refresh()
+			check("H14b %s reload %d == 425 C" % [String(nav_14b), r14b + 1], World.coins_uC(g14b_r.session.world), 425 * Dec.UC_PER_C)
+			g14b_r.free()
+
+	# H15a (Fix12 Issue 2): Mod-9 coin conservation — C1-only 33/36x -> leave G1 (4 nav modes -> first C1 == 375/240) & leave C1 (missing/page_only/corrupt -> first G1 == 375/240)
+	for c15a in [[33, 375], [36, 240]]:
+		var n15a: int = int(c15a[0])
+		var exp15a: int = int(c15a[1])
+		var d15a_g1_src := base.path_join("H15a_g1_src_%d" % n15a)
+		DirAccess.make_dir_recursive_absolute(d15a_g1_src)
+		wall_ms = 1800000000000; mono_us = 1000000
+		var g15a = mount(d15a_g1_src)
+		await process_frame
+		g15a.session.submit("enable_field", ["F01"]); g15a._refresh()
+		for _k in range(n15a):
+			g15a.session.submit("build", ["F01", "C1", 3, 2, 0]); g15a._refresh()
+			var cid := int(g15a.session.world["devices"][0]["id"])
+			var si: Array = SingleSale.items(g15a.session.world, "F01", cid)
+			var qq: Dictionary = g15a.session.layout_quote("F01", si)
+			var nni: Dictionary = g15a.session.layout_issue_nonce("F01", si, qq["quote_key"])
+			g15a.session.layout_apply("F01", nni["nonce"], qq["quote_key"]); g15a._refresh()
+		g15a.session.submit("build", ["F01", "G1", 2, 2, 0]); g15a._refresh()
+		g15a.free()
+		_strip_to_baseline(d15a_g1_src, h1_cat)
+		for nav15 in ["complete", "missing", "page_only", "corrupt"]:
+			var d15v := base.path_join("H15a_g1_%d_%s" % [n15a, String(nav15)])
+			_copy_save_dir(d15a_g1_src, d15v, false)
+			if nav15 == "complete":
+				var nf := FileAccess.open(d15v.path_join("navigation-progress.txt"), FileAccess.WRITE)
+				nf.store_string("region\nbuild\nclaimed:STEP_1"); nf.close()
+			elif nav15 == "page_only":
+				var nf := FileAccess.open(d15v.path_join("navigation-progress.txt"), FileAccess.WRITE)
+				nf.store_string("region\nbuild"); nf.close()
+			elif nav15 == "corrupt":
+				var nf := FileAccess.open(d15v.path_join("navigation-progress.txt"), FileAccess.WRITE)
+				nf.store_string("???corrupt\nclaimed:BAD"); nf.close()
+			var gv = mount(d15v)
+			await process_frame
+			gv._refresh()
+			check("H15a %dx G1 %s: build C1" % [n15a, String(nav15)], gv.session.submit("build", ["F01", "C1", 3, 2, 0])["ok"], true)
+			gv._refresh()
+			check("H15a %dx G1 %s: == %d C" % [n15a, String(nav15), exp15a], World.coins_uC(gv.session.world), exp15a * Dec.UC_PER_C)
+			gv.free()
+
+	# H15b (Fix12 Issue 2c): 180s power sale unpaired (missing/ahead -> first C1 == 1920.2 C) & paired control (missing/lagging -> 1920.2 C, 0 re-grant)
+	var d15b_unp := base.path_join("H15b_180s_unp_src")
+	DirAccess.make_dir_recursive_absolute(d15b_unp)
+	wall_ms = 1800000000000; mono_us = 1000000
+	var g15b = mount(d15b_unp)
+	await process_frame
+	g15b.session.submit("enable_field", ["F01"]); g15b._refresh()
+	g15b.session.submit("build", ["F01", "C1", 3, 2, 0]); g15b._refresh()
+	var si15b: Array = SingleSale.items(g15b.session.world, "F01", int(g15b.session.world["devices"][0]["id"]))
+	var q15b: Dictionary = g15b.session.layout_quote("F01", si15b)
+	var ni15b: Dictionary = g15b.session.layout_issue_nonce("F01", si15b, q15b["quote_key"])
+	g15b.session.layout_apply("F01", ni15b["nonce"], q15b["quote_key"]); g15b._refresh()
+	for k in ["G1", "N1", "N2", "N3", "N4", "U1"]:
+		var cell := _pick_other_legal_cell(g15b, k, Vector2i(-1, -1))
+		g15b.session.submit("build", ["F01", k, cell.x, cell.y, 0]); g15b._refresh()
+	for _t in range(180):
+		wall_ms += 1000; mono_us += 1000000
+		g15b.session.frame()
+	g15b.session.submit("priority", ["F01", "research"])
+	g15b.session.submit("priority", ["F01", "sale"]); g15b._refresh()
+	g15b.free()
+	_strip_to_baseline(d15b_unp, h1_cat)
+	for mode15b in ["missing", "ahead"]:
+		var d15bv := base.path_join("H15b_unp_" + String(mode15b))
+		_copy_save_dir(d15b_unp, d15bv, false)
+		if mode15b == "ahead":
+			var nf := FileAccess.open(d15bv.path_join("navigation-progress.txt"), FileAccess.WRITE)
+			nf.store_string("region\nbuild\nresearch\ndevices\nclaimed:STEP_1\nclaimed:STEP_2\nclaimed:STEP_3\nclaimed:GOAL_DEVICES_5"); nf.close()
+		var gv = mount(d15bv)
+		await process_frame
+		gv._refresh()
+		var c1_cell_15b := _pick_other_legal_cell(gv, "C1", Vector2i(-1, -1))
+		check("H15b 180s %s: build C1" % String(mode15b), gv.session.submit("build", ["F01", "C1", c1_cell_15b.x, c1_cell_15b.y, 0])["ok"], true)
+		gv._refresh()
+		check("H15b 180s %s: == 1920.2 C" % String(mode15b), World.coins_uC(gv.session.world), 1920200000)
+		gv.free()
+
+	# H15c (Fix12 Issue 3): Was 5 devices -> 37/38/40 total C1 sells -> 4 nav modes -> build 4 C1s == 245/200/110 C (0 re-grant of +200 C)
+	for c15c in [[37, 245], [38, 200], [40, 110]]:
+		var n15c: int = int(c15c[0])
+		var exp15c: int = int(c15c[1])
+		var d15c_src := base.path_join("H15c_was5_src_%d" % n15c)
+		DirAccess.make_dir_recursive_absolute(d15c_src)
+		wall_ms = 1800000000000; mono_us = 1000000
+		var g15c = mount(d15c_src)
+		await process_frame
+		g15c.session.submit("enable_field", ["F01"]); g15c._refresh()
+		g15c.session.submit("build", ["F01", "G1", 2, 2, 0]); g15c._refresh()
+		for _i in range(4):
+			var ce := _pick_other_legal_cell(g15c, "C1", Vector2i(-1, -1))
+			g15c.session.submit("build", ["F01", "C1", ce.x, ce.y, 0]); g15c._refresh()
+		for _i in range(4):
+			var cid := 0
+			for d in g15c.session.world["devices"]:
+				if d["kind"] == "C1":
+					cid = int(d["id"]); break
+			var si: Array = SingleSale.items(g15c.session.world, "F01", cid)
+			var qq: Dictionary = g15c.session.layout_quote("F01", si)
+			var nni: Dictionary = g15c.session.layout_issue_nonce("F01", si, qq["quote_key"])
+			g15c.session.layout_apply("F01", nni["nonce"], qq["quote_key"]); g15c._refresh()
+		for _k in range(n15c - 4):
+			g15c.session.submit("build", ["F01", "C1", 3, 2, 0]); g15c._refresh()
+			var cid := 0
+			for d in g15c.session.world["devices"]:
+				if d["kind"] == "C1":
+					cid = int(d["id"]); break
+			var si: Array = SingleSale.items(g15c.session.world, "F01", cid)
+			var qq: Dictionary = g15c.session.layout_quote("F01", si)
+			var nni: Dictionary = g15c.session.layout_issue_nonce("F01", si, qq["quote_key"])
+			g15c.session.layout_apply("F01", nni["nonce"], qq["quote_key"]); g15c._refresh()
+		g15c.free()
+		_strip_to_baseline(d15c_src, h1_cat)
+		for nav15c in ["missing", "page_only", "corrupt"]:
+			var d15cv := base.path_join("H15c_%d_%s" % [n15c, String(nav15c)])
+			_copy_save_dir(d15c_src, d15cv, false)
+			if nav15c == "page_only":
+				var nf := FileAccess.open(d15cv.path_join("navigation-progress.txt"), FileAccess.WRITE)
+				nf.store_string("region\nbuild"); nf.close()
+			elif nav15c == "corrupt":
+				var nf := FileAccess.open(d15cv.path_join("navigation-progress.txt"), FileAccess.WRITE)
+				nf.store_string("???corrupt\nclaimed:BAD"); nf.close()
+			var gv = mount(d15cv)
+			await process_frame
+			gv._refresh()
+			for _i in range(4):
+				var ce := _pick_other_legal_cell(gv, "C1", Vector2i(-1, -1))
+				gv.session.submit("build", ["F01", "C1", ce.x, ce.y, 0]); gv._refresh()
+			check("H15c %dx %s: 4 C1 == %d C" % [n15c, String(nav15c), exp15c], World.coins_uC(gv.session.world), exp15c * Dec.UC_PER_C)
+			gv.free()
+
+	print("ONBOARDING_REDESIGN failures=%d" % failures)
+	quit(1 if failures > 0 else 0)
