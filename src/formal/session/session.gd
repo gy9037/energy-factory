@@ -280,6 +280,10 @@ func submit(cmd: String, a: Array) -> Dictionary:
 		return _tutorial(a)
 	if cmd == "task_reward":
 		return _task_reward(a)
+	if cmd == "onboarding":
+		return _onboarding(a)
+	if cmd == "migrate_legacy_onboarding":
+		return _migrate_legacy_onboarding(a)
 	if _queuing():
 		return _enqueue({"kind": "submit", "cmd": cmd, "a": a.duplicate(true)}, {"ok": false, "reasons": []})
 	var res: Dictionary
@@ -338,13 +342,22 @@ func _task_reward(a: Array) -> Dictionary:
 		return {"ok": false, "reasons": [_r("FIELD_NOT_ENABLED", "F01")]}
 	var coins_c := int(a[0]) if a.size() >= 1 else 0
 	var rp_rp := int(a[1]) if a.size() >= 2 else 0
+	var reward_id := String(a[2]) if a.size() >= 3 else ""
 	if coins_c <= 0 and rp_rp <= 0:
 		return {"ok": false, "reasons": [_r("BAD_REWARD", "empty")]}
+	if not reward_id.is_empty() and reward_id in world.get("claimed_rewards", []):
+		return {"ok": true, "already_claimed": true, "reasons": []}
 	if _queuing():
 		return _enqueue({"kind": "submit", "cmd": "task_reward", "a": a.duplicate(true)}, {"ok": false, "reasons": []})
 	var cand: Dictionary = world.duplicate(true)
 	cand["coins_uC"] = Dec.fmt(mini(World.MONEY_ABS, Dec.parse(cand["coins_uC"])["v"] + coins_c * Dec.UC_PER_C))
 	cand["rp_uRP"] = Dec.fmt(mini(World.MONEY_ABS, Dec.parse(cand["rp_uRP"])["v"] + rp_rp * 1000000))
+	if not reward_id.is_empty():
+		var cr: Array = cand.get("claimed_rewards", []).duplicate()
+		if not (reward_id in cr):
+			cr.append(reward_id)
+			cr.sort()
+		cand["claimed_rewards"] = cr
 	var bad := World.validate(cat, cand)
 	if not bad.is_empty():
 		_fault("内部校验失败：" + str(bad[0]))
@@ -355,6 +368,82 @@ func _task_reward(a: Array) -> Dictionary:
 	if state == "ready":
 		_to("ready", "任务奖励已保存（第 %d 代）" % c["seq"])
 	return {"ok": true, "reasons": []}
+
+
+func _onboarding(a: Array) -> Dictionary:
+	var patch: Dictionary = a[0] if a.size() >= 1 and typeof(a[0]) == TYPE_DICTIONARY else {}
+	if patch.is_empty():
+		return {"ok": true, "changed": false, "reasons": []}
+	var had_ob: bool = world.has("onboarding") and typeof(world["onboarding"]) == TYPE_DICTIONARY
+	var cur_ob: Dictionary = world["onboarding"].duplicate(true) if had_ob else World.default_onboarding()
+	if not had_ob:
+		cur_ob["legacy"] = World.is_legacy_world(world)
+	var next_ob: Dictionary = cur_ob.duplicate(true)
+	var changed := not had_ob
+	for k in ["started", "done", "skipped", "legacy"]:
+		if patch.has(k):
+			var bv := bool(patch[k])
+			if bool(next_ob.get(k, false)) != bv:
+				next_ob[k] = bv
+				changed = true
+	if patch.has("resume_id"):
+		var sv := String(patch["resume_id"])
+		if String(next_ob.get("resume_id", "")) != sv:
+			next_ob["resume_id"] = sv
+			changed = true
+	if not changed:
+		return {"ok": true, "changed": false, "reasons": []}
+	if _queuing():
+		return _enqueue({"kind": "submit", "cmd": "onboarding", "a": a.duplicate(true)}, {"ok": false, "reasons": []})
+	var cand: Dictionary = world.duplicate(true)
+	cand["onboarding"] = next_ob
+	var bad := World.validate(cat, cand)
+	if not bad.is_empty():
+		_fault("内部校验失败：" + str(bad[0]))
+		return {"ok": false, "reasons": [_r("INVARIANT", str(bad[0]))]}
+	var c := _save(cand)
+	if not c["ok"]:
+		return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}
+	if state == "ready":
+		_to("ready", "引导状态已保存（第 %d 代）" % c["seq"])
+	return {"ok": true, "changed": true, "reasons": []}
+
+
+func _migrate_legacy_onboarding(a: Array) -> Dictionary:
+	if world.has("claimed_rewards") and world.has("onboarding"):
+		return {"ok": true, "changed": false, "reasons": []}
+	if _queuing():
+		return _enqueue({"kind": "submit", "cmd": "migrate_legacy_onboarding", "a": a.duplicate(true)}, {"ok": false, "reasons": []})
+	var claimed_in: Array = a[0] if a.size() >= 1 and typeof(a[0]) == TYPE_ARRAY else []
+	var ob_patch: Dictionary = a[1] if a.size() >= 2 and typeof(a[1]) == TYPE_DICTIONARY else {}
+	var cand: Dictionary = world.duplicate(true)
+	var cr: Array = cand.get("claimed_rewards", []).duplicate()
+	for raw_id in claimed_in:
+		var tid := String(raw_id)
+		if not tid.is_empty() and not (tid in cr):
+			cr.append(tid)
+	cr.sort()
+	cand["claimed_rewards"] = cr
+	var had_ob: bool = cand.has("onboarding") and typeof(cand["onboarding"]) == TYPE_DICTIONARY
+	var next_ob: Dictionary = cand["onboarding"].duplicate(true) if had_ob else World.default_onboarding()
+	if not had_ob:
+		next_ob["legacy"] = World.is_legacy_world(world)
+	for k in ["started", "done", "skipped", "legacy"]:
+		if ob_patch.has(k):
+			next_ob[k] = bool(ob_patch[k])
+	if ob_patch.has("resume_id"):
+		next_ob["resume_id"] = String(ob_patch["resume_id"])
+	cand["onboarding"] = next_ob
+	var bad := World.validate(cat, cand)
+	if not bad.is_empty():
+		_fault("内部校验失败：" + str(bad[0]))
+		return {"ok": false, "reasons": [_r("INVARIANT", str(bad[0]))]}
+	var c := _save(cand)
+	if not c["ok"]:
+		return {"ok": false, "reasons": [_r("SAVE_FAILED", c["error"])]}
+	if state == "ready":
+		_to("ready", "旧档引导迁移已保存（第 %d 代）" % c["seq"])
+	return {"ok": true, "changed": true, "reasons": []}
 
 
 func _tutorial(a: Array) -> Dictionary:
@@ -827,7 +916,7 @@ func retry() -> Dictionary:
 	var cand: Dictionary = pending
 	var nr := pending_new_round
 	if nr:
-		cand = Commands.new_round(cat, world, wall_clock.call())["world"]
+		cand = _build_new_round_candidate()
 		if not _progress(world, cand, {"kind": "new_round"}):
 			return {"ok": false, "reasons": [_r("INVARIANT", "progress")]}
 		var bad := World.validate(cat, cand)
@@ -855,13 +944,26 @@ func retry() -> Dictionary:
 ## The forecast cache (FT05 design v2 R2) is cleared only once the new round is published, here or
 ## in retry(); a failed commit keeps memory, and so the cache, at the round before.
 ## In ONLINE while a tick job runs it is held (P-2 b) like submit().
+func _build_new_round_candidate() -> Dictionary:
+	var cand: Dictionary = Commands.new_round(cat, world, wall_clock.call())["world"]
+	if world.has("onboarding"):
+		cand["onboarding"] = world["onboarding"].duplicate(true)
+	elif World.is_legacy_world(world):
+		var ob := World.default_onboarding()
+		ob["legacy"] = true
+		cand["onboarding"] = ob
+	if world.has("claimed_rewards"):
+		cand["claimed_rewards"] = world["claimed_rewards"].duplicate(true)
+	return cand
+
+
 func new_round() -> Dictionary:
 	if state != "ready" and state != "bankrupt":
 		return {"ok": false, "reasons": [_refusal()]}
 	if _queuing():
 		return _enqueue({"kind": "new_round"}, {"ok": false, "reasons": []})
 	_saving_step = {}
-	var cand: Dictionary = Commands.new_round(cat, world, wall_clock.call())["world"]
+	var cand: Dictionary = _build_new_round_candidate()
 	if not _progress(world, cand, {"kind": "new_round"}):
 		return {"ok": false, "reasons": [_r("INVARIANT", "progress")]}
 	var bad := World.validate(cat, cand)
