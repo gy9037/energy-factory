@@ -162,7 +162,7 @@ func _run() -> void:
 	check("blocked: settings closed after reset", game.settings_panel.visible, false)
 	check("blocked: fresh F01 disabled", World.field_rec(game.session.world, "F01").get("enabled", true), false)
 	check("blocked: fresh coins 2000", int(World.coins_uC(game.session.world) / Dec.UC_PER_C), 2000)
-	check("blocked: guide step 1 visible", game.tutorial_card.visible and game.tutorial_card_title.text.contains("第 1/5 步"), true)
+	check("blocked: guide act 1 visible", game.onboarding_guide.visible and game.onboarding_guide.act == 1, true)
 	check("blocked: backup-* cleared", DirAccess.dir_exists_absolute(dir_blocked.path_join("backup-20261215-010101")), false)
 	check("blocked: non-game file preserved", FileAccess.get_file_as_string(dir_blocked.path_join("user-keep.txt")), "safe-in-blocked")
 	game.free()
