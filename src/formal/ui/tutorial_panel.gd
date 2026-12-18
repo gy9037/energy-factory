@@ -392,7 +392,8 @@ func refresh_tasks(eval: Dictionary) -> void:
 		if row.is_empty():
 			continue
 		var active: bool = r["id"] == cur_id
-		row["title"].text = "第 %d/5 步 · %s" % [r["step"], r["title"]]
+		var main_total: int = maxi(1, main_arr.size())
+		row["title"].text = "第 %d/%d 步 · %s" % [r["step"], main_total, r["title"]]
 		row["desc"].text = r["desc"]
 		row["reward"].text = "启动奖励：" + TaskSystem.reward_text(r)
 		var sb: StyleBoxFlat = row["style"]
