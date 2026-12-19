@@ -171,6 +171,10 @@ func snap() -> String:
 
 func _seed_nav_claimed(dir: String) -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
+	var all_claimed := [
+		"GOAL_AUTO_MAINT", "GOAL_COINS_3000", "GOAL_DEVICES_5", "GOAL_FIELD_2", "GOAL_TECH_2",
+		"STEP_1", "STEP_2", "STEP_3", "STEP_4",
+	]
 	var lines := PackedStringArray([
 		"region", "build", "research", "devices", "operations",
 		"guide_skipped", "devices_visited", "offline_settled",
@@ -180,6 +184,33 @@ func _seed_nav_claimed(dir: String) -> void:
 	var f := FileAccess.open(dir.path_join("navigation-progress.txt"), FileAccess.WRITE)
 	if f != null:
 		f.store_string("\n".join(lines))
+		f.close()
+	# Also seed world-*.json (single authoritative source for onboarding & claimed_rewards).
+	var codec = preload("res://src/formal/save/codec.gd")
+	var found_world := false
+	var da := DirAccess.open(dir)
+	if da != null:
+		for fn in da.get_files():
+			if fn.begins_with("world-") and fn.ends_with(".json"):
+				found_world = true
+				var full := dir.path_join(fn)
+				var dec: Dictionary = codec.decode(cat, FileAccess.get_file_as_bytes(full))
+				if dec["kind"] == "valid":
+					var w: Dictionary = dec["world"]
+					var ob: Dictionary = w.get("onboarding", World.default_onboarding()).duplicate(true)
+					ob["skipped"] = true
+					w["onboarding"] = ob
+					w["claimed_rewards"] = all_claimed.duplicate()
+					var wf := FileAccess.open(full, FileAccess.WRITE)
+					wf.store_buffer(codec.envelope_bytes(w))
+					wf.close()
+	if not found_world:
+		var w := World.new_world(cat, wall_ms, false)
+		w["onboarding"]["skipped"] = true
+		w["claimed_rewards"] = all_claimed.duplicate()
+		var wf := FileAccess.open(dir.path_join("world-1.json"), FileAccess.WRITE)
+		wf.store_buffer(codec.envelope_bytes(w))
+		wf.close()
 
 
 ## View-local centre of cell c -> viewport position. The initial 100 % view centres the 8x8 initial land,
