@@ -53,9 +53,9 @@ func _run() -> void:
 	check("nav devices hidden", game.information_buttons["devices"].visible, false)
 	check("nav operations hidden", game.information_buttons["operations"].visible, false)
 
-	check("guide bar visible on fresh start", game.tutorial_card.visible, true)
-	check("guide bar placed above map_area", game.tutorial_card.get_index() < game.map_area.get_index(), true)
-	check("guide bar step 1 title", game.tutorial_card_title.text.contains("第 1/5 步"), true)
+	check("old guide bar hidden on fresh start", game.tutorial_card.visible, false)
+	check("onboarding guide visible on fresh start", game.onboarding_guide.visible and game.onboarding_guide.active, true)
+	check("onboarding guide act 1 title", game.onboarding_guide.act == 1 and game.onboarding_guide.title_label.text.contains("老陈"), true)
 	check("guide highlight active", game._guide_highlight != null and game._current_guide_target() != null, true)
 
 	# 2. Unlock F01 via region panel -> completes STEP_1 (+120 C)
@@ -68,7 +68,7 @@ func _run() -> void:
 	game._refresh()
 	check("F01 enabled after confirm", World.field_rec(game.session.world, "F01").get("enabled", false), true)
 	check("STEP_1 claimed (+120 C)", int(World.coins_uC(game.session.world) / Dec.UC_PER_C), 2120)
-	check("guide advances to step 2", game.tutorial_card_title.text.contains("第 2/5 步"), true)
+	check("guide advances to act 2", game.onboarding_guide.act == 2, true)
 
 	# Check #23 build menu preview filter: G4 (T2-00) visible, G2 (T2-02) hidden
 	game.set_build_open(true)
@@ -83,7 +83,7 @@ func _run() -> void:
 	check("build C1 ok", r_c1["ok"], true)
 	game._refresh()
 	check("STEP_2 claimed (+80 C)", game.navigation_state["claimed"].has("STEP_2"), true)
-	check("guide advances to step 3", game.tutorial_card_title.text.contains("第 3/5 步"), true)
+	check("guide advances to act 3", game.onboarding_guide.act == 3, true)
 
 	# 4. Complete power chain (N1, N2, N3, N4, U1) + tick -> unlocks devices & research, completes STEP_3
 	for b in [["F01", "N1", 4, 2, 0], ["F01", "N2", 6, 2, 0], ["F01", "N3", 7, 2, 0], ["F01", "N4", 4, 5, 0], ["F01", "U1", 6, 5, 0]]:
@@ -98,7 +98,7 @@ func _run() -> void:
 	check("nav devices unlocked (>=3 devices)", game.information_buttons["devices"].visible, true)
 	check("nav research unlocked (power chain sold)", game.information_buttons["research"].visible, true)
 	check("STEP_3 claimed", game.navigation_state["claimed"].has("STEP_3"), true)
-	check("guide advances to step 4", game.tutorial_card_title.text.contains("第 4/5 步"), true)
+	check("guide advances to act 4", game.onboarding_guide.act == 4, true)
 
 	# 5. Open 任务 panel -> check 2 tabs
 	game.rail_tutorial_btn.pressed.emit()
@@ -116,14 +116,15 @@ func _run() -> void:
 	check("research T1-01 ok", r_tech["ok"], true)
 	game._refresh()
 	check("STEP_4 claimed", game.navigation_state["claimed"].has("STEP_4"), true)
-	check("guide advances to step 5", game.tutorial_card_title.text.contains("第 5/5 步"), true)
+	check("guide enters act 4 farewell", game.onboarding_guide.step_id == "ACT4_FAREWELL" and game.onboarding_guide.finish_btn.visible, true)
 
-	# 7. Visit devices -> completes STEP_5 and closes guide bar
+	# 7. Finish farewell -> closes onboarding guide and persists onboarding_done
+	game.onboarding_guide.finish_btn.pressed.emit()
 	game._open_information("devices")
 	game._refresh()
-	check("STEP_5 claimed", game.navigation_state["claimed"].has("STEP_5"), true)
-	check("guide bar hidden after all 5 steps", game.tutorial_card.visible, false)
-	check("guide highlight cleared after all 5 steps", game._current_guide_target() == null, true)
+	check("onboarding_done persisted", game.navigation_state.get("onboarding_done", false), true)
+	check("onboarding guide hidden after farewell", game.onboarding_guide.visible, false)
+	check("guide highlight cleared after farewell", game._current_guide_target() == null, true)
 
 	# 8. Research T2-01 -> unlocks operations
 	var r_rp2: Dictionary = game.session.submit("task_reward", [0, 1000])
@@ -142,7 +143,7 @@ func _run() -> void:
 	check("reload preserves nav research", game.information_buttons["research"].visible, true)
 	check("reload preserves nav devices", game.information_buttons["devices"].visible, true)
 	check("reload preserves nav operations", game.information_buttons["operations"].visible, true)
-	check("reload keeps guide bar hidden", game.tutorial_card.visible, false)
+	check("reload keeps onboarding guide hidden", game.onboarding_guide.visible, false)
 
 	# 9.5. Settings -> Reset Save (cancel keeps state, confirm wipes disk & memory back to fresh start)
 	game.settings_btn.pressed.emit()
@@ -163,7 +164,7 @@ func _run() -> void:
 	check("reset nav research hidden", game.information_buttons["research"].visible, false)
 	check("reset nav devices hidden", game.information_buttons["devices"].visible, false)
 	check("reset nav operations hidden", game.information_buttons["operations"].visible, false)
-	check("reset guide bar back to step 1", game.tutorial_card.visible and game.tutorial_card_title.text.contains("第 1/5 步"), true)
+	check("reset onboarding guide back to act 1", game.onboarding_guide.visible and game.onboarding_guide.act == 1, true)
 	check("reset removed navigation-progress.txt on disk", FileAccess.file_exists(scratch.path_join("navigation-progress.txt")), false)
 	check("reset world seq back to 1", int(game.session.world["seq"]), 1)
 	game.free()
@@ -173,20 +174,20 @@ func _run() -> void:
 	check("reopen after reset F01 disabled", World.field_rec(game.session.world, "F01").get("enabled", true), false)
 	check("reopen after reset coins 2000", int(World.coins_uC(game.session.world) / Dec.UC_PER_C), 2000)
 	check("reopen after reset nav research hidden", game.information_buttons["research"].visible, false)
-	check("reopen after reset guide step 1 visible", game.tutorial_card.visible and game.tutorial_card_title.text.contains("第 1/5 步"), true)
+	check("reopen after reset onboarding act 1 visible", game.onboarding_guide.visible and game.onboarding_guide.act == 1, true)
 	game.free()
 
 	# 10. Test skip guide on a fresh scratch dir
 	var skip_scratch := scratch.path_join("skip_test")
 	DirAccess.make_dir_recursive_absolute(skip_scratch)
 	var g2 = mount(skip_scratch)
-	check("skip_test guide bar initially visible", g2.tutorial_card.visible, true)
+	check("skip_test onboarding guide initially visible", g2.onboarding_guide.visible, true)
 	g2._skip_guide()
-	check("skip_test guide bar hidden after skip", g2.tutorial_card.visible, false)
+	check("skip_test onboarding guide hidden after skip", g2.onboarding_guide.visible, false)
 	check("skip_test highlight cleared after skip", g2._current_guide_target() == null, true)
 	g2.free()
 	g2 = mount(skip_scratch)
-	check("skip_test persists after reload", g2.tutorial_card.visible, false)
+	check("skip_test persists after reload", g2.onboarding_guide.visible, false)
 	g2.free()
 
 	print("ISSUE22_23 failures=%d" % failures)
