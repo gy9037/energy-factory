@@ -3074,6 +3074,39 @@ func _run() -> void:
 			av_r.size.x >= 50.0 and absf(av_r.size.x - av_r.size.y) <= 1.5 and not av_r.intersects(skip_r), true)
 		check("I77 %dx%d: hole passes clicks & card captures clicks after resize" % [sz.x, sz.y],
 			og77.has_hole and not og77._has_point(og77.hole_rect.get_center()) and og77._has_point(cr.get_center()), true)
+		var sb77: Control = g77.get_node_or_null("Root/StatusBar") as Control
+		var sbr77: Rect2 = sb77.get_global_rect() if sb77 != null else Rect2()
+		var bar_gap77: float = sbr77.position.y - (cr.position.y + cr.size.y)
+		check("I77-offset %dx%d: bottom-center clears StatusBar by 12-16px (no overlap)" % [sz.x, sz.y],
+			sb77 != null and sb77.is_visible_in_tree() and not cr.intersects(sbr77) and bar_gap77 >= 12.0 and bar_gap77 <= 16.5, true)
+
+	# EF-7886676721: Verify all 3 bottom candidate anchors (bottom-center, bottom-right, bottom-left) clear StatusBar
+	get_root().size = Vector2i(1707, 1230)
+	await process_frame
+	await process_frame
+	og77._update_geometry()
+	var sb_all: Control = g77.get_node_or_null("Root/StatusBar") as Control
+	var sbr_all: Rect2 = sb_all.get_global_rect()
+	var vp_all := Rect2(Vector2.ZERO, Vector2(1707, 1230))
+	var saved_rec: Rect2 = og77.recommended_cell_rect
+	var saved_heat: Rect2 = og77.heat_cell_rect
+	# Force bottom-right by blocking bottom-center
+	og77.recommended_cell_rect = Rect2(450.0, 1040.0, 300.0, 120.0)
+	og77._position_radio_card(vp_all)
+	var cr_br: Rect2 = og77.radio_card.get_rect()
+	var gap_br: float = sbr_all.position.y - (cr_br.position.y + cr_br.size.y)
+	check("I77-offset 1707x1230: bottom-right candidate clears StatusBar by 12-16px",
+		cr_br.position.x > 600.0 and not cr_br.intersects(sbr_all) and gap_br >= 12.0 and gap_br <= 16.5, true)
+	# Force bottom-left by blocking center, right, and top
+	og77.recommended_cell_rect = Rect2(400.0, 0.0, 1300.0, 1200.0)
+	og77.heat_cell_rect = Rect2(0.0, 0.0, 1707.0, 260.0)
+	og77._position_radio_card(vp_all)
+	var cr_bl: Rect2 = og77.radio_card.get_rect()
+	var gap_bl: float = sbr_all.position.y - (cr_bl.position.y + cr_bl.size.y)
+	check("I77-offset 1707x1230: bottom-left candidate clears StatusBar by 12-16px",
+		cr_bl.position.x <= 25.0 and not cr_bl.intersects(sbr_all) and gap_bl >= 12.0 and gap_bl <= 16.5, true)
+	og77.recommended_cell_rect = saved_rec
+	og77.heat_cell_rect = saved_heat
 
 	# Restore 1280x720 and verify clicking Region advances Act 1 cleanly
 	get_root().size = Vector2i(1280, 720)

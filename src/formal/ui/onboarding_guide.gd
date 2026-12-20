@@ -23,6 +23,7 @@ const HEAT_DELAY_S := 2.0
 const LAOCHEN_AVATAR_PATH := "res://assets/formal/ui-remainder-v1/efui-avatar-laochen.svg"
 const CJK_NO_LINE_START := "，。！？、：；…」』）】》〉·—,.!?:;)"
 const CJK_NO_LINE_END := "「『（【《〈"
+const BOTTOM_BAR_GAP := 14.0
 
 
 class HintIcon extends Control:
@@ -982,6 +983,23 @@ func _update_geometry() -> void:
 	_position_radio_card(vp)
 
 
+func _bottom_bar_top_y(vp: Rect2) -> float:
+	if host != null and is_instance_valid(host):
+		var sb: Control = host.get_node_or_null("Root/StatusBar") as Control
+		if sb != null and is_instance_valid(sb) and sb.is_visible_in_tree():
+			var r: Rect2 = sb.get_global_rect()
+			if r.size.y > 1.0 and r.position.y > 0.0 and r.position.y < vp.size.y:
+				return r.position.y
+	return vp.size.y
+
+
+func _bottom_limit_y(vp: Rect2, margin: float) -> float:
+	var bar_top := _bottom_bar_top_y(vp)
+	if bar_top < vp.size.y:
+		return minf(vp.size.y - margin, bar_top - BOTTOM_BAR_GAP)
+	return vp.size.y - margin
+
+
 func _compute_target_card_width(vp_w: float, margin: float, is_farewell: bool) -> float:
 	var max_avail := maxf(320.0, vp_w - margin * 2.0)
 	var target := vp_w * 0.50
@@ -1036,20 +1054,22 @@ func _position_radio_card(vp: Rect2) -> void:
 	if heat_cell_rect.size.x > 1.0:
 		avoid.append(heat_cell_rect.grow(16.0))
 
+	var bottom_limit := _bottom_limit_y(vp, margin)
+	var bottom_y := bottom_limit - ch
 	# Candidate anchors: bottom-center, bottom-right, top-center, top-right, bottom-left.
 	var candidates: Array[Vector2] = [
-		Vector2((vp.size.x - cw) * 0.5, vp.size.y - ch - margin),
-		Vector2(vp.size.x - cw - margin, vp.size.y - ch - margin),
+		Vector2((vp.size.x - cw) * 0.5, bottom_y),
+		Vector2(vp.size.x - cw - margin, bottom_y),
 		Vector2((vp.size.x - cw) * 0.5, 56.0),
 		Vector2(vp.size.x - cw - margin, 56.0),
-		Vector2(margin, vp.size.y - ch - margin),
+		Vector2(margin, bottom_y),
 	]
 	var best_pos := candidates[0]
 	var best_overlap := INF
 	for cpos in candidates:
 		var clamped := Vector2(
 			clampf(cpos.x, margin, maxf(margin, vp.size.x - cw - margin)),
-			clampf(cpos.y, margin, maxf(margin, vp.size.y - ch - margin))
+			clampf(cpos.y, margin, maxf(margin, bottom_limit - ch))
 		)
 		var crect := Rect2(clamped, Vector2(cw, ch))
 		var ov := 0.0
