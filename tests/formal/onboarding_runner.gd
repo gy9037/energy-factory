@@ -2979,5 +2979,110 @@ func _run() -> void:
 		check("H22d move-N1 online %s: rp == 5 RP" % nav22d, Dec.parse(g22dm.session.world["rp_uRP"])["v"], 5000000)
 		g22dm.free()
 
+	# ------------------------------------------------------------------
+	# I77. Issue #77: Old Chen Avatar + Responsive Width + Typography + Resize Hit-Test
+	# ------------------------------------------------------------------
+	var d77 := base.path_join("i77_dialog_ui")
+	DirAccess.make_dir_recursive_absolute(d77)
+	wall_ms = 1800000000000
+	mono_us = 1000000
+	var g77 = mount(d77)
+	await process_frame
+	g77._refresh()
+	await process_frame
+	var og77 = g77.onboarding_guide
+	check("I77: avatar_rect exists & texture loaded", og77.avatar_rect != null and og77.avatar_rect.texture != null, true)
+	check("I77: avatar keeps aspect centered (no distortion)", og77.avatar_rect.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and og77.avatar_rect.expand_mode == TextureRect.EXPAND_IGNORE_SIZE, true)
+	check("I77: led_dot remains separate secondary node", og77.led_dot != null and og77.led_dot != og77.avatar_rect, true)
+	check("I77: desktop body font >= 18 & hint >= 17 & header subdued <= 14",
+		og77.body_label.get_theme_font_size("font_size") >= 18 and og77.hint_rich.get_theme_font_size("normal_font_size") >= 17 and og77.title_label.get_theme_font_size("font_size") <= 14 and og77.skip_btn.get_theme_font_size("font_size") <= 13, true)
+	check("I77: Act 1 hint spotlights 「区域」 in BBCode", og77.hint_rich != null and og77.hint_rich.text.contains("[b][color=") and og77.hint_rich.text.contains("区域"), true)
+	# EF-7883662404: Vector HintIcon (no missing Web glyphs ▸/✦) + full-corpus font coverage + zero leading-punctuation orphans
+	check("I77-fix2: hint_arrow is vector Control (not Label with tofu glyphs)", og77.hint_arrow != null and not (og77.hint_arrow is Label), true)
+	var font_reg: FontFile = load("res://assets/formal/fonts/SourceHanSansCN-Regular.otf")
+	var font_med: FontFile = load("res://assets/formal/fonts/SourceHanSansCN-Medium.otf")
+	var og_src := FileAccess.get_file_as_string("res://src/formal/ui/onboarding_guide.gd")
+	var rx_copy := RegEx.new()
+	rx_copy.compile('(?:title_txt|line_txt|hint_txt|"line":|"place":)\\s*=?\\s*"([^"]+)"')
+	var missing_glyphs := 0
+	var all_dialog_lines: Array[String] = []
+	for m in rx_copy.search_all(og_src):
+		var s: String = m.get_string(1).replace("%s", "T1-01").replace("%.1f", "1.5")
+		if not all_dialog_lines.has(s):
+			all_dialog_lines.append(s)
+		for ci in range(s.length()):
+			var cp: int = s.unicode_at(ci)
+			if cp >= 128 and (not font_reg.has_char(cp) or not font_med.has_char(cp)):
+				missing_glyphs += 1
+	check("I77-fix2: zero missing glyphs in SourceHanSansCN across all onboarding copy", missing_glyphs, 0)
+	check("I77-fix2: onboarding_guide.gd contains no U+25B8 / U+2726 / U+2060",
+		not og_src.contains(String.chr(0x25B8)) and not og_src.contains(String.chr(0x2726)) and not og_src.contains(String.chr(0x2060)), true)
+
+	# Exhaustive kinsoku line-break audit across all 4 acts & 5 viewport widths (including Act 3 U1 & Act 4 T1-01 at 1280x720)
+	var ts := TextServerManager.get_primary_interface()
+	var orphan_count := 0
+	for vw in [700.0, 960.0, 1280.0, 1707.0, 1920.0]:
+		var c_compact: bool = vw < 760.0
+		var c_margin: float = 16.0 if vw < 960.0 else 20.0
+		var cw_card: float = og77._compute_target_card_width(vw, c_margin, false)
+		var cw_body: float = maxf(160.0, cw_card - 36.0 - (72.0 if c_compact else 96.0) - (12.0 if c_compact else 16.0))
+		var cfs: int = 16 if c_compact else 18
+		for s in all_dialog_lines:
+			var wr: String = og77.wrap_cjk_kinsoku(s, font_reg, cfs, cw_body)
+			var rid := ts.create_shaped_text()
+			ts.shaped_text_add_string(rid, wr, font_reg.get_rids(), cfs, {})
+			var br := ts.shaped_text_get_line_breaks(rid, cw_body, 0, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE)
+			var rlines: Array[String] = []
+			for bi in range(0, br.size(), 2):
+				var seg := wr.substr(br[bi], br[bi + 1] - br[bi]).strip_edges()
+				if not seg.is_empty():
+					rlines.append(seg)
+			ts.free_rid(rid)
+			for li in range(1, rlines.size()):
+				if og77.CJK_NO_LINE_START.contains(rlines[li][0]):
+					orphan_count += 1
+	check("I77-fix2: zero leading-punctuation orphans across all 4 acts & 5 viewports", orphan_count, 0)
+	var u1_1280: PackedStringArray = og77.wrap_cjk_kinsoku("最后一环——选「居民供电接入站（U1）」，接上就能收电费！", font_reg, 18, 492.0).split("\n")
+	var t1_1280: PackedStringArray = og77.wrap_cjk_kinsoku("点「T1-01」，给老设备提提效，后面就能解锁更多新玩意儿！", font_reg, 18, 492.0).split("\n")
+	check("I77-fix2: 1280x720 Act3 U1 & Act4 T1-01 have no orphan exclamation mark",
+		u1_1280.size() >= 1 and not u1_1280[u1_1280.size() - 1].begins_with("！") and t1_1280.size() >= 1 and not t1_1280[t1_1280.size() - 1].begins_with("！"), true)
+
+	# Responsive widths & hit-test integrity across 1280x720, 1707x1230, 1920x1080, and narrow 700x640
+	var vp_specs := [
+		{"size": Vector2i(1280, 720), "min_w": 600.0, "max_w": 680.0},
+		{"size": Vector2i(1707, 1230), "min_w": 810.0, "max_w": 890.0},
+		{"size": Vector2i(1920, 1080), "min_w": 920.0, "max_w": 980.0},
+		{"size": Vector2i(700, 640), "min_w": 560.0, "max_w": 670.0},
+	]
+	for vs in vp_specs:
+		var sz: Vector2i = vs["size"]
+		get_root().size = sz
+		await process_frame
+		await process_frame
+		og77._update_geometry()
+		await process_frame
+		og77._update_geometry()
+		var cr: Rect2 = og77.radio_card.get_rect()
+		var vpr := Rect2(Vector2.ZERO, Vector2(sz.x, sz.y))
+		var av_r: Rect2 = og77.avatar_rect.get_global_rect()
+		var skip_r: Rect2 = og77.skip_btn.get_global_rect()
+		check("I77 %dx%d: card width responsive in range" % [sz.x, sz.y],
+			cr.size.x >= float(vs["min_w"]) and cr.size.x <= float(vs["max_w"]), true)
+		check("I77 %dx%d: card enclosed in viewport & zero overlap with hole" % [sz.x, sz.y],
+			vpr.encloses(cr) and (not og77.has_hole or not cr.intersects(og77.hole_rect)), true)
+		check("I77 %dx%d: avatar 1:1 square & zero overlap with skip button" % [sz.x, sz.y],
+			av_r.size.x >= 50.0 and absf(av_r.size.x - av_r.size.y) <= 1.5 and not av_r.intersects(skip_r), true)
+		check("I77 %dx%d: hole passes clicks & card captures clicks after resize" % [sz.x, sz.y],
+			og77.has_hole and not og77._has_point(og77.hole_rect.get_center()) and og77._has_point(cr.get_center()), true)
+
+	# Restore 1280x720 and verify clicking Region advances Act 1 cleanly
+	get_root().size = Vector2i(1280, 720)
+	await process_frame
+	og77._update_geometry()
+	g77.information_buttons["region"].pressed.emit()
+	await process_frame
+	check("I77: clicking Region advances ACT1_OPEN_REGION -> ACT1_UNLOCK_F01", og77.step_id, "ACT1_UNLOCK_F01")
+	g77.free()
+
 	print("ONBOARDING_REDESIGN failures=%d" % failures)
 	quit(1 if failures > 0 else 0)
