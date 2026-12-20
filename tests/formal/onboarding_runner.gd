@@ -2979,5 +2979,64 @@ func _run() -> void:
 		check("H22d move-N1 online %s: rp == 5 RP" % nav22d, Dec.parse(g22dm.session.world["rp_uRP"])["v"], 5000000)
 		g22dm.free()
 
+	# ------------------------------------------------------------------
+	# I77. Issue #77: Old Chen Avatar + Responsive Width + Typography + Resize Hit-Test
+	# ------------------------------------------------------------------
+	var d77 := base.path_join("i77_dialog_ui")
+	DirAccess.make_dir_recursive_absolute(d77)
+	wall_ms = 1800000000000
+	mono_us = 1000000
+	var g77 = mount(d77)
+	await process_frame
+	g77._refresh()
+	await process_frame
+	var og77 = g77.onboarding_guide
+	check("I77: avatar_rect exists & texture loaded", og77.avatar_rect != null and og77.avatar_rect.texture != null, true)
+	check("I77: avatar keeps aspect centered (no distortion)", og77.avatar_rect.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and og77.avatar_rect.expand_mode == TextureRect.EXPAND_IGNORE_SIZE, true)
+	check("I77: led_dot remains separate secondary node", og77.led_dot != null and og77.led_dot != og77.avatar_rect, true)
+	check("I77: desktop body font >= 18 & hint >= 17 & header subdued <= 14",
+		og77.body_label.get_theme_font_size("font_size") >= 18 and og77.hint_rich.get_theme_font_size("normal_font_size") >= 17 and og77.title_label.get_theme_font_size("font_size") <= 14 and og77.skip_btn.get_theme_font_size("font_size") <= 13, true)
+	check("I77: Act 1 hint spotlights 「区域」 in BBCode", og77.hint_rich != null and og77.hint_rich.text.contains("[b][color=") and og77.hint_rich.text.contains("区域"), true)
+	var wrapped_sample: String = og77._protect_cjk_wrapping("先点左边「区域」，把 1 号厂区开起来。")
+	check("I77: CJK wrap guard inserts word-joiner before punctuation & quotes",
+		wrapped_sample.contains("「\u2060") and wrapped_sample.contains("\u2060」") and wrapped_sample.contains("\u2060，") and wrapped_sample.contains("\u2060。"), true)
+
+	# Responsive widths & hit-test integrity across 1280x720, 1707x1230, 1920x1080, and narrow 700x640
+	var vp_specs := [
+		{"size": Vector2i(1280, 720), "min_w": 600.0, "max_w": 680.0},
+		{"size": Vector2i(1707, 1230), "min_w": 810.0, "max_w": 890.0},
+		{"size": Vector2i(1920, 1080), "min_w": 920.0, "max_w": 980.0},
+		{"size": Vector2i(700, 640), "min_w": 560.0, "max_w": 670.0},
+	]
+	for vs in vp_specs:
+		var sz: Vector2i = vs["size"]
+		get_root().size = sz
+		await process_frame
+		await process_frame
+		og77._update_geometry()
+		await process_frame
+		og77._update_geometry()
+		var cr: Rect2 = og77.radio_card.get_rect()
+		var vpr := Rect2(Vector2.ZERO, Vector2(sz.x, sz.y))
+		var av_r: Rect2 = og77.avatar_rect.get_global_rect()
+		var skip_r: Rect2 = og77.skip_btn.get_global_rect()
+		check("I77 %dx%d: card width responsive in range" % [sz.x, sz.y],
+			cr.size.x >= float(vs["min_w"]) and cr.size.x <= float(vs["max_w"]), true)
+		check("I77 %dx%d: card enclosed in viewport & zero overlap with hole" % [sz.x, sz.y],
+			vpr.encloses(cr) and (not og77.has_hole or not cr.intersects(og77.hole_rect)), true)
+		check("I77 %dx%d: avatar 1:1 square & zero overlap with skip button" % [sz.x, sz.y],
+			av_r.size.x >= 50.0 and absf(av_r.size.x - av_r.size.y) <= 1.5 and not av_r.intersects(skip_r), true)
+		check("I77 %dx%d: hole passes clicks & card captures clicks after resize" % [sz.x, sz.y],
+			og77.has_hole and not og77._has_point(og77.hole_rect.get_center()) and og77._has_point(cr.get_center()), true)
+
+	# Restore 1280x720 and verify clicking Region advances Act 1 cleanly
+	get_root().size = Vector2i(1280, 720)
+	await process_frame
+	og77._update_geometry()
+	g77.information_buttons["region"].pressed.emit()
+	await process_frame
+	check("I77: clicking Region advances ACT1_OPEN_REGION -> ACT1_UNLOCK_F01", og77.step_id, "ACT1_UNLOCK_F01")
+	g77.free()
+
 	print("ONBOARDING_REDESIGN failures=%d" % failures)
 	quit(1 if failures > 0 else 0)

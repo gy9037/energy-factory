@@ -20,6 +20,7 @@ signal skip_requested
 signal finish_requested
 
 const HEAT_DELAY_S := 2.0
+const LAOCHEN_AVATAR_PATH := "res://assets/formal/ui-remainder-v1/efui-avatar-laochen.svg"
 
 const CHAIN_META := {
 	"N1": {"name": "升压站（N1）", "line": "温度稳住了！现在把电送出去卖钱——先点「升压站（N1）」。", "place": "把升压站放到推荐亮格，或者地图上任意绿标合法格都行。"},
@@ -78,6 +79,17 @@ var hint_label: Label
 var finish_btn: Button
 var _card_style: StyleBoxFlat
 var _led_style: StyleBoxFlat
+var avatar_frame: PanelContainer
+var avatar_rect: TextureRect
+var _avatar_frame_style: StyleBoxFlat
+var hint_panel: PanelContainer
+var _hint_panel_style: StyleBoxFlat
+var hint_arrow: Label
+var hint_rich: RichTextLabel
+var _card_root_hb: HBoxContainer
+var _card_content_vb: VBoxContainer
+var _last_alert_mode := false
+var _last_farewell_mode := false
 
 
 func _ready() -> void:
@@ -98,35 +110,69 @@ func _build_radio_card() -> void:
 	radio_card.mouse_filter = Control.MOUSE_FILTER_STOP
 	radio_card.custom_minimum_size = Vector2(360, 0)
 	_card_style = StyleBoxFlat.new()
-	_card_style.bg_color = Color("#13222dF2")
-	_card_style.border_color = Color("#efb864")
-	_card_style.set_border_width_all(2)
-	_card_style.border_width_left = 5
-	_card_style.set_corner_radius_all(8)
-	_card_style.content_margin_left = 14
-	_card_style.content_margin_right = 14
-	_card_style.content_margin_top = 10
-	_card_style.content_margin_bottom = 10
-	_card_style.shadow_color = Color(0, 0, 0, 0.45)
-	_card_style.shadow_size = 8
+	_card_style.bg_color = Color("#11202bF5")
+	_card_style.border_color = Color("#d9a85b")
+	_card_style.set_border_width_all(1)
+	_card_style.border_width_left = 4
+	_card_style.set_corner_radius_all(10)
+	_card_style.content_margin_left = 18
+	_card_style.content_margin_right = 18
+	_card_style.content_margin_top = 14
+	_card_style.content_margin_bottom = 14
+	_card_style.shadow_color = Color(0, 0, 0, 0.55)
+	_card_style.shadow_size = 14
 	radio_card.add_theme_stylebox_override("panel", _card_style)
 	add_child(radio_card)
 
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 6)
-	radio_card.add_child(vb)
+	_card_root_hb = HBoxContainer.new()
+	_card_root_hb.name = "CardRootRow"
+	_card_root_hb.add_theme_constant_override("separation", 16)
+	radio_card.add_child(_card_root_hb)
+
+	avatar_frame = PanelContainer.new()
+	avatar_frame.name = "OldChenAvatarFrame"
+	avatar_frame.custom_minimum_size = Vector2(96, 96)
+	avatar_frame.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	avatar_frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_avatar_frame_style = StyleBoxFlat.new()
+	_avatar_frame_style.bg_color = Color("#0c171f")
+	_avatar_frame_style.border_color = Color("#c89b54")
+	_avatar_frame_style.set_border_width_all(2)
+	_avatar_frame_style.set_corner_radius_all(8)
+	_avatar_frame_style.content_margin_left = 3
+	_avatar_frame_style.content_margin_right = 3
+	_avatar_frame_style.content_margin_top = 3
+	_avatar_frame_style.content_margin_bottom = 3
+	avatar_frame.add_theme_stylebox_override("panel", _avatar_frame_style)
+	_card_root_hb.add_child(avatar_frame)
+
+	avatar_rect = TextureRect.new()
+	avatar_rect.name = "OldChenAvatar"
+	avatar_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	avatar_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	avatar_rect.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	avatar_rect.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	if ResourceLoader.exists(LAOCHEN_AVATAR_PATH):
+		avatar_rect.texture = load(LAOCHEN_AVATAR_PATH)
+	avatar_frame.add_child(avatar_rect)
+
+	_card_content_vb = VBoxContainer.new()
+	_card_content_vb.name = "CardContentCol"
+	_card_content_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_card_content_vb.add_theme_constant_override("separation", 8)
+	_card_root_hb.add_child(_card_content_vb)
 
 	var hdr := HBoxContainer.new()
 	hdr.add_theme_constant_override("separation", 8)
-	vb.add_child(hdr)
+	_card_content_vb.add_child(hdr)
 
 	led_dot = Panel.new()
 	led_dot.name = "RadioLed"
-	led_dot.custom_minimum_size = Vector2(10, 10)
+	led_dot.custom_minimum_size = Vector2(8, 8)
 	led_dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_led_style = StyleBoxFlat.new()
 	_led_style.bg_color = Color("#6be585")
-	_led_style.set_corner_radius_all(5)
+	_led_style.set_corner_radius_all(4)
 	led_dot.add_theme_stylebox_override("panel", _led_style)
 	hdr.add_child(led_dot)
 
@@ -134,18 +180,21 @@ func _build_radio_card() -> void:
 	title_label.name = "RadioTitle"
 	title_label.text = "CH-01 老陈 · 第 1/4 幕"
 	title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title_label.add_theme_font_size_override("font_size", 14)
-	title_label.add_theme_color_override("font_color", Color("#f6d38b"))
+	title_label.clip_text = true
+	title_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title_label.add_theme_font_size_override("font_size", 13)
+	title_label.add_theme_color_override("font_color", Color("#9fb6c4"))
 	hdr.add_child(title_label)
 
 	skip_btn = Button.new()
 	skip_btn.name = "SkipGuideBtn"
 	skip_btn.text = "跳过引导"
 	skip_btn.focus_mode = Control.FOCUS_NONE
+	skip_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
 	skip_btn.add_theme_font_size_override("font_size", 12)
 	var sb_skip := StyleBoxFlat.new()
-	sb_skip.bg_color = Color("#243947")
-	sb_skip.border_color = Color("#6e8796")
+	sb_skip.bg_color = Color("#1a2b37")
+	sb_skip.border_color = Color("#4d6675")
 	sb_skip.set_border_width_all(1)
 	sb_skip.set_corner_radius_all(4)
 	sb_skip.content_margin_left = 10
@@ -154,34 +203,77 @@ func _build_radio_card() -> void:
 	sb_skip.content_margin_bottom = 3
 	skip_btn.add_theme_stylebox_override("normal", sb_skip)
 	var sb_skip_h: StyleBoxFlat = sb_skip.duplicate()
-	sb_skip_h.bg_color = Color("#345063")
-	sb_skip_h.border_color = Color("#efb864")
+	sb_skip_h.bg_color = Color("#284050")
+	sb_skip_h.border_color = Color("#d9a85b")
 	skip_btn.add_theme_stylebox_override("hover", sb_skip_h)
 	skip_btn.add_theme_stylebox_override("pressed", sb_skip_h)
-	skip_btn.add_theme_color_override("font_color", Color("#eaf2f6"))
+	skip_btn.add_theme_color_override("font_color", Color("#b4c7d4"))
 	skip_btn.pressed.connect(func(): skip_requested.emit())
 	hdr.add_child(skip_btn)
 
 	body_label = Label.new()
 	body_label.name = "RadioLine"
 	body_label.text = ""
+	body_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body_label.custom_minimum_size = Vector2(332, 0)
-	body_label.add_theme_font_size_override("font_size", 14)
-	body_label.add_theme_color_override("font_color", Color("#f2f7fa"))
-	vb.add_child(body_label)
+	body_label.add_theme_font_size_override("font_size", 18)
+	body_label.add_theme_color_override("font_color", Color("#f7fbfd"))
+	body_label.add_theme_constant_override("line_spacing", 3)
+	_card_content_vb.add_child(body_label)
 
 	var foot := HBoxContainer.new()
-	foot.add_theme_constant_override("separation", 8)
-	vb.add_child(foot)
+	foot.add_theme_constant_override("separation", 10)
+	_card_content_vb.add_child(foot)
+
+	hint_panel = PanelContainer.new()
+	hint_panel.name = "RadioHintPanel"
+	hint_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_hint_panel_style = StyleBoxFlat.new()
+	_hint_panel_style.bg_color = Color("#1c303e")
+	_hint_panel_style.border_color = Color("#efb864")
+	_hint_panel_style.set_border_width_all(1)
+	_hint_panel_style.border_width_left = 4
+	_hint_panel_style.set_corner_radius_all(6)
+	_hint_panel_style.content_margin_left = 12
+	_hint_panel_style.content_margin_right = 12
+	_hint_panel_style.content_margin_top = 7
+	_hint_panel_style.content_margin_bottom = 7
+	hint_panel.add_theme_stylebox_override("panel", _hint_panel_style)
+	foot.add_child(hint_panel)
+
+	var hint_hb := HBoxContainer.new()
+	hint_hb.add_theme_constant_override("separation", 8)
+	hint_panel.add_child(hint_hb)
+
+	hint_arrow = Label.new()
+	hint_arrow.name = "RadioHintArrow"
+	hint_arrow.text = "▸"
+	hint_arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hint_arrow.add_theme_font_size_override("font_size", 16)
+	hint_arrow.add_theme_color_override("font_color", Color("#ffd97a"))
+	hint_hb.add_child(hint_arrow)
+
+	hint_rich = RichTextLabel.new()
+	hint_rich.name = "RadioHintRich"
+	hint_rich.bbcode_enabled = true
+	hint_rich.fit_content = true
+	hint_rich.scroll_active = false
+	hint_rich.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint_rich.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint_rich.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hint_rich.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hint_rich.add_theme_font_size_override("normal_font_size", 17)
+	hint_rich.add_theme_font_size_override("bold_font_size", 17)
+	hint_rich.add_theme_color_override("default_color", Color("#ffefc2"))
+	hint_hb.add_child(hint_rich)
 
 	hint_label = Label.new()
 	hint_label.name = "RadioHint"
 	hint_label.text = ""
-	hint_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint_label.visible = false
 	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint_label.add_theme_font_size_override("font_size", 12)
-	hint_label.add_theme_color_override("font_color", Color("#9fc2d4"))
+	hint_label.add_theme_font_size_override("font_size", 17)
+	hint_label.add_theme_color_override("font_color", Color("#ffefc2"))
 	foot.add_child(hint_label)
 
 	finish_btn = Button.new()
@@ -189,25 +281,25 @@ func _build_radio_card() -> void:
 	finish_btn.text = "正式接管电厂"
 	finish_btn.focus_mode = Control.FOCUS_NONE
 	finish_btn.visible = false
-	finish_btn.add_theme_font_size_override("font_size", 13)
+	finish_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	finish_btn.add_theme_font_size_override("font_size", 15)
 	var sb_fin := StyleBoxFlat.new()
-	sb_fin.bg_color = Color("#d99a36")
-	sb_fin.border_color = Color("#ffe09e")
+	sb_fin.bg_color = Color("#e0a23a")
+	sb_fin.border_color = Color("#ffe6a8")
 	sb_fin.set_border_width_all(1)
-	sb_fin.set_corner_radius_all(4)
-	sb_fin.content_margin_left = 12
-	sb_fin.content_margin_right = 12
-	sb_fin.content_margin_top = 5
-	sb_fin.content_margin_bottom = 5
+	sb_fin.set_corner_radius_all(6)
+	sb_fin.content_margin_left = 16
+	sb_fin.content_margin_right = 16
+	sb_fin.content_margin_top = 8
+	sb_fin.content_margin_bottom = 8
 	finish_btn.add_theme_stylebox_override("normal", sb_fin)
 	var sb_fin_h: StyleBoxFlat = sb_fin.duplicate()
-	sb_fin_h.bg_color = Color("#ebb04b")
+	sb_fin_h.bg_color = Color("#f0b54e")
 	finish_btn.add_theme_stylebox_override("hover", sb_fin_h)
 	finish_btn.add_theme_stylebox_override("pressed", sb_fin_h)
 	finish_btn.add_theme_color_override("font_color", Color("#101a21"))
 	finish_btn.pressed.connect(func(): finish_requested.emit())
 	foot.add_child(finish_btn)
-
 
 func reset_state() -> void:
 	active = false
@@ -546,26 +638,103 @@ func sync(fm, task_eval: Dictionary) -> void:
 			hint_txt = "点击左侧高亮的「研究」入口"
 
 	title_label.text = title_txt
-	body_label.text = line_txt
+	body_label.text = _protect_cjk_wrapping(line_txt)
 	hint_label.text = hint_txt
 	_apply_card_mood(alert_mode, farewell_mode)
+	_set_hint_display(hint_txt, alert_mode, farewell_mode)
 	_update_geometry()
 	queue_redraw()
 
 
+func _protect_cjk_wrapping(raw: String) -> String:
+	if raw.is_empty():
+		return raw
+	const WJ := "⁠"
+	var out := raw
+	# Keep opening/closing CJK quotes attached to enclosed short labels (e.g. 「区域」)
+	out = out.replace("「", "「" + WJ)
+	out = out.replace("『", "『" + WJ)
+	# Prevent leading-punctuation orphans at line starts
+	for ch in ["，", "。", "！", "？", "、", "：", "；", "」", "』", "）", "…", ".", ",", "!", "?"]:
+		out = out.replace(ch, WJ + ch)
+	return out
+
+
+func _set_hint_display(hint_txt: String, alert_mode: bool, farewell_mode: bool) -> void:
+	if hint_panel != null:
+		hint_panel.visible = not hint_txt.is_empty()
+	if hint_rich == null:
+		return
+	var safe := _protect_cjk_wrapping(hint_txt).replace("[", "[lb]")
+	var accent_hex := "#ffe27d"
+	if alert_mode:
+		accent_hex = "#ff9d8a"
+	elif farewell_mode:
+		accent_hex = "#8ff5a8"
+	# Spotlight quoted action targets like 「区域」 / 「建造」 / 「研究」
+	var bb := ""
+	var i := 0
+	while i < safe.length():
+		var open_idx := safe.find("「", i)
+		if open_idx == -1:
+			bb += safe.substr(i)
+			break
+		var close_idx := safe.find("」", open_idx + 1)
+		if close_idx == -1:
+			bb += safe.substr(i)
+			break
+		bb += safe.substr(i, open_idx - i)
+		var token := safe.substr(open_idx, close_idx - open_idx + 1)
+		bb += "[b][color=%s]%s[/color][/b]" % [accent_hex, token]
+		i = close_idx + 1
+	hint_rich.text = bb
+
+
 func _apply_card_mood(alert_mode: bool, farewell_mode: bool) -> void:
+	_last_alert_mode = alert_mode
+	_last_farewell_mode = farewell_mode
 	if alert_mode:
 		_card_style.border_color = Color("#f06449")
-		title_label.add_theme_color_override("font_color", Color("#ff9c8a"))
+		if _avatar_frame_style != null:
+			_avatar_frame_style.border_color = Color("#f06449")
+		title_label.add_theme_color_override("font_color", Color("#dfa397"))
 		_led_style.bg_color = Color("#ff5e42")
+		if _hint_panel_style != null:
+			_hint_panel_style.bg_color = Color("#341c1d")
+			_hint_panel_style.border_color = Color("#ff6b52")
+		if hint_arrow != null:
+			hint_arrow.text = "▲"
+			hint_arrow.add_theme_color_override("font_color", Color("#ff8b78"))
+		if hint_rich != null:
+			hint_rich.add_theme_color_override("default_color", Color("#ffd8d0"))
 	elif farewell_mode:
-		_card_style.border_color = Color("#6be585")
-		title_label.add_theme_color_override("font_color", Color("#9cf2ad"))
+		_card_style.border_color = Color("#5fd67a")
+		if _avatar_frame_style != null:
+			_avatar_frame_style.border_color = Color("#5fd67a")
+		title_label.add_theme_color_override("font_color", Color("#98d4a6"))
 		_led_style.bg_color = Color("#6be585")
+		if _hint_panel_style != null:
+			_hint_panel_style.bg_color = Color("#162f23")
+			_hint_panel_style.border_color = Color("#6be585")
+		if hint_arrow != null:
+			hint_arrow.text = "✦"
+			hint_arrow.add_theme_color_override("font_color", Color("#8ff5a8"))
+		if hint_rich != null:
+			hint_rich.add_theme_color_override("default_color", Color("#d3fbe0"))
 	else:
-		_card_style.border_color = Color("#efb864")
-		title_label.add_theme_color_override("font_color", Color("#f6d38b"))
+		_card_style.border_color = Color("#d9a85b")
+		if _avatar_frame_style != null:
+			_avatar_frame_style.border_color = Color("#c89b54")
+		title_label.add_theme_color_override("font_color", Color("#9fb6c4"))
 		_led_style.bg_color = Color("#efb864")
+		if _hint_panel_style != null:
+			_hint_panel_style.bg_color = Color("#1c303e")
+			_hint_panel_style.border_color = Color("#efb864")
+		if hint_arrow != null:
+			hint_arrow.text = "▸"
+			hint_arrow.add_theme_color_override("font_color", Color("#ffd97a"))
+		if hint_rich != null:
+			hint_rich.add_theme_color_override("default_color", Color("#ffefc2"))
 
 
 func _hide_overlay() -> void:
@@ -587,7 +756,9 @@ func advance_heat_timer(dt: float) -> void:
 			sync(host, host._task_eval)
 	elif hint_label != null and step_id == "ACT2_HEAT_WAIT":
 		var rem: float = maxf(0.0, HEAT_DELAY_S - heat_wait_elapsed)
-		hint_label.text = "监测升温中（%.1fs）……" % rem
+		var wait_hint := "监测升温中（%.1fs）……" % rem
+		hint_label.text = wait_hint
+		_set_hint_display(wait_hint, _last_alert_mode, _last_farewell_mode)
 
 
 func _ui_sig(fm) -> Array:
@@ -659,16 +830,42 @@ func _update_geometry() -> void:
 	_position_radio_card(vp)
 
 
+func _compute_target_card_width(vp_w: float, margin: float, is_farewell: bool) -> float:
+	var max_avail := maxf(320.0, vp_w - margin * 2.0)
+	var target := vp_w * 0.50
+	if vp_w >= 960.0:
+		target = clampf(roundf(target), 640.0, 960.0)
+	else:
+		target = clampf(roundf(vp_w * 0.88), 320.0, 640.0)
+	if is_farewell:
+		target = minf(target, 740.0)
+	return minf(target, max_avail)
+
+
 func _position_radio_card(vp: Rect2) -> void:
 	if radio_card == null:
 		return
-	var margin := 16.0
-	var card_w := clampf(390.0, 320.0, maxf(320.0, vp.size.x - margin * 2.0))
+	var margin := 16.0 if vp.size.x < 960.0 else 20.0
+	var compact := vp.size.x < 760.0
+	if avatar_frame != null:
+		var av_sz := 72.0 if compact else 96.0
+		if avatar_frame.custom_minimum_size.x != av_sz:
+			avatar_frame.custom_minimum_size = Vector2(av_sz, av_sz)
+	if _card_root_hb != null:
+		_card_root_hb.add_theme_constant_override("separation", 12 if compact else 16)
+	if body_label != null:
+		body_label.add_theme_font_size_override("font_size", 16 if compact else 18)
+	if hint_rich != null:
+		var h_sz := 15 if compact else 17
+		hint_rich.add_theme_font_size_override("normal_font_size", h_sz)
+		hint_rich.add_theme_font_size_override("bold_font_size", h_sz)
+
+	var card_w := _compute_target_card_width(vp.size.x, margin, step_id == "ACT4_FAREWELL")
 	radio_card.custom_minimum_size.x = card_w
-	radio_card.size.x = card_w
+	radio_card.size = Vector2(card_w, 0.0)
 	var ms := radio_card.get_combined_minimum_size()
-	var cw := maxf(card_w, ms.x)
-	var ch := maxf(104.0, ms.y)
+	var cw := minf(maxf(card_w, ms.x), maxf(320.0, vp.size.x - margin * 2.0))
+	var ch := maxf(124.0, maxf(ms.y, radio_card.size.y))
 	radio_card.size = Vector2(cw, ch)
 
 	if step_id == "ACT4_FAREWELL":
