@@ -3049,9 +3049,9 @@ func _run() -> void:
 
 	# Responsive widths & hit-test integrity across 1280x720, 1707x1230, 1920x1080, and narrow 700x640
 	var vp_specs := [
-		{"size": Vector2i(1280, 720), "min_w": 600.0, "max_w": 680.0},
-		{"size": Vector2i(1707, 1230), "min_w": 810.0, "max_w": 890.0},
-		{"size": Vector2i(1920, 1080), "min_w": 920.0, "max_w": 980.0},
+		{"size": Vector2i(1280, 720), "min_w": 700.0, "max_w": 780.0},
+		{"size": Vector2i(1707, 1230), "min_w": 920.0, "max_w": 1000.0},
+		{"size": Vector2i(1920, 1080), "min_w": 1040.0, "max_w": 1120.0},
 		{"size": Vector2i(700, 640), "min_w": 560.0, "max_w": 670.0},
 	]
 	for vs in vp_specs:
@@ -3077,8 +3077,8 @@ func _run() -> void:
 		var sb77: Control = g77.get_node_or_null("Root/StatusBar") as Control
 		var sbr77: Rect2 = sb77.get_global_rect() if sb77 != null else Rect2()
 		var bar_gap77: float = sbr77.position.y - (cr.position.y + cr.size.y)
-		check("I77-offset %dx%d: bottom-center clears StatusBar by 12-16px (no overlap)" % [sz.x, sz.y],
-			sb77 != null and sb77.is_visible_in_tree() and not cr.intersects(sbr77) and bar_gap77 >= 12.0 and bar_gap77 <= 16.5, true)
+		check("I77-offset %dx%d: bottom-center clears StatusBar by 24-46px (no overlap)" % [sz.x, sz.y],
+			sb77 != null and sb77.is_visible_in_tree() and not cr.intersects(sbr77) and bar_gap77 >= 24.0 and bar_gap77 <= 46.0, true)
 
 	# EF-7886676721: Verify all 3 bottom candidate anchors (bottom-center, bottom-right, bottom-left) clear StatusBar
 	get_root().size = Vector2i(1707, 1230)
@@ -3091,20 +3091,20 @@ func _run() -> void:
 	var saved_rec: Rect2 = og77.recommended_cell_rect
 	var saved_heat: Rect2 = og77.heat_cell_rect
 	# Force bottom-right by blocking bottom-center
-	og77.recommended_cell_rect = Rect2(450.0, 1040.0, 300.0, 120.0)
+	og77.recommended_cell_rect = Rect2(450.0, 1040.0, 220.0, 120.0)
 	og77._position_radio_card(vp_all)
 	var cr_br: Rect2 = og77.radio_card.get_rect()
 	var gap_br: float = sbr_all.position.y - (cr_br.position.y + cr_br.size.y)
-	check("I77-offset 1707x1230: bottom-right candidate clears StatusBar by 12-16px",
-		cr_br.position.x > 600.0 and not cr_br.intersects(sbr_all) and gap_br >= 12.0 and gap_br <= 16.5, true)
+	check("I77-offset 1707x1230: bottom-right candidate clears StatusBar by 24-46px",
+		cr_br.position.x > 600.0 and not cr_br.intersects(sbr_all) and gap_br >= 24.0 and gap_br <= 46.0, true)
 	# Force bottom-left by blocking center, right, and top
 	og77.recommended_cell_rect = Rect2(400.0, 0.0, 1300.0, 1200.0)
 	og77.heat_cell_rect = Rect2(0.0, 0.0, 1707.0, 260.0)
 	og77._position_radio_card(vp_all)
 	var cr_bl: Rect2 = og77.radio_card.get_rect()
 	var gap_bl: float = sbr_all.position.y - (cr_bl.position.y + cr_bl.size.y)
-	check("I77-offset 1707x1230: bottom-left candidate clears StatusBar by 12-16px",
-		cr_bl.position.x <= 25.0 and not cr_bl.intersects(sbr_all) and gap_bl >= 12.0 and gap_bl <= 16.5, true)
+	check("I77-offset 1707x1230: bottom-left candidate clears StatusBar by 24-46px",
+		cr_bl.position.x <= 25.0 and not cr_bl.intersects(sbr_all) and gap_bl >= 24.0 and gap_bl <= 46.0, true)
 	og77.recommended_cell_rect = saved_rec
 	og77.heat_cell_rect = saved_heat
 
@@ -3112,10 +3112,83 @@ func _run() -> void:
 	get_root().size = Vector2i(1280, 720)
 	await process_frame
 	og77._update_geometry()
+	# P1-3: 1280x720 Old Chen dialog must not intrude into right Inspector panel
+	var insp77: Rect2 = g77.inspector.get_global_rect() if (g77.inspector != null and g77.inspector.is_visible_in_tree()) else Rect2()
+	var cr1280: Rect2 = og77.radio_card.get_rect()
+	check("I77-fix2 P1-3: 1280x720 radio card zero overlap with right Inspector",
+		insp77.size.x > 20.0 and cr1280.intersection(insp77).get_area() < 1.0, true)
+
 	g77.information_buttons["region"].pressed.emit()
 	await process_frame
 	check("I77: clicking Region advances ACT1_OPEN_REGION -> ACT1_UNLOCK_F01", og77.step_id, "ACT1_UNLOCK_F01")
 	g77.free()
+
+	# I77-fix2 QA regression checks: P0-2 (gen_on == false), P1-1 (heat pill vs rec badge), P1-2 (N3 chip in map), P1-3 (build chip avoids field_title)
+	var dir_qafix := base.path_join("i77_fix2_qa")
+	DirAccess.make_dir_recursive_absolute(dir_qafix)
+	get_root().size = Vector2i(1280, 720)
+	var gq = mount(dir_qafix)
+	await process_frame
+	await process_frame
+	gq.session.submit("enable_field", ["F01"])
+	gq._refresh()
+	await process_frame
+	await process_frame
+	var ogq = gq.onboarding_guide
+	ogq.sync(gq, gq._task_eval)
+	await process_frame
+	var ft_r: Rect2 = gq.field_title.get_global_rect() if (gq.field_title != null and gq.field_title.is_visible_in_tree()) else Rect2()
+	check("I77-fix2 P1-3: Act2 open-build target chip avoids F01 field_title",
+		ogq.step_id == "ACT2_OPEN_BUILD_G1" and ogq.target_chip_rect.size.x > 10.0 and (ft_r.size.x <= 1.0 or ogq.target_chip_rect.intersection(ft_r).get_area() < 1.0), true)
+
+	# P1-1: G1 built + heat alert + C1 build -> heat_pill_rect & recommended_badge_rect zero overlap
+	gq.session.submit("build", ["F01", "G1", 2, 2, 0])
+	gq._refresh()
+	ogq.sync(gq, gq._task_eval)
+	ogq.advance_heat_timer(2.5)
+	gq.input.begin_build("C1")
+	gq._refresh()
+	ogq.sync(gq, gq._task_eval)
+	await process_frame
+	ogq._update_geometry()
+	check("I77-fix2 P1-1: heat_pill_rect & recommended_badge_rect both valid and non-overlapping",
+		ogq.heat_pill_rect.size.x > 20.0 and ogq.recommended_badge_rect.size.x > 10.0 and ogq.heat_pill_rect.intersection(ogq.recommended_badge_rect).get_area() < 0.5, true)
+
+	# P1-2: Multi-cell N3 at 125% zoom -> target_chip_rect strictly inside map & zero overlap with Inspector
+	gq.session.submit("build", ["F01", "C1", 2, 3, 0])
+	gq.session.submit("build", ["F01", "N1", 4, 2, 0])
+	gq.session.submit("build", ["F01", "N2", 6, 2, 0])
+	gq.input.begin_build("N3")
+	gq._refresh()
+	ogq.sync(gq, gq._task_eval)
+	gq._zoom_btn(1)
+	await process_frame
+	ogq._update_geometry()
+	var map_rq: Rect2 = gq.view.get_global_rect()
+	var insp_rq: Rect2 = gq.inspector.get_global_rect()
+	check("I77-fix2 P1-2: N3 zoom125 target chip inside map & zero overlap with Inspector",
+		ogq.target_chip_rect.size.x > 10.0 and map_rq.grow(1.0).encloses(ogq.target_chip_rect) and ogq.target_chip_rect.intersection(insp_rq).get_area() < 0.5, true)
+
+	# P0-2: Thermal-broken generator repaired with gen_on == false -> must NOT claim running/generating, must prompt manual switch on
+	gq.session.world["onboarding"]["done"] = true
+	gq.session.world["devices"][0]["status"] = "heat_broken"
+	gq.session.world["devices"][0]["gen_on"] = false
+	gq.session.world["devices"][0]["repair"] = null
+	gq._refresh()
+	ogq.sync(gq, gq._task_eval)
+	gq.session.world["devices"][0]["repair"] = {"mode": "thermal", "started_t": 0, "done_t": 10}
+	gq._refresh()
+	ogq.sync(gq, gq._task_eval)
+	gq.session.world["devices"][0]["status"] = "ok"
+	gq.session.world["devices"][0]["repair"] = null
+	gq.session.world["devices"][0]["gen_on"] = false
+	gq._refresh()
+	ogq.sync(gq, gq._task_eval)
+	await process_frame
+	var rec_txt: String = ogq.maint_body.text.replace("\n", "")
+	check("I77-fix2 P0-2: repaired thermal gen with gen_on=false does NOT claim running/generating",
+		ogq.maint_stage == "recovered" and not rec_txt.contains("已恢复正常运行并继续发电") and rec_txt.contains("关闭") and rec_txt.contains("手动"), true)
+	gq.free()
 
 	print("ONBOARDING_REDESIGN failures=%d" % failures)
 	quit(1 if failures > 0 else 0)

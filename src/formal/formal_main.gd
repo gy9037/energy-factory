@@ -1734,6 +1734,13 @@ func _build_ui() -> void:
 	onboarding_guide = OnboardingGuide.new()
 	onboarding_guide.skip_requested.connect(_skip_guide)
 	onboarding_guide.finish_requested.connect(_finish_guide)
+	onboarding_guide.open_tasks_requested.connect(_open_tutorial)
+	onboarding_guide.open_help_requested.connect(func(): open_help())
+	onboarding_guide.open_devices_requested.connect(func(dev_id: int):
+		if dev_id > 0:
+			selected = dev_id
+		_open_information("devices"))
+	onboarding_guide.locate_device_requested.connect(_locate_and_select_device)
 	add_child(onboarding_guide)
 	_guide_highlight = onboarding_guide
 	var sync_og := func():
