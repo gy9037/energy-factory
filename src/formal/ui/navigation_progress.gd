@@ -3,6 +3,7 @@ extends RefCounted
 ## Never alters World schema-1 keys or grants tech directly.
 
 const Store = preload("res://src/formal/save/world_store.gd")
+const SaveRoot = preload("res://src/formal/save/save_root.gd")
 const PAGES := ["region", "build", "research", "devices", "operations"]
 const PREFS := "navigation-progress.txt"
 
@@ -16,6 +17,8 @@ static func default_state() -> Dictionary:
 		"devices_visited": false,
 		"offline_settled": false,
 		"claimed": {},
+		"maint_dismissed": {},
+		"maint_pending": {},
 		"nav_valid": false,
 	}
 
@@ -56,6 +59,24 @@ static func restore(root_path: String) -> Dictionary:
 				st["claimed"][tid] = true
 			else:
 				all_valid = false
+		elif line.begins_with("maint_dismissed:"):
+			var mk := line.substr(16)
+			if mk != "":
+				st["maint_dismissed"][mk] = true
+			else:
+				all_valid = false
+		elif line.begins_with("maint_pending:"):
+			var mp := line.substr(14).split(":", false)
+			if mp.size() == 3 and mp[0].is_valid_int() and mp[1].is_valid_int() and mp[2].is_valid_int():
+				var pdid := int(mp[0])
+				var pth := int(mp[1])
+				var pend := int(mp[2])
+				if pdid > 0 and (pth == 0 or pth == 1) and pend >= 0:
+					st["maint_pending"][pdid] = {"thermal": pth == 1, "end_t": pend}
+				else:
+					all_valid = false
+			else:
+				all_valid = false
 		else:
 			all_valid = false
 	st["nav_valid"] = all_valid and non_empty > 0
@@ -93,6 +114,20 @@ static func remember(store, st: Dictionary) -> Dictionary:
 	claimed_keys.sort()
 	for tid in claimed_keys:
 		lines.append("claimed:" + str(tid))
+	var maint_keys: Array = st.get("maint_dismissed", {}).keys()
+	maint_keys.sort()
+	for mk in maint_keys:
+		lines.append("maint_dismissed:" + str(mk))
+	var mp_map: Dictionary = st.get("maint_pending", {})
+	var mp_ids: Array[int] = []
+	for k in mp_map.keys():
+		mp_ids.append(int(k))
+	mp_ids.sort()
+	for pdid in mp_ids:
+		var ent: Dictionary = mp_map.get(pdid, mp_map.get(str(pdid), {}))
+		if ent.is_empty():
+			continue
+		lines.append("maint_pending:%d:%d:%d" % [pdid, 1 if bool(ent.get("thermal", false)) else 0, int(ent.get("end_t", 0))])
 	file.store_string("\n".join(lines))
 	file.flush()
 	var f_err := file.get_error()
@@ -104,6 +139,7 @@ static func remember(store, st: Dictionary) -> Dictionary:
 	var rn_err := DirAccess.rename_absolute(pending, target)
 	if rn_err != OK:
 		return {"ok": false, "error": "rename_failed:%d" % rn_err}
+	SaveRoot.sync_web_fs()
 	return {"ok": true, "error": ""}
 
 
