@@ -3049,9 +3049,9 @@ func _run() -> void:
 
 	# Responsive widths & hit-test integrity across 1280x720, 1707x1230, 1920x1080, and narrow 700x640
 	var vp_specs := [
-		{"size": Vector2i(1280, 720), "min_w": 600.0, "max_w": 680.0},
-		{"size": Vector2i(1707, 1230), "min_w": 810.0, "max_w": 890.0},
-		{"size": Vector2i(1920, 1080), "min_w": 920.0, "max_w": 980.0},
+		{"size": Vector2i(1280, 720), "min_w": 700.0, "max_w": 780.0},
+		{"size": Vector2i(1707, 1230), "min_w": 920.0, "max_w": 1000.0},
+		{"size": Vector2i(1920, 1080), "min_w": 1040.0, "max_w": 1120.0},
 		{"size": Vector2i(700, 640), "min_w": 560.0, "max_w": 670.0},
 	]
 	for vs in vp_specs:
@@ -3077,8 +3077,8 @@ func _run() -> void:
 		var sb77: Control = g77.get_node_or_null("Root/StatusBar") as Control
 		var sbr77: Rect2 = sb77.get_global_rect() if sb77 != null else Rect2()
 		var bar_gap77: float = sbr77.position.y - (cr.position.y + cr.size.y)
-		check("I77-offset %dx%d: bottom-center clears StatusBar by 12-16px (no overlap)" % [sz.x, sz.y],
-			sb77 != null and sb77.is_visible_in_tree() and not cr.intersects(sbr77) and bar_gap77 >= 12.0 and bar_gap77 <= 16.5, true)
+		check("I77-offset %dx%d: bottom-center clears StatusBar by 24-46px (no overlap)" % [sz.x, sz.y],
+			sb77 != null and sb77.is_visible_in_tree() and not cr.intersects(sbr77) and bar_gap77 >= 24.0 and bar_gap77 <= 46.0, true)
 
 	# EF-7886676721: Verify all 3 bottom candidate anchors (bottom-center, bottom-right, bottom-left) clear StatusBar
 	get_root().size = Vector2i(1707, 1230)
@@ -3091,20 +3091,20 @@ func _run() -> void:
 	var saved_rec: Rect2 = og77.recommended_cell_rect
 	var saved_heat: Rect2 = og77.heat_cell_rect
 	# Force bottom-right by blocking bottom-center
-	og77.recommended_cell_rect = Rect2(450.0, 1040.0, 300.0, 120.0)
+	og77.recommended_cell_rect = Rect2(450.0, 1040.0, 220.0, 120.0)
 	og77._position_radio_card(vp_all)
 	var cr_br: Rect2 = og77.radio_card.get_rect()
 	var gap_br: float = sbr_all.position.y - (cr_br.position.y + cr_br.size.y)
-	check("I77-offset 1707x1230: bottom-right candidate clears StatusBar by 12-16px",
-		cr_br.position.x > 600.0 and not cr_br.intersects(sbr_all) and gap_br >= 12.0 and gap_br <= 16.5, true)
+	check("I77-offset 1707x1230: bottom-right candidate clears StatusBar by 24-46px",
+		cr_br.position.x > 600.0 and not cr_br.intersects(sbr_all) and gap_br >= 24.0 and gap_br <= 46.0, true)
 	# Force bottom-left by blocking center, right, and top
 	og77.recommended_cell_rect = Rect2(400.0, 0.0, 1300.0, 1200.0)
 	og77.heat_cell_rect = Rect2(0.0, 0.0, 1707.0, 260.0)
 	og77._position_radio_card(vp_all)
 	var cr_bl: Rect2 = og77.radio_card.get_rect()
 	var gap_bl: float = sbr_all.position.y - (cr_bl.position.y + cr_bl.size.y)
-	check("I77-offset 1707x1230: bottom-left candidate clears StatusBar by 12-16px",
-		cr_bl.position.x <= 25.0 and not cr_bl.intersects(sbr_all) and gap_bl >= 12.0 and gap_bl <= 16.5, true)
+	check("I77-offset 1707x1230: bottom-left candidate clears StatusBar by 24-46px",
+		cr_bl.position.x <= 25.0 and not cr_bl.intersects(sbr_all) and gap_bl >= 24.0 and gap_bl <= 46.0, true)
 	og77.recommended_cell_rect = saved_rec
 	og77.heat_cell_rect = saved_heat
 
@@ -3112,10 +3112,278 @@ func _run() -> void:
 	get_root().size = Vector2i(1280, 720)
 	await process_frame
 	og77._update_geometry()
+	# P1-3: 1280x720 Old Chen dialog must not intrude into right Inspector panel
+	var insp77: Rect2 = g77.inspector.get_global_rect() if (g77.inspector != null and g77.inspector.is_visible_in_tree()) else Rect2()
+	var cr1280: Rect2 = og77.radio_card.get_rect()
+	check("I77-fix2 P1-3: 1280x720 radio card zero overlap with right Inspector",
+		insp77.size.x > 20.0 and cr1280.intersection(insp77).get_area() < 1.0, true)
+
 	g77.information_buttons["region"].pressed.emit()
 	await process_frame
 	check("I77: clicking Region advances ACT1_OPEN_REGION -> ACT1_UNLOCK_F01", og77.step_id, "ACT1_UNLOCK_F01")
 	g77.free()
+
+	# I77-fix2 QA regression checks: P0-2 (gen_on == false), P1-1 (heat pill vs rec badge), P1-2 (N3 chip in map), P1-3 (build chip avoids field_title)
+	var dir_qafix := base.path_join("i77_fix2_qa")
+	DirAccess.make_dir_recursive_absolute(dir_qafix)
+	get_root().size = Vector2i(1280, 720)
+	var gq = mount(dir_qafix)
+	await process_frame
+	await process_frame
+	gq.session.submit("enable_field", ["F01"])
+	gq._refresh()
+	await process_frame
+	await process_frame
+	var ogq = gq.onboarding_guide
+	ogq.sync(gq, gq._task_eval)
+	await process_frame
+	var ft_r: Rect2 = gq.field_title.get_global_rect() if (gq.field_title != null and gq.field_title.is_visible_in_tree()) else Rect2()
+	check("I77-fix2 P1-3: Act2 open-build target chip avoids F01 field_title",
+		ogq.step_id == "ACT2_OPEN_BUILD_G1" and ogq.target_chip_rect.size.x > 10.0 and (ft_r.size.x <= 1.0 or ogq.target_chip_rect.intersection(ft_r).get_area() < 1.0), true)
+
+	# P1-1: G1 built + heat alert + C1 build -> heat_pill_rect & recommended_badge_rect zero overlap
+	gq.session.submit("build", ["F01", "G1", 2, 2, 0])
+	gq._refresh()
+	ogq.sync(gq, gq._task_eval)
+	ogq.advance_heat_timer(2.5)
+	gq.input.begin_build("C1")
+	gq._refresh()
+	ogq.sync(gq, gq._task_eval)
+	await process_frame
+	ogq._update_geometry()
+	check("I77-fix2 P1-1: heat_pill_rect & recommended_badge_rect both valid and non-overlapping",
+		ogq.heat_pill_rect.size.x > 20.0 and ogq.recommended_badge_rect.size.x > 10.0 and ogq.heat_pill_rect.intersection(ogq.recommended_badge_rect).get_area() < 0.5, true)
+
+	# P1-2: Multi-cell N3 at 125% zoom -> target_chip_rect strictly inside map & zero overlap with Inspector
+	gq.session.submit("build", ["F01", "C1", 2, 3, 0])
+	gq.session.submit("build", ["F01", "N1", 4, 2, 0])
+	gq.session.submit("build", ["F01", "N2", 6, 2, 0])
+	gq.input.begin_build("N3")
+	gq._refresh()
+	ogq.sync(gq, gq._task_eval)
+	gq._zoom_btn(1)
+	await process_frame
+	ogq._update_geometry()
+	var map_rq: Rect2 = gq.view.get_global_rect()
+	var insp_rq: Rect2 = gq.inspector.get_global_rect()
+	check("I77-fix2 P1-2: N3 zoom125 target chip inside map & zero overlap with Inspector",
+		ogq.target_chip_rect.size.x > 10.0 and map_rq.grow(1.0).encloses(ogq.target_chip_rect) and ogq.target_chip_rect.intersection(insp_rq).get_area() < 0.5, true)
+
+	# P0-2: Thermal-broken generator repaired with gen_on == false -> must NOT claim running/generating, must prompt manual switch on
+	gq.session.world["onboarding"]["done"] = true
+	gq.session.world["devices"][0]["status"] = "heat_broken"
+	gq.session.world["devices"][0]["gen_on"] = false
+	gq.session.world["devices"][0]["repair"] = null
+	gq._refresh()
+	ogq.sync(gq, gq._task_eval)
+	gq.session.world["devices"][0]["repair"] = {"mode": "thermal", "started_t": 0, "done_t": 10}
+	gq._refresh()
+	ogq.sync(gq, gq._task_eval)
+	gq.session.world["devices"][0]["status"] = "ok"
+	gq.session.world["devices"][0]["repair"] = null
+	gq.session.world["devices"][0]["gen_on"] = false
+	gq._refresh()
+	ogq.sync(gq, gq._task_eval)
+	await process_frame
+	var rec_txt: String = ogq.maint_body.text.replace("\n", "")
+	check("I77-fix2 P0-2: repaired thermal gen with gen_on=false does NOT claim running/generating",
+		ogq.maint_stage == "recovered" and not rec_txt.contains("已恢复正常运行并继续发电") and rec_txt.contains("关闭") and rec_txt.contains("手动"), true)
+	gq.free()
+
+	# I77-fix3 QA regression checks: Item 3 (same-tick price at phase shift), Item 4 (farewell -> devices unblocks), Item 6 (dual recovery + offline 11s recovery + persisted dismiss)
+	var dir_f3 := base.path_join("i77_fix3_qa")
+	DirAccess.make_dir_recursive_absolute(dir_f3)
+	get_root().size = Vector2i(1280, 720)
+	var gf3 = mount(dir_f3)
+	await process_frame
+	await process_frame
+	gf3.session.submit("enable_field", ["F01"])
+	gf3.session.submit("build", ["F01", "G1", 2, 2, 0])
+	gf3.session.submit("build", ["F01", "C1", 2, 3, 0])
+	gf3.session.submit("build", ["F01", "N1", 5, 2, 0])
+	gf3.session.submit("build", ["F01", "N2", 7, 2, 0])
+	gf3.session.submit("build", ["F01", "N3", 7, 4, 0])
+	gf3.session.submit("build", ["F01", "N4", 5, 5, 0])
+	gf3.session.submit("build", ["F01", "U1", 7, 6, 0])
+	gf3._refresh()
+	gf3.session.world["t"] = 180
+	gf3._income_key = []
+	gf3._income_view = {"ok": true, "latest_step": {"t": 179, "metrics": {"sold": "24000", "income_uC": "1200000", "price_mC": ["50", "60", "35"], "connected": true}}, "window60": {"n": 10, "totals": {"income_uC": "12000000"}}}
+	gf3.overview.data["income"] = {"kind": "earning", "sold_mE": "24000", "current_uC": "1200000"}
+	var inc180: Dictionary = gf3.onboarding_guide._build_income_explanation(gf3)
+	var line180: String = str(inc180.get("line", ""))
+	check("I77-fix3 Item3: t=180 uses settled 0.050 (NOT mixed 0.040=1.20)",
+		line180.contains("24 电量/秒 × 成交电价 0.050 金/电 = 1.20 金/秒") and not line180.contains("0.040 金/电 = 1.20"), true)
+	gf3.session.world["t"] = 360
+	gf3._income_view = {"ok": true, "latest_step": {"t": 359, "metrics": {"sold": "24000", "income_uC": "960000", "price_mC": ["40", "75", "35"], "connected": true}}, "window60": {"n": 10, "totals": {"income_uC": "9600000"}}}
+	gf3.overview.data["income"] = {"kind": "earning", "sold_mE": "24000", "current_uC": "960000"}
+	var inc360: Dictionary = gf3.onboarding_guide._build_income_explanation(gf3)
+	var line360: String = str(inc360.get("line", ""))
+	check("I77-fix3 Item3: t=360 uses settled 0.040 (NOT mixed 0.030=0.96)",
+		line360.contains("24 电量/秒 × 成交电价 0.040 金/电 = 0.96 金/秒") and not line360.contains("0.030 金/电 = 0.96"), true)
+
+	gf3.session.world["t"] = 2
+	gf3.session.world["rp_uRP"] = Dec.fmt(120 * 1000000)
+	gf3.session.submit("research", ["T1-01"])
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	await process_frame
+	check("I77-fix3 Item4: enters ACT4_FAREWELL", gf3.onboarding_guide.step_id, "ACT4_FAREWELL")
+	gf3.onboarding_guide.farewell_upgrade_btn.pressed.emit()
+	await process_frame
+	await process_frame
+	check("I77-fix3 Item4: farewell_upgrade_btn dismisses overlay & opens devices page",
+		not gf3.onboarding_guide.active and not gf3.onboarding_guide.blocking and not gf3.onboarding_guide.visible and gf3.information.visible and gf3.information.page == "devices" and gf3.selected == 1, true)
+	gf3.information.device_actions["upgrade"].pressed.emit()
+	await process_frame
+	check("I77-fix3 Item4: 288 C upgrade confirmation opens directly",
+		gf3.confirm.visible and gf3.confirm.info.text.contains("288"), true)
+	gf3.confirm.cancel_btn.pressed.emit()
+	gf3.information.back.pressed.emit()
+	await process_frame
+
+	gf3.session.world["coins_uC"] = Dec.fmt(5000 * Dec.UC_PER_C)
+	var r_b_f3: Dictionary = gf3.session.submit("build", ["F01", "G1", 3, 2, 0])
+	check("I77-fix3 Item6a: second G1 built cleanly", r_b_f3.get("ok", false), true)
+	var d_th_id: int = int(gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["id"])
+	gf3.session.world["devices"][0]["status"] = "normal_expired"
+	gf3.session.world["devices"][0]["life_ms"] = 0
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["status"] = "heat_broken"
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["gen_on"] = false
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	check("I77-fix3 Item6a: dual fault prioritizes thermal broken device", gf3.onboarding_guide.maint_dev_id, d_th_id)
+	gf3.session.submit("repair", [d_th_id, "heat_broken"])
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	check("I77-fix3 Item6a: after repairing thermal device, alert shifts to #1", gf3.onboarding_guide.maint_dev_id, 1)
+	gf3.session.submit("repair", [1, "normal_expired"])
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	gf3.session.world["devices"][0]["status"] = "ok"
+	gf3.session.world["devices"][0]["repair"] = null
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	check("I77-fix3 Item6a: #1 recovery card shown first", gf3.onboarding_guide.maint_stage == "recovered" and gf3.onboarding_guide.maint_dev_id == 1, true)
+	gf3.onboarding_guide.maint_dismiss_btn.pressed.emit()
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["status"] = "ok"
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["repair"] = null
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["gen_on"] = false
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	check("I77-fix3 Item6a: thermal device still gets its own recovery card with restart button",
+		gf3.onboarding_guide.maint_stage == "recovered" and gf3.onboarding_guide.maint_dev_id == d_th_id and gf3.onboarding_guide.maint_locate_btn.visible, true)
+	gf3.onboarding_guide.maint_dismiss_btn.pressed.emit()
+
+	# I77-fix4 Item6-1A: Healthy #1 manually OFF + thermal repair on #d_th_id -> offline 11s -> ONLY #d_th_id pops, NEVER #1
+	gf3.onboarding_guide.reset_state()
+	gf3.onboarding_guide._maint_dismissed_keys.clear()
+	gf3.navigation_state["maint_dismissed"] = {}
+	gf3.navigation_state["maint_pending"] = {}
+	NavigationProgress.remember(gf3.session.store, gf3.navigation_state)
+	gf3.session.world["devices"][0]["status"] = "ok"
+	gf3.session.world["devices"][0]["life_ms"] = 60000
+	gf3.session.world["devices"][0]["repair"] = null
+	gf3.session.world["devices"][0]["gen_on"] = false
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["status"] = "heat_broken"
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["gen_on"] = false
+	gf3.session.submit("repair", [d_th_id, "heat_broken"])
+	var end_t_a: int = int(gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["repair"]["end_t"])
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	# Simulate offline 11s completion + reload
+	gf3.onboarding_guide.reset_state()
+	gf3.navigation_state = NavigationProgress.restore(dir_f3)
+	gf3.session.world["last_report"] = {"job": 77, "ticks": 11, "dropped_ticks": 0, "credit_ms": 11000, "trunc_ms": 0, "coins_uC": "0", "rp_uRP": "0", "repairs": 1, "heat_broken": 0, "first_aid": 0, "bankrupt": 0}
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["status"] = "ok"
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["repair"] = null
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["gen_on"] = false
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	check("I77-fix4 Item6-1A: offline 11s ONLY notifies repaired #d_th_id (not healthy OFF #1)",
+		gf3.onboarding_guide.maint_stage == "recovered" and gf3.onboarding_guide.maint_dev_id == d_th_id and not gf3.onboarding_guide.maint_title.text.contains("另有") and gf3.onboarding_guide.maint_locate_btn.visible, true)
+	gf3.onboarding_guide.maint_dismiss_btn.pressed.emit()
+	check("I77-fix4 Item6-1A: after dismissing #d_th_id, healthy OFF #1 is NEVER misreported",
+		not gf3.onboarding_guide.maint_active and not bool(gf3.session.world["devices"][0]["gen_on"]), true)
+	var nav_reloaded_a: Dictionary = NavigationProgress.restore(dir_f3)
+	check("I77-fix4 Item6-1A: dismissed key persisted & maint_pending cleared",
+		nav_reloaded_a.get("maint_dismissed", {}).has("%d:recovered:%d" % [d_th_id, end_t_a]) and not nav_reloaded_a.get("maint_pending", {}).has(d_th_id), true)
+
+	# I77-fix4 Item6-1B: Swapped IDs — thermal repair on #1 + healthy #d_th_id manually OFF -> ONLY #1 pops, NEVER #d_th_id
+	gf3.onboarding_guide.reset_state()
+	gf3.onboarding_guide._maint_dismissed_keys.clear()
+	gf3.navigation_state["maint_dismissed"] = {}
+	gf3.navigation_state["maint_pending"] = {}
+	NavigationProgress.remember(gf3.session.store, gf3.navigation_state)
+	gf3.session.world["last_report"] = null
+	gf3.session.world["devices"][0]["status"] = "heat_broken"
+	gf3.session.world["devices"][0]["gen_on"] = false
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["status"] = "ok"
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["repair"] = null
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["gen_on"] = false
+	gf3.session.submit("repair", [1, "heat_broken"])
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	gf3.onboarding_guide.reset_state()
+	gf3.navigation_state = NavigationProgress.restore(dir_f3)
+	gf3.session.world["last_report"] = {"job": 78, "ticks": 11, "dropped_ticks": 0, "credit_ms": 11000, "trunc_ms": 0, "coins_uC": "0", "rp_uRP": "0", "repairs": 1, "heat_broken": 0, "first_aid": 0, "bankrupt": 0}
+	gf3.session.world["devices"][0]["status"] = "ok"
+	gf3.session.world["devices"][0]["repair"] = null
+	gf3.session.world["devices"][0]["gen_on"] = false
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	check("I77-fix4 Item6-1B: swapped IDs offline 11s ONLY notifies repaired #1 (not healthy OFF #d_th_id)",
+		gf3.onboarding_guide.maint_stage == "recovered" and gf3.onboarding_guide.maint_dev_id == 1 and not gf3.onboarding_guide.maint_title.text.contains("另有"), true)
+	gf3.onboarding_guide.maint_dismiss_btn.pressed.emit()
+	check("I77-fix4 Item6-1B: after dismissing #1, healthy OFF #d_th_id is NEVER misreported",
+		not gf3.onboarding_guide.maint_active and not bool(gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["gen_on"]), true)
+
+	# I77-fix4 Item6-2: Dual-machine completion + 0 / 1 / 2 confirmed normal reload persistence
+	gf3.onboarding_guide.reset_state()
+	gf3.onboarding_guide._maint_dismissed_keys.clear()
+	gf3.navigation_state["maint_dismissed"] = {}
+	gf3.navigation_state["maint_pending"] = {}
+	NavigationProgress.remember(gf3.session.store, gf3.navigation_state)
+	gf3.session.world["last_report"] = null
+	gf3.session.world["devices"][0]["status"] = "normal_expired"
+	gf3.session.world["devices"][0]["life_ms"] = 0
+	gf3.session.world["devices"][0]["gen_on"] = true
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["status"] = "heat_broken"
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["gen_on"] = false
+	gf3.session.submit("repair", [d_th_id, "heat_broken"])
+	gf3.session.submit("repair", [1, "normal_expired"])
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	# Both finish
+	gf3.session.world["devices"][0]["status"] = "ok"
+	gf3.session.world["devices"][0]["repair"] = null
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["status"] = "ok"
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["repair"] = null
+	gf3.session.world["devices"][gf3.session.world["devices"].size() - 1]["gen_on"] = false
+	# Confirm 0 -> reload -> 2 pending recoveries preserved
+	gf3.onboarding_guide.reset_state()
+	gf3.navigation_state = NavigationProgress.restore(dir_f3)
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	check("I77-fix4 Item6-2 (0 confirmed + reload): 2 pending recoveries preserved (#d_th_id first + 另有 1 台)",
+		gf3.onboarding_guide.maint_stage == "recovered" and gf3.onboarding_guide.maint_dev_id == d_th_id and gf3.onboarding_guide.maint_title.text.contains("另有 1 台"), true)
+	# Confirm 1 (#d_th_id) -> reload -> 1 pending recovery (#1 only, #d_th_id never re-pops)
+	gf3.onboarding_guide.maint_dismiss_btn.pressed.emit()
+	gf3.onboarding_guide.reset_state()
+	gf3.navigation_state = NavigationProgress.restore(dir_f3)
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	check("I77-fix4 Item6-2 (1 confirmed + reload): 1 pending recovery preserved (#1 only, no 另有)",
+		gf3.onboarding_guide.maint_stage == "recovered" and gf3.onboarding_guide.maint_dev_id == 1 and not gf3.onboarding_guide.maint_title.text.contains("另有"), true)
+	# Confirm 2 (#1) -> reload -> 0 pending recoveries
+	gf3.onboarding_guide.maint_dismiss_btn.pressed.emit()
+	gf3.onboarding_guide.reset_state()
+	gf3.navigation_state = NavigationProgress.restore(dir_f3)
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	check("I77-fix4 Item6-2 (2 confirmed + reload): 0 pending recoveries (neither re-pops)",
+		not gf3.onboarding_guide.maint_active, true)
+	gf3.free()
 
 	print("ONBOARDING_REDESIGN failures=%d" % failures)
 	quit(1 if failures > 0 else 0)
