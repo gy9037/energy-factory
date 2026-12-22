@@ -225,6 +225,8 @@ var _newly_unlocked_pages := {}
 var _task_eval: Dictionary = {}
 var _reward_pending := false
 var _legacy_migration_pending := false
+var _nav_persist_dirty := false
+var _nav_retry_acc := 0.0
 var _guide_highlight: Control
 var onboarding_guide: Control
 var _guide_pulse_t := 0.0
@@ -324,7 +326,12 @@ func _process(dt: float) -> void:
 	session.frame()
 	# Catch-up, a tick job running across frames or held commands (P-3): their progress every frame,
 	# and once more on the frame they end.
-	var busy: bool = session.state == "recovering" or not session.tick_job().is_empty() or session.queued() > 0
+	if _nav_persist_dirty:
+		_nav_retry_acc += dt
+		if _nav_retry_acc >= 0.5:
+			_nav_retry_acc = 0.0
+			persist_navigation_state()
+	var busy: bool = session.state == "recovering" or not session.tick_job().is_empty() or session.queued() > 0 or SaveRoot.web_fs_syncing() or SaveRoot.web_fs_sync_failed() or _nav_persist_dirty
 	if busy or _busy:
 		_refresh_save()
 		layout_dlg.refresh_status()
@@ -1734,6 +1741,15 @@ func _build_ui() -> void:
 	onboarding_guide = OnboardingGuide.new()
 	onboarding_guide.skip_requested.connect(_skip_guide)
 	onboarding_guide.finish_requested.connect(_finish_guide)
+	onboarding_guide.open_tasks_requested.connect(_open_tutorial)
+	onboarding_guide.open_help_requested.connect(func(): open_help())
+	onboarding_guide.open_devices_requested.connect(func(dev_id: int):
+		if onboarding_guide != null and onboarding_guide.active and onboarding_guide.step_id == "ACT4_FAREWELL":
+			_finish_guide()
+		if dev_id > 0:
+			selected = dev_id
+		_open_information("devices"))
+	onboarding_guide.locate_device_requested.connect(_locate_and_select_device)
 	add_child(onboarding_guide)
 	_guide_highlight = onboarding_guide
 	var sync_og := func():
@@ -2551,6 +2567,12 @@ func _refresh_save() -> void:
 			var q: int = session.queued()
 			if not j.is_empty():
 				top_save.text = "%s%s · 操作将排队" % [_job_text(j), _root_tag()] + ("（已排队 %d 个）" % q if q > 0 else "")
+			elif _nav_persist_dirty:
+				top_save.text = "导航记录待重试保存…"
+			elif SaveRoot.web_fs_sync_failed():
+				top_save.text = "保存同步失败"
+			elif SaveRoot.web_fs_syncing():
+				top_save.text = "正在同步保存…" + ("（剩 %d 个）" % q if q > 0 else "")
 			else:
 				# R3 S1b: the bar says 已保存; the generation and the verification-dir tag are in the tooltip.
 				top_save.text = "已保存" + (" · 正在执行排队的操作（剩 %d 个）" % q if q > 0 else "")
@@ -2570,13 +2592,14 @@ func _refresh_save() -> void:
 			top_save.text = "无法进入存档"
 		_:
 			top_save.text = {"boot": "加载中", "error": "启动失败"}.get(session.state, session.state)
-	top_save.tooltip_text = "%s · 已保存第 %d 代%s" % [top_save.text, session.last_saved_seq, _root_tag()]
+	var sync_err := SaveRoot.web_fs_last_error()
+	top_save.tooltip_text = "%s · 已保存第 %d 代%s%s" % [top_save.text, session.last_saved_seq, _root_tag(), ("（" + sync_err + "）" if not sync_err.is_empty() else "")]
 	top_save.text = top_save.text.replace(_root_tag(), "") if _root_tag() != "" else top_save.text
 	top_save.mouse_filter = Control.MOUSE_FILTER_PASS
 	# Same state/job snapshot as the text above. Never infer success from localized text.
 	var save_symbol := ""
 	match session.state:
-		"ready": save_symbol = "save" if j.is_empty() and session.queued() == 0 else "clock"
+		"ready": save_symbol = "error" if SaveRoot.web_fs_sync_failed() else ("save" if j.is_empty() and session.queued() == 0 and not SaveRoot.web_fs_syncing() and not _nav_persist_dirty else "clock")
 		"halted": save_symbol = "error"
 		"readonly": save_symbol = "lock"
 		"recovering": save_symbol = "clock"
@@ -3271,25 +3294,29 @@ func _open_layout() -> void:
 func entered_region() -> void:
 	if not navigation_pages.has("build"):
 		navigation_pages["build"] = true
-		NavigationProgress.remember(session.store, navigation_state)
+		persist_navigation_state()
 
 
 func visited_devices() -> void:
 	if not navigation_state.get("devices_visited", false):
 		navigation_state["devices_visited"] = true
-		NavigationProgress.remember(session.store, navigation_state)
+		persist_navigation_state()
 
 
 func _skip_guide() -> void:
-	var r: Dictionary = session.submit("onboarding", [{"skipped": true}]) if session != null and session.state == "ready" else {"ok": false, "reasons": []}
+	var r: Dictionary = session.submit("onboarding", [{"skipped": true}]) if session != null and session.state == "ready" else {"ok": false, "reasons": [{"code": "NOT_READY", "text": "当前尚未就绪，跳过状态未保存"}]}
 	_after(r, "跳过引导", func(x: Dictionary) -> void:
-		if x["ok"]:
+		var ob_now: Dictionary = session.world.get("onboarding", {}) if session != null else {}
+		if x["ok"] and bool(ob_now.get("skipped", false)):
 			navigation_state["guide_skipped"] = true
-			NavigationProgress.remember(session.store, navigation_state)
+			persist_navigation_state()
 			_tut_card_dismissed = true
 			if onboarding_guide != null:
 				onboarding_guide.reset_state()
-			notice = "已跳过新手引导，可随时在左侧「任务」中查看步骤与奖励。"
+			notice = "已跳过新手引导（第 %d 代已保存），可随时在左侧「任务」中查看步骤与奖励。" % session.last_saved_seq
+			_refresh()
+		else:
+			notice = "跳过引导未能保存，请先重试保存后再试。"
 			_refresh())
 
 
@@ -3298,12 +3325,30 @@ func _finish_guide() -> void:
 	_after(r, "完成引导", func(x: Dictionary) -> void:
 		if x["ok"]:
 			navigation_state["onboarding_done"] = true
-			NavigationProgress.remember(session.store, navigation_state)
+			persist_navigation_state()
 			_tut_card_dismissed = true
 			if onboarding_guide != null:
 				onboarding_guide.reset_state()
 			notice = "已正式接管电厂！后续长期目标可在左侧「任务」面板查看。"
 			_refresh())
+
+
+## Persists navigation_state to navigation-progress.txt. If the file is temporarily unwritable
+## or lock is unavailable, keeps _nav_persist_dirty = true so _process() / _update_navigation()
+## automatically retries and flushes once writable again without losing maint_pending or dismissals.
+func persist_navigation_state() -> bool:
+	if session == null or session.store == null:
+		return false
+	if not session.store.locked:
+		_nav_persist_dirty = true
+		return false
+	var res: Dictionary = NavigationProgress.remember(session.store, navigation_state)
+	if bool(res.get("ok", false)):
+		_nav_persist_dirty = false
+		_nav_retry_acc = 0.0
+		return true
+	_nav_persist_dirty = true
+	return false
 
 
 func _update_navigation() -> void:
@@ -3313,8 +3358,36 @@ func _update_navigation() -> void:
 	if navigation_root != session.root:
 		navigation_root = session.root
 		_legacy_migration_pending = false
+		_nav_persist_dirty = false
+		_nav_retry_acc = 0.0
 		navigation_state = NavigationProgress.restore(navigation_root)
 		navigation_pages = navigation_state["pages"]
+	# Immediately persist any offline catch-up repairs committed in the latest batch (including mid-recovery
+	# segmented batches and retry() commits after a write fault) so closing before recovery finishes never loses them.
+	var off_rep_evs: Array = session.take_offline_repaired_events() if session.has_method("take_offline_repaired_events") else []
+	if not off_rep_evs.is_empty():
+		if not navigation_state.has("maint_pending"):
+			navigation_state["maint_pending"] = {}
+		var mp_now: Dictionary = navigation_state["maint_pending"]
+		var md_now: Dictionary = navigation_state.get("maint_dismissed", {})
+		var mp_dirty := false
+		for ev in off_rep_evs:
+			var edid: int = int(ev.get("id", 0))
+			var eth: bool = bool(ev.get("thermal", false))
+			var eend: int = int(ev.get("end_t", 0))
+			if edid <= 0:
+				continue
+			var ekey := "%d:recovered:%d" % [edid, eend]
+			if md_now.has(ekey):
+				continue
+			var cur_mp: Dictionary = mp_now.get(edid, {})
+			if cur_mp.is_empty() or bool(cur_mp.get("thermal", false)) != eth or int(cur_mp.get("end_t", -1)) != eend:
+				mp_now[edid] = {"thermal": eth, "end_t": eend}
+				mp_dirty = true
+		if mp_dirty:
+			persist_navigation_state()
+	elif _nav_persist_dirty:
+		persist_navigation_state()
 	# Atomic baseline legacy migration: regardless of whether navigation-progress.txt is missing,
 	# stale, or corrupted, persist all already-satisfied tasks + legacy=true atomically to world-*.json.
 	if not w.has("claimed_rewards") and cat != null and World.is_legacy_world(w):
@@ -3339,7 +3412,7 @@ func _update_navigation() -> void:
 					navigation_state["onboarding_done"] = bool(ob_m.get("done", false))
 					if not navigation_state["claimed"].has("STEP_5") and session.world.get("researched", ["T1-00"]).size() == 1 and Dec.parse(str(session.world.get("rp_uRP", "0")))["v"] < 10000000:
 						navigation_state["devices_visited"] = false
-					NavigationProgress.remember(session.store, navigation_state)
+					persist_navigation_state()
 					if is_async:
 						_refresh()
 			if mres.has("queued"):
@@ -3396,7 +3469,7 @@ func _update_navigation() -> void:
 		_newly_unlocked_pages["operations"] = true
 		discovered.append("「运营」入口已开放！可查看场地收支与自动维护设置。")
 	if navigation_pages.size() != before:
-		NavigationProgress.remember(session.store, navigation_state)
+		persist_navigation_state()
 	if not discovered.is_empty():
 		navigation_notices.append_array(discovered)
 		var nav_msg := " ".join(discovered)
@@ -3422,7 +3495,7 @@ func _claim_completed_tasks() -> void:
 					_reward_pending = false
 					if x["ok"]:
 						navigation_state["claimed"][tid] = true
-						NavigationProgress.remember(session.store, navigation_state)
+						persist_navigation_state()
 						if not x.get("already_claimed", false):
 							notice = "任务完成「%s」：获得 %s！" % [row["title"], TaskSystem.reward_text(row)]
 						_refresh())
@@ -4067,7 +4140,7 @@ func _tutorial_action(act: String, sub: String) -> void:
 				if ox["ok"]:
 					_tut_card_dismissed = true
 					navigation_state["guide_skipped"] = true
-					NavigationProgress.remember(session.store, navigation_state)
+					persist_navigation_state()
 					if onboarding_guide != null:
 						onboarding_guide.reset_state()
 				else:
@@ -4086,7 +4159,7 @@ func _tutorial_action(act: String, sub: String) -> void:
 					navigation_state["guide_skipped"] = false
 					navigation_state["onboarding_done"] = false
 					navigation_state["onboarding_started"] = true
-					NavigationProgress.remember(session.store, navigation_state)
+					persist_navigation_state()
 					if onboarding_guide != null:
 						onboarding_guide.force_resume()
 						onboarding_guide.sync(self, _task_eval)
