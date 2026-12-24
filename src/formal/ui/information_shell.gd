@@ -1282,7 +1282,10 @@ func _confirmed(_tag_: String) -> void:
 	if r["kind"]=="enable" and host.session.field_enable_quote(r["field"])["catalog_identity"]!=r["identity"]:
 		message.text="内容身份已变化，请重新确认"; return
 	host._after(host.session.submit(cmd,a),cmd,func(result):
-		host.notice="操作已保存" if result["ok"] else "未执行："+Reasons.join(host.cat,result["reasons"])
+		if result["ok"] and host.has_method("set_save_notice"):
+			host.set_save_notice("操作已保存", "操作正在同步至持久库（第 %d 代，请稍候…）" % host.session.last_saved_seq, "操作同步失败（第 %d 代，请点重试）" % host.session.last_saved_seq)
+		else:
+			host.notice="操作已保存" if result["ok"] else "未执行："+Reasons.join(host.cat,result["reasons"])
 		message.text=host.notice; invalidate()
 		if result["ok"] and r["kind"]=="enable" and visible and page=="region" and _request_serial==r["request"]:
 			if r["field"]=="F01":
@@ -1339,7 +1342,10 @@ func field_action(cmd: String) -> void:
 	var fr: Dictionary=World.field_rec(host.session.world,field_id)
 	var value = ("sale" if fr["priority"]=="research" else "research") if cmd=="priority" else not fr[cmd]
 	host._after(host.session.submit(cmd,[field_id,value]),"本场设置",func(r):
-		host.notice="本场设置已保存" if r["ok"] else Reasons.join(host.cat,r["reasons"])
+		if r["ok"] and host.has_method("set_save_notice"):
+			host.set_save_notice("本场设置已保存", "本场设置正在同步至持久库（第 %d 代，请稍候…）" % host.session.last_saved_seq, "本场设置同步失败（第 %d 代，请点重试）" % host.session.last_saved_seq)
+		else:
+			host.notice="本场设置已保存" if r["ok"] else Reasons.join(host.cat,r["reasons"])
 		message.text=host.notice; invalidate())
 
 
@@ -1625,7 +1631,10 @@ func _apply_sale() -> void:
 	if r.has("queued") or r["ok"]:
 		_sale={}; confirmation.close()
 		host._after(r,"独立出售 #%d" % sale["device_id"],func(result):
-			host.notice="独立出售已保存" if result["ok"] else "独立出售未执行："+Reasons.join(host.cat,result["reasons"])
+			if result["ok"] and host.has_method("set_save_notice"):
+				host.set_save_notice("独立出售已保存", "独立出售正在同步至持久库（第 %d 代，请稍候…）" % host.session.last_saved_seq, "独立出售同步失败（第 %d 代，请点重试）" % host.session.last_saved_seq)
+			else:
+				host.notice="独立出售已保存" if result["ok"] else "独立出售未执行："+Reasons.join(host.cat,result["reasons"])
 			message.text=host.notice; invalidate())
 		message.text=host.notice
 	else:
