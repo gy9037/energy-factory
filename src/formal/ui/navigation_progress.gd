@@ -16,6 +16,7 @@ static func default_state() -> Dictionary:
 		"devices_visited": false,
 		"offline_settled": false,
 		"claimed": {},
+		"maint_dismissed": {},
 		"nav_valid": false,
 	}
 
@@ -56,6 +57,12 @@ static func restore(root_path: String) -> Dictionary:
 				st["claimed"][tid] = true
 			else:
 				all_valid = false
+		elif line.begins_with("maint_dismissed:"):
+			var mk := line.substr(16)
+			if mk != "":
+				st["maint_dismissed"][mk] = true
+			else:
+				all_valid = false
 		else:
 			all_valid = false
 	st["nav_valid"] = all_valid and non_empty > 0
@@ -93,6 +100,10 @@ static func remember(store, st: Dictionary) -> Dictionary:
 	claimed_keys.sort()
 	for tid in claimed_keys:
 		lines.append("claimed:" + str(tid))
+	var maint_keys: Array = st.get("maint_dismissed", {}).keys()
+	maint_keys.sort()
+	for mk in maint_keys:
+		lines.append("maint_dismissed:" + str(mk))
 	file.store_string("\n".join(lines))
 	file.flush()
 	var f_err := file.get_error()
