@@ -82,6 +82,9 @@ var _batch_step: Dictionary = {}
 ## tail job cannot replace the long recovery result. This does not change persisted last_report.
 var _recovery_reports: Array = []
 var _completed_recoveries: Array = []
+## Presentation-only list of repairs completed during offline catch-up batches (never persisted to world-*.json).
+var _batch_repaired_events: Array = []
+var offline_repaired_events: Array = []
 ## FT-06 K4d (contract §3.2 成功保存／通知): earned of the last trusted saved world, and the ids a
 ## successful save newly persisted that the UI has not taken yet (unique, ACH_IDS order, ≤ 6). Memory
 ## only: an unsaved earned id, a failed save or a frozen pending raises nothing; a retry raises its
@@ -156,6 +159,8 @@ func start(args: PackedStringArray, content_dir: String = Catalog.DEFAULT_DIR) -
 	_trusted = false
 	_batch = {}
 	_batch_before = {}
+	_batch_repaired_events = []
+	offline_repaired_events = []
 	resume_hint = false
 	report_new = false
 	last_step = {}
@@ -1067,6 +1072,7 @@ func _batch_run(deadline_us: int) -> bool:
 		_obs_batch={}
 		_batch_stop = mini(int(_batch["t"]) + BATCH, int(_batch["catchup"]["target_t"]))
 		_batch_rep = {"ticks": 0, "repairs": 0, "heat_broken": 0, "first_aid": 0}
+		_batch_repaired_events = []
 	# begin() moves _batch["t"] at once, so a tick job still running is never past the stop.
 	while _job_kind == "batch" or int(_batch["t"]) < _batch_stop:
 		if _job_kind != "batch":
@@ -1089,6 +1095,12 @@ func _batch_run(deadline_us: int) -> bool:
 		_obs_batch=observations.capture_recovery(_obs_batch,_batch,r,_obs_before)
 		_batch["wall_consumed_ms"] = int(_batch["wall_consumed_ms"]) + 1000
 		_count(_batch_rep, r)
+		for rep_ev in r["repaired"]:
+			_batch_repaired_events.append({
+				"id": int(rep_ev["id"]),
+				"thermal": str(rep_ev.get("kind", "")) == "thermal",
+				"end_t": int(r.get("t", _batch["t"])),
+			})
 		if _batch["bankrupt"] == 1: break
 		if int(_batch["t"]) < _batch_stop and Time.get_ticks_usec() >= deadline_us:
 			return false
@@ -1114,6 +1126,9 @@ func _batch_run(deadline_us: int) -> bool:
 	_obs_batch={}
 	if not _save_checked(b):
 		return false
+	for ev in _batch_repaired_events:
+		offline_repaired_events.append(ev)
+	_batch_repaired_events = []
 	changed.emit()
 	return true
 
@@ -1315,6 +1330,12 @@ func take_achievements() -> Array:
 
 ## FT-06 K4f: drain every completion newly persisted by successful saves, {achievements: ACH_IDS order,
 ## tutorials: TUT_IDS order}; the one UI consumer (formal_main). Presentation only.
+func take_offline_repaired_events() -> Array:
+	var out: Array = offline_repaired_events
+	offline_repaired_events = []
+	return out
+
+
 func take_completions() -> Dictionary:
 	var ready := {"achievements": _achievements, "tutorials": _tutorials}
 	_achievements = []
