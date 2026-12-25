@@ -71,6 +71,24 @@ static func _is_web() -> bool:
 	return OS.has_feature("web")
 
 
+## Serialized, coalescing Web IDBFS flush (Emscripten FS.syncfs(false) is non-reentrant).
+## Ensures back-to-back writes (e.g. boot world-1.json followed immediately by Skip Guide world-2.json)
+## are never dropped before reaching IndexedDB. No-op on desktop/native platforms.
+static func sync_web_fs() -> bool:
+	if not _is_web():
+		return false
+	var js := "(function(){var fs=(typeof FS!=='undefined'&&FS&&typeof FS.syncfs==='function')?FS:((typeof Module!=='undefined'&&Module&&Module.FS&&typeof Module.FS.syncfs==='function')?Module.FS:null);if(!fs)return false;var st=window.__efWebFsSync||(window.__efWebFsSync={inFlight:false,dirty:false,seq:0,lastError:''});st.dirty=true;if(st.inFlight)return true;var pump=function(){if(!st.dirty){st.inFlight=false;return;}st.dirty=false;st.inFlight=true;try{fs.syncfs(false,function(err){st.lastError=err?String(err):'';st.seq+=1;if(st.dirty){pump();}else{st.inFlight=false;}});}catch(e){st.lastError=String(e);st.inFlight=false;}};pump();return true;})()"
+	return bool(JavaScriptBridge.eval(js, true))
+
+
+## Returns true on Web while an IDBFS persistence flush is still queued or in flight.
+static func web_fs_syncing() -> bool:
+	if not _is_web():
+		return false
+	var js := "(function(){var st=window.__efWebFsSync;return !!(st&&(st.inFlight||st.dirty));})()"
+	return bool(JavaScriptBridge.eval(js, true))
+
+
 ## true if a == b or a is a descendant of b (component-wise).
 static func _same_or_inside(a: String, b: String) -> bool:
 	var x := a
