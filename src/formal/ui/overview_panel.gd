@@ -16,6 +16,7 @@ const SupplyPath = preload("res://src/formal/ui/supply_path.gd")
 const R3 = preload("res://src/formal/ui/r3_style.gd")
 const UIArt = preload("res://src/formal/ui/ui_art.gd")
 const FieldView = preload("res://src/formal/ui/field_view.gd")
+const Commands = preload("res://src/formal/model/commands.gd")
 
 signal build_requested
 signal alert_locate_requested(device_id: int)
@@ -600,7 +601,19 @@ func _refresh_alert_card(cat, w: Dictionary, fid: String, over: bool) -> void:
 		var ftag := "" if item["same_field"] else ("[%s] " % d["field"])
 		var m: String = item["mode"]
 		var st_str: String = ("寿命预警（剩 %d%%）" % FieldView.life_pct(cat, d)) if m == "low-life" else FieldView.MODE_TEXT[m]
-		lines.append("%s#%d %s · %s" % [ftag, d["id"], nm, st_str])
+		var q_str := ""
+		if m in ["low-life", "normal-expired", "heat-broken"]:
+			var q: Dictionary = Commands.repair_quote(cat, d)
+			var fee_c: int = int(q["fee_C"])
+			var dur_s: int = int(q["dur_s"])
+			var coins_c: int = int(World.coins_uC(w) / Dec.UC_PER_C)
+			if m == "low-life":
+				q_str = " · 预计维修 %d 金/%d 秒" % [fee_c, dur_s]
+			elif coins_c < fee_c:
+				q_str = " · 维修 %d 金/%d 秒（还差 %d 金）" % [fee_c, dur_s, fee_c - coins_c]
+			else:
+				q_str = " · 维修 %d 金/%d 秒" % [fee_c, dur_s]
+		lines.append("%s#%d %s · %s%s" % [ftag, d["id"], nm, st_str, q_str])
 	if alerts.size() > 3:
 		lines.append("另有 %d 台异常设备，可在「设备」页查看" % (alerts.size() - 3))
 	R3.cjk_text(alert_body, "\n".join(lines))
