@@ -71,6 +71,40 @@ static func _is_web() -> bool:
 	return OS.has_feature("web")
 
 
+## Serialized, coalescing Web IDBFS flush (Emscripten FS.syncfs(false) is non-reentrant).
+## Tracks inFlight / dirty / failed / lastError so the UI never claims "已保存" before a real
+## IndexedDB flush succeeds (or while an error occurred). Also installs a one-time pagehide flush.
+static func sync_web_fs() -> bool:
+	if not _is_web():
+		return false
+	var js := "(function(){var w=typeof window!=='undefined'?window:(typeof globalThis!=='undefined'?globalThis:{});var fs=(typeof FS!=='undefined'&&FS&&typeof FS.syncfs==='function')?FS:((w.FS&&typeof w.FS.syncfs==='function')?w.FS:((typeof Module!=='undefined'&&Module&&Module.FS&&typeof Module.FS.syncfs==='function')?Module.FS:((w.Module&&w.Module.FS&&typeof w.Module.FS.syncfs==='function')?w.Module.FS:null)));var st=w.__efWebFsSync||(w.__efWebFsSync={inFlight:false,dirty:false,seq:0,failed:false,lastError:'',available:false,hooked:false});if(!fs){st.available=false;return false;}st.available=true;st.dirty=true;var pump=function(){if(!st.dirty){st.inFlight=false;return;}st.dirty=false;st.inFlight=true;try{fs.syncfs(false,function(err){if(err){st.failed=true;st.lastError=String(err);st.inFlight=false;}else{st.failed=false;st.lastError='';st.seq+=1;if(st.dirty){pump();}else{st.inFlight=false;}}});}catch(e){st.failed=true;st.lastError=String(e);st.inFlight=false;}};if(!st.hooked&&typeof w.addEventListener==='function'){st.hooked=true;w.addEventListener('pagehide',function(){if(st.dirty&&!st.inFlight){pump();}});}if(st.inFlight)return true;pump();return true;})()"
+	return bool(JavaScriptBridge.eval(js, true))
+
+
+## Returns true on Web while an IDBFS persistence flush is still queued or in flight.
+static func web_fs_syncing() -> bool:
+	if not _is_web():
+		return false
+	var js := "(function(){var w=typeof window!=='undefined'?window:(typeof globalThis!=='undefined'?globalThis:{});var st=w.__efWebFsSync;return !!(st&&(st.inFlight||st.dirty));})()"
+	return bool(JavaScriptBridge.eval(js, true))
+
+
+## Returns true on Web when the last IDBFS persistence flush returned an error or threw.
+static func web_fs_sync_failed() -> bool:
+	if not _is_web():
+		return false
+	var js := "(function(){var w=typeof window!=='undefined'?window:(typeof globalThis!=='undefined'?globalThis:{});var st=w.__efWebFsSync;return !!(st&&st.failed);})()"
+	return bool(JavaScriptBridge.eval(js, true))
+
+
+## Returns the last Web IDBFS flush error message, or empty string.
+static func web_fs_last_error() -> String:
+	if not _is_web():
+		return ""
+	var js := "(function(){var w=typeof window!=='undefined'?window:(typeof globalThis!=='undefined'?globalThis:{});var st=w.__efWebFsSync;return (st&&st.lastError)?String(st.lastError):'';})()"
+	return str(JavaScriptBridge.eval(js, true))
+
+
 ## true if a == b or a is a descendant of b (component-wise).
 static func _same_or_inside(a: String, b: String) -> bool:
 	var x := a
