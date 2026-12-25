@@ -117,10 +117,48 @@ static func totals(records: Array) -> Dictionary:
 		for k in ["coins_uC","rp_uRP"]: out[k] = add(out[k],r[k])
 	return out
 
-static func report_lines(records: Array) -> PackedStringArray:
+static func _human_duration(sec: int) -> String:
+	if sec < 60:
+		return "%d 秒" % sec
+	var h := sec / 3600
+	var m := (sec % 3600) / 60
+	var s := sec % 60
+	if h > 0:
+		return "%d 小时 %d 分" % [h, m] + ((" %d 秒" % s) if s > 0 else "")
+	return "%d 分" % m + ((" %d 秒" % s) if s > 0 else "")
+
+static func report_lines(records: Array, save_state: String = "saved", seq: int = -1, err: String = "", prev_saved_seq: int = -1) -> PackedStringArray:
 	var r := totals(records)
-	return ["有效补算 %d 秒" % r["ticks"],
-		"超出离线上限未计入 %s 秒；破产终止未计入 %d 秒" % [amount(r["trunc_ms"]),r["dropped_ticks"]],
-		"金币净变 %s 金币；研究点净变 %s 研究点" % [fixed(r["coins_uC"],6,true),fixed(r["rp_uRP"],6,true)],
-		"维修完成 %d 次；热坏 %d 台；救助 %d 次；破产 %s" % [r["repairs"],r["heat_broken"],r["first_aid"],"是" if r["bankrupt"] else "否"],
-		"以上结果已经结算并保存，无需领取。“知道了”只关闭结果窗口。"]
+	var dur_note := ("（%s）" % _human_duration(r["ticks"])) if r["ticks"] >= 60 else ""
+	var anom: PackedStringArray = []
+	if r["repairs"] > 0: anom.append("维修完成 %d 次（请核对复机）" % r["repairs"])
+	if r["heat_broken"] > 0: anom.append("热坏 %d 台（需维修）" % r["heat_broken"])
+	if r["first_aid"] > 0: anom.append("救助 %d 次" % r["first_aid"])
+	if r["bankrupt"] > 0: anom.append("已破产")
+	var anom_line := "待处理异常：" + ("；".join(anom) if not anom.is_empty() else "无新增异常")
+	var lines: PackedStringArray = [
+		"重点摘要：有效补算 %d 秒%s" % [r["ticks"], dur_note],
+		"收益变化：金币净变 %s 金币；研究点净变 %s 研究点" % [fixed(r["coins_uC"],6,true),fixed(r["rp_uRP"],6,true)],
+		anom_line,
+	]
+	if r["heat_broken"] > 0 or r["repairs"] > 0:
+		lines.append("处理提示：热修仍有过热风险，修复完工后请手动确认复机（或点选异常设备就地处理）。")
+	lines.append("—— 明细 ——")
+	lines.append("超出离线上限未计入 %s 秒；破产终止未计入 %d 秒" % [amount(r["trunc_ms"]),r["dropped_ticks"]])
+	lines.append("维修完成 %d 次；热坏 %d 台；救助 %d 次；破产 %s" % [r["repairs"],r["heat_broken"],r["first_aid"],"是" if r["bankrupt"] else "否"])
+	var seq_tag := ("第 %d 代" % seq) if seq >= 0 else "当前存档"
+	var has_prev := prev_saved_seq >= 0 and seq > prev_saved_seq
+	if save_state == "syncing":
+		if has_prev:
+			lines.append("上一笔离线结果（第 %d 代）已保存，最新进度（第 %d 代）正在同步至持久库，请稍候…；确认完成前请勿关闭页面。“知道了”只关闭结果窗口。" % [prev_saved_seq, seq])
+		else:
+			lines.append("以上结果正在同步至持久库（%s，请稍候…）；确认完成前请勿关闭页面。“知道了”只关闭结果窗口。" % seq_tag)
+	elif save_state == "failed":
+		var err_sfx := ("：" + err) if not err.is_empty() else ""
+		if has_prev:
+			lines.append("上一笔离线结果（第 %d 代）已保存，最新进度（第 %d 代）同步失败%s，请点击「重试保存」确认落盘后再关闭。“知道了”只关闭结果窗口。" % [prev_saved_seq, seq, err_sfx])
+		else:
+			lines.append("保存同步失败（%s%s），请点击「重试保存」确认落盘后再关闭。“知道了”只关闭结果窗口。" % [seq_tag, err_sfx])
+	else:
+		lines.append("以上结果已经结算并保存%s，无需领取。“知道了”只关闭结果窗口。" % (("（%s）" % seq_tag) if seq >= 0 else ""))
+	return lines
