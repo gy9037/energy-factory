@@ -113,6 +113,13 @@ var research_btn: MenuButton
 ## Node ids of the research popup items, by item id.
 var research_ids: Array = []
 var top_save: Label
+var save_detail_tip: PanelContainer = null
+var save_detail_label: Label = null
+var _save_detail_text := ""
+var _save_hover_acc := 0.0
+var _save_hover_pos_override = null
+var _save_sync_override: Dictionary = {}
+const SAVE_DETAIL_HOVER_DELAY := 0.5
 var exp_box: Container
 var halt_bar: PanelContainer
 var halt_label: Label
@@ -225,6 +232,16 @@ var _newly_unlocked_pages := {}
 var _task_eval: Dictionary = {}
 var _reward_pending := false
 var _legacy_migration_pending := false
+var _nav_persist_dirty := false
+var _nav_retry_acc := 0.0
+var _pending_save_saved := ""
+var _pending_save_syncing := ""
+var _pending_save_failed := ""
+var _pending_save_shown := ""
+var _pending_save_seq := -1
+var _last_sync_sig := ""
+var _offline_result_seq := -1
+var _offline_result_summary := ""
 var _guide_highlight: Control
 var onboarding_guide: Control
 var _guide_pulse_t := 0.0
@@ -324,11 +341,26 @@ func _process(dt: float) -> void:
 	session.frame()
 	# Catch-up, a tick job running across frames or held commands (P-3): their progress every frame,
 	# and once more on the frame they end.
-	var busy: bool = session.state == "recovering" or not session.tick_job().is_empty() or session.queued() > 0
-	if busy or _busy:
+	if _nav_persist_dirty:
+		_nav_retry_acc += dt
+		if _nav_retry_acc >= 0.5:
+			_nav_retry_acc = 0.0
+			persist_navigation_state()
+	var ws := _web_sync_state()
+	var sync_sig := "%d|%d|%d|%s|%d" % [int(ws["syncing"]), int(ws["failed"]), int(ws["vseq"]), str(ws["err"]), session.last_saved_seq]
+	var sync_changed := sync_sig != _last_sync_sig
+	_last_sync_sig = sync_sig
+	var busy: bool = session.state == "recovering" or not session.tick_job().is_empty() or session.queued() > 0 or ws["syncing"] or ws["failed"] or _nav_persist_dirty
+	var notice_swapped := _sync_pending_save_notice()
+	if busy or _busy or notice_swapped or sync_changed:
 		_refresh_save()
+		_refresh_halt_bar()
+		_sync_recovery_results_state()
 		layout_dlg.refresh_status()
+		if notice_swapped or sync_changed:
+			_refresh_status()
 	_busy = busy
+	_update_save_detail_tip(dt)
 	_guide_pulse_t += dt * 4.5
 	if onboarding_guide != null:
 		onboarding_guide.tick(dt)
@@ -347,7 +379,13 @@ func _process(dt: float) -> void:
 		else:
 			recovery_records = records.duplicate(true)
 		var total := Feedback.totals(recovery_records)
-		notice = "离线经营结果已保存：有效 %d 秒，维修完成 %d 次，热坏 %d 台；可查看“离线结果”" % [total["ticks"],total["repairs"],total["heat_broken"]]
+		var _off_seq: int = session.last_saved_seq
+		_offline_result_seq = _off_seq
+		_offline_result_summary = "有效 %d 秒，维修完成 %d 次，热坏 %d 台" % [total["ticks"],total["repairs"],total["heat_broken"]]
+		set_save_notice(
+			"离线经营结果已保存：%s（第 %d 代）；可查看“离线结果”" % [_offline_result_summary, _off_seq],
+			"离线经营结果已记录（第 %d 代正在同步至持久库，请稍候…）：%s" % [_off_seq, _offline_result_summary],
+			"离线经营结果同步失败（第 %d 代，请点重试）" % _off_seq)
 		_offline_toast_text = "离线经营 %d 秒：维修完成 %d 次，热坏 %d 台" % [total["ticks"],total["repairs"],total["heat_broken"]]
 		if total["ticks"] >= 60 or recovery_results.visible:
 			_open_recovery_results()
@@ -508,7 +546,11 @@ func _command_results() -> void:
 		if _held.has(e["id"]):
 			_held[e["id"]].call(r)
 		elif e["kind"] == "tutorial":
-			notice = "教程进度已保存" if r["ok"] else "教程进度未保存：" + Reasons.join(cat, r["reasons"])
+			if r["ok"]:
+				set_save_notice("教程进度已保存", "教程进度正在同步至持久库（第 %d 代，请稍候…）" % session.last_saved_seq, "教程进度同步失败（第 %d 代，请点重试）" % session.last_saved_seq)
+			else:
+				_clear_pending_save_notice()
+				notice = "教程进度未保存：" + Reasons.join(cat, r["reasons"])
 		elif e["kind"] == "layout_apply":
 			notice = layout_dlg.queued_result(e["id"], r)
 			if notice == "":
@@ -539,6 +581,8 @@ func _notification(what: int) -> void:
 		_relayout()
 	if session != null and (what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_APPLICATION_FOCUS_IN):
 		session.resume_hint = true
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_WM_MOUSE_EXIT:
+		_hide_save_detail_tip()
 
 
 func _report_text(lr: Dictionary) -> String:
@@ -550,7 +594,11 @@ func _open_recovery_results() -> void:
 		_information_recovery_pending=true
 		return
 	if not recovery_records.is_empty():
-		recovery_results.show_report(Feedback.report_lines(recovery_records))
+		var _rs := _current_save_state()
+		var _rseq: int = session.last_saved_seq if session != null else -1
+		var _rerr := str(_web_sync_state()["err"])
+		var _rprev := _offline_prev_saved_seq(_rseq)
+		recovery_results.show_report(Feedback.report_lines(recovery_records, _rs, _rseq, _rerr, _rprev), _rs, _rseq, _rerr, _rprev)
 		if _offline_toast_text != "":  # R9g-2: opening the report reads the unread offline notice
 			_offline_toast_text = ""
 			_refresh_hud_cards()
@@ -569,6 +617,8 @@ func boot(a: PackedStringArray) -> void:
 	navigation_state = NavigationProgress.default_state()
 	navigation_pages = navigation_state["pages"]
 	navigation_root = ""
+	_offline_result_seq = -1
+	_offline_result_summary = ""
 	navigation_notices.clear()
 	_newly_unlocked_pages.clear()
 	_task_eval = {}
@@ -1663,6 +1713,22 @@ func _build_ui() -> void:
 	recovery_results.name = "RecoveryResults"
 	add_child(recovery_results)
 	recovery_results.closed.connect(func(): _focus_below(recovery_results, func(): (layout_dlg.dview if layout_dlg.visible else view).grab_focus()))
+	recovery_results.retry_requested.connect(_on_retry)
+	save_detail_tip = PanelContainer.new()
+	save_detail_tip.name = "SaveDetailTip"
+	save_detail_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	save_detail_tip.visible = false
+	save_detail_tip.z_index = 100
+	save_detail_tip.add_theme_stylebox_override("panel", R3.flat(R3.C_CARD, R3.C_CARD_EDGE_R9, ui_scale, 6, Vector4(10, 6, 10, 6), 1))
+	save_detail_label = Label.new()
+	save_detail_label.name = "SaveDetailText"
+	save_detail_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	save_detail_label.add_theme_color_override("font_color", R3.C_TEXT)
+	save_detail_label.add_theme_font_size_override("font_size", maxi(12, int(round(12.0 * ui_scale))))
+	save_detail_tip.add_child(save_detail_label)
+	add_child(save_detail_tip)
+	if get_window() != null and not get_window().mouse_exited.is_connected(_hide_save_detail_tip):
+		get_window().mouse_exited.connect(_hide_save_detail_tip)
 	input = MapInput.new(self)
 	view.input = input
 	view.hover_changed.connect(func(_c):
@@ -1734,6 +1800,15 @@ func _build_ui() -> void:
 	onboarding_guide = OnboardingGuide.new()
 	onboarding_guide.skip_requested.connect(_skip_guide)
 	onboarding_guide.finish_requested.connect(_finish_guide)
+	onboarding_guide.open_tasks_requested.connect(_open_tutorial)
+	onboarding_guide.open_help_requested.connect(func(): open_help())
+	onboarding_guide.open_devices_requested.connect(func(dev_id: int):
+		if onboarding_guide != null and onboarding_guide.active and onboarding_guide.step_id == "ACT4_FAREWELL":
+			_finish_guide()
+		if dev_id > 0:
+			selected = dev_id
+		_open_information("devices"))
+	onboarding_guide.locate_device_requested.connect(_locate_and_select_device)
 	add_child(onboarding_guide)
 	_guide_highlight = onboarding_guide
 	var sync_og := func():
@@ -2426,8 +2501,7 @@ func _refresh() -> void:
 	map_tools.visible = has_world
 	map_area.visible = has_world
 	blocked_box.visible = not has_world
-	halt_bar.visible = st == "halted"
-	halt_label.text = "%s。地图停在保存失败之前的状态，时间暂停；所有操作已暂停，请重试保存。" % session.message
+	_refresh_halt_bar()
 	ro_bar.visible = st == "readonly" or (st == "blocked" and session.lock_conflict)
 	bankrupt_bar.visible = st == "bankrupt" and has_world
 	# The product cannot tell a live window from a lock left by a crash (no staleness check), so one
@@ -2544,6 +2618,185 @@ func _refresh() -> void:
 
 ## Save / time state in the top bar; while RECOVERING the catch-up progress (committed + running). A tick
 ## job running across frames shows its position instead (P-3), and held commands their count (P-2 b).
+## EF-OPS-02 Fix9: Only show "已保存" after IndexedDB durable readback succeeds.
+## While syncing or failed, keep truthful status text and swap notice + top bar + tooltip once verified.
+func _web_sync_state() -> Dictionary:
+	if not _save_sync_override.is_empty():
+		return {
+			"syncing": bool(_save_sync_override.get("syncing", false)),
+			"failed": bool(_save_sync_override.get("failed", false)),
+			"vseq": int(_save_sync_override.get("vseq", -1)),
+			"err": str(_save_sync_override.get("err", "")),
+		}
+	return {
+		"syncing": SaveRoot.web_fs_syncing(),
+		"failed": SaveRoot.web_fs_sync_failed(),
+		"vseq": SaveRoot.web_fs_verified_seq(),
+		"err": SaveRoot.web_fs_last_error(),
+	}
+
+
+func _current_save_state() -> String:
+	if session != null and session.state == "halted":
+		return "failed"
+	var ws := _web_sync_state()
+	if ws["failed"]:
+		return "failed"
+	if ws["syncing"]:
+		return "syncing"
+	return "saved"
+
+
+func _refresh_halt_bar() -> void:
+	if halt_bar == null or halt_label == null or session == null:
+		return
+	var ws := _web_sync_state()
+	var web_fail: bool = session.state == "ready" and ws["failed"]
+	halt_bar.visible = session.state == "halted" or web_fail
+	if session.state == "halted":
+		halt_label.text = "%s。地图停在保存失败之前的状态，时间暂停；所有操作已暂停，请重试保存。" % session.message
+	elif web_fail:
+		var err := str(ws["err"])
+		var err_sfx := ("（%s）" % err) if not err.is_empty() else ""
+		halt_label.text = "保存同步失败（第 %d 代）%s；请点击「重试保存」确认落盘后再关闭页面。" % [session.last_saved_seq, err_sfx]
+
+
+func _offline_prev_saved_seq(cur_seq: int) -> int:
+	if _offline_result_seq < 0 or cur_seq <= _offline_result_seq:
+		return -1
+	var vseq := int(_web_sync_state()["vseq"])
+	if vseq >= 0 and vseq < _offline_result_seq:
+		return -1
+	return _offline_result_seq
+
+
+func _is_offline_notice(text: String) -> bool:
+	return text.begins_with("离线经营结果已保存") or text.begins_with("上一笔离线结果（") or text.begins_with("离线经营结果已记录") or text.begins_with("离线经营结果同步失败")
+
+
+func _sync_recovery_results_state() -> void:
+	if recovery_results == null or not recovery_results.visible or recovery_records.is_empty():
+		return
+	var rs := _current_save_state()
+	var rseq: int = session.last_saved_seq if session != null else -1
+	var rerr := str(_web_sync_state()["err"])
+	var rprev := _offline_prev_saved_seq(rseq)
+	recovery_results.update_save_state(Feedback.report_lines(recovery_records, rs, rseq, rerr, rprev), rs, rseq, rerr, rprev)
+
+
+func set_save_notice(saved_text: String, syncing_text: String, failed_text: String = "") -> void:
+	var fail_base := failed_text if not failed_text.is_empty() else syncing_text.replace("正在同步至持久库，请稍候…", "同步失败（请点重试）")
+	var cur_seq: int = session.last_saved_seq if session != null else -1
+	if SaveRoot.web_fs_sync_failed():
+		_pending_save_saved = saved_text
+		_pending_save_syncing = syncing_text
+		_pending_save_failed = fail_base
+		_pending_save_seq = cur_seq
+		var err := SaveRoot.web_fs_last_error()
+		_pending_save_shown = fail_base + (("：" + err) if not err.is_empty() else "")
+		notice = _pending_save_shown
+	elif SaveRoot.web_fs_syncing():
+		_pending_save_saved = saved_text
+		_pending_save_syncing = syncing_text
+		_pending_save_failed = fail_base
+		_pending_save_seq = cur_seq
+		_pending_save_shown = syncing_text
+		notice = _pending_save_shown
+	else:
+		_clear_pending_save_notice()
+		notice = saved_text
+
+
+func _clear_pending_save_notice() -> void:
+	_pending_save_saved = ""
+	_pending_save_syncing = ""
+	_pending_save_failed = ""
+	_pending_save_shown = ""
+	_pending_save_seq = -1
+
+
+func _sync_pending_save_notice() -> bool:
+	var cur_seq: int = session.last_saved_seq if session != null else -1
+	var is_failed := SaveRoot.web_fs_sync_failed()
+	var is_syncing := SaveRoot.web_fs_syncing()
+	var vseq := SaveRoot.web_fs_verified_seq()
+	var prev_off := _offline_prev_saved_seq(cur_seq)
+	# EF-OPS-02 Fix10/Fix11: Never leave a stale older-generation syncing/failed banner once durable DB confirmed.
+	if not is_failed and not is_syncing:
+		if not _pending_save_saved.is_empty():
+			var final_msg := _pending_save_saved
+			if _pending_save_seq >= 0 and cur_seq > _pending_save_seq:
+				final_msg = final_msg.replace("第 %d 代" % _pending_save_seq, "第 %d 代" % cur_seq)
+			_clear_pending_save_notice()
+			if notice != final_msg:
+				notice = final_msg
+				return true
+			return false
+		if notice.begins_with("上一笔离线结果（"):
+			var resolved_off := ("离线经营结果已保存：%s（已更新至第 %d 代）；可查看“离线结果”" % [_offline_result_summary, cur_seq]) if not _offline_result_summary.is_empty() else ("已保存（第 %d 代）" % cur_seq)
+			if notice != resolved_off:
+				notice = resolved_off
+				return true
+			return false
+		if notice.contains("正在同步至持久库") or notice.contains("同步失败（"):
+			var resolved := "已保存（第 %d 代）" % (vseq if vseq > cur_seq else cur_seq)
+			if notice != resolved:
+				notice = resolved
+				return true
+		return false
+	# EF-OPS-02 Fix11: While an offline result (gen N) is already saved and a newer auto-save (gen M)
+	# is syncing or failed, keep the bottom notice explicitly distinguishing gen N vs gen M.
+	if _pending_save_saved.is_empty():
+		if prev_off >= 0 and _is_offline_notice(notice):
+			var trans_msg := ""
+			if is_failed:
+				var err_t := SaveRoot.web_fs_last_error()
+				var err_sfx := ("：" + err_t) if not err_t.is_empty() else ""
+				trans_msg = "上一笔离线结果（第 %d 代）已保存，最新进度（第 %d 代）同步失败（请点重试）%s" % [prev_off, cur_seq, err_sfx]
+			elif is_syncing:
+				var sum_sfx := ("；" + _offline_result_summary) if not _offline_result_summary.is_empty() else ""
+				trans_msg = "上一笔离线结果（第 %d 代）已保存，最新进度（第 %d 代）正在同步至持久库，请稍候…%s" % [prev_off, cur_seq, sum_sfx]
+			if not trans_msg.is_empty() and notice != trans_msg:
+				notice = trans_msg
+				return true
+		return false
+	if notice != _pending_save_shown and not notice.contains("正在同步至持久库") and not notice.contains("同步失败"):
+		_clear_pending_save_notice()
+		return false
+	if _pending_save_seq >= 0 and cur_seq > _pending_save_seq:
+		_pending_save_saved = _pending_save_saved.replace("第 %d 代" % _pending_save_seq, "第 %d 代" % cur_seq)
+		_pending_save_syncing = _pending_save_syncing.replace("第 %d 代" % _pending_save_seq, "第 %d 代" % cur_seq)
+		_pending_save_failed = _pending_save_failed.replace("第 %d 代" % _pending_save_seq, "第 %d 代" % cur_seq)
+		_pending_save_seq = cur_seq
+	if is_failed:
+		var err := SaveRoot.web_fs_last_error()
+		var fail_msg := _pending_save_failed + (("：" + err) if not err.is_empty() else "")
+		if notice != fail_msg:
+			_pending_save_shown = fail_msg
+			notice = fail_msg
+			return true
+		return false
+	if is_syncing:
+		if notice != _pending_save_syncing:
+			_pending_save_shown = _pending_save_syncing
+			notice = _pending_save_syncing
+			return true
+		return false
+	return false
+
+
+static func save_tooltip_seq_desc(cur_seq: int, vseq: int, syncing: bool, failed: bool) -> String:
+	if failed:
+		if vseq > 0:
+			return "当前第 %d 代 / 上次已验证第 %d 代（本次回读未确认）" % [cur_seq, vseq]
+		return "当前第 %d 代 / 尚未完成回读验证（本次回读未确认）" % cur_seq
+	if syncing:
+		if vseq > 0:
+			return "当前第 %d 代 / 上次已验证第 %d 代（核验中）" % [cur_seq, vseq]
+		return "当前第 %d 代 / 尚未完成回读验证（核验中）" % cur_seq
+	return "已保存第 %d 代" % cur_seq
+
+
 func _refresh_save() -> void:
 	var j: Dictionary = session.tick_job()
 	match session.state:
@@ -2551,6 +2804,12 @@ func _refresh_save() -> void:
 			var q: int = session.queued()
 			if not j.is_empty():
 				top_save.text = "%s%s · 操作将排队" % [_job_text(j), _root_tag()] + ("（已排队 %d 个）" % q if q > 0 else "")
+			elif _nav_persist_dirty:
+				top_save.text = "导航记录待重试保存…"
+			elif _web_sync_state()["failed"]:
+				top_save.text = "保存同步失败（第 %d 代）" % session.last_saved_seq
+			elif _web_sync_state()["syncing"]:
+				top_save.text = "正在同步保存（第 %d 代）…" % session.last_saved_seq + ("（剩 %d 个）" % q if q > 0 else "")
 			else:
 				# R3 S1b: the bar says 已保存; the generation and the verification-dir tag are in the tooltip.
 				top_save.text = "已保存" + (" · 正在执行排队的操作（剩 %d 个）" % q if q > 0 else "")
@@ -2570,19 +2829,79 @@ func _refresh_save() -> void:
 			top_save.text = "无法进入存档"
 		_:
 			top_save.text = {"boot": "加载中", "error": "启动失败"}.get(session.state, session.state)
-	top_save.tooltip_text = "%s · 已保存第 %d 代%s" % [top_save.text, session.last_saved_seq, _root_tag()]
+	var ws := _web_sync_state()
+	var sync_err := str(ws["err"])
+	var vseq := int(ws["vseq"])
+	var seq_desc := save_tooltip_seq_desc(session.last_saved_seq, vseq, bool(ws["syncing"]), bool(ws["failed"]))
+	_save_detail_text = "%s · %s%s%s" % [top_save.text, seq_desc, _root_tag(), ("（" + sync_err + "）" if not sync_err.is_empty() else "")]
+	top_save.tooltip_text = ""
+	if save_detail_label != null and save_detail_label.text != _save_detail_text:
+		save_detail_label.text = _save_detail_text
+		if save_detail_tip != null and save_detail_tip.visible:
+			_position_save_detail_tip()
 	top_save.text = top_save.text.replace(_root_tag(), "") if _root_tag() != "" else top_save.text
 	top_save.mouse_filter = Control.MOUSE_FILTER_PASS
 	# Same state/job snapshot as the text above. Never infer success from localized text.
 	var save_symbol := ""
 	match session.state:
-		"ready": save_symbol = "save" if j.is_empty() and session.queued() == 0 else "clock"
+		"ready": save_symbol = "error" if ws["failed"] else ("save" if j.is_empty() and session.queued() == 0 and not ws["syncing"] and not _nav_persist_dirty else "clock")
 		"halted": save_symbol = "error"
 		"readonly": save_symbol = "lock"
 		"recovering": save_symbol = "clock"
 		"bankrupt": save_symbol = "warning"
 	preload("res://src/formal/ui/ui_art.gd").label_icon(top_save, save_symbol, ui_scale)
 	R3.chip(top_save, ui_scale, false)
+
+
+func _hide_save_detail_tip() -> void:
+	_save_hover_acc = 0.0
+	if save_detail_tip != null:
+		save_detail_tip.visible = false
+
+
+func _position_save_detail_tip() -> void:
+	if save_detail_tip == null or top_save == null or not is_instance_valid(top_save):
+		return
+	var tip_sz: Vector2 = save_detail_tip.get_combined_minimum_size()
+	save_detail_tip.size = tip_sz
+	var tr: Rect2 = top_save.get_global_rect()
+	var vp_sz: Vector2 = get_viewport_rect().size
+	if vp_sz.x <= 0.0 or vp_sz.y <= 0.0:
+		vp_sz = Vector2(1280.0, 720.0)
+	var margin := 8.0
+	var x := clampf(tr.end.x - tip_sz.x, margin, maxf(margin, vp_sz.x - tip_sz.x - margin))
+	var y := tr.end.y + 6.0
+	if y + tip_sz.y > vp_sz.y - margin:
+		y = maxf(margin, tr.position.y - tip_sz.y - 6.0)
+	y = clampf(y, margin, maxf(margin, vp_sz.y - tip_sz.y - margin))
+	save_detail_tip.position = Vector2(x, y)
+
+
+func _update_save_detail_tip(dt: float) -> void:
+	if top_save == null or not is_instance_valid(top_save) or not top_save.is_visible_in_tree() or save_detail_tip == null or _save_detail_text.is_empty():
+		_hide_save_detail_tip()
+		return
+	var mp: Vector2
+	if _save_hover_pos_override is Vector2:
+		mp = _save_hover_pos_override
+	else:
+		var vp := get_viewport()
+		if vp == null:
+			_hide_save_detail_tip()
+			return
+		mp = vp.get_mouse_position()
+	if top_save.get_global_rect().has_point(mp):
+		_save_hover_acc += maxf(dt, 0.0)
+		if _save_hover_acc >= SAVE_DETAIL_HOVER_DELAY:
+			if save_detail_label != null and save_detail_label.text != _save_detail_text:
+				save_detail_label.text = _save_detail_text
+			if not save_detail_tip.visible:
+				save_detail_tip.visible = true
+				if save_detail_tip.get_parent() == self:
+					move_child(save_detail_tip, get_child_count() - 1)
+			_position_save_detail_tip()
+	else:
+		_hide_save_detail_tip()
 
 
 ## P-3: where the tick job is. It yields only while trying a repair candidate (6 projected seconds each)
@@ -3271,25 +3590,33 @@ func _open_layout() -> void:
 func entered_region() -> void:
 	if not navigation_pages.has("build"):
 		navigation_pages["build"] = true
-		NavigationProgress.remember(session.store, navigation_state)
+		persist_navigation_state()
 
 
 func visited_devices() -> void:
 	if not navigation_state.get("devices_visited", false):
 		navigation_state["devices_visited"] = true
-		NavigationProgress.remember(session.store, navigation_state)
+		persist_navigation_state()
 
 
 func _skip_guide() -> void:
-	var r: Dictionary = session.submit("onboarding", [{"skipped": true}]) if session != null and session.state == "ready" else {"ok": false, "reasons": []}
+	var r: Dictionary = session.submit("onboarding", [{"skipped": true}]) if session != null and session.state == "ready" else {"ok": false, "reasons": [{"code": "NOT_READY", "text": "当前尚未就绪，跳过状态未保存"}]}
 	_after(r, "跳过引导", func(x: Dictionary) -> void:
-		if x["ok"]:
+		var ob_now: Dictionary = session.world.get("onboarding", {}) if session != null else {}
+		if x["ok"] and bool(ob_now.get("skipped", false)):
 			navigation_state["guide_skipped"] = true
-			NavigationProgress.remember(session.store, navigation_state)
+			persist_navigation_state()
 			_tut_card_dismissed = true
 			if onboarding_guide != null:
 				onboarding_guide.reset_state()
-			notice = "已跳过新手引导，可随时在左侧「任务」中查看步骤与奖励。"
+			var _skip_seq: int = session.last_saved_seq
+			set_save_notice(
+				"已跳过新手引导（第 %d 代已保存），可随时在左侧「任务」中查看步骤与奖励。" % _skip_seq,
+				"已跳过新手引导（第 %d 代正在同步至持久库，请稍候…），可随时在左侧「任务」中查看步骤与奖励。" % _skip_seq,
+				"跳过新手引导同步失败（第 %d 代，请点重试）" % _skip_seq)
+			_refresh()
+		else:
+			notice = "跳过引导未能保存，请先重试保存后再试。"
 			_refresh())
 
 
@@ -3298,12 +3625,30 @@ func _finish_guide() -> void:
 	_after(r, "完成引导", func(x: Dictionary) -> void:
 		if x["ok"]:
 			navigation_state["onboarding_done"] = true
-			NavigationProgress.remember(session.store, navigation_state)
+			persist_navigation_state()
 			_tut_card_dismissed = true
 			if onboarding_guide != null:
 				onboarding_guide.reset_state()
 			notice = "已正式接管电厂！后续长期目标可在左侧「任务」面板查看。"
 			_refresh())
+
+
+## Persists navigation_state to navigation-progress.txt. If the file is temporarily unwritable
+## or lock is unavailable, keeps _nav_persist_dirty = true so _process() / _update_navigation()
+## automatically retries and flushes once writable again without losing maint_pending or dismissals.
+func persist_navigation_state() -> bool:
+	if session == null or session.store == null:
+		return false
+	if not session.store.locked:
+		_nav_persist_dirty = true
+		return false
+	var res: Dictionary = NavigationProgress.remember(session.store, navigation_state)
+	if bool(res.get("ok", false)):
+		_nav_persist_dirty = false
+		_nav_retry_acc = 0.0
+		return true
+	_nav_persist_dirty = true
+	return false
 
 
 func _update_navigation() -> void:
@@ -3313,8 +3658,36 @@ func _update_navigation() -> void:
 	if navigation_root != session.root:
 		navigation_root = session.root
 		_legacy_migration_pending = false
+		_nav_persist_dirty = false
+		_nav_retry_acc = 0.0
 		navigation_state = NavigationProgress.restore(navigation_root)
 		navigation_pages = navigation_state["pages"]
+	# Immediately persist any offline catch-up repairs committed in the latest batch (including mid-recovery
+	# segmented batches and retry() commits after a write fault) so closing before recovery finishes never loses them.
+	var off_rep_evs: Array = session.take_offline_repaired_events() if session.has_method("take_offline_repaired_events") else []
+	if not off_rep_evs.is_empty():
+		if not navigation_state.has("maint_pending"):
+			navigation_state["maint_pending"] = {}
+		var mp_now: Dictionary = navigation_state["maint_pending"]
+		var md_now: Dictionary = navigation_state.get("maint_dismissed", {})
+		var mp_dirty := false
+		for ev in off_rep_evs:
+			var edid: int = int(ev.get("id", 0))
+			var eth: bool = bool(ev.get("thermal", false))
+			var eend: int = int(ev.get("end_t", 0))
+			if edid <= 0:
+				continue
+			var ekey := "%d:recovered:%d" % [edid, eend]
+			if NavigationProgress.is_maint_dismissed(md_now, ekey):
+				continue
+			var cur_mp: Dictionary = mp_now.get(edid, {})
+			if cur_mp.is_empty() or bool(cur_mp.get("thermal", false)) != eth or int(cur_mp.get("end_t", -1)) != eend:
+				mp_now[edid] = {"thermal": eth, "end_t": eend}
+				mp_dirty = true
+		if mp_dirty:
+			persist_navigation_state()
+	elif _nav_persist_dirty:
+		persist_navigation_state()
 	# Atomic baseline legacy migration: regardless of whether navigation-progress.txt is missing,
 	# stale, or corrupted, persist all already-satisfied tasks + legacy=true atomically to world-*.json.
 	if not w.has("claimed_rewards") and cat != null and World.is_legacy_world(w):
@@ -3339,7 +3712,7 @@ func _update_navigation() -> void:
 					navigation_state["onboarding_done"] = bool(ob_m.get("done", false))
 					if not navigation_state["claimed"].has("STEP_5") and session.world.get("researched", ["T1-00"]).size() == 1 and Dec.parse(str(session.world.get("rp_uRP", "0")))["v"] < 10000000:
 						navigation_state["devices_visited"] = false
-					NavigationProgress.remember(session.store, navigation_state)
+					persist_navigation_state()
 					if is_async:
 						_refresh()
 			if mres.has("queued"):
@@ -3396,7 +3769,7 @@ func _update_navigation() -> void:
 		_newly_unlocked_pages["operations"] = true
 		discovered.append("「运营」入口已开放！可查看场地收支与自动维护设置。")
 	if navigation_pages.size() != before:
-		NavigationProgress.remember(session.store, navigation_state)
+		persist_navigation_state()
 	if not discovered.is_empty():
 		navigation_notices.append_array(discovered)
 		var nav_msg := " ".join(discovered)
@@ -3422,7 +3795,7 @@ func _claim_completed_tasks() -> void:
 					_reward_pending = false
 					if x["ok"]:
 						navigation_state["claimed"][tid] = true
-						NavigationProgress.remember(session.store, navigation_state)
+						persist_navigation_state()
 						if not x.get("already_claimed", false):
 							notice = "任务完成「%s」：获得 %s！" % [row["title"], TaskSystem.reward_text(row)]
 						_refresh())
@@ -3612,13 +3985,39 @@ func _exp_cells(eid: String) -> int:
 
 
 func _on_retry() -> void:
+	if session != null and session.state == "ready" and SaveRoot.web_fs_sync_failed():
+		SaveRoot.retry_web_fs()
+		var rseq: int = session.last_saved_seq
+		var rprev := _offline_prev_saved_seq(rseq)
+		if rprev >= 0 and _is_offline_notice(notice):
+			var sum_sfx := ("；" + _offline_result_summary) if not _offline_result_summary.is_empty() else ""
+			set_save_notice(
+				"离线经营结果已保存：%s（已更新至第 %d 代）；可查看“离线结果”" % [_offline_result_summary, rseq],
+				"上一笔离线结果（第 %d 代）已保存，最新进度（第 %d 代）正在同步至持久库，请稍候…%s" % [rprev, rseq, sum_sfx],
+				"上一笔离线结果（第 %d 代）已保存，最新进度（第 %d 代）同步失败（请点重试）" % [rprev, rseq])
+		else:
+			set_save_notice(
+				"已保存（第 %d 代）" % rseq,
+				"第 %d 代正在重试同步至持久库，请稍候…" % rseq,
+				"同步失败（第 %d 代，请点重试）" % rseq)
+		_refresh_save()
+		_refresh_halt_bar()
+		_sync_recovery_results_state()
+		_refresh()
+		return
 	var nr: bool = session.pending_new_round
 	var r: Dictionary = session.retry()
 	if r["ok"]:
 		if nr:
-			notice = "新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [session.world["round_index"], session.last_saved_seq] + NEW_ROUND_KEPT
+			set_save_notice(
+				"新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [session.world["round_index"], session.last_saved_seq] + NEW_ROUND_KEPT,
+				"新一轮已开始（第 %d 轮），第 %d 代正在同步至持久库，请稍候…" % [session.world["round_index"], session.last_saved_seq] + NEW_ROUND_KEPT,
+				"新一轮同步失败（第 %d 代，请点重试）" % session.last_saved_seq)
 		else:
-			notice = "重试成功，已保存（第 %d 代）" % session.last_saved_seq
+			set_save_notice(
+				"重试成功，已保存（第 %d 代）" % session.last_saved_seq,
+				"重试成功，第 %d 代正在同步至持久库，请稍候…" % session.last_saved_seq,
+				"重试同步失败（第 %d 代，请点重试）" % session.last_saved_seq)
 	else:
 		notice = "重试未成功：" + Reasons.join(cat, r["reasons"])
 	_refresh()
@@ -3685,7 +4084,11 @@ func _field_switch(key: String) -> void:
 	var r: Dictionary = session.submit(key,[fid,not f[key]])
 	var what: String = (("关闭" if f[key] else "开启") + "自动维护") if key == "auto_maint" else (("恢复" if f[key] else "暂停") + "本场发电")
 	_after(r, what, func(x: Dictionary) -> void:
-		notice = "本场设置已保存" if x["ok"] else Reasons.join(cat,x["reasons"]))
+		if x["ok"]:
+			set_save_notice("本场设置已保存", "本场设置正在同步至持久库（第 %d 代，请稍候…）" % session.last_saved_seq, "本场设置同步失败（第 %d 代，请点重试）" % session.last_saved_seq)
+		else:
+			_clear_pending_save_notice()
+			notice = Reasons.join(cat,x["reasons"]))
 
 
 func _upgrade_effect(d: Dictionary) -> String:
@@ -3879,7 +4282,12 @@ func _on_confirm(tag: String) -> void:
 		"upgrade":
 			var r: Dictionary = session.submit("upgrade",[a["id"],a["level"]])
 			_after(r, "升级 #%d" % a["id"], func(x: Dictionary) -> void:
-				notice = "本座升级已保存" if x["ok"] else "未升级："+Reasons.join(cat,x["reasons"]))
+				if x["ok"]:
+					var _u_seq: int = session.last_saved_seq
+					set_save_notice("本座升级已保存", "本座升级正在同步至持久库（第 %d 代，请稍候…）" % _u_seq, "本座升级同步失败（第 %d 代，请点重试）" % _u_seq)
+				else:
+					_clear_pending_save_notice()
+					notice = "未升级："+Reasons.join(cat,x["reasons"]))
 		"heat_repair":
 			_submit_repair(a["id"], a["status"])
 		"cancel_repair":
@@ -3897,7 +4305,10 @@ func _on_confirm(tag: String) -> void:
 			_after(r, "结束本轮并开始新一轮", func(x: Dictionary) -> void:
 				if x["ok"]:
 					h_select(0)
-					notice = "新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [session.world["round_index"], session.last_saved_seq] + NEW_ROUND_KEPT
+					set_save_notice(
+						"新一轮已开始（第 %d 轮），已保存（第 %d 代）" % [session.world["round_index"], session.last_saved_seq] + NEW_ROUND_KEPT,
+						"新一轮已开始（第 %d 轮），第 %d 代正在同步至持久库，请稍候…" % [session.world["round_index"], session.last_saved_seq] + NEW_ROUND_KEPT,
+						"新一轮同步失败（第 %d 代，请点重试）" % session.last_saved_seq)
 				else:
 					notice = "未开始新一轮，仍在本轮：%s" % Reasons.join(cat, x["reasons"]))
 		"archive_new_run":
@@ -4067,7 +4478,7 @@ func _tutorial_action(act: String, sub: String) -> void:
 				if ox["ok"]:
 					_tut_card_dismissed = true
 					navigation_state["guide_skipped"] = true
-					NavigationProgress.remember(session.store, navigation_state)
+					persist_navigation_state()
 					if onboarding_guide != null:
 						onboarding_guide.reset_state()
 				else:
@@ -4086,7 +4497,7 @@ func _tutorial_action(act: String, sub: String) -> void:
 					navigation_state["guide_skipped"] = false
 					navigation_state["onboarding_done"] = false
 					navigation_state["onboarding_started"] = true
-					NavigationProgress.remember(session.store, navigation_state)
+					persist_navigation_state()
 					if onboarding_guide != null:
 						onboarding_guide.force_resume()
 						onboarding_guide.sync(self, _task_eval)
