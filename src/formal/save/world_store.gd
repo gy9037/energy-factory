@@ -11,6 +11,7 @@ extends RefCounted
 ## moved or deleted; the root becomes read-only for this open (ro_reason).
 
 const Codec = preload("res://src/formal/save/codec.gd")
+const SaveRoot = preload("res://src/formal/save/save_root.gd")
 const Dec = preload("res://src/formal/model/dec.gd")
 
 const KEEP := 3
@@ -474,6 +475,7 @@ func commit(w: Dictionary) -> Dictionary:
 				good_seqs.erase(s)
 	if n >= Dec.MAX_JSON_INT:
 		_exhausted()
+	SaveRoot.mark_web_world_written(n, target, tname, bytes.size(), cand_sha)
 	return {"ok": true, "seq": n, "world": cand, "error": ""}
 
 
