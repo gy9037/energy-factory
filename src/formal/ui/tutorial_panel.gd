@@ -21,6 +21,7 @@ signal action_requested(action: String, subject: String)
 signal help_requested(help_id: String)
 ## FT-10 T2: 定位 of a TUT-08 tour row (a help anchor, region.field/Fxx); the host locates it.
 signal locate_requested(anchor: String)
+signal goal_tracked(goal_id: String)
 signal closed
 
 const Progress = preload("res://src/formal/model/progress.gd")
@@ -158,9 +159,9 @@ func _ready() -> void:
 	task_goals_box.visible = false
 	body.add_child(task_goals_box)
 	for t in TaskSystem.MAIN_TASKS:
-		_add_task_row(task_main_box, t)
+		_add_task_row(task_main_box, t, false)
 	for g in TaskSystem.GOAL_TASKS:
-		_add_task_row(task_goals_box, g)
+		_add_task_row(task_goals_box, g, true)
 	var legacy_sep := _wrap(body, "LegacyTutHeader")
 	legacy_sep.text = "── 进阶经营教程与帮助索引 ──"
 	status = _wrap(body, "Status")
@@ -344,7 +345,7 @@ func close() -> void:
 		closed.emit()
 
 
-func _add_task_row(parent: Node, t: Dictionary) -> void:
+func _add_task_row(parent: Node, t: Dictionary, is_goal: bool = false) -> void:
 	var p := PanelContainer.new()
 	p.name = "Task_" + t["id"]
 	var sb := StyleBoxFlat.new()
@@ -368,8 +369,20 @@ func _add_task_row(parent: Node, t: Dictionary) -> void:
 	st.name = "TaskState"
 	top.add_child(st)
 	var desc := _wrap(vb, "TaskDesc")
-	var rew := _wrap(vb, "TaskReward")
-	task_rows[t["id"]] = {"panel": p, "style": sb, "title": tl, "state": st, "desc": desc, "reward": rew}
+	var prog: Label = null
+	var foot := HBoxContainer.new()
+	foot.add_theme_constant_override("separation", 8)
+	vb.add_child(foot)
+	var rew := _wrap(foot, "TaskReward")
+	var track_btn: Button = null
+	if is_goal:
+		prog = _wrap(vb, "TaskProgress")
+		prog.add_theme_color_override("font_color", Color("#9fd4e8"))
+		vb.move_child(prog, vb.get_child_count() - 2)
+		var gid: String = t["id"]
+		track_btn = _button(foot, "Track_" + gid, "追踪此目标", func(): goal_tracked.emit(gid))
+		track_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
+	task_rows[t["id"]] = {"panel": p, "style": sb, "title": tl, "state": st, "desc": desc, "progress": prog, "reward": rew, "track": track_btn}
 
 
 func _switch_task_tab(tab: String) -> void:
@@ -378,6 +391,21 @@ func _switch_task_tab(tab: String) -> void:
 	tab_goals_btn.button_pressed = tab == "goals"
 	task_main_box.visible = tab == "main"
 	task_goals_box.visible = tab == "goals"
+
+
+func show_goals_tab() -> void:
+	_switch_task_tab("goals")
+	if scroll != null:
+		scroll.scroll_vertical = 0
+
+
+func first_uncompleted_goal_track_button() -> Button:
+	for g in TaskSystem.GOAL_TASKS:
+		var row: Dictionary = task_rows.get(g["id"], {})
+		var tb: Button = row.get("track")
+		if tb != null and tb.visible and not tb.disabled:
+			return tb
+	return null
 
 
 func refresh_tasks(eval: Dictionary) -> void:
@@ -419,16 +447,34 @@ func refresh_tasks(eval: Dictionary) -> void:
 			continue
 		row["title"].text = g["title"]
 		row["desc"].text = g["desc"]
+		if row.get("progress") != null:
+			row["progress"].text = str(g.get("progress_text", ""))
 		row["reward"].text = "目标奖励：" + TaskSystem.reward_text(g)
 		var sb: StyleBoxFlat = row["style"]
+		var tb: Button = row.get("track")
 		if g["done"]:
 			row["state"].text = "已完成 · 已领奖" if g.get("claimed", false) else "已完成"
 			row["state"].add_theme_color_override("font_color", R3.TONE_TEXT["ok"])
 			sb.border_color = Color("#3a6e4c")
+			if tb != null:
+				tb.visible = false
+				tb.disabled = true
+		elif g.get("tracked", false):
+			row["state"].text = "追踪中"
+			row["state"].add_theme_color_override("font_color", R3.C_GOLD)
+			sb.border_color = Color("#efb864")
+			if tb != null:
+				tb.visible = true
+				tb.disabled = true
+				tb.text = "当前追踪中"
 		else:
 			row["state"].text = "进行中"
 			row["state"].add_theme_color_override("font_color", Color("#b8c4d0"))
 			sb.border_color = Color("#344454")
+			if tb != null:
+				tb.visible = true
+				tb.disabled = false
+				tb.text = "追踪此目标"
 	tab_main_btn.text = "新手主线 (%d/%d)" % [main_done, main_arr.size()]
 	tab_goals_btn.text = "经营/建筑目标 (%d/%d)" % [goal_done, goal_arr.size()]
 	_switch_task_tab(task_tab)

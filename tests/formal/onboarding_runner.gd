@@ -234,6 +234,38 @@ func _run() -> void:
 	game._refresh()
 	await process_frame
 	check("A4: T1-01 researched", "T1-01" in game.session.world["researched"], true)
+	check("A4: enters ACT4_BACK_TO_MAP before task handoff", og.step_id, "ACT4_BACK_TO_MAP")
+	game.information.back.pressed.emit()
+	await process_frame
+	check("A4: enters ACT4_OPEN_TASKS on map", og.step_id, "ACT4_OPEN_TASKS")
+	game.rail_tutorial_btn.pressed.emit()
+	await process_frame
+	check("A4: enters ACT4_PICK_GOAL on goals tab", og.step_id == "ACT4_PICK_GOAL" and game.tutorial_panel.task_tab == "goals", true)
+	# Closing panel without picking must NOT advance
+	game.tutorial_panel.close()
+	await process_frame
+	check("A4: closing task panel without picking reverts to ACT4_OPEN_TASKS", og.step_id, "ACT4_OPEN_TASKS")
+	game.rail_tutorial_btn.pressed.emit()
+	await process_frame
+	# Completed goal (GOAL_DEVICES_5, 7 devices already built) must not offer track button
+	check("A4: completed goal GOAL_DEVICES_5 not urged", not game.tutorial_panel.task_rows["GOAL_DEVICES_5"]["track"].visible, true)
+	# Pick uncompleted goal GOAL_TECH_2
+	game.tutorial_panel.task_rows["GOAL_TECH_2"]["track"].pressed.emit()
+	await process_frame
+	check("A4: enters ACT4_HANDOFF_ACTION after tracking GOAL_TECH_2", og.step_id == "ACT4_HANDOFF_ACTION" and not game.tutorial_panel.visible, true)
+	# Passive waiting must NOT advance ACT4_HANDOFF_ACTION
+	for _wi in range(3):
+		wall_ms += 1000
+		mono_us += 1000000
+		game.session.frame()
+	game._refresh()
+	await process_frame
+	check("A4: passive waiting does NOT complete handoff", og.step_id, "ACT4_HANDOFF_ACTION")
+	# Take real first step on map (build R1 research lab for GOAL_TECH_2)
+	var h_cell: Vector2i = _pick_other_legal_cell(game, "R1", Vector2i(-1, -1))
+	check("A4: real first step build ok", game.session.submit("build", ["F01", "R1", h_cell.x, h_cell.y, 0])["ok"], true)
+	game._refresh()
+	await process_frame
 	check("A4: enters ACT4_FAREWELL with finish button", og.step_id == "ACT4_FAREWELL" and og.finish_btn.visible, true)
 	og.finish_btn.pressed.emit()
 	await process_frame
@@ -2996,8 +3028,8 @@ func _run() -> void:
 	check("I77: avatar_rect exists & texture loaded", og77.avatar_rect != null and og77.avatar_rect.texture != null, true)
 	check("I77: avatar keeps aspect centered (no distortion)", og77.avatar_rect.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and og77.avatar_rect.expand_mode == TextureRect.EXPAND_IGNORE_SIZE, true)
 	check("I77: led_dot remains separate secondary node", og77.led_dot != null and og77.led_dot != og77.avatar_rect, true)
-	check("I77: desktop body font >= 18 & hint >= 17 & header subdued <= 14",
-		og77.body_label.get_theme_font_size("font_size") >= 18 and og77.hint_rich.get_theme_font_size("normal_font_size") >= 17 and og77.title_label.get_theme_font_size("font_size") <= 14 and og77.skip_btn.get_theme_font_size("font_size") <= 13, true)
+	check("I77-D02: compact card body font >= 15 & hint >= 14 & header subdued <= 14",
+		og77.body_label.get_theme_font_size("font_size") >= 15 and og77.hint_rich.get_theme_font_size("normal_font_size") >= 14 and og77.title_label.get_theme_font_size("font_size") <= 14 and og77.skip_btn.get_theme_font_size("font_size") <= 13, true)
 	check("I77: Act 1 hint spotlights 「区域」 in BBCode", og77.hint_rich != null and og77.hint_rich.text.contains("[b][color=") and og77.hint_rich.text.contains("区域"), true)
 	# EF-7883662404: Vector HintIcon (no missing Web glyphs ▸/✦) + full-corpus font coverage + zero leading-punctuation orphans
 	check("I77-fix2: hint_arrow is vector Control (not Label with tofu glyphs)", og77.hint_arrow != null and not (og77.hint_arrow is Label), true)
@@ -3024,11 +3056,11 @@ func _run() -> void:
 	var ts := TextServerManager.get_primary_interface()
 	var orphan_count := 0
 	for vw in [700.0, 960.0, 1280.0, 1707.0, 1920.0]:
-		var c_compact: bool = vw < 760.0
-		var c_margin: float = 16.0 if vw < 960.0 else 20.0
+		var c_compact: bool = vw < 960.0
+		var c_margin: float = 14.0 if vw < 960.0 else 16.0
 		var cw_card: float = og77._compute_target_card_width(vw, c_margin, false)
-		var cw_body: float = maxf(160.0, cw_card - 36.0 - (72.0 if c_compact else 96.0) - (12.0 if c_compact else 16.0))
-		var cfs: int = 16 if c_compact else 18
+		var cw_body: float = maxf(160.0, cw_card - 32.0 - (54.0 if c_compact else 64.0) - (10.0 if c_compact else 14.0))
+		var cfs: int = 14 if c_compact else 15
 		for s in all_dialog_lines:
 			var wr: String = og77.wrap_cjk_kinsoku(s, font_reg, cfs, cw_body)
 			var rid := ts.create_shaped_text()
@@ -3049,12 +3081,12 @@ func _run() -> void:
 	check("I77-fix2: 1280x720 Act3 U1 & Act4 T1-01 have no orphan exclamation mark",
 		u1_1280.size() >= 1 and not u1_1280[u1_1280.size() - 1].begins_with("！") and t1_1280.size() >= 1 and not t1_1280[t1_1280.size() - 1].begins_with("！"), true)
 
-	# Responsive widths & hit-test integrity across 1280x720, 1707x1230, 1920x1080, and narrow 700x640
+	# Interaction Draft 02: Compact target-adjacent card widths & avoidance across 1280x720, 1707x1230, 1920x1080, and 700x640
 	var vp_specs := [
-		{"size": Vector2i(1280, 720), "min_w": 700.0, "max_w": 780.0},
-		{"size": Vector2i(1707, 1230), "min_w": 920.0, "max_w": 1000.0},
-		{"size": Vector2i(1920, 1080), "min_w": 1040.0, "max_w": 1120.0},
-		{"size": Vector2i(700, 640), "min_w": 560.0, "max_w": 670.0},
+		{"size": Vector2i(1280, 720), "min_w": 350.0, "max_w": 470.0},
+		{"size": Vector2i(1707, 1230), "min_w": 350.0, "max_w": 470.0},
+		{"size": Vector2i(1920, 1080), "min_w": 350.0, "max_w": 470.0},
+		{"size": Vector2i(700, 640), "min_w": 320.0, "max_w": 440.0},
 	]
 	for vs in vp_specs:
 		var sz: Vector2i = vs["size"]
@@ -3068,47 +3100,23 @@ func _run() -> void:
 		var vpr := Rect2(Vector2.ZERO, Vector2(sz.x, sz.y))
 		var av_r: Rect2 = og77.avatar_rect.get_global_rect()
 		var skip_r: Rect2 = og77.skip_btn.get_global_rect()
-		check("I77 %dx%d: card width responsive in range" % [sz.x, sz.y],
+		check("I77-D02 %dx%d: compact card width in range (not legacy bottom huge box)" % [sz.x, sz.y],
 			cr.size.x >= float(vs["min_w"]) and cr.size.x <= float(vs["max_w"]), true)
-		check("I77 %dx%d: card enclosed in viewport & zero overlap with hole" % [sz.x, sz.y],
+		check("I77-D02 %dx%d: card enclosed in viewport & zero overlap with hole" % [sz.x, sz.y],
 			vpr.encloses(cr) and (not og77.has_hole or not cr.intersects(og77.hole_rect)), true)
-		check("I77 %dx%d: avatar 1:1 square & zero overlap with skip button" % [sz.x, sz.y],
-			av_r.size.x >= 50.0 and absf(av_r.size.x - av_r.size.y) <= 1.5 and not av_r.intersects(skip_r), true)
-		check("I77 %dx%d: hole passes clicks & card captures clicks after resize" % [sz.x, sz.y],
+		check("I77-D02 %dx%d: avatar 1:1 square & zero overlap with skip button" % [sz.x, sz.y],
+			av_r.size.x >= 44.0 and absf(av_r.size.x - av_r.size.y) <= 1.5 and not av_r.intersects(skip_r), true)
+		check("I77-D02 %dx%d: hole passes clicks & card captures clicks after resize" % [sz.x, sz.y],
 			og77.has_hole and not og77._has_point(og77.hole_rect.get_center()) and og77._has_point(cr.get_center()), true)
 		var sb77: Control = g77.get_node_or_null("Root/StatusBar") as Control
 		var sbr77: Rect2 = sb77.get_global_rect() if sb77 != null else Rect2()
-		var bar_gap77: float = sbr77.position.y - (cr.position.y + cr.size.y)
-		check("I77-offset %dx%d: bottom-center clears StatusBar by 24-46px (no overlap)" % [sz.x, sz.y],
-			sb77 != null and sb77.is_visible_in_tree() and not cr.intersects(sbr77) and bar_gap77 >= 24.0 and bar_gap77 <= 46.0, true)
-
-	# EF-7886676721: Verify all 3 bottom candidate anchors (bottom-center, bottom-right, bottom-left) clear StatusBar
-	get_root().size = Vector2i(1707, 1230)
-	await process_frame
-	await process_frame
-	og77._update_geometry()
-	var sb_all: Control = g77.get_node_or_null("Root/StatusBar") as Control
-	var sbr_all: Rect2 = sb_all.get_global_rect()
-	var vp_all := Rect2(Vector2.ZERO, Vector2(1707, 1230))
-	var saved_rec: Rect2 = og77.recommended_cell_rect
-	var saved_heat: Rect2 = og77.heat_cell_rect
-	# Force bottom-right by blocking bottom-center
-	og77.recommended_cell_rect = Rect2(450.0, 1040.0, 220.0, 120.0)
-	og77._position_radio_card(vp_all)
-	var cr_br: Rect2 = og77.radio_card.get_rect()
-	var gap_br: float = sbr_all.position.y - (cr_br.position.y + cr_br.size.y)
-	check("I77-offset 1707x1230: bottom-right candidate clears StatusBar by 24-46px",
-		cr_br.position.x > 600.0 and not cr_br.intersects(sbr_all) and gap_br >= 24.0 and gap_br <= 46.0, true)
-	# Force bottom-left by blocking center, right, and top
-	og77.recommended_cell_rect = Rect2(400.0, 0.0, 1300.0, 1200.0)
-	og77.heat_cell_rect = Rect2(0.0, 0.0, 1707.0, 260.0)
-	og77._position_radio_card(vp_all)
-	var cr_bl: Rect2 = og77.radio_card.get_rect()
-	var gap_bl: float = sbr_all.position.y - (cr_bl.position.y + cr_bl.size.y)
-	check("I77-offset 1707x1230: bottom-left candidate clears StatusBar by 24-46px",
-		cr_bl.position.x <= 25.0 and not cr_bl.intersects(sbr_all) and gap_bl >= 24.0 and gap_bl <= 46.0, true)
-	og77.recommended_cell_rect = saved_rec
-	og77.heat_cell_rect = saved_heat
+		var tb77: Control = g77.get_node_or_null("Root/TopBar") as Control
+		var tbr77: Rect2 = tb77.get_global_rect() if tb77 != null else Rect2()
+		check("I77-D02 %dx%d: target-adjacent card clears TopBar and StatusBar" % [sz.x, sz.y],
+			sb77 != null and sb77.is_visible_in_tree() and not cr.intersects(sbr77) and (tb77 == null or not cr.intersects(tbr77)), true)
+		if sz.x >= 1280:
+			check("I77-D02 %dx%d: card anchors near target instead of bottom-center" % [sz.x, sz.y],
+				cr.position.y < float(sz.y) * 0.55 and cr.position.x >= og77.hole_rect.end.x, true)
 
 	# Restore 1280x720 and verify clicking Region advances Act 1 cleanly
 	get_root().size = Vector2i(1280, 720)
@@ -3227,6 +3235,16 @@ func _run() -> void:
 	gf3.session.world["t"] = 2
 	gf3.session.world["rp_uRP"] = Dec.fmt(120 * 1000000)
 	gf3.session.submit("research", ["T1-01"])
+	gf3._refresh()
+	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
+	await process_frame
+	check("I77-fix3 Item4: enters ACT4_OPEN_TASKS before farewell", gf3.onboarding_guide.step_id, "ACT4_OPEN_TASKS")
+	gf3.rail_tutorial_btn.pressed.emit()
+	await process_frame
+	gf3.tutorial_panel.task_rows["GOAL_TECH_2"]["track"].pressed.emit()
+	await process_frame
+	var f3_c: Vector2i = _pick_other_legal_cell(gf3, "R1", Vector2i(3, 2))
+	gf3.session.submit("build", ["F01", "R1", f3_c.x, f3_c.y, 0])
 	gf3._refresh()
 	gf3.onboarding_guide.sync(gf3, gf3._task_eval)
 	await process_frame
@@ -3790,6 +3808,194 @@ func _run() -> void:
 	check("I77-fix7 NavDeny dismiss: #9 healthy OFF zero false alert",
 		not g_f7r2.onboarding_guide.maint_active and not bool(World.device(g_f7r2.session.world, 9)["gen_on"]), true)
 	g_f7r2.free()
+	await process_frame
+
+	# ------------------------------------------------------------------
+	# V0.1.1: #77 Teaching Handoff & Interaction Draft 02 Verification
+	# ------------------------------------------------------------------
+	check("V0.1.1: project config version is 0.1.1", str(ProjectSettings.get_setting("application/config/version", "")), "0.1.1")
+	var dir_v11 := base.path_join("v011_handoff")
+	DirAccess.make_dir_recursive_absolute(dir_v11)
+	get_root().size = Vector2i(1280, 720)
+	var gv = mount(dir_v11)
+	await process_frame
+	# H14 shows V0.1.1 without breaking BODY_COPY["H14"]
+	gv.open_help("H14")
+	await process_frame
+	check("V0.1.1: H14 displays V0.1.1 and keeps H14 body prefix",
+		gv.help_panel.body.text.contains("当前版本：V0.1.1。") and gv.help_panel.body.text.begins_with(gv.help_panel.BODIES["H14"].substr(0, 12)), true)
+	gv.help_panel.close()
+	await process_frame
+	# Card moves when target switches regions (left rail -> region card)
+	var pos_rail: Vector2 = gv.onboarding_guide.radio_card.position
+	gv.information_buttons["region"].pressed.emit()
+	await process_frame
+	gv.onboarding_guide._update_geometry()
+	var pos_region: Vector2 = gv.onboarding_guide.radio_card.position
+	check("V0.1.1 Draft02: card moves when target switches from left rail to region card", pos_rail.distance_to(pos_region) > 40.0, true)
+	gv.session.submit("enable_field", ["F01"])
+	gv.information.back.pressed.emit()
+	for b in [["F01", "G1", 2, 2, 0], ["F01", "C1", 3, 2, 0], ["F01", "N1", 5, 2, 0], ["F01", "N2", 7, 2, 0], ["F01", "N3", 7, 4, 0], ["F01", "N4", 5, 5, 0], ["F01", "U1", 7, 6, 0]]:
+		gv.session.submit("build", b)
+	for _t in range(2):
+		wall_ms += 1000
+		mono_us += 1000000
+		gv.session.frame()
+	gv._refresh()
+	await process_frame
+	# First actual power sale points out left-side 任务 entrance & collapsible extra_label
+	check("V0.1.1: first sale ACT4_OPEN_RESEARCH points out 任务 entrance",
+		gv.onboarding_guide.step_id == "ACT4_OPEN_RESEARCH" and gv.onboarding_guide._raw_body_text.contains("任务"), true)
+	check("V0.1.1 Draft02: long explanation collapsed by default and expands on click",
+		gv.onboarding_guide.detail_toggle_btn.visible and not gv.onboarding_guide.extra_label.visible, true)
+	gv.onboarding_guide.detail_toggle_btn.pressed.emit()
+	await process_frame
+	check("V0.1.1 Draft02: detail_toggle_btn expands extra_label", gv.onboarding_guide.extra_label.visible, true)
+	# Research T1-01 -> ACT4_OPEN_TASKS -> reopen persists ACT4_OPEN_TASKS
+	gv.session.submit("research", ["T1-01"])
+	gv._refresh()
+	await process_frame
+	check("V0.1.1: after T1-01 enters ACT4_OPEN_TASKS & collapses detail on step change",
+		gv.onboarding_guide.step_id == "ACT4_OPEN_TASKS" and not gv.onboarding_guide.extra_label.visible, true)
+	gv.free()
+	await process_frame
+	gv = mount(dir_v11)
+	await process_frame
+	check("V0.1.1 reopen: resumes cleanly at ACT4_OPEN_TASKS", gv.onboarding_guide.step_id, "ACT4_OPEN_TASKS")
+	# Geometry hard assertions #1: ACT4_OPEN_TASKS across 1280x720, 1707x1230, 1920x1080
+	for rsz in [Vector2i(1280, 720), Vector2i(1707, 1230), Vector2i(1920, 1080)]:
+		get_root().size = rsz
+		await process_frame
+		await process_frame
+		gv.onboarding_guide._update_geometry()
+		var rcr: Rect2 = gv.onboarding_guide.radio_card.get_rect()
+		var rvpr := Rect2(Vector2.ZERO, Vector2(rsz.x, rsz.y))
+		var rrail: Rect2 = gv.nav_rail.get_global_rect()
+		var rinsp: Rect2 = gv.inspector.get_global_rect() if (gv.inspector != null and gv.inspector.is_visible_in_tree()) else Rect2()
+		var rsb: Rect2 = (gv.get_node_or_null("Root/StatusBar") as Control).get_global_rect()
+		var rtb: Rect2 = (gv.get_node_or_null("Root/TopBar") as Control).get_global_rect()
+		var rbtn: Rect2 = gv.rail_tutorial_btn.get_global_rect()
+		var rchip: Rect2 = gv.onboarding_guide.target_chip_rect
+		var chip_dy: float = absf(rchip.get_center().y - rbtn.get_center().y)
+		var chip_dist: float = rchip.get_center().distance_to(rbtn.get_center())
+		check("V0.1.1 %dx%d: ACT4_OPEN_TASKS card clears TopBar/StatusBar/LeftRail/Inspector" % [rsz.x, rsz.y],
+			rvpr.encloses(rcr) and not rcr.intersects(rsb) and not rcr.intersects(rtb) and rcr.intersection(rrail).get_area() < 1.0 and rcr.intersection(rinsp).get_area() < 1.0, true)
+		check("V0.1.1 %dx%d: ACT4_OPEN_TASKS target_chip tightly adjacent to rail_tutorial_btn & zero overlap" % [rsz.x, rsz.y],
+			rchip.size.x > 10.0 and rvpr.encloses(rchip) and chip_dy < 56.0 and chip_dist < 160.0 and rchip.intersection(rbtn).get_area() < 1.0 and rchip.intersection(rcr).get_area() < 1.0, true)
+	get_root().size = Vector2i(1280, 720)
+	await process_frame
+
+	# Open 任务 -> verify live progress & gap -> Geometry hard assertions #2: ACT4_PICK_GOAL
+	gv.rail_tutorial_btn.pressed.emit()
+	await process_frame
+	var prog_coins: String = gv.tutorial_panel.task_rows["GOAL_COINS_3000"]["progress"].text
+	check("V0.1.1: task panel shows real live progress & gap", prog_coins.contains("/ 3000") and prog_coins.contains("还差"), true)
+	check("V0.1.1: opening task panel enters ACT4_PICK_GOAL", gv.onboarding_guide.step_id, "ACT4_PICK_GOAL")
+	for rsz in [Vector2i(1280, 720), Vector2i(1707, 1230), Vector2i(1920, 1080)]:
+		get_root().size = rsz
+		await process_frame
+		await process_frame
+		gv.tutorial_panel._fit()
+		await process_frame
+		gv.onboarding_guide._update_geometry()
+		var rcr: Rect2 = gv.onboarding_guide.radio_card.get_rect()
+		var rvpr := Rect2(Vector2.ZERO, Vector2(rsz.x, rsz.y))
+		var rtut: Rect2 = gv.tutorial_panel.box.get_global_rect()
+		var rsb: Rect2 = (gv.get_node_or_null("Root/StatusBar") as Control).get_global_rect()
+		var rtb: Rect2 = (gv.get_node_or_null("Root/TopBar") as Control).get_global_rect()
+		var rchip: Rect2 = gv.onboarding_guide.target_chip_rect
+		var rclose: Rect2 = gv.tutorial_panel.close_btn.get_global_rect()
+		var rtgt: Control = gv.onboarding_guide.target_control
+		var chip_clean := rchip.size.x > 10.0 and rvpr.encloses(rchip) and rchip.intersection(rcr).get_area() < 1.0 and rchip.intersection(rclose).get_area() < 1.0
+		if rtgt != null:
+			chip_clean = chip_clean and rchip.intersection(rtgt.get_global_rect()).get_area() < 1.0
+		for gid in gv.tutorial_panel.task_rows:
+			var rd: Dictionary = gv.tutorial_panel.task_rows[gid]
+			var stc: Control = rd.get("state") as Control
+			if stc != null and stc.is_visible_in_tree() and rchip.intersection(stc.get_global_rect()).get_area() >= 1.0:
+				chip_clean = false
+			var pc: Control = rd.get("panel") as Control
+			var tc: Control = rd.get("track") as Control
+			if pc != null and pc.is_visible_in_tree() and tc != rtgt and rchip.intersection(pc.get_global_rect()).get_area() >= 1.0:
+				chip_clean = false
+		check("V0.1.1 %dx%d: ACT4_PICK_GOAL zero overlap between radio_card & tutorial_panel.box" % [rsz.x, rsz.y],
+			rvpr.encloses(rcr) and not rcr.intersects(rsb) and not rcr.intersects(rtb) and rcr.intersection(rtut).get_area() < 1.0, true)
+		check("V0.1.1 %dx%d: ACT4_PICK_GOAL target_chip clears other goal rows, status labels & close_btn" % [rsz.x, rsz.y], chip_clean, true)
+	get_root().size = Vector2i(1280, 720)
+	await process_frame
+
+	gv.tutorial_panel.task_rows["GOAL_COINS_3000"]["track"].pressed.emit()
+	await process_frame
+	check("V0.1.1: tracking GOAL_COINS_3000 enters ACT4_HANDOFF_ACTION", gv.onboarding_guide.step_id, "ACT4_HANDOFF_ACTION")
+	# Close task window -> Geometry hard assertions #3: ACT4_HANDOFF_ACTION on map (highlighting nav_build_btn)
+	gv.tutorial_panel.close()
+	await process_frame
+	for rsz in [Vector2i(1280, 720), Vector2i(1707, 1230), Vector2i(1920, 1080)]:
+		get_root().size = rsz
+		await process_frame
+		await process_frame
+		gv.onboarding_guide._update_geometry()
+		var rcr: Rect2 = gv.onboarding_guide.radio_card.get_rect()
+		var rvpr := Rect2(Vector2.ZERO, Vector2(rsz.x, rsz.y))
+		var rrail: Rect2 = gv.nav_rail.get_global_rect()
+		var rinsp: Rect2 = gv.inspector.get_global_rect() if (gv.inspector != null and gv.inspector.is_visible_in_tree()) else Rect2()
+		var rsb: Rect2 = (gv.get_node_or_null("Root/StatusBar") as Control).get_global_rect()
+		var rtb: Rect2 = (gv.get_node_or_null("Root/TopBar") as Control).get_global_rect()
+		check("V0.1.1 %dx%d: ACT4_HANDOFF_ACTION card enclosed & clears TopBar/StatusBar/LeftRail/Inspector" % [rsz.x, rsz.y],
+			rvpr.encloses(rcr) and not rcr.intersects(rsb) and not rcr.intersects(rtb) and rcr.intersection(rrail).get_area() < 1.0 and rcr.intersection(rinsp).get_area() < 1.0, true)
+	get_root().size = Vector2i(1280, 720)
+	await process_frame
+	# Reopen mid-handoff with +120s offline return (settle offline frames cleanly)
+	gv.free()
+	await process_frame
+	wall_ms += 120000
+	mono_us += 120000000
+	gv = mount(dir_v11)
+	await process_frame
+	var _r_guard := 0
+	while gv.session.state != "ready" and _r_guard < 30:
+		gv.session.frame()
+		_r_guard += 1
+	gv._refresh()
+	await process_frame
+	if gv.recovery_results.visible:
+		check("V0.1.1 offline return: onboarding hidden while recovery_results open", not gv.onboarding_guide.visible, true)
+		gv.recovery_results.close()
+		await process_frame
+	check("V0.1.1 offline/reopen: resumes ACT4_HANDOFF_ACTION with tracked_goal intact",
+		gv.onboarding_guide.visible and gv.onboarding_guide.step_id == "ACT4_HANDOFF_ACTION" and gv.navigation_state.get("tracked_goal", "") == "GOAL_COINS_3000", true)
+	# Skip during handoff cleanly dismisses & persists
+	gv.onboarding_guide.skip_btn.pressed.emit()
+	await process_frame
+	check("V0.1.1 skip: dismisses onboarding during handoff", not gv.onboarding_guide.visible and not gv.onboarding_guide.active, true)
+	gv.free()
+	await process_frame
+	gv = mount(dir_v11)
+	await process_frame
+	check("V0.1.1 skip reload: stays dismissed", not gv.onboarding_guide.visible, true)
+	gv.free()
+	await process_frame
+
+	# Legacy save: onboarding does not hijack, but task panel still shows live progress & tracking
+	var dir_v11_leg := base.path_join("v011_legacy")
+	DirAccess.make_dir_recursive_absolute(dir_v11_leg)
+	var st_leg := WorldStore.new(cat, dir_v11_leg)
+	st_leg.open()
+	var w_leg := World.new_world(cat, wall_ms)
+	w_leg["fields"][0]["enabled"] = true
+	w_leg["t"] = 400
+	w_leg.erase("onboarding")
+	st_leg.commit(w_leg)
+	st_leg.close()
+	var gl = mount(dir_v11_leg)
+	await process_frame
+	check("V0.1.1 legacy: onboarding does not hijack legacy save", not gl.onboarding_guide.active and not gl.onboarding_guide.visible, true)
+	gl.rail_tutorial_btn.pressed.emit()
+	await process_frame
+	gl.tutorial_panel.show_goals_tab()
+	check("V0.1.1 legacy: task panel goals show live progress & track button",
+		gl.tutorial_panel.task_rows["GOAL_DEVICES_5"]["progress"].text.contains("0 / 5") and gl.tutorial_panel.task_rows["GOAL_DEVICES_5"]["track"].visible, true)
+	gl.free()
 	await process_frame
 
 	print("ONBOARDING_REDESIGN failures=%d" % failures)

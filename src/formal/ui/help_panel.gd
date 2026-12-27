@@ -466,11 +466,15 @@ func show_topic(hid: String) -> void:
 	topic_buttons[hid].grab_focus()
 
 
-## H14: the saved local progress (read-only).
+## H14: the build version and saved local progress (read-only).
 func _progress_text(hid: String) -> String:
-	if hid != "H14" or progress.is_empty():
+	if hid != "H14":
 		return ""
-	return "\n本地进度（已保存）：成就 %d／%d · 教程完成 %d／%d · 已阅读帮助 %d／%d。" % [progress["achievements"].size(),
+	var ver := str(ProjectSettings.get_setting("application/config/version", "0.1.1")).strip_edges()
+	var out := "" if ver.is_empty() else ("\n当前版本：V%s。" % ver)
+	if progress.is_empty():
+		return out
+	return out + "\n本地进度（已保存）：成就 %d／%d · 教程完成 %d／%d · 已阅读帮助 %d／%d。" % [progress["achievements"].size(),
 		Progress.ACH_IDS.size(), progress["tutorials"].size(), Progress.TUT_IDS.size(),
 		view.get("seen_help", []).size() if view.get("ok", false) else 0, Progress.HELP_IDS.size()]
 
