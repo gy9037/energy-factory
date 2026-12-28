@@ -1705,7 +1705,9 @@ func _build_ui() -> void:
 	tutorial_panel.action_requested.connect(_tutorial_action)
 	tutorial_panel.help_requested.connect(func(hid): open_help(hid))
 	tutorial_panel.locate_requested.connect(_tutorial_locate)
+	tutorial_panel.goal_tracked.connect(_on_goal_tracked)
 	tutorial_panel.closed.connect(func():
+		input.focus_lost()
 		var src = _cover_focus.get(tutorial_panel)
 		_focus_below(tutorial_panel, func(): (src if is_instance_valid(src) and _navigation_control(src) else view).grab_focus())
 		_refresh_tutorial())
@@ -3567,7 +3569,9 @@ func _open_expansion(eid: String) -> void:
 ## A3: a left click on a fogged (unpurchased expansion) cell — open the purchase dialog, like the
 ## 扩建 buttons do. Ignored while the world cannot be edited (the buttons are disabled there too).
 func _on_fog_click(eid: String) -> void:
-	if not editable():
+	if not editable() or _top_modal() != null:
+		return
+	if tutorial_panel != null and tutorial_panel.is_close_click_guarded():
 		return
 	_open_expansion(eid)
 
@@ -4443,6 +4447,8 @@ func _open_tutorial() -> void:
 	input.focus_lost()
 	tutorial_panel.tour = tutorial_tour()
 	tutorial_panel.refresh_tasks(_task_eval)
+	if onboarding_guide != null and onboarding_guide.active and onboarding_guide.step_id in ["ACT4_OPEN_TASKS", "ACT4_PICK_GOAL"]:
+		tutorial_panel.show_goals_tab()
 	tutorial_panel.open(session.tutorial_view(), _tutorial_blocked())
 	_refresh_tutorial()
 
@@ -4450,6 +4456,28 @@ func _open_tutorial() -> void:
 ## FIRST-RUN-HOTFIX: the entry card's 开始引导 = the established one-shot resume_step(TUT-01) save,
 ## then the tutorial panel actually opens on that step (the old card only wrote the resume point and
 ## left the player on the map). Building is never locked by any of this.
+func _on_goal_tracked(goal_id: String) -> void:
+	if session == null or session.state != "ready" or session.world.is_empty():
+		return
+	var target_goal: Dictionary = {}
+	for g in _task_eval.get("goals", []):
+		if str(g.get("id", "")) == goal_id:
+			target_goal = g
+			break
+	if target_goal.is_empty() or bool(target_goal.get("done", false)):
+		return
+	var was_handoff_pick: bool = onboarding_guide != null and onboarding_guide.active and onboarding_guide.step_id in ["ACT4_OPEN_TASKS", "ACT4_PICK_GOAL"]
+	navigation_state["tracked_goal"] = goal_id
+	navigation_state["handoff_sig"] = TaskSystem.handoff_action_signature(session.world)
+	persist_navigation_state()
+	notice = "已开始追踪目标「%s」" % str(target_goal.get("title", goal_id))
+	_refresh()
+	if was_handoff_pick and tutorial_panel != null and tutorial_panel.visible:
+		tutorial_panel.close()
+	elif onboarding_guide != null:
+		onboarding_guide.sync(self, _task_eval)
+
+
 func _tutorial_start() -> void:
 	_tutorial_action("resume_step", "TUT-01")
 	_open_tutorial()

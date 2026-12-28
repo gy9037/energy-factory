@@ -116,6 +116,16 @@ func _run() -> void:
 	check("research T1-01 ok", r_tech["ok"], true)
 	game._refresh()
 	check("STEP_4 claimed", game.navigation_state["claimed"].has("STEP_4"), true)
+	check("guide enters act 4 task handoff before farewell", game.onboarding_guide.step_id == "ACT4_OPEN_TASKS", true)
+	game.rail_tutorial_btn.pressed.emit()
+	game._refresh()
+	check("guide enters ACT4_PICK_GOAL inside task panel", game.onboarding_guide.step_id == "ACT4_PICK_GOAL", true)
+	game.tutorial_panel.task_rows["GOAL_TECH_2"]["track"].pressed.emit()
+	game._refresh()
+	check("guide enters ACT4_HANDOFF_ACTION after tracking uncompleted goal", game.onboarding_guide.step_id == "ACT4_HANDOFF_ACTION", true)
+	var r_step: Dictionary = game.session.submit("build", ["F01", "C1", 2, 4, 0])
+	check("handoff real first step build ok", r_step["ok"], true)
+	game._refresh()
 	check("guide enters act 4 farewell", game.onboarding_guide.step_id == "ACT4_FAREWELL" and game.onboarding_guide.finish_btn.visible, true)
 
 	# 7. Finish farewell -> closes onboarding guide and persists onboarding_done
