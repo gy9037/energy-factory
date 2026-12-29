@@ -98,6 +98,38 @@ static func reward_text(t: Dictionary) -> String:
 	return "、".join(parts) if not parts.is_empty() else "无"
 
 
+static func handoff_action_signature(w: Dictionary) -> String:
+	if w.is_empty():
+		return ""
+	var devs: Array = w.get("devices", [])
+	var max_did := 0
+	var lvl_sum := 0
+	for d in devs:
+		max_did = maxi(max_did, int(d.get("id", 0)))
+		lvl_sum += int(d.get("level", 0))
+	var fields_on := 0
+	var auto_cnt := 0
+	for f in w.get("fields", []):
+		if f.get("enabled", false):
+			fields_on += 1
+		if f.get("auto_maint", false):
+			auto_cnt += 1
+	return "%d:%d:%d:%d:%d:%d" % [devs.size(), max_did, w.get("researched", []).size(), lvl_sum, fields_on, auto_cnt]
+
+
+static func handoff_action_advanced(base_sig: String, cur_sig: String) -> bool:
+	if base_sig.is_empty() or cur_sig.is_empty():
+		return false
+	var b := base_sig.split(":")
+	var c := cur_sig.split(":")
+	if b.size() != 6 or c.size() != 6:
+		return false
+	for i in range(6):
+		if int(c[i]) > int(b[i]):
+			return true
+	return false
+
+
 static func evaluate(cat, w: Dictionary, nav_state: Dictionary) -> Dictionary:
 	if w.is_empty() or cat == null:
 		return {
@@ -182,19 +214,52 @@ static func evaluate(cat, w: Dictionary, nav_state: Dictionary) -> Dictionary:
 		main_rows.append(row)
 
 	var coins_c: int = World.coins_uC(w) / Dec.UC_PER_C
+	var dev_cnt: int = w["devices"].size()
+	var new_tech_cnt: int = maxi(0, w["researched"].size() - 1)
+	var has_t201: bool = "T2-01" in w["researched"]
 	var goal_done := {
-		"GOAL_DEVICES_5": w["devices"].size() >= 5,
+		"GOAL_DEVICES_5": dev_cnt >= 5,
 		"GOAL_TECH_2": w["researched"].size() >= 3,
 		"GOAL_COINS_3000": coins_c >= 3000,
 		"GOAL_FIELD_2": enabled_fields >= 2,
 		"GOAL_AUTO_MAINT": any_auto_maint,
 	}
+	var goal_progress := {
+		"GOAL_DEVICES_5": {
+			"cur": dev_cnt, "target": 5, "gap": maxi(0, 5 - dev_cnt),
+			"text": "进度：%d / 5 台（已达标）" % dev_cnt if dev_cnt >= 5 else "进度：%d / 5 台（还差 %d 台）" % [dev_cnt, maxi(0, 5 - dev_cnt)],
+		},
+		"GOAL_TECH_2": {
+			"cur": new_tech_cnt, "target": 2, "gap": maxi(0, 2 - new_tech_cnt),
+			"text": "进度：%d / 2 项新科技（已达标）" % new_tech_cnt if new_tech_cnt >= 2 else "进度：%d / 2 项新科技（还差 %d 项）" % [new_tech_cnt, maxi(0, 2 - new_tech_cnt)],
+		},
+		"GOAL_COINS_3000": {
+			"cur": coins_c, "target": 3000, "gap": maxi(0, 3000 - coins_c),
+			"text": "进度：%d / 3000 金币（已达标）" % coins_c if coins_c >= 3000 else "进度：%d / 3000 金币（还差 %d 金币）" % [coins_c, maxi(0, 3000 - coins_c)],
+		},
+		"GOAL_FIELD_2": {
+			"cur": enabled_fields, "target": 2, "gap": maxi(0, 2 - enabled_fields),
+			"text": "进度：%d / 2 块场地（已达标）" % enabled_fields if enabled_fields >= 2 else "进度：%d / 2 块场地（还差 %d 块）" % [enabled_fields, maxi(0, 2 - enabled_fields)],
+		},
+		"GOAL_AUTO_MAINT": {
+			"cur": 1 if any_auto_maint else 0, "target": 1, "gap": 0 if any_auto_maint else 1,
+			"text": "进度：已开启自动维护（已达标）" if any_auto_maint else ("进度：已研究 T2-01（还差开启任意场地自动维护）" if has_t201 else "进度：0 / 1（还差研究 T2-01 并开启任意场地自动维护）"),
+		},
+	}
+	var tracked_id := str(nav_state.get("tracked_goal", ""))
 	var goal_rows: Array = []
 	for g in GOAL_TASKS:
-		var done: bool = goal_done[g["id"]]
+		var gid: String = g["id"]
+		var done: bool = goal_done[gid]
+		var gp: Dictionary = goal_progress[gid]
 		var row: Dictionary = g.duplicate(true)
 		row["done"] = done
-		row["claimed"] = claimed_map.has(g["id"])
+		row["claimed"] = claimed_map.has(gid)
+		row["cur"] = gp["cur"]
+		row["target"] = gp["target"]
+		row["gap"] = gp["gap"]
+		row["progress_text"] = gp["text"]
+		row["tracked"] = (not done) and (tracked_id == gid)
 		if not done:
 			incomplete += 1
 		goal_rows.append(row)

@@ -21,6 +21,7 @@ signal action_requested(action: String, subject: String)
 signal help_requested(help_id: String)
 ## FT-10 T2: 定位 of a TUT-08 tour row (a help anchor, region.field/Fxx); the host locates it.
 signal locate_requested(anchor: String)
+signal goal_tracked(goal_id: String)
 signal closed
 
 const Progress = preload("res://src/formal/model/progress.gd")
@@ -95,6 +96,8 @@ var avoid_right: Control
 var avoid_top: Control
 var place_area: Control
 var _cc: CenterContainer
+var last_closed_frame: int = -100
+var last_close_click_msec: int = -10000
 
 
 func _ready() -> void:
@@ -105,6 +108,9 @@ func _ready() -> void:
 	dim.color = Color(0, 0, 0, 0.45)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	dim.gui_input.connect(func(ev: InputEvent):
+		if ev is InputEventMouseButton:
+			dim.accept_event())
 	add_child(dim)
 	var cc := CenterContainer.new()
 	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -158,9 +164,9 @@ func _ready() -> void:
 	task_goals_box.visible = false
 	body.add_child(task_goals_box)
 	for t in TaskSystem.MAIN_TASKS:
-		_add_task_row(task_main_box, t)
+		_add_task_row(task_main_box, t, false)
 	for g in TaskSystem.GOAL_TASKS:
-		_add_task_row(task_goals_box, g)
+		_add_task_row(task_goals_box, g, true)
 	var legacy_sep := _wrap(body, "LegacyTutHeader")
 	legacy_sep.text = "── 进阶经营教程与帮助索引 ──"
 	status = _wrap(body, "Status")
@@ -213,6 +219,10 @@ func _ready() -> void:
 	v.add_child(hb)
 	skip_all_btn = _button(hb, "SkipAll", "跳过全部引导", func(): action_requested.emit("skip_all", ""))
 	close_btn = _button(hb, "Close", "关闭", close)
+	close_btn.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+	close_btn.gui_input.connect(func(ev: InputEvent):
+		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+			last_close_click_msec = Time.get_ticks_msec())
 	resized.connect(_fit)
 	_fit()
 
@@ -337,14 +347,39 @@ func open(v: Dictionary, blocked_: String) -> void:
 		close_btn.grab_focus()
 
 
+func _gui_input(ev: InputEvent) -> void:
+	if ev is InputEventMouseButton:
+		accept_event()
+
+
+func _unhandled_input(ev: InputEvent) -> void:
+	if visible and ev is InputEventMouseButton:
+		if get_viewport() != null:
+			get_viewport().set_input_as_handled()
+
+
+func is_close_click_guarded() -> bool:
+	if visible:
+		return true
+	if Engine.get_process_frames() - last_closed_frame <= 3:
+		return true
+	if last_close_click_msec >= 0 and (Time.get_ticks_msec() - last_close_click_msec) < 500:
+		return true
+	return false
+
+
 func close() -> void:
 	if visible:
+		last_closed_frame = Engine.get_process_frames()
+		last_close_click_msec = Time.get_ticks_msec()
+		if get_viewport() != null:
+			get_viewport().set_input_as_handled()
 		visible = false
 		review_id = ""
 		closed.emit()
 
 
-func _add_task_row(parent: Node, t: Dictionary) -> void:
+func _add_task_row(parent: Node, t: Dictionary, is_goal: bool = false) -> void:
 	var p := PanelContainer.new()
 	p.name = "Task_" + t["id"]
 	var sb := StyleBoxFlat.new()
@@ -368,8 +403,24 @@ func _add_task_row(parent: Node, t: Dictionary) -> void:
 	st.name = "TaskState"
 	top.add_child(st)
 	var desc := _wrap(vb, "TaskDesc")
-	var rew := _wrap(vb, "TaskReward")
-	task_rows[t["id"]] = {"panel": p, "style": sb, "title": tl, "state": st, "desc": desc, "reward": rew}
+	var prog: Label = null
+	var foot := HBoxContainer.new()
+	foot.add_theme_constant_override("separation", 8)
+	vb.add_child(foot)
+	var rew := _wrap(foot, "TaskReward")
+	var track_btn: Button = null
+	if is_goal:
+		prog = _wrap(vb, "TaskProgress")
+		prog.add_theme_color_override("font_color", Color("#9fd4e8"))
+		vb.move_child(prog, vb.get_child_count() - 2)
+		var gid: String = t["id"]
+		track_btn = _button(foot, "Track_" + gid, "追踪此目标", func(): goal_tracked.emit(gid))
+		track_btn.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+		track_btn.gui_input.connect(func(ev: InputEvent):
+			if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+				last_close_click_msec = Time.get_ticks_msec())
+		track_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
+	task_rows[t["id"]] = {"panel": p, "style": sb, "title": tl, "state": st, "desc": desc, "progress": prog, "reward": rew, "track": track_btn}
 
 
 func _switch_task_tab(tab: String) -> void:
@@ -378,6 +429,21 @@ func _switch_task_tab(tab: String) -> void:
 	tab_goals_btn.button_pressed = tab == "goals"
 	task_main_box.visible = tab == "main"
 	task_goals_box.visible = tab == "goals"
+
+
+func show_goals_tab() -> void:
+	_switch_task_tab("goals")
+	if scroll != null:
+		scroll.scroll_vertical = 0
+
+
+func first_uncompleted_goal_track_button() -> Button:
+	for g in TaskSystem.GOAL_TASKS:
+		var row: Dictionary = task_rows.get(g["id"], {})
+		var tb: Button = row.get("track")
+		if tb != null and tb.visible and not tb.disabled:
+			return tb
+	return null
 
 
 func refresh_tasks(eval: Dictionary) -> void:
@@ -419,16 +485,34 @@ func refresh_tasks(eval: Dictionary) -> void:
 			continue
 		row["title"].text = g["title"]
 		row["desc"].text = g["desc"]
+		if row.get("progress") != null:
+			row["progress"].text = str(g.get("progress_text", ""))
 		row["reward"].text = "目标奖励：" + TaskSystem.reward_text(g)
 		var sb: StyleBoxFlat = row["style"]
+		var tb: Button = row.get("track")
 		if g["done"]:
 			row["state"].text = "已完成 · 已领奖" if g.get("claimed", false) else "已完成"
 			row["state"].add_theme_color_override("font_color", R3.TONE_TEXT["ok"])
 			sb.border_color = Color("#3a6e4c")
+			if tb != null:
+				tb.visible = false
+				tb.disabled = true
+		elif g.get("tracked", false):
+			row["state"].text = "追踪中"
+			row["state"].add_theme_color_override("font_color", R3.C_GOLD)
+			sb.border_color = Color("#efb864")
+			if tb != null:
+				tb.visible = true
+				tb.disabled = true
+				tb.text = "当前追踪中"
 		else:
 			row["state"].text = "进行中"
 			row["state"].add_theme_color_override("font_color", Color("#b8c4d0"))
 			sb.border_color = Color("#344454")
+			if tb != null:
+				tb.visible = true
+				tb.disabled = false
+				tb.text = "追踪此目标"
 	tab_main_btn.text = "新手主线 (%d/%d)" % [main_done, main_arr.size()]
 	tab_goals_btn.text = "经营/建筑目标 (%d/%d)" % [goal_done, goal_arr.size()]
 	_switch_task_tab(task_tab)
