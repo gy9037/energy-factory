@@ -67,6 +67,9 @@ static func default_state() -> Dictionary:
 		"claimed": {},
 		"maint_dismissed": {},
 		"maint_pending": {},
+		"tracked_goal": "",
+		"handoff_sig": "",
+		"handoff_done": false,
 		"nav_valid": false,
 	}
 
@@ -101,6 +104,20 @@ static func restore(root_path: String) -> Dictionary:
 			st["devices_visited"] = true
 		elif line == "offline_settled":
 			st["offline_settled"] = true
+		elif line == "handoff_done":
+			st["handoff_done"] = true
+		elif line.begins_with("tracked_goal:"):
+			var tg := line.substr(13)
+			if tg != "":
+				st["tracked_goal"] = tg
+			else:
+				all_valid = false
+		elif line.begins_with("handoff_sig:"):
+			var hs := line.substr(12)
+			if hs != "":
+				st["handoff_sig"] = hs
+			else:
+				all_valid = false
 		elif line.begins_with("claimed:"):
 			var tid := line.substr(8)
 			if tid != "":
@@ -159,6 +176,14 @@ static func remember(store, st: Dictionary) -> Dictionary:
 		lines.append("devices_visited")
 	if st.get("offline_settled", false):
 		lines.append("offline_settled")
+	if st.get("handoff_done", false):
+		lines.append("handoff_done")
+	var tracked_goal := str(st.get("tracked_goal", "")).strip_edges()
+	if not tracked_goal.is_empty():
+		lines.append("tracked_goal:" + tracked_goal)
+	var handoff_sig := str(st.get("handoff_sig", "")).strip_edges()
+	if not handoff_sig.is_empty():
+		lines.append("handoff_sig:" + handoff_sig)
 	var claimed_keys: Array = st.get("claimed", {}).keys()
 	claimed_keys.sort()
 	for tid in claimed_keys:

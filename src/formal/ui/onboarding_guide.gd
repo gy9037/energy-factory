@@ -16,6 +16,7 @@ const Dec = preload("res://src/formal/model/dec.gd")
 const NavigationProgress = preload("res://src/formal/ui/navigation_progress.gd")
 const FieldView = preload("res://src/formal/ui/field_view.gd")
 const IncomeSummary = preload("res://src/formal/ui/income_summary.gd")
+const TaskSystem = preload("res://src/formal/ui/task_system.gd")
 
 signal skip_requested
 signal finish_requested
@@ -196,6 +197,8 @@ var _pulse_t := 0.0
 var _misclick_flash := 0.0
 var _last_scrolled_target: Control = null
 var _last_ui_sig: Array = []
+var _last_target_rect := Rect2()
+var _geom_defer_queued := false
 
 ## Old Chen Radio UI nodes
 var radio_card: PanelContainer
@@ -203,6 +206,9 @@ var led_dot: Panel
 var title_label: Label
 var skip_btn: Button
 var body_label: Label
+var detail_toggle_btn: Button
+var detail_expanded := false
+var _prev_step_id := ""
 var extra_label: Label
 var hint_label: Label
 var finish_btn: Button
@@ -259,6 +265,30 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	reset_state()
+
+
+func _process(_dt: float) -> void:
+	if not visible or not active:
+		return
+	if target_control != null and is_instance_valid(target_control) and target_control.is_visible_in_tree():
+		var cur_r: Rect2 = target_control.get_global_rect()
+		if cur_r != _last_target_rect:
+			_update_geometry()
+			queue_redraw()
+
+
+func _queue_deferred_geometry_refresh() -> void:
+	if _geom_defer_queued:
+		return
+	_geom_defer_queued = true
+	call_deferred("_refresh_geometry_deferred")
+
+
+func _refresh_geometry_deferred() -> void:
+	_geom_defer_queued = false
+	if visible and active:
+		_update_geometry()
+		queue_redraw()
 
 
 func _make_action_btn(label_txt: String, bg_hex: String, border_hex: String, txt_hex: String) -> Button:
@@ -401,6 +431,41 @@ func _build_radio_card() -> void:
 	body_label.add_theme_color_override("font_color", Color("#f7fbfd"))
 	body_label.add_theme_constant_override("line_spacing", 4)
 	_card_content_vb.add_child(body_label)
+
+	detail_toggle_btn = Button.new()
+	detail_toggle_btn.name = "DetailToggleBtn"
+	detail_toggle_btn.text = "展开详情 ▾"
+	detail_toggle_btn.visible = false
+	detail_toggle_btn.focus_mode = Control.FOCUS_NONE
+	detail_toggle_btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	detail_toggle_btn.add_theme_font_size_override("font_size", 12)
+	var sb_dt := StyleBoxFlat.new()
+	sb_dt.bg_color = Color("#162835")
+	sb_dt.border_color = Color("#3e5d70")
+	sb_dt.set_border_width_all(1)
+	sb_dt.set_corner_radius_all(4)
+	sb_dt.content_margin_left = 8
+	sb_dt.content_margin_right = 8
+	sb_dt.content_margin_top = 2
+	sb_dt.content_margin_bottom = 2
+	detail_toggle_btn.add_theme_stylebox_override("normal", sb_dt)
+	var sb_dth: StyleBoxFlat = sb_dt.duplicate()
+	sb_dth.bg_color = Color("#203a4b")
+	sb_dth.border_color = Color("#d9a85b")
+	detail_toggle_btn.add_theme_stylebox_override("hover", sb_dth)
+	detail_toggle_btn.add_theme_stylebox_override("pressed", sb_dth)
+	detail_toggle_btn.add_theme_color_override("font_color", Color("#9fd0e6"))
+	detail_toggle_btn.pressed.connect(func():
+		detail_expanded = not detail_expanded
+		if detail_toggle_btn != null:
+			detail_toggle_btn.text = "收起详情 ▴" if detail_expanded else "展开详情 ▾"
+		if extra_label != null:
+			extra_label.visible = detail_expanded and not _raw_extra_text.is_empty()
+		_last_wrap_key = ""
+		_update_geometry()
+		queue_redraw()
+	)
+	_card_content_vb.add_child(detail_toggle_btn)
 
 	extra_label = Label.new()
 	extra_label.name = "RadioExtra"
@@ -668,6 +733,8 @@ func reset_state() -> void:
 func force_resume() -> void:
 	_started_on_session = true
 	_awaiting_farewell = false
+	detail_expanded = false
+	_prev_step_id = ""
 	heat_wait_active = false
 	heat_wait_elapsed = 0.0
 	heat_alert_triggered = false
@@ -691,10 +758,12 @@ static func is_eligible(world: Dictionary, nav_state: Dictionary, legacy: bool) 
 	return true
 
 
-func _blocking_modal_open() -> bool:
+func _blocking_modal_open(allow_tutorial: bool = false) -> bool:
 	if host == null:
 		return true
 	for layer in [host.settings_panel, host.confirm, host.dialog, host.layout_dlg, host.recovery_results, host.tutorial_panel, host.help_panel, host.history]:
+		if allow_tutorial and layer == host.tutorial_panel:
+			continue
 		if layer != null and layer.visible:
 			return true
 	return false
@@ -754,10 +823,37 @@ func sync(fm, task_eval: Dictionary) -> void:
 			heat_wait_elapsed = 0.0
 	_prev_has_gen = has_gen
 
-	if has_researched:
+	var handoff_done: bool = bool(nav_st.get("handoff_done", false))
+	var goals_arr: Array = task_eval.get("goals", [])
+	var incomplete_goals: Array = []
+	for g in goals_arr:
+		if not bool(g.get("done", false)):
+			incomplete_goals.append(g)
+	var tracked_id := str(nav_st.get("tracked_goal", ""))
+	var tracked_goal: Dictionary = {}
+	for g in goals_arr:
+		if str(g.get("id", "")) == tracked_id:
+			tracked_goal = g
+			break
+	if has_researched and not handoff_done:
+		if incomplete_goals.is_empty():
+			handoff_done = true
+			nav_st["handoff_done"] = true
+			fm.persist_navigation_state() if fm.has_method("persist_navigation_state") else NavigationProgress.remember(fm.session.store, nav_st)
+		elif not tracked_goal.is_empty():
+			var cur_sig := TaskSystem.handoff_action_signature(w)
+			var base_sig := str(nav_st.get("handoff_sig", ""))
+			if TaskSystem.handoff_action_advanced(base_sig, cur_sig):
+				handoff_done = true
+				nav_st["handoff_done"] = true
+				fm.persist_navigation_state() if fm.has_method("persist_navigation_state") else NavigationProgress.remember(fm.session.store, nav_st)
+	if has_researched and handoff_done:
 		_awaiting_farewell = true
+		act = 4
+		step_id = "ACT4_FAREWELL"
+	var allow_tut_modal: bool = has_researched and not handoff_done and not incomplete_goals.is_empty()
 
-	if _blocking_modal_open():
+	if _blocking_modal_open(allow_tut_modal):
 		active = true
 		blocking = false
 		visible = false
@@ -789,20 +885,80 @@ func sync(fm, task_eval: Dictionary) -> void:
 	var alert_mode := false
 	var farewell_mode := false
 
-	if _awaiting_farewell or has_researched:
+	if _awaiting_farewell or (has_researched and handoff_done):
 		act = 4
 		step_id = "ACT4_FAREWELL"
 		farewell_mode = true
 		skip_btn.visible = false
 		title_txt = "CH-01 老陈 · 第 4/4 幕 · 交接完成"
-		line_txt = "引导已完成！发电、散热、售电和首项科技都已跑通，现在由你正式接管电厂。"
+		line_txt = "教学交接完成！你已跑通发电、散热、售电、首项科技，也亲手选定目标迈出第一步，现在正式接管电厂。"
 		var upg_txt := _build_upgrade_preview(fm)
 		var next_goal_txt := _pick_next_goal_text(fm, task_eval)
 		extra_txt = "%s\n%s" % [upg_txt, next_goal_txt]
-		hint_txt = "点下方按钮随时查看任务、帮助、逐座升级，或直接「正式接管电厂」"
+		hint_txt = "可随时从左侧「任务」跟进目标，或直接点「正式接管电厂」"
 		finish_btn.visible = true
 		farewell_actions.visible = true
 		blocking = true
+	elif has_researched and not handoff_done:
+		act = 4
+		if tracked_goal.is_empty() or bool(tracked_goal.get("done", false)):
+			if fm.tutorial_panel != null and fm.tutorial_panel.visible:
+				step_id = "ACT4_PICK_GOAL"
+				blocking = false
+				if fm.tutorial_panel.task_tab != "goals":
+					target_control = fm.tutorial_panel.tab_goals_btn
+					title_txt = "CH-01 老陈 · 第 4/4 幕 · 任务交接"
+					line_txt = "切到「经营/建筑目标」标签，查看未完成目标的实时进度、奖励和差额。"
+					hint_txt = "点击「经营/建筑目标」标签"
+					target_chip_text = "看未完成目标"
+				else:
+					target_control = fm.tutorial_panel.first_uncompleted_goal_track_button()
+					title_txt = "CH-01 老陈 · 第 4/4 幕 · 选定目标"
+					line_txt = "每个未完成目标都标着真实进度、奖励与差额（已完成目标不再催做），亲手挑 1 个点「追踪此目标」。"
+					extra_txt = "选定后回到地图迈出真实第一步，才算完成交接；直接关闭窗口不会跳过。"
+					hint_txt = "点击任意未完成目标的「追踪此目标」"
+					target_chip_text = "点「追踪此目标」"
+			elif fm.information != null and fm.information.visible:
+				step_id = "ACT4_BACK_TO_MAP"
+				target_control = fm.information.back
+				title_txt = "CH-01 老陈 · 第 4/4 幕 · 任务交接"
+				line_txt = "首项科技已立项！先回地图，带你从左侧「任务」选 1 个未完成目标并迈出第一步。"
+				hint_txt = "点击左上角「返回地图」"
+				target_chip_text = "返回地图去任务"
+			else:
+				step_id = "ACT4_OPEN_TASKS"
+				target_control = fm.rail_tutorial_btn
+				title_txt = "CH-01 老陈 · 第 4/4 幕 · 任务交接"
+				line_txt = "左侧「任务」会持续展示未完成目标的真实进度、奖励与差额。点开它亲手选 1 个目标追踪。"
+				extra_txt = "后续自主经营时随时可按 T 或点左侧「任务」切换追踪目标；关闭窗口不算完成交接。"
+				hint_txt = "点击左侧高亮的「任务」入口"
+				target_chip_text = "点左侧「任务」"
+		else:
+			step_id = "ACT4_HANDOFF_ACTION"
+			blocking = false
+			var g_title := str(tracked_goal.get("title", tracked_id))
+			var g_prog := str(tracked_goal.get("progress_text", ""))
+			var g_rew := TaskSystem.reward_text(tracked_goal)
+			var g_meta: Dictionary = GOAL_GUIDE_COPY.get(tracked_id, {})
+			if fm.tutorial_panel != null and fm.tutorial_panel.visible:
+				target_control = fm.tutorial_panel.close_btn
+				title_txt = "CH-01 老陈 · 第 4/4 幕 · 迈出第一步"
+				line_txt = "已追踪「%s」（%s，奖励 %s）。关闭任务窗回地图迈出第一步。" % [g_title, g_prog, g_rew]
+				hint_txt = "点击「关闭」回到地图"
+				target_chip_text = "关闭回地图"
+			else:
+				if fm.information == null or not fm.information.visible:
+					if tracked_id == "GOAL_FIELD_2":
+						target_control = fm.information_buttons.get("region")
+					elif tracked_id == "GOAL_AUTO_MAINT":
+						target_control = fm.information_buttons.get("research")
+					elif not fm.build_open:
+						target_control = fm.nav_build_btn
+				title_txt = "CH-01 老陈 · 第 4/4 幕 · 迈出第一步"
+				line_txt = "已追踪「%s」（%s，奖励 %s）。回地图做 1 次真实建造、升级或研究即完成交接。" % [g_title, g_prog, g_rew]
+				extra_txt = "%s\n%s\n仅等待、误点或关窗不会触发完成，必须执行 1 次真实经营动作。" % [str(g_meta.get("why", "")), str(g_meta.get("where", ""))]
+				hint_txt = "在地图建造/升级 1 台设备，或立项/启封新项目迈出第一步"
+				target_chip_text = "迈出第一步" if target_control != null else ""
 	elif not f01_on:
 		act = 1
 		if fm.information.visible and fm.information.page == "region":
@@ -1017,8 +1173,8 @@ func sync(fm, task_eval: Dictionary) -> void:
 			step_id = "ACT4_OPEN_RESEARCH"
 			target_control = fm.information_buttons.get("research")
 			title_txt = "CH-01 老陈 · 第 4/4 幕 · 首次研究"
-			line_txt = str(inc_info.get("line", "电费已入账！接下来打开左侧「研究」，用刚拨付的 120 点研究点拿下首项科技。"))
-			extra_txt = rp_info
+			line_txt = str(inc_info.get("line", "电费已入账！")) + " 左侧「任务」可随时查看未完成目标的进度、奖励与差额；先点「研究」拿下首项科技。"
+			extra_txt = rp_info + "\n任务入口：左侧「任务」按钮（快捷键 T）随时汇总新手主线与长期目标的真实进度、奖励与差额。"
 			hint_txt = "点击左侧高亮的「研究」入口"
 			target_chip_text = "打开「研究」"
 
@@ -1027,11 +1183,19 @@ func sync(fm, task_eval: Dictionary) -> void:
 	_raw_extra_text = extra_txt
 	_raw_hint_text = hint_txt
 	hint_label.text = hint_txt
+	if step_id != _prev_step_id:
+		_prev_step_id = step_id
+		detail_expanded = false
+	var has_extra := not extra_txt.is_empty()
+	if detail_toggle_btn != null:
+		detail_toggle_btn.visible = has_extra
+		detail_toggle_btn.text = "收起详情 ▴" if detail_expanded else "展开详情 ▾"
 	if extra_label != null:
-		extra_label.visible = not extra_txt.is_empty()
+		extra_label.visible = has_extra and detail_expanded
 	_apply_card_mood(alert_mode, farewell_mode)
 	_last_wrap_key = ""
 	_update_geometry()
+	_queue_deferred_geometry_refresh()
 	queue_redraw()
 
 
@@ -1587,13 +1751,13 @@ static func wrap_cjk_kinsoku(raw: String, font: Font, font_size: int, max_width:
 func _apply_wrapped_texts(card_w: float, compact: bool) -> void:
 	if body_label == null:
 		return
-	var pad_x := 40.0
-	var av_w := 72.0 if compact else 104.0
-	var sep_x := 12.0 if compact else 18.0
+	var pad_x := 32.0
+	var av_w := 54.0 if compact else 64.0
+	var sep_x := 10.0 if compact else 14.0
 	var content_w := maxf(160.0, card_w - pad_x - av_w - sep_x)
-	var body_fs := 16 if compact else 19
-	var extra_fs := 13 if compact else 14
-	var hint_fs := 15 if compact else 17
+	var body_fs := 14 if compact else 15
+	var extra_fs := 12 if compact else 13
+	var hint_fs := 13 if compact else 14
 	var hint_w := maxf(120.0, content_w - 24.0 - 22.0)
 	if finish_btn != null and finish_btn.visible:
 		hint_w = maxf(120.0, hint_w - maxf(120.0, finish_btn.get_combined_minimum_size().x + 12.0))
@@ -1727,7 +1891,9 @@ func _ui_sig(fm) -> Array:
 		fm.information.confirmation.visible if (fm.information != null and fm.information.confirmation != null) else false,
 		fm.build_open,
 		fm.building_kind(),
-		_blocking_modal_open(),
+		fm.tutorial_panel.visible if fm.tutorial_panel != null else false,
+		fm.tutorial_panel.task_tab if fm.tutorial_panel != null else "",
+		_blocking_modal_open(true),
 	]
 
 
@@ -1821,8 +1987,13 @@ func _update_geometry() -> void:
 	heat_pill_rect = Rect2()
 	target_chip_rect = Rect2()
 
+	_last_target_rect = Rect2()
 	if target_control != null and is_instance_valid(target_control) and target_control.is_visible_in_tree():
+		var p_ctrl := target_control.get_parent()
+		if p_ctrl is Container:
+			(p_ctrl as Container).notification(Container.NOTIFICATION_SORT_CHILDREN)
 		var r: Rect2 = target_control.get_global_rect()
+		_last_target_rect = r
 		if r.size.x > 1.0 and r.size.y > 1.0:
 			var pad := 0.0 if map_free_build else 4.0
 			hole_rect = r.grow(pad).intersection(vp)
@@ -1937,11 +2108,14 @@ func _compute_target_chip_rect(vp: Rect2) -> void:
 	var map_r := _map_visible_rect(vp)
 	var right_r := _right_panel_rect(vp)
 	var title_r := _field_title_rect(vp)
+	var tut_r := _tutorial_box_rect(vp)
+	var tut_open := tut_r.size.x > 20.0
 	var bounds := map_r if map_free_build else vp
 	var min_x := bounds.position.x + 8.0
 	var max_x := maxf(min_x, bounds.end.x - cw - 8.0)
 	var min_y := bounds.position.y + 8.0
 	var max_y := maxf(min_y, bounds.end.y - ch - 8.0)
+	var is_goal_track_btn := tut_open and target_control != null and is_instance_valid(target_control) and target_control.name.begins_with("Track_")
 	var cands: Array[Vector2] = []
 	if map_free_build:
 		# Map-tile target: prefer right if it fits inside map_r, else left / above / below inside map_r
@@ -1949,17 +2123,46 @@ func _compute_target_chip_rect(vp: Rect2) -> void:
 		cands.append(Vector2(anchor.position.x - cw - 12.0, anchor.position.y + (anchor.size.y - ch) * 0.5))
 		cands.append(Vector2(anchor.position.x + (anchor.size.x - cw) * 0.5, anchor.position.y - ch - 34.0))
 		cands.append(Vector2(anchor.position.x + (anchor.size.x - cw) * 0.5, anchor.end.y + 10.0))
+	elif is_goal_track_btn:
+		# Inside tutorial_panel goal row footer: place directly to the LEFT of 「追踪此目标」 in the same row's blank gap
+		cands.append(Vector2(anchor.position.x - cw - 12.0, anchor.position.y + (anchor.size.y - ch) * 0.5))
+		cands.append(Vector2(anchor.end.x + 12.0, anchor.position.y + (anchor.size.y - ch) * 0.5))
+		cands.append(Vector2(anchor.position.x + (anchor.size.x - cw) * 0.5, anchor.position.y - ch - 10.0))
+		cands.append(Vector2(anchor.position.x + (anchor.size.x - cw) * 0.5, anchor.end.y + 10.0))
 	else:
 		if anchor.position.x < 180.0 and anchor.end.x + cw + 44.0 < vp.size.x:
-			cands.append(Vector2(anchor.end.x + 36.0, anchor.position.y + (anchor.size.y - ch) * 0.5))
-			if title_r.size.x > 1.0:
+			cands.append(Vector2(anchor.end.x + 14.0, anchor.position.y + (anchor.size.y - ch) * 0.5))
+			cands.append(Vector2(anchor.end.x + 28.0, anchor.position.y + (anchor.size.y - ch) * 0.5))
+			cands.append(Vector2(anchor.end.x + 14.0, anchor.position.y))
+			cands.append(Vector2(anchor.end.x + 14.0, anchor.end.y - ch))
+			if title_r.size.x > 1.0 and absf(anchor.position.y - title_r.position.y) < 110.0:
 				cands.append(Vector2(anchor.end.x + 16.0, title_r.end.y + 10.0))
 		cands.append(Vector2(anchor.end.x + 12.0, anchor.position.y + (anchor.size.y - ch) * 0.5))
-		cands.append(Vector2(anchor.position.x + (anchor.size.x - cw) * 0.5, anchor.end.y + 10.0))
-		cands.append(Vector2(anchor.position.x + (anchor.size.x - cw) * 0.5, anchor.position.y - ch - 34.0))
 		cands.append(Vector2(anchor.position.x - cw - 12.0, anchor.position.y + (anchor.size.y - ch) * 0.5))
+		cands.append(Vector2(anchor.position.x + (anchor.size.x - cw) * 0.5, anchor.position.y - ch - 14.0))
+		cands.append(Vector2(anchor.position.x + (anchor.size.x - cw) * 0.5, anchor.end.y + 10.0))
+		cands.append(Vector2(anchor.end.x + 12.0, anchor.position.y - ch - 8.0))
+		cands.append(Vector2(anchor.end.x + 12.0, anchor.end.y + 8.0))
 	var card_r := radio_card.get_rect() if (radio_card != null and radio_card.visible) else Rect2()
 	var anchor_in_right := right_r.size.x > 1.0 and right_r.intersects(anchor)
+	var tut_avoid: Array[Rect2] = []
+	if tut_open and host != null and is_instance_valid(host) and host.tutorial_panel != null:
+		var tp = host.tutorial_panel
+		if tp.close_btn != null and is_instance_valid(tp.close_btn) and tp.close_btn.is_visible_in_tree() and target_control != tp.close_btn:
+			tut_avoid.append(tp.close_btn.get_global_rect().grow(4.0))
+		if tp.skip_all_btn != null and is_instance_valid(tp.skip_all_btn) and tp.skip_all_btn.is_visible_in_tree() and target_control == tp.close_btn:
+			tut_avoid.append(tp.skip_all_btn.get_global_rect().grow(4.0))
+		if is_goal_track_btn:
+			for gid in tp.task_rows:
+				var row_d: Dictionary = tp.task_rows[gid]
+				var st_lbl: Control = row_d.get("state") as Control
+				if st_lbl != null and is_instance_valid(st_lbl) and st_lbl.is_visible_in_tree():
+					tut_avoid.append(st_lbl.get_global_rect().grow(4.0))
+				var row_p: Control = row_d.get("panel") as Control
+				var row_tb: Control = row_d.get("track") as Control
+				if row_p != null and is_instance_valid(row_p) and row_p.is_visible_in_tree() and row_tb != target_control:
+					tut_avoid.append(row_p.get_global_rect().grow(2.0))
+	var anchor_ctr := anchor.get_center()
 	var best_r := Rect2()
 	var best_ov := INF
 	for p in cands:
@@ -1968,9 +2171,9 @@ func _compute_target_chip_rect(vp: Rect2) -> void:
 		var ov := (absf(cl.x - p.x) + absf(cl.y - p.y)) * 14.0
 		if card_r.size.x > 1.0:
 			var ic := r.intersection(card_r.grow(4.0))
-			ov += ic.size.x * ic.size.y * 3.0
+			ov += ic.size.x * ic.size.y * 8.0
 		var ia := r.intersection(anchor)
-		ov += ia.size.x * ia.size.y * 6.0
+		ov += ia.size.x * ia.size.y * 12.0
 		if heat_cell_rect.size.x > 1.0:
 			var ih := r.intersection(heat_cell_rect.grow(4.0))
 			ov += ih.size.x * ih.size.y * 3.0
@@ -1980,19 +2183,20 @@ func _compute_target_chip_rect(vp: Rect2) -> void:
 		if recommended_badge_rect.size.x > 1.0:
 			var irb := r.intersection(recommended_badge_rect.grow(4.0))
 			ov += irb.size.x * irb.size.y * 12.0
-		if title_r.size.x > 1.0:
+		if not tut_open and title_r.size.x > 1.0:
 			var it := r.intersection(title_r.grow(8.0))
 			ov += it.size.x * it.size.y * 16.0
-		if right_r.size.x > 1.0 and (map_free_build or not anchor_in_right):
+		if not tut_open and right_r.size.x > 1.0 and (map_free_build or not anchor_in_right):
 			var ir := r.intersection(right_r)
 			ov += ir.size.x * ir.size.y * 24.0
+		for ta in tut_avoid:
+			var ita := r.intersection(ta)
+			ov += ita.size.x * ita.size.y * 24.0
+		ov += r.get_center().distance_to(anchor_ctr) * 0.25
 		if ov < best_ov:
 			best_ov = ov
 			best_r = r
-			if ov <= 0.1:
-				break
 	target_chip_rect = best_r
-
 
 func _bottom_bar_top_y(vp: Rect2) -> float:
 	if host != null and is_instance_valid(host):
@@ -2011,46 +2215,105 @@ func _bottom_limit_y(vp: Rect2, margin: float) -> float:
 	return vp.size.y - margin
 
 
+func _top_bar_bottom_y(vp: Rect2) -> float:
+	if host != null and is_instance_valid(host):
+		var tb: Control = host.get_node_or_null("Root/TopBar") as Control
+		if tb != null and is_instance_valid(tb) and tb.is_visible_in_tree():
+			var r: Rect2 = tb.get_global_rect()
+			if r.size.y > 1.0 and r.end.y > 0.0 and r.end.y < vp.size.y * 0.35:
+				return r.end.y
+	return 48.0
+
+
+func _left_rail_rect(vp: Rect2) -> Rect2:
+	if host != null and is_instance_valid(host) and host.nav_rail != null and host.nav_rail.is_visible_in_tree():
+		var nr: Rect2 = host.nav_rail.get_global_rect().intersection(vp)
+		if nr.size.x > 16.0 and nr.size.y > 20.0:
+			return nr
+	return Rect2()
+
+
+func _tutorial_box_rect(vp: Rect2) -> Rect2:
+	if host != null and is_instance_valid(host) and host.tutorial_panel != null and host.tutorial_panel.visible and host.tutorial_panel.box != null:
+		var tr: Rect2 = host.tutorial_panel.box.get_global_rect().intersection(vp)
+		if tr.size.x > 20.0 and tr.size.y > 20.0:
+			return tr
+	return Rect2()
+
+
 func _compute_target_card_width(vp_w: float, margin: float, is_farewell: bool) -> float:
 	var max_avail := maxf(320.0, vp_w - margin * 2.0)
-	var target := vp_w * 0.56
-	if vp_w >= 960.0:
-		target = clampf(roundf(target), 720.0, 1080.0)
-	else:
-		target = clampf(roundf(vp_w * 0.88), 320.0, 660.0)
 	if is_farewell:
-		target = minf(target, 860.0)
+		return minf(clampf(roundf(vp_w * 0.44), 480.0, 620.0), max_avail)
+	var target := vp_w * 0.30
+	if vp_w >= 960.0:
+		target = clampf(roundf(target), 360.0, 448.0)
+	else:
+		target = clampf(roundf(vp_w * 0.72), 320.0, 420.0)
 	return minf(target, max_avail)
 
 
 func _position_radio_card(vp: Rect2) -> void:
 	if radio_card == null:
 		return
-	var margin := 16.0 if vp.size.x < 960.0 else 20.0
-	var compact := vp.size.x < 760.0
-	if avatar_frame != null:
-		var av_sz := 72.0 if compact else 104.0
-		if avatar_frame.custom_minimum_size.x != av_sz:
-			avatar_frame.custom_minimum_size = Vector2(av_sz, av_sz)
-	if _card_root_hb != null:
-		_card_root_hb.add_theme_constant_override("separation", 12 if compact else 18)
-	if body_label != null:
-		body_label.add_theme_font_size_override("font_size", 16 if compact else 19)
-	if extra_label != null:
-		extra_label.add_theme_font_size_override("font_size", 13 if compact else 14)
-	if hint_rich != null:
-		var h_sz := 15 if compact else 17
-		hint_rich.add_theme_font_size_override("normal_font_size", h_sz)
-		hint_rich.add_theme_font_size_override("bold_font_size", h_sz)
-
+	var margin := 14.0 if vp.size.x < 960.0 else 16.0
+	var top_limit := _top_bar_bottom_y(vp) + 8.0
+	var bottom_limit := _bottom_limit_y(vp, margin)
+	var tut_r := _tutorial_box_rect(vp)
+	var tut_open := tut_r.size.x > 20.0
 	var card_w := _compute_target_card_width(vp.size.x, margin, step_id == "ACT4_FAREWELL")
-	_apply_wrapped_texts(card_w, compact)
-	radio_card.custom_minimum_size.x = card_w
-	radio_card.size = Vector2(card_w, 0.0)
-	var ms := radio_card.get_combined_minimum_size()
-	var cw := minf(maxf(card_w, ms.x), maxf(320.0, vp.size.x - margin * 2.0))
-	var ch := maxf(138.0, maxf(ms.y, radio_card.size.y))
-	radio_card.size = Vector2(cw, ch)
+	var compact := vp.size.x < 960.0
+	var max_card_w := maxf(320.0, vp.size.x - margin * 2.0)
+
+	var apply_card_metrics := func(target_w: float, is_cmp: bool, max_w: float) -> Vector2:
+		if avatar_frame != null:
+			var av_sz := 54.0 if is_cmp else 64.0
+			if avatar_frame.custom_minimum_size.x != av_sz:
+				avatar_frame.custom_minimum_size = Vector2(av_sz, av_sz)
+		if _card_root_hb != null:
+			_card_root_hb.add_theme_constant_override("separation", 10 if is_cmp else 14)
+		if _card_style != null:
+			_card_style.content_margin_left = 12 if is_cmp else 14
+			_card_style.content_margin_right = 12 if is_cmp else 14
+			_card_style.content_margin_top = 10 if is_cmp else 12
+			_card_style.content_margin_bottom = 10 if is_cmp else 12
+		if body_label != null:
+			body_label.add_theme_font_size_override("font_size", 14 if is_cmp else 15)
+		if extra_label != null:
+			extra_label.add_theme_font_size_override("font_size", 12 if is_cmp else 13)
+		if hint_rich != null:
+			var h_sz := 13 if is_cmp else 14
+			hint_rich.add_theme_font_size_override("normal_font_size", h_sz)
+			hint_rich.add_theme_font_size_override("bold_font_size", h_sz)
+		_apply_wrapped_texts(target_w, is_cmp)
+		radio_card.custom_minimum_size.x = target_w
+		radio_card.size = Vector2(target_w, 0.0)
+		var m := radio_card.get_combined_minimum_size()
+		var w := minf(maxf(target_w, m.x), max_w)
+		var h := maxf(108.0, maxf(m.y, radio_card.size.y))
+		radio_card.size = Vector2(w, h)
+		return Vector2(w, h)
+
+	var measured: Vector2 = apply_card_metrics.call(card_w, compact, max_card_w)
+	var cw := measured.x
+	var ch := measured.y
+
+	# When modal tutorial_panel is open, ensure Old Chen's card fits in a non-overlapping band beside/above/below tutorial_panel.box
+	if step_id != "ACT4_FAREWELL" and tut_open:
+		var side_gap := 12.0
+		var above_h := tut_r.position.y - top_limit - side_gap
+		var below_h := bottom_limit - tut_r.end.y - side_gap
+		var right_w := vp.size.x - tut_r.end.x - margin - side_gap
+		var left_w := tut_r.position.x - margin - side_gap
+		var best_side_w := maxf(right_w, left_w)
+		var fits_vert := above_h >= ch or below_h >= ch
+		var fits_side := best_side_w >= cw
+		if not fits_vert and not fits_side and best_side_w >= 240.0:
+			card_w = floorf(best_side_w)
+			compact = compact or card_w < 360.0
+			measured = apply_card_metrics.call(card_w, compact, card_w)
+			cw = measured.x
+			ch = measured.y
 
 	if step_id == "ACT4_FAREWELL":
 		radio_card.position = Vector2(
@@ -2059,56 +2322,99 @@ func _position_radio_card(vp: Rect2) -> void:
 		)
 		return
 
-	var avoid: Array[Rect2] = []
-	if has_hole and not map_free_build:
-		avoid.append(hole_rect.grow(12.0))
-	if recommended_cell_rect.size.x > 1.0:
-		avoid.append(recommended_cell_rect.grow(20.0))
-	if heat_cell_rect.size.x > 1.0:
-		avoid.append(heat_cell_rect.grow(16.0))
-
-	var bottom_limit := _bottom_limit_y(vp, margin)
-	var bottom_y := bottom_limit - ch
-	var center_x := (vp.size.x - cw) * 0.5
 	var map_r := _map_visible_rect(vp)
 	var right_r := _right_panel_rect(vp)
+	var left_r := _left_rail_rect(vp)
+	var title_r := _field_title_rect(vp)
 	var info_open: bool = host != null and is_instance_valid(host) and host.information != null and bool(host.information.visible)
-	if not info_open:
-		if map_r.size.x >= cw + 16.0:
-			center_x = map_r.position.x + (map_r.size.x - cw) * 0.5
-		elif right_r.size.x > 20.0 and right_r.position.x - margin - 10.0 >= cw:
-			var left_edge := margin
-			if host != null and is_instance_valid(host) and host.nav_rail != null and host.nav_rail.is_visible_in_tree():
-				var nr_end: float = host.nav_rail.get_global_rect().end.x + 8.0
-				if right_r.position.x - 10.0 - nr_end >= cw:
-					left_edge = nr_end
-			center_x = left_edge + (right_r.position.x - 10.0 - left_edge - cw) * 0.5
-	var candidates: Array[Vector2] = [
-		Vector2(center_x, bottom_y),
-		Vector2(vp.size.x - cw - margin, bottom_y),
-		Vector2(center_x, 56.0),
-		Vector2(vp.size.x - cw - margin, 56.0),
-		Vector2(margin, bottom_y),
-	]
-	var best_pos := candidates[0]
-	var best_overlap := INF
+
+	# Interaction Draft 02: Anchor compact Old Chen card right beside the active operation target.
+	var anchor := Rect2()
+	if map_free_build and recommended_cell_rect.size.x > 1.0:
+		anchor = recommended_cell_rect
+	elif has_hole and not map_free_build:
+		anchor = hole_rect
+	elif heat_cell_rect.size.x > 1.0:
+		anchor = heat_cell_rect
+	elif tut_open:
+		anchor = tut_r
+	else:
+		anchor = Rect2(map_r.position + Vector2(16.0, 16.0), Vector2(40.0, 40.0))
+
+	var avoid_items: Array = []
+	if has_hole and not map_free_build:
+		avoid_items.append({"r": hole_rect.grow(10.0), "w": 140.0})
+	if recommended_cell_rect.size.x > 1.0:
+		avoid_items.append({"r": recommended_cell_rect.grow(18.0), "w": 140.0})
+	if heat_cell_rect.size.x > 1.0:
+		avoid_items.append({"r": heat_cell_rect.grow(16.0), "w": 100.0})
+	if not info_open and not tut_open and right_r.size.x > 20.0 and not right_r.intersects(anchor):
+		avoid_items.append({"r": right_r.grow(4.0), "w": 85.0})
+	if not info_open and not tut_open and left_r.size.x > 16.0:
+		avoid_items.append({"r": left_r.grow(6.0), "w": 130.0})
+		if has_hole and not map_free_build and not target_chip_text.is_empty() and left_r.intersects(anchor):
+			var chip_lane := Rect2(anchor.end.x + 6.0, anchor.position.y - 4.0, 160.0, anchor.size.y + 8.0)
+			avoid_items.append({"r": chip_lane, "w": 95.0})
+	if not info_open and not tut_open and title_r.size.x > 10.0:
+		avoid_items.append({"r": title_r.grow(8.0), "w": 35.0})
+	if tut_open:
+		avoid_items.append({"r": tut_r.grow(8.0), "w": 260.0})
+
+	var gap := 16.0
+	var anchor_ctr := anchor.get_center()
+	var candidates: Array[Vector2] = []
+	if tut_open:
+		var tgap := 12.0
+		var tctr := tut_r.get_center()
+		candidates.append_array([
+			Vector2(tctr.x - cw * 0.5, tut_r.position.y - ch - tgap),
+			Vector2(tut_r.end.x + tgap, tut_r.position.y),
+			Vector2(tut_r.end.x + tgap, tctr.y - ch * 0.5),
+			Vector2(tut_r.end.x + tgap, tut_r.end.y - ch),
+			Vector2(tut_r.position.x - cw - tgap, tut_r.position.y),
+			Vector2(tut_r.position.x - cw - tgap, tctr.y - ch * 0.5),
+			Vector2(tctr.x - cw * 0.5, tut_r.end.y + tgap),
+		])
+	candidates.append_array([
+		Vector2(anchor.end.x + gap, anchor.position.y),
+		Vector2(anchor.end.x + gap, anchor_ctr.y - ch * 0.5),
+		Vector2(anchor.end.x + gap, anchor.end.y - ch),
+		Vector2(anchor.end.x + gap, anchor.position.y - ch - gap),
+		Vector2(anchor.end.x + gap, anchor.end.y + gap),
+		Vector2(anchor.position.x - cw - gap, anchor.position.y),
+		Vector2(anchor.position.x - cw - gap, anchor_ctr.y - ch * 0.5),
+		Vector2(anchor.position.x - cw - gap, anchor.end.y - ch),
+		Vector2(anchor.position.x, anchor.end.y + gap),
+		Vector2(anchor_ctr.x - cw * 0.5, anchor.end.y + gap),
+		Vector2(anchor.end.x - cw, anchor.end.y + gap),
+		Vector2(anchor.position.x, anchor.position.y - ch - gap),
+		Vector2(anchor_ctr.x - cw * 0.5, anchor.position.y - ch - gap),
+		Vector2(anchor.end.x - cw, anchor.position.y - ch - gap),
+		Vector2(map_r.position.x + 12.0, top_limit),
+		Vector2(map_r.end.x - cw - 12.0, top_limit),
+		Vector2(map_r.position.x + 12.0, bottom_limit - ch),
+		Vector2(map_r.end.x - cw - 12.0, bottom_limit - ch),
+		Vector2(vp.size.x - cw - margin, top_limit),
+		Vector2(margin, bottom_limit - ch),
+	])
+	var best_pos := Vector2(margin, top_limit)
+	var best_score := INF
 	for cpos in candidates:
 		var clamped := Vector2(
 			clampf(cpos.x, margin, maxf(margin, vp.size.x - cw - margin)),
-			clampf(cpos.y, margin, maxf(margin, bottom_limit - ch))
+			clampf(cpos.y, top_limit, maxf(top_limit, bottom_limit - ch))
 		)
 		var crect := Rect2(clamped, Vector2(cw, ch))
-		var ov := 0.0
-		for a in avoid:
-			var inter := crect.intersection(a)
-			ov += inter.size.x * inter.size.y
-		if ov < best_overlap:
-			best_overlap = ov
+		var score := (absf(clamped.x - cpos.x) + absf(clamped.y - cpos.y)) * 10.0
+		for a in avoid_items:
+			var inter := crect.intersection(a["r"])
+			if inter.size.x > 0.0 and inter.size.y > 0.0:
+				score += inter.size.x * inter.size.y * float(a["w"])
+		score += crect.get_center().distance_to(anchor_ctr) * 0.06
+		if score < best_score:
+			best_score = score
 			best_pos = clamped
-			if ov <= 0.1:
-				break
 	radio_card.position = best_pos
-
 
 func _has_point(point: Vector2) -> bool:
 	if not visible:
