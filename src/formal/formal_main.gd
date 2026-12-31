@@ -22,6 +22,7 @@ const MapInput = preload("res://src/formal/ui/map_input.gd")
 const FieldView = preload("res://src/formal/ui/field_view.gd")
 const BuildMenu = preload("res://src/formal/ui/build_menu.gd")
 const SelectionPanel = preload("res://src/formal/ui/selection_panel.gd")
+const DevicePopup = preload("res://src/formal/ui/device_popup.gd")
 const ExpansionDialog = preload("res://src/formal/ui/expansion_dialog.gd")
 const Reasons = preload("res://src/formal/ui/reasons.gd")
 const Feedback = preload("res://src/formal/ui/operating_feedback.gd")
@@ -271,6 +272,7 @@ var offline_toast_note: Label
 var _offline_toast_text := ""
 var inspector: VBoxContainer
 var overview
+var device_popup
 ## The tutorial entry card is offered (tutorial / Session state); shown only outside build / selection.
 var _tut_offered := false
 var _tabs_key := ""
@@ -589,6 +591,56 @@ func _report_text(lr: Dictionary) -> String:
 	return "\n".join(Feedback.report_lines([lr]))
 
 
+func _recovery_live_context() -> Dictionary:
+	return {
+		"world": session.world if session != null else {},
+		"cat": cat,
+		"editable": editable(),
+		"session_state": session.state if session != null else "idle",
+	}
+
+
+func _on_recovery_repair(id: int, expect_status: String) -> void:
+	if session == null or session.world.is_empty():
+		return
+	var r: Dictionary = session.submit("repair", [id, expect_status])
+	_after(r, "维修 #%d" % id, func(x: Dictionary) -> void:
+		var msg := ""
+		if x["ok"]:
+			var d := World.device(session.world, id)
+			var rep = d.get("repair") if not d.is_empty() else null
+			if rep != null:
+				var is_th := str(rep.get("kind", "")) == "thermal"
+				msg = "已开始%s（#%d %s）：花费 %s 金币，预计 %d 秒完成" % [REPAIR_TEXT[rep["kind"]], id, cat.kinds[d["kind"]]["name"], IncomeSummary.coins_int(rep["paid_C"]), maxi(0, int(rep["end_t"]) - int(session.world["t"]))]
+				if is_th:
+					msg += "；维修不降温，完工后需手动免费复机"
+			else:
+				msg = "#%d 已提交维修" % id
+			notice = msg
+		else:
+			msg = "未维修 #%d：%s" % [id, Reasons.join(cat, x["reasons"])]
+			notice = msg
+		if recovery_results != null:
+			recovery_results.finish_device_action(id, bool(x["ok"]), msg, _recovery_live_context()))
+
+
+func _on_recovery_restart(id: int) -> void:
+	if session == null or session.world.is_empty():
+		return
+	var r: Dictionary = session.submit("gen_on", [id, true])
+	_after(r, "#%d 免费复机" % id, func(x: Dictionary) -> void:
+		var msg := ("#%d 已免费复机并恢复发电" % id) if x["ok"] else ("#%d 未能复机：%s" % [id, Reasons.join(cat, x["reasons"])])
+		notice = msg
+		if recovery_results != null:
+			recovery_results.finish_device_action(id, bool(x["ok"]), msg, _recovery_live_context()))
+
+
+func _on_recovery_locate(id: int) -> void:
+	if recovery_results != null and recovery_results.visible:
+		recovery_results.close()
+	_locate_and_select_device(id)
+
+
 func _open_recovery_results() -> void:
 	if information!=null and information.visible:
 		_information_recovery_pending=true
@@ -598,7 +650,7 @@ func _open_recovery_results() -> void:
 		var _rseq: int = session.last_saved_seq if session != null else -1
 		var _rerr := str(_web_sync_state()["err"])
 		var _rprev := _offline_prev_saved_seq(_rseq)
-		recovery_results.show_report(Feedback.report_lines(recovery_records, _rs, _rseq, _rerr, _rprev), _rs, _rseq, _rerr, _rprev)
+		recovery_results.show_structured_report(recovery_records, Feedback.report_lines(recovery_records, _rs, _rseq, _rerr, _rprev), _recovery_live_context(), _rs, _rseq, _rerr, _rprev)
 		if _offline_toast_text != "":  # R9g-2: opening the report reads the unread offline notice
 			_offline_toast_text = ""
 			_refresh_hud_cards()
@@ -690,6 +742,8 @@ func _apply_theme() -> void:
 		_refresh_panel()
 	_refresh_theme_status()
 	_refresh_settings_panel()
+	if recovery_results != null and recovery_results.visible:
+		recovery_results.refresh_live_state(_recovery_live_context())
 
 
 ## Status-bar theme line: the effective theme and why ("主题：白天 · 自动跟经营时间").
@@ -887,6 +941,8 @@ func _apply_ui_skin(s: float) -> void:
 	blocked_title.add_theme_color_override("font_color", R3.C_TEXT)
 	R3.muted(blocked_note, s, 12)
 	overview.set_skin(s, view.art_theme == "night")
+	if device_popup != null:
+		device_popup.set_skin(s, view.art_theme == "night")
 	for l in [chain_status, theme_status]:
 		l.add_theme_font_size_override("font_size", roundi(12 * s))
 	R3.muted(theme_status, s, 12)
@@ -1314,6 +1370,17 @@ func _build_ui() -> void:
 	map_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	map_area.add_child(map_hud)
 	map_hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	device_popup = DevicePopup.new()
+	map_area.add_child(device_popup)
+	device_popup.close_requested.connect(func(): h_select(0))
+	device_popup.repair_confirm_requested.connect(_on_popup_open_repair_confirm)
+	device_popup.repair_submit_requested.connect(_on_popup_repair_submit)
+	device_popup.repair_cancel_confirm_requested.connect(_on_popup_repair_cancel)
+	device_popup.cancel_repair_requested.connect(_open_cancel_repair)
+	device_popup.gen_toggle_requested.connect(_on_gen_toggle)
+	device_popup.upgrade_requested.connect(_open_upgrade)
+	device_popup.move_requested.connect(_on_move_btn)
+	device_popup.detail_requested.connect(_open_device_detail)
 	var hv := VBoxContainer.new()
 	hv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	map_hud.add_child(hv)
@@ -1546,7 +1613,7 @@ func _build_ui() -> void:
 	overview = OverviewPanel.new()
 	inspector.add_child(overview)
 	overview.build_requested.connect(func(): set_build_open(true))
-	overview.alert_locate_requested.connect(_locate_and_select_device)
+	overview.alert_locate_requested.connect(_on_alert_locate_device)
 	panel = SelectionPanel.new()
 	panel.name = "SelectionPanel"
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1716,6 +1783,9 @@ func _build_ui() -> void:
 	add_child(recovery_results)
 	recovery_results.closed.connect(func(): _focus_below(recovery_results, func(): (layout_dlg.dview if layout_dlg.visible else view).grab_focus()))
 	recovery_results.retry_requested.connect(_on_retry)
+	recovery_results.repair_requested.connect(_on_recovery_repair)
+	recovery_results.restart_requested.connect(_on_recovery_restart)
+	recovery_results.locate_requested.connect(_on_recovery_locate)
 	save_detail_tip = PanelContainer.new()
 	save_detail_tip.name = "SaveDetailTip"
 	save_detail_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1810,7 +1880,7 @@ func _build_ui() -> void:
 		if dev_id > 0:
 			selected = dev_id
 		_open_information("devices"))
-	onboarding_guide.locate_device_requested.connect(_locate_and_select_device)
+	onboarding_guide.locate_device_requested.connect(_on_onboarding_locate_device)
 	add_child(onboarding_guide)
 	_guide_highlight = onboarding_guide
 	var sync_og := func():
@@ -1872,7 +1942,9 @@ func inspector_detail() -> bool:
 	var st: int = input.st
 	if st == input.PAN:
 		st = input.pan_back
-	return selected != 0 or locked_kind != "" or st in [input.BUILD, input.MOVE_PREVIEW, input.KEY_MOVE]
+	# Issue #27 (V0.1.2): selecting an existing building opens the floating near-device DevicePopup
+	# so the right column always keeps 本场概览 (overview) visible and live.
+	return locked_kind != "" or st in [input.BUILD, input.MOVE_PREVIEW, input.KEY_MOVE]
 
 
 ## Column widths of the current window / scale / state from LayoutSpec (README table x s, D6).
@@ -1948,6 +2020,7 @@ func _relayout() -> void:
 	if _hz_applied > 0:
 		_apply_hz_shell()
 	_fit_field_tabs()
+	_position_device_popup()
 
 
 ## R9g-2 (R9d4 §1.1 / §1.3 / §4): the 1280 x 125 / 150 shell — top bar 56 (40 high blocks at y8: time 220 / 244,
@@ -2167,6 +2240,7 @@ func _refresh_zoom() -> void:
 	for b in [zoom_out_btn, zoom_in_btn, fit_btn]:
 		b.tooltip_text = "%s（当前 %d%%）" % [b.get_meta("tip_base", ""), z]
 	_refresh_map_chips()
+	_position_device_popup()
 	zoom_out_btn.disabled = view.basis.next_zi(-1) == view.basis.zi
 	zoom_in_btn.disabled = view.basis.next_zi(1) == view.basis.zi
 
@@ -3049,9 +3123,14 @@ func _fill_panel() -> void:
 			md["sub"] = "可以放下" if bad.is_empty() and not same else ("位置和朝向未变" if same else "不能放下（放下会回到原位）")
 			panel.show_detail(md)
 			panel.set_move_footer(st == input.KEY_MOVE, bad.is_empty() and not same)
+		if device_popup != null:
+			device_popup.visible = false
 		return
 	if selected != 0:
 		var d := World.device(w, selected)
+		if d.is_empty():
+			_refresh_device_popup()
+			return
 		var kd: Dictionary = cat.kinds[d["kind"]]
 		var cells := World.placed_cells(cat, d["kind"], d["x"], d["y"], d["rot"])
 		var lines: PackedStringArray = [
@@ -3093,9 +3172,12 @@ func _fill_panel() -> void:
 		var sd := selected_detail(d)
 		_r3_detail(sd, d["kind"], d["rot"], "选中建筑高亮\n其他建筑淡化", d)
 		panel.show_detail(sd)
+		_refresh_device_popup()
 		return
 	if locked_kind != "" and building_kind() == "":
 		_fill_locked(locked_kind)
+		if device_popup != null:
+			device_popup.visible = false
 		return
 	var bk := building_kind()
 	if bk != "":
@@ -3105,9 +3187,12 @@ func _fill_panel() -> void:
 		var bdk := build_detail(bk, 0, [], false)
 		_r3_detail(bdk, bk, 0, "✓ 标记可建空位")
 		panel.show_detail(bdk)
+		if device_popup != null:
+			device_popup.visible = false
 		return
 	# UI-LAYOUT-A: nothing selected = the 本场概览 column (the panel is hidden); keep the map help here.
 	panel.show_info("本场概览", ["单击设备选中", "按住拖动：移动设备", "方向键移动格光标，Enter 选中光标处设备", "中键或 Space+左键拖动：平移", "滚轮或 − / + / 全场：缩放"], [], "", false, false)
+	_refresh_device_popup()
 
 
 ## A2 role metric of a kind at a level: [caption, value text] (generator output of the current phase).
@@ -3321,22 +3406,366 @@ func _locate_selected() -> void:
 	_refresh_zoom()
 
 
-## Issue #27: switch field if needed, close overlay, select and center on an abnormal device.
-func _locate_and_select_device(id: int) -> void:
+## Issue #27 (V0.1.2): switch field if needed, close overlay, select and center on a device.
+## When open_repair_confirm is true (e.g. Lao Chen's 「定位并去确认维修」), open the repair
+## confirmation view directly in DevicePopup — even if the device was already selected.
+func _locate_and_select_device(id: int, open_repair_confirm: bool = false) -> void:
 	if session == null or session.world.is_empty():
 		return
 	var d := World.device(session.world, id)
 	if d.is_empty():
+		notice = "设备 #%d 已不存在或已出售，已刷新状态" % id
+		if device_popup != null and device_popup.device_id == id:
+			device_popup.hide_popup()
+		_refresh()
 		return
 	if information != null and information.visible:
 		information.close_all()
 	if building_kind() != "":
 		input.end_build()
+	if locked_kind != "":
+		locked_kind = ""
+		menu.locked_open = ""
 	if d["field"] != fid:
 		_switch_field(d["field"])
 	selected = id
+	view.selected = id
+	view.queue_redraw()
 	_locate_selected()
+	if device_popup != null:
+		var kd: Dictionary = cat.kinds[d["kind"]]
+		if open_repair_confirm and kd["role"] == "generator" and d["repair"] == null and str(d["status"]) in ["normal_expired", "heat_broken"]:
+			device_popup.open_repair_confirm(id, str(d["status"]))
+		else:
+			device_popup.show_info_mode(id)
 	_refresh()
+
+
+func _on_onboarding_locate_device(id: int) -> void:
+	var want_confirm: bool = onboarding_guide != null and onboarding_guide.maint_stage == "stopped"
+	_locate_and_select_device(id, want_confirm)
+
+
+func _on_alert_locate_device(id: int) -> void:
+	var want_confirm := false
+	if session != null and not session.world.is_empty():
+		var d := World.device(session.world, id)
+		want_confirm = not d.is_empty() and d.get("repair") == null and str(d.get("status", "")) in ["normal_expired", "heat_broken"]
+	_locate_and_select_device(id, want_confirm)
+
+
+func _on_popup_open_repair_confirm() -> void:
+	if session == null or session.world.is_empty() or selected == 0 or device_popup == null:
+		return
+	var d := World.device(session.world, selected)
+	if d.is_empty():
+		notice = "设备 #%d 已不存在或已出售" % selected
+		h_select(0)
+		return
+	var kd: Dictionary = cat.kinds[d["kind"]]
+	if kd["role"] != "generator" or d["repair"] != null or not str(d["status"]) in ["normal_expired", "heat_broken"]:
+		device_popup.show_info_mode(selected)
+		_refresh_device_popup()
+		return
+	device_popup.open_repair_confirm(selected, str(d["status"]))
+	_refresh_device_popup()
+
+
+func _on_popup_repair_cancel() -> void:
+	if device_popup == null:
+		return
+	device_popup.unlock_submit()
+	if selected != 0:
+		device_popup.show_info_mode(selected)
+		_refresh_device_popup()
+	else:
+		device_popup.hide_popup()
+		if onboarding_guide != null and not onboarding_guide.active:
+			onboarding_guide.sync(self, _task_eval)
+
+
+func _on_popup_repair_submit(id: int, expect_status: String) -> void:
+	if session == null or session.world.is_empty() or device_popup == null:
+		return
+	if id <= 0 or id != selected:
+		device_popup.unlock_submit()
+		_refresh_device_popup()
+		return
+	var w: Dictionary = session.world
+	var d := World.device(w, id)
+	if d.is_empty():
+		notice = "未维修 #%d：设备已不存在或已出售" % id
+		device_popup.hide_popup()
+		h_select(0)
+		return
+	if d["repair"] != null:
+		notice = "设备 #%d 已在维修中，无需重复扣费" % id
+		device_popup.show_info_mode(id)
+		_refresh_device_popup()
+		return
+	if str(d["status"]) != expect_status or not str(d["status"]) in ["normal_expired", "heat_broken"]:
+		notice = "设备 #%d 状态已变化，已刷新当前状态（未扣费）" % id
+		device_popup.show_info_mode(id)
+		_refresh_device_popup()
+		return
+	var why: Array = Commands.repair_reasons(cat, w, id, expect_status)
+	if not editable() or not why.is_empty():
+		notice = "未维修 #%d：%s" % [id, Reasons.join(cat, why) if not why.is_empty() else "当前不能修改"]
+		device_popup.unlock_submit()
+		_refresh_device_popup()
+		return
+	_submit_repair(id, expect_status)
+	var after_d := World.device(session.world, id)
+	if not after_d.is_empty() and after_d.get("repair") != null:
+		device_popup.show_info_mode(id)
+	else:
+		device_popup.unlock_submit()
+	_refresh_device_popup()
+
+
+func _device_screen_rect_in_map(d: Dictionary) -> Rect2:
+	if view == null or view.basis == null or map_area == null or d.is_empty():
+		return Rect2()
+	var cells := World.placed_cells(cat, d["kind"], d["x"], d["y"], d["rot"])
+	if cells.is_empty():
+		return Rect2()
+	var first: Rect2 = view._rect(cells[0])
+	var min_p := first.position
+	var max_p := first.end
+	for i in range(1, cells.size()):
+		var cr: Rect2 = view._rect(cells[i])
+		min_p.x = minf(min_p.x, cr.position.x)
+		min_p.y = minf(min_p.y, cr.position.y)
+		max_p.x = maxf(max_p.x, cr.end.x)
+		max_p.y = maxf(max_p.y, cr.end.y)
+	var off: Vector2 = view.global_position - map_area.global_position
+	return Rect2(min_p + off, max_p - min_p)
+
+
+func _device_popup_avoid_rects() -> Array:
+	var avoids: Array = []
+	if map_area == null:
+		return avoids
+	var map_g := map_area.global_position
+	var candidates: Array = [goal_card, toast_stack]
+	if onboarding_guide != null and onboarding_guide.visible:
+		if onboarding_guide.maint_card != null and onboarding_guide.maint_card.visible:
+			candidates.append(onboarding_guide.maint_card)
+		if onboarding_guide.radio_card != null and onboarding_guide.radio_card.visible:
+			candidates.append(onboarding_guide.radio_card)
+	for c in candidates:
+		if c != null and c.visible and c.size.x > 0.0 and c.size.y > 0.0:
+			var gr: Rect2 = c.get_global_rect()
+			avoids.append(Rect2(gr.position - map_g, gr.size))
+	return avoids
+
+
+func _device_popup_peer_rects(exclude_id: int) -> Dictionary:
+	var all_peers: Array = []
+	var faulty_peers: Array = []
+	if session == null or session.world.is_empty() or map_area == null:
+		return {"all": all_peers, "faulty": faulty_peers}
+	var bounds := Rect2(Vector2.ZERO, map_area.size)
+	for d in session.world.get("devices", []):
+		if d.get("field", "") != fid or int(d.get("id", 0)) == exclude_id:
+			continue
+		var pr := _device_screen_rect_in_map(d)
+		if pr.size.x <= 0.0 or pr.size.y <= 0.0 or not pr.intersects(bounds):
+			continue
+		all_peers.append(pr)
+		if not FieldView.status_modes(d).is_empty():
+			faulty_peers.append(pr)
+	return {"all": all_peers, "faulty": faulty_peers}
+
+
+func _position_device_popup() -> void:
+	if device_popup == null or not device_popup.visible or session == null or session.world.is_empty() or selected == 0 or map_area == null:
+		return
+	var d := World.device(session.world, selected)
+	if d.is_empty() or d["field"] != fid:
+		return
+	var target_r := _device_screen_rect_in_map(d)
+	var bounds := Rect2(Vector2.ZERO, map_area.size)
+	device_popup.place_near(target_r, bounds, _device_popup_avoid_rects(), _device_popup_peer_rects(selected))
+
+
+func _refresh_device_popup() -> void:
+	if device_popup == null:
+		return
+	if session == null or session.world.is_empty() or selected == 0 or inspector_detail():
+		if device_popup.visible:
+			var was_confirm: bool = str(device_popup.mode) == "repair_confirm"
+			device_popup.hide_popup()
+			if was_confirm and onboarding_guide != null and not onboarding_guide.active:
+				onboarding_guide.sync(self, _task_eval)
+		return
+	var w: Dictionary = session.world
+	var d := World.device(w, selected)
+	if d.is_empty():
+		if device_popup.mode == "repair_confirm":
+			notice = "设备 #%d 已不存在或已出售，已取消维修确认" % selected
+		selected = 0
+		if view != null:
+			view.selected = 0
+			view.queue_redraw()
+		device_popup.hide_popup()
+		return
+	if d["field"] != fid:
+		device_popup.hide_popup()
+		return
+	var kd: Dictionary = cat.kinds[d["kind"]]
+	var fr := World.field_rec(w, d["field"])
+	var stx: Array = MapOverlay.status_text(d, fr, MapOverlay.round_stopped(w))
+	var status_str: String = str(stx[0])
+	var status_col: Color = stx[1] if stx.size() > 1 and stx[1] is Color else Color("#E4F1F8")
+	var rs := _role_stat(d["kind"], d["level"])
+	var params: Array = []
+	var extra_parts: PackedStringArray = []
+	var rep = d.get("repair")
+	var is_gen: bool = kd["role"] == "generator"
+	if is_gen:
+		var now_out: String = _cn_units(rs[1]) if FieldView.generating(d, fr) else "0 电量/秒（%s）" % status_str
+		var maint_str := "%s中 · 剩 %d 秒" % [REPAIR_TEXT[rep["kind"]], maxi(0, rep["end_t"] - w["t"])] if rep != null else ("自动维护 开" if fr["auto_maint"] else "手动维修")
+		params = [
+			["当前出力", now_out],
+			["热量", "%s 热量" % _h(d["heat_mH"])],
+			["剩余寿命", "%d / %d 秒" % [d["life_ms"] / 1000, kd["life_running_s"]]],
+			["维护状态", maint_str],
+		]
+		var adj := Commands.adjacent_coolers(cat, w, d["field"], d["kind"], d["x"], d["y"], d["rot"])
+		extra_parts.append("散热：" + _cool_text(adj, _heat_rate(d["kind"], d["level"])))
+		if rep != null:
+			status_str = "%s中 · 剩 %d 秒" % [REPAIR_TEXT[rep["kind"]], maxi(0, rep["end_t"] - w["t"])]
+			if rep["kind"] == "thermal":
+				extra_parts.append("热修期间不降温，完工后需手动点击「恢复发电」。")
+		elif str(d["status"]) == "ok" and not bool(d.get("gen_on", true)):
+			extra_parts.append("当前手动暂停发电，点击「恢复发电」即可继续运行。")
+	elif kd["role"] == "storage":
+		params = [
+			[rs[0], _cn_units(rs[1])],
+			["当前库存", "%s 电量" % Feedback.amount(d["stock_mE"])],
+			["占地", _footprint(d["kind"], d["rot"])],
+			["已付造价", "%d 金币" % d["paid_C"]],
+		]
+	elif kd["role"] == "cooler":
+		params = [
+			[rs[0], _cn_units(rs[1])],
+			["占地", _footprint(d["kind"], d["rot"])],
+			["等级", "等级 %d" % d["level"]],
+			["已付造价", "%d 金币" % d["paid_C"]],
+		]
+		extra_parts.append("只为相邻格子上的发电机提供持续降温。")
+	else:
+		params = [
+			[rs[0], _cn_units(rs[1])],
+			["占地", _footprint(d["kind"], d["rot"])],
+			["等级", "等级 %d" % d["level"]],
+			["已付造价", "%d 金币" % d["paid_C"]],
+		]
+		if kd["role"] == "network":
+			var step: Dictionary = session.last_step
+			var perf := Feedback.field(step, fid) if step.get("t", -2) + 1 == w["t"] else {}
+			if not perf.is_empty():
+				var stg: int = session.eco.stage[d["kind"]]
+				extra_parts.append("本场该网段有效容量 %s 电量/秒" % Feedback.amount(perf["in"]["net"][stg]))
+	# Build repair action state
+	var repair_vis := false
+	var repair_txt := "维修确认…"
+	var repair_en := false
+	var repair_tip := ""
+	var cancel_vis := false
+	var cancel_en := false
+	var gen_vis := false
+	var gen_txt := "暂停发电"
+	var gen_en := false
+	if is_gen:
+		gen_vis = true
+		gen_txt = "暂停发电" if bool(d.get("gen_on", true)) else "恢复发电"
+		gen_en = editable()
+		if rep != null:
+			cancel_vis = true
+			cancel_en = editable()
+		elif str(d["status"]) in ["normal_expired", "heat_broken"]:
+			var q := Commands.repair_quote(cat, d)
+			var why: Array = Commands.repair_reasons(cat, w, d["id"], str(d["status"]))
+			repair_vis = true
+			repair_txt = ("%s确认（%d 金币 · %d 秒）" % ["热修" if q["kind"] == "thermal" else "维修", q["fee_C"], q["dur_s"]])
+			repair_en = true
+			repair_tip = "打开维修确认界面" if why.is_empty() else Reasons.join(cat, why)
+	var ur := Commands.upgrade_reasons(cat, w, d["id"], d["level"])
+	var can_up: bool = editable() and ur.is_empty()
+	var utip := "已达最高等级" if d["level"] == 2 else "升级到 等级 %d · 费用 %d 金币%s" % [d["level"] + 1, kd["upgrade_C"][d["level"]], "" if ur.is_empty() else "；" + Reasons.join(cat, ur)]
+	# Repair confirm payload (auto-guards state changes while confirm view is open)
+	var rc_data := {}
+	if device_popup.mode == "repair_confirm":
+		if device_popup.device_id != d["id"] or not is_gen or rep != null or not str(d["status"]) in ["normal_expired", "heat_broken"]:
+			device_popup.show_info_mode(d["id"])
+		else:
+			var cur_st: String = str(d["status"])
+			device_popup.confirm_expect_status = cur_st
+			var q := Commands.repair_quote(cat, d)
+			var fee_c: int = int(q["fee_C"])
+			var dur_s: int = int(q["dur_s"])
+			var have_c: int = Dec.coins_floor_C(World.coins_uC(w))
+			var is_th: bool = q["kind"] == "thermal"
+			var why_rc: Array = Commands.repair_reasons(cat, w, d["id"], cur_st)
+			var reason_txt := "停机原因：过热损坏停机（当前温度 %s 热量）" % _h(d["heat_mH"]) if is_th else "停机原因：运行寿命耗尽停机（剩余寿命 0 秒）"
+			var impact_txt := "停机影响：当前发电 0 电量/秒，维修期间不发电。"
+			if is_th:
+				var adj_rc := Commands.adjacent_coolers(cat, w, d["field"], d["kind"], d["x"], d["y"], d["rot"])
+				impact_txt += "热修不降温（%s），修完后需手动点击「恢复发电」。" % _cool_text(adj_rc, _heat_rate(d["kind"], d["level"]))
+			else:
+				impact_txt += "普通维修不清零当前热量，修完后按当前开关恢复运行。"
+			var cost_txt := ""
+			var state_note := ""
+			if have_c >= fee_c:
+				cost_txt = "维修费用：%d 金币（一次付清，取消不退） · 耗时 %d 秒\n当前余额：%d 金币（确认后剩余 %d 金币）" % [fee_c, dur_s, have_c, have_c - fee_c]
+			else:
+				var short_c: int = fee_c - have_c
+				cost_txt = "维修费用：%d 金币 · 耗时 %d 秒\n余额不足：当前 %d 金币，还差 %d 金币" % [fee_c, dur_s, have_c, short_c]
+				state_note = "金币不足，还差 %d 金币，无法确认扣费。" % short_c
+			if state_note == "" and (not editable() or not why_rc.is_empty()):
+				state_note = Reasons.join(cat, why_rc) if not why_rc.is_empty() else "当前状态不可修改，无法提交维修。"
+			rc_data = {
+				"title": "%s · #%d %s（等级 %d）" % ["热修确认" if is_th else "维修确认", d["id"], kd["name"], d["level"]],
+				"reason": reason_txt,
+				"impact": impact_txt,
+				"cost_text": cost_txt,
+				"ok_text": "%s · %s 金币" % ["确认热修" if is_th else "确认维修", IncomeSummary.coins_int(fee_c)],
+				"can_confirm": editable() and why_rc.is_empty() and have_c >= fee_c,
+				"state_note": state_note,
+				"shortfall": maxi(0, fee_c - have_c),
+			}
+	device_popup.apply_data({
+		"id": d["id"],
+		"title": "#%d %s" % [d["id"], kd["name"]],
+		"sub": "等级 %d · %s · 位置 %s" % [d["level"], status_str, LayoutDialog._at(d)],
+		"icon_path": _kind_icon(d["kind"]),
+		"status_text": "运行状态：%s" % status_str,
+		"status_color": status_col,
+		"params": params,
+		"extra_text": "\n".join(extra_parts),
+		"is_generator": is_gen,
+		"repair_visible": repair_vis,
+		"repair_text": repair_txt,
+		"repair_enabled": repair_en,
+		"repair_tip": repair_tip,
+		"cancel_repair_visible": cancel_vis,
+		"cancel_repair_enabled": cancel_en,
+		"gen_visible": gen_vis,
+		"gen_text": gen_txt,
+		"gen_enabled": gen_en,
+		"upgrade_text": "升级",
+		"upgrade_enabled": can_up,
+		"upgrade_tip": utip,
+		"move_enabled": editable(),
+		"repair_confirm": rc_data,
+	})
+	if onboarding_guide != null and not onboarding_guide.active:
+		onboarding_guide.sync(self, _task_eval)
+	_position_device_popup()
+	if onboarding_guide != null and not onboarding_guide.active and onboarding_guide.maint_active and onboarding_guide.maint_card != null and onboarding_guide.maint_card.visible:
+		onboarding_guide._position_maint_card(onboarding_guide.get_viewport_rect())
 
 
 ## Issue #27: red dot indicator on the left sidebar 「设备」 button when any device needs attention.
@@ -5164,6 +5593,10 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		_open_tutorial()
 		get_viewport().set_input_as_handled()
 		return
+	if ev.pressed and not ev.echo and ev.keycode == KEY_ESCAPE and input.st == input.IDLE and device_popup != null and device_popup.visible and device_popup.mode == "repair_confirm":
+		_on_popup_repair_cancel()
+		get_viewport().set_input_as_handled()
+		return
 	if input.st == input.IDLE and not view.has_focus(): return
 	if input.key(ev.keycode, ev.pressed, ev.echo):
 		get_viewport().set_input_as_handled()
@@ -5188,9 +5621,15 @@ func h_select(id: int) -> void:
 	if locked_kind != "":
 		locked_kind = ""
 		menu.locked_open = ""
+	var changed: bool = selected != id
 	selected = id
 	view.selected = id
 	view.queue_redraw()
+	if device_popup != null:
+		if id == 0:
+			device_popup.hide_popup()
+		elif changed:
+			device_popup.show_info_mode(id)
 	_refresh_panel()
 	if information!=null and information.visible:
 		information.device_id=id

@@ -470,7 +470,7 @@ func show_topic(hid: String) -> void:
 func _progress_text(hid: String) -> String:
 	if hid != "H14":
 		return ""
-	var ver := str(ProjectSettings.get_setting("application/config/version", "0.1.1")).strip_edges()
+	var ver := str(ProjectSettings.get_setting("application/config/version", "0.1.3")).strip_edges()
 	var out := "" if ver.is_empty() else ("\n当前版本：V%s。" % ver)
 	if progress.is_empty():
 		return out
