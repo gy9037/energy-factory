@@ -3813,7 +3813,7 @@ func _run() -> void:
 	# ------------------------------------------------------------------
 	# V0.1.1: #77 Teaching Handoff & Interaction Draft 02 Verification
 	# ------------------------------------------------------------------
-	check("V0.1.1: project config version is 0.1.1", str(ProjectSettings.get_setting("application/config/version", "")), "0.1.1")
+	check("V0.1.3: project config version is 0.1.3", str(ProjectSettings.get_setting("application/config/version", "")), "0.1.3")
 	var dir_v11 := base.path_join("v011_handoff")
 	DirAccess.make_dir_recursive_absolute(dir_v11)
 	get_root().size = Vector2i(1280, 720)
@@ -3822,8 +3822,8 @@ func _run() -> void:
 	# H14 shows V0.1.1 without breaking BODY_COPY["H14"]
 	gv.open_help("H14")
 	await process_frame
-	check("V0.1.1: H14 displays V0.1.1 and keeps H14 body prefix",
-		gv.help_panel.body.text.contains("当前版本：V0.1.1。") and gv.help_panel.body.text.begins_with(gv.help_panel.BODIES["H14"].substr(0, 12)), true)
+	check("V0.1.3: H14 displays V0.1.3 once and keeps H14 body prefix",
+		gv.help_panel.body.text.count("当前版本：V0.1.3。") == 1 and gv.help_panel.body.text.count("V0.1.") == 1 and gv.help_panel.body.text.begins_with(gv.help_panel.BODIES["H14"].substr(0, 12)), true)
 	gv.help_panel.close()
 	await process_frame
 	# Card moves when target switches regions (left rail -> region card)

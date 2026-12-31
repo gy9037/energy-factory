@@ -1616,11 +1616,21 @@ func _sync_maintenance_followup(fm) -> void:
 		)
 
 
+func _is_repair_confirm_popup_open(fm) -> bool:
+	return fm != null and is_instance_valid(fm) and fm.device_popup != null and bool(fm.device_popup.visible) and str(fm.device_popup.mode) == "repair_confirm"
+
+
 func _show_maint_card(did: int, stage: String, title_txt: String, body_txt: String, accent: Color, show_locate: bool, locate_label: String = "定位并去确认维修", dismiss_key: String = "") -> void:
 	maint_active = true
 	maint_stage = stage
 	maint_dev_id = did
 	_maint_active_dismiss_key = dismiss_key if not dismiss_key.is_empty() else ("%d:%s" % [did, stage])
+	if _is_repair_confirm_popup_open(host):
+		if maint_card != null:
+			maint_card.visible = false
+		visible = active
+		queue_redraw()
+		return
 	visible = true
 	if radio_card != null:
 		radio_card.visible = false
@@ -1660,10 +1670,30 @@ func _position_maint_card(vp: Rect2) -> void:
 	var map_r := _map_visible_rect(vp)
 	if map_r.size.x >= cw + 16.0 and not (host != null and host.information != null and host.information.visible):
 		center_x = map_r.position.x + (map_r.size.x - cw) * 0.5
-	maint_card.position = Vector2(
-		clampf(center_x, margin, maxf(margin, vp.size.x - cw - margin)),
-		clampf(bottom_limit - ch, margin, maxf(margin, bottom_limit - ch))
-	)
+	var base_x := clampf(center_x, margin, maxf(margin, vp.size.x - cw - margin))
+	var base_y := clampf(bottom_limit - ch, margin, maxf(margin, bottom_limit - ch))
+	var best_pos := Vector2(base_x, base_y)
+	if host != null and is_instance_valid(host) and host.device_popup != null and bool(host.device_popup.visible):
+		var dp_r: Rect2 = host.device_popup.get_global_rect()
+		if dp_r.size.x > 1.0 and dp_r.size.y > 1.0:
+			var lo_x := maxf(margin, map_r.position.x + 8.0) if map_r.size.x >= cw + 16.0 else margin
+			var hi_x := minf(vp.size.x - cw - margin, map_r.end.x - cw - 8.0) if map_r.size.x >= cw + 16.0 else maxf(margin, vp.size.x - cw - margin)
+			var cands: Array[Vector2] = [
+				Vector2(base_x, base_y),
+				Vector2(lo_x, base_y),
+				Vector2(hi_x, base_y),
+			]
+			var best_ov := INF
+			for cp in cands:
+				var cr := Rect2(cp, Vector2(cw, ch))
+				var inter := cr.intersection(dp_r.grow(6.0))
+				var ov := maxf(0.0, inter.size.x) * maxf(0.0, inter.size.y)
+				if ov < best_ov:
+					best_ov = ov
+					best_pos = cp
+					if ov <= 0.1:
+						break
+	maint_card.position = best_pos
 
 
 static func _is_ascii_word_char(ch: String) -> bool:
